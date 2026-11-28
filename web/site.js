@@ -1462,6 +1462,25 @@ window.OWBRenumber = (function () {
   });
 })();
 
+// The home page's small example (hero_demo in scripts/build_site.py): a
+// switch between its three levels, starting at the reader's own level.
+(function () {
+  "use strict";
+  var box = document.querySelector(".hero-demo");
+  if (!box) return;
+  var sw = box.querySelector(".hd-switch");
+  var buttons = Array.prototype.slice.call(sw.querySelectorAll("button"));
+  function set(v) {
+    box.setAttribute("data-lvl", v);
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-lvl") === v ? "true" : "false"); });
+  }
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem("owb.settings") || "{}") || {}; } catch (e) { /* defaults */ }
+  buttons.forEach(function (b) { b.addEventListener("click", function () { set(b.getAttribute("data-lvl")); }); });
+  sw.hidden = false;
+  set(/^[LBR]$/.test(saved.level) ? saved.level : "B");
+})();
+
 // Ask the reasoning (build_site.ask_box): a question about this chapter's
 // translation, answered by AI from its decision records only (POST
 // /api/ask). Cited decisions, written [JHN.3.3.s1 m1], become links to
