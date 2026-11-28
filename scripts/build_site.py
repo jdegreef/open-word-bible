@@ -2493,6 +2493,32 @@ def chapter_has(book, chapter, lang):
     return lang in chapter_languages(load_chapter(book, chapter)[0])
 
 
+FAMILIAR = ROOT / "data" / "familiar_wordings.json"
+
+
+@functools.lru_cache(maxsize=None)
+def familiar_wordings():
+    """{verse id: [phrase, record id, decision id]}: each famous older
+    wording (data/familiar_wordings.json) that no English level of its
+    verse uses and a decision on the verse names, a meaning decision
+    first, then an English one."""
+    out = {}
+    for vid, phrase in json.loads(FAMILIAR.read_text(encoding="utf-8"))["verses"].items():
+        ref = refs.parse(vid)
+        if (ref.book, ref.chapter) not in chapter_set():
+            continue
+        rs = [r for r in chapter_records(ref.book, ref.chapter) if vid in r["refs"]]
+        low = phrase.lower()
+        if any(low in plain(text).lower() for r in rs for text in r["renderings"].get("en", {}).values()):
+            continue
+        named = [(r, d) for r in rs for d in r["decisions"] if d.get("language") in (None, "en") and low in
+                 " ".join([d["choice"], d.get("reason", ""), *d.get("alternatives", [])]).lower()]
+        named.sort(key=lambda rd: rd[1]["layer"] != "meaning")
+        if named:
+            out[vid] = [phrase, named[0][0]["id"], named[0][1]["id"]]
+    return out
+
+
 def chapter_page(book, chapter, lang="en"):
     records, words = load_chapter(book, chapter)
     title = chapter_name(records, book, chapter, lang)
@@ -2518,6 +2544,10 @@ def chapter_page(book, chapter, lang="en"):
             # The article a note's words link to (data/article_links.json).
             "noteArticles": note_articles(records, words, lang),
             "headings": {r["id"]: headings()[r["id"]] for r in records if r["id"] in headings()},
+            # Famous older English wordings the text does not use, with the
+            # decision that says why (English pages only).
+            "familiar": {v: f for v, f in familiar_wordings().items()
+                         if lang == "en" and refs.parse(v).book == book and refs.parse(v).chapter == chapter},
             # Who speaks, where the voice changes (data/speakers/, a pilot: Job, Jeremiah).
             "speakers": speakers.labels(book, [r["id"] for r in records], lang),
             # Where previews of other verses come from (verse_files), and the
@@ -3609,6 +3639,8 @@ def chapter_strip(book, chapter, lang="en"):
             f'{icon(ICONS["search"], 15)}{t(lang, "reader.goto")}</button>'
             f'<a class="chap-goto chap-edition" href="{url(lang, edition_url(book))}">'
             f'{icon(ICONS["book"], 15)}{catalog(lang)["edition"]["read"]}</a>'
+            f'<button type="button" class="chap-goto chap-levels" id="levels-open" hidden>'
+            f'{icon(ICONS["sliders"], 15)}{catalog(lang)["reader.ui"]["levels_table"]}</button>'
             f'<button type="button" class="chap-goto chap-listen" id="listen-start" hidden>'
             f'{icon(ICONS["listen"], 15)}{t(lang, "reader.listen")}</button>'
             f'<span class="chap-progress">{progress}</span></nav>')

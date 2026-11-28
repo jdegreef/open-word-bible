@@ -970,6 +970,7 @@
         if (m && m.b) span.classList.add("bookmarked");
         if (m && m.n) span.classList.add("noted");
         if (inPassageNote(part[0])) span.classList.add("passage-noted");
+        if (DATA.familiar && DATA.familiar[verseId(part[0])] && !plain()) span.classList.add("familiar");
         if (current && current.id === r.id) span.setAttribute("aria-current", "true");
         // Poetry: the verse is a block of lines, each a block with a
         // hanging indent; a space between lines keeps copied text apart.
@@ -2317,6 +2318,81 @@
     return box;
   }
 
+  // Which words change between the levels (the panel's "Mark what
+  // changes"): a word of one level is marked when the longest run of words
+  // it shares with each other level leaves it out. Words compare without
+  // case or punctuation.
+  var levelDiffMemo = null;
+  function levelDiffOn() {
+    if (levelDiffMemo === null) {
+      try { levelDiffMemo = localStorage.getItem("owb.lvldiff") === "1"; } catch (e) { levelDiffMemo = false; }
+    }
+    return levelDiffMemo;
+  }
+  function levelWords(r, lang, code) {
+    var words = [];
+    splitVerses(r, render(r.renderings[lang][code])).forEach(function (part) {
+      part[1].split(/\s+/).forEach(function (w) { if (w) words.push(w); });
+    });
+    return words;
+  }
+  function levelKept(a, b) {
+    // a's words in a longest common subsequence with b.
+    var key = function (w) { return w.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ""); };
+    var A = a.map(key), B = b.map(key), n = A.length, m = B.length;
+    var dp = [];
+    for (var i = 0; i <= n; i++) { dp.push(new Array(m + 1).fill(0)); }
+    for (i = n - 1; i >= 0; i--) {
+      for (var j = m - 1; j >= 0; j--) {
+        dp[i][j] = A[i] === B[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+      }
+    }
+    var out = new Array(n).fill(false);
+    i = 0; j = 0;
+    while (i < n && j < m) {
+      if (A[i] === B[j]) { out[i] = true; i++; j++; }
+      else if (dp[i + 1][j] >= dp[i][j + 1]) i++;
+      else j++;
+    }
+    return out;
+  }
+  function levelChanges(r, lang) {
+    var w = { L: levelWords(r, lang, "L"), B: levelWords(r, lang, "B"), R: levelWords(r, lang, "R") };
+    var out = {};
+    Object.keys(w).forEach(function (code) {
+      var others = Object.keys(w).filter(function (c) { return c !== code; });
+      var keeps = others.map(function (c) { return levelKept(w[code], w[c]); });
+      out[code] = w[code].map(function (_, i) { return keeps.some(function (k) { return !k[i]; }); });
+    });
+    return out;
+  }
+
+  // A famous older English wording the text does not use (DATA.familiar,
+  // English pages only): a note in the panel leading to the decision that
+  // says why.
+  function familiarFor(r) {
+    var known = DATA.familiar || {};
+    var vid = r.refs.filter(function (v) { return known[v]; })[0];
+    return vid ? known[vid] : null;
+  }
+  function familiarNote(known) {
+    var box = el("div", "familiar-note");
+    var q = el("p");
+    var parts = t("familiar").split("{phrase}");
+    q.appendChild(document.createTextNode(parts[0]));
+    q.appendChild(el("q", null, known[0]));
+    q.appendChild(document.createTextNode(parts[1] || ""));
+    box.appendChild(q);
+    var why = el("button", "link-button", t("familiar_why"));
+    why.type = "button";
+    why.addEventListener("click", function () {
+      var card = panelEl.querySelector('.card[data-decision="' + known[2] + '"]');
+      if (card) { card.focus({ preventScroll: true }); card.scrollIntoView({ block: "start", behavior: scrollMotion() }); }
+    });
+    box.appendChild(why);
+    return box;
+  }
+
   function drawPanel() {
     var panel = panelEl;
     panel.textContent = "";
@@ -2360,6 +2436,8 @@
     panel.appendChild(citeBox(currentVerse));
     if (MEM) panel.appendChild(memoBox());
     panel.appendChild(moreBox(currentVerse));
+    var known = familiarFor(current);
+    if (known) panel.appendChild(familiarNote(known));
     var mine = myNoteBox(currentVerse);
     if (mine) panel.appendChild(mine);
     var passages = passageNotesBox(currentVerse);
@@ -2459,6 +2537,8 @@
     var lang = textLang(current);
     var levels = el("div", "levels");
     if (lang !== settings.lang) levels.lang = lang;
+    var diffOn = levelDiffOn();
+    var changed = diffOn ? levelChanges(current, lang) : null;
     ["L", "B", "R"].forEach(function (code) {
       var on = code === settings.level;
       var b = el("button", "lvl-row" + (on ? " on" : ""));
@@ -2468,15 +2548,33 @@
       if (on) name.appendChild(el("span", "badge", t("reading")));
       b.appendChild(name);
       var text = el("span", "lvl-text");
+      var at = 0;
       splitVerses(current, render(current.renderings[lang][code])).forEach(function (part, i) {
         if (i > 0) text.appendChild(el("sup", null, " " + part[0] + " "));
-        text.appendChild(document.createTextNode(part[1]));
+        if (!changed) { text.appendChild(document.createTextNode(part[1])); return; }
+        // Each word that the other levels say differently, marked.
+        part[1].split(/(\s+)/).forEach(function (bit) {
+          if (!bit) return;
+          if (/^\s+$/.test(bit)) { text.appendChild(document.createTextNode(bit)); return; }
+          if (changed[code][at++]) text.appendChild(el("mark", "lvl-diff", bit));
+          else text.appendChild(document.createTextNode(bit));
+        });
       });
       b.appendChild(text);
       b.addEventListener("click", function () { if (!on) setSetting("level", code); });
       levels.appendChild(b);
     });
-    panel.appendChild(el("p", "hint", t("levels_hint")));
+    var hintRow = el("p", "hint lvl-hint", t("levels_hint") + " ");
+    var diff = el("button", "lvl-diff-toggle", t("lvl_diff"));
+    diff.type = "button";
+    diff.setAttribute("aria-pressed", diffOn ? "true" : "false");
+    diff.addEventListener("click", function () {
+      try { localStorage.setItem("owb.lvldiff", diffOn ? "0" : "1"); } catch (e) { /* this view only */ }
+      levelDiffMemo = !diffOn;
+      drawPanelKeep();
+    });
+    hintRow.appendChild(diff);
+    panel.appendChild(hintRow);
     panel.appendChild(levels);
     drawWordCards(panel);
 
@@ -4881,6 +4979,60 @@
     var chosen = voiceFor(DATA.lang);
     if (chosen) voiceSel.value = chosen.voiceURI;
     voiceSel.hidden = all.length < 2;
+  }
+
+  // Three levels side by side: the whole chapter, sentence by sentence,
+  // Literal, Balanced and Readable in columns (one under another on a
+  // phone), in a dialog over the reader.
+  var levelsBtn = document.getElementById("levels-open");
+  if (levelsBtn) {
+    levelsBtn.hidden = false;
+    levelsBtn.addEventListener("click", function () {
+      var old = document.getElementById("levels-table");
+      if (old) old.remove();
+      var dialog = el("dialog", "levels-table");
+      dialog.id = "levels-table";
+      dialog.setAttribute("aria-labelledby", "levels-table-h");
+      var head = el("div", "levels-table-head");
+      var h = el("h2", null, t("levels_table_title").replace("{title}", DATA.title));
+      h.id = "levels-table-h";
+      head.appendChild(h);
+      var close = el("button", "lt-close", "\u00d7");
+      close.type = "button";
+      close.setAttribute("aria-label", t("close"));
+      close.addEventListener("click", function () { dialog.close(); });
+      head.appendChild(close);
+      dialog.appendChild(head);
+      var table = el("table");
+      var thead = el("thead");
+      var row = el("tr");
+      row.appendChild(el("th", "lt-v", ""));
+      ["L", "B", "R"].forEach(function (code) { row.appendChild(el("th", null, t(code))); });
+      thead.appendChild(row);
+      table.appendChild(thead);
+      var body = el("tbody");
+      DATA.records.forEach(function (r) {
+        var lang = textLang(r);
+        var tr = el("tr");
+        if (lang !== settings.lang) tr.lang = lang;
+        tr.appendChild(el("th", "lt-v", verseRange(r)));
+        ["L", "B", "R"].forEach(function (code) {
+          var td = el("td");
+          td.setAttribute("data-level", t(code));
+          splitVerses(r, render(r.renderings[lang][code])).forEach(function (part, i) {
+            if (i > 0) td.appendChild(el("sup", null, " " + part[0] + " "));
+            td.appendChild(document.createTextNode(part[1]));
+          });
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+      table.appendChild(body);
+      dialog.appendChild(table);
+      document.body.appendChild(dialog);
+      dialog.addEventListener("close", function () { dialog.remove(); levelsBtn.focus(); });
+      dialog.showModal();
+    });
   }
 
   var startBtn = document.getElementById("listen-start");

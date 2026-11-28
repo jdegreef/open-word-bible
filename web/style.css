@@ -3223,6 +3223,7 @@ html[dir="rtl"] .term-book:not([open]) summary::before { transform: translateY(-
     padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -10px 30px rgb(0 0 0 / .25);
   }
   .xr-pop .xr-close { position: sticky; top: 0; float: inline-end; margin: -6px -4px 0 8px; }
+}
 
 /* The chapter picker (web/reader.js): a button beside the title opens the
    book's chapters as a grid under it, instead of rows of pills above. */
@@ -3339,3 +3340,38 @@ html[dir="rtl"] .term-book:not([open]) summary::before { transform: translateY(-
 .toast:empty { display: none; }
 @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
 @media print { .toast { display: none; } }
+
+/* The levels (reader.js): words that change between them marked in the
+   panel, the chapter at three levels in a dialog, and a note where the
+   text leaves a famous older wording. */
+.lvl-diff { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 1px; }
+.lvl-diff-toggle { display: inline-block; margin-top: 4px; padding: 2px 10px; border: 1px solid var(--line-strong); border-radius: 999px;
+  background: var(--surface); color: var(--text); font: inherit; font-size: 12.5px; cursor: pointer; }
+.lvl-diff-toggle[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.levels-table { width: min(1200px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 1px solid var(--line);
+  border-radius: var(--radius-sm); background: var(--bg); color: var(--text); box-shadow: var(--shadow-pop); }
+.levels-table::backdrop { background: rgb(0 0 0 / .45); }
+.levels-table-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 18px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.levels-table-head h2 { margin: 0; font-size: 20px; }
+.lt-close { flex: none; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface);
+  color: var(--text); font-size: 20px; line-height: 1; cursor: pointer; }
+.lt-close:hover { border-color: var(--accent); color: var(--accent); }
+.levels-table table { width: 100%; border-collapse: collapse; font-family: var(--read-font, var(--serif)); font-size: 16.5px; line-height: 1.5; }
+.levels-table th, .levels-table td { padding: 10px 14px; vertical-align: top; text-align: start; border-bottom: 1px solid var(--line); }
+.levels-table thead th { position: sticky; top: 57px; background: var(--surface-2); font-family: var(--sans); font-size: 12.5px;
+  text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.levels-table .lt-v { width: 4.5em; color: var(--muted); font-family: var(--sans); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.levels-table td sup { color: var(--muted); font-family: var(--sans); font-size: 11px; }
+@media (max-width: 760px) {
+  .levels-table thead { display: none; }
+  .levels-table tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .levels-table th, .levels-table td { display: block; border: 0; padding: 4px 14px; }
+  .levels-table td::before { content: attr(data-level); display: block; font-family: var(--sans); font-size: 11.5px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+}
+.familiar-note { margin: 12px 0; padding: 10px 14px; border-inline-start: 3px solid var(--gold); background: var(--warn-bg); border-radius: 0 6px 6px 0; }
+.familiar-note p { margin: 0 0 4px; }
+.familiar-note .link-button { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.verse.familiar sup:first-child::after, .verse.familiar .line:first-child > sup:first-child::after { content: "\2022"; color: var(--gold); margin-inline-start: 1px; }
+@media print { .chap-levels { display: none !important; } }
