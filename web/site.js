@@ -1372,3 +1372,111 @@ window.OWBRenumber = (function () {
   var to = lang + "/" + book + "/" + (m[2] ? m[2] + "/" : "") + (m[3] ? "#v" + m[3] : "");
   if (to !== location.pathname + location.hash) location.replace(to);
 })();
+
+// An article's verse references (build_site link_article_refs): hovering
+// one, or tapping it on a touch screen, shows the verse in a popover at the
+// reader's level, from the page's own data (#owb-verses), with a link to
+// the verse in its chapter. A second tap, or a click with a mouse, follows
+// the link as usual.
+(function () {
+  var data = document.getElementById("owb-verses");
+  if (!data) return;
+  var verses, read;
+  try { var d = JSON.parse(data.textContent); verses = d.verses; read = d.read; } catch (e) { return; }
+  var level = "B";
+  try { level = (JSON.parse(localStorage.getItem("owb.settings") || "{}").level) || "B"; } catch (e) { /* default */ }
+  if (!/^[LBR]$/.test(level)) level = "B";
+  var pop = document.createElement("div"), open = null, hideTimer = 0;
+  pop.className = "vref-pop";
+  pop.setAttribute("role", "tooltip");
+  pop.id = "vref-pop";
+  pop.hidden = true;
+  document.body.appendChild(pop);
+  function lines(a) {
+    var m = /^(.+)\.(\d+)\.(\d+)$/.exec(a.dataset.v), out = [];
+    if (!m) return out;
+    for (var i = 0; i < Number(a.dataset.n || 1); i++) {
+      var v = verses[m[1] + "." + m[2] + "." + (Number(m[3]) + i)];
+      if (v) out.push([Number(m[3]) + i, v[level] || v.B || v.R || v.L]);
+    }
+    return out;
+  }
+  function show(a) {
+    var found = lines(a);
+    if (!found.length) return false;
+    clearTimeout(hideTimer);
+    pop.textContent = "";
+    var p = document.createElement("p");
+    p.className = "vref-text";
+    found.forEach(function (f, i) {
+      if (found.length > 1) {
+        var sup = document.createElement("sup");
+        sup.textContent = f[0];
+        p.appendChild(sup);
+      }
+      p.appendChild(document.createTextNode(f[1] + (i < found.length - 1 ? " " : "")));
+    });
+    var more = document.createElement("a");
+    more.href = a.href;
+    more.className = "vref-more";
+    more.textContent = read + " →";
+    pop.appendChild(document.createElement("strong")).textContent = a.textContent;
+    pop.appendChild(p);
+    pop.appendChild(more);
+    pop.hidden = false;
+    var r = a.getBoundingClientRect(), w = Math.min(360, document.documentElement.clientWidth - 24);
+    pop.style.width = w + "px";
+    var left = Math.max(12, Math.min(r.left + window.scrollX, window.scrollX + document.documentElement.clientWidth - w - 12));
+    pop.style.left = left + "px";
+    var below = r.bottom + window.scrollY + 8, h = pop.offsetHeight;
+    pop.style.top = (r.bottom + h + 16 > window.innerHeight && r.top > h + 16 ? r.top + window.scrollY - h - 8 : below) + "px";
+    a.setAttribute("aria-describedby", "vref-pop");
+    open = a;
+    return true;
+  }
+  function hide() {
+    pop.hidden = true;
+    if (open) open.removeAttribute("aria-describedby");
+    open = null;
+  }
+  function later() { clearTimeout(hideTimer); hideTimer = setTimeout(hide, 250); }
+  var refs = document.querySelectorAll("a.vref");
+  var pointer = "mouse";
+  refs.forEach(function (a) {
+    a.addEventListener("pointerdown", function (e) { pointer = e.pointerType; });
+    a.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") show(a); });
+    a.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") later(); });
+    a.addEventListener("focus", function () { if (pointer !== "touch") show(a); });
+    a.addEventListener("blur", later);
+    a.addEventListener("click", function (e) {
+      // On a touch screen the first tap shows the verse; the next follows the link.
+      if (pointer !== "mouse" && open !== a && show(a)) e.preventDefault();
+      pointer = "mouse";
+    });
+  });
+  pop.addEventListener("mouseenter", function () { clearTimeout(hideTimer); });
+  pop.addEventListener("mouseleave", later);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && open) { var a = open; hide(); a.focus(); } });
+  document.addEventListener("click", function (e) {
+    if (open && !pop.contains(e.target) && e.target !== open) hide();
+  });
+})();
+
+// The home page's small example (hero_demo in scripts/build_site.py): a
+// switch between its three levels, starting at the reader's own level.
+(function () {
+  "use strict";
+  var box = document.querySelector(".hero-demo");
+  if (!box) return;
+  var sw = box.querySelector(".hd-switch");
+  var buttons = Array.prototype.slice.call(sw.querySelectorAll("button"));
+  function set(v) {
+    box.setAttribute("data-lvl", v);
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-lvl") === v ? "true" : "false"); });
+  }
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem("owb.settings") || "{}") || {}; } catch (e) { /* defaults */ }
+  buttons.forEach(function (b) { b.addEventListener("click", function () { set(b.getAttribute("data-lvl")); }); });
+  sw.hidden = false;
+  set(/^[LBR]$/.test(saved.level) ? saved.level : "B");
+})();
