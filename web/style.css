@@ -3223,6 +3223,7 @@ html[dir="rtl"] .term-book:not([open]) summary::before { transform: translateY(-
     padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -10px 30px rgb(0 0 0 / .25);
   }
   .xr-pop .xr-close { position: sticky; top: 0; float: inline-end; margin: -6px -4px 0 8px; }
+}
 
 /* The chapter picker (web/reader.js): a button beside the title opens the
    book's chapters as a grid under it, instead of rows of pills above. */
@@ -3339,3 +3340,13 @@ html[dir="rtl"] .term-book:not([open]) summary::before { transform: translateY(-
 .toast:empty { display: none; }
 @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
 @media print { .toast { display: none; } }
+
+/* A verse reference in an article (site.js) and its popover. */
+a.vref { text-decoration-style: dotted; text-underline-offset: 3px; }
+.vref-pop { position: absolute; z-index: 60; box-sizing: border-box; padding: 12px 14px; background: var(--surface);
+  border: 1px solid var(--line-strong); border-radius: var(--radius-sm); box-shadow: var(--shadow-pop);
+  font-family: var(--sans); font-size: 13px; color: var(--text); }
+.vref-pop strong { display: block; color: var(--muted); font-weight: 600; }
+.vref-pop .vref-text { font-family: var(--read-font); font-size: 16px; line-height: 1.55; margin: 4px 0 8px; }
+.vref-pop .vref-text sup { font-family: var(--sans); font-size: 11px; color: var(--accent); font-weight: 700; margin-inline: 1px 2px; }
+.vref-pop .vref-more { color: var(--accent); font-weight: 600; text-decoration: none; }
