@@ -6128,7 +6128,10 @@ def number(n, lang):
 # would be 54 MB). The files are named for what they hold, not the deploy,
 # so a link to one keeps working; the service worker leaves them alone.
 DOWNLOADS_DIR = "downloads"
-DOWNLOAD_FORMATS = ("usfm", "json")
+# OSIS is the format CrossWire's osis2mod makes SWORD modules from (the
+# modules many free Bible apps read); EPUB is for e-readers and phones, a
+# file to open as it is rather than a zip.
+DOWNLOAD_FORMATS = ("usfm", "json", "osis", "epub")
 # Where the downloads are published instead, when set: the GitHub release
 # .github/workflows/downloads.yml uploads them to, with downloads.json
 # (scripts/build_downloads.py) listing them. Making the 96 zips (131 MB)
@@ -6154,8 +6157,10 @@ def build_commit():
 
 def download_readme(m, fmt):
     missing = m["missing"]["count"]
-    what = ("one USFM file per book, numbered in canonical order" if fmt == "usfm"
-            else f"{m['edition']}.json: the books, chapters and verses as JSON")
+    what = {"usfm": "one USFM file per book, numbered in canonical order",
+            "json": f"{m['edition']}.json: the books, chapters and verses as JSON",
+            "osis": f"{m['edition']}.osis.xml: the whole text as one OSIS 2.1 document, from which\n"
+                    "CrossWire's osis2mod makes a SWORD module (versification KJV)"}[fmt]
     return f"""{m["title"]}, {m["language_name"]}, {m["level_name"]}
 {"=" * 40}
 
@@ -6210,19 +6215,23 @@ def downloads():
                 name, _, data, m = export.build(records, lang, level, fmt, expected=expected, paragraphs=paragraphs,
                                                 words_of_jesus=words_of_jesus.marked(),
                                                 generated_at=date, commit=commit)
+                if fmt == "epub":
+                    out[lang, level, fmt] = (name, data, m)   # an e-book is opened as it is; its first page has the licence
+                    continue
                 buf = io.BytesIO()
                 if fmt == "usfm":
                     buf.write(data)   # manifest.json and the books, to which the README and licence are added
                     mode = "a"
                 else:
-                    mode, name = "w", name.replace(".json", "-json.zip")
+                    mode, name = "w", (name.replace(".json", "-json.zip") if fmt == "json"
+                                       else name.replace(".osis.xml", "-osis.zip"))
                 with zipfile.ZipFile(buf, mode, zipfile.ZIP_DEFLATED) as z:
                     def put(path, text):
                         info = zipfile.ZipInfo(path, export.ZIP_DATE)
                         info.compress_type = zipfile.ZIP_DEFLATED
                         z.writestr(info, text.encode())
-                    if fmt == "json":
-                        put(f"{m['edition']}.json", data.decode())
+                    if fmt in ("json", "osis"):
+                        put(f"{m['edition']}.{'json' if fmt == 'json' else 'osis.xml'}", data.decode())
                         put("manifest.json", json.dumps(m, ensure_ascii=False, indent=1) + "\n")
                     put("README.txt", download_readme(m, fmt))
                     put("LICENSE", licence)
@@ -6283,12 +6292,18 @@ def download_page(lang="en"):
     levels = catalog(lang)["levels"]
     files, _ = download_listing()
     langs = sorted({code for code, _, _ in files}, key=lambda code: code != lang)
+    # The formats the listing has: a release made before a format was added lacks it.
+    formats = [fmt for fmt in DOWNLOAD_FORMATS if any(f == fmt for _, _, f in files)]
+    heads = "".join(f'<th scope="col">{d[fmt]}</th>' for fmt in formats)
     sections = []
     for code in langs:
         rows = []
         for level in export.LEVELS:
             cells = []
-            for fmt in DOWNLOAD_FORMATS:
+            for fmt in formats:
+                if (code, level, fmt) not in files:
+                    cells.append("<td></td>")
+                    continue
                 name, size, href, _ = files[code, level, fmt]
                 cells.append(f'<td><a href="{href}" download>{d[fmt]}</a> '
                              f'<span class="fine">{file_size(size, lang)}</span></td>')
@@ -6298,8 +6313,8 @@ def download_page(lang="en"):
         sections.append(f'<h2 id="dl-{code}"><span lang="{code}">{owb_languages.native(code)}</span></h2>\n'
                         f'<p>{counts}</p>\n'
                         f'<table class="status-table" aria-labelledby="dl-{code}"><thead><tr>'
-                        f'<th scope="col">{d["level"]}</th><th scope="col">{d["usfm"]}</th>'
-                        f'<th scope="col">{d["json"]}</th></tr></thead><tbody>{"".join(rows)}</tbody></table>')
+                        f'<th scope="col">{d["level"]}</th>{heads}'
+                        f'</tr></thead><tbody>{"".join(rows)}</tbody></table>')
     m = next(iter(files.values()))[3]
     built = d["built"].format(date=m["generated_at"][:10]) if m["generated_at"] else ""
     body = f"""
@@ -6311,6 +6326,7 @@ def download_page(lang="en"):
 <ul>
 <li>{d["usfm_note"]}</li>
 <li>{d["json_note"]}</li>
+{"".join(f"<li>{d[fmt + '_note']}</li>" for fmt in formats if fmt in ("osis", "epub"))}
 <li>{d["settings_note"]}</li>
 </ul>
 <p>{d["licence"]}</p>
