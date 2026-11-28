@@ -86,14 +86,22 @@ class LanguagesTest(unittest.TestCase):
         books' pages and the verse pages, which a language has only once
         they are translated, and the admin and the people, places and
         glossary pages and the dictionary words' own pages and lists, which
-        are in English only."""
+        are in English only, as is any other page whose hreflang links name
+        English alone (page(translated=("en",)): the brand kit, the review
+        board)."""
         langs = set(OTHERS)
         books = {p.stem.lower() for p in build_site.INTROS.glob("*.md")}
         rels = (p.relative_to(self.out) for p in self.out.rglob("index.html"))
         return [rel for rel in rels if rel.parts[0] not in langs and rel.parts[0] not in ("admin", "names", "glossary")
                 and (rel.parts[0] not in ("articles", "plans", "topics") or len(rel.parts) == 2)
                 and not (rel.parts[0] == "word" and len(rel.parts) > 2)
-                and not (rel.parts[0] in books and len(rel.parts) in (2, 4))]
+                and not (rel.parts[0] in books and len(rel.parts) in (2, 4))
+                and (rel.parts[0] in books or not self.english_only(rel))]
+
+    def english_only(self, rel):
+        text = self.read(rel)
+        alternate = '<link rel="alternate" hreflang="{}"'
+        return alternate.format("en") in text and not any(alternate.format(code) in text for code in OTHERS)
 
     def test_every_page_is_built_in_every_language(self):
         pages = self.english_pages()
