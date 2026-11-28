@@ -3101,7 +3101,7 @@ body.plain .chap-edition { display: inline-flex; }
 .memo-anchor-w:lang(hbo), .memo-anchor-w:lang(arc) { font-family: var(--hebrew); }
 .memo-anchor-g { font-family: var(--sans); font-size: 12px; color: var(--muted); }
 .memo-phone { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-.memo-qr { width: 148px; height: 148px; flex: none; border-radius: 8px; }
+.memo-qr { width: 148px; height: 148px; flex: none; border-radius: var(--radius-sm); background: var(--surface); }
 .memo-qr-bg { fill: #fff; }
 .memo-qr-fg { fill: #16130f; }
 .memo-phone-side { flex: 1 1 200px; min-width: 0; display: grid; gap: 8px; }
@@ -3347,3 +3347,20 @@ html[dir="rtl"] .term-book:not([open]) summary::before { transform: translateY(-
 .check-questions .hint { margin: 0; }
 .check-q { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; font-size: 14px; }
 .check-label { flex: 1 1 200px; }
+
+/* The review board (/review/): books in one layer, each with its state and an offer button. */
+.review-board .rb-pick select { font: inherit; padding: .3em .5em; max-width: 100%; }
+.review-board .rb-books { list-style: none; padding: 0; margin: .5em 0 1.5em; display: grid; gap: .25em 1em;
+  grid-template-columns: repeat(auto-fill, minmax(15em, 1fr)); }
+.review-board .rb-books li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1em .5em; padding: .45em 0;
+  border-bottom: 1px solid var(--line); font-family: var(--sans); font-size: .95em; }
+.review-board .rb-name { font-weight: 600; }
+.review-board .rb-ch, .review-board .rb-state { color: var(--muted); font-size: .85em; }
+.review-board .rb-state { flex: 1 0 100%; }
+.review-board li.rb-taken .rb-state, .review-board li.rb-done .rb-state { color: var(--accent); }
+.review-board .rb-adopt { font-size: .85em; }
+.review-board .rb-offer { margin: 0 0 1.5em; padding: 1em; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); }
+.review-board .rb-offer h2 { margin-top: 0; font-size: 1.1em; }
+.review-board .rb-actions { display: flex; gap: .6em; align-items: center; }
+.review-board .rb-actions .copy-link { margin-inline-start: 0; font-size: 14px; padding: 5px 14px; }
+.review-board .rb-offer textarea { width: 100%; box-sizing: border-box; font: inherit; margin-top: .4em; }

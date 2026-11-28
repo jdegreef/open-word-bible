@@ -1,7 +1,9 @@
 """A reader's suggestions and questions about a verse.
 
 POST /api/messages  {kind, verse, lang, level, text}   send one (signed in); kind is
-                    suggestion, question or check (a sentence checked against the original)
+                    suggestion, question, check (a sentence checked against the original)
+                    or offer (to review a book: verse its first verse, lang the
+                    layer, grc, hbo or a reading language; feedback/board.py)
 GET  /api/messages                                      your own, with replies
 
 Editors answer them in the admin (staff/inbox.py).
@@ -49,8 +51,12 @@ def messages(request):
     data = request.data if isinstance(request.data, dict) else {}
     kind = data.get("kind")
     if kind not in ReaderMessage.Kind.values:
-        raise ValidationError({"kind": "suggestion, question or check", "code": "invalid_kind"})
+        raise ValidationError({"kind": "suggestion, question, check or offer", "code": "invalid_kind"})
     lang = data.get("lang") if data.get("lang") in languages.CODES else "en"
+    if kind == ReaderMessage.Kind.OFFER:
+        if data.get("lang") not in (*languages.ORIGINAL, *languages.CODES):
+            raise ValidationError({"lang": "Not a review layer.", "code": "invalid_layer"})
+        lang = data["lang"]
     level = data.get("level") if data.get("level") in ("L", "B", "R") else ""
     text = str(data.get("text", "") or "").strip()
     if not text:

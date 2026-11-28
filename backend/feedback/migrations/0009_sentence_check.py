@@ -12,7 +12,7 @@ class Migration(migrations.Migration):
             model_name="readermessage",
             name="kind",
             field=models.CharField(
-                choices=[("suggestion", "Suggestion"), ("question", "Question"), ("check", "Sentence check")],
+                choices=[("suggestion", "Suggestion"), ("question", "Question"), ("check", "Sentence check"), ("offer", "Offer to review")],
                 max_length=10,
             ),
         ),
