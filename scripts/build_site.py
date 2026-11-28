@@ -1721,6 +1721,29 @@ def chapter_summary(book, chapter, records, lang):
     return f'<p class="chapter-summary"{lang_attr(shown, lang)}>{html.escape(summary[shown])}</p>'
 
 
+# The parts of the Bible, each with its own tint and emblem (web/style.css,
+# [data-part]): on book tiles, book pages, chapter pages, passage cards and
+# plan cards. Acts and Revelation are named by their book.
+PARTS = (("law", "GEN", "DEU"), ("history", "JOS", "EST"), ("wisdom", "JOB", "SNG"),
+         ("prophets", "ISA", "MAL"), ("gospels", "MAT", "JHN"), ("acts", "ACT", "ACT"),
+         ("letters", "ROM", "JUD"), ("revelation", "REV", "REV"))
+PART_OF = {code: key for key, first, last in PARTS
+           for code in refs.BOOK_CODES[refs.BOOK_CODES.index(first):refs.BOOK_CODES.index(last) + 1]}
+
+
+def part_attr(book):
+    """ data-part="..." for a book, which sets its part's tint."""
+    return f' data-part="{PART_OF[book]}"'
+
+
+def part_name(book, lang):
+    """The name of a book's part in lang: Acts and Revelation are their own."""
+    key = PART_OF[book]
+    if key in ("acts", "revelation"):
+        return BOOK_NAMES["ACT" if key == "acts" else "REV"][lang]
+    return catalog(lang)["book_page"]["part_" + key]
+
+
 def chapter_book_link(book, lang):
     """Under a chapter's summary: a link to its book's introduction, where
     the book has one in lang."""
@@ -2637,7 +2660,7 @@ def chapter_page(book, chapter, lang="en"):
 <p class="hint"><span id="hint-presets"></span> <span id="hint-level"></span> <span id="hint-gender"></span> {title_hint} <span id="hint-deity_pronoun"></span> <span id="hint-units"></span> <span id="hint-plural_you"></span> <span id="hint-god_term"></span> <span id="hint-headings"></span> <span id="hint-crossrefs"></span> <span id="hint-red_letter"></span> <span id="hint-view"></span> <span id="hint-verse_numbers"></span></p>
 </div>
 <div class="reader">
-  <article class="passage">
+  <article class="passage"{part_attr(book)}>
     {chapter_strip(book, chapter, lang)}
     <h1 id="title">{html.escape(title)}</h1>
     {chapter_summary(book, chapter, records, lang)}
@@ -2829,10 +2852,10 @@ def book_page(book, lang="en"):
             f'{html.escape(ui["articles"].replace("{book}", name))}</h2>'
             f'<ul class="a-grid">{article_list(articles, lang)}</ul></section>' if articles else "")
     body = f"""
-<div class="book-layout">
+<div class="book-layout"{part_attr(book)}>
 <article class="article book-intro">
 <header class="article-head">
-<p class="eyebrow"><a href="{url(lang, "/read/")}">{t(lang, "read.title")}</a></p>
+<p class="eyebrow"><a href="{url(lang, "/read/")}">{t(lang, "read.title")}</a> · <span class="part-tag">{html.escape(part_name(book, lang))}</span></p>
 <h1>{html.escape(name)}</h1>
 <p class="dek">{display(intro["summary"])}</p>
 <p class="notice">{ui["draft"]}</p>
@@ -5020,7 +5043,7 @@ def passage_card(book, chapter, lang="en"):
     q = owb_languages.READING[lang]["quotes"]
     if q.startswith("&ldquo;"):
         quote = inner_quotes(quote)
-    return (f'<li><a class="a-card p-card" href="{url(lang, chapter_url(book, chapter))}">'
+    return (f'<li{part_attr(book)}><a class="a-card p-card" href="{url(lang, chapter_url(book, chapter))}">'
             f'<span class="a-section">{BOOK_NAMES[book][lang]} &middot; {languages_label(every)}</span>'
             f'<span class="a-title">{display(chapter_name(records, book, chapter, lang))}</span>'
             f'<span class="p-opening"{lang_attr(text_lang(r0, lang), lang)}>{q.format(display(quote))}</span>'
@@ -5079,7 +5102,7 @@ def read_page(lang="en"):
                      if lang in book_languages(book) else "")
         testament = "old_testament" if book in refs.OT_CODES else "new_testament"
         tiles[testament].append(
-            f'<li class="book-item"><details id="{book.lower()}">'
+            f'<li class="book-item"{part_attr(book)}><details id="{book.lower()}">'
             f'<summary class="book-tile"><span class="book-tile-name">{name}</span>'
             f'<span class="book-progress{" done" if done == total else ""}">{progress}</span>'
             f'{meter(done, total)}</summary>'
@@ -5254,7 +5277,7 @@ def plan_bar(book, chapter, lang="en"):
 
 
 def plan_card(plan, lang="en"):
-    return (f'<li><a class="a-card plan-card" href="{url(lang, plan_url(plan))}" data-plan-card="{plan.id}">'
+    return (f'<li{part_attr(plan.days[0][0][0])}><a class="a-card plan-card" href="{url(lang, plan_url(plan))}" data-plan-card="{plan.id}">'
             f'<span class="a-section">{plan_books(plan, lang)}</span>'
             f'<span class="a-title">{html.escape(plan.name[lang])}</span>'
             f'<span class="a-meta">{icon(ICONS["calendar"], 15)}{plan_length(plan, lang)}'
@@ -5630,6 +5653,48 @@ def example_panel(example, lang, n):
 </div>"""
 
 
+def hero_demo(lang="en"):
+    """The home page's first worked example in small, beside the headline:
+    the source sentence, its three levels (a switch, web/site.js; all three
+    without JavaScript) and the decision it turns on, linking down to the
+    full example."""
+    book, chapter, record_id, decision_id = example = examples(lang)[0]
+    records, words = load_chapter(book, chapter)
+    record = next(r for r in records if r["id"] == record_id)
+    decision = next(d for d in record["decisions"] if d["id"] == decision_id)
+    said = example_translation(example, lang, words) or decision
+    en = "" if said is not decision else lang_attr("en", lang)
+    source = record["source"]["language"]
+    hebrew = source in ("hbo", "arc")
+    rtl = ' dir="rtl"' if hebrew else ""
+    tokens = [w for vid in record["refs"] for w in words[vid] if w["id"] in record["source"]["tokens"]]
+    original = ""
+    for i, w in enumerate(tokens):
+        after = w["after"].rstrip()
+        # As example_panel spaces it: a Hebrew word's morphemes, and words
+        # joined by a maqaf, run on.
+        if i + 1 < len(tokens) and not (hebrew and (tokens[i + 1]["position"] == w["position"]
+                                                     or after.endswith("\u05be"))):
+            after += " "
+        original += w["text"] + after
+    ref = refs.parse(record_id.rsplit(".", 1)[0])
+    shown = text_lang(record, lang)
+    names = catalog(lang)["levels"]
+    switch = "".join(f'<button type="button" data-lvl="{code}" aria-pressed="{"true" if code == "B" else "false"}">{name}</button>'
+                     for code, name in names.items())
+    levels = "".join(f'<p class="hd-lvl" data-lvl="{code}"><span class="lvl-tag">{name}</span>'
+                     f'<span{lang_attr(shown, lang)}>{example_rendering(record["renderings"][shown][code])}</span></p>'
+                     for code, name in names.items())
+    return (f'<aside class="hero-demo" aria-label="{t(lang, "home.example_heading")}">'
+            f'<p class="hd-ref">{chapter_book(book, lang)} {ref.chapter}:{ref.verse}</p>'
+            f'<p class="{"hebrew" if hebrew else "greek"}" lang="{source}"{rtl}>{html.escape(original)}</p>'
+            f'<span class="seg hd-switch" role="group" aria-label="{t(lang, "home.example_levels")}" hidden>{switch}</span>'
+            f'{levels}'
+            f'<p class="hd-why"><span class="label">{t(lang, "home.example_decision")}</span> '
+            f'<span{en}>&ldquo;{html.escape(plain(said["choice"]))}&rdquo;</span></p>'
+            f'<p class="hd-more"><a href="#example-h">{t(lang, "home.demo_how")}&nbsp;{forward(lang)}</a></p></aside>')
+
+
 def example_html(lang="en"):
     """The worked examples, a tab each: John 1:1 from the Greek, Psalm 23:1
     from the Hebrew, and John 1:16, a call marked uncertain. Without
@@ -5972,6 +6037,7 @@ def home_page(lang="en"):
 <p class="eyebrow">{t(lang, "home.eyebrow")}</p>
 <h1>{t(lang, "home.heading")}</h1>
 <p class="hero-sub">{t(lang, "home.sub")}</p>
+{hero_demo(lang)}
 {plan_today(lang)}
 {home_memory(lang)}
 <p class="actions">{resume_link(lang)}<a class="button" href="{url(lang, "/read/")}">{icon(ICONS["book"])}{t(lang, "home.start")}</a>
@@ -5983,9 +6049,9 @@ def home_page(lang="en"):
 <li>{icon(ICONS["languages"], 16)}{t(lang, "home.trust_languages", n=len(complete_languages()))}</li>
 </ul>
 </section>
+{example_html(lang)}
 {verse_of_the_day(lang)}
 {home_plans(lang)}
-{example_html(lang)}
 <section class="points-wrap" aria-labelledby="points-h">
 {sec_head("points-h", "info", t(lang, "home.points"))}
 <ul class="points">
@@ -6039,6 +6105,84 @@ def website_ld(lang):
                             "query-input": "required name=search_term_string"}})
 
 
+# The brand kit (/about/brand/, English only): the mark and wordmark as
+# files, the colours, the faces and the credit line, for churches, app
+# makers and press. The files are drawn from MARK_DRAWING, so they match
+# the site's own mark.
+BRAND_LINK = ('<p>Using Open Word Bible in an app, a church handout or an article? '
+              'The <a href="/about/brand/">brand kit</a> has the logo, colours and credit line.</p>')
+BRAND_COLOURS = (("Indigo", "#3f3d9a", "Leads: buttons, links, the mark's tile"),
+                 ("Gold", "#8a6114", "Supports: eyebrows, highlights"),
+                 ("Paper", "#faf6ef", "Page background"),
+                 ("Ink", "#221c15", "Text"),
+                 ("Lamplight indigo", "#9c9af2", "Indigo on dark backgrounds"),
+                 ("Lamplight gold", "#e0b45c", "Gold on dark backgrounds"),
+                 ("Lamplight", "#16130f", "Dark background"))
+BRAND_CREDIT = "Scripture from the Open Word Bible (openwordbible.org), dedicated to the public domain (CC0)."
+
+
+def brand_files():
+    """The brand kit's files, {path: SVG text}: the mark on its tile, the
+    mark in one colour, and the wordmark beside it in light and dark."""
+    svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="{box}" width="{w}" height="{h}">{inner}</svg>'
+    mono = f'<path d="{BOOK_PATH}" fill="{{c}}"/>'
+
+    def wordmark(ink, tile, paper):
+        drawing = (f'<rect width="64" height="64" rx="14" fill="{tile}"/><path d="{BOOK_PATH}" fill="{paper}"/>'
+                   f'{QUOTES.format(fill=tile)}')
+        return svg.format(box="0 0 340 64", w=340, h=64, inner=(
+            f'{drawing}<text x="80" y="43" font-family="Fraunces, Georgia, serif" font-size="30" '
+            f'font-weight="600" fill="{ink}">Open Word Bible</text>'))
+    return {"brand/mark.svg": svg.format(box="0 0 64 64", w=512, h=512, inner=MARK_DRAWING),
+            "brand/mark-black.svg": svg.format(box="8 12 48 40", w=480, h=400, inner=mono.format(c="#000000")),
+            "brand/mark-white.svg": svg.format(box="8 12 48 40", w=480, h=400, inner=mono.format(c="#ffffff")),
+            "brand/wordmark.svg": wordmark("#221c15", "#3f3d9a", "#faf6ef"),
+            "brand/wordmark-dark.svg": wordmark("#ece3d4", "#9c9af2", "#16130f")}
+
+
+def brand_page(lang="en"):
+    files = [("brand/mark.svg", "The mark", "On its indigo tile; the app icon and favicon."),
+             ("brand/wordmark.svg", "Wordmark", "For light backgrounds."),
+             ("brand/wordmark-dark.svg", "Wordmark, dark", "For dark backgrounds."),
+             ("brand/mark-black.svg", "Mark in black", "One colour, for print and engraving."),
+             ("brand/mark-white.svg", "Mark in white", "One colour, on photos and dark colour."),
+             ("icons/icon-512.png", "App icon (PNG, 512 px)", "Where SVG is not accepted."),
+             ("og/site.jpg", "Link preview (1200 × 630)", "The card social apps show for the site.")]
+    tiles = "".join(f'<li class="brand-file{" dark" if "dark" in path or "white" in path else ""}">'
+                    f'<a href="/{path}" download><img src="/{path}" alt="" loading="lazy" width="160" height="80"></a>'
+                    f'<p><strong>{name}</strong><br>{note}<br><a href="/{path}" download>{path.rsplit("/", 1)[1]}</a></p></li>'
+                    for path, name, note in files)
+    colours = "".join(f'<li><span class="swatch" style="--c: {hex_}"></span><strong>{name}</strong> '
+                      f'<code>{hex_}</code><br><span class="fine">{use}</span></li>' for name, hex_, use in BRAND_COLOURS)
+    body = f"""
+<div class="prose brand-kit">
+<p class="kicker">About</p>
+<h1>Brand kit</h1>
+<p class="dek">The logo, colours, faces and credit line, for churches, app makers, publishers and press.</p>
+<h2>Using the name and the text</h2>
+<p>The translation is dedicated to the public domain (CC0): you may copy, print, adapt and sell it without asking.
+A credit is not required, but it helps readers find the reasoning behind each sentence. Please use this line:</p>
+<blockquote class="brand-credit"><p>{BRAND_CREDIT}</p></blockquote>
+<p>Please don't present an edited text as the Open Word Bible itself, or suggest that we endorse your product.
+Every sentence is still an AI-assisted draft until a named reviewer approves it; say so where it matters.</p>
+<h2>Logo files</h2>
+<ul class="brand-files">{tiles}</ul>
+<p class="fine">Keep space around the mark at least a quarter of its width, and don't recolour the tile except to the
+one-colour versions. The wordmark is set in Fraunces; where it isn't installed, the SVG falls back to Georgia.</p>
+<h2>Colours</h2>
+<ul class="brand-colours">{colours}</ul>
+<h2>Faces</h2>
+<p><strong>Fraunces</strong> for headings, <strong>Hanken Grotesk</strong> for the interface and
+<strong>Gentium Book Plus</strong> for Bible text and Greek. All three are free under the SIL Open Font License.</p>
+<h2>Screenshots</h2>
+<p>Any page of the site may be screenshotted and published. For a clean capture, open a chapter, choose
+<em>Reading</em> view in the settings, and use the light or Lamplight colour mode.</p>
+</div>
+"""
+    return page(lang, "Brand kit", body, path="/about/brand/", current="/about/", translated=("en",),
+                description="The Open Word Bible logo, colours, faces and credit line, for churches, app makers and press.")
+
+
 def about_page(lang="en"):
     credits = markdown((ROOT / "CREDITS.md").read_text(encoding="utf-8"))
     # Demote the file's headings one level to sit under the page's h1.
@@ -6059,6 +6203,7 @@ def about_page(lang="en"):
 <p>{t(lang, "about.licences_text")}</p>
 <p>{t(lang, "about.source")} <a href="{GITHUB_URL}">github.com/jdegreef/open-word-bible</a>.</p>
 <p>{t(lang, "about.variants", href=url(lang, "/variants/"))}</p>
+{BRAND_LINK if lang == "en" else ""}
 {credits}
 </div>
 {dataset_ld() if lang == "en" else ""}
@@ -8525,6 +8670,8 @@ def build(out):
         add("/read/", read_page(lang))
         add("/about/", about_page(lang))
         add("/about/beliefs/", beliefs_page(lang))
+        if lang == "en":
+            add("/about/brand/", brand_page(lang))
         add("/download/", download_page(lang))
         add("/about/privacy/", legal_page(lang, "privacy", "/about/privacy/"))
         add("/about/terms-of-use/", legal_page(lang, "terms_of_use", "/about/terms-of-use/"))
@@ -8629,6 +8776,7 @@ def build(out):
     files[indexnow.MANIFEST] = json.dumps(fingerprints, separators=(",", ":"), sort_keys=True)
     files["llms.txt"] = llms_txt()
     files["favicon.svg"] = FAVICON
+    files.update(brand_files())
     files["sprite.svg"] = sprite()[0]
     files["manifest.webmanifest"] = manifest()
     files["sw.js"] = service_worker()
