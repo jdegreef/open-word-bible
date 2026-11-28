@@ -100,7 +100,8 @@ class LanguagesTest(unittest.TestCase):
 
     def english_only(self, rel):
         text = self.read(rel)
-        return 'hreflang="en"' in text and not any(f'hreflang="{code}"' in text for code in OTHERS)
+        alternate = '<link rel="alternate" hreflang="{}"'
+        return alternate.format("en") in text and not any(alternate.format(code) in text for code in OTHERS)
 
     def test_every_page_is_built_in_every_language(self):
         pages = self.english_pages()
