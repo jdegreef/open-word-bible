@@ -3341,6 +3341,73 @@ html[dir="rtl"] .term-book:not([open]) summary::before { transform: translateY(-
 @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
 @media print { .toast { display: none; } }
 
+/* The parts of the Bible (PARTS in scripts/build_site.py): a tint and an
+   emblem each, on book tiles, book pages, chapter pages and cards. Each
+   tint is mixed with the theme's text colour, so it darkens on paper and
+   lightens in the dark themes without a value per theme. */
+[data-part] { --part-hue: var(--accent); --part: color-mix(in oklab, var(--part-hue) 72%, var(--text)); }
+[data-part="law"] { --part-hue: #a5582a; }
+[data-part="history"] { --part-hue: #6f7d2f; }
+[data-part="wisdom"] { --part-hue: #b07d1c; }
+[data-part="prophets"] { --part-hue: #a63a4a; }
+[data-part="gospels"] { --part-hue: #4a47b0; }
+[data-part="acts"] { --part-hue: #26857a; }
+[data-part="letters"] { --part-hue: #4f6d9e; }
+[data-part="revelation"] { --part-hue: #7b4aa0; }
+:root[data-theme="contrast"] [data-part] { --part: var(--text); }
+/* The emblem: a small shape per part, drawn with CSS only. */
+.part-tag::before, [data-part] .chap-book::after {
+  content: ""; display: inline-block; width: 9px; height: 9px; margin-inline-end: 6px; vertical-align: .06em;
+  background: var(--part); border-radius: 1px;
+}
+[data-part] .chap-book::after { margin-inline: 2px 0; }
+[data-part="law"] .part-tag::before, [data-part="law"] .chap-book::after { border-radius: 5px 5px 1px 1px; }
+[data-part="wisdom"] .part-tag::before, [data-part="wisdom"] .chap-book::after { border-radius: 50%; }
+[data-part="prophets"] .part-tag::before, [data-part="prophets"] .chap-book::after { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+[data-part="gospels"] .part-tag::before, [data-part="gospels"] .chap-book::after {
+  clip-path: polygon(38% 0, 62% 0, 62% 30%, 100% 30%, 100% 54%, 62% 54%, 62% 100%, 38% 100%, 38% 54%, 0 54%, 0 30%, 38% 30%); }
+[data-part="acts"] .part-tag::before, [data-part="acts"] .chap-book::after { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+[data-part="letters"] .part-tag::before, [data-part="letters"] .chap-book::after { height: 7px; }
+[data-part="revelation"] .part-tag::before, [data-part="revelation"] .chap-book::after {
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.part-tag { color: var(--part); }
+.book-item[data-part] .book-tile { border-inline-start: 3px solid var(--part); }
+li[data-part] > .a-card { border-top: 3px solid var(--part); }
+.book-layout[data-part] h1 { text-decoration: underline 3px var(--part); text-underline-offset: .22em; text-decoration-skip-ink: none; }
+.passage[data-part] .chapstrip { border-top: 3px solid var(--part); padding-top: 12px; }
+@media print { [data-part] { --part: #000; } }
+
+/* The home page's small worked example under the headline (hero_demo):
+   the first screen shows the reasoning instead of describing it. */
+.hero-demo { margin: 0 auto 30px; max-width: 560px; padding: 16px 18px; text-align: start; background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius-sm); box-shadow: var(--shadow-card); }
+.hero-demo p { margin: 0; }
+.hd-ref { font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); }
+.hero-demo .greek, .hero-demo .hebrew { font-size: 19px; margin: 6px 0 10px; color: var(--muted); }
+.hd-switch { margin-bottom: 8px; }
+.hd-switch button { font-size: 12.5px; padding: 3px 10px; }
+.hd-lvl { display: grid; grid-template-columns: 76px 1fr; gap: 10px; padding: 4px 0; }
+.hd-lvl > span:last-child { font-family: var(--serif); font-size: 18px; line-height: 1.45; }
+.hero-demo[data-lvl] .hd-lvl { display: none; }
+.hero-demo[data-lvl="L"] .hd-lvl[data-lvl="L"], .hero-demo[data-lvl="B"] .hd-lvl[data-lvl="B"],
+.hero-demo[data-lvl="R"] .hd-lvl[data-lvl="R"] { display: block; }
+.hero-demo[data-lvl] .hd-lvl .lvl-tag { display: none; }
+.hd-why { margin-top: 10px !important; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14.5px; }
+.hd-why .label { margin-inline-end: 4px; }
+.hd-more { margin-top: 8px !important; font-size: 14px; font-weight: 600; }
+@media (max-width: 860px) { .hero-demo { margin-bottom: 22px; padding: 14px; } .hd-lvl > span:last-child { font-size: 17px; } }
+
+/* The brand kit (/about/brand/). */
+.brand-files { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.brand-file { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); overflow: hidden; }
+.brand-file > a { display: flex; align-items: center; justify-content: center; height: 120px; background: #faf6ef; }
+.brand-file.dark > a { background: #16130f; }
+.brand-file img { max-width: 80%; max-height: 80px; width: auto; height: auto; }
+.brand-file p { margin: 0; padding: 10px 12px; font-size: 14px; }
+.brand-colours { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.brand-colours li { display: block; }
+.swatch { display: block; height: 52px; border-radius: var(--radius-sm); background: var(--c); border: 1px solid var(--line); margin-bottom: 6px; }
+.brand-credit { font-family: var(--serif); font-size: 18px; }
 /* A verse reference in an article (site.js) and its popover. */
 a.vref { text-decoration-style: dotted; text-underline-offset: 3px; }
 .vref-pop { position: absolute; z-index: 60; box-sizing: border-box; padding: 12px 14px; background: var(--surface);
