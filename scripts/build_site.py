@@ -4704,6 +4704,7 @@ def worker_language(lang):
     c = catalog(lang)
     return {"ui": c["verse_page"], "cui": c["compare.ui"], "levels": c["levels"], "levelPage": c["level_page"],
             "forward": forward(lang), "notTranslated": t(lang, "footer.not_translated"),
+            "quotes": owb_languages.READING[lang]["quotes"],
             "books": {b: chapter_book(b, lang) for b, _ in books()},
             "crumbs": {b: book_crumbs(b, lang) for b, _ in books()},
             "chapters": {f"{b}.{ch}": chapter_name(load_chapter(b, ch)[0], b, ch, lang) for b, ch in chapters()},
