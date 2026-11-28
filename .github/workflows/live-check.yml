@@ -1,0 +1,44 @@
+# Check openwordbible.org after each scheduled deploy (deploy.yml runs at
+# :23 past 01, 07, 13 and 19 UTC; a site build takes about 30 minutes):
+# pages answer, scripts run without errors on a phone and a laptop, and the
+# live build is not far behind the newest green main (scripts/live_check.py).
+# Accessibility findings from axe-core go in the run's summary without
+# failing it. Run it by hand (Actions > Live check > Run workflow) after a
+# manual deploy.
+name: Live check
+
+on:
+  schedule:
+    - cron: "15 2,8,14,20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: live-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check the live site
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts/live_check.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Install Chromium and axe-core
+        run: |
+          pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+          npm install --no-save --prefix "$RUNNER_TEMP/axe" axe-core@4.10.3
+      - name: Check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/live_check.py --browser --axe "$RUNNER_TEMP/axe/node_modules/axe-core/axe.min.js"
