@@ -1214,7 +1214,7 @@
         if (to in counts) counts[to] += 1;
         drawTabs();
       }
-      var kind = select("inbox-kind", [["", "Suggestions and questions"], ["suggestion", "Suggestions"], ["question", "Questions"]], f.kind);
+      var kind = select("inbox-kind", [["", "Suggestions, questions and checks"], ["suggestion", "Suggestions"], ["question", "Questions"], ["check", "Sentence checks"]], f.kind);
       kind.addEventListener("change", function () { f.kind = kind.value; refilter(); });
       kind.setAttribute("aria-label", "Kind");
       // The languages and books with messages in this tab (and the one chosen, even if none are left).
@@ -1309,7 +1309,7 @@
     function draw() {
       card.textContent = "";
       add(card, [
-        h("header", null, pill(m.kind === "question" ? "Question" : "Suggestion", m.kind === "question" ? "info" : ""),
+        h("header", null, pill(m.kind === "question" ? "Question" : m.kind === "check" ? "Sentence check" : "Suggestion", m.kind === "suggestion" ? "" : "info"),
           " ", h("a", { href: m.url, rel: "noopener" }, m.verse_label), " · ", langName(m.language) + (m.level ? ", " + (LEVEL_NAMES[m.level] || m.level) : ""),
           h("span", { class: "admin-sub" }, " from " + (m.from.name ? m.from.name + " <" + m.from.email + ">" : m.from.email) + ", " + when(m.created_at)),
           m.status === "new" ? [" ", pill(m.age_days ? plural(m.age_days, "day") + " waiting" : "today", m.waiting ? "warn" : "")] : null),
@@ -1592,7 +1592,7 @@
           })) : empty("Not signed in on any device.")),
         u.messages.length ? h("section", { class: "admin-block" }, h("h2", null, "Messages"),
           h("ul", null, u.messages.map(function (m) {
-            return h("li", null, (m.kind === "question" ? "Question" : "Suggestion") + " on ", h("a", { href: "#verse/" + m.verse }, verseName(m.verse)),
+            return h("li", null, (m.kind === "question" ? "Question" : m.kind === "check" ? "Sentence check" : "Suggestion") + " on ", h("a", { href: "#verse/" + m.verse }, verseName(m.verse)),
               " · " + m.status + " · " + date(m.created_at));
           }))) : null,
         ME.admin.indexOf("team") >= 0 ? h("p", null, h("a", { href: "#team" }, "Change roles in Team & access")) : null,

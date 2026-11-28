@@ -1,6 +1,7 @@
 """A reader's suggestions and questions about a verse.
 
-POST /api/messages  {kind, verse, lang, level, text}   send one (signed in)
+POST /api/messages  {kind, verse, lang, level, text}   send one (signed in); kind is
+                    suggestion, question or check (a sentence checked against the original)
 GET  /api/messages                                      your own, with replies
 
 Editors answer them in the admin (staff/inbox.py).
@@ -48,7 +49,7 @@ def messages(request):
     data = request.data if isinstance(request.data, dict) else {}
     kind = data.get("kind")
     if kind not in ReaderMessage.Kind.values:
-        raise ValidationError({"kind": "suggestion or question", "code": "invalid_kind"})
+        raise ValidationError({"kind": "suggestion, question or check", "code": "invalid_kind"})
     lang = data.get("lang") if data.get("lang") in languages.CODES else "en"
     level = data.get("level") if data.get("level") in ("L", "B", "R") else ""
     text = str(data.get("text", "") or "").strip()

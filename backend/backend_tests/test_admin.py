@@ -38,7 +38,7 @@ from staff.permissions import AREAS
 from staff.verses import covers
 from texts.models import Edition, Verse, Word
 from translation import counts
-from translation.models import ContentFile, Decision, ImportRun, Rendering, Sentence
+from translation.models import ContentFile, Decision, ImportRun, Rendering, ReviewEvent, Sentence
 
 SITE = "https://openwordbible.org"
 User = get_user_model()
@@ -413,6 +413,14 @@ class MessagesTest(AdminTestCase):
             self.assertEqual(self.send(**bad).status_code, 400, bad)
         mine = self.reader.get("/api/messages").json()
         self.assertEqual([m["verse"] for m in mine], ["JHN.1.1"])
+
+    def test_a_reader_sends_a_sentence_check(self):
+        # A check is a message for editors, never an approval.
+        text = "Literal follows the original: yes\nMeaning decisions right: not sure"
+        self.assertEqual(self.send(kind="check", text=text).status_code, 201)
+        m = ReaderMessage.objects.get(user=self.reader_user)
+        self.assertEqual((m.kind, m.text), ("check", text))
+        self.assertFalse(ReviewEvent.objects.exists())
 
     def test_rate_limit(self):
         for _ in range(10):
