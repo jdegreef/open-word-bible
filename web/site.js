@@ -1372,3 +1372,73 @@ window.OWBRenumber = (function () {
   var to = lang + "/" + book + "/" + (m[2] ? m[2] + "/" : "") + (m[3] ? "#v" + m[3] : "");
   if (to !== location.pathname + location.hash) location.replace(to);
 })();
+
+// Ask the reasoning (build_site.ask_box): a question about this chapter's
+// translation, answered by AI from its decision records only (POST
+// /api/ask). Cited decisions, written [JHN.3.3.s1 m1], become links to
+// their verse on the page.
+(function () {
+  "use strict";
+  var box = document.querySelector(".ask-box");
+  if (!box) return;
+  var form = box.querySelector(".ask-form"), out = box.querySelector(".ask-answer");
+  var meta = document.querySelector('meta[name="owb-api"]');
+  var API = meta ? meta.content : "";
+  var CITE = /\[([1-3]?[A-Z]{2,3})\.(\d+)\.(\d+)\.s\d+ [a-z0-9-]+\]/g;
+  function account() {
+    try { return JSON.parse(localStorage.getItem("owb.account") || "null"); } catch (e) { return null; }
+  }
+  function show(text, cited) {
+    out.hidden = false;
+    out.textContent = "";
+    var p = document.createElement("p"), last = 0, m;
+    CITE.lastIndex = 0;
+    while ((m = CITE.exec(text))) {
+      p.appendChild(document.createTextNode(text.slice(last, m.index)));
+      if (cited) {
+        var a = document.createElement("a");
+        a.href = "#v" + m[3];
+        a.className = "ask-cite";
+        a.textContent = "(v. " + m[3] + ")";
+        p.appendChild(a);
+      }
+      last = m.index + m[0].length;
+    }
+    p.appendChild(document.createTextNode(text.slice(last)));
+    out.appendChild(p);
+    if (cited) {
+      var note = document.createElement("p");
+      note.className = "fine";
+      note.textContent = "Written by AI from the notes below each verse. Open a verse's notes to read them yourself.";
+      out.appendChild(note);
+    }
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var a = account(), q = form.q.value.trim();
+    if (!q) return;
+    if (!a || !a.token) {
+      show("Sign in to ask a question. It keeps the service free of automated use.", false);
+      var link = document.createElement("a");
+      link.href = "/login/?redirect=" + encodeURIComponent(location.pathname);
+      link.textContent = "Sign in";
+      out.appendChild(link);
+      return;
+    }
+    var button = form.querySelector("button");
+    button.disabled = true;
+    show("Reading this chapter's notes…", false);
+    fetch(API + "/api/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + a.token },
+      body: JSON.stringify({ book: box.dataset.book, chapter: Number(box.dataset.chapter), question: q })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (data) {
+        if (!r.ok) throw data;
+        show(data.answer, true);
+      });
+    }).catch(function (err) {
+      show((err && err.detail) || "The answer could not be fetched. Try again later.", false);
+    }).then(function () { button.disabled = false; });
+  });
+})();

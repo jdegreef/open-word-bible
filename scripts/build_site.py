@@ -81,6 +81,9 @@ SITE_URL = "https://openwordbible.org"
 # what the Worker draws them from (worker_files); without it (Render, which
 # cannot run the Worker) none of that is there and pages are as before.
 WORKER_PAGES = os.environ.get("OWB_WORKER_PAGES") == "1"
+# "Ask the reasoning" on English chapter pages (ask_box), once the API has
+# its ANTHROPIC_API_KEY (backend/translation/ask.py). Off, no page shows it.
+ASK_ENABLED = os.environ.get("OWB_ASK") == "1"
 GITHUB_URL = "https://github.com/jdegreef/open-word-bible"
 
 
@@ -2518,6 +2521,26 @@ def chapter_has(book, chapter, lang):
     return lang in chapter_languages(load_chapter(book, chapter)[0])
 
 
+def ask_box(book, chapter, lang):
+    """A question box under an English chapter (web/site.js answers it
+    from POST /api/ask): answered by AI from this chapter's decision
+    records only, and labelled so. Only when ASK_ENABLED."""
+    if not ASK_ENABLED or lang != "en":
+        return ""
+    name = html.escape(f"{chapter_book(book, lang)} {chapter}")
+    return f"""<details class="ask-box" data-book="{book}" data-chapter="{chapter}">
+<summary>Ask why {name} is translated this way</summary>
+<form class="ask-form">
+<label for="ask-q">Your question about the translation of {name}</label>
+<textarea id="ask-q" name="q" rows="2" maxlength="500" required
+  placeholder="Why does verse 3 say born from above, not born again?"></textarea>
+<p class="ask-actions"><button class="button" type="submit">Ask</button>
+<span class="fine">Answered by AI from this chapter&rsquo;s translation notes only. You need to be signed in.</span></p>
+</form>
+<div class="ask-answer" aria-live="polite" hidden></div>
+</details>"""
+
+
 def chapter_page(book, chapter, lang="en"):
     records, words = load_chapter(book, chapter)
     title = chapter_name(records, book, chapter, lang)
@@ -2682,6 +2705,7 @@ def chapter_page(book, chapter, lang="en"):
     {interlinear_link(book, chapter, lang) if not partial else ""}
     {chapter_terms_html(book, chapter, lang)}
     {chapter_articles_html(book, chapter, lang)}
+    {ask_box(book, chapter, lang)}
     {logia_chapter_html(book, chapter, lang)}
   </article>
   <aside class="panel" id="panel" aria-live="polite" tabindex="-1"></aside>

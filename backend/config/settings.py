@@ -35,6 +35,11 @@ Configuration comes from the environment:
                         (staff/jobs.py); the health page reads CI on main
                         without it, more slowly rate-limited
   OWB_GITHUB_REPO       where those issues go (default jdegreef/open-word-bible)
+  ANTHROPIC_API_KEY     turns on "Ask the reasoning" (translation/ask.py):
+                        questions about a chapter answered from its decision
+                        records only. Unset, /api/ask says it is off
+  OWB_ASK_PER_DAY       questions one reader may ask a day (default 20)
+  OWB_ASK_SITE_PER_DAY  questions all readers may ask a day (default 1000)
   SENTRY_DSN            report errors to Sentry (config/sentry.py); without
                         it errors are only logged
   SENTRY_TRACES_SAMPLE_RATE  share of requests (0 to 1) whose timings go to
@@ -233,6 +238,9 @@ PASSKEY_ORIGINS = [o for o in CORS_ALLOWED_ORIGINS if (urlparse(o).hostname or "
 
 # The admin (backend/staff/).
 OWB_GITHUB_TOKEN = os.environ.get("OWB_GITHUB_TOKEN", "")
+ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
+OWB_ASK_PER_DAY = int(os.environ.get("OWB_ASK_PER_DAY", "20"))
+OWB_ASK_SITE_PER_DAY = int(os.environ.get("OWB_ASK_SITE_PER_DAY", "1000"))
 OWB_GITHUB_REPO = os.environ.get("OWB_GITHUB_REPO", "jdegreef/open-word-bible")
 GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID", "")
 GOOGLE_CLIENT_SECRET = os.environ.get("GOOGLE_CLIENT_SECRET", "")

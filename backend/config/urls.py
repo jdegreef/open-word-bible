@@ -7,6 +7,7 @@ from api import views
 from feedback import views as feedback
 from groups import views as groups
 from logia import views as logia
+from translation import ask
 
 admin.site.site_header = "Open Word Bible"
 admin.site.site_title = "Open Word Bible admin"
@@ -17,6 +18,7 @@ urlpatterns = [
     path("api/text/<str:book>/<int:chapter>/", views.chapter_text),
     path("api/passages/<str:book>/<int:chapter>/", views.passages),
     path("api/search/", views.search),
+    path("api/ask", ask.ask),
     path("api/auth/methods", accounts.methods),
     path("api/auth/sign-in", accounts.sign_in),
     path("api/auth/sign-up", accounts.sign_up),
