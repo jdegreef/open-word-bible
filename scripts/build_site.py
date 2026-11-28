@@ -955,6 +955,7 @@ def footer_links(lang):
     learn.append((url(lang, "/terms/"), t(lang, "nav.terms"), None))
     learn.append((url(lang, "/journeys/"), t(lang, "journeys.title"), None))
     learn.append((url(lang, "/quotations/"), t(lang, "quotations.title"), None))
+    learn.append((TIMELINE_PATH, t(lang, "timeline.title"), None if lang == "en" else "en"))
     learn.append((url(lang, "/topics/"), catalog(lang)["topics"]["title"], None) if topics_in(lang)
                  else ("/topics/", catalog("en")["topics"]["title"], "en"))
     learn += [(section_path, t("en", f"entities.{section}_title") if lang != "en" else t(lang, f"entities.{section}_title"),
@@ -4155,6 +4156,97 @@ def journey_page(j, lang="en"):
 """
     return page(lang, one["name"], body, path=journey_path(j["id"]), current="/read/",
                 description=shorten(one["description"]))
+
+
+TIMELINE_PATH = "/timeline/"
+
+
+def timeline():
+    """data/timeline.json: its eras and entries (years negative for BC)."""
+    return json.loads((ROOT / "data" / "timeline.json").read_text(encoding="utf-8"))
+
+
+def year_label(y):
+    return f"AD {y}" if y > 0 else f"{-y} BC"
+
+
+def years_label(a, b):
+    """"1010–970 BC", "6–4 BC", "AD 46–48", "37 BC – AD 4"."""
+    if a == b:
+        return year_label(a)
+    if a < 0 and b < 0:
+        return f"{-a}\u2013{-b} BC"
+    if a > 0 and b > 0:
+        return f"AD {a}\u2013{b}"
+    return f"{year_label(a)} \u2013 {year_label(b)}"
+
+
+def timeline_page():
+    """/timeline/ (English only): people, kings, prophets and events on a
+    true time scale. The whole span is one band of eras to scale; each era
+    then has its own axis, on which an entry's bar is its usual dates and a
+    paler band the earliest to latest they could be. Every entry links to
+    the chapter it is told in."""
+    data = timeline()
+    have = chapter_set()
+    esc = html.escape
+    first, last = data["eras"][0]["from"], data["eras"][-1]["to"]
+
+    def pct(y, a, b):
+        return f"{100 * (y - a) / (b - a):.2f}%"
+
+    def width(y0, y1, a, b):
+        return f"{100 * (y1 - y0) / (b - a):.2f}%"
+    band = "".join(f'<a class="tl-era-band" href="#{e["id"]}" style="left:{pct(e["from"], first, last)};'
+                   f'width:{width(e["from"], e["to"], first, last)}" title="{esc(e["name"])}">'
+                   f'<span>{esc(e["name"])}</span></a>' for e in data["eras"])
+    ticks = "".join(f'<span class="tl-tick" style="left:{pct(y, first, last)}">{year_label(y) if y else "BC | AD"}</span>'
+                    for y in range(-2000, 1, 500))
+    eras = []
+    for era in data["eras"]:
+        a, b = era["from"], era["to"]
+        step = 100 if b - a > 300 else 50 if b - a > 150 else 20
+        axis = "".join(f'<span class="tl-tick" style="left:{pct(y, a, b)}">{year_label(y) if y else "BC | AD"}</span>'
+                       for y in range((a // step + 1) * step, b, step))
+        rows = []
+        for x in sorted((x for x in data["entries"] if x["era"] == era["id"]), key=lambda x: (x["from"], x["to"])):
+            lo, hi = max(x.get("lo", x["from"]), a), min(x.get("hi", x["to"]), b)
+            span = f'<span class="tl-bar" style="left:{pct(x["from"], a, b)};width:{width(x["from"], x["to"], a, b)}"></span>'
+            maybe = (f'<span class="tl-maybe" style="left:{pct(lo, a, b)};width:{width(lo, hi, a, b)}"></span>'
+                     if (lo, hi) != (x["from"], x["to"]) else "")
+            when = years_label(x["from"], x["to"])
+            if (lo, hi) != (x["from"], x["to"]):
+                when = f"about {when}"
+            name = esc(x["name"])
+            if x.get("ref"):
+                book, chapter, verse = x["ref"].split(".")
+                if (book, int(chapter)) in have:
+                    name = f'<a href="{chapter_url(book, int(chapter))}#v{verse}">{name}</a>'
+            note = f'<span class="tl-note">{esc(x["note"])}</span>' if x.get("note") else ""
+            rows.append(f'<li class="tl-row tl-{x["kind"]}"><p class="tl-what">{name} '
+                        f'<span class="tl-when">{when}</span>{note}</p>'
+                        f'<p class="tl-track" aria-hidden="true">{maybe}{span}</p></li>')
+        eras.append(f'<section class="tl-era" id="{era["id"]}"><h2>{esc(era["name"])} '
+                    f'<span class="tl-when">{years_label(a, b)}</span></h2>'
+                    f'<p class="tl-axis" aria-hidden="true">{axis}</p><ol class="tl-rows">{"".join(rows)}</ol></section>')
+    kinds = "".join(f'<li class="tl-{k}"><span class="tl-key"></span>{label}</li>' for k, label in (
+        ("person", "People"), ("king", "Kings"), ("prophet", "Prophets"), ("event", "Events")))
+    body = f"""
+<header class="page-head">
+<p class="eyebrow">{icon(ICONS["calendar"], 16)}{t("en", "timeline.title")}</p>
+<h1>The Bible on a time scale</h1>
+<p class="dek">People, kings, prophets and events from Abraham to Revelation, each drawn to scale and linked to the chapter that tells it.</p>
+</header>
+<div class="prose">
+<p>Dates are approximate. Before the kings they are uncertain, and historians reckon some of them differently: where they do, a paler band shows the earliest to the latest the dates could be. These dates are an AI draft until a reviewer has checked them.</p>
+</div>
+<div class="tl-whole" aria-hidden="true"><p class="tl-bands">{band}</p><p class="tl-axis">{ticks}</p></div>
+<ul class="tl-legend">{kinds}<li><span class="tl-key tl-key-maybe"></span>Could be as early or late as</li></ul>
+{"".join(eras)}
+"""
+    return page("en", t("en", "timeline.title"), body, path=TIMELINE_PATH, current="/read/", translated=("en",),
+                description="A Bible timeline from Abraham to Revelation, on a true time scale with honest "
+                            "uncertainty, each person and event linked to its chapter.")
 
 
 # Quotation marks trimmed from the ends of a quoted New Testament verse,
@@ -8675,6 +8767,8 @@ def build(out):
         for j in journeys():
             add(journey_path(j["id"]), journey_page(j, lang))
         add("/quotations/", quotations_page(lang))
+        if lang == "en":
+            add(TIMELINE_PATH, timeline_page())
         if lang == "en":
             for section in ENTITY_SECTIONS:
                 add(ENTITY_SECTIONS[section], entity_index_page(section))
