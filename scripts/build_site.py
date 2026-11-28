@@ -2655,6 +2655,7 @@ def chapter_page(book, chapter, lang="en"):
     {verse_page_links(book, chapter, lang)}
     {chapter_passage_links(book, chapter, lang)}
     {interlinear_link(book, chapter, lang) if not partial else ""}
+    {chapter_terms_html(book, chapter, lang)}
     {chapter_articles_html(book, chapter, lang)}
     {logia_chapter_html(book, chapter, lang)}
   </article>
@@ -2839,6 +2840,7 @@ def book_page(book, lang="en"):
 <p class="actions"><a class="button" href="{url(lang, chapter_url(book, chaps[0].chapter))}">{ui["start"]}&nbsp;{forward(lang)}</a>
 <a class="button ghost" href="{url(lang, edition_url(book))}">{catalog(lang)["edition"]["read"]}</a></p>
 </header>
+{book_overview(book, chaps, lang)}
 <div class="article-body">
 {article_html(intro["body"], None, lang, lang)}
 </div>
@@ -2855,6 +2857,110 @@ def book_page(book, lang="en"):
 """
     return page(lang, ui["title"].replace("{book}", name), body, path=book_url(book), current="/read/",
                 description=intro["summary"], translated=book_languages(book))
+
+
+# Reading speed for a book's reading time: words a minute, or characters a
+# minute for languages written without spaces between words.
+READ_WPM = 200
+READ_CPM = {"zh": 400, "ja": 450}
+
+
+def reading_minutes(records, lang):
+    """About how long the Balanced text of these sentences takes to read
+    in lang (English where a sentence is not translated yet)."""
+    words = chars = 0
+    for r in records:
+        text = plain(r["renderings"].get(lang, r["renderings"].get("en", {})).get("B", ""))
+        words += len(text.split())
+        chars += len(re.sub(r"\s", "", text))
+    return chars / READ_CPM[lang] if lang in READ_CPM else words / READ_WPM
+
+
+@functools.lru_cache(maxsize=None)
+def terms_by_chapter():
+    """{(book, chapter): {term_key: uses}} from term_uses()."""
+    out = {}
+    for key, uses in term_uses().items():
+        for u in uses:
+            for v in u.verses:
+                ref = refs.parse(v)
+                counts = out.setdefault((ref.book, ref.chapter), {})
+                counts[key] = counts.get(key, 0) + 1
+    return out
+
+
+def term_chips(keys, lang):
+    """Key terms as chips: the lemma and its sense in lang, to its page."""
+    chips = []
+    for key in keys:
+        term = validate.KEY_TERMS[key]
+        sense, sense_lang = term_sense(term, lang)
+        chips.append(f'<li><a class="term-chip" href="{url(lang, term_path(term))}">{term_lemma(term)} '
+                     f'<span{lang_attr(sense_lang, lang)}>{html.escape(sense)}</span></a></li>')
+    return f'<ul class="term-chips">{"".join(chips)}</ul>'
+
+
+def chapter_terms_html(book, chapter, lang):
+    """A chapter's key terms, most used first, linking to their pages."""
+    counts = terms_by_chapter().get((book, chapter))
+    if not counts:
+        return ""
+    keys = sorted(counts, key=lambda k: -counts[k])[:8]
+    return (f'<section class="chapter-terms" aria-labelledby="chapter-terms-h">'
+            f'<h2 class="label" id="chapter-terms-h">{catalog(lang)["book_page"]["chapter_terms"]}</h2>'
+            f'{term_chips(keys, lang)}</section>')
+
+
+@functools.lru_cache(maxsize=None)
+def entities_by_book():
+    """{book: [(verses named in, path, entity)]} for people and places with
+    pages (entities()), most named first."""
+    out = {}
+    for path, e in entities()[0].items():
+        if e["kind"] not in ("person", "place"):
+            continue
+        counts = {}
+        for v in e["verses"]:
+            b = refs.parse(v).book
+            counts[b] = counts.get(b, 0) + 1
+        for b, n in counts.items():
+            out.setdefault(b, []).append((n, path, e))
+    return {b: sorted(xs, key=lambda x: (-x[0], x[2]["name"])) for b, xs in out.items()}
+
+
+def book_overview(book, chaps, lang):
+    """A book at a glance: its chapters to scale by verses (each linked,
+    named by its first heading), its reading time, its key terms and, in
+    English, the people and places it names most."""
+    ui = catalog(lang)["book_page"]
+    band = []
+    for p in chaps:
+        n = len(own_verses(p.records, p.chapter))
+        first = next((headings()[r["id"]][lang] for r in p.records
+                      if r["id"] in headings() and headings()[r["id"]].get(lang)), "")
+        label = ui["chapter"].replace("{n}", str(p.chapter)) + (f": {plain(markup.render(first))}" if first else "")
+        band.append(f'<a href="{url(lang, chapter_url(book, p.chapter))}" style="flex-grow: {n}" '
+                    f'title="{html.escape(label)}" aria-label="{html.escape(label)}"><span>{p.chapter}</span></a>')
+    minutes = reading_minutes([r for p in chaps for r in p.records], lang)
+    time = (ui["read_hours"].replace("{n}", f"{minutes / 60:.0f}") if minutes >= 90
+            else ui["read_minutes"].replace("{n}", str(max(1, round(minutes)))))
+    counts = {}
+    for p in chaps:
+        for key, n in terms_by_chapter().get((book, p.chapter), {}).items():
+            counts[key] = counts.get(key, 0) + n
+    terms = (f'<div><h3 class="label">{t(lang, "terms.title")}</h3>'
+             f'{term_chips(sorted(counts, key=lambda k: -counts[k])[:8], lang)}</div>' if counts else "")
+    named = ""
+    if lang == "en":
+        for kind, key in (("person", "people"), ("place", "places")):
+            top = [(path, e) for _, path, e in entities_by_book().get(book, []) if e["kind"] == kind][:8]
+            if top:
+                links = "".join(f'<li><a href="{path}">{html.escape(e["name"])}</a></li>' for path, e in top)
+                named += f'<div><h3 class="label">{ui[key]}</h3><ul class="name-chips">{links}</ul></div>'
+    return (f'<section class="book-glance" aria-labelledby="book-glance-h">'
+            f'<h2 class="label" id="book-glance-h">{ui["glance"]} · <span class="glance-time">{time}</span></h2>'
+            f'<nav class="chapter-band{" dense" if len(chaps) > 30 else " mid" if len(chaps) > 12 else ""}" aria-label="{ui["chapters"]}">{"".join(band)}</nav>'
+            f'<div class="glance-grid">{terms}{named}</div></section>')
 
 
 def book_ld(book, lang, intro, chaps):
