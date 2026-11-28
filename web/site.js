@@ -1372,3 +1372,31 @@ window.OWBRenumber = (function () {
   var to = lang + "/" + book + "/" + (m[2] ? m[2] + "/" : "") + (m[3] ? "#v" + m[3] : "");
   if (to !== location.pathname + location.hash) location.replace(to);
 })();
+
+// Chapters read to the end in this browser (owb.done, kept by web/reader.js)
+// are ticked in the chapter lists: the reader's chapter picker, a book's
+// chapters on the Read page and in the book's own page.
+(function () {
+  "use strict";
+  function tick() {
+    var done = {};
+    try { done = JSON.parse(localStorage.getItem("owb.done") || "{}") || {}; } catch (e) { return; }
+    document.querySelectorAll(".chap-pills[data-read] a.chap").forEach(function (a) {
+      var m = /\/([0-9a-z]{3})\/(\d+)\/$/.exec(a.pathname);
+      var read = !!(m && Array.isArray(done[m[1].toUpperCase()]) && done[m[1].toUpperCase()].indexOf(+m[2]) >= 0);
+      if (read === a.classList.contains("read")) return;
+      a.classList.toggle("read", read);
+      var label = a.closest(".chap-pills").getAttribute("data-read");
+      var sr = a.querySelector(".sr-only");
+      if (read && !sr) {
+        sr = document.createElement("span");
+        sr.className = "sr-only";
+        sr.textContent = ", " + label;
+        a.appendChild(sr);
+      } else if (!read && sr) sr.parentNode.removeChild(sr);
+    });
+  }
+  tick();
+  document.addEventListener("owb:done", tick);
+  window.addEventListener("storage", function (e) { if (e.key === "owb.done" || e.key === null) tick(); });
+})();
