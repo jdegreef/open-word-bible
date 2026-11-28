@@ -4498,6 +4498,7 @@
   }
   var keptVerse = null;
   function keepPlace() {
+    if (document.prerendering) return;
     var verse = topVerse();
     if (!verse || verse === keptVerse) return;
     keptVerse = verse;
@@ -4941,4 +4942,19 @@
       else reveal(start, true);
     });
   } else { drawText(); drawPanel(); }
+
+  // The plan bar's script (web/plans.js), only for a reader with a plan
+  // going, now or once a sync brings one: most readers have none.
+  function loadPlans() {
+    var bar = document.querySelector("[data-plan-bar][data-src]"), s = null;
+    if (!bar || window.OWBPlans) return;
+    try { s = JSON.parse(localStorage.getItem("owb.plans") || "null"); } catch (e) { /* none */ }
+    if (!s || !s.active) return;
+    var script = document.createElement("script");
+    script.src = bar.getAttribute("data-src");
+    bar.removeAttribute("data-src");
+    document.head.appendChild(script);
+  }
+  loadPlans();
+  document.addEventListener("owb:synced", loadPlans);
 })();

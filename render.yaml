@@ -86,6 +86,16 @@ services:
       - path: /manifest.webmanifest
         name: Content-Type
         value: application/manifest+json
+      # Chrome and Edge start loading the next chapter when a reader
+      # points at or presses its link (eagerness "moderate"), so it opens at
+      # once (build_site.SPECULATION_RULES). The header, not an inline
+      # <script>, so the Content-Security-Policy stays as it is.
+      - path: /*
+        name: Speculation-Rules
+        value: '"/speculation-rules.json"'
+      - path: /speculation-rules.json
+        name: Content-Type
+        value: application/speculationrules+json
       # Scripts, style sheets and reader data are always named with their
       # content hash (/reader.js?v=..., scripts/build_site.py asset,
       # chapter_shared, reader_shared, menus_file), so a deploy that changes one names a

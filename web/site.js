@@ -658,12 +658,18 @@
       box.hidden = false;
     });
   }
-  if (here && names[here[2].toUpperCase()]) {
+  function keepRecent() {
     var book = here[2].toUpperCase(), chapter = +here[3];
     recent = [{ book: book, chapter: chapter }].concat(recent.filter(function (r) {
       return r && !(r.book === book && r.chapter === chapter);
     })).slice(0, 6);
     try { localStorage.setItem("owb.recent", JSON.stringify(recent)); } catch (e) { /* this page only */ }
+  }
+  // A chapter the browser prerendered (the next one, speculation-rules.json)
+  // is read only once the reader opens it.
+  if (here && names[here[2].toUpperCase()]) {
+    if (document.prerendering) document.addEventListener("prerenderingchange", keepRecent, { once: true });
+    else keepRecent();
   }
   var display = document.querySelector(".foot-display");
   var gear = document.querySelector(".prefs-btn");

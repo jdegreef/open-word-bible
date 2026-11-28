@@ -82,6 +82,13 @@ SITE_URL = "https://openwordbible.org"
 # cannot run the Worker) none of that is there and pages are as before.
 WORKER_PAGES = os.environ.get("OWB_WORKER_PAGES") == "1"
 GITHUB_URL = "https://github.com/jdegreef/open-word-bible"
+# Speculation rules (render.yaml's Speculation-Rules header names the file):
+# a link to the next chapter (rel="next", chapter_turns and the phone's
+# reading bar) is prerendered when the reader points at or presses it.
+# When this build started, naming it for caches that must not outlive it
+# (the Worker's drawn pages, worker_meta).
+BUILD_STAMP = datetime.datetime.now(datetime.UTC).strftime("%Y%m%dT%H%M%S")
+SPECULATION_RULES = {"prerender": [{"where": {"selector_matches": 'a[rel~="next"]'}, "eagerness": "moderate"}]}
 # The Django API (backend/), for accounts and search. OWB_API_URL points a
 # local build at a local API.
 API_URL = os.environ.get("OWB_API_URL", "https://api.openwordbible.org").rstrip("/")
@@ -1099,9 +1106,9 @@ def language_items(lang, path, translated=LANGUAGES, mark="", complete=None):
         return f' <span class="lang-where">{t(lang, "footer.not_translated")}</span>'
 
     return "".join(
-        f'<li><span lang="{code}" aria-current="true">{owb_languages.native(code)}{mark}</span></li>' if code == lang
+        f'<li><span class="lang-native" lang="{code}" aria-current="true">{owb_languages.native(code)}{mark}</span></li>' if code == lang
         else f'<li><a href="{url(code, target(code))}" hreflang="{code}" data-lang="{code}"{rel(code)}>'
-             f'<span lang="{code}">{owb_languages.native(code)}</span>{gloss(code)}{where(code)}</a></li>'
+             f'<span class="lang-native" lang="{code}">{owb_languages.native(code)}</span>{gloss(code)}{where(code)}</a></li>'
         for code in LANGUAGES)
 
 
@@ -1122,7 +1129,7 @@ def chapter_in_languages(book, chapter, lang, complete):
     if not others:
         return ""
     links = "".join(f'<a href="{url(code, chapter_url(book, chapter))}" hreflang="{code}" data-lang="{code}">'
-                    f'<span lang="{code}">{owb_languages.native(code)}</span></a>' for code in others)
+                    f'<span class="lang-native" lang="{code}">{owb_languages.native(code)}</span></a>' for code in others)
     return (f'<div class="foot-chapter"><h2>{t(lang, "footer.this_chapter", chapter=f"{chapter_book(book, lang)} {chapter}")}</h2>'
             f'<p class="foot-chapter-langs">{links}</p></div>')
 
@@ -2669,7 +2676,6 @@ def chapter_page(book, chapter, lang="en"):
 {own_texts}<script src="{asset("markup.js")}"></script>
 <script src="{asset("memorize.js")}"></script>
 <script src="{asset("reader.js")}"></script>
-{plans_script()}
 """
     # The summary says what this chapter is about; the plain description
     # is the fallback, and stands where the summary is not in lang.
@@ -4523,6 +4529,9 @@ def wide_ranges():
 def worker_meta():
     """What is the same in every language."""
     return {"siteUrl": SITE_URL, "siteName": SITE_NAME, "cc0": CC0_URL, "sources": SOURCE_TEXTS,
+            # Which build this is: the Worker keeps the pages it draws in
+            # Cloudflare's cache under it, so a deploy starts afresh.
+            "build": BUILD_STAMP,
             "languages": list(LANGUAGES), "rtl": sorted(owb_languages.RTL), "rtlReading": bool(owb_languages.RTL_READING),
             "digits": owb_languages.DIGITS, "ot": list(refs.OT_CODES), "hebrewNumbers": hebrew_numbering(),
             "levelPaths": LEVEL_PATHS, "slots": WORKER_SLOTS,
@@ -5248,9 +5257,11 @@ def plan_today(lang):
 def plan_bar(book, chapter, lang="en"):
     """At the end of a chapter that is the day's reading in the reader's
     plan: the day, a button to mark it done, then the next day's chapter
-    (web/plans.js). Hidden otherwise."""
+    (web/plans.js). Hidden otherwise. data-src names plans.js, which
+    web/reader.js loads only for a reader who has a plan going: most
+    readers have none, and it is 25 KB."""
     return (f'<div class="plan-bar" data-plan-bar data-book="{book}" data-chapter="{chapter}" '
-            f'{plans_attrs(lang)} aria-live="polite" hidden></div>')
+            f'data-src="{asset("plans.js")}" {plans_attrs(lang)} aria-live="polite" hidden></div>')
 
 
 def plan_card(plan, lang="en"):
@@ -8625,6 +8636,7 @@ def build(out):
     files["404.html"] = not_found_page()
     files.update(sitemaps(indexed))
     files["robots.txt"] = robots_txt()
+    files["speculation-rules.json"] = json.dumps(SPECULATION_RULES)
     files[f"{indexnow.KEY}.txt"] = indexnow.KEY
     files[indexnow.MANIFEST] = json.dumps(fingerprints, separators=(",", ":"), sort_keys=True)
     files["llms.txt"] = llms_txt()
