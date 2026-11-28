@@ -1462,6 +1462,25 @@ window.OWBRenumber = (function () {
   });
 })();
 
+// The home page's small example (hero_demo in scripts/build_site.py): a
+// switch between its three levels, starting at the reader's own level.
+(function () {
+  "use strict";
+  var box = document.querySelector(".hero-demo");
+  if (!box) return;
+  var sw = box.querySelector(".hd-switch");
+  var buttons = Array.prototype.slice.call(sw.querySelectorAll("button"));
+  function set(v) {
+    box.setAttribute("data-lvl", v);
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-lvl") === v ? "true" : "false"); });
+  }
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem("owb.settings") || "{}") || {}; } catch (e) { /* defaults */ }
+  buttons.forEach(function (b) { b.addEventListener("click", function () { set(b.getAttribute("data-lvl")); }); });
+  sw.hidden = false;
+  set(/^[LBR]$/.test(saved.level) ? saved.level : "B");
+})();
+
 // The review board (/review/, scripts/build_site.py review_page): switch
 // layers, fill in from /api/review-board how much of each book is approved
 // and whether a reviewer is on it, and send an offer to adopt a book as a
