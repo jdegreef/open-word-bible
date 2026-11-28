@@ -21,6 +21,13 @@ services:
     envVars:
       - key: OWB_DOWNLOADS_RELEASE
         value: https://github.com/jdegreef/open-word-bible/releases/download/downloads
+      # The values Google Search Console and Bing Webmaster Tools give for
+      # verifying the site by an HTML tag (build_site.SITE_VERIFICATION).
+      # Set them in the dashboard; unset, no tag is written.
+      - key: OWB_GOOGLE_SITE_VERIFICATION
+        sync: false
+      - key: OWB_BING_SITE_VERIFICATION
+        sync: false
     staticPublishPath: site
     # Pipeline minutes are most of the Render bill, and a full site build
     # takes about 29 minutes. Previews used to build for every pull request

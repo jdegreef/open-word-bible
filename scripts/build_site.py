@@ -82,6 +82,31 @@ SITE_URL = "https://openwordbible.org"
 # cannot run the Worker) none of that is there and pages are as before.
 WORKER_PAGES = os.environ.get("OWB_WORKER_PAGES") == "1"
 GITHUB_URL = "https://github.com/jdegreef/open-word-bible"
+
+
+def _build_commit():
+    """The commit this build is of: Render names it in RENDER_GIT_COMMIT and
+    GitHub Actions in GITHUB_SHA; elsewhere git is asked. /build.json
+    carries it, so scripts/live_check.py can tell whether the live site is
+    behind main."""
+    for key in ("RENDER_GIT_COMMIT", "GITHUB_SHA"):
+        if os.environ.get(key):
+            return os.environ[key]
+    try:
+        return subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True,
+                              check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return ""
+
+
+BUILD_COMMIT = _build_commit()
+# Search Console and Bing Webmaster Tools verify a site by a tag on its home
+# page. Set in the site's environment (Render dashboard), each names the
+# value the tool gives; unset, no tag is written. (A DNS record verifies
+# the same, and needs none of this.)
+SITE_VERIFICATION = tuple((name, os.environ.get(key, "").strip()) for name, key in (
+    ("google-site-verification", "OWB_GOOGLE_SITE_VERIFICATION"),
+    ("msvalidate.01", "OWB_BING_SITE_VERIFICATION")))
 # The Django API (backend/), for accounts and search. OWB_API_URL points a
 # local build at a local API.
 API_URL = os.environ.get("OWB_API_URL", "https://api.openwordbible.org").rstrip("/")
@@ -6016,6 +6041,9 @@ def home_page(lang="en"):
 """
     feed = (f'\n<link rel="alternate" type="application/atom+xml" '
             f'title="{html.escape(SITE_NAME + " · " + t(lang, "home.votd"))}" href="{votd_feed_url(lang)}">')
+    if lang == "en":
+        feed += "".join(f'\n<meta name="{name}" content="{html.escape(value)}">'
+                        for name, value in SITE_VERIFICATION if value)
     # Named for what people search ("free Bible in Spanish"), not only the
     # site's name, which page() adds after it.
     return page(lang, t(lang, "home.title"), body + website_ld(lang), path="/", current="/", head=feed)
@@ -8625,6 +8653,8 @@ def build(out):
     files["404.html"] = not_found_page()
     files.update(sitemaps(indexed))
     files["robots.txt"] = robots_txt()
+    files["build.json"] = json.dumps({"commit": BUILD_COMMIT,
+                                      "built": datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")})
     files[f"{indexnow.KEY}.txt"] = indexnow.KEY
     files[indexnow.MANIFEST] = json.dumps(fingerprints, separators=(",", ":"), sort_keys=True)
     files["llms.txt"] = llms_txt()
