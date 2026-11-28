@@ -4483,6 +4483,8 @@ def worker_language(lang):
             # The topics listed in this language, with the verses of their
             # passages, for a verse page's topic links (verse_topics_html).
             "topicsTitle": c["topics"]["title"],
+            # A verse page's link to Logia's commentary (logia_verse_html).
+            "logia": {"title": c["reader.logia"], "verse": c["reader.logia_verse"], "note": c["reader.logia_note"]},
             "topics": [{"href": url(lang, topic_url(x)), "name": topic_name(x, lang),
                         "verses": [v for ref in x["passages"] for v in topic_passage(ref)[2]]}
                        for x in topics_in(lang)]}
@@ -4526,6 +4528,9 @@ def worker_meta():
             "levelPaths": LEVEL_PATHS, "slots": WORKER_SLOTS,
             # The comparison Bibles, whose verses are in editions/ (EDITIONS_DIR).
             "editions": [list(e) for e in EDITIONS],
+            # {verse id: how many Logia commentators say something on it} (logia_verse_html).
+            "logiaUrl": LOGIA_URL,
+            "logia": {f"{key}.{v}": n for key, ch in logia_coverage().items() for v, n in ch["verses"].items()},
             # The languages each chapter is wholly in: those it has level pages in.
             "chapterLanguages": {f"{b}.{ch}": [c for c in LANGUAGES if chapter_indexed(b, ch, c)] for b, ch in chapters()},
             # Characters a search result shows twice as wide (text_width).

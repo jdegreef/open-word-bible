@@ -409,6 +409,14 @@ export function versePage({ meta, words: w, shell, shared, texts, notes, edition
   const topics = found.length
     ? `<p class="verse-pages">${w.topicsTitle}: ${found.map((x) => `<a href="${x.href}">${esc(x.name)}</a>`).join(" · ")}</p>`
     : "";
+  // Logia's commentary on the verse (build_site.logia_verse_html).
+  const voices = (meta.logia || {})[vid];
+  const english = lang !== "en" ? ' hreflang="en"' : "";
+  const logia = voices && w.logia
+    ? `<section class="verse-section"><h2>${w.logia.title}</h2>`
+      + `<p><a href="${meta.logiaUrl}${chapterUrl(book, chapter)}${verse}/"${english}>`
+      + `${esc(format(w.logia.verse, { n: voices, ref: name }))}</a>. ${w.logia.note}</p></section>`
+    : "";
   const compared = others
     ? `<section class="verse-section verse-others"><h2>${esc(cui.title.replace("{ref}", name), false)}</h2>`
       + `<dl class="verse-levels">${others}</dl></section>`
@@ -428,6 +436,7 @@ ${gloss}
 ${why}
 ${compared}
 ${topics}
+${logia}
 <p class="actions"><a class="button" href="${chapterLink}">${cui.read}&nbsp;${w.forward}</a>
 <a class="button ghost" href="${url(lang, "/compare/")}?v=${vid}">${esc(cui.title.replace("{ref}", name))}</a></p>
 ${turns ? `<p class="actions verse-turns">${turns}</p>` : ""}
