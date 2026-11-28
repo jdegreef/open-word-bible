@@ -12,6 +12,7 @@ import base64
 import contextlib
 import datetime
 import functools
+import gc
 import hashlib
 import html
 import io
@@ -8842,6 +8843,16 @@ class Stages:
         return warnings
 
 
+# Caches keyed by language. Each language's pages are written in one pass, so
+# what these hold for a finished language is never read again; kept, they grew
+# the build by about 95 MB a language and took main to 7.6 GB of Render's 8 GB.
+def release_language_caches():
+    for cached in (book_notes, card_translation, chapter_indexed, reader_shared, article_link,
+                   search_documents, owb_notes.load_notes, owb_notes.load_cards):
+        cached.cache_clear()
+    gc.collect()
+
+
 def build(out):
     for cached in (_chapters, chapter_has, load_memory_plans, load_intro, book_languages, status_counts, _book_records, reader_verse_starts, _chapter_words, _reader_book_words, chapter_verses, versification_chapter_verses, book_reader_verses, _all_records, nav_menus, footer_links, passages, asset, served_web_file, translated_verses, catalog, book_refs, name_cards, term_uses,
                    search_documents, word_uses, series_numbers, chapter_articles, load_plans, plans_json, plans_json_url,
@@ -8966,6 +8977,7 @@ def build(out):
         add(MEMORIZE_PATH, memorize_page(lang))
         add(MY_PLANS_PATH, my_plans_page(lang), index=False)
         add("/groups/", groups_page(lang), index=False)
+        release_language_caches()
         stage.end()
     # The admin is in English only (admin_page).
     write(page_file("/admin/"), admin_page())
