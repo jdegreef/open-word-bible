@@ -7293,13 +7293,53 @@ def _slug(text, taken):
     return slug
 
 
-def article_html(text, toc=None, lang="en", text_language="en"):
+# A reference in an article's prose ("John 3:16", "Romans 8:38-39") links to
+# the verse in its chapter, and the page carries the text of what it cites
+# (article_verses), which site.js shows in a popover at the reader's level.
+# Articles number verses as English Bibles do, as the reader does; one with
+# a numbering word near it ("Malachi 3:19 in the Hebrew") is left alone.
+ARTICLE_REF_MAX_VERSES = 4
+
+
+def link_article_refs(s, lang, text_language, cited):
+    """s (an article's inline HTML) with each reference to a verse linked:
+    class "vref", data-v its first verse and data-n how many it shows.
+    cited gathers {verse id: None} for the page's verse data. Text inside
+    links and tags is left alone."""
+    pattern, names = _note_ref_pattern(text_language)
+    have = chapter_set()
+
+    def link(m):
+        if not m[1] or numbering_word(m.string, m.start(), m.end()):
+            return m[0]
+        book, chapter, first = names[m[1]], int(m[2]), int(m[3])
+        if (book, chapter) not in have:
+            return m[0]
+        last = int(m[5]) if m[5] and int(m[5]) > first else first
+        n = min(last - first + 1, ARTICLE_REF_MAX_VERSES)
+        for v in range(first, first + n):
+            cited[f"{book}.{chapter}.{v}"] = None
+        href = url(lang, chapter_url(book, chapter)) + f"#v{first}"
+        return f'<a class="vref" href="{href}" data-v="{book}.{chapter}.{first}" data-n="{n}">{m[0]}</a>'
+
+    parts = re.split(r"(<a\b.*?</a>|<[^>]+>)", s, flags=re.S)
+    return "".join(p if i % 2 else pattern.sub(link, p) for i, p in enumerate(parts))
+
+
+def article_verses(cited, lang):
+    """{verse id: {level: text}} in lang for the verses an article cites
+    (link_article_refs), for its popovers; those not translated yet left out."""
+    return {vid: levels for vid in cited if (levels := verse_levels(vid, lang))}
+
+
+def article_html(text, toc=None, lang="en", text_language="en", cited=None):
     """Markdown for articles: ## and ### headings, paragraphs, - lists,
     > quotes, **bold**, *italic*, [links](url), and placeholders that pull
     Greek and Hebrew words ({{GREEK:..}}, {{HEBREW:..}}, {{LEMMA:..}}) and our own translation
     ({{OWB:..}}) from the data, so none of it is typed by hand. The text is
     in text_language, on a page in lang: links to the site go to its pages
-    in lang."""
+    in lang. Given cited (a dict), references to verses in the prose are
+    linked (link_article_refs) and gathered in it."""
     fills = []
 
     def hold(html_text):
@@ -7313,7 +7353,7 @@ def article_html(text, toc=None, lang="en", text_language="en"):
             return target
         return url(lang, target) if target.startswith("/") else target
 
-    def inline(s):
+    def inline(s, refs_too=True):
         s = _ORIGINAL.sub(lambda m: hold(_original(m)), s)
         s = _LEMMA.sub(lambda m: hold(_lemma(m)), s)
         s = _OWB.sub(lambda m: hold(_owb(m, text_language)), s)
@@ -7323,6 +7363,8 @@ def article_html(text, toc=None, lang="en", text_language="en"):
         s = re.sub(r"(?<![*\w])\*(?!\s)(.+?)(?<!\s)\*(?![*\w])", r"<em>\1</em>", s)
         s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)",
                    lambda m: f'<a href="{m[2]}">{m[1]}</a>', s)
+        if cited is not None and refs_too:
+            s = link_article_refs(s, lang, text_language, cited)
         return re.sub("\x00(\\d+)\x00", lambda m: fills[int(m[1])], s)
 
     taken = set()
@@ -7331,7 +7373,7 @@ def article_html(text, toc=None, lang="en", text_language="en"):
         lines = [line.rstrip() for line in block.splitlines()]
         if lines[0].startswith("#"):
             level = len(lines[0]) - len(lines[0].lstrip("#"))
-            heading = inline(lines[0].lstrip("#").strip())
+            heading = inline(lines[0].lstrip("#").strip(), refs_too=False)
             if level == 2:
                 slug = _slug(heading, taken)
                 if toc is not None:
@@ -7676,8 +7718,12 @@ def series_nav(article, articles, lang="en"):
 
 def article_page(article, articles, lang="en"):
     """An article on a page in its own language, lang."""
-    toc = []
-    content = article_html(article["body"], toc, lang, lang)
+    toc, cited = [], {}
+    content = article_html(article["body"], toc, lang, lang, cited)
+    verses = article_verses(cited, lang)
+    verse_data = (f'<script type="application/json" id="owb-verses">'
+                  f'{json.dumps({"verses": verses, "read": t(lang, "article.read_verse")}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}'
+                  f'</script>' if verses else "")
     same = [a for a in articles if a is not article and a["section"] == article["section"]]
     other = [a for a in articles if a is not article and a["section"] != article["section"]]
     more = sorted(same, key=lambda a: a["order"])[:2] + sorted(other, key=lambda a: a["order"])[:1]
@@ -7715,6 +7761,7 @@ def article_page(article, articles, lang="en"):
 {f'<ul class="a-grid">{article_list(more, lang)}</ul>' if more else ""}
 <p><a href="{url(lang, "/articles/")}">{t(lang, "article.all")}</a></p></section>
 {article_ld(article, lang)}
+{verse_data}
 """
     return page(lang, article["title"], body, path=article_url(article), current="/articles/",
                 card=og_card_article(article),
