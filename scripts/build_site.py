@@ -3463,11 +3463,45 @@ def topic_name(topic, lang):
     return name[:1].upper() + name[1:]
 
 
+def topic_text(lang, key, name, **values):
+    """The topics catalog's text key about a topic named name. Russian's
+    "о" becomes "об" before a vowel ("об одиночестве"), as the catalog
+    can't know which names start with one."""
+    text = catalog(lang)["topics"][key]
+    if lang == "ru" and name[:1].lower() in "аоуэиы":
+        text = text.replace("о {topic}", "об {topic}")
+    return text.format(topic=name, **values)
+
+
+RELATED_TOPICS = 10
+
+
+def related_topics(topic, lang):
+    """The topics in lang most like topic, for the foot of its page: those
+    sharing the most verses, then the most chapters; then, if that leaves
+    few, the topics next to it in the file. The index lists them all."""
+    def chapters_of(x):
+        return {ref.rsplit(".", 1)[0] for ref in x["passages"]}
+
+    def verses(x):
+        return {v for ref in x["passages"] for v in topic_passage(ref)[2]}
+
+    mine, my_chapters = verses(topic), chapters_of(topic)
+    others = [x for x in topics_in(lang) if x["id"] != topic["id"]]
+    scored = [((len(mine & verses(x)), len(my_chapters & chapters_of(x))), x) for x in others]
+    near = [x for score, x in sorted(scored, key=lambda p: (-p[0][0], -p[0][1])) if any(score)]
+    if len(near) < RELATED_TOPICS:
+        at = next((i for i, x in enumerate(TOPICS) if x["id"] == topic["id"]), 0)
+        order = sorted(others, key=lambda x: abs(TOPICS.index(x) - at))
+        near += [x for x in order if x not in near][:RELATED_TOPICS - len(near)]
+    return near[:RELATED_TOPICS]
+
+
 def topic_page(topic, lang="en"):
     esc = html.escape
     ui = catalog(lang)["topics"]
     name = topic["names"][lang]
-    title = ui["page_title"].format(topic=name)
+    title = topic_text(lang, "page_title", name)
     items = []
     for ref in topic["passages"]:
         book, chapter, vids = topic_passage(ref)
@@ -3486,13 +3520,13 @@ def topic_page(topic, lang="en"):
                      f'<p class="fine"><a href="{url(lang, chapter_url(book, chapter))}#v{first}">'
                      f'{catalog(lang)["compare.ui"]["read"]}&nbsp;{forward(lang)}</a></p></li>')
     others = " · ".join(f'<a href="{url(lang, topic_url(x))}">{esc(topic_name(x, lang))}</a>'
-                        for x in topics_in(lang) if x["id"] != topic["id"])
+                        for x in related_topics(topic, lang))
     body = f"""
 <article class="article topic-page">
 <header class="article-head">
 <p class="eyebrow"><a href="{url(lang, topic_url())}">{ui["title"]}</a></p>
 <h1>{esc(title)}</h1>
-<p class="dek">{esc(ui["dek"].format(n=len(topic["passages"]), topic=name))}</p>
+<p class="dek">{esc(topic_text(lang, "dek", name, n=len(topic["passages"])))}</p>
 <p class="notice">{ui["draft"]}</p>
 </header>
 <ol class="topic-passages">{"".join(items)}</ol>
@@ -3502,7 +3536,7 @@ def topic_page(topic, lang="en"):
 """
     first = verse_levels(topic_passage(topic["passages"][0])[2][0], lang).get("B", "")
     return page(lang, title, body, path=topic_url(topic), current="/read/",
-                description=shorten(f'{ui["dek"].format(n=len(topic["passages"]), topic=name)} {first}'),
+                description=shorten(f'{topic_text(lang, "dek", name, n=len(topic["passages"]))} {first}'),
                 translated=topic_languages(topic["id"]), og=[("og:type", "article")])
 
 
@@ -3510,7 +3544,7 @@ def topics_page(lang="en"):
     esc = html.escape
     ui = catalog(lang)["topics"]
     rows = "".join(f'<li><a class="data-card" href="{url(lang, topic_url(x))}"><span><strong>{esc(topic_name(x, lang))}</strong>'
-                   f'<span>{esc(ui["dek"].format(n=len(x["passages"]), topic=x["names"][lang]))}</span></span></a></li>'
+                   f'<span>{esc(topic_text(lang, "dek", x["names"][lang], n=len(x["passages"])))}</span></span></a></li>'
                    for x in topics_in(lang))
     body = f"""
 <header class="page-head">
