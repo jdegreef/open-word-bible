@@ -82,6 +82,31 @@ SITE_URL = "https://openwordbible.org"
 # cannot run the Worker) none of that is there and pages are as before.
 WORKER_PAGES = os.environ.get("OWB_WORKER_PAGES") == "1"
 GITHUB_URL = "https://github.com/jdegreef/open-word-bible"
+
+
+def _build_commit():
+    """The commit this build is of: Render names it in RENDER_GIT_COMMIT and
+    GitHub Actions in GITHUB_SHA; elsewhere git is asked. /build.json
+    carries it, so scripts/live_check.py can tell whether the live site is
+    behind main."""
+    for key in ("RENDER_GIT_COMMIT", "GITHUB_SHA"):
+        if os.environ.get(key):
+            return os.environ[key]
+    try:
+        return subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True,
+                              check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return ""
+
+
+BUILD_COMMIT = _build_commit()
+# Search Console and Bing Webmaster Tools verify a site by a tag on its home
+# page. Set in the site's environment (Render dashboard), each names the
+# value the tool gives; unset, no tag is written. (A DNS record verifies
+# the same, and needs none of this.)
+SITE_VERIFICATION = tuple((name, os.environ.get(key, "").strip()) for name, key in (
+    ("google-site-verification", "OWB_GOOGLE_SITE_VERIFICATION"),
+    ("msvalidate.01", "OWB_BING_SITE_VERIFICATION")))
 # The Django API (backend/), for accounts and search. OWB_API_URL points a
 # local build at a local API.
 API_URL = os.environ.get("OWB_API_URL", "https://api.openwordbible.org").rstrip("/")
@@ -2678,6 +2703,7 @@ def chapter_page(book, chapter, lang="en"):
     {verse_page_links(book, chapter, lang)}
     {chapter_passage_links(book, chapter, lang)}
     {interlinear_link(book, chapter, lang) if not partial else ""}
+    {chapter_terms_html(book, chapter, lang)}
     {chapter_articles_html(book, chapter, lang)}
     {logia_chapter_html(book, chapter, lang)}
   </article>
@@ -2862,6 +2888,7 @@ def book_page(book, lang="en"):
 <p class="actions"><a class="button" href="{url(lang, chapter_url(book, chaps[0].chapter))}">{ui["start"]}&nbsp;{forward(lang)}</a>
 <a class="button ghost" href="{url(lang, edition_url(book))}">{catalog(lang)["edition"]["read"]}</a></p>
 </header>
+{book_overview(book, chaps, lang)}
 <div class="article-body">
 {article_html(intro["body"], None, lang, lang)}
 </div>
@@ -2878,6 +2905,110 @@ def book_page(book, lang="en"):
 """
     return page(lang, ui["title"].replace("{book}", name), body, path=book_url(book), current="/read/",
                 description=intro["summary"], translated=book_languages(book))
+
+
+# Reading speed for a book's reading time: words a minute, or characters a
+# minute for languages written without spaces between words.
+READ_WPM = 200
+READ_CPM = {"zh": 400, "ja": 450}
+
+
+def reading_minutes(records, lang):
+    """About how long the Balanced text of these sentences takes to read
+    in lang (English where a sentence is not translated yet)."""
+    words = chars = 0
+    for r in records:
+        text = plain(r["renderings"].get(lang, r["renderings"].get("en", {})).get("B", ""))
+        words += len(text.split())
+        chars += len(re.sub(r"\s", "", text))
+    return chars / READ_CPM[lang] if lang in READ_CPM else words / READ_WPM
+
+
+@functools.lru_cache(maxsize=None)
+def terms_by_chapter():
+    """{(book, chapter): {term_key: uses}} from term_uses()."""
+    out = {}
+    for key, uses in term_uses().items():
+        for u in uses:
+            for v in u.verses:
+                ref = refs.parse(v)
+                counts = out.setdefault((ref.book, ref.chapter), {})
+                counts[key] = counts.get(key, 0) + 1
+    return out
+
+
+def term_chips(keys, lang):
+    """Key terms as chips: the lemma and its sense in lang, to its page."""
+    chips = []
+    for key in keys:
+        term = validate.KEY_TERMS[key]
+        sense, sense_lang = term_sense(term, lang)
+        chips.append(f'<li><a class="term-chip" href="{url(lang, term_path(term))}">{term_lemma(term)} '
+                     f'<span{lang_attr(sense_lang, lang)}>{html.escape(sense)}</span></a></li>')
+    return f'<ul class="term-chips">{"".join(chips)}</ul>'
+
+
+def chapter_terms_html(book, chapter, lang):
+    """A chapter's key terms, most used first, linking to their pages."""
+    counts = terms_by_chapter().get((book, chapter))
+    if not counts:
+        return ""
+    keys = sorted(counts, key=lambda k: -counts[k])[:8]
+    return (f'<section class="chapter-terms" aria-labelledby="chapter-terms-h">'
+            f'<h2 class="label" id="chapter-terms-h">{catalog(lang)["book_page"]["chapter_terms"]}</h2>'
+            f'{term_chips(keys, lang)}</section>')
+
+
+@functools.lru_cache(maxsize=None)
+def entities_by_book():
+    """{book: [(verses named in, path, entity)]} for people and places with
+    pages (entities()), most named first."""
+    out = {}
+    for path, e in entities()[0].items():
+        if e["kind"] not in ("person", "place"):
+            continue
+        counts = {}
+        for v in e["verses"]:
+            b = refs.parse(v).book
+            counts[b] = counts.get(b, 0) + 1
+        for b, n in counts.items():
+            out.setdefault(b, []).append((n, path, e))
+    return {b: sorted(xs, key=lambda x: (-x[0], x[2]["name"])) for b, xs in out.items()}
+
+
+def book_overview(book, chaps, lang):
+    """A book at a glance: its chapters to scale by verses (each linked,
+    named by its first heading), its reading time, its key terms and, in
+    English, the people and places it names most."""
+    ui = catalog(lang)["book_page"]
+    band = []
+    for p in chaps:
+        n = len(own_verses(p.records, p.chapter))
+        first = next((headings()[r["id"]][lang] for r in p.records
+                      if r["id"] in headings() and headings()[r["id"]].get(lang)), "")
+        label = ui["chapter"].replace("{n}", str(p.chapter)) + (f": {plain(markup.render(first))}" if first else "")
+        band.append(f'<a href="{url(lang, chapter_url(book, p.chapter))}" style="flex-grow: {n}" '
+                    f'title="{html.escape(label)}" aria-label="{html.escape(label)}"><span>{p.chapter}</span></a>')
+    minutes = reading_minutes([r for p in chaps for r in p.records], lang)
+    time = (ui["read_hours"].replace("{n}", f"{minutes / 60:.0f}") if minutes >= 90
+            else ui["read_minutes"].replace("{n}", str(max(1, round(minutes)))))
+    counts = {}
+    for p in chaps:
+        for key, n in terms_by_chapter().get((book, p.chapter), {}).items():
+            counts[key] = counts.get(key, 0) + n
+    terms = (f'<div><h3 class="label">{t(lang, "terms.title")}</h3>'
+             f'{term_chips(sorted(counts, key=lambda k: -counts[k])[:8], lang)}</div>' if counts else "")
+    named = ""
+    if lang == "en":
+        for kind, key in (("person", "people"), ("place", "places")):
+            top = [(path, e) for _, path, e in entities_by_book().get(book, []) if e["kind"] == kind][:8]
+            if top:
+                links = "".join(f'<li><a href="{path}">{html.escape(e["name"])}</a></li>' for path, e in top)
+                named += f'<div><h3 class="label">{ui[key]}</h3><ul class="name-chips">{links}</ul></div>'
+    return (f'<section class="book-glance" aria-labelledby="book-glance-h">'
+            f'<h2 class="label" id="book-glance-h">{ui["glance"]} · <span class="glance-time">{time}</span></h2>'
+            f'<nav class="chapter-band{" dense" if len(chaps) > 30 else " mid" if len(chaps) > 12 else ""}" aria-label="{ui["chapters"]}">{"".join(band)}</nav>'
+            f'<div class="glance-grid">{terms}{named}</div></section>')
 
 
 def book_ld(book, lang, intro, chaps):
@@ -6082,6 +6213,9 @@ def home_page(lang="en"):
 """
     feed = (f'\n<link rel="alternate" type="application/atom+xml" '
             f'title="{html.escape(SITE_NAME + " · " + t(lang, "home.votd"))}" href="{votd_feed_url(lang)}">')
+    if lang == "en":
+        feed += "".join(f'\n<meta name="{name}" content="{html.escape(value)}">'
+                        for name, value in SITE_VERIFICATION if value)
     # Named for what people search ("free Bible in Spanish"), not only the
     # site's name, which page() adds after it.
     return page(lang, t(lang, "home.title"), body + website_ld(lang), path="/", current="/", head=feed)
@@ -8772,6 +8906,8 @@ def build(out):
     files["404.html"] = not_found_page()
     files.update(sitemaps(indexed))
     files["robots.txt"] = robots_txt()
+    files["build.json"] = json.dumps({"commit": BUILD_COMMIT,
+                                      "built": datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")})
     files[f"{indexnow.KEY}.txt"] = indexnow.KEY
     files[indexnow.MANIFEST] = json.dumps(fingerprints, separators=(",", ":"), sort_keys=True)
     files["llms.txt"] = llms_txt()
