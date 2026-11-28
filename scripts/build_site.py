@@ -942,6 +942,7 @@ def footer_links(lang):
         feeds.append((feed_url(lang), t(lang, "articles.feed"), None))
     project = [(url(lang, "/about/"), t(lang, "footer.about"), None),
                (url(lang, "/about/beliefs/"), t(lang, "nav.beliefs"), None),
+               ("/whats-new/", "What's new", None if lang == "en" else "en"),
                (url(lang, "/download/"), catalog(lang)["download"]["nav"], None),
                *feeds,
                (url(lang, "/about/#credits"), t(lang, "nav.credits"), None),
@@ -1039,6 +1040,11 @@ def review_share(lang):
     return len(mine), sum(r["status"] in APPROVED for r in mine)
 
 
+# The article on how AI drafts the text and what review means, which the
+# footer's review line links to (and /about/ai/ redirects to).
+AI_ARTICLE = "ai-assisted-translation-and-human-review"
+
+
 def review_status(lang):
     """The footer's review line: what review means, the share of lang's
     sentences a named reviewer has approved as a bar and a count, and an
@@ -1050,7 +1056,9 @@ def review_status(lang):
     pct = max(pct, 1) if approved else pct
     meter = (f'<p class="foot-meter"><span class="foot-bar" aria-hidden="true"><i style="width:{pct}%"></i></span>'
              f'<span>{t(lang, "footer.reviewed", pct=pct)}</span></p>') if approved else ""
-    return (f'<div class="foot-review"><p>{t(lang, "footer.review")}</p>'
+    ai = next(a for a in load_articles("en") if a["slug"] == AI_ARTICLE)
+    ai_href = url(lang, article_url(ai)) if lang in article_languages(ai) else article_url(ai)
+    return (f'<div class="foot-review"><p>{t(lang, "footer.review")} <a href="{ai_href}">{t(lang, "footer.ai_how")}</a></p>'
             f'{meter}<p><a class="foot-reviewer" href="{url(lang, "/#help")}">{t(lang, "footer.reviewer_ask")}'
             f'{icon(ICONS["arrow"], 15)}</a></p></div>')
 
@@ -5829,6 +5837,81 @@ def votd_feed(lang="en", today=None):
             f"{''.join(entries)}</feed>\n")
 
 
+# What's new (/whats-new/ and its Atom feed, English): the pull requests
+# merged into main over the last WHATS_NEW_DAYS days, newest first, from
+# git's first-parent history ("Add Hausa Ruth (#1290)"). A shallow clone has
+# no history, and the page then points to GitHub.
+WHATS_NEW_DAYS = 45
+WHATS_NEW_SKIP = re.compile(r"^(Merge |Bump |Revert \")")
+
+
+@functools.cache
+def whats_new():
+    """[(date, subject, pull request number)], newest first."""
+    try:
+        shallow = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT,
+                                 capture_output=True, text=True, check=True).stdout.strip()
+        if shallow != "false":
+            return []
+        log = subprocess.run(["git", "log", "--first-parent", f"--since={WHATS_NEW_DAYS} days ago",
+                              "--format=%cs%x01%s", "HEAD"], cwd=ROOT, capture_output=True, text=True,
+                             check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return []
+    out = []
+    for line in log.splitlines():
+        day, _, subject = line.partition("\x01")
+        m = re.search(r"\s*\(#(\d+)\)$", subject)
+        if not m or WHATS_NEW_SKIP.match(subject):
+            continue
+        out.append((day, subject[:m.start()], int(m[1])))
+    return out
+
+
+WHATS_NEW_FEED = "/whats-new.xml"
+
+
+def whats_new_page(lang="en"):
+    days = {}
+    for day, subject, n in whats_new():
+        days.setdefault(day, []).append(
+            f'<li><a href="{GITHUB_URL}/pull/{n}">{html.escape(subject)}</a> <span class="wn-n">#{n}</span></li>')
+    listing = "".join(f'<section class="wn-day"><h2><time datetime="{day}">'
+                      f'{datetime.date.fromisoformat(day).strftime("%-d %B %Y")}</time></h2><ul>{"".join(items)}</ul></section>'
+                      for day, items in days.items())
+    if not listing:
+        listing = f'<p>The list is built from the project\'s history, which this build did not have. See <a href="{GITHUB_URL}/pulls?q=is%3Apr+is%3Amerged">merged pull requests on GitHub</a>.</p>'
+    body = f"""
+<header class="page-head">
+<p class="eyebrow">About</p>
+<h1>What's new</h1>
+<p class="dek">Every change merged into the site in the last {WHATS_NEW_DAYS} days, newest first: new books and languages,
+fixes to the text, and new features. Each links to its pull request, where the change and its checks can be read in full.</p>
+<p class="actions"><a class="button ghost" href="{WHATS_NEW_FEED}">{icon(ICONS["feed"])}Follow in a feed reader (Atom)</a></p>
+</header>
+<div class="whats-new">{listing}</div>
+"""
+    return page(lang, "What's new", body, path="/whats-new/", current="/about/", translated=("en",),
+                head=f'\n<link rel="alternate" type="application/atom+xml" title="{SITE_NAME} · What\'s new" href="{WHATS_NEW_FEED}">',
+                description="Every change merged into Open Word Bible in the last few weeks: new books, languages, fixes and features.")
+
+
+def whats_new_feed():
+    """The Atom feed of whats_new(), one entry a pull request."""
+    def esc(text):
+        return html.escape(text, quote=False)
+    items = whats_new()
+    updated = items[0][0] if items else datetime.date.today().isoformat()
+    entries = "".join(f'<entry><title>{esc(subject)}</title><link href="{GITHUB_URL}/pull/{n}"/>'
+                      f"<id>{GITHUB_URL}/pull/{n}</id><updated>{day}T00:00:00Z</updated></entry>\n"
+                      for day, subject, n in items)
+    return ('<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">\n'
+            f"<title>{esc(SITE_NAME)} · What's new</title>\n"
+            f'<link href="{SITE_URL}/whats-new/"/>\n<link rel="self" href="{SITE_URL}{WHATS_NEW_FEED}"/>\n'
+            f"<id>{SITE_URL}{WHATS_NEW_FEED}</id>\n<updated>{updated}T00:00:00Z</updated>\n"
+            f"<author><name>{SITE_NAME}</name></author>\n{entries}</feed>\n")
+
+
 def data_html(lang="en"):
     """The download page's offer to builders: the whole translation and
     its reasoning records, and the data model, all CC0. The API is not
@@ -8525,6 +8608,8 @@ def build(out):
         add("/read/", read_page(lang))
         add("/about/", about_page(lang))
         add("/about/beliefs/", beliefs_page(lang))
+        if lang == "en":
+            add("/whats-new/", whats_new_page(lang))
         add("/download/", download_page(lang))
         add("/about/privacy/", legal_page(lang, "privacy", "/about/privacy/"))
         add("/about/terms-of-use/", legal_page(lang, "terms_of_use", "/about/terms-of-use/"))
@@ -8629,6 +8714,7 @@ def build(out):
     files[indexnow.MANIFEST] = json.dumps(fingerprints, separators=(",", ":"), sort_keys=True)
     files["llms.txt"] = llms_txt()
     files["favicon.svg"] = FAVICON
+    files[WHATS_NEW_FEED.lstrip("/")] = whats_new_feed()
     files["sprite.svg"] = sprite()[0]
     files["manifest.webmanifest"] = manifest()
     files["sw.js"] = service_worker()
