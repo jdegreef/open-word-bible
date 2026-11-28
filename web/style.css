@@ -3375,6 +3375,15 @@ html[dir="rtl"] .term-book:not([open]) summary::before { transform: translateY(-
 .familiar-note .link-button { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
 .verse.familiar sup:first-child::after, .verse.familiar .line:first-child > sup:first-child::after { content: "\2022"; color: var(--gold); margin-inline-start: 1px; }
 @media print { .chap-levels { display: none !important; } }
+/* A verse reference in an article (site.js) and its popover. */
+a.vref { text-decoration-style: dotted; text-underline-offset: 3px; }
+.vref-pop { position: absolute; z-index: 60; box-sizing: border-box; padding: 12px 14px; background: var(--surface);
+  border: 1px solid var(--line-strong); border-radius: var(--radius-sm); box-shadow: var(--shadow-pop);
+  font-family: var(--sans); font-size: 13px; color: var(--text); }
+.vref-pop strong { display: block; color: var(--muted); font-weight: 600; }
+.vref-pop .vref-text { font-family: var(--read-font); font-size: 16px; line-height: 1.55; margin: 4px 0 8px; }
+.vref-pop .vref-text sup { font-family: var(--sans); font-size: 11px; color: var(--accent); font-weight: 700; margin-inline: 1px 2px; }
+.vref-pop .vref-more { color: var(--accent); font-weight: 600; text-decoration: none; }
 /* A book at a glance (book_overview): its chapters to scale by verses,
    its reading time, key terms and, in English, its people and places. */
 .book-glance { margin: 22px 0 8px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
