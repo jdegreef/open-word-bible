@@ -24,10 +24,9 @@ from django.db.models import Count, Max
 from rest_framework.exceptions import NotFound, ValidationError
 from rest_framework.response import Response
 
-from api.views import record_json
 from owb import languages
 from texts.models import Edition, Verse
-from translation.models import Sentence
+from translation.models import Rendering, Sentence
 
 from .permissions import admin_view
 from .progress import CHAPTERS, book_name
@@ -46,9 +45,16 @@ TOP = 25
 
 
 def measure(book, lang, n):
-    sentences = list(Sentence.objects.filter(book=book).select_related("source_edition")
-                     .prefetch_related("renderings", "decisions").order_by("chapter", "verse", "number"))
-    records = [record_json(s) for s in sentences]
+    # What compare() reads, for the one language compared: its id, refs and
+    # renderings. Building whole records loaded every language's renderings
+    # and every decision (Psalms: 3.8 s for a 5.5 KB answer).
+    records = [{"id": rid, "refs": verse_ids, "renderings": {lang: {}}}
+               for rid, verse_ids in Sentence.objects.filter(book=book).order_by("chapter", "verse", "number")
+               .values_list("record_id", "refs")]
+    by_id = {r["id"]: r for r in records}
+    for rid, level, text in (Rendering.objects.filter(sentence__book=book, language=lang)
+                             .values_list("sentence__record_id", "level", "text")):
+        by_id[rid]["renderings"][lang][level] = text
     editions = list(Edition.objects.filter(kind=Edition.Kind.REFERENCE, language=EDITION_LANGUAGE.get(lang, ""))
                     .order_by("code"))
     texts = {e.code: {} for e in editions}
@@ -80,11 +86,19 @@ def measure(book, lang, n):
     }
 
 
+def cache_key(book, lang, n):
+    """Where book's answer is kept: fresh when its sentences change or a
+    reference Bible is re-imported."""
+    changed = Sentence.objects.filter(book=book).aggregate(t=Max("updated_at"))["t"]
+    loaded = Edition.objects.filter(kind=Edition.Kind.REFERENCE).aggregate(t=Max("imported_at"))["t"]
+    return "staff.overlap.{}.{}.{}.{}.{}".format(book, lang, n, *(t.timestamp() if t else 0 for t in (changed, loaded)))
+
+
 @admin_view("overview")
 def overlap(request, code):
-    book = code.upper()
-    if book not in CHAPTERS:
-        raise NotFound(f"Unknown book {code!r}")
+    book = _book(code)
+    if book is None:
+        raise NotFound(f"There's no book called \u201c{code}\u201d. Choose one from the list.")
     lang = request.query_params.get("lang", "en")
     if lang not in EDITION_LANGUAGE:
         raise ValidationError({"lang": "Choose a reading language."})
@@ -92,15 +106,26 @@ def overlap(request, code):
         n = min(max(int(request.query_params.get("min", 6)), 4), 12)
     except ValueError:
         n = 6
-    # Fresh when the book's sentences change or a reference Bible is re-imported.
-    changed = Sentence.objects.filter(book=book).aggregate(t=Max("updated_at"))["t"]
-    loaded = Edition.objects.filter(kind=Edition.Kind.REFERENCE).aggregate(t=Max("imported_at"))["t"]
-    key = "staff.overlap.{}.{}.{}.{}.{}".format(book, lang, n, *(t.timestamp() if t else 0 for t in (changed, loaded)))
+    key = cache_key(book, lang, n)
     answer = cache.get(key)
     if answer is None:
         answer = measure(book, lang, n)
         cache.set(key, answer, 3600)
-    return Response({**answer, "languages": _languages()})
+    return Response({**answer, "languages": _languages(), "books": BOOKS})
+
+
+# Every book, in Bible order, for the page's list.
+BOOKS = [{"code": c, "name": book_name(c)} for c in CHAPTERS]
+
+
+def _book(text):
+    """A book's code from its code or its English name ("jhn", "John",
+    "1 john"), else None."""
+    key = " ".join(str(text).split()).casefold()
+    for c in CHAPTERS:
+        if key in (c.casefold(), book_name(c).casefold()):
+            return c
+    return None
 
 
 def _languages():

@@ -7,6 +7,8 @@ import re
 import zipfile
 import shutil
 import tempfile
+import threading
+import time
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from unittest import mock
@@ -15,6 +17,7 @@ from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core import mail
 from django.core.cache import cache
+from django.core.cache.backends.locmem import LocMemCache
 from django.core.management import CommandError, call_command
 from django.db import OperationalError, connection
 from django.test import SimpleTestCase, TestCase, override_settings
@@ -99,7 +102,7 @@ class AccessTest(AdminTestCase):
         for pattern, view in admin_routes():
             path = "/api/admin/" + pattern.replace("<str:code>", "JHN").replace("<int:message_id>", "1") \
                 .replace("<int:user_id>", "1").replace("<int:role_id>", "1") \
-                .replace("<int:assignment_id>", "1")
+                .replace("<int:assignment_id>", "1").replace("<int:event_id>", "1")
             allowed = [m.lower() for m in view.cls().allowed_methods if m not in ("OPTIONS",)]
             method = allowed[0]
             self.assertEqual(getattr(APIClient(), method)(path).status_code, 401, path)
@@ -625,10 +628,16 @@ class FixTest(AdminTestCase):
         self.assertIn("**File:** `content/JHN/JHN.1.1-18.json`", body["body"])
         self.assertIn("- Balanced: x", body["body"])
         self.assertNotIn("- Literal:", body["body"])
-        self.assertIn("> La Parole, s'il vous plaît", body["body"])
+        # The issue is public: the reader's message is named, never quoted,
+        # and the editor is named without their address.
+        self.assertNotIn("La Parole, s'il vous plaît", body["body"])
+        self.assertIn(f"Prompted by a reader's suggestion (admin inbox #{message.id}).", body["body"])
+        self.assertIn("Requested in the admin by an editor.", body["body"])
+        self.assertNotIn("ed@example.org", body["body"])
         self.assertIn(f'"message": {message.id}', body["body"])
         message.refresh_from_db()
         self.assertEqual(message.note, "Fix requested: #9")
+        self.assertEqual((message.status, message.fix_issue), ("fixing", 9))   # awaiting the fix, not an editor
         action = AdminAction.objects.get(action="fix.request")
         self.assertEqual((action.target, action.detail["verse"]), ("#9 JHN.1.1.s1", "JHN.1.1"))
         # The inspector lists it.
@@ -887,6 +896,36 @@ class WorkTest(AdminTestCase):
             self.admin.get("/api/admin/work/")   # a second page doesn't start a second refresh
         self.assertEqual(started, [True])
 
+    def test_with_no_copy_kept_the_page_waits_on_github_only_so_long(self):
+        from staff import work as staff_work
+        answer = threading.Event()
+        # The thread asking GitHub has its own database connection, which
+        # doesn't see this test's transaction: a cache in memory instead.
+        kept = LocMemCache("work-test", {})
+
+        def slow(path, method="GET", body=None, stop=None):
+            answer.wait(5)
+            return []
+        with mock.patch("staff.github.call", side_effect=slow), mock.patch("staff.work.WAIT", 0.2), \
+                mock.patch("staff.work.cache", kept):
+            start = time.perf_counter()
+            data = self.admin.get("/api/admin/work/").json()
+            self.assertLess(time.perf_counter() - start, 2)
+            self.assertTrue(data["pending"])
+            self.assertIn("still being asked", data["error"])
+            self.assertEqual((data["items"], data["days"]), ([], 30))
+            # A second page doesn't start a second round of requests meanwhile.
+            self.assertTrue(self.admin.get("/api/admin/work/").json()["pending"])
+            answer.set()
+            for _ in range(100):
+                if kept.get(staff_work.KEY) and not kept.get(staff_work.KEY + ".refreshing"):
+                    break
+                time.sleep(0.05)
+            self.assertEqual(kept.get(staff_work.KEY)["items"], [])
+            data = self.admin.get("/api/admin/work/").json()
+        self.assertNotIn("pending", data)
+        self.assertTrue(data["fetched_at"])
+
     def test_github_out_of_reach_still_says_the_window(self):
         # The page's heading reads days and stale_hours ("the last undefined days" before).
         with mock.patch("staff.github.call", side_effect=staff_github.GitHubError):
@@ -907,6 +946,54 @@ class WorkTest(AdminTestCase):
         self.assertEqual(len(mail.outbox), 1)
         inbox = self.admin.get("/api/admin/inbox/?status=done").json()["messages"]
         self.assertEqual(inbox[0]["fix_url"], "https://github.com/x/y/pull/30")
+
+    @override_settings(OWB_GITHUB_TOKEN="t")
+    def test_one_request_for_many_sentences_and_a_term_change_for_the_founder(self):
+        for rid in ("JHN.2.1.s1", "JHN.2.2.s1"):
+            sentence(rid, ("en", "fr"))
+        issue = {"number": 50, "html_url": "https://github.com/x/y/issues/50"}
+        with mock.patch("staff.github.call", return_value=issue) as call:
+            r = self.admin.post("/api/admin/fixes/batch/", {"language": "fr", "records": ["JHN.2.1.s1", "JHN.2.2.s1"],
+                                                           "levels": ["B"], "change": "la Parole"}, format="json")
+            self.assertEqual(r.status_code, 201)
+            filed = call.call_args.args[2]
+            self.assertEqual(filed["labels"], ["fix-request"])
+            self.assertIn('"kind": "batch"', filed["body"])
+            self.assertIn("`JHN.2.2.s1`", filed["body"])
+            r = self.admin.post("/api/admin/fixes/term/", {"slug": "grace", "change": "favour at R"}, format="json")
+            self.assertEqual(r.status_code, 201)
+            self.assertEqual(call.call_args.args[2]["labels"], ["key-term"])
+        bad = self.admin.post("/api/admin/fixes/batch/", {"language": "fr", "records": ["NOPE.1.1.s1"],
+                                                         "change": "x"}, format="json")
+        self.assertEqual(bad.json()["code"], "invalid_records")
+
+    @override_settings(OWB_GITHUB_TOKEN="t")
+    def test_a_declined_fix_brings_the_message_back_with_a_reply_drafted(self):
+        m = ReaderMessage.objects.create(user=self.reader, kind="suggestion", verse="JHN.1.2", language="fr",
+                                         text="Plutôt « au commencement »", status="fixing", fix_issue=40)
+        issue = {"number": 40, "title": "Fix John 1:2 (French)", "html_url": "https://github.com/x/y/issues/40",
+                 "state": "closed", "state_reason": "not_planned", "labels": [{"name": "fix-request"}],
+                 "created_at": "2026-10-16T10:00:00Z", "closed_at": "2026-10-17T10:00:00Z", "assignees": [],
+                 "body": '<!-- fix-request {"record": "JHN.1.2.s1", "message": %d} -->' % m.id}
+
+        def github(path, method="GET", body=None, stop=None):
+            if path.startswith("issues/40/comments"):
+                return [{"body": "The wording follows the French style brief here. <!-- worker -->"}]
+            return [] if path.startswith("pulls") else [issue]
+        with mock.patch("staff.github.call", side_effect=github):
+            # The inbox shows the fix's state while it is open.
+            call_command("sync_fixes", stdout=io.StringIO())
+        m.refresh_from_db()
+        self.assertEqual(m.status, "new")
+        self.assertIn("The wording follows the French style brief here.", m.follow_up)
+        self.assertNotIn("worker", m.follow_up)
+        self.assertIn("Fix #40 closed without a change", m.note)
+        self.assertEqual(mail.outbox, [])   # an editor sends the reply, not the job
+        # The reader saw it as waiting all along.
+        m.status = "fixing"
+        m.save()
+        mine = client_for(self.reader).get("/api/messages").json()
+        self.assertEqual({x["status"] for x in mine if x["id"] == m.id}, {"new"})
 
     def test_sync_fixes_needs_a_token(self):
         out = io.StringIO()
@@ -935,6 +1022,11 @@ class OverlapTest(AdminTestCase):
         self.assertEqual(data["longest_runs"][0]["verse"], "JHN.1.1")
         self.assertEqual(self.admin.get("/api/admin/overlap/jhn/?lang=sw").json()["editions"], [])
         self.assertEqual(self.admin.get("/api/admin/overlap/xyz/").status_code, 404)
+        # A book by its English name too, and every book for the page's list.
+        by_name = self.admin.get("/api/admin/overlap/John/?lang=en&min=6").json()
+        self.assertEqual(by_name["book"], "JHN")
+        self.assertEqual((len(by_name["books"]), by_name["books"][0]), (66, {"code": "GEN", "name": "Genesis"}))
+        self.assertEqual(self.admin.get("/api/admin/overlap/1%20john/").json()["book"], "1JN")
         # Every reading language is offered, saying which have a Bible to compare with.
         offered = {lang["code"]: lang["references"] for lang in data["languages"]}
         self.assertEqual(set(offered), set(languages.CODES))

@@ -162,10 +162,11 @@ class LanguagesTest(unittest.TestCase):
             if build_site.load_articles(lang):
                 keys += ("nav.all_articles",)
             cat = build_site.catalog(lang)
-            # The header's menus and the gear menu's settings ("Theme",
-            # "Night") come from the language's nav script, which every
-            # page loads, so they count as the page's own.
-            nav = self.read(f"nav-{lang}.js")
+            # The gear menu's settings ("Theme", "Night") come from the
+            # language's nav script, which every page loads, and the
+            # header's menus from its menus file, which every page fetches
+            # when they are opened, so they count as the page's own.
+            nav = self.read(f"nav-{lang}.js") + self.read(f"menus-{lang}.json")
             for rel in self.english_pages():
                 # The passage data and the text written into the page may
                 # hold the same words as Bible text (Genesis 1:5 names the
@@ -322,7 +323,9 @@ class LanguagesTest(unittest.TestCase):
         for path in (p for lang in OTHERS for p in (self.out / lang).rglob("index.html")):
             for href in re.findall(r'href="(/[^"#?]*)', path.read_text(encoding="utf-8")):
                 target = self.out / href.lstrip("/")
-                self.assertTrue(target.is_file() or (target / "index.html").is_file(), (path, href))
+                # Or a page the Worker draws (build_site.WORKER_PAGES): a verse's or a level's.
+                self.assertTrue(target.is_file() or (target / "index.html").is_file()
+                                or build_site.worker_draws(href), (path, href))
 
     def test_account_page_speaks_the_page_language(self):
         page = self.read("es/account/index.html")

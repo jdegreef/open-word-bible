@@ -88,7 +88,7 @@ services:
         value: application/manifest+json
       # Scripts, style sheets and reader data are always named with their
       # content hash (/reader.js?v=..., scripts/build_site.py asset,
-      # chapter_shared, reader_shared), so a deploy that changes one names a
+      # chapter_shared, reader_shared, menus_file), so a deploy that changes one names a
       # new URL and browsers may keep each copy a year. Named one by one, not
       # /*.js, which would take in /sw.js above; tests/test_headers.py keeps
       # the list in step with build_site.WEB_FILES and checks that the built
@@ -161,6 +161,9 @@ services:
         name: Cache-Control
         value: public, max-age=31536000, immutable
       - path: /chapter-data/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /menus-*.json
         name: Cache-Control
         value: public, max-age=31536000, immutable
     # Renamed pages keep their old addresses working.
@@ -661,7 +664,9 @@ services:
 
   # Imports content/ into the database and updates search, every hour
   # (backend/import_job.sh): what owb-api's pre-deploy used to do on every
-  # deploy. It then opens the admin's slow pages once (warm_admin). A run with nothing changed takes a minute or so; one after a
+  # deploy. It then measures each language's content checks for the admin
+  # (precompute_checks) and opens the admin's slow pages once (warm_admin).
+  # A run with nothing changed takes a minute or so; one after a
   # big merge may take most of the hour, and leaves what it could not
   # finish for the next. Billed by the minute it runs, at the plan's rate,
   # rather than as pipeline minutes. Standard (2 GB) for the search

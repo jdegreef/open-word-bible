@@ -136,8 +136,8 @@
 // scripts/build_site.py): the colour mode, then the reading text's size,
 // typeface and line spacing. Each radiogroup is one setting (data-pref); a
 // choice is kept in localStorage as owb-<pref> and applied as data-<pref> on
-// <html>, and the default (data-default; "light", Paper, for the colour mode)
-// removes both. "auto" is a choice like any other: it follows the device. The inline boot script in each page
+// <html>, and the default (data-default; "auto" for the colour mode, which
+// follows the device) removes both. The inline boot script in each page
 // applies saved choices before paint.
 (function () {
   "use strict";
@@ -227,6 +227,63 @@
 
   function panel(t) { return document.getElementById(t.getAttribute("aria-controls")); }
 
+  // The panels come empty in the page: they are one file per language,
+  // named in the nav's data-menus (menus_file in scripts/build_site.py),
+  // fetched the first time a reader reaches for the menus (a pointer over
+  // them, focus in them, the menu button), so it is usually here before the
+  // click. The link to this page is marked for a screen reader, and on a
+  // chapter page its book in the Read menu.
+  var source = nav.getAttribute("data-menus");
+  var loading = null;
+
+  function fill(menus) {
+    var here = location.pathname.replace(/index\.html$/, "");
+    var book = /\/([a-z0-9]{3})\/\d+\/$/.exec(here);
+    triggers.forEach(function (t) {
+      var p = panel(t), html = menus[p.id.replace(/^dd-/, "")];
+      if (p.firstChild || !html) return;
+      p.innerHTML = html;
+      p.querySelectorAll("a.dd-item, a.dd-all").forEach(function (a) {
+        if (a.getAttribute("href") === here) a.setAttribute("aria-current", "page");
+      });
+      if (book) p.querySelectorAll('[data-book="' + book[1] + '"]').forEach(function (a) {
+        a.setAttribute("aria-current", "true");
+      });
+    });
+    // For the scripts that fill links in the panels (Continue reading).
+    document.dispatchEvent(new CustomEvent("owb:menus"));
+  }
+
+  // Resolves true once the panels are in, or false if they couldn't be
+  // fetched (the next try fetches again).
+  function load() {
+    if (!source) return Promise.resolve(true);
+    if (!loading) {
+      loading = fetch(source).then(function (r) {
+        if (!r.ok) throw new Error("menus: " + r.status);
+        return r.json();
+      }).then(function (menus) { fill(menus); return true; }, function () {
+        loading = null;
+        return false;
+      });
+    }
+    return loading;
+  }
+
+  // Runs then() with the trigger's panel filled. Without it, the trigger
+  // leads to its section's page instead (data-href).
+  function withPanel(t, then) {
+    if (panel(t).firstChild) { then(); return; }
+    load().then(function (ok) {
+      if (ok && panel(t).firstChild) then();
+      else if (t.getAttribute("data-href")) location.href = t.getAttribute("data-href");
+    });
+  }
+
+  ["pointerover", "focusin", "touchstart"].forEach(function (type) {
+    nav.addEventListener(type, load, { passive: true });
+  });
+
   function setOpen(t, show) {
     var p = panel(t);
     p.hidden = !show;
@@ -265,15 +322,17 @@
   triggers.forEach(function (t) {
     t.addEventListener("click", function () {
       if (t.getAttribute("aria-expanded") === "true") setOpen(t, false);
-      else openOne(t);
+      else withPanel(t, function () { openOne(t); });
     });
     // Down arrow on a closed trigger opens it and moves into the panel.
     t.addEventListener("keydown", function (e) {
       if (e.key !== "ArrowDown") return;
       e.preventDefault();
-      openOne(t);
-      var first = panel(t).querySelector("a");
-      if (first) first.focus();
+      withPanel(t, function () {
+        openOne(t);
+        var first = panel(t).querySelector("a");
+        if (first) first.focus();
+      });
     });
     // Leaving an open item by keyboard closes its panel.
     t.parentNode.addEventListener("focusout", function (e) {
@@ -283,8 +342,10 @@
   });
 
   if (menuBtn) {
+    menuBtn.addEventListener("pointerover", load, { passive: true });
     menuBtn.addEventListener("click", function () {
       var show = !nav.classList.contains("open");
+      if (show) load();
       showMenu(show);
       if (show) nav.querySelector(".nav-link").focus();
     });
@@ -419,6 +480,8 @@
   fill();
   // A place from the reader's other devices (the sync below).
   document.addEventListener("owb:synced", fill);
+  // The Read menu's link, once the header's menus are fetched.
+  document.addEventListener("owb:menus", fill);
 })();
 
 // The Read page's books open in place; a link to one (/read/#jhn), from the
@@ -1247,6 +1310,8 @@ window.OWBRenumber = (function () {
   var asked = null;
   try { asked = localStorage.getItem("owb-lang") || localStorage.getItem("owb-lang-offer"); } catch (e) { return; }
   if (asked) return;
+  // A reader who came here from another page of the site chose this language.
+  try { if (document.referrer && new URL(document.referrer).origin === location.origin) return; } catch (e) { /* ignore */ }
   var page = document.documentElement.lang;
   var wanted = (navigator.languages || [navigator.language || ""]).map(function (l) { return String(l).slice(0, 2).toLowerCase(); });
   var link = null;
@@ -1277,7 +1342,10 @@ window.OWBRenumber = (function () {
   });
   bar.appendChild(go);
   bar.appendChild(no);
-  document.body.appendChild(bar);
+  // A band under the header, not a pill over the text.
+  var header = document.querySelector("header.site");
+  if (header && header.parentNode) header.parentNode.insertBefore(bar, header.nextSibling);
+  else document.body.appendChild(bar);
 })();
 
 // The 404 page (not_found_page in scripts/build_site.py): an address that

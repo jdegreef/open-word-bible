@@ -204,8 +204,8 @@
 
 /* Colour modes, shared with Ochorus: indigo with a gold accent. The reader
    picks one from the gear menu (web/site.js), which sets data-theme on
-   <html>; with no choice, the page is Paper (light). "Automatic"
-   (data-theme="auto") follows the device's light or dark setting. Every
+   <html>; with no choice (or "Automatic", data-theme="auto") the page
+   follows the device's light or dark setting. Every
    mode defines the same tokens. */
 :root, :root[data-theme="light"] {
   color-scheme: light;
@@ -220,7 +220,7 @@
   --accent-contrast: #ffffff;
   --accent-soft: #ecebf7;
   --accent-soft-border: #d9d7f0;
-  --gold: #b07d22;
+  --gold: #8a6114; /* 5.1:1 on --bg, AA for small text */
   --mark: #f8e6b8;
   --warn: #7d5815;
   --warn-bg: #f7ecd2;
@@ -229,7 +229,7 @@
   --shadow-pop: 0 14px 36px -8px rgb(90 70 40 / .25);
 }
 @media (prefers-color-scheme: dark) {
-  :root[data-theme="auto"] {
+  :root:not([data-theme]), :root[data-theme="auto"] {
     color-scheme: dark;
     --bg: #16130f;
     --surface: #201b15;
@@ -265,7 +265,7 @@
   --accent-contrast: #ffffff;
   --accent-soft: #e9e5f3;
   --accent-soft-border: #d7d2ec;
-  --gold: #9c6f1e;
+  --gold: #7f5a14; /* 5.3:1 on --bg */
   --mark: #f0d993;
   --warn: #775413;
   --warn-bg: #efe0c2;
@@ -537,13 +537,14 @@ header.site .tools { display: flex; align-items: center; gap: 8px; flex: none; }
    languages there. */
 @media (max-width: 560px) { .lang-menu { display: none; } }
 /* The offer to read in the browser's language, once. */
+/* A band under the header that pushes the page down, so it never covers
+   the text. */
 .lang-offer {
-  position: fixed; left: 50%; bottom: 16px; z-index: 40; transform: translateX(-50%);
-  display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; justify-content: center;
-  width: max-content; max-width: calc(100vw - 32px); padding: 10px 12px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow-pop);
+  display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap; justify-content: center;
+  padding: 8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px));
+  background: var(--accent-soft); border-bottom: 1px solid var(--accent-soft-border);
 }
-.lang-offer .button { padding: 8px 18px; font-size: 15px; }
+.lang-offer .button { padding: 6px 16px; font-size: 14.5px; }
 .lang-offer-no { border: 0; background: none; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; padding: 6px 10px; }
 .lang-offer-no:hover { color: var(--text); text-decoration: underline; }
 .prefs-menu {
@@ -1028,7 +1029,7 @@ details[open] > .book-tile .book-tile-name::after { content: " \25B4"; }
 .chapstrip + h1 { margin-top: 14px; }
 .turns { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 40px 0 0; padding-top: 28px; border-top: 1px solid var(--line); }
 .turn {
-  display: grid; gap: 2px; padding: 16px 20px; border: 1px solid var(--line); border-radius: var(--radius);
+  display: grid; gap: 2px; align-content: start; padding: 16px 20px; border: 1px solid var(--line); border-radius: var(--radius);
   background: var(--surface); box-shadow: var(--shadow-card); text-decoration: none;
   transition: border-color var(--fast) ease, transform var(--fast) ease;
 }
@@ -1510,6 +1511,17 @@ body.plain .chapter-book { display: none; }
 }
 .why-mark:hover, .why-mark[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
 .why-mark:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* Fingers need more room than the marks show: on a touch screen the
+   footnote letters grow a little and each mark, and each Why?, gets an
+   invisible ring that makes its target about 44px tall without moving the
+   text. */
+@media (pointer: coarse) {
+  .verse .fn { font-size: 13px; }
+  .fn-mark, .why-mark { position: relative; }
+  .fn-mark { padding-inline: 4px; }
+  .fn-mark::after, .why-mark::after { content: ""; position: absolute; inset: -12px -2px; }
+  .chap { min-width: 40px; height: 40px; }
+}
 .why-list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
 .why-item {
   display: block; width: calc(100% + 16px); text-align: start; padding: 6px 8px; margin: 0 -8px; border: 0; border-radius: 6px;
@@ -1651,9 +1663,10 @@ body.plain .echo-tags { display: none; }
 }
 /* Where the margin has no room: a small dot by the number of a verse with
    cross-references, which opens their previews. Its tap target is larger
-   than the dot. */
+   than the dot. Not on phones: nearly every verse has references, so a dot
+   by each number said nothing, and the verse's sheet lists them in full. */
 .xr-mark { display: none; }
-@media (max-width: 1179px) {
+@media (min-width: 861px) and (max-width: 1179px) {
   body.xr-on .xr-mark {
     display: inline-block; position: relative; width: 6px; height: 6px; margin-block: 0; margin-inline: 3px 1px; padding: 0;
     border: 0; border-radius: 50%; background: var(--accent); opacity: .5; vertical-align: .35em; cursor: pointer;
@@ -1985,6 +1998,10 @@ a.fn-pop-more { display: inline-block; text-decoration: none; }
   .settings-toggle > span:first-child { flex: none; }
   .settings-toggle[aria-expanded="false"] + .settings { display: none; }
   .settings .controls { padding-top: 12px; }
+  /* A choice wider than the sheet (View has five) wraps onto a second
+     line rather than running off the screen. */
+  .settings .control { flex-wrap: wrap; max-width: 100%; }
+  .settings .seg { flex-wrap: wrap; max-width: 100%; border-radius: 18px; }
 
   /* The reasoning panel becomes a bottom sheet over the text: tapping a
      verse slides it up and leaves the reader's place where it was. */
@@ -2152,7 +2169,7 @@ html.signed-in .sign-in-btn { visibility: hidden; }
 .danger { border-color: color-mix(in srgb, #b3261e 35%, var(--line)); }
 .danger h2 { color: #b3261e; }
 :root[data-theme="dark"] .danger h2, :root[data-theme="night"] .danger h2, :root[data-theme="contrast"] .danger h2 { color: #f2938c; }
-@media (prefers-color-scheme: dark) { :root[data-theme="auto"] .danger h2 { color: #f2938c; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .danger h2, :root[data-theme="auto"] .danger h2 { color: #f2938c; } }
 .danger-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 14px 0; border-top: 1px solid var(--line); }
 .danger-row:first-of-type { border-top: 0; padding-top: 0; }
 .danger-row h3 { font-size: 16px; margin: 0 0 4px; }
@@ -3169,3 +3186,156 @@ html[dir="rtl"] .term-book:not([open]) summary::before { transform: translateY(-
 .topic-passage h2 { font-family: var(--display); font-weight: 600; font-size: 20px; margin: 0 0 6px; }
 .topic-passage h2 a { color: inherit; }
 .topic-passage p { margin: 0 0 4px; }
+
+/* Study view, quieter: "Why?" is a small mark after a sentence rather
+   than a word in a pill, faint until its verse is pointed at or chosen, so
+   the reading line is not broken after every sentence. Its full label
+   stays for screen readers (web/reader.js why_label). */
+.text .why-mark {
+  display: inline-grid; place-items: center; width: 15px; height: 15px; padding: 0; margin-inline: 4px 3px;
+  border-color: var(--line-strong); color: var(--muted); font-size: 0; line-height: 1; vertical-align: 6px; opacity: .55;
+  transition: opacity var(--fast), border-color var(--fast), color var(--fast);
+}
+.text .why-mark::before { content: "?"; font-size: 10px; font-weight: 700; line-height: 1; }
+.text .verse:hover .why-mark, .text .verse[aria-current="true"] .why-mark, .text .why-mark:focus-visible,
+.text .why-mark[aria-expanded="true"] { opacity: 1; border-color: var(--accent); color: var(--accent); }
+@media (pointer: coarse) { .text .why-mark { width: 17px; height: 17px; } .text .why-mark::before { font-size: 11px; } }
+
+/* The wide panel before a verse is chosen: the chapter's sections as links
+   (web/reader.js chapterOutline). */
+.outline { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+.outline h3 { margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.outline ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.outline li { display: flex; align-items: baseline; gap: 10px; }
+.outline li a { flex: 1; padding: 4px 0; color: var(--text); text-decoration: none; font-family: var(--serif); font-size: 16px; line-height: 1.35; }
+.outline li a:hover { color: var(--accent); text-decoration: underline; }
+.outline-v { flex: none; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.outline-notes { font-size: 14px; font-weight: 600; color: var(--accent); }
+.outline a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.panel .outline + .keys { margin-top: 16px; }
+
+/* A cross-reference preview on a phone: a sheet at the foot of the screen
+   with a close button, not a pop-up over the text. */
+@media (max-width: 860px) {
+  .fn-pop.xr-pop {
+    position: fixed; left: 0 !important; right: 0; top: auto !important; bottom: 0; width: auto; z-index: 45;
+    max-height: 60vh; max-height: 60dvh; border-radius: 16px 16px 0 0; border-bottom: 0;
+    padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -10px 30px rgb(0 0 0 / .25);
+  }
+  .xr-pop .xr-close { position: sticky; top: 0; float: inline-end; margin: -6px -4px 0 8px; }
+
+/* The chapter picker (web/reader.js): a button beside the title opens the
+   book's chapters as a grid under it, instead of rows of pills above. */
+.title-row { position: relative; display: flex; align-items: center; gap: 6px; }
+.chapstrip + .title-row h1, .title-row h1 { margin-top: 14px; }
+.chap-pick {
+  display: grid; place-items: center; flex: none; width: 40px; height: 40px; margin-top: 10px;
+  border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--accent); cursor: pointer;
+  transition: border-color var(--fast), transform var(--fast);
+}
+.chap-pick:hover { border-color: var(--accent); }
+.chap-pick[aria-expanded="true"] svg { transform: rotate(180deg); }
+.chap-pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chap-pills.picker {
+  position: absolute; top: calc(100% + 4px); inset-inline: 0; z-index: 22;
+  display: flex; flex-wrap: wrap; gap: 6px; padding: 12px;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-pop);
+  max-height: 50vh; overflow-y: auto; overscroll-behavior: contain;
+}
+.chap-pills.picker[hidden] { display: none; }
+
+/* Phones: the text starts on the first screen. The summary shows two lines
+   until tapped, the source line and the book's count give way, and the
+   reading text is a little smaller, so a line holds more than five words. */
+@media (max-width: 860px) {
+  .chapstrip { margin-top: 16px; }
+  .chapstrip .chap-progress { display: none; }
+  .passage h1 { margin-top: 0; }
+  .passage .chapter-summary {
+    font-size: 16px; cursor: pointer;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .passage .chapter-summary[aria-expanded="true"] { display: block; -webkit-line-clamp: none; }
+  .passage .chapter-summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .passage .sub { display: none; }
+  .chapter-book { font-size: 14px; margin-bottom: 8px; }
+}
+@media (max-width: 600px) {
+  .text { font-size: calc(19.5px * var(--read-scale)); line-height: calc(1.7 * var(--read-leading)); }
+}
+
+/* Notes on phones: the first few, then "Show all" (web/reader.js drawNotes). */
+.notes-more {
+  margin: 8px 0 0; padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface);
+  color: var(--accent); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.notes-more:hover { border-color: var(--accent); }
+.notes-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* The phone reading bar (web/reader.js readingBar): previous chapter, this
+   one, next, with a line for how far through the chapter the reader is.
+   It and the header step aside while the reader scrolls down. */
+.read-bar { display: none; }
+@media (max-width: 860px) {
+  .read-bar {
+    display: flex; align-items: center; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
+    padding: 6px max(12px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+    background: var(--surface-2); background: color-mix(in srgb, var(--surface-2) 92%, transparent);
+    -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px);
+    border-top: 1px solid var(--line); transition: transform .22s ease;
+  }
+  .read-progress { position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: transparent; }
+  .read-progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .read-turn, .read-turn.gap {
+    display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%;
+    color: var(--accent); font-size: 30px; line-height: 1; text-decoration: none;
+  }
+  .read-turn:not(.gap) { border: 1px solid var(--line); background: var(--surface); }
+  .read-turn:focus-visible, .read-here:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .read-here {
+    flex: 1; min-width: 0; height: 44px; border: 0; background: none; color: var(--text); cursor: pointer;
+    font-family: var(--display); font-size: 17px; font-weight: 600;
+  }
+  .read-here span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body.has-read-bar main { padding-bottom: 64px; }
+  /* The confirmation toast sits above the bar rather than on it. */
+  body.has-read-bar .toast { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  body.reading-down .read-bar { transform: translateY(calc(100% + 2px)); }
+  body.sheet-open .read-bar, body.listening .read-bar { display: none; }
+  header.site { transition: transform .22s ease; }
+  body.reading-down header.site { transform: translateY(-100%); }
+}
+@media (max-width: 860px) and (prefers-reduced-motion: reduce) {
+  .read-bar, header.site { transition: none; }
+}
+:root[data-motion="reduce"] .read-bar, :root[data-motion="reduce"] header.site { transition: none; }
+@media print { .read-bar, .chap-pick { display: none !important; } }
+
+/* Under the next chapter's name: what it is about, so the end of a
+   chapter invites the next one. */
+.turn-dek { font-family: var(--serif); font-style: italic; font-size: 14.5px; line-height: 1.45; color: var(--muted); margin-top: 4px; }
+
+
+/* Arabic and Persian: footnote marks upright, not slanted Latin italic. */
+[dir="rtl"] .verse .fn, [dir="rtl"] .notes .note-mark, [dir="rtl"] .fn-pop .note-mark { font-style: normal; font-family: var(--serif); }
+
+/* The phone menu's "Sign in" line (build_site site_header): the header's
+   own button gives way there, so the phone header is search, gear, menu. */
+.nav-signin { display: none; }
+@media (max-width: 560px) {
+  html:not(.signed-in) .nav-signin { display: block; }
+  html:not(.signed-in) header.site .account-menu { display: none; }
+}
+
+/* A short confirmation at the foot of the screen (web/reader.js toast). */
+.toast {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 60;
+  transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
+  padding: 9px 16px; border-radius: 999px; background: var(--text); color: var(--bg);
+  font-family: var(--sans); font-size: 14px; font-weight: 600; box-shadow: var(--shadow-pop);
+  transition: opacity var(--fast) ease, transform var(--fast) ease;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+@media print { .toast { display: none; } }

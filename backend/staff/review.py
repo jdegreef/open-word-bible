@@ -14,7 +14,7 @@ POST /api/admin/review/<record_id>/  {layer, action: "undo", event}
         a key, say. The step goes from the trail and the activity log
         says it was taken back
 GET  /api/admin/review/flags/
-        open flags in every layer, for editors to act on
+        open flags in every layer, for editors to act on (staff/flags.py)
 
 A layer is the meaning of the sentences translated from one original
 language ("grc", the New Testament; "hbo", the Old), which scholar reviewers
@@ -61,8 +61,10 @@ from owb import languages, refs
 from texts.models import Word
 from translation.models import Decision, Rendering, ReviewEvent, ReviewState, Sentence, Status
 
+from . import hints
 from .inbox import verse_label
 from .models import record
+from . import people
 from .permissions import admin_view, is_super_admin
 from .snapshot import snapshot
 
@@ -80,6 +82,9 @@ def _meaning(layer):
     return layer in languages.ORIGINAL
 
 
+ORIGINAL_LAYERS = tuple(languages.ORIGINAL)
+
+
 def layer_json(code):
     if _meaning(code):
         name = languages.ORIGINAL[code]["name"]
@@ -89,13 +94,27 @@ def layer_json(code):
 
 
 def layers(user):
-    """The layers user may review: originals first, then reading languages."""
-    every = [*languages.ORIGINAL, *languages.READING]
+    """The layers user may open in review (queues, sentences, trails):
+    every layer for a super admin, otherwise those user reviews.
+    Originals first, then reading languages."""
     if is_super_admin(user):
-        return every
+        return [*languages.ORIGINAL, *languages.READING]
+    return reviewing(user)
+
+
+def reviewing(user):
+    """The layers user may approve and flag in: those of user's scholar
+    and language reviewer roles, for a super admin too (the charter: the
+    reviewed badge always means someone qualified checked it; a super
+    admin who reviews grants themselves the role)."""
     mine = set(user.roles.filter(kind__in=[Role.Kind.SCHOLAR_REVIEWER, Role.Kind.LANGUAGE_REVIEWER])
                .values_list("language", flat=True))
-    return [code for code in every if code in mine]
+    return [code for code in [*languages.ORIGINAL, *languages.READING] if code in mine]
+
+
+NOT_A_REVIEWER = ("Approving and flagging take a reviewer role for this layer, for a super admin too, so the "
+                  "reviewed badge always means a qualified person checked it. A super admin can grant one in "
+                  "Team & access.")
 
 
 def _scope(layer):
@@ -114,23 +133,62 @@ def _decision(d):
     return [d.key, d.category, d.levels, d.tokens, d.choice, d.alternatives, d.reason, d.uncertain, d.footnote]
 
 
+def _hash(parts):
+    return hashlib.sha256(json.dumps(parts, ensure_ascii=False).encode()).hexdigest()
+
+
+def _meaning_hash(sentence):
+    return _hash([sentence.literal_gloss, [_decision(d) for d in sentence.decisions.all() if d.layer == "meaning"]])
+
+
+def _wording_hash(sentence, layer):
+    return _hash([sorted((r.level, r.text) for r in sentence.renderings.all() if r.language == layer),
+                  [_decision(d) for d in sentence.decisions.all() if d.layer == "rendering" and d.language == layer]])
+
+
 def digest(sentence, layer):
     """What a reviewer of layer approves in sentence (renderings and
-    decisions prefetched), as a hash."""
+    decisions prefetched, the meaning's too: _with_texts), as a hash.
+
+    Wording is approved over the meaning it says: "w:<wording>:<meaning>",
+    so a change to the meaning alone (a merged meaning-change request)
+    sends a wording approval back for another look, and says that it was
+    the meaning that moved (meaning_moved). Approvals made before kept
+    the wording's hash alone, and are compared the old way (matches)."""
     if _meaning(layer):
-        parts = [sentence.literal_gloss, [_decision(d) for d in sentence.decisions.all() if d.layer == "meaning"]]
-    else:
-        parts = [sorted((r.level, r.text) for r in sentence.renderings.all() if r.language == layer),
-                 [_decision(d) for d in sentence.decisions.all()
-                  if d.layer == "rendering" and d.language == layer]]
-    return hashlib.sha256(json.dumps(parts, ensure_ascii=False).encode()).hexdigest()
+        return _meaning_hash(sentence)
+    return f"w:{_wording_hash(sentence, layer)[:30]}:{_meaning_hash(sentence)[:30]}"
+
+
+def matches(approved, sentence, layer):
+    """Whether an approval's digest still holds for sentence as it is."""
+    if not _meaning(layer) and not approved.startswith("w:"):
+        return approved == _wording_hash(sentence, layer)
+    return approved == digest(sentence, layer)
+
+
+def text_unchanged(approved, sentence, layer):
+    """Whether what the layer's reviewer reads (the gloss, or the wording)
+    is as approved, whatever the meaning beneath it has done."""
+    if _meaning(layer):
+        return approved == digest(sentence, layer)
+    if approved.startswith("w:"):
+        return approved.split(":")[1] == _wording_hash(sentence, layer)[:30]
+    return approved == _wording_hash(sentence, layer)
+
+
+def meaning_moved(approved, sentence, layer):
+    """A wording approval whose wording stands but whose meaning has changed."""
+    return (not _meaning(layer) and approved.startswith("w:") and text_unchanged(approved, sentence, layer)
+            and approved.split(":")[2] != _meaning_hash(sentence)[:30])
 
 
 def _with_texts(queryset, layer):
     if _meaning(layer):
         return queryset.prefetch_related(Prefetch("decisions", Decision.objects.filter(layer="meaning")))
     return queryset.prefetch_related(Prefetch("renderings", Rendering.objects.filter(language=layer)),
-                                     Prefetch("decisions", Decision.objects.filter(language=layer)))
+                                     Prefetch("decisions", Decision.objects.filter(Q(language=layer) |
+                                                                                   Q(layer="meaning"))))
 
 
 def _in_layer(sentences, layer):
@@ -164,12 +222,13 @@ def refresh(layer):
         groups = {}
         for pk, sentence_id, event_id, approved in chunk:
             s = sentences[sentence_id]
-            state = RS.APPROVED if digest(s, layer) == approved else RS.CHANGED
+            state = RS.APPROVED if matches(approved, s, layer) else RS.CHANGED
             groups.setdefault((state, s.updated_at), []).append(Q(pk=pk, event_id=event_id))
         for (state, checked), rows in groups.items():
             # Only rows still on the approval compared: one made meanwhile
             # has reset its row, to be compared next time.
             ReviewState.objects.filter(reduce(or_, rows)).update(state=state, checked_at=checked)
+        settle_status(layer, [row[1] for row in chunk])
     # Every sentence saved by then has been compared.
     done = min(newest, began - SLACK) if newest else None
     if done is not None and (since is None or done > since + timedelta(minutes=1)):
@@ -234,11 +293,25 @@ def _forbidden(e):
     return Response({"detail": str(e), "code": "forbidden"}, status=status.HTTP_403_FORBIDDEN)
 
 
-def _event_json(e, current=None):
-    """A review event; current is the layer's digest now, for an approval."""
-    return {"id": e.id, "action": e.action, "label": e.get_action_display(), "language": e.language,
-            "by": e.user.get_full_name() or e.user.username, "note": e.note, "at": e.created_at,
-            **({"changed": e.digest != current} if current is not None else {})}
+def _event_json(e, sentence=None):
+    """A review event; with its sentence (texts prefetched), for an
+    approval, whether it still holds ("changed") and, for wording, whether
+    only the meaning beneath it moved ("meaning_changed")."""
+    out = {"id": e.id, "action": e.action, "label": e.get_action_display(), "language": e.language,
+           "by": people.name(e.user), "note": e.note, "at": e.created_at}
+    if sentence is not None and e.action in (A.MEANING_REVIEWED, A.REVIEWED):
+        code = e.language or sentence.source_edition.language
+        out["changed"] = not matches(e.digest, sentence, code)
+        if not _meaning(code):
+            out["meaning_changed"] = meaning_moved(e.digest, sentence, code)
+    return out
+
+
+def meaning_state(sentence):
+    """The meaning's state for a sentence (its original language's layer)."""
+    code = sentence.source_edition.language
+    refresh(code)
+    return {"layer": layer_json(code), "state": state_of(code, sentence.id)}
 
 
 @admin_view("review")
@@ -279,6 +352,14 @@ def queue(request):
     page = list(rows.order_by(*BIBLE_ORDER)
                 .values_list("id", "record_id", "book", "chapter", "verse", "st", "last_id")[offset:offset + PAGE])
     ids = [r[0] for r in page]
+    # For wording, where each sentence's meaning stands (its original
+    # language's layer), so a flagged or unreviewed meaning shows in the list.
+    meaning = {}
+    if not _meaning(layer):
+        for code in ORIGINAL_LAYERS:
+            refresh(code)
+        meaning = dict(ReviewState.objects.filter(sentence_id__in=ids, layer__in=ORIGINAL_LAYERS)
+                       .values_list("sentence_id", "state"))
     if _meaning(layer):
         preview = dict(Sentence.objects.filter(id__in=ids).values_list("id", "literal_gloss"))
     else:
@@ -291,12 +372,14 @@ def queue(request):
     books = _books(layer)
     return Response({
         "layer": layer_json(layer), "layers": [layer_json(code) for code in allowed],
+        "may_review": layer in reviewing(request.user),
         "books": [{"code": b, "name": refs.BOOK_NAMES.get(b, b)} for b in books],
         "counts": {**counts, "total": total},
         "offset": offset, "more": offset + PAGE < matching, "matching": matching,
         "sentences": [{
             "record": r[1], "verse": f"{r[2]}.{r[3]}.{r[4]}", "label": verse_label(f"{r[2]}.{r[3]}.{r[4]}"),
             "state": r[5], "preview": preview.get(r[0], ""),
+            **({"meaning": meaning.get(r[0], "not_reviewed")} if not _meaning(layer) else {}),
             "last": _event_json(latest[r[6]]) if r[6] in latest else None,
         } for r in page],
     })
@@ -327,12 +410,6 @@ def sentence(request, record_id):
     if request.method == "POST":
         return _act(request, s, layer, data)
     trail = list(s.review_events.select_related("user"))
-    currents = {}
-    for e in trail:
-        if e.action in (A.MEANING_REVIEWED, A.REVIEWED):
-            code = e.language or s.source_edition.language
-            if code not in currents:
-                currents[code] = digest(s, code)
     words = {w.id: {"text": w.text, "lemma": w.lemma, "gloss": w.gloss, "morph": w.morph}
              for w in Word.objects.filter(id__in=s.tokens)}
     return Response({
@@ -340,8 +417,15 @@ def sentence(request, record_id):
         "record": record_json(s), "verse": s.refs[0], "label": verse_label(s.refs[0]), "words": words,
         "languages": [{"code": c, "name": lang["name"]} for c, lang in languages.READING.items()],
         "state": state_of(layer, s.id),
-        "trail": [_event_json(e, currents.get(e.language or s.source_edition.language)
-                              if e.action in (A.MEANING_REVIEWED, A.REVIEWED) else None) for e in trail],
+        "may_review": layer in reviewing(request.user),
+        # What an approval from this page approves: sent back as "seen", so
+        # a sentence changed while it was being read isn't approved unread.
+        "digest": digest(s, layer),
+        "trail": [_event_json(e, s) for e in trail],
+        # Wording is read against the meaning: where its review stands, and
+        # whether this layer's approval stands only on a meaning since changed.
+        **({"meaning": meaning_state(s)} if not _meaning(layer) else {}),
+        "hints": hints.sentence_hints(s, layer),
         "next": _next(layer, s),
     })
 
@@ -352,83 +436,112 @@ def _act(request, s, layer, data):
         return _undo(request, s, layer, data.get("event"))
     if action not in ("approve", "flag", "comment"):
         raise ValidationError({"action": "Choose approve, flag or comment.", "code": "invalid_action"})
+    if action != "comment" and layer not in reviewing(request.user):
+        return _forbidden(NOT_A_REVIEWER)
     note = str(data.get("note") or "").strip()
     if action != "approve" and not note:
         raise ValidationError({"note": "Say what you noticed.", "code": "empty"})
     if len(note) > 4000:
         raise ValidationError({"note": "Keep it under 4,000 characters.", "code": "too_long"})
-    event = apply(request.user, s, layer, action, note)
+    seen = data.get("seen") if action == "approve" else None
+    if seen is not None and not isinstance(seen, str):
+        raise ValidationError({"seen": "Send the digest the sentence was shown with.", "code": "invalid"})
+    try:
+        event = apply(request.user, s, layer, action, note, seen=seen)
+    except Changed:
+        return Response({"detail": "This sentence changed while you were reading it, so it wasn't approved. "
+                                   "Read the new wording, then approve.", "code": "changed"},
+                        status=status.HTTP_409_CONFLICT)
     return Response({"event": _event_json(event), "state": state_of(layer, s.id),
                      "next": _next(layer, s)}, status=status.HTTP_201_CREATED)
 
 
-def apply(user, s, layer, action, note):
+class Changed(Exception):
+    """The sentence isn't what the reviewer was shown (apply's seen)."""
+
+
+def apply(user, s, layer, action, note, seen=None):
     """Record user's action ("approve", "flag" or "comment", already
     checked) on s in layer, which user may review and s is in: one
     ReviewEvent, with the digest and snapshot of what an approval approves.
-    staff/bulk.py applies it a sentence at a time."""
+    seen, for an approval, is the digest of what the reviewer was shown:
+    Changed is raised if the sentence no longer matches it. staff/bulk.py
+    applies it a sentence at a time."""
     kind = {"approve": _approve(layer), "flag": A.FLAGGED, "comment": A.COMMENT}[action]
     with transaction.atomic():
+        # One step at a time on a sentence (two reviewers at once, an
+        # undo, an import saving it): the row is locked until this commits.
+        Sentence.objects.select_for_update().filter(pk=s.pk).first()
+        if action == "approve":
+            # What is approved is the sentence as it is now, read under the lock.
+            s = _with_texts(Sentence.objects.filter(pk=s.pk), layer).select_related("source_edition").get()
+            now = digest(s, layer)
+            if seen is not None and seen != now:
+                raise Changed
         # Saving the event brings the sentence's ReviewState up to date.
         event = ReviewEvent.objects.create(sentence=s, user=user, action=kind, note=note,
                                            language="" if _meaning(layer) else layer,
-                                           digest=digest(s, layer) if action == "approve" else "",
+                                           digest=now if action == "approve" else "",
                                            snapshot=snapshot(s, layer) if action == "approve" else {})
         if action == "approve":
-            # The digest was just taken from s as loaded: no need to compare again.
+            # The digest was just taken from s as it is: no need to compare again.
             ReviewState.objects.filter(sentence=s, layer=layer, event=event).update(checked_at=s.updated_at)
-        if kind == A.MEANING_REVIEWED:
-            # update(), not save(): updated_at says when the text last changed.
-            Sentence.objects.filter(pk=s.pk, status=Status.AI_DRAFT).update(status=Status.MEANING_REVIEWED)
+        settle_status(layer, [s.pk])
     return event
+
+
+def settle_status(layer, ids=None):
+    """A sentence's status says "meaning reviewed" while, and only while,
+    its meaning layer is approved now: not flagged since, not changed since
+    the approval, not taken back. (ids: just these sentences.) Only the
+    meaning layer moves the status; "reviewed" and "revised" come from the
+    content and are left alone."""
+    if not _meaning(layer):
+        return
+    sentences = Sentence.objects.filter(source_edition__language=layer)
+    if ids is not None:
+        sentences = sentences.filter(pk__in=ids)
+    approved = ReviewState.objects.filter(layer=layer, state=RS.APPROVED).values("sentence_id")
+    # update(), not save(): updated_at says when the text last changed.
+    sentences.filter(status=Status.AI_DRAFT, pk__in=approved).update(status=Status.MEANING_REVIEWED)
+    sentences.filter(status=Status.MEANING_REVIEWED).exclude(pk__in=approved).update(status=Status.AI_DRAFT)
 
 
 UNDO_MINUTES = 10
 
 
+def take_back(user, s, layer, event_id):
+    """Delete user's own latest step in s's trail, made in the last
+    UNDO_MINUTES, inside the caller's transaction. Deleting the event brings
+    the sentence's ReviewState back to what the trail now says; the caller
+    settles the status (settle_status). Returns the step's label; raises
+    ValidationError, or _Forbidden for someone else's step."""
+    Sentence.objects.select_for_update().filter(pk=s.pk).first()   # as apply() does
+    latest = (ReviewEvent.objects.filter(sentence=s)
+              .order_by("-created_at", "-id").first())
+    if latest is None or str(latest.id) != str(event_id):
+        raise ValidationError({"event": "Only the latest step on a sentence can be taken back; someone has "
+                                        "acted on it since.", "code": "not_latest"})
+    if latest.user_id != user.id:
+        raise _Forbidden("You can take back only your own steps.")
+    if latest.created_at < timezone.now() - timedelta(minutes=UNDO_MINUTES):
+        raise ValidationError({"event": f"A step can be taken back for {UNDO_MINUTES} minutes; this one is "
+                                        "older. Add a new one instead.", "code": "too_late"})
+    if (latest.language or s.source_edition.language) != layer:
+        raise ValidationError({"event": "That step is in another review layer.", "code": "not_in_layer"})
+    label = latest.get_action_display()
+    latest.delete()
+    return label
+
+
 def _undo(request, s, layer, event_id):
-    """Take back request.user's own latest step in s's trail, made in the
-    last UNDO_MINUTES. Deleting the event brings the sentence's ReviewState
-    back to what the trail now says; a meaning approval taken back returns
-    the sentence to ai_draft unless another meaning approval stands."""
-    with transaction.atomic():
-        latest = (ReviewEvent.objects.select_for_update().filter(sentence=s)
-                  .order_by("-created_at", "-id").first())
-        if latest is None or str(latest.id) != str(event_id):
-            raise ValidationError({"event": "Only the latest step on a sentence can be taken back; someone has "
-                                            "acted on it since.", "code": "not_latest"})
-        if latest.user_id != request.user.id:
-            return _forbidden("You can take back only your own steps.")
-        if latest.created_at < timezone.now() - timedelta(minutes=UNDO_MINUTES):
-            raise ValidationError({"event": f"A step can be taken back for {UNDO_MINUTES} minutes; this one is "
-                                            "older. Add a new one instead.", "code": "too_late"})
-        if (latest.language or s.source_edition.language) != layer:
-            raise ValidationError({"event": "That step is in another review layer.", "code": "not_in_layer"})
-        label = latest.get_action_display()
-        latest.delete()
-        if (latest.action == A.MEANING_REVIEWED
-                and not s.review_events.filter(action=A.MEANING_REVIEWED, language="").exists()):
-            Sentence.objects.filter(pk=s.pk, status=Status.MEANING_REVIEWED).update(status=Status.AI_DRAFT)
-        record(request.user, "review.undo", f"{label} on {s.record_id}", layer=layer)
+    """Take back request.user's own latest step in s's trail (take_back),
+    and the sentence's status with it (settle_status)."""
+    try:
+        with transaction.atomic():
+            label = take_back(request.user, s, layer, event_id)
+            settle_status(layer, [s.pk])
+            record(request.user, "review.undo", f"{label} on {s.record_id}", layer=layer)
+    except _Forbidden as e:
+        return _forbidden(e)
     return Response({"state": state_of(layer, s.id), "next": _next(layer, s)})
-
-
-def open_flags():
-    """Flags not followed by an approval of the same layer, newest first."""
-    out = []
-    for row in (ReviewState.objects.filter(state=RS.FLAGGED)
-                .select_related("event__user", "sentence__source_edition")
-                .order_by("-event__created_at", "-event_id")):
-        row.event.sentence = row.sentence
-        out.append(row.event)
-    return out
-
-
-@admin_view("inbox")
-def flags(request):
-    out = []
-    for e in open_flags():
-        code = e.language or e.sentence.source_edition.language
-        out.append({**_event_json(e), "layer": layer_json(code), "record": e.sentence.record_id,
-                    "verse": e.sentence.refs[0], "label": verse_label(e.sentence.refs[0])})
-    return Response({"flags": out})

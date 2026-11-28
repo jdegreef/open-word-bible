@@ -17,6 +17,7 @@ from django.test import SimpleTestCase
 from django.test.utils import CaptureQueriesContext
 from django.utils import timezone
 
+from accounts.models import Role
 from backend_tests.test_admin import K, AdminTestCase, account, client_for, sentence
 from backend_tests.test_backend import CONTENT, import_content, load_extract_words
 from staff import review
@@ -59,6 +60,85 @@ class ReviewTest(AdminTestCase):
         self.assertFalse(ReviewEvent.objects.exists())
         self.assertFalse(ReviewState.objects.exists())
         self.assertEqual(self.admin.get("/api/admin/activity/").json()["actions"][0]["action"], "review.undo")
+
+    def test_an_approval_is_of_what_the_reviewer_was_shown(self):
+        shown = self.scholar.get("/api/admin/review/JHN.1.1.s1/?layer=grc").json()["digest"]
+        s = Sentence.objects.get(record_id="JHN.1.1.s1")
+        s.literal_gloss = "In [the] beginning was the Word, changed"
+        s.save()   # an import, say, while the page was open
+        r = self.scholar.post("/api/admin/review/JHN.1.1.s1/", {"layer": "grc", "action": "approve", "seen": shown},
+                              format="json")
+        self.assertEqual((r.status_code, r.json()["code"]), (409, "changed"))
+        self.assertFalse(ReviewEvent.objects.exists())
+        now = self.scholar.get("/api/admin/review/JHN.1.1.s1/?layer=grc").json()["digest"]
+        self.assertNotEqual(now, shown)
+        r = self.scholar.post("/api/admin/review/JHN.1.1.s1/", {"layer": "grc", "action": "approve", "seen": now},
+                              format="json")
+        self.assertEqual(r.status_code, 201)
+        self.assertEqual(ReviewEvent.objects.get().digest, now)
+
+    def test_the_status_follows_the_meaning_layer_now(self):
+        def status():
+            return Sentence.objects.get(record_id="JHN.1.1.s1").status
+        self.act(self.scholar, "JHN.1.1.s1", "grc")
+        self.assertEqual(status(), "meaning_reviewed")
+        self.act(self.scholar, "JHN.1.1.s1", "grc", "flag", "Wrong tense")
+        self.assertEqual(status(), "ai_draft")
+        self.act(self.scholar, "JHN.1.1.s1", "grc", "comment", "Looking again")
+        self.assertEqual(status(), "ai_draft")
+        self.act(self.scholar, "JHN.1.1.s1", "grc")
+        self.assertEqual(status(), "meaning_reviewed")
+        # Changed since the approval: no human approval stands behind it now.
+        s = Sentence.objects.get(record_id="JHN.1.1.s1")
+        s.literal_gloss = "Something else"
+        s.save()
+        review.refresh("grc")
+        self.assertEqual(ReviewState.objects.get(layer="grc").state, "changed")
+        self.assertEqual(status(), "ai_draft")
+        # A wording approval never moves the status.
+        self.act(self.french, "JHN.1.1.s1", "fr")
+        self.assertEqual(status(), "ai_draft")
+
+    def test_wording_is_approved_over_the_meaning(self):
+        # The queue and the page say where the meaning stands.
+        self.act(self.scholar, "JHN.1.1.s1", "grc", "flag", "Wrong tense")
+        rows = {x["record"]: x for x in self.french.get("/api/admin/review/?layer=fr&state=").json()["sentences"]}
+        self.assertEqual(rows["JHN.1.1.s1"]["meaning"], "flagged")
+        page = self.french.get("/api/admin/review/JHN.1.1.s1/?layer=fr").json()
+        self.assertEqual((page["meaning"]["state"], page["meaning"]["layer"]["code"]), ("flagged", "grc"))
+        # A wording approval, then a change to the meaning alone: back for another look.
+        self.act(self.french, "JHN.1.1.s1", "fr")
+        s = Sentence.objects.get(record_id="JHN.1.1.s1")
+        s.literal_gloss = "In [the] beginning was the Word, newly glossed"
+        s.save()
+        review.refresh("fr")
+        self.assertEqual(ReviewState.objects.get(layer="fr").state, "changed")
+        trail = self.french.get("/api/admin/review/JHN.1.1.s1/?layer=fr").json()["trail"]
+        approval = [e for e in trail if e["action"] == "reviewed"][0]
+        self.assertEqual((approval["changed"], approval["meaning_changed"]), (True, True))
+
+    def test_an_approval_from_before_the_meaning_was_in_the_digest_still_holds(self):
+        self.act(self.french, "JHN.1.1.s1", "fr")
+        e = ReviewEvent.objects.get(language="fr")
+        s = review._with_texts(Sentence.objects, "fr").get(pk=e.sentence_id)
+        ReviewEvent.objects.filter(pk=e.pk).update(digest=review._wording_hash(s, "fr"))   # the old form
+        ReviewState.objects.filter(layer="fr").update(checked_at=None)
+        review.refresh("fr")
+        self.assertEqual(ReviewState.objects.get(layer="fr").state, "approved")
+
+    def test_where_to_start_and_hints_beside_the_sentence(self):
+        guide = self.french.get("/api/admin/review/workspace/?layer=fr").json()["guide"]
+        self.assertIn({"label": "Style brief", "file": "docs/french-style.md"}, guide)
+        page = self.french.get("/api/admin/review/JHN.1.1.s1/?layer=fr").json()
+        self.assertEqual(set(page["hints"]), {"terms", "checks", "shared"})
+        # A long shared run kept by Similarity shows beside the sentence.
+        from staff import overlap
+        from django.core.cache import cache
+        cache.set(overlap.cache_key("JHN", "fr", 6), {"longest_runs": [
+            {"record": "JHN.1.1.s1", "verse": "JHN.1.1", "level": "B", "edition": "LSG", "length": 9,
+             "text": "au commencement"}]})
+        page = self.french.get("/api/admin/review/JHN.1.1.s1/?layer=fr").json()
+        self.assertEqual(page["hints"]["shared"][0]["edition"], "LSG")
 
     def test_an_earlier_approval_still_stands_after_taking_back_a_flag(self):
         self.act(self.scholar, "JHN.1.1.s1", "grc")
@@ -124,7 +204,19 @@ class ReviewTest(AdminTestCase):
         self.assertEqual(self.act(self.scholar, "GEN.1.1.s1", "hbo").status_code, 403)
         self.assertEqual(self.act(self.scholar, "GEN.1.1.s1", "grc").status_code, 400)   # not in the NT layer
         self.assertEqual(self.act(self.french, "JHN.1.2.s1", "fr").status_code, 400)     # not drafted in French
-        # A super admin may review any layer, Hebrew meaning included.
+        # A super admin reads every layer, but approving and flagging take a
+        # reviewer role, for them too (the charter); commenting doesn't.
+        self.assertEqual(self.admin.get("/api/admin/review/GEN.1.1.s1/?layer=hbo").json()["may_review"], False)
+        self.assertFalse(self.admin.get("/api/admin/review/?layer=hbo").json()["may_review"])
+        for action in ("approve", "flag"):
+            r = self.act(self.admin, "GEN.1.1.s1", "hbo", action, "x")
+            self.assertEqual((r.status_code, r.json()["code"]), (403, "forbidden"))
+        r = self.admin.post("/api/admin/review/bulk/", {"layer": "hbo", "action": "approve", "records": ["GEN.1.1.s1"]},
+                            format="json")
+        self.assertEqual(r.status_code, 403)
+        self.assertEqual(self.act(self.admin, "GEN.1.1.s1", "hbo", "comment", "Worth a look").status_code, 201)
+        Role.objects.create(user=self.boss, kind=K.SCHOLAR_REVIEWER, language="hbo")
+        self.assertTrue(self.admin.get("/api/admin/review/GEN.1.1.s1/?layer=hbo").json()["may_review"])
         self.assertEqual(self.act(self.admin, "GEN.1.1.s1", "hbo").status_code, 201)
         self.assertFalse(ReviewEvent.objects.exclude(user__username="boss@example.org").exists())
 
@@ -149,6 +241,7 @@ class ReviewTest(AdminTestCase):
         self.assertEqual([s["record"] for s in todo], ["JHN.1.2.s1"])
 
     def test_wording_approval_is_per_language_and_goes_stale(self):
+        Role.objects.create(user=self.boss, kind=K.LANGUAGE_REVIEWER, language="en")
         self.assertEqual(self.act(self.french, "JHN.1.1.s1", "fr").status_code, 201)
         self.assertEqual(self.act(self.admin, "JHN.1.1.s1", "en").status_code, 201)
         self.assertEqual(Sentence.objects.get(record_id="JHN.1.1.s1").status, "ai_draft")
@@ -183,6 +276,71 @@ class ReviewTest(AdminTestCase):
         self.assertEqual(len(self.editor.get("/api/admin/review/flags/").json()["flags"]), 1)
         self.act(self.french, "JHN.1.1.s1", "fr")
         self.assertEqual(self.editor.get("/api/admin/review/flags/").json()["flags"], [])
+
+
+    def test_a_flag_is_a_conversation_that_ends(self):
+        from django.core import mail
+        flag = self.act(self.scholar, "JHN.1.1.s1", "grc", "flag", "Wrong tense").json()["event"]["id"]
+        path = f"/api/admin/review/flags/{flag}/"
+        mail.outbox.clear()
+        # An editor replies; the reviewer hears of it and answers.
+        r = self.editor.post(path, {"action": "reply", "text": "Which verb?"}, format="json")
+        self.assertEqual((r.status_code, r.json()["flag"]["outcome"]), (201, "open"))
+        self.assertEqual(mail.outbox[-1].to, ["grc@example.org"])
+        self.assertIn("Which verb?", mail.outbox[-1].body)
+        r = self.scholar.post(path, {"action": "reply", "text": "The first one"}, format="json")
+        self.assertEqual(r.status_code, 201)
+        # Someone else can't reply, and only an editor settles it.
+        self.assertEqual(self.french.post(path, {"action": "reply", "text": "x"}, format="json").status_code, 403)
+        self.assertEqual(self.scholar.post(path, {"action": "decline", "text": "x"}, format="json").status_code, 403)
+        self.assertEqual(self.editor.post(path, {"action": "decline"}, format="json").json()["code"], "empty")
+        r = self.editor.post(path, {"action": "decline", "text": "The imperfect is right here."}, format="json")
+        self.assertEqual(r.json()["flag"]["outcome"], "declined")
+        self.assertEqual([t["kind"] for t in r.json()["flag"]["thread"]], ["reply", "reply", "declined"])
+        # Closed: the sentence is no longer flagged, and the list moves on.
+        self.assertFalse(ReviewState.objects.filter(layer="grc").exists())
+        self.assertEqual(self.editor.get("/api/admin/review/flags/").json()["flags"], [])
+        closed = self.editor.get("/api/admin/review/flags/?closed=1").json()["flags"]
+        self.assertEqual([f["outcome"] for f in closed], ["declined"])
+        # The reviewer sees how it ended in My review.
+        mine = self.scholar.get("/api/admin/review/workspace/?layer=grc").json()["flags"]
+        self.assertEqual([(f["outcome"], f["thread"][-1]["text"]) for f in mine],
+                         [("declined", "The imperfect is right here.")])
+
+    def test_a_fix_filed_from_a_flag_joins_its_thread(self):
+        flag = self.act(self.french, "JHN.1.1.s1", "fr", "flag", "Verbe is dated").json()["event"]["id"]
+        issue = {"number": 12, "html_url": "https://github.com/x/y/issues/12"}
+        with mock.patch("staff.github.call", return_value=issue), self.settings(OWB_GITHUB_TOKEN="t"):
+            r = self.editor.post("/api/admin/fixes/", {"record": "JHN.1.1.s1", "verse": "JHN.1.1", "language": "fr",
+                                                       "levels": ["B"], "change": "la Parole", "flag": flag},
+                                 format="json")
+        self.assertEqual(r.status_code, 201)
+        flags = self.editor.get("/api/admin/review/flags/").json()["flags"]
+        self.assertEqual((flags[0]["outcome"], flags[0]["thread"][0]["fix_issue"]), ("fix", 12))
+
+
+    def test_a_meaning_change_request_from_the_meaning_review(self):
+        from translation.models import Decision
+        s = Sentence.objects.get(record_id="JHN.1.1.s1")
+        Decision.objects.create(sentence=s, key="d1", layer="meaning", category="sense", order=0, choice="Word",
+                                alternatives=["Reason"], reason="The usual sense here.", levels=["L", "B", "R"])
+        body = {"record": "JHN.1.1.s1", "decision": "d1", "change": "Reason, not Word", "reason": "The context."}
+        issue = {"number": 14, "html_url": "https://github.com/x/y/issues/14"}
+        with mock.patch("staff.github.call", return_value=issue) as call, self.settings(OWB_GITHUB_TOKEN="t"):
+            # A language reviewer can't; a scholar of the language and an editor can.
+            self.assertEqual(self.french.post("/api/admin/fixes/meaning/", body, format="json").status_code, 403)
+            r = self.scholar.post("/api/admin/fixes/meaning/", body, format="json")
+            self.assertEqual(r.status_code, 201)
+            filed = call.call_args.args[2]
+            self.assertTrue(filed["title"].startswith("Meaning change John 1:1"))
+            self.assertIn('"kind": "meaning"', filed["body"])
+            self.assertIn('"languages": ["en", "fr"]', filed["body"])
+            self.assertIn("- Choice: Word", filed["body"])
+            self.assertEqual(self.post_meaning_missing(body), "invalid")
+
+    def post_meaning_missing(self, body):
+        r = self.scholar.post("/api/admin/fixes/meaning/", {**body, "decision": "nope"}, format="json")
+        return r.json()["code"]
 
 
 class QueueOrderTest(AdminTestCase):
