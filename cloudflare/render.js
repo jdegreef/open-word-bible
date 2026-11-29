@@ -314,15 +314,27 @@ export function chapterVersePages(meta, shared, book, chapter, lang) {
   return [...seen].filter(([, have]) => have.has(lang)).map(([vid]) => vid);
 }
 
-function decisionHtml(d, own, lang, cui) {
+// build_site.verse_decision_html: headed by the question it answers
+// ("Why "the Word was God", not ...?").
+function decisionHtml(d, own, lang, w) {
+  const { cui, ui, quotes } = w;
   const english = lang !== "en" ? ' lang="en"' : "";
   const hasOwn = own && Object.keys(own).length > 0;
   const shown = { ...d, ...(own || {}) };
   const choiceAttr = d.layer === "meaning" && !hasOwn ? english : "";
   const reasonAttr = !(hasOwn && own.reason) ? english : "";
-  let out = `<li><p class="vd-choice"${choiceAttr}><strong>${esc(render(shown.choice), false)}</strong>`;
+  const quote = (text) => quotes.replace("{}", () => text);
+  const choice = `<strong${choiceAttr}>${quote(esc(render(shown.choice), false))}</strong>`;
+  let question;
+  if (shown.alternatives && shown.alternatives.length) {
+    const alt = `<span${choiceAttr}>${quote(esc(render(shown.alternatives[0]), false))}</span>`;
+    question = ui.why_not_q.replace("{choice}", () => choice).replace("{alt}", () => alt);
+  } else {
+    question = ui.why_q.replace("{choice}", () => choice);
+  }
+  let out = `<li><h4 class="vd-choice">${question}`;
   if (d.uncertain) out += ` <span class="vd-unsure">${esc(cui.uncertain, false)}</span>`;
-  out += "</p>";
+  out += "</h4>";
   if (shown.alternatives && shown.alternatives.length) {
     const alts = shown.alternatives.map(render).join("; ");
     out += `<p class="vd-alts">${esc(cui.also, false)}<span${choiceAttr}>${esc(alts, false)}</span></p>`;
@@ -369,10 +381,10 @@ export function versePage({ meta, words: w, shell, shared, texts, notes, edition
   const about = (d) => !(d.tokens && d.tokens.length) || d.tokens.some((t) => inVerse.has(t));
   const own = (r, d) => (notes[r.id] || {})[d.id];
   const meaning = rs.flatMap((r) => r.decisions.filter((d) => d.layer === "meaning" && about(d))
-    .map((d) => decisionHtml(d, own(r, d), lang, cui))).join("");
+    .map((d) => decisionHtml(d, own(r, d), lang, w))).join("");
   const wording = rs.flatMap((r) => (texts.decisions[r.id] || [])
     .filter((d) => d.layer !== "meaning" && d.language === lang && about(d))
-    .map((d) => decisionHtml(d, own(r, d), lang, cui))).join("");
+    .map((d) => decisionHtml(d, own(r, d), lang, w))).join("");
   let why = "";
   if (meaning || wording) {
     why = `<section class="verse-section"><h2>${esc(format(ui.meaning_q, { ref: name }), false)}</h2>`

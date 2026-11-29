@@ -141,6 +141,44 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(data["books"][0]["chapters"][1]["verses"][0]["to"], 6)
         self.assertEqual(manifest["missing"], {"count": 1, "by_book": {"PSA": 1}, "verses": ["PSA.3.3"]})
 
+    def test_osis(self):
+        from xml.dom import minidom
+        name, content_type, body, _ = export.build(RECORDS, "en", "B", "osis", generated_at="2026-11-28T00:00:00")
+        self.assertEqual((name, content_type), ("owb-en-b.osis.xml", "application/xml"))
+        doc = minidom.parseString(body)
+        verses = {v.getAttribute("osisID"): v.toxml() for v in doc.getElementsByTagName("verse")}
+        self.assertIn("John.1.12", verses)
+        self.assertIn("Ps.13.5 Ps.13.6", verses)          # a bridge names both verses
+        self.assertIn("Isa.63.19 Isa.64.1", verses)       # and so does a verse holding another
+        titles = [t.firstChild.data for t in doc.getElementsByTagName("title") if t.getAttribute("type") == "psalm"]
+        self.assertEqual(titles, ["A psalm of David."])
+        books = [d.getAttribute("osisID") for d in doc.getElementsByTagName("div")]
+        self.assertEqual(books, ["Ps", "Isa", "John", "Phil"])
+
+    def test_osis_marks_words_of_jesus(self):
+        r = {**RECORDS[0], "id": "JHN.1.12.s1", "wj": {"en": {"B": [[0, 2]]}}}
+        body = export.build([r], "en", "B", "osis", words_of_jesus={})[2].decode()
+        self.assertIn('<verse osisID="John.1.12"><q who="Jesus" marker="">to</q> all people who</verse>', body)
+
+    def test_epub(self):
+        from xml.dom import minidom
+        name, content_type, body, _ = export.build(RECORDS, "en", "B", "epub", generated_at="2026-11-28T00:00:00")
+        self.assertEqual((name, content_type), ("owb-en-b.epub", "application/epub+zip"))
+        z = zipfile.ZipFile(io.BytesIO(body))
+        first = z.infolist()[0]
+        self.assertEqual((first.filename, first.compress_type), ("mimetype", zipfile.ZIP_STORED))
+        self.assertEqual(z.read("mimetype"), b"application/epub+zip")
+        for n in z.namelist():
+            if n.endswith((".xhtml", ".opf", ".xml")):
+                minidom.parseString(z.read(n))
+        opf = z.read("OEBPS/content.opf").decode()
+        for book in ("b19-psa", "b23-isa", "b43-jhn", "b50-php"):
+            self.assertIn(f'<itemref idref="{book}"/>', opf)
+        psalms = z.read("OEBPS/b19-psa.xhtml").decode()
+        self.assertIn('<p class="title">A psalm of David.</p>', psalms)
+        self.assertIn('<sup class="v">5-6</sup>But I trust', psalms)
+        self.assertEqual(export.build(RECORDS, "en", "B", "epub")[2], export.build(RECORDS, "en", "B", "epub")[2])
+
     def test_language_and_book_names(self):
         files = unzip(export.build(RECORDS, "sw", "B", numbering="source")[2])
         self.assertEqual(list(files), ["manifest.json", "43-JHN.usfm"])
