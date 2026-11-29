@@ -3738,3 +3738,22 @@ a.unc-sq:hover, a.unc-sq:focus-visible { outline: 2px solid var(--text); outline
 .people-card p { margin: 4px 0; }
 .people-approved { font-weight: 600; }
 .people-checkers { columns: 14rem; padding-left: 1.2em; }
+
+/* Script view (reader.js scriptView): each voice's name in the margin, as
+   in a play, and a colour per voice down the left edge. */
+.script-view .voice { position: relative; padding-left: 12px; border-left: 3px solid var(--voice, var(--line-strong)); }
+.script-view .voice-0 { --voice: var(--line-strong); }
+.script-view .voice-1 { --voice: #4f6fd8; }
+.script-view .voice-2 { --voice: #c0712b; }
+.script-view .voice-3 { --voice: #2f9a73; }
+.script-view .voice-4 { --voice: #b04a8b; }
+.script-view .voice-5 { --voice: #8a7a2c; }
+.script-view .speaker-label { color: var(--voice); font-size: 12.5px; }
+@media (min-width: 900px) {
+  .script-view { padding-left: 8.5rem; }
+  .script-view .voice .speaker-label {
+    position: absolute; left: -8.5rem; width: 7.6rem; top: .55em; text-align: right; margin: 0;
+    white-space: normal; line-height: 1.25;
+  }
+  .script-view > .section-head { margin-left: -8.5rem; }
+}

@@ -1009,6 +1009,8 @@
     document.getElementById("title").textContent = DATA.title;
     if (parallel()) { drawParallel(box); drawUnsureToggle(0); drawViewTools(); drawNotes([]); drawMargin(); return; }
     drawViewTools();
+    var voices = [];
+    box.classList.toggle("script-view", scriptView() && settings.headings === 0);
     var shown = null;   // last verse number printed
     var anchored = new Set();   // verses whose first span has its #v anchor
     var marked = marks();
@@ -1054,6 +1056,9 @@
         box.appendChild(para);
       }
       if (speaker && settings.headings === 0) {
+        // Each voice of the chapter keeps one colour in script view.
+        if (voices.indexOf(speaker) < 0) voices.push(speaker);
+        para.className = "para voice voice-" + (voices.indexOf(speaker) % 6);
         var who = el("span", "speaker-label", speaker);
         who.setAttribute("aria-label", t("speaker_label").replace("{name}", speaker));
         para.appendChild(who);
@@ -1661,6 +1666,14 @@
   // Above the text: mark the sentences where a decision is uncertain and,
   // while they are marked, list their verses ("5:9, 5:11"); each opens
   // that verse's reasoning.
+  var scriptMemo = null;
+  function scriptView() {
+    if (scriptMemo === null) {
+      try { scriptMemo = localStorage.getItem("owb.script") === "1"; } catch (e) { scriptMemo = false; }
+    }
+    return scriptMemo;
+  }
+
   function drawUnsureToggle(n) {
     var bar = document.getElementById("unsure-bar");
     var b = document.getElementById("unsure-toggle");
@@ -1675,7 +1688,26 @@
       var box = document.getElementById("text");
       box.parentNode.insertBefore(bar, box);
     }
-    bar.hidden = b.hidden = !n;
+    // Script view: where the chapter marks who speaks (data/speakers/),
+    // each voice's name in the margin, as in a play, for reading aloud.
+    var voiced = Object.keys(DATA.speakers || {}).length > 0 && settings.headings === 0 && !parallel();
+    var play = document.getElementById("script-toggle");
+    if (!play) {
+      play = el("button", "text-tool");
+      play.id = "script-toggle";
+      play.type = "button";
+      play.textContent = t("script_view");
+      play.addEventListener("click", function () {
+        try { localStorage.setItem("owb.script", scriptView() ? "0" : "1"); } catch (e) { /* this page only */ }
+        scriptMemo = !scriptView();
+        drawText();
+      });
+      bar.insertBefore(play, b);
+    }
+    play.hidden = !voiced;
+    play.setAttribute("aria-pressed", scriptView() ? "true" : "false");
+    bar.hidden = !n && !voiced;
+    b.hidden = !n;
     b.setAttribute("aria-pressed", settings.uncertain ? "true" : "false");
     b.textContent = t("unsure_toggle").replace("{n}", n);
     var old = bar.querySelector(".unsure-list");

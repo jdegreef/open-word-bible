@@ -57,6 +57,18 @@ both. A screen reader hears "Speaker: Eliphaz".
   people's words quoted without marks and the narrative chapters' reported
   speech (26, 36-44) need a reader's judgment sentence by sentence.
 
+- **Ruth** and **Jonah** (`data/speakers/RUT.json`, `JON.json`): short
+  books that are mostly dialogue, drafted sentence by sentence for script
+  view.
+
+## Script view
+
+Above a chapter with speakers, "Read as a script" (kept in this browser as
+`owb.script`) sets each voice's name in the left margin, as in a play, with
+a colour per voice down the edge, for reading aloud in a group. On a phone
+the name stays above the speech. It follows the headings control, like the
+labels.
+
 ## Next steps (not built)
 
 - Finer than a sentence: a list of quotation numbers per voice, as the words
