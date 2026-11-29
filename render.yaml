@@ -83,9 +83,8 @@ services:
         name: X-Frame-Options
         value: DENY
       # Nothing on the site uses these but passkeys (web/account.js), which
-      # the site's own pages may make and use. Listen uses speechSynthesis,
-      # and sharing uses navigator.share and the clipboard, none of which
-      # these cover.
+      # the site's own pages may make and use. Sharing uses navigator.share
+      # and the clipboard, which these don't cover.
       - path: /*
         name: Permissions-Policy
         value: "accelerometer=(), autoplay=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), hid=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-create=(self), publickey-credentials-get=(self), serial=(), usb=(), xr-spatial-tracking=(), browsing-topics=()"
@@ -97,6 +96,16 @@ services:
       - path: /manifest.webmanifest
         name: Content-Type
         value: application/manifest+json
+      # Chrome and Edge start loading the next chapter when a reader
+      # points at or presses its link (eagerness "moderate"), so it opens at
+      # once (build_site.SPECULATION_RULES). The header, not an inline
+      # <script>, so the Content-Security-Policy stays as it is.
+      - path: /*
+        name: Speculation-Rules
+        value: '"/speculation-rules.json"'
+      - path: /speculation-rules.json
+        name: Content-Type
+        value: application/speculationrules+json
       # Scripts, style sheets and reader data are always named with their
       # content hash (/reader.js?v=..., scripts/build_site.py asset,
       # chapter_shared, reader_shared, menus_file), so a deploy that changes one names a
@@ -179,6 +188,12 @@ services:
         value: public, max-age=31536000, immutable
     # Renamed pages keep their old addresses working.
     routes:
+      - type: redirect
+        source: /about/ai
+        destination: /articles/ai-assisted-translation-and-human-review/
+      - type: redirect
+        source: /about/ai/
+        destination: /articles/ai-assisted-translation-and-human-review/
       - type: redirect
         source: /articles/ai-drafts-and-human-review
         destination: /articles/ai-assisted-translation-and-human-review/

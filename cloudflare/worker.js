@@ -73,6 +73,30 @@ async function draw(env, m) {
                      notes: pageNotes(page), editions, lang, vid: `${book}.${chapter}.${Number(verseText)}` });
 }
 
+// Cloudflare's cache at the edge, where there is one (not in the tests'
+// harness). A drawn page is kept there under its URL and the build that drew
+// it (meta.json "build"), so each page is drawn once a deploy, not once a
+// visitor, and a new deploy starts afresh. Browsers still revalidate.
+const EDGE_TTL = 7 * 24 * 3600;
+
+async function cached(request, env, m) {
+  const cache = globalThis.caches && globalThis.caches.default;
+  const meta = await keep(env, "/_worker/meta.json", "json");
+  if (!cache || !meta || !meta.build) return draw(env, m);
+  const key = new URL(request.url);
+  key.search = "";
+  key.searchParams.set("build", meta.build);
+  const hit = await cache.match(key.toString());
+  if (hit) return hit.text();
+  const html = await draw(env, m);
+  if (html) {
+    const stored = new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8",
+                                                   "Cache-Control": `public, max-age=${EDGE_TTL}` } });
+    await cache.put(key.toString(), stored);
+  }
+  return html;
+}
+
 export default {
   async fetch(request, env) {
     const path = new URL(request.url).pathname;
@@ -84,7 +108,7 @@ export default {
     }
     const m = PAGE.exec(path);
     if (m && (request.method === "GET" || request.method === "HEAD")) {
-      const html = await draw(env, m);
+      const html = await cached(request, env, m);
       if (html) return new Response(request.method === "HEAD" ? null : html, { headers: await headers(env) });
     }
     return env.ASSETS.fetch(request);

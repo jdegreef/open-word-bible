@@ -24,7 +24,8 @@ def static_site_headers(path="/*"):
     headers = {}
     for m in re.finditer(r"- path: (\S+)\n\s+name: (\S+)\n\s+value: (.+)", site):
         value = m[3].strip()
-        if value[:1] == '"' and value[-1:] == '"':
+        # YAML quotes: '"x"' is the value "x", quotes and all.
+        if len(value) > 1 and value[0] == value[-1] and value[0] in "\"'":
             value = value[1:-1]
         if m[1] == path:
             headers[m[2]] = value

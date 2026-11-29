@@ -1564,17 +1564,15 @@ class SiteTest(unittest.TestCase):
         self.assertIn('<link rel="manifest" href="/manifest.webmanifest">', page)
         self.assertNotIn("/offline/", sitemap_text(self.out))
 
-    def test_reader_can_read_aloud(self):
+    def test_reader_has_no_listen_button(self):
+        # Listen (browser text-to-speech) was taken out until there is a
+        # good long-term audio solution; see the pull request that removed it.
         for code in build_site.LANGUAGES:
             rel = reader_chapter(code, "JHN", 2)[0].strip("/")
             page = (self.out / rel / "index.html").read_text(encoding="utf-8")
-            strip = re.search(r'<nav class="chapstrip"(.*?)</nav>', page, re.S)[1]
-            # Hidden until reader.js finds the browser can speak.
-            self.assertIn('id="listen-start" hidden', strip)
+            self.assertNotIn("listen-start", page)
             ui = self.chapter_data(rel)["ui"]
-            for key in ("listen_bar", "listen_play", "listen_pause", "listen_prev", "listen_next",
-                        "listen_speed", "listen_voice", "listen_stop", "listen_no_voice"):
-                self.assertTrue(ui.get(key), (code, key))
+            self.assertFalse([k for k in ui if k.startswith("listen_")], code)
 
     def test_saved_verses_page(self):
         sitemap = sitemap_text(self.out)
@@ -2162,6 +2160,45 @@ class EntityPagesTest(unittest.TestCase):
         self.assertIn("/names/david/", sitemap_text(self.out))
         cards = page_data(self.page("1sa/16"))["cards"]["list"]
         self.assertIn("/names/david/", {c.get("href") for c in cards})
+
+    def test_full_entry(self):
+        """A name with a full entry (data/entries/) opens with its answer,
+        which is also its description, and carries its questions as FAQPage
+        data; the relation it states shows, inverted, on the other page."""
+        page = self.page("names/barnabas")
+        entry = build_site.entries()["/names/barnabas/"]
+        answer = build_site.entry_plain(entry["en"]["answer"])
+        self.assertIn('<p class="dek ent-answer">Barnabas was a Levite', page)
+        self.assertIn(f'<meta name="description" content="{html.escape(answer[:60])}', page)
+        types = {d["@type"] for d in self.ld(page)}
+        self.assertLessEqual({"Person", "WebPage", "FAQPage", "BreadcrumbList"}, types)
+        faq = next(d for d in self.ld(page) if d["@type"] == "FAQPage")
+        self.assertEqual(len(faq["mainEntity"]), len(entry["en"]["faq"]))
+        # Key passages are quoted from the translation.
+        self.assertIn(build_site.verse_levels("ACT.9.27", "en")["B"][:40], page)
+        self.assertIn('href="/names/paul/"', page)
+        self.assertIn('href="/names/barnabas/"', self.page("names/paul"))
+        self.assertIn("Birthplace of", self.page("names/tarsus"))
+        self.assertIn("/names/barnabas/", sitemap_text(self.out))
+
+    def test_entry_links_lead_to_pages(self):
+        """Every page an entry links to or relates is built."""
+        for path, e in build_site.entries().items():
+            text = json.dumps(e["en"], ensure_ascii=False)
+            targets = [r["to"] for r in e.get("relations", [])]
+            targets += [it["to"] for it in e["en"].get("items", []) if "to" in it]
+            targets += [m[1] for m in build_site.ENTRY_MARKUP.findall(text) if m[0] == "link"]
+            for target in [path] + targets:
+                with self.subTest(path=path, target=target):
+                    self.assertTrue((self.out / target.strip("/") / "index.html").is_file())
+
+    def test_disambiguation(self):
+        page = self.page("names/mary")
+        self.assertIn("<h1>Mary</h1>", page)
+        self.assertIn('href="/names/mary-magdalene/"', page)
+        self.assertIn("ItemList", {d["@type"] for d in self.ld(page)})
+        self.assertIn('href="/names/mary/"', self.page("names"))
+        self.assertIn("/names/mary/", sitemap_text(self.out))
 
 if __name__ == "__main__":
     unittest.main()

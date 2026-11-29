@@ -285,7 +285,7 @@ class ColourModesTest(unittest.TestCase):
                       build_site.colour_menu("es", "/jhn/3/"))
         menu = build_site.language_menu("es", "/jhn/3/")
         self.assertIn('id="lang-pop"', menu)
-        self.assertIn('<span lang="es" aria-current="true">Español', menu)
+        self.assertIn('<span class="lang-native" lang="es" aria-current="true">Español', menu)
         for code in build_site.LANGUAGES:
             if code != "es":
                 self.assertIn(f'href="{build_site.url(code, "/jhn/3/")}" hreflang="{code}" '

@@ -194,6 +194,21 @@
   --read-font: var(--serif);
   --read-leading: 1;
 }
+/* A language's own name in the language lists (header, footer, a chapter's
+   other languages) is set in the device's own font, without the Noto
+   faces: on a page in another language, those names were the only text in
+   Ethiopic, Devanagari, Gurmukhi, Cyrillic and Arabic script, and fetched
+   some 380 KB of fonts (two weights of each) to draw a dozen words. On a
+   page in that language its fonts are loaded anyway, so the name keeps them. */
+html:not([lang="am"]) .lang-native[lang="am"],
+html:not([lang="hi"]) .lang-native[lang="hi"],
+html:not([lang="pa"]) .lang-native[lang="pa"],
+html:not([lang="ru"]) .lang-native[lang="ru"],
+html:not([lang="uk"]) .lang-native[lang="uk"],
+html:not([lang="ar"]) .lang-native[lang="ar"],
+html:not([lang="fa"]) .lang-native[lang="fa"] {
+  font-family: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
 :root[data-size="s"] { --read-scale: .88; }
 :root[data-size="l"] { --read-scale: 1.15; }
 :root[data-size="xl"] { --read-scale: 1.32; }
@@ -2407,8 +2422,7 @@ mark.q-hit { box-shadow: inset 0 -2px 0 var(--gold); border-radius: 2px; }
   :root { --read-scale: 1 !important; }
   body { background: #fff !important; color: #000 !important; }
   header.site, footer.site, .skip, .settings, .settings-toggle, .panel, .edge-turn, .chapstrip, .turns,
-  .text-tool, .unsure-bar, .echo-tags, .xr-margin, .keys-dialog, .sel-bar, .fn-pop, .notes-tabs, .topic-chips, #partial, .passage .sub, .palette, #palette,
-  .listen-bar, #listen-start { display: none !important; }
+  .text-tool, .unsure-bar, .echo-tags, .xr-margin, .keys-dialog, .sel-bar, .fn-pop, .notes-tabs, .topic-chips, #partial, .passage .sub, .palette, #palette { display: none !important; }
   .print-only { display: block; }
   .print-colophon { font-family: var(--sans); font-size: 8.5pt; color: #444; border-top: .5pt solid #999; padding-top: 4pt; margin: 18pt 0 0; }
   .print-head { font-family: var(--sans); font-size: 9pt; color: #444; border-bottom: .5pt solid #999; padding-bottom: 4pt; margin: 0 0 10pt; }
@@ -2535,9 +2549,6 @@ ruby.furi { ruby-position: over; }
 ruby.furi rt { font-family: var(--sans); font-size: .5em; color: var(--muted); letter-spacing: 0; }
 body.furigana .text { line-height: calc(2.1 * var(--read-leading)); }
 
-/* The word being read aloud. */
-::highlight(owb-spoken) { background-color: var(--mark); color: inherit; }
-.prow.speaking { background: var(--accent-soft); box-shadow: 0 0 0 6px var(--accent-soft); border-radius: 2px; }
 
 /* Interlinear view: the original words over the English they became. */
 body.view-interlinear .text { line-height: calc(2.6 * var(--read-leading)); }
@@ -2700,35 +2711,6 @@ mark.term-hit { background: var(--mark); color: inherit; padding: 0 2px; border-
   footer.site a.book-chip, .foot-recent a.book-chip { padding-block: 6px; }
   .foot-often a { padding-block: 6px; }
 }
-/* Listen (web/reader.js): the sentence being read, and the bar at the foot
-   of the window. It sits under the notes sheet on phones. */
-.verse.speaking { background: var(--accent-soft); box-shadow: 0 2px 0 var(--accent); }
-.chap-listen[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
-body.listening { padding-bottom: calc(var(--listen-h, 64px) + 12px); }
-.listen-bar {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
-  padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
-  background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(0, 0, 0, .08);
-}
-.listen-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: 760px; margin: 0 auto; }
-.listen-btn, .listen-rate {
-  display: inline-grid; place-items: center; min-width: 40px; height: 40px; padding: 0 8px;
-  border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--text);
-  font: inherit; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer;
-}
-.listen-btn:hover, .listen-rate:hover { border-color: var(--accent); color: var(--accent); }
-.listen-both { width: auto; padding-inline: 10px; }
-.listen-both[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
-.listen-btn svg { width: 18px; height: 18px; fill: currentColor; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
-.listen-play { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
-.listen-where { flex: 1; min-width: 0; font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.listen-voice { max-width: 160px; height: 40px; border: 1px solid var(--line-strong); border-radius: 999px; padding: 0 10px; background: var(--surface); color: var(--text); font: inherit; font-size: 13px; }
-.listen-note { max-width: 760px; margin: 8px auto 0; font-size: 14px; color: var(--muted); }
-@media (max-width: 560px) {
-  /* On phones the voice menu takes its own row. */
-  .listen-voice { order: 1; flex: 1 0 100%; max-width: none; }
-}
-
 /* Bookmarks and highlights (web/reader.js; the saved verses page in
    web/site.js). A highlight is a translucent wash, so it reads in every
    colour mode. */
@@ -3165,6 +3147,31 @@ body.view-recall .text .memo-blank { min-height: 1em; }
 .ent-list { list-style: none; padding: 0; margin: 0 0 20px; columns: 3 14rem; column-gap: 24px; }
 .ent-list li { break-inside: avoid; margin: 0 0 4px; }
 .ent-hint { display: block; font-size: 12px; color: var(--muted); }
+/* A full entry (data/entries/): answer, facts box, passages, body, story, Q&A. */
+.ent-entry { max-width: 46rem; }
+.ent-answer { color: var(--text); }
+.ent-status { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+.ent-box { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 2px; margin: 0 0 28px; }
+.ent-box .label { margin: 0 0 10px; }
+.ent-section { margin: 0 0 28px; }
+.ent-section h2 { margin: 0 0 10px; }
+.ent-prose p { font-family: var(--serif); font-size: 18px; line-height: 1.6; margin: 0 0 14px; }
+.ent-cite { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.ent-passages, .ent-story, .ent-people, .ent-journeys { padding: 0; margin: 0 0 12px; list-style: none; }
+.ent-passages li { border-inline-start: 3px solid var(--accent-soft-border); padding: 2px 0 2px 14px; margin: 0 0 14px; }
+.ent-passage { font-family: var(--serif); font-size: 17px; line-height: 1.55; margin: 0 0 4px; }
+.ent-story { counter-reset: step; }
+.ent-story li { counter-increment: step; margin: 0 0 8px; padding-inline-start: 30px; position: relative; }
+.ent-story li::before { content: counter(step); position: absolute; inset-inline-start: 0; width: 22px; text-align: center;
+  font-size: 13px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 50%; }
+.ent-story li span, .ent-people li span { color: var(--muted); }
+.ent-story li a { font-weight: 600; margin-inline-end: 6px; }
+.ent-journeys { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.ent-people li { margin: 0 0 12px; }
+.ent-people li a { font-weight: 600; display: block; }
+.ent-qa h3 { font-size: 17px; margin: 0 0 4px; }
+.ent-qa p { margin: 0 0 16px; }
+.ent-sources ul { font-size: 14px; color: var(--muted); padding-inline-start: 18px; }
 
 /* Right to left (docs/adding-a-language.md, "Right to left"). A page in a
    language written right to left is <html dir="rtl">; margins, padding,
@@ -3302,7 +3309,7 @@ html[dir="rtl"] .term-book:not([open]) summary::before { transform: translateY(-
   /* The confirmation toast sits above the bar rather than on it. */
   body.has-read-bar .toast { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
   body.reading-down .read-bar { transform: translateY(calc(100% + 2px)); }
-  body.sheet-open .read-bar, body.listening .read-bar { display: none; }
+  body.sheet-open .read-bar { display: none; }
   header.site { transition: transform .22s ease; }
   body.reading-down header.site { transform: translateY(-100%); }
 }
@@ -3341,6 +3348,33 @@ html[dir="rtl"] .term-book:not([open]) summary::before { transform: translateY(-
 @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
 @media print { .toast { display: none; } }
 
+/* What's new (whats_new_page): merged changes by day. */
+.wn-day h2 { font-size: 18px; margin: 28px 0 8px; }
+.wn-day ul { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; }
+.wn-n { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+/* "Check this sentence" (reader.js noteBox): three questions answered
+   against the original, sent to editors with the note. */
+.check-questions { display: grid; gap: 8px; margin: 8px 0; }
+.check-questions .hint { margin: 0; }
+.check-q { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; font-size: 14px; }
+.check-label { flex: 1 1 200px; }
+
+/* The review board (/review/): books in one layer, each with its state and an offer button. */
+.review-board .rb-pick select { font: inherit; padding: .3em .5em; max-width: 100%; }
+.review-board .rb-books { list-style: none; padding: 0; margin: .5em 0 1.5em; display: grid; gap: .25em 1em;
+  grid-template-columns: repeat(auto-fill, minmax(15em, 1fr)); }
+.review-board .rb-books li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1em .5em; padding: .45em 0;
+  border-bottom: 1px solid var(--line); font-family: var(--sans); font-size: .95em; }
+.review-board .rb-name { font-weight: 600; }
+.review-board .rb-ch, .review-board .rb-state { color: var(--muted); font-size: .85em; }
+.review-board .rb-state { flex: 1 0 100%; }
+.review-board li.rb-taken .rb-state, .review-board li.rb-done .rb-state { color: var(--accent); }
+.review-board .rb-adopt { font-size: .85em; }
+.review-board .rb-offer { margin: 0 0 1.5em; padding: 1em; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); }
+.review-board .rb-offer h2 { margin-top: 0; font-size: 1.1em; }
+.review-board .rb-actions { display: flex; gap: .6em; align-items: center; }
+.review-board .rb-actions .copy-link { margin-inline-start: 0; font-size: 14px; padding: 5px 14px; }
+.review-board .rb-offer textarea { width: 100%; box-sizing: border-box; font: inherit; margin-top: .4em; }
 /* The levels (reader.js): words that change between them marked in the
    panel, the chapter at three levels in a dialog, and a note where the
    text leaves a famous older wording. */
@@ -3572,3 +3606,43 @@ a.vref { text-decoration-style: dotted; text-underline-offset: 3px; }
 .chapter-terms { margin: 26px 0 0; }
 .chapter-terms h2.label { margin: 0 0 8px; }
 @media print { .book-glance, .chapter-terms { display: none; } }
+
+/* The Bible timeline (timeline_page): eras to scale, then each era's
+   entries on its own axis; a bar is the usual dates, the paler band the
+   earliest to latest they could be. */
+.tl-whole { margin: 18px 0 6px; }
+.tl-bands { position: relative; height: 34px; margin: 0; }
+.tl-era-band { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  border-inline-start: 2px solid var(--surface); background: var(--accent-soft); color: var(--text); font-family: var(--sans);
+  font-size: 11.5px; text-decoration: none; }
+.tl-era-band:nth-child(even) { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); }
+.tl-era-band:hover, .tl-era-band:focus-visible { background: var(--accent); color: var(--accent-contrast); }
+.tl-era-band span { white-space: nowrap; padding: 0 4px; overflow: hidden; text-overflow: ellipsis; }
+.tl-axis { position: relative; height: 18px; margin: 2px 0 0; border-top: 1px solid var(--line-strong); }
+.tl-tick { position: absolute; top: 0; transform: translateX(-50%); padding-top: 3px; color: var(--muted); font-family: var(--sans);
+  font-size: 11px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tl-tick::before { content: ""; position: absolute; top: -1px; left: 50%; height: 5px; border-inline-start: 1px solid var(--line-strong); }
+.tl-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; list-style: none; margin: 14px 0 6px; padding: 0; font-family: var(--sans); font-size: 13px; color: var(--muted); }
+.tl-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.tl-key { display: inline-block; width: 18px; height: 8px; border-radius: 4px; background: var(--tl); }
+.tl-key-maybe { background: color-mix(in srgb, var(--muted) 30%, transparent); }
+.tl-person { --tl: var(--accent); }
+.tl-king { --tl: var(--gold); }
+.tl-prophet { --tl: var(--wj); }
+.tl-event { --tl: var(--muted); }
+.tl-era { margin: 30px 0 0; }
+.tl-era h2 { margin: 0 0 8px; }
+.tl-era h2 .tl-when { font-size: 14px; font-weight: 500; }
+.tl-rows { list-style: none; margin: 0; padding: 0; }
+.tl-row { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.tl-what { margin: 0 0 6px; }
+.tl-what a { font-weight: 600; }
+.tl-when { color: var(--muted); font-family: var(--sans); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tl-note { display: block; color: var(--muted); font-size: 14px; line-height: 1.45; }
+.tl-track { position: relative; height: 10px; margin: 0; border-radius: 5px; background: var(--surface-2); }
+.tl-bar, .tl-maybe { position: absolute; top: 0; bottom: 0; min-width: 6px; border-radius: 5px; }
+.tl-bar { background: var(--tl); }
+.tl-maybe { background: color-mix(in srgb, var(--tl) 28%, transparent); }
+html[dir="rtl"] .tl-whole, html[dir="rtl"] .tl-track { direction: ltr; }
+@media print { .tl-track { border: 1px solid var(--line); } }
+.tl-bar[style*="width:0.00%"] { margin-inline-start: -3px; }
