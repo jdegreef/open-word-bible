@@ -101,6 +101,8 @@ class PagesFitPolicyTest(unittest.TestCase):
             # Links to other sites are fine; loading from them is not.
             for m in external.finditer(text):
                 tag = text[m.start():text.index(">", m.start()) + 1]
+                if build_site.CF_BEACON_SRC in tag:
+                    continue   # Cloudflare Web Analytics, allowed by the policy (tests/test_analytics.py)
                 self.assertRegex(tag, r'^<link\b[^>]*\brel="(?:canonical|alternate)"', f"{path}: {tag}")
 
     def test_files_kept_a_year_are_named_with_their_version(self):

@@ -1163,7 +1163,7 @@
           return h("div", { class: "admin-bar-row" }, h("span", null, r[label]), bar(r[value], top), h("span", { class: "admin-num" }, num(r[value])));
         }));
       }
-      return [head("Readers", "Engagement", "Counted from what accounts already keep: sign-ups, sign-ins, bookmarks, highlights and reading places. The site records nothing about reading (the privacy page promises no analytics), so readers without an account aren't counted."),
+      return [head("Readers", "Engagement", "Counted from what accounts already keep: sign-ups, sign-ins, bookmarks, highlights and reading places. Readers without an account aren't counted here; visits and page speed are in Cloudflare Web Analytics, once OWB_CF_ANALYTICS_TOKEN is set on the site."),
         h("div", { class: "admin-tiles" },
           tile(num(d.accounts), "accounts"),
           tile(num(d.active_7), "signed in, last 7 days"),
