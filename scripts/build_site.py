@@ -110,6 +110,26 @@ BUILD_COMMIT = _build_commit()
 SITE_VERIFICATION = tuple((name, os.environ.get(key, "").strip()) for name, key in (
     ("google-site-verification", "OWB_GOOGLE_SITE_VERIFICATION"),
     ("msvalidate.01", "OWB_BING_SITE_VERIFICATION")))
+# Cloudflare Web Analytics (chosen 2026-11-29): its beacon counts page views
+# and measures how fast pages load (Core Web Vitals), with no cookies and
+# nothing kept in the browser. OWB_CF_ANALYTICS_TOKEN is the site token
+# from Cloudflare (Analytics & Logs > Web Analytics > Add a site); unset, no
+# beacon is written. render.yaml's Content-Security-Policy allows its script
+# and where it reports; the privacy page says what Cloudflare sees.
+CF_ANALYTICS_TOKEN = os.environ.get("OWB_CF_ANALYTICS_TOKEN", "").strip()
+if CF_ANALYTICS_TOKEN and not re.fullmatch(r"[0-9a-f]{32}", CF_ANALYTICS_TOKEN):
+    raise SystemExit("OWB_CF_ANALYTICS_TOKEN should be the 32 hex digits Cloudflare gives")
+CF_BEACON_SRC = "https://static.cloudflareinsights.com/beacon.min.js"
+
+
+def analytics_tag():
+    """The Cloudflare Web Analytics beacon, or nothing when no token is set."""
+    if not CF_ANALYTICS_TOKEN:
+        return ""
+    beacon = json.dumps({"token": CF_ANALYTICS_TOKEN}, separators=(",", ":"))
+    return f"\n<script defer src=\"{CF_BEACON_SRC}\" data-cf-beacon='{beacon}'></script>"
+
+
 # The Django API (backend/), for accounts and search. OWB_API_URL points a
 # local build at a local API.
 API_URL = os.environ.get("OWB_API_URL", "https://api.openwordbible.org").rstrip("/")
@@ -692,7 +712,7 @@ def page(lang, title, body, path=None, current="", description="", card="site", 
 <link rel="stylesheet" href="{asset("style.css")}">
 <script src="{nav_script(lang)[1]}" defer></script>
 <script src="{asset("site.js")}" defer></script>
-<script src="{asset("search.js")}" defer></script>
+<script src="{asset("search.js")}" defer></script>{analytics_tag()}
 </head>
 <body>
 <a class="skip" href="#main">{t(lang, "skip")}</a>
@@ -2560,6 +2580,32 @@ def chapter_has(book, chapter, lang):
     return lang in chapter_languages(load_chapter(book, chapter)[0])
 
 
+FAMILIAR = ROOT / "data" / "familiar_wordings.json"
+
+
+@functools.lru_cache(maxsize=None)
+def familiar_wordings():
+    """{verse id: [phrase, record id, decision id]}: each famous older
+    wording (data/familiar_wordings.json) that no English level of its
+    verse uses and a decision on the verse names, a meaning decision
+    first, then an English one."""
+    out = {}
+    for vid, phrase in json.loads(FAMILIAR.read_text(encoding="utf-8"))["verses"].items():
+        ref = refs.parse(vid)
+        if (ref.book, ref.chapter) not in chapter_set():
+            continue
+        rs = [r for r in chapter_records(ref.book, ref.chapter) if vid in r["refs"]]
+        low = phrase.lower()
+        if any(low in plain(text).lower() for r in rs for text in r["renderings"].get("en", {}).values()):
+            continue
+        named = [(r, d) for r in rs for d in r["decisions"] if d.get("language") in (None, "en") and low in
+                 " ".join([d["choice"], d.get("reason", ""), *d.get("alternatives", [])]).lower()]
+        named.sort(key=lambda rd: rd[1]["layer"] != "meaning")
+        if named:
+            out[vid] = [phrase, named[0][0]["id"], named[0][1]["id"]]
+    return out
+
+
 def chapter_page(book, chapter, lang="en"):
     records, words = load_chapter(book, chapter)
     title = chapter_name(records, book, chapter, lang)
@@ -2585,6 +2631,10 @@ def chapter_page(book, chapter, lang="en"):
             # The article a note's words link to (data/article_links.json).
             "noteArticles": note_articles(records, words, lang),
             "headings": {r["id"]: headings()[r["id"]] for r in records if r["id"] in headings()},
+            # Famous older English wordings the text does not use, with the
+            # decision that says why (English pages only).
+            "familiar": {v: f for v, f in familiar_wordings().items()
+                         if lang == "en" and refs.parse(v).book == book and refs.parse(v).chapter == chapter},
             # Who speaks, where the voice changes (data/speakers/, a pilot: Job, Jeremiah).
             "speakers": speakers.labels(book, [r["id"] for r in records], lang),
             # Where previews of other verses come from (verse_files), and the
@@ -3878,6 +3928,8 @@ def chapter_strip(book, chapter, lang="en"):
             f'{icon(ICONS["search"], 15)}{t(lang, "reader.goto")}</button>'
             f'<a class="chap-goto chap-edition" href="{url(lang, edition_url(book))}">'
             f'{icon(ICONS["book"], 15)}{catalog(lang)["edition"]["read"]}</a>'
+            f'<button type="button" class="chap-goto chap-levels" id="levels-open" hidden>'
+            f'{icon(ICONS["sliders"], 15)}{catalog(lang)["reader.ui"]["levels_table"]}</button>'
             f'<button type="button" class="chap-goto chap-project" id="project-start" hidden>'
             f'{icon(ICONS["sliders"], 15)}{catalog(lang)["reader.ui"]["project"]}</button>'
             f'<button type="button" class="chap-goto chap-listen" id="listen-start" hidden>'

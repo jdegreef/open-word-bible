@@ -28,6 +28,10 @@ services:
         sync: false
       - key: OWB_BING_SITE_VERIFICATION
         sync: false
+      # Cloudflare Web Analytics' site token (build_site.CF_ANALYTICS_TOKEN).
+      # Set it in the dashboard; unset, no beacon is written.
+      - key: OWB_CF_ANALYTICS_TOKEN
+        sync: false
     staticPublishPath: site
     # Pipeline minutes are most of the Render bill, and a full site build
     # takes about 29 minutes. Previews used to build for every pull request
@@ -74,7 +78,7 @@ services:
       # <style> elements are not.
       - path: /*
         name: Content-Security-Policy
-        value: "default-src 'self'; script-src 'self' 'sha256-R1ge6oFeKSxSWMWAX6q5Mk2Cz/nvlXinUaZF7aBzFd0='; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-Vjdni3LI8S90EpgQbHEZ/A+16JxQofSIDa+PSZqFBdE='; img-src 'self'; font-src 'self'; connect-src 'self' https://api.openwordbible.org; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        value: "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-R1ge6oFeKSxSWMWAX6q5Mk2Cz/nvlXinUaZF7aBzFd0='; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'sha256-Vjdni3LI8S90EpgQbHEZ/A+16JxQofSIDa+PSZqFBdE='; img-src 'self'; font-src 'self'; connect-src 'self' https://api.openwordbible.org https://cloudflareinsights.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
       - path: /*
         name: X-Frame-Options
         value: DENY
