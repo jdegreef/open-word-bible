@@ -37,7 +37,9 @@ def static_site(text):
 
 def _unquote(value):
     value = value.strip()
-    return value[1:-1] if value[:1] == '"' and value[-1:] == '"' else value
+    if len(value) > 1 and value[0] == value[-1] and value[0] in "\"'":
+        return value[1:-1]
+    return value
 
 
 def headers(site):

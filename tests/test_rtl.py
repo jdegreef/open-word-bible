@@ -133,9 +133,10 @@ class PageTest(unittest.TestCase):
         self.assertIn(rtl_meta("es"), text)
         # The footer's languages in their own names: each left-to-right one
         # is isolated, its gloss in the page's language is not.
-        self.assertIn('<a href="/about/" hreflang="en" data-lang="en"><span lang="en" dir="ltr">English</span> '
+        self.assertIn('<a href="/about/" hreflang="en" data-lang="en">'
+                      '<span class="lang-native" lang="en" dir="ltr">English</span> '
                       '<span class="lang-gloss" lang="es">(inglés)</span></a>', text)
-        self.assertIn('<span lang="es" aria-current="true">Español', text)
+        self.assertIn('<span class="lang-native" lang="es" aria-current="true">Español', text)
         self.assertIn('<span lang="hbo" dir="rtl">x</span>', text)
         # Nothing in the page's own direction is given a dir.
         self.assertNotIn('lang="es" dir="rtl" aria-current', text)
@@ -145,7 +146,8 @@ class PageTest(unittest.TestCase):
             text = self.page("en")
         self.assertIn('<html lang="en">', text)
         self.assertIn(rtl_meta("es"), text)
-        self.assertIn('<a href="/es/about/" hreflang="es" data-lang="es"><span lang="es" dir="rtl">Español</span> '
+        self.assertIn('<a href="/es/about/" hreflang="es" data-lang="es">'
+                      '<span class="lang-native" lang="es" dir="rtl">Español</span> '
                       '<span class="lang-gloss" lang="en">(Spanish)</span></a>', text)
         self.assertNotIn('lang="fr" dir=', text)
 
@@ -156,11 +158,13 @@ class PageTest(unittest.TestCase):
         self.assertIn('<html lang="ar" dir="rtl">', text)
         self.assertIn(rtl_meta(), text)
         self.assertRegex(text, r'<a href="/about/" hreflang="en" data-lang="en">'
-                               r'<span lang="en" dir="ltr">English</span> <span class="lang-gloss" lang="ar">\(')
-        self.assertIn('<span lang="ar" aria-current="true">العربية', text)
+                               r'<span class="lang-native" lang="en" dir="ltr">English</span> '
+                               r'<span class="lang-gloss" lang="ar">\(')
+        self.assertIn('<span class="lang-native" lang="ar" aria-current="true">العربية', text)
         # An English page names Arabic in its footer: its own name isolated,
         # then the gloss after it in the page's direction.
-        self.assertIn('<a href="/ar/about/" hreflang="ar" data-lang="ar"><span lang="ar" dir="rtl">العربية</span> '
+        self.assertIn('<a href="/ar/about/" hreflang="ar" data-lang="ar">'
+                      '<span class="lang-native" lang="ar" dir="rtl">العربية</span> '
                       '<span class="lang-gloss" lang="en">(Arabic)</span></a>', self.page("en"))
 
 

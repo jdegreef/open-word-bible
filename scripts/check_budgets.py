@@ -86,7 +86,18 @@ BUDGETS = {
     # Grows with each book translated and each language added. Languages
     # added at the same time each add their own increment.
     "site_total": 5150 * MB,
+    # Everything a first visit to John 3 in English downloads before a verse
+    # is tapped: the page, each script and style sheet it names, the reader
+    # data and the fonts it preloads (first_visit_gz). Not the fonts that
+    # load later by what the page shows, nor images. About 1.8 MB with every
+    # font on 2026-11-28, measured in a browser; 900 KB here leaves room
+    # for now, and should come down towards 600 KB once a chapter's
+    # decisions and words load on first tap.
+    "first_visit_gz": 900 * KB,
 }
+
+# The page first_visit_gz measures: a long, much-read chapter.
+FIRST_VISIT = "jhn/3/index.html"
 
 
 def gzipped(path):
@@ -124,6 +135,22 @@ def chapter_page_gz(site, path):
     return gzipped(path) + sum(gzipped(site / rel) for rel in loaded if (site / rel).is_file())
 
 
+LOCAL_ASSET = re.compile(rb'<(?:script[^>]*\ssrc|link[^>]*\shref)="(/[^"?#]+\.(?:js|css|woff2))(?:\?v=[0-9a-f]+)?"')
+
+
+def first_visit_gz(site, path):
+    """A page's gzipped size with every script, style sheet and preloaded
+    font it names on our own site; fonts and other compressed files count
+    as they are."""
+    text = path.read_bytes()
+    total = gzipped(path)
+    for rel in dict.fromkeys(m.decode().lstrip("/") for m in LOCAL_ASSET.findall(text)):
+        file = site / rel
+        if file.is_file():
+            total += file.stat().st_size if file.suffix == ".woff2" else gzipped(file)
+    return total
+
+
 def largest(paths, measure):
     best = (0, None)
     for path in paths:
@@ -148,6 +175,8 @@ def measure(site):
     if "admin_asset_gz" in BUDGETS:
         found["admin_asset_gz"] = largest(
             (p for p in files if p.suffix in (".js", ".css") and is_admin(p.relative_to(site))), gzipped)
+    if "first_visit_gz" in BUDGETS and (site / FIRST_VISIT).is_file():
+        found["first_visit_gz"] = (first_visit_gz(site, site / FIRST_VISIT), site / FIRST_VISIT)
     if "site_total" in BUDGETS:
         found["site_total"] = (sum(p.stat().st_size for p in files), None)
     return found

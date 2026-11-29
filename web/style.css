@@ -194,6 +194,21 @@
   --read-font: var(--serif);
   --read-leading: 1;
 }
+/* A language's own name in the language lists (header, footer, a chapter's
+   other languages) is set in the device's own font, without the Noto
+   faces: on a page in another language, those names were the only text in
+   Ethiopic, Devanagari, Gurmukhi, Cyrillic and Arabic script, and fetched
+   some 380 KB of fonts (two weights of each) to draw a dozen words. On a
+   page in that language its fonts are loaded anyway, so the name keeps them. */
+html:not([lang="am"]) .lang-native[lang="am"],
+html:not([lang="hi"]) .lang-native[lang="hi"],
+html:not([lang="pa"]) .lang-native[lang="pa"],
+html:not([lang="ru"]) .lang-native[lang="ru"],
+html:not([lang="uk"]) .lang-native[lang="uk"],
+html:not([lang="ar"]) .lang-native[lang="ar"],
+html:not([lang="fa"]) .lang-native[lang="fa"] {
+  font-family: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
 :root[data-size="s"] { --read-scale: .88; }
 :root[data-size="l"] { --read-scale: 1.15; }
 :root[data-size="xl"] { --read-scale: 1.32; }
