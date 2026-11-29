@@ -2473,6 +2473,13 @@ mark.q-hit { box-shadow: inset 0 -2px 0 var(--gold); border-radius: 2px; }
 .word { max-width: 760px; }
 .word-section { margin: 0 0 26px; }
 .word-count { color: var(--muted); font-size: .85em; }
+/* How we translate a word (build_site.word_entries "r"): each rendering with a bar for its share. */
+.renderings { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-width: 36rem; }
+.renderings li { display: grid; grid-template-columns: minmax(7rem, 14rem) 1fr 3ch; gap: 10px; align-items: center; }
+.renderings a { font-family: var(--serif); overflow-wrap: anywhere; }
+.renderings .bar { height: 8px; border-radius: 4px; background: var(--surface-2, var(--line)); overflow: hidden; }
+.renderings .bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+.renderings .word-count { text-align: end; font-variant-numeric: tabular-nums; }
 .word-note { margin: 6px 0 8px; font-size: 13.5px; color: var(--muted); }
 .word-total { margin: 0 0 6px; font-size: 16px; font-weight: 600; }
 .word-books { margin: 0 0 10px; font-size: 14px; color: var(--muted); line-height: 1.7; }
@@ -3646,3 +3653,38 @@ a.vref { text-decoration-style: dotted; text-underline-offset: 3px; }
 html[dir="rtl"] .tl-whole, html[dir="rtl"] .tl-track { direction: ltr; }
 @media print { .tl-track { border: 1px solid var(--line); } }
 .tl-bar[style*="width:0.00%"] { margin-inline-start: -3px; }
+
+/* Words behind a one-word English search (web/search.js behind). */
+.behind { margin: 0 0 22px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.behind-list { list-style: none; margin: 8px 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.behind-word { display: inline-flex; align-items: baseline; gap: 8px; padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 999px; text-decoration: none; color: inherit; }
+.behind-word:hover, .behind-word:focus-visible { border-color: var(--accent); }
+.behind-lemma { font-family: var(--serif); font-size: 1.15em; }
+.behind-gloss { color: var(--muted); font-size: .9em; }
+
+/* Grammar in plain words (/grammar/, scripts/more_pages.py). */
+.gr-section { margin: 34px 0 0; }
+.gr-terms { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; }
+.gr-term { padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.gr-term h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.gr-term p { margin: 0; }
+.gr-term:target { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.gr-example { margin-top: 6px !important; color: var(--muted); font-size: .92em; }
+.gr-word { font-family: var(--serif); font-size: 1.15em; color: var(--text); }
+.wi-grammar a { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
+
+/* Search by original word and grammar (/grammar/search/, web/more.js). */
+.find-form { display: grid; gap: 14px; margin: 0 0 22px; }
+.find-lang { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.find-lang legend { font-weight: 700; margin-bottom: 4px; }
+.find-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 10px; }
+.find-field { display: grid; gap: 4px; font-size: .9rem; }
+.find-field span { color: var(--muted); font-weight: 600; }
+.find-field input, .find-field select { font: inherit; padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--text); min-width: 0; }
+.find-count { color: var(--muted); }
+.find-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.find-list li { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.find-ref { font-weight: 700; min-width: 8rem; }
+.find-word { display: inline-flex; gap: 6px; align-items: baseline; text-decoration: none; color: inherit; }
+.find-text { font-family: var(--serif); font-size: 1.15em; }
+.find-gloss { color: var(--muted); font-size: .9em; }
