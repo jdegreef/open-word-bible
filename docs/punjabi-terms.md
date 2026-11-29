@@ -2361,3 +2361,36 @@ Babylon, which R explains).
 - Chapter 52 follows 2 Kings 24:18-25:30; 2 Kings should share its wording
   when it is drafted. Measurements use the units setting
   (`{{units:ਲਗਭਗ 8.1 ਮੀਟਰ|ਅਠਾਰਾਂ ਹੱਥ}}`).
+
+### Psalms
+
+Verse numbers follow the Hebrew, so a psalm's title is verse 1; the reader
+renumbers to English verses (PSA.13.6 has a `data/reader_verses.json` entry).
+
+- The divine name is `{{divine_name:ਪ੍ਰਭੂ|ਯਾਹਵੇ}}`, Yah `{{divine_name:ਪ੍ਰਭੂ|ਯਾਹ}}`;
+  hallelu-yah is "{{divine_name:ਪ੍ਰਭੂ|ਯਾਹ}} ਦੀ ਉਸਤਤ ਕਰੋ" (with "।" at L, "!"
+  at B and R). Adonai YHWH is "ਹੇ `DN` ਮੇਰੇ ਮਾਲਕ" (L), "ਹੇ ਮਾਲਕ `DN`" (B, R).
+  God in the third person takes the honorific plural (ਉਹ ... ਹਨ, ਉਨ੍ਹਾਂ);
+  prayers address God as ਤੂੰ.
+- Titles: mizmor ਭਜਨ; "of David" ਦਾਊਦ ਦਾ (R ਦਾਊਦ ਦਾ ਲਿਖਿਆ ...); "for the
+  director" ਸੰਗੀਤ ਨਿਰਦੇਸ਼ਕ ਲਈ (L, B), ਸੰਗੀਤ ਦੇ ਆਗੂ ਲਈ (R); maskil ਮਸਕੀਲ
+  (R ਸਿੱਖਿਆ ਦੇਣ ਵਾਲਾ ਗੀਤ); song of ascents ਚੜ੍ਹਾਈ ਦਾ ਗੀਤ (L, B), ਯਰੂਸ਼ਲਮ ਨੂੰ
+  ਉਤਾਂਹ ਜਾਂਦਿਆਂ ਗਾਉਣ ਦਾ ਗੀਤ (R); tehillah ਉਸਤਤ. Selah stays ਸਲਹ.
+- hesed ਅਟੱਲ ਪਿਆਰ (L, B), ਵਫ਼ਾਦਾਰ ਪਿਆਰ (R); the refrain of Psalm 136 (and
+  106:1, 107:1, 118) "ਕਿਉਂਕਿ ਉਨ੍ਹਾਂ ਦਾ ਅਟੱਲ ਪਿਆਰ ਸਦਾ ਲਈ [ਹੈ]" (L), "... ਸਦਾ
+  ਕਾਇਮ ਰਹਿੰਦਾ ਹੈ" (B), "ਉਨ੍ਹਾਂ ਦਾ ਵਫ਼ਾਦਾਰ ਪਿਆਰ ਸਦਾ ਰਹਿੰਦਾ ਹੈ" (R).
+- nephesh ਜਾਨ; Sheol ਪਤਾਲ (R ਮੁਰਦਿਆਂ ਦੀ ਥਾਂ); fear of the LORD ਭੈ ਮੰਨਣਾ (R
+  adds ਅਤੇ ਆਦਰ ਕਰਨਾ); ashrei ਕਿੰਨਾ ਧੰਨ (R ਜੀਵਨ ਸੱਚਮੁੱਚ ਚੰਗਾ ਹੈ); temple ਹੈਕਲ;
+  peoples ਉੱਮਤਾਂ; statutes ਬਿਧੀਆਂ; judgments ਨਿਆਂ (L), ਫ਼ੈਸਲੇ (B, R).
+- Torah is ਬਿਵਸਥਾ at L and B and ਸਿੱਖਿਆ at R (Psalms 1, 19, 119), unlike
+  Jeremiah's ਸਿੱਖਿਆ at every level. Reviewer question: one word for both books?
+- Shepherd: ਅਯਾਲੀ in Psalms 23 and 28, ਚਰਵਾਹਾ in 78-80 ("ਇਸਰਾਏਲ ਦੇ ਚਰਵਾਹੇ").
+  Reviewer question: unify.
+- Gender spans as elsewhere: `{{gender:ਇਨਸਾਨ|ਮਨੁੱਖ}}`,
+  `{{gender:ਨਾਸਵਾਨ ਪ੍ਰਾਣੀ|ਮਨੁੱਖ ਦਾ ਪੁੱਤਰ}}` (8:5, 144:3, 146:3),
+  `{{gender:ਬੱਚੇ|ਪੁੱਤਰ}}`; 147:10 keeps plain ਮਨੁੱਖ (a man's legs).
+- New Testament quotations share wording with the NT where the D lines say
+  so: 2:7, 16:8-11, 22:2, 31:6, 69:10, 110:1, 118:22-23, 132:11 (Acts 2:30),
+  140:4 (Romans 3:13), 143:2 (Romans 3:20), 146:6 (Acts 4:24). Psalm 14 and
+  53, 40:14-18 and 70, 57:8-12 + 60:7-14 and 108, and 135 with 115:4-8 share
+  wording where the Hebrew is the same.
