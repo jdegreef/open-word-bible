@@ -50,6 +50,9 @@ jobs:
   content:
     name: Content, tests and site
     runs-on: ubuntu-latest
+    # About 60 minutes when the runners are busy; a hang shouldn't hold a
+    # runner for GitHub's default of six hours.
+    timeout-minutes: 120
     env:
       OWB_VENDOR: ${{ github.workspace }}/vendor
       # The downloads are a release's (downloads.yml), not built here.
@@ -95,9 +98,12 @@ jobs:
       # while the site builds, two at a time so they leave the build its
       # memory; "Unit tests" below waits for them and prints what they say.
       - name: Start the unit tests that don't need the site
+        # Actions runs this with bash -e, which the subshell inherits: a
+        # bare failing command would end it before the status is written and
+        # leave "Unit tests" waiting until the job's timeout. Hence "|| code=$?".
         run: |
-          (python3 scripts/run_tests.py --no-site -j 2 > no-site-tests.log 2>&1
-           echo $? > no-site-tests.status) &
+          (code=0; python3 scripts/run_tests.py --no-site -j 2 > no-site-tests.log 2>&1 || code=$?
+           echo $code > no-site-tests.status) &
       - name: Build the site
         run: python3 scripts/build_site.py
       - name: Site size budgets

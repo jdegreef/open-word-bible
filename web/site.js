@@ -1526,3 +1526,95 @@ window.OWBRenumber = (function () {
   items.slice(at).concat(items.slice(0, at)).forEach(function (li) { list.appendChild(li); });
   first.querySelector(".q-refs").appendChild(tag);
 })();
+
+// The review board (/review/, scripts/build_site.py review_page): switch
+// layers, fill in from /api/review-board how much of each book is approved
+// and whether a reviewer is on it, and send an offer to adopt a book as a
+// reader message of kind "offer" (backend/feedback/). Names no one.
+(function () {
+  var board = document.getElementById("review-board");
+  if (!board) return;
+  var api = (document.querySelector('meta[name="owb-api"]') || {}).content;
+  var pick = document.getElementById("rb-layer");
+  var offer = board.querySelector(".rb-offer"), note = document.getElementById("rb-note");
+  var status = board.querySelector(".rb-status"), send = board.querySelector(".rb-send");
+  var chosen = null, counts = {};
+  function account() {
+    try { return JSON.parse(localStorage.getItem("owb.account") || "null"); } catch (e) { return null; }
+  }
+  function show(layer) {
+    board.querySelectorAll(".rb-layer").forEach(function (s) { s.hidden = s.dataset.layer !== layer; });
+    offer.hidden = true;
+    try { history.replaceState(null, "", "#" + layer); } catch (e) { /* file: */ }
+  }
+  var start = location.hash.slice(1);
+  if (start && board.querySelector('.rb-layer[data-layer="' + start.replace(/[^a-z]/g, "") + '"]')) pick.value = start;
+  show(pick.value);
+  pick.addEventListener("change", function () { show(pick.value); });
+  function draw() {
+    board.querySelectorAll(".rb-layer").forEach(function (s) {
+      var layer = counts[s.dataset.layer] || {};
+      s.querySelectorAll("li[data-b]").forEach(function (li) {
+        var c = layer[li.dataset.b], state = li.querySelector(".rb-state");
+        state.textContent = "";
+        var done = c && c.sentences && c.approved === c.sentences;
+        var label = done ? "Reviewed" : c && c.taken ? "A reviewer is on it"
+          : c && c.approved ? Math.floor(100 * c.approved / c.sentences) + "% reviewed" : "Needs a reviewer";
+        state.appendChild(document.createTextNode(label));
+        li.className = done ? "rb-done" : c && c.taken ? "rb-taken" : "rb-open";
+        if (!done && !li.querySelector("button")) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "copy-link rb-adopt";
+          b.textContent = "Offer to review";
+          b.addEventListener("click", function () { open(s.dataset.layer, li); });
+          li.appendChild(b);
+        }
+      });
+    });
+  }
+  function open(layer, li) {
+    chosen = { layer: layer, book: li.dataset.b };
+    var name = li.querySelector(".rb-name").textContent;
+    var layerName = pick.options[pick.selectedIndex].textContent;
+    offer.querySelector(".rb-offer-title").textContent = "Offer to review " + name + ": " + layerName;
+    status.textContent = "";
+    offer.hidden = false;
+    li.parentNode.parentNode.insertBefore(offer, li.parentNode.nextSibling);
+    if (!account()) {
+      status.textContent = "";
+      var a = document.createElement("a");
+      a.href = "/login/";
+      a.textContent = "Sign in";
+      status.appendChild(a);
+      status.appendChild(document.createTextNode(" first, so an editor can write back to you."));
+    }
+    offer.scrollIntoView({ block: "nearest" });
+    note.focus({ preventScroll: true });
+  }
+  board.querySelector(".rb-cancel").addEventListener("click", function () { offer.hidden = true; });
+  send.addEventListener("click", function () {
+    var me = account();
+    if (!chosen || !api) return;
+    if (!me || !me.token) { open(chosen.layer, board.querySelector('.rb-layer[data-layer="' + chosen.layer + '"] li[data-b="' + chosen.book + '"]')); return; }
+    send.disabled = true;
+    var text = "Offer to review " + offer.querySelector(".rb-offer-title").textContent.replace(/^Offer to review /, "") +
+      (note.value.trim() ? "\n\n" + note.value.trim() : "");
+    fetch(api + "/api/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + me.token },
+      body: JSON.stringify({ kind: "offer", verse: chosen.book + ".1.1", lang: chosen.layer, text: text })
+    }).then(function (r) {
+      status.textContent = r.status === 401 ? "Your sign-in has run out. Sign in again and send it once more."
+        : r.status === 429 ? "You've sent a lot of messages this hour. Try again later."
+        : r.ok ? "Thank you. Your offer is with the editors, who will write to you." : "That didn't send. Try again in a moment.";
+      if (r.ok) note.value = "";
+    }, function () { status.textContent = "That didn't send. Try again in a moment."; })
+      .then(function () { send.disabled = false; });
+  });
+  draw();
+  if (api) {
+    fetch(api + "/api/review-board").then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && d.layers) { counts = d.layers; draw(); } }, function () { /* offline: every book shows as needing review */ });
+  }
+})();
