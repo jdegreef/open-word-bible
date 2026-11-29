@@ -680,6 +680,8 @@
         !(article && article.url === DATA.variants.url)) box.appendChild(articleLink(DATA.variants, "fn-pop-article"));
     // The article the note's words are explained in (data/article_links.json).
     if (article) box.appendChild(readArticle(article, "note-article"));
+    var mss = manuscriptLinks(n.decision);
+    if (mss) box.appendChild(mss);
     box.appendChild(noteVote(n.record, n.decision));
     box.addEventListener("click", function (e) { e.stopPropagation(); });
     document.body.appendChild(box);
@@ -1767,6 +1769,51 @@
     text.parentNode.insertBefore(box, text);
   }
 
+  // "Say it": the browser reads a word aloud with a modern Greek or Hebrew
+  // voice, where it has one. Modern pronunciation, which the title says.
+  var SPEECH = { grc: "el-GR", hbo: "he-IL", arc: "he-IL" };
+  function sayButton(text, language) {
+    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance || !SPEECH[language]) return null;
+    var b = el("button", "say-btn", "\u25B6 " + t("say_it"));
+    b.type = "button";
+    b.title = t("say_modern");
+    b.addEventListener("click", function () {
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = SPEECH[language];
+      u.rate = 0.8;
+      var voice = speechSynthesis.getVoices().filter(function (v) { return v.lang.replace("_", "-").indexOf(u.lang.slice(0, 2)) === 0; })[0];
+      if (voice) u.voice = voice;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+    });
+    return b;
+  }
+
+  // "See the manuscript": under a manuscript-reading note, links to images
+  // of the manuscripts its reasoning names (data/manuscripts.json).
+  function manuscriptLinks(d) {
+    if (d.category !== "text_variant" || !DATA.manuscripts || !DATA.manuscripts.length) return null;
+    var found = DATA.manuscripts.filter(function (m) { return new RegExp(m.match).test(d.reason || ""); });
+    if (!found.length) return null;
+    var p = el("p", "mss-links");
+    p.appendChild(el("span", "mss-label", t("see_manuscripts")));
+    found.forEach(function (m, i) {
+      if (i) p.appendChild(document.createTextNode(" \u00b7 "));
+      var name = el("span", "mss-name", m.name + ": ");
+      name.lang = "en";
+      p.appendChild(name);
+      m.links.forEach(function (l, j) {
+        if (j) p.appendChild(document.createTextNode(", "));
+        var a = el("a", null, l[0]);
+        a.href = l[1];
+        a.rel = "noopener";
+        a.target = "_blank";
+        p.appendChild(a);
+      });
+    });
+    return p;
+  }
+
   var scriptMemo = null;
   function scriptView() {
     if (scriptMemo === null) {
@@ -2501,6 +2548,8 @@
     var why = linked("p", "why", d.reason, away);
     if (d.english) why.lang = "en";
     card.appendChild(why);
+    var mss = manuscriptLinks(d);
+    if (mss) card.appendChild(mss);
     if (away.length) card.appendChild(refCards(away));
     var article = noteArticle(record, d);
     if (article) card.appendChild(readArticle(article, "note-article"));
@@ -2774,6 +2823,8 @@
         var strong = word.strong ? (HEBREW ? " H" + word.strong.replace(/^0+/, "") : " G" + word.strong) : "";
         head.appendChild(el("span", "wi-label", t("lemma") + (strong ? " \u00b7 " + t("strong") + strong : "")));
         if (word.translit) head.appendChild(el("span", "wi-label", word.translit));
+        var say = sayButton(word.lemma, HEBREW ? (word.lang === "A" ? "arc" : "hbo") : "grc");
+        if (say) head.appendChild(say);
         info.appendChild(head);
         var key = (word.lang === "A" ? "A:" : "") + word.morph;
         var grammar = el("p", "wi-grammar");

@@ -2632,6 +2632,8 @@ def chapter_page(book, chapter, lang="en"):
             "disputed": disputed_block(records, lang),
             # The article on how manuscripts differ, from a manuscript-reading footnote.
             "variants": article_link(VARIANTS_ARTICLE, lang),
+            # Images of the manuscripts this chapter's variant notes name.
+            "manuscripts": chapter_manuscripts(records),
             "compare": comparison_verses(records, lang),
             "cards": word_cards(records, words, lang),
             # Decision notes translated into the page's language (data/notes/),
@@ -4689,6 +4691,19 @@ def years_label(a, b):
     if a > 0 and b > 0:
         return f"AD {a}\u2013{b}"
     return f"{year_label(a)} \u2013 {year_label(b)}"
+
+
+@functools.cache
+def manuscripts():
+    """data/manuscripts.json: where to see the manuscripts notes name."""
+    return json.loads((ROOT / "data" / "manuscripts.json").read_text(encoding="utf-8"))["manuscripts"]
+
+
+def chapter_manuscripts(records):
+    """The manuscripts (name, match, links) any of the chapter's text-variant
+    decisions names, for reader.js manuscriptLinks."""
+    text = " ".join(d.get("reason", "") for r in records for d in r["decisions"] if d.get("category") == "text_variant")
+    return [m for m in manuscripts() if text and re.search(m["match"], text)]
 
 
 # Entries a Gospel tells of, at the chapter they begin there, where the
