@@ -2407,8 +2407,7 @@ mark.q-hit { box-shadow: inset 0 -2px 0 var(--gold); border-radius: 2px; }
   :root { --read-scale: 1 !important; }
   body { background: #fff !important; color: #000 !important; }
   header.site, footer.site, .skip, .settings, .settings-toggle, .panel, .edge-turn, .chapstrip, .turns,
-  .text-tool, .unsure-bar, .echo-tags, .xr-margin, .keys-dialog, .sel-bar, .fn-pop, .notes-tabs, .topic-chips, #partial, .passage .sub, .palette, #palette,
-  .listen-bar, #listen-start { display: none !important; }
+  .text-tool, .unsure-bar, .echo-tags, .xr-margin, .keys-dialog, .sel-bar, .fn-pop, .notes-tabs, .topic-chips, #partial, .passage .sub, .palette, #palette { display: none !important; }
   .print-only { display: block; }
   .print-colophon { font-family: var(--sans); font-size: 8.5pt; color: #444; border-top: .5pt solid #999; padding-top: 4pt; margin: 18pt 0 0; }
   .print-head { font-family: var(--sans); font-size: 9pt; color: #444; border-bottom: .5pt solid #999; padding-bottom: 4pt; margin: 0 0 10pt; }
@@ -2535,9 +2534,6 @@ ruby.furi { ruby-position: over; }
 ruby.furi rt { font-family: var(--sans); font-size: .5em; color: var(--muted); letter-spacing: 0; }
 body.furigana .text { line-height: calc(2.1 * var(--read-leading)); }
 
-/* The word being read aloud. */
-::highlight(owb-spoken) { background-color: var(--mark); color: inherit; }
-.prow.speaking { background: var(--accent-soft); box-shadow: 0 0 0 6px var(--accent-soft); border-radius: 2px; }
 
 /* Interlinear view: the original words over the English they became. */
 body.view-interlinear .text { line-height: calc(2.6 * var(--read-leading)); }
@@ -2700,35 +2696,6 @@ mark.term-hit { background: var(--mark); color: inherit; padding: 0 2px; border-
   footer.site a.book-chip, .foot-recent a.book-chip { padding-block: 6px; }
   .foot-often a { padding-block: 6px; }
 }
-/* Listen (web/reader.js): the sentence being read, and the bar at the foot
-   of the window. It sits under the notes sheet on phones. */
-.verse.speaking { background: var(--accent-soft); box-shadow: 0 2px 0 var(--accent); }
-.chap-listen[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
-body.listening { padding-bottom: calc(var(--listen-h, 64px) + 12px); }
-.listen-bar {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
-  padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
-  background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(0, 0, 0, .08);
-}
-.listen-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: 760px; margin: 0 auto; }
-.listen-btn, .listen-rate {
-  display: inline-grid; place-items: center; min-width: 40px; height: 40px; padding: 0 8px;
-  border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--text);
-  font: inherit; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer;
-}
-.listen-btn:hover, .listen-rate:hover { border-color: var(--accent); color: var(--accent); }
-.listen-both { width: auto; padding-inline: 10px; }
-.listen-both[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
-.listen-btn svg { width: 18px; height: 18px; fill: currentColor; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
-.listen-play { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
-.listen-where { flex: 1; min-width: 0; font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.listen-voice { max-width: 160px; height: 40px; border: 1px solid var(--line-strong); border-radius: 999px; padding: 0 10px; background: var(--surface); color: var(--text); font: inherit; font-size: 13px; }
-.listen-note { max-width: 760px; margin: 8px auto 0; font-size: 14px; color: var(--muted); }
-@media (max-width: 560px) {
-  /* On phones the voice menu takes its own row. */
-  .listen-voice { order: 1; flex: 1 0 100%; max-width: none; }
-}
-
 /* Bookmarks and highlights (web/reader.js; the saved verses page in
    web/site.js). A highlight is a translucent wash, so it reads in every
    colour mode. */
@@ -3302,7 +3269,7 @@ html[dir="rtl"] .term-book:not([open]) summary::before { transform: translateY(-
   /* The confirmation toast sits above the bar rather than on it. */
   body.has-read-bar .toast { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
   body.reading-down .read-bar { transform: translateY(calc(100% + 2px)); }
-  body.sheet-open .read-bar, body.listening .read-bar { display: none; }
+  body.sheet-open .read-bar { display: none; }
   header.site { transition: transform .22s ease; }
   body.reading-down header.site { transform: translateY(-100%); }
 }

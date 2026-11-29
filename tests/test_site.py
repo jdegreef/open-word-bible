@@ -1564,17 +1564,15 @@ class SiteTest(unittest.TestCase):
         self.assertIn('<link rel="manifest" href="/manifest.webmanifest">', page)
         self.assertNotIn("/offline/", sitemap_text(self.out))
 
-    def test_reader_can_read_aloud(self):
+    def test_reader_has_no_listen_button(self):
+        # Listen (browser text-to-speech) was taken out until there is a
+        # good long-term audio solution; see the pull request that removed it.
         for code in build_site.LANGUAGES:
             rel = reader_chapter(code, "JHN", 2)[0].strip("/")
             page = (self.out / rel / "index.html").read_text(encoding="utf-8")
-            strip = re.search(r'<nav class="chapstrip"(.*?)</nav>', page, re.S)[1]
-            # Hidden until reader.js finds the browser can speak.
-            self.assertIn('id="listen-start" hidden', strip)
+            self.assertNotIn("listen-start", page)
             ui = self.chapter_data(rel)["ui"]
-            for key in ("listen_bar", "listen_play", "listen_pause", "listen_prev", "listen_next",
-                        "listen_speed", "listen_voice", "listen_stop", "listen_no_voice"):
-                self.assertTrue(ui.get(key), (code, key))
+            self.assertFalse([k for k in ui if k.startswith("listen_")], code)
 
     def test_saved_verses_page(self):
         sitemap = sitemap_text(self.out)
