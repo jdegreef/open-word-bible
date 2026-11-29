@@ -142,20 +142,25 @@ class LanguagesTest(unittest.TestCase):
         def link(href, code, native, page, name):
             """A link to another language: its own name, then its name in
             the page's language in brackets."""
-            return (f'<a href="{href}" hreflang="{code}" data-lang="{code}"><span lang="{code}">{native}</span> '
+            return (f'<a href="{href}" hreflang="{code}" data-lang="{code}">'
+                    f'<span class="lang-native" lang="{code}">{native}</span> '
                     f'<span class="lang-gloss" lang="{page}">({name})</span></a>')
 
-        self.assertIn('<span lang="en" aria-current="true">English</span>', en)
+        def here(code, native):
+            """The page's own language in the list, not a link."""
+            return f'<span class="lang-native" lang="{code}" aria-current="true">{native}</span>'
+
+        self.assertIn(here("en", "English"), en)
         self.assertIn(link("/es/jhn/1/", "es", "Español", "en", "Spanish"), en)
         self.assertIn(link("/fr/jhn/1/", "fr", "Français", "en", "French"), en)
-        self.assertIn('<span lang="fr" aria-current="true">Français</span>', self.read("fr/jhn/1/index.html"))
+        self.assertIn(here("fr", "Français"), self.read("fr/jhn/1/index.html"))
         self.assertIn(link("/sw/jhn/1/", "sw", "Kiswahili", "es", "suajili"), es)
-        self.assertIn('<span lang="sw" aria-current="true">Kiswahili</span>', self.read("sw/jhn/1/index.html"))
+        self.assertIn(here("sw", "Kiswahili"), self.read("sw/jhn/1/index.html"))
         self.assertIn(link("/vi/jhn/1/", "vi", "Tiếng Việt", "en", "Vietnamese"), en)
-        self.assertIn('<span lang="ko" aria-current="true">한국어</span>', self.read("ko/jhn/1/index.html"))
+        self.assertIn(here("ko", "한국어"), self.read("ko/jhn/1/index.html"))
         self.assertIn(link("/am/jhn/1/", "am", "አማርኛ", "en", "Amharic"), en)
-        self.assertIn('<span lang="am" aria-current="true">አማርኛ</span>', self.read("am/mat/1/index.html"))
-        self.assertIn('<span lang="es" aria-current="true">Español</span>', es)
+        self.assertIn(here("am", "አማርኛ"), self.read("am/mat/1/index.html"))
+        self.assertIn(here("es", "Español"), es)
         self.assertIn(link("/jhn/1/", "en", "English", "es", "inglés"), es)
         self.assertIn('<h2 id="foot-langs">Idiomas</h2>', es)
         # The 404 page, which has no path, offers each language's home page.
