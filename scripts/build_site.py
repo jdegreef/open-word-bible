@@ -2646,6 +2646,9 @@ def chapter_page(book, chapter, lang="en"):
                          if lang == "en" and refs.parse(v).book == book and refs.parse(v).chapter == chapter},
             # Who speaks, where the voice changes (data/speakers/, a pilot: Job, Jeremiah).
             "speakers": speakers.labels(book, [r["id"] for r in records], lang),
+            # Roughly when (data/timeline.json; English pages, as the timeline is).
+            "when": ({**chapter_when(book, chapter), "href": f"{TIMELINE_PATH}#{chapter_when(book, chapter)['era_id']}"}
+                     if lang == "en" and chapter_when(book, chapter) else None),
             # Where previews of other verses come from (verse_files), and the
             # comparison edition for verses not translated yet: the page
             # language's, then the World English Bible.
@@ -4686,6 +4689,34 @@ def years_label(a, b):
     if a > 0 and b > 0:
         return f"AD {a}\u2013{b}"
     return f"{year_label(a)} \u2013 {year_label(b)}"
+
+
+# Entries a Gospel tells of, at the chapter they begin there, where the
+# timeline's own reference is in another Gospel: (entry id, chapter).
+WHEN_ALSO = {"MAT": [("ministry", 3)], "LUK": [("ministry", 4)], "JHN": [("ministry", 1)]}
+# Entries whose reference is a prophecy of them, not when the chapter is set.
+WHEN_NOT = {"temple-falls"}
+
+
+@functools.cache
+def chapter_when(book, chapter):
+    """The timeline entry a chapter falls under, for the reader's "When and
+    where" strip: the book's last entry at or before the chapter, or its
+    first if that is no more than 3 chapters on (WHEN_ALSO, WHEN_NOT). None
+    where nothing fits (Genesis 1-11, Psalms, most letters). {"name",
+    "years", "era", "era_id"}."""
+    data = timeline()
+    eras = {e["id"]: e for e in data["eras"]}
+    by_id = {e["id"]: e for e in data["entries"]}
+    mine = [(refs.parse(e["ref"]).chapter, e) for e in data["entries"]
+            if e.get("ref") and refs.parse(e["ref"]).book == book and e["id"] not in WHEN_NOT]
+    mine = sorted(mine + [(c, by_id[i]) for i, c in WHEN_ALSO.get(book, [])], key=lambda x: x[0])
+    before = [e for c, e in mine if c <= chapter]
+    found = before[-1] if before else next((e for c, e in mine if c - chapter <= 3), None)
+    if not found:
+        return None
+    return {"name": found["name"], "years": years_label(found["from"], found["to"]),
+            "era": eras[found["era"]]["name"], "era_id": found["era"]}
 
 
 def timeline_page():

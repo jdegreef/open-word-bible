@@ -1009,6 +1009,7 @@
     document.getElementById("title").textContent = DATA.title;
     if (parallel()) { drawParallel(box); drawUnsureToggle(0); drawViewTools(); drawNotes([]); drawMargin(); return; }
     drawViewTools();
+    drawWhenWhere();
     var voices = [];
     box.classList.toggle("script-view", scriptView() && settings.headings === 0);
     var shown = null;   // last verse number printed
@@ -1666,6 +1667,63 @@
   // Above the text: mark the sentences where a decision is uncertain and,
   // while they are marked, list their verses ("5:9, 5:11"); each opens
   // that verse's reasoning.
+  // Above the text: roughly when the chapter is set (DATA.when, from the
+  // timeline; English pages) and a map of every place it names (the word
+  // cards with a location), drawn when first opened.
+  function drawWhenWhere() {
+    if (document.getElementById("when-where")) return;
+    var seen = {}, placed = [];
+    DATA.records.forEach(function (r) {
+      r.source.tokens.forEach(function (id) {
+        var i = DATA.cards.tokens[id], c = i === undefined ? null : DATA.cards.list[i];
+        if (c && c.at && !seen[i]) { seen[i] = true; placed.push(c); }
+      });
+    });
+    if (!DATA.map) placed = [];
+    if (!DATA.when && !placed.length) return;
+    var box = el("details", "when-where");
+    box.id = "when-where";
+    var sum = el("summary");
+    sum.appendChild(el("span", "ww-title", t("when_where")));
+    if (DATA.when) {
+      var when = el("span", "ww-when", DATA.when.name + " \u00b7 " + DATA.when.years);
+      when.lang = "en";
+      sum.appendChild(when);
+    }
+    if (placed.length) {
+      sum.appendChild(el("span", "ww-places", placed.length === 1 ? t("when_place")
+        : t("when_places").replace("{n}", placed.length)));
+    }
+    box.appendChild(sum);
+    var body = el("div", "ww-body");
+    box.appendChild(body);
+    if (DATA.when) {
+      var era = el("p", "ww-era");
+      var a = el("a", null, DATA.when.era);
+      a.href = DATA.when.href;
+      a.lang = "en";
+      era.appendChild(a);
+      era.appendChild(el("span", "fine", " " + t("when_rough")));
+      body.appendChild(era);
+    }
+    box.addEventListener("toggle", function () {
+      if (!box.open || box.dataset.drawn || !placed.length) return;
+      box.dataset.drawn = "1";
+      var fig = el("figure", "pmap ww-map");
+      body.appendChild(fig);
+      var go = function () {
+        OWBMap.draw(fig, placed, DATA.cards.list.filter(function (c) { return c.at; }), { base: DATA.map.base, t: t });
+      };
+      if (window.OWBMap) return go();
+      var js = document.createElement("script");
+      js.src = DATA.map.script;
+      js.onload = go;
+      document.head.appendChild(js);
+    });
+    var text = document.getElementById("text");
+    text.parentNode.insertBefore(box, text);
+  }
+
   var scriptMemo = null;
   function scriptView() {
     if (scriptMemo === null) {
