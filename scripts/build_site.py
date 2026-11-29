@@ -12,6 +12,7 @@ import base64
 import contextlib
 import datetime
 import functools
+import gc
 import hashlib
 import html
 import io
@@ -956,6 +957,8 @@ def footer_links(lang):
     learn.append((url(lang, "/journeys/"), t(lang, "journeys.title"), None))
     learn.append((url(lang, "/quotations/"), t(lang, "quotations.title"), None))
     learn.append((TIMELINE_PATH, t(lang, "timeline.title"), None if lang == "en" else "en"))
+    learn.append((url(lang, "/sayings/"), t(lang, "sayings.title"), None))
+    learn.append((url(lang, "/verse-of-the-day/"), t(lang, "votd.title"), None))
     learn.append((url(lang, "/topics/"), catalog(lang)["topics"]["title"], None) if topics_in(lang)
                  else ("/topics/", catalog("en")["topics"]["title"], "en"))
     learn += [(section_path, t("en", f"entities.{section}_title") if lang != "en" else t(lang, f"entities.{section}_title"),
@@ -1747,6 +1750,29 @@ def chapter_summary(book, chapter, records, lang):
     return f'<p class="chapter-summary"{lang_attr(shown, lang)}>{html.escape(summary[shown])}</p>'
 
 
+# The parts of the Bible, each with its own tint and emblem (web/style.css,
+# [data-part]): on book tiles, book pages, chapter pages, passage cards and
+# plan cards. Acts and Revelation are named by their book.
+PARTS = (("law", "GEN", "DEU"), ("history", "JOS", "EST"), ("wisdom", "JOB", "SNG"),
+         ("prophets", "ISA", "MAL"), ("gospels", "MAT", "JHN"), ("acts", "ACT", "ACT"),
+         ("letters", "ROM", "JUD"), ("revelation", "REV", "REV"))
+PART_OF = {code: key for key, first, last in PARTS
+           for code in refs.BOOK_CODES[refs.BOOK_CODES.index(first):refs.BOOK_CODES.index(last) + 1]}
+
+
+def part_attr(book):
+    """ data-part="..." for a book, which sets its part's tint."""
+    return f' data-part="{PART_OF[book]}"'
+
+
+def part_name(book, lang):
+    """The name of a book's part in lang: Acts and Revelation are their own."""
+    key = PART_OF[book]
+    if key in ("acts", "revelation"):
+        return BOOK_NAMES["ACT" if key == "acts" else "REV"][lang]
+    return catalog(lang)["book_page"]["part_" + key]
+
+
 def chapter_book_link(book, lang):
     """Under a chapter's summary: a link to its book's introduction, where
     the book has one in lang."""
@@ -1857,6 +1883,12 @@ def chapter_pills(chaps, lang="en", current=None, total=None):
     return "".join(pill(have[n]) if n in have else
                    f'<span class="chap none" title="{missing}" aria-label="{n}: {missing}">{n}</span>'
                    for n in range(1, total + 1))
+
+
+def read_label(lang):
+    """The chapter lists' word for a chapter read to the end, which
+    web/site.js adds to the ones this browser has read (owb.done)."""
+    return f' data-read="{html.escape(catalog(lang)["reader.ui"]["chapter_read"])}"'
 
 
 def meter(done, total):
@@ -2663,7 +2695,7 @@ def chapter_page(book, chapter, lang="en"):
 <p class="hint"><span id="hint-presets"></span> <span id="hint-level"></span> <span id="hint-gender"></span> {title_hint} <span id="hint-deity_pronoun"></span> <span id="hint-units"></span> <span id="hint-plural_you"></span> <span id="hint-god_term"></span> <span id="hint-headings"></span> <span id="hint-crossrefs"></span> <span id="hint-red_letter"></span> <span id="hint-view"></span> <span id="hint-verse_numbers"></span></p>
 </div>
 <div class="reader">
-  <article class="passage">
+  <article class="passage"{part_attr(book)}>
     {chapter_strip(book, chapter, lang)}
     <h1 id="title">{html.escape(title)}</h1>
     {chapter_summary(book, chapter, records, lang)}
@@ -2856,10 +2888,10 @@ def book_page(book, lang="en"):
             f'{html.escape(ui["articles"].replace("{book}", name))}</h2>'
             f'<ul class="a-grid">{article_list(articles, lang)}</ul></section>' if articles else "")
     body = f"""
-<div class="book-layout">
+<div class="book-layout"{part_attr(book)}>
 <article class="article book-intro">
 <header class="article-head">
-<p class="eyebrow"><a href="{url(lang, "/read/")}">{t(lang, "read.title")}</a></p>
+<p class="eyebrow"><a href="{url(lang, "/read/")}">{t(lang, "read.title")}</a> · <span class="part-tag">{html.escape(part_name(book, lang))}</span></p>
 <h1>{html.escape(name)}</h1>
 <p class="dek">{display(intro["summary"])}</p>
 <p class="notice">{ui["draft"]}</p>
@@ -3194,7 +3226,7 @@ def verse_page_links(book, chapter, lang):
     return f'<p class="verse-pages">{catalog(lang)["verse_page"]["in_chapter"]} {links}</p>'
 
 
-def verse_decision_html(d, own, lang):
+def verse_decision_html(d, own, lang, tag="h3"):
     """One decision on a verse page: the choice, whether it is uncertain,
     the alternatives and the reason. own is its translation into lang
     (data/notes/), if any; a meaning decision not translated, and every
@@ -3205,10 +3237,20 @@ def verse_decision_html(d, own, lang):
     shown = {**d, **(own or {})}
     choice_attr = english if d["layer"] == "meaning" and not own else ""
     reason_attr = english if not (own and own.get("reason")) else ""
-    out = f'<li><p class="vd-choice"{choice_attr}><strong>{esc(markup.render(shown["choice"]), quote=False)}</strong>'
+    # Headed by the question it answers ("Why "the Word was God", not ...?"),
+    # as people ask search engines and AI tools.
+    q = owb_languages.READING[lang]["quotes"]
+    vui = catalog(lang)["verse_page"]
+    choice = f'<strong{choice_attr}>{q.format(esc(markup.render(shown["choice"]), quote=False))}</strong>'
+    if shown.get("alternatives"):
+        alt = f'<span{choice_attr}>{q.format(esc(markup.render(shown["alternatives"][0]), quote=False))}</span>'
+        question = vui["why_not_q"].replace("{choice}", choice).replace("{alt}", alt)
+    else:
+        question = vui["why_q"].replace("{choice}", choice)
+    out = f'<li><{tag} class="vd-choice">{question}'
     if d.get("uncertain"):
         out += f' <span class="vd-unsure">{esc(ui["uncertain"], quote=False)}</span>'
-    out += "</p>"
+    out += f"</{tag}>"
     if shown.get("alternatives"):
         alts = "; ".join(markup.render(a) for a in shown["alternatives"])
         out += (f'<p class="vd-alts">{esc(ui["also"], quote=False)}'
@@ -3253,9 +3295,9 @@ def verse_page(vid, lang="en"):
 
     def about_verse(d):
         return not d.get("tokens") or bool(in_verse & set(d["tokens"]))
-    meaning = "".join(verse_decision_html(d, translated.get(r["id"], {}).get(d["id"]), lang)
+    meaning = "".join(verse_decision_html(d, translated.get(r["id"], {}).get(d["id"]), lang, "h4")
                       for r in rs for d in r["decisions"] if d["layer"] == "meaning" and about_verse(d))
-    wording = "".join(verse_decision_html(d, translated.get(r["id"], {}).get(d["id"]), lang)
+    wording = "".join(verse_decision_html(d, translated.get(r["id"], {}).get(d["id"]), lang, "h4")
                       for r in rs for d in r["decisions"]
                       if d["layer"] != "meaning" and d.get("language") == lang and about_verse(d))
     why = ""
@@ -3595,11 +3637,45 @@ def topic_name(topic, lang):
     return name[:1].upper() + name[1:]
 
 
+def topic_text(lang, key, name, **values):
+    """The topics catalog's text key about a topic named name. Russian's
+    "о" becomes "об" before a vowel ("об одиночестве"), as the catalog
+    can't know which names start with one."""
+    text = catalog(lang)["topics"][key]
+    if lang == "ru" and name[:1].lower() in "аоуэиы":
+        text = text.replace("о {topic}", "об {topic}")
+    return text.format(topic=name, **values)
+
+
+RELATED_TOPICS = 10
+
+
+def related_topics(topic, lang):
+    """The topics in lang most like topic, for the foot of its page: those
+    sharing the most verses, then the most chapters; then, if that leaves
+    few, the topics next to it in the file. The index lists them all."""
+    def chapters_of(x):
+        return {ref.rsplit(".", 1)[0] for ref in x["passages"]}
+
+    def verses(x):
+        return {v for ref in x["passages"] for v in topic_passage(ref)[2]}
+
+    mine, my_chapters = verses(topic), chapters_of(topic)
+    others = [x for x in topics_in(lang) if x["id"] != topic["id"]]
+    scored = [((len(mine & verses(x)), len(my_chapters & chapters_of(x))), x) for x in others]
+    near = [x for score, x in sorted(scored, key=lambda p: (-p[0][0], -p[0][1])) if any(score)]
+    if len(near) < RELATED_TOPICS:
+        at = next((i for i, x in enumerate(TOPICS) if x["id"] == topic["id"]), 0)
+        order = sorted(others, key=lambda x: abs(TOPICS.index(x) - at))
+        near += [x for x in order if x not in near][:RELATED_TOPICS - len(near)]
+    return near[:RELATED_TOPICS]
+
+
 def topic_page(topic, lang="en"):
     esc = html.escape
     ui = catalog(lang)["topics"]
     name = topic["names"][lang]
-    title = ui["page_title"].format(topic=name)
+    title = topic_text(lang, "page_title", name)
     items = []
     for ref in topic["passages"]:
         book, chapter, vids = topic_passage(ref)
@@ -3618,13 +3694,13 @@ def topic_page(topic, lang="en"):
                      f'<p class="fine"><a href="{url(lang, chapter_url(book, chapter))}#v{first}">'
                      f'{catalog(lang)["compare.ui"]["read"]}&nbsp;{forward(lang)}</a></p></li>')
     others = " · ".join(f'<a href="{url(lang, topic_url(x))}">{esc(topic_name(x, lang))}</a>'
-                        for x in topics_in(lang) if x["id"] != topic["id"])
+                        for x in related_topics(topic, lang))
     body = f"""
 <article class="article topic-page">
 <header class="article-head">
 <p class="eyebrow"><a href="{url(lang, topic_url())}">{ui["title"]}</a></p>
 <h1>{esc(title)}</h1>
-<p class="dek">{esc(ui["dek"].format(n=len(topic["passages"]), topic=name))}</p>
+<p class="dek">{esc(topic_text(lang, "dek", name, n=len(topic["passages"])))}</p>
 <p class="notice">{ui["draft"]}</p>
 </header>
 <ol class="topic-passages">{"".join(items)}</ol>
@@ -3634,7 +3710,7 @@ def topic_page(topic, lang="en"):
 """
     first = verse_levels(topic_passage(topic["passages"][0])[2][0], lang).get("B", "")
     return page(lang, title, body, path=topic_url(topic), current="/read/",
-                description=shorten(f'{ui["dek"].format(n=len(topic["passages"]), topic=name)} {first}'),
+                description=shorten(f'{topic_text(lang, "dek", name, n=len(topic["passages"]))} {first}'),
                 translated=topic_languages(topic["id"]), og=[("og:type", "article")])
 
 
@@ -3642,7 +3718,7 @@ def topics_page(lang="en"):
     esc = html.escape
     ui = catalog(lang)["topics"]
     rows = "".join(f'<li><a class="data-card" href="{url(lang, topic_url(x))}"><span><strong>{esc(topic_name(x, lang))}</strong>'
-                   f'<span>{esc(ui["dek"].format(n=len(x["passages"]), topic=x["names"][lang]))}</span></span></a></li>'
+                   f'<span>{esc(topic_text(lang, "dek", x["names"][lang], n=len(x["passages"])))}</span></span></a></li>'
                    for x in topics_in(lang))
     body = f"""
 <header class="page-head">
@@ -3736,7 +3812,7 @@ def chapter_strip(book, chapter, lang="en"):
     return (f'<nav class="chapstrip" aria-label="{t(lang, "reader.strip", book=name)}">'
             f'<a class="chap-book" href="{url(lang, book_url(book) if lang in book_languages(book) else f"/read/#{book.lower()}")}">'
             f'{icon(ICONS["book"], 16)}{name}</a>'
-            f'<span class="chap-pills">{chapter_pills(chaps, lang, chapter, BOOK_CHAPTERS[book])}</span>'
+            f'<span class="chap-pills"{read_label(lang)}>{chapter_pills(chaps, lang, chapter, BOOK_CHAPTERS[book])}</span>'
             f'<button type="button" class="chap-goto" data-open-search aria-keyshortcuts="/">'
             f'{icon(ICONS["search"], 15)}{t(lang, "reader.goto")}</button>'
             f'<a class="chap-goto chap-edition" href="{url(lang, edition_url(book))}">'
@@ -4283,6 +4359,90 @@ def quotation_ot(span):
     return span_verses(span)
 
 
+def votd_archive_page(lang="en"):
+    """Every verse of the day in lang, in the order they come round from
+    the day the site was built (web/site.js marks the reader's own day),
+    each with its Balanced text and a link into the reader."""
+    verses = verses_of_the_day(lang)
+    start = (datetime.date.today() - datetime.date(1970, 1, 1)).days % len(verses)
+    q = owb_languages.READING[lang]["quotes"]
+    inner = inner_quotes if q.startswith("&ldquo;") else (lambda text: text)
+    today = f' <span class="votd-today">{t(lang, "votd.today")}</span>'
+    items = "".join(
+        f'<li data-votd-n="{n}"><p class="q-text"{lang_attr(v["l"], lang) if "l" in v else ""}>{q.format(html.escape(inner(v["t"])))}</p>'
+        f'<p class="q-refs"><a href="{v["u"]}">{html.escape(v["r"])}</a>'
+        f'{today if n == start else ""}</p></li>'
+        for n, v in (((i + start) % len(verses), verses[(i + start) % len(verses)]) for i in range(len(verses))))
+    body = f"""
+<header class="page-head">
+<p class="eyebrow">{icon(ICONS["calendar"], 16)}{t(lang, "votd.title")}</p>
+<h1>{t(lang, "votd.heading")}</h1>
+<p class="dek">{t(lang, "votd.dek", n=len(verses))}</p>
+<p class="actions"><a class="button ghost" href="{votd_feed_url(lang)}">{icon(ICONS["feed"])}{t(lang, "home.votd_feed")}</a></p>
+</header>
+<ol class="q-list votd-list">{items}</ol>
+"""
+    return page(lang, t(lang, "votd.title"), body, path="/verse-of-the-day/", current="/read/",
+                description=shorten(t(lang, "votd.dek", n=len(verses))))
+
+
+SAYINGS_BOOKS = ("MAT", "MRK", "LUK", "JHN")
+
+
+def sayings(lang="en"):
+    """[(book, [(heading, href, first words, their language)])]: each
+    section of the Gospels where Jesus speaks (data/words_of_jesus/), with
+    the first words he says in it, at Balanced, in lang where translated."""
+    out = []
+    for book in SAYINGS_BOOKS:
+        sections, seen = [], set()
+        for b, chapter in chapters():
+            if b != book:
+                continue
+            current = None
+            for r in chapter_records(book, chapter):
+                if r["id"] in seen:
+                    continue
+                seen.add(r["id"])
+                heading = headings().get(r["id"], {}).get(lang) or headings().get(r["id"], {}).get("en")
+                if heading or current is None:
+                    title = (plain(markup.render(heading)) if heading else f"{chapter_book(book, lang)} {chapter}")
+                    href = url(lang, chapter_url(book, chapter)) + (f"#{section_id(r, chapter)}" if heading else "")
+                    current = [title, href, None, None, f"{chapter}:{refs.parse(r['refs'][0]).verse}"]
+                    sections.append(current)
+                tl = text_lang(r, lang)
+                if current[2] is None and r.get("wj", {}).get(tl, {}).get("B"):
+                    start, end = r["wj"][tl]["B"][0]
+                    words = plain(r["renderings"][tl]["B"][start:end]).strip().strip(QUOTE_MARKS).rstrip(",;:").strip()
+                    if words:
+                        current[2], current[3] = shorten(words), tl
+        out.append((book, [tuple(x) for x in sections if x[2]]))
+    return out
+
+
+def sayings_page(lang="en"):
+    q = owb_languages.READING[lang]["quotes"]
+    groups = "".join(
+        f'<section aria-labelledby="say-{book.lower()}"><h2 id="say-{book.lower()}">{html.escape(chapter_book(book, lang))}</h2>'
+        f'<ol class="q-list sayings">'
+        + "".join(f'<li><p class="q-refs"><a href="{href}">{html.escape(title)}</a> '
+                  f'<span class="say-ref">{html.escape(chapter_book(book, lang))} {where}</span></p>'
+                  f'<p class="q-text"{lang_attr(tl, lang)}>{q.format(html.escape(words))}</p></li>'
+                  for title, href, words, tl, where in items)
+        + "</ol></section>"
+        for book, items in sayings(lang) if items)
+    body = f"""
+<header class="page-head">
+<p class="eyebrow">{t(lang, "sayings.title")}</p>
+<h1>{t(lang, "sayings.heading")}</h1>
+<p class="dek">{t(lang, "sayings.dek")}</p>
+</header>
+{groups}
+"""
+    return page(lang, t(lang, "sayings.title"), body, path="/sayings/", current="/read/",
+                description=shorten(t(lang, "sayings.dek")))
+
+
 def quotations_page(lang="en"):
     """/quotations/: every explicit quotation of the Old Testament in the
     New, by New Testament book: the New Testament words as we translate
@@ -4700,6 +4860,7 @@ def worker_language(lang):
     c = catalog(lang)
     return {"ui": c["verse_page"], "cui": c["compare.ui"], "levels": c["levels"], "levelPage": c["level_page"],
             "forward": forward(lang), "notTranslated": t(lang, "footer.not_translated"),
+            "quotes": owb_languages.READING[lang]["quotes"],
             "books": {b: chapter_book(b, lang) for b, _ in books()},
             "crumbs": {b: book_crumbs(b, lang) for b, _ in books()},
             "chapters": {f"{b}.{ch}": chapter_name(load_chapter(b, ch)[0], b, ch, lang) for b, ch in chapters()},
@@ -5243,7 +5404,7 @@ def passage_card(book, chapter, lang="en"):
     q = owb_languages.READING[lang]["quotes"]
     if q.startswith("&ldquo;"):
         quote = inner_quotes(quote)
-    return (f'<li><a class="a-card p-card" href="{url(lang, chapter_url(book, chapter))}">'
+    return (f'<li{part_attr(book)}><a class="a-card p-card" href="{url(lang, chapter_url(book, chapter))}">'
             f'<span class="a-section">{BOOK_NAMES[book][lang]} &middot; {languages_label(every)}</span>'
             f'<span class="a-title">{display(chapter_name(records, book, chapter, lang))}</span>'
             f'<span class="p-opening"{lang_attr(text_lang(r0, lang), lang)}>{q.format(display(quote))}</span>'
@@ -5302,11 +5463,11 @@ def read_page(lang="en"):
                      if lang in book_languages(book) else "")
         testament = "old_testament" if book in refs.OT_CODES else "new_testament"
         tiles[testament].append(
-            f'<li class="book-item"><details id="{book.lower()}">'
+            f'<li class="book-item"{part_attr(book)}><details id="{book.lower()}">'
             f'<summary class="book-tile"><span class="book-tile-name">{name}</span>'
             f'<span class="book-progress{" done" if done == total else ""}">{progress}</span>'
             f'{meter(done, total)}</summary>'
-            f'<div class="book-open"><div class="chap-pills">{chapter_pills(chaps, lang, total=total)}</div>'
+            f'<div class="book-open"><div class="chap-pills"{read_label(lang)}>{chapter_pills(chaps, lang, total=total)}</div>'
             f'<p class="book-open-links">{page_link}{save_button(book, chaps, lang)}</p>'
             f'<details class="previews"><summary>{t(lang, "read.previews")}</summary>'
             f'<ul class="a-grid">{"".join(passage_card(p.book, p.chapter, lang) for p in chaps)}</ul>'
@@ -5477,7 +5638,7 @@ def plan_bar(book, chapter, lang="en"):
 
 
 def plan_card(plan, lang="en"):
-    return (f'<li><a class="a-card plan-card" href="{url(lang, plan_url(plan))}" data-plan-card="{plan.id}">'
+    return (f'<li{part_attr(plan.days[0][0][0])}><a class="a-card plan-card" href="{url(lang, plan_url(plan))}" data-plan-card="{plan.id}">'
             f'<span class="a-section">{plan_books(plan, lang)}</span>'
             f'<span class="a-title">{html.escape(plan.name[lang])}</span>'
             f'<span class="a-meta">{icon(ICONS["calendar"], 15)}{plan_length(plan, lang)}'
@@ -5853,6 +6014,48 @@ def example_panel(example, lang, n):
 </div>"""
 
 
+def hero_demo(lang="en"):
+    """The home page's first worked example in small, beside the headline:
+    the source sentence, its three levels (a switch, web/site.js; all three
+    without JavaScript) and the decision it turns on, linking down to the
+    full example."""
+    book, chapter, record_id, decision_id = example = examples(lang)[0]
+    records, words = load_chapter(book, chapter)
+    record = next(r for r in records if r["id"] == record_id)
+    decision = next(d for d in record["decisions"] if d["id"] == decision_id)
+    said = example_translation(example, lang, words) or decision
+    en = "" if said is not decision else lang_attr("en", lang)
+    source = record["source"]["language"]
+    hebrew = source in ("hbo", "arc")
+    rtl = ' dir="rtl"' if hebrew else ""
+    tokens = [w for vid in record["refs"] for w in words[vid] if w["id"] in record["source"]["tokens"]]
+    original = ""
+    for i, w in enumerate(tokens):
+        after = w["after"].rstrip()
+        # As example_panel spaces it: a Hebrew word's morphemes, and words
+        # joined by a maqaf, run on.
+        if i + 1 < len(tokens) and not (hebrew and (tokens[i + 1]["position"] == w["position"]
+                                                     or after.endswith("\u05be"))):
+            after += " "
+        original += w["text"] + after
+    ref = refs.parse(record_id.rsplit(".", 1)[0])
+    shown = text_lang(record, lang)
+    names = catalog(lang)["levels"]
+    switch = "".join(f'<button type="button" data-lvl="{code}" aria-pressed="{"true" if code == "B" else "false"}">{name}</button>'
+                     for code, name in names.items())
+    levels = "".join(f'<p class="hd-lvl" data-lvl="{code}"><span class="lvl-tag">{name}</span>'
+                     f'<span{lang_attr(shown, lang)}>{example_rendering(record["renderings"][shown][code])}</span></p>'
+                     for code, name in names.items())
+    return (f'<aside class="hero-demo" aria-label="{t(lang, "home.example_heading")}">'
+            f'<p class="hd-ref">{chapter_book(book, lang)} {ref.chapter}:{ref.verse}</p>'
+            f'<p class="{"hebrew" if hebrew else "greek"}" lang="{source}"{rtl}>{html.escape(original)}</p>'
+            f'<span class="seg hd-switch" role="group" aria-label="{t(lang, "home.example_levels")}" hidden>{switch}</span>'
+            f'{levels}'
+            f'<p class="hd-why"><span class="label">{t(lang, "home.example_decision")}</span> '
+            f'<span{en}>&ldquo;{html.escape(plain(said["choice"]))}&rdquo;</span></p>'
+            f'<p class="hd-more"><a href="#example-h">{t(lang, "home.demo_how")}&nbsp;{forward(lang)}</a></p></aside>')
+
+
 def example_html(lang="en"):
     """The worked examples, a tab each: John 1:1 from the Greek, Psalm 23:1
     from the Hebrew, and John 1:16, a call marked uncertain. Without
@@ -6195,6 +6398,7 @@ def home_page(lang="en"):
 <p class="eyebrow">{t(lang, "home.eyebrow")}</p>
 <h1>{t(lang, "home.heading")}</h1>
 <p class="hero-sub">{t(lang, "home.sub")}</p>
+{hero_demo(lang)}
 {plan_today(lang)}
 {home_memory(lang)}
 <p class="actions">{resume_link(lang)}<a class="button" href="{url(lang, "/read/")}">{icon(ICONS["book"])}{t(lang, "home.start")}</a>
@@ -6206,9 +6410,9 @@ def home_page(lang="en"):
 <li>{icon(ICONS["languages"], 16)}{t(lang, "home.trust_languages", n=len(complete_languages()))}</li>
 </ul>
 </section>
+{example_html(lang)}
 {verse_of_the_day(lang)}
 {home_plans(lang)}
-{example_html(lang)}
 <section class="points-wrap" aria-labelledby="points-h">
 {sec_head("points-h", "info", t(lang, "home.points"))}
 <ul class="points">
@@ -6265,6 +6469,84 @@ def website_ld(lang):
                             "query-input": "required name=search_term_string"}})
 
 
+# The brand kit (/about/brand/, English only): the mark and wordmark as
+# files, the colours, the faces and the credit line, for churches, app
+# makers and press. The files are drawn from MARK_DRAWING, so they match
+# the site's own mark.
+BRAND_LINK = ('<p>Using Open Word Bible in an app, a church handout or an article? '
+              'The <a href="/about/brand/">brand kit</a> has the logo, colours and credit line.</p>')
+BRAND_COLOURS = (("Indigo", "#3f3d9a", "Leads: buttons, links, the mark's tile"),
+                 ("Gold", "#8a6114", "Supports: eyebrows, highlights"),
+                 ("Paper", "#faf6ef", "Page background"),
+                 ("Ink", "#221c15", "Text"),
+                 ("Lamplight indigo", "#9c9af2", "Indigo on dark backgrounds"),
+                 ("Lamplight gold", "#e0b45c", "Gold on dark backgrounds"),
+                 ("Lamplight", "#16130f", "Dark background"))
+BRAND_CREDIT = "Scripture from the Open Word Bible (openwordbible.org), dedicated to the public domain (CC0)."
+
+
+def brand_files():
+    """The brand kit's files, {path: SVG text}: the mark on its tile, the
+    mark in one colour, and the wordmark beside it in light and dark."""
+    svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="{box}" width="{w}" height="{h}">{inner}</svg>'
+    mono = f'<path d="{BOOK_PATH}" fill="{{c}}"/>'
+
+    def wordmark(ink, tile, paper):
+        drawing = (f'<rect width="64" height="64" rx="14" fill="{tile}"/><path d="{BOOK_PATH}" fill="{paper}"/>'
+                   f'{QUOTES.format(fill=tile)}')
+        return svg.format(box="0 0 340 64", w=340, h=64, inner=(
+            f'{drawing}<text x="80" y="43" font-family="Fraunces, Georgia, serif" font-size="30" '
+            f'font-weight="600" fill="{ink}">Open Word Bible</text>'))
+    return {"brand/mark.svg": svg.format(box="0 0 64 64", w=512, h=512, inner=MARK_DRAWING),
+            "brand/mark-black.svg": svg.format(box="8 12 48 40", w=480, h=400, inner=mono.format(c="#000000")),
+            "brand/mark-white.svg": svg.format(box="8 12 48 40", w=480, h=400, inner=mono.format(c="#ffffff")),
+            "brand/wordmark.svg": wordmark("#221c15", "#3f3d9a", "#faf6ef"),
+            "brand/wordmark-dark.svg": wordmark("#ece3d4", "#9c9af2", "#16130f")}
+
+
+def brand_page(lang="en"):
+    files = [("brand/mark.svg", "The mark", "On its indigo tile; the app icon and favicon."),
+             ("brand/wordmark.svg", "Wordmark", "For light backgrounds."),
+             ("brand/wordmark-dark.svg", "Wordmark, dark", "For dark backgrounds."),
+             ("brand/mark-black.svg", "Mark in black", "One colour, for print and engraving."),
+             ("brand/mark-white.svg", "Mark in white", "One colour, on photos and dark colour."),
+             ("icons/icon-512.png", "App icon (PNG, 512 px)", "Where SVG is not accepted."),
+             ("og/site.jpg", "Link preview (1200 × 630)", "The card social apps show for the site.")]
+    tiles = "".join(f'<li class="brand-file{" dark" if "dark" in path or "white" in path else ""}">'
+                    f'<a href="/{path}" download><img src="/{path}" alt="" loading="lazy" width="160" height="80"></a>'
+                    f'<p><strong>{name}</strong><br>{note}<br><a href="/{path}" download>{path.rsplit("/", 1)[1]}</a></p></li>'
+                    for path, name, note in files)
+    colours = "".join(f'<li><span class="swatch" style="--c: {hex_}"></span><strong>{name}</strong> '
+                      f'<code>{hex_}</code><br><span class="fine">{use}</span></li>' for name, hex_, use in BRAND_COLOURS)
+    body = f"""
+<div class="prose brand-kit">
+<p class="kicker">About</p>
+<h1>Brand kit</h1>
+<p class="dek">The logo, colours, faces and credit line, for churches, app makers, publishers and press.</p>
+<h2>Using the name and the text</h2>
+<p>The translation is dedicated to the public domain (CC0): you may copy, print, adapt and sell it without asking.
+A credit is not required, but it helps readers find the reasoning behind each sentence. Please use this line:</p>
+<blockquote class="brand-credit"><p>{BRAND_CREDIT}</p></blockquote>
+<p>Please don't present an edited text as the Open Word Bible itself, or suggest that we endorse your product.
+Every sentence is still an AI-assisted draft until a named reviewer approves it; say so where it matters.</p>
+<h2>Logo files</h2>
+<ul class="brand-files">{tiles}</ul>
+<p class="fine">Keep space around the mark at least a quarter of its width, and don't recolour the tile except to the
+one-colour versions. The wordmark is set in Fraunces; where it isn't installed, the SVG falls back to Georgia.</p>
+<h2>Colours</h2>
+<ul class="brand-colours">{colours}</ul>
+<h2>Faces</h2>
+<p><strong>Fraunces</strong> for headings, <strong>Hanken Grotesk</strong> for the interface and
+<strong>Gentium Book Plus</strong> for Bible text and Greek. All three are free under the SIL Open Font License.</p>
+<h2>Screenshots</h2>
+<p>Any page of the site may be screenshotted and published. For a clean capture, open a chapter, choose
+<em>Reading</em> view in the settings, and use the light or Lamplight colour mode.</p>
+</div>
+"""
+    return page(lang, "Brand kit", body, path="/about/brand/", current="/about/", translated=("en",),
+                description="The Open Word Bible logo, colours, faces and credit line, for churches, app makers and press.")
+
+
 def about_page(lang="en"):
     credits = markdown((ROOT / "CREDITS.md").read_text(encoding="utf-8"))
     # Demote the file's headings one level to sit under the page's h1.
@@ -6285,6 +6567,7 @@ def about_page(lang="en"):
 <p>{t(lang, "about.licences_text")}</p>
 <p>{t(lang, "about.source")} <a href="{GITHUB_URL}">github.com/jdegreef/open-word-bible</a>.</p>
 <p>{t(lang, "about.variants", href=url(lang, "/variants/"))}</p>
+{BRAND_LINK if lang == "en" else ""}
 {credits}
 </div>
 {dataset_ld() if lang == "en" else ""}
@@ -6354,7 +6637,10 @@ def number(n, lang):
 # would be 54 MB). The files are named for what they hold, not the deploy,
 # so a link to one keeps working; the service worker leaves them alone.
 DOWNLOADS_DIR = "downloads"
-DOWNLOAD_FORMATS = ("usfm", "json")
+# OSIS is the format CrossWire's osis2mod makes SWORD modules from (the
+# modules many free Bible apps read); EPUB is for e-readers and phones, a
+# file to open as it is rather than a zip.
+DOWNLOAD_FORMATS = ("usfm", "json", "osis", "epub")
 # Where the downloads are published instead, when set: the GitHub release
 # .github/workflows/downloads.yml uploads them to, with downloads.json
 # (scripts/build_downloads.py) listing them. Making the 96 zips (131 MB)
@@ -6380,8 +6666,10 @@ def build_commit():
 
 def download_readme(m, fmt):
     missing = m["missing"]["count"]
-    what = ("one USFM file per book, numbered in canonical order" if fmt == "usfm"
-            else f"{m['edition']}.json: the books, chapters and verses as JSON")
+    what = {"usfm": "one USFM file per book, numbered in canonical order",
+            "json": f"{m['edition']}.json: the books, chapters and verses as JSON",
+            "osis": f"{m['edition']}.osis.xml: the whole text as one OSIS 2.1 document, from which\n"
+                    "CrossWire's osis2mod makes a SWORD module (versification KJV)"}[fmt]
     return f"""{m["title"]}, {m["language_name"]}, {m["level_name"]}
 {"=" * 40}
 
@@ -6436,19 +6724,23 @@ def downloads():
                 name, _, data, m = export.build(records, lang, level, fmt, expected=expected, paragraphs=paragraphs,
                                                 words_of_jesus=words_of_jesus.marked(),
                                                 generated_at=date, commit=commit)
+                if fmt == "epub":
+                    out[lang, level, fmt] = (name, data, m)   # an e-book is opened as it is; its first page has the licence
+                    continue
                 buf = io.BytesIO()
                 if fmt == "usfm":
                     buf.write(data)   # manifest.json and the books, to which the README and licence are added
                     mode = "a"
                 else:
-                    mode, name = "w", name.replace(".json", "-json.zip")
+                    mode, name = "w", (name.replace(".json", "-json.zip") if fmt == "json"
+                                       else name.replace(".osis.xml", "-osis.zip"))
                 with zipfile.ZipFile(buf, mode, zipfile.ZIP_DEFLATED) as z:
                     def put(path, text):
                         info = zipfile.ZipInfo(path, export.ZIP_DATE)
                         info.compress_type = zipfile.ZIP_DEFLATED
                         z.writestr(info, text.encode())
-                    if fmt == "json":
-                        put(f"{m['edition']}.json", data.decode())
+                    if fmt in ("json", "osis"):
+                        put(f"{m['edition']}.{'json' if fmt == 'json' else 'osis.xml'}", data.decode())
                         put("manifest.json", json.dumps(m, ensure_ascii=False, indent=1) + "\n")
                     put("README.txt", download_readme(m, fmt))
                     put("LICENSE", licence)
@@ -6509,12 +6801,18 @@ def download_page(lang="en"):
     levels = catalog(lang)["levels"]
     files, _ = download_listing()
     langs = sorted({code for code, _, _ in files}, key=lambda code: code != lang)
+    # The formats the listing has: a release made before a format was added lacks it.
+    formats = [fmt for fmt in DOWNLOAD_FORMATS if any(f == fmt for _, _, f in files)]
+    heads = "".join(f'<th scope="col">{d[fmt]}</th>' for fmt in formats)
     sections = []
     for code in langs:
         rows = []
         for level in export.LEVELS:
             cells = []
-            for fmt in DOWNLOAD_FORMATS:
+            for fmt in formats:
+                if (code, level, fmt) not in files:
+                    cells.append("<td></td>")
+                    continue
                 name, size, href, _ = files[code, level, fmt]
                 cells.append(f'<td><a href="{href}" download>{d[fmt]}</a> '
                              f'<span class="fine">{file_size(size, lang)}</span></td>')
@@ -6524,8 +6822,8 @@ def download_page(lang="en"):
         sections.append(f'<h2 id="dl-{code}"><span lang="{code}">{owb_languages.native(code)}</span></h2>\n'
                         f'<p>{counts}</p>\n'
                         f'<table class="status-table" aria-labelledby="dl-{code}"><thead><tr>'
-                        f'<th scope="col">{d["level"]}</th><th scope="col">{d["usfm"]}</th>'
-                        f'<th scope="col">{d["json"]}</th></tr></thead><tbody>{"".join(rows)}</tbody></table>')
+                        f'<th scope="col">{d["level"]}</th>{heads}'
+                        f'</tr></thead><tbody>{"".join(rows)}</tbody></table>')
     m = next(iter(files.values()))[3]
     built = d["built"].format(date=m["generated_at"][:10]) if m["generated_at"] else ""
     body = f"""
@@ -6537,6 +6835,7 @@ def download_page(lang="en"):
 <ul>
 <li>{d["usfm_note"]}</li>
 <li>{d["json_note"]}</li>
+{"".join(f"<li>{d[fmt + '_note']}</li>" for fmt in formats if fmt in ("osis", "epub"))}
 <li>{d["settings_note"]}</li>
 </ul>
 <p>{d["licence"]}</p>
@@ -7202,13 +7501,53 @@ def _slug(text, taken):
     return slug
 
 
-def article_html(text, toc=None, lang="en", text_language="en"):
+# A reference in an article's prose ("John 3:16", "Romans 8:38-39") links to
+# the verse in its chapter, and the page carries the text of what it cites
+# (article_verses), which site.js shows in a popover at the reader's level.
+# Articles number verses as English Bibles do, as the reader does; one with
+# a numbering word near it ("Malachi 3:19 in the Hebrew") is left alone.
+ARTICLE_REF_MAX_VERSES = 4
+
+
+def link_article_refs(s, lang, text_language, cited):
+    """s (an article's inline HTML) with each reference to a verse linked:
+    class "vref", data-v its first verse and data-n how many it shows.
+    cited gathers {verse id: None} for the page's verse data. Text inside
+    links and tags is left alone."""
+    pattern, names = _note_ref_pattern(text_language)
+    have = chapter_set()
+
+    def link(m):
+        if not m[1] or numbering_word(m.string, m.start(), m.end()):
+            return m[0]
+        book, chapter, first = names[m[1]], int(m[2]), int(m[3])
+        if (book, chapter) not in have:
+            return m[0]
+        last = int(m[5]) if m[5] and int(m[5]) > first else first
+        n = min(last - first + 1, ARTICLE_REF_MAX_VERSES)
+        for v in range(first, first + n):
+            cited[f"{book}.{chapter}.{v}"] = None
+        href = url(lang, chapter_url(book, chapter)) + f"#v{first}"
+        return f'<a class="vref" href="{href}" data-v="{book}.{chapter}.{first}" data-n="{n}">{m[0]}</a>'
+
+    parts = re.split(r"(<a\b.*?</a>|<[^>]+>)", s, flags=re.S)
+    return "".join(p if i % 2 else pattern.sub(link, p) for i, p in enumerate(parts))
+
+
+def article_verses(cited, lang):
+    """{verse id: {level: text}} in lang for the verses an article cites
+    (link_article_refs), for its popovers; those not translated yet left out."""
+    return {vid: levels for vid in cited if (levels := verse_levels(vid, lang))}
+
+
+def article_html(text, toc=None, lang="en", text_language="en", cited=None):
     """Markdown for articles: ## and ### headings, paragraphs, - lists,
     > quotes, **bold**, *italic*, [links](url), and placeholders that pull
     Greek and Hebrew words ({{GREEK:..}}, {{HEBREW:..}}, {{LEMMA:..}}) and our own translation
     ({{OWB:..}}) from the data, so none of it is typed by hand. The text is
     in text_language, on a page in lang: links to the site go to its pages
-    in lang."""
+    in lang. Given cited (a dict), references to verses in the prose are
+    linked (link_article_refs) and gathered in it."""
     fills = []
 
     def hold(html_text):
@@ -7222,7 +7561,7 @@ def article_html(text, toc=None, lang="en", text_language="en"):
             return target
         return url(lang, target) if target.startswith("/") else target
 
-    def inline(s):
+    def inline(s, refs_too=True):
         s = _ORIGINAL.sub(lambda m: hold(_original(m)), s)
         s = _LEMMA.sub(lambda m: hold(_lemma(m)), s)
         s = _OWB.sub(lambda m: hold(_owb(m, text_language)), s)
@@ -7232,6 +7571,8 @@ def article_html(text, toc=None, lang="en", text_language="en"):
         s = re.sub(r"(?<![*\w])\*(?!\s)(.+?)(?<!\s)\*(?![*\w])", r"<em>\1</em>", s)
         s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)",
                    lambda m: f'<a href="{m[2]}">{m[1]}</a>', s)
+        if cited is not None and refs_too:
+            s = link_article_refs(s, lang, text_language, cited)
         return re.sub("\x00(\\d+)\x00", lambda m: fills[int(m[1])], s)
 
     taken = set()
@@ -7240,7 +7581,7 @@ def article_html(text, toc=None, lang="en", text_language="en"):
         lines = [line.rstrip() for line in block.splitlines()]
         if lines[0].startswith("#"):
             level = len(lines[0]) - len(lines[0].lstrip("#"))
-            heading = inline(lines[0].lstrip("#").strip())
+            heading = inline(lines[0].lstrip("#").strip(), refs_too=False)
             if level == 2:
                 slug = _slug(heading, taken)
                 if toc is not None:
@@ -7585,8 +7926,12 @@ def series_nav(article, articles, lang="en"):
 
 def article_page(article, articles, lang="en"):
     """An article on a page in its own language, lang."""
-    toc = []
-    content = article_html(article["body"], toc, lang, lang)
+    toc, cited = [], {}
+    content = article_html(article["body"], toc, lang, lang, cited)
+    verses = article_verses(cited, lang)
+    verse_data = (f'<script type="application/json" id="owb-verses">'
+                  f'{json.dumps({"verses": verses, "read": t(lang, "article.read_verse")}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}'
+                  f'</script>' if verses else "")
     same = [a for a in articles if a is not article and a["section"] == article["section"]]
     other = [a for a in articles if a is not article and a["section"] != article["section"]]
     more = sorted(same, key=lambda a: a["order"])[:2] + sorted(other, key=lambda a: a["order"])[:1]
@@ -7624,6 +7969,7 @@ def article_page(article, articles, lang="en"):
 {f'<ul class="a-grid">{article_list(more, lang)}</ul>' if more else ""}
 <p><a href="{url(lang, "/articles/")}">{t(lang, "article.all")}</a></p></section>
 {article_ld(article, lang)}
+{verse_data}
 """
     return page(lang, article["title"], body, path=article_url(article), current="/articles/",
                 card=og_card_article(article),
@@ -8509,7 +8855,7 @@ def search_page(lang="en"):
     browse = "".join(
         f'<div class="browse-book"><a class="browse-name" href="{url(lang, f"/read/#{book.lower()}")}">'
         f'{icon(ICONS["book"], 16)}{BOOK_NAMES[book][lang]}</a>'
-        f'<span class="chap-pills">{chapter_pills(chaps, lang)}</span></div>'
+        f'<span class="chap-pills"{read_label(lang)}>{chapter_pills(chaps, lang)}</span></div>'
         for book, chaps in books())
     ui = catalog(lang)["search.ui"]
     body = f"""
@@ -8708,6 +9054,16 @@ class Stages:
         return warnings
 
 
+# Caches keyed by language. Each language's pages are written in one pass, so
+# what these hold for a finished language is never read again; kept, they grew
+# the build by about 95 MB a language and took main to 7.6 GB of Render's 8 GB.
+def release_language_caches():
+    for cached in (book_notes, card_translation, chapter_indexed, reader_shared, article_link,
+                   search_documents, owb_notes.load_notes, owb_notes.load_cards):
+        cached.cache_clear()
+    gc.collect()
+
+
 def build(out):
     for cached in (_chapters, chapter_has, load_memory_plans, load_intro, book_languages, status_counts, _book_records, reader_verse_starts, _chapter_words, _reader_book_words, chapter_verses, versification_chapter_verses, book_reader_verses, _all_records, nav_menus, footer_links, passages, asset, served_web_file, translated_verses, catalog, book_refs, name_cards, term_uses,
                    search_documents, word_uses, series_numbers, chapter_articles, load_plans, plans_json, plans_json_url,
@@ -8751,6 +9107,8 @@ def build(out):
         add("/read/", read_page(lang))
         add("/about/", about_page(lang))
         add("/about/beliefs/", beliefs_page(lang))
+        if lang == "en":
+            add("/about/brand/", brand_page(lang))
         add("/download/", download_page(lang))
         add("/about/privacy/", legal_page(lang, "privacy", "/about/privacy/"))
         add("/about/terms-of-use/", legal_page(lang, "terms_of_use", "/about/terms-of-use/"))
@@ -8767,6 +9125,8 @@ def build(out):
         for j in journeys():
             add(journey_path(j["id"]), journey_page(j, lang))
         add("/quotations/", quotations_page(lang))
+        add("/verse-of-the-day/", votd_archive_page(lang))
+        add("/sayings/", sayings_page(lang))
         if lang == "en":
             add(TIMELINE_PATH, timeline_page())
         if lang == "en":
@@ -8832,6 +9192,7 @@ def build(out):
         add(MEMORIZE_PATH, memorize_page(lang))
         add(MY_PLANS_PATH, my_plans_page(lang), index=False)
         add("/groups/", groups_page(lang), index=False)
+        release_language_caches()
         stage.end()
     # The admin is in English only (admin_page).
     write(page_file("/admin/"), admin_page())
@@ -8859,6 +9220,7 @@ def build(out):
     files[indexnow.MANIFEST] = json.dumps(fingerprints, separators=(",", ":"), sort_keys=True)
     files["llms.txt"] = llms_txt()
     files["favicon.svg"] = FAVICON
+    files.update(brand_files())
     files["sprite.svg"] = sprite()[0]
     files["manifest.webmanifest"] = manifest()
     files["sw.js"] = service_worker()

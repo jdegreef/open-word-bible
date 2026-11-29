@@ -31,10 +31,26 @@ class ReleasedDownloadsTest(unittest.TestCase):
             listing, released = build_site.download_listing()
             page = build_site.download_page("es")
         self.assertTrue(released)
-        self.assertEqual(len(listing), 12)
+        self.assertEqual(len(listing), 6 * len(build_site.DOWNLOAD_FORMATS))
         self.assertIn(f'href="{RELEASE}/owb-es-b-usfm.zip" download', page)
         self.assertIn(f'href="{RELEASE}/owb-en-r-json.zip" download', page)
         self.assertNotIn('href="/downloads/', page)
+        self.assertIn(f'href="{RELEASE}/owb-en-b-epub.zip" download', page)
+
+    def test_a_release_without_a_newer_format_leaves_it_out(self):
+        older = {**INDEX, "files": [f for f in INDEX["files"] if f["fmt"] in ("usfm", "json")]}
+        with mock.patch.object(build_site, "DOWNLOADS_RELEASE", RELEASE), \
+                mock.patch.object(build_site, "_released_downloads", return_value=older), \
+                mock.patch.object(build_site, "downloads", side_effect=AssertionError("made the zips")):
+            page = build_site.download_page("en")
+        self.assertNotIn("EPUB", page)
+        self.assertIn("owb-en-b-usfm.zip", page)
+
+    def test_spanish_first(self):
+        with mock.patch.object(build_site, "DOWNLOADS_RELEASE", RELEASE), \
+                mock.patch.object(build_site, "_released_downloads", return_value=INDEX), \
+                mock.patch.object(build_site, "downloads", side_effect=AssertionError("made the zips")):
+            page = build_site.download_page("es")
         # Spanish first on the Spanish page.
         self.assertLess(page.index('id="dl-es"'), page.index('id="dl-en"'))
 

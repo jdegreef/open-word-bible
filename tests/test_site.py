@@ -697,7 +697,10 @@ class SiteTest(unittest.TestCase):
         self.assertIn(html.escape(build_site.verse_levels("PHP.4.6", "en")["B"], quote=False), page)
         self.assertIn(build_site.catalog("en")["topics"]["draft"], page)
         self.assertTrue((self.out / "es/topics/anxiety/index.html").exists())
-        self.assertFalse((self.out / "am/topics/anxiety/index.html").exists())
+        for code in set(build_site.LANGUAGES) - {"en", *build_site.topic_languages("anxiety")}:
+            self.assertFalse((self.out / code / "topics/anxiety/index.html").exists(), code)
+        self.assertGreaterEqual(len(build_site.TOPICS), 150)
+        self.assertEqual(build_site.topic_text("ru", "page_title", "одиночестве"), "Что Библия говорит об одиночестве")
         self.assertIn('href="/topics/anxiety/"', (self.out / "topics/index.html").read_text(encoding="utf-8"))
         # A passage with a named page of its own links there.
         self.assertIn('href="/mat/6/25-34/"', page)
