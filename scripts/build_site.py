@@ -956,6 +956,8 @@ def footer_links(lang):
     learn.append((url(lang, "/terms/"), t(lang, "nav.terms"), None))
     learn.append((url(lang, "/journeys/"), t(lang, "journeys.title"), None))
     learn.append((url(lang, "/quotations/"), t(lang, "quotations.title"), None))
+    learn.append((url(lang, "/sayings/"), t(lang, "sayings.title"), None))
+    learn.append((url(lang, "/verse-of-the-day/"), t(lang, "votd.title"), None))
     learn.append((url(lang, "/topics/"), catalog(lang)["topics"]["title"], None) if topics_in(lang)
                  else ("/topics/", catalog("en")["topics"]["title"], "en"))
     learn += [(section_path, t("en", f"entities.{section}_title") if lang != "en" else t(lang, f"entities.{section}_title"),
@@ -3223,7 +3225,7 @@ def verse_page_links(book, chapter, lang):
     return f'<p class="verse-pages">{catalog(lang)["verse_page"]["in_chapter"]} {links}</p>'
 
 
-def verse_decision_html(d, own, lang):
+def verse_decision_html(d, own, lang, tag="h3"):
     """One decision on a verse page: the choice, whether it is uncertain,
     the alternatives and the reason. own is its translation into lang
     (data/notes/), if any; a meaning decision not translated, and every
@@ -3234,10 +3236,20 @@ def verse_decision_html(d, own, lang):
     shown = {**d, **(own or {})}
     choice_attr = english if d["layer"] == "meaning" and not own else ""
     reason_attr = english if not (own and own.get("reason")) else ""
-    out = f'<li><p class="vd-choice"{choice_attr}><strong>{esc(markup.render(shown["choice"]), quote=False)}</strong>'
+    # Headed by the question it answers ("Why "the Word was God", not ...?"),
+    # as people ask search engines and AI tools.
+    q = owb_languages.READING[lang]["quotes"]
+    vui = catalog(lang)["verse_page"]
+    choice = f'<strong{choice_attr}>{q.format(esc(markup.render(shown["choice"]), quote=False))}</strong>'
+    if shown.get("alternatives"):
+        alt = f'<span{choice_attr}>{q.format(esc(markup.render(shown["alternatives"][0]), quote=False))}</span>'
+        question = vui["why_not_q"].replace("{choice}", choice).replace("{alt}", alt)
+    else:
+        question = vui["why_q"].replace("{choice}", choice)
+    out = f'<li><{tag} class="vd-choice">{question}'
     if d.get("uncertain"):
         out += f' <span class="vd-unsure">{esc(ui["uncertain"], quote=False)}</span>'
-    out += "</p>"
+    out += f"</{tag}>"
     if shown.get("alternatives"):
         alts = "; ".join(markup.render(a) for a in shown["alternatives"])
         out += (f'<p class="vd-alts">{esc(ui["also"], quote=False)}'
@@ -3282,9 +3294,9 @@ def verse_page(vid, lang="en"):
 
     def about_verse(d):
         return not d.get("tokens") or bool(in_verse & set(d["tokens"]))
-    meaning = "".join(verse_decision_html(d, translated.get(r["id"], {}).get(d["id"]), lang)
+    meaning = "".join(verse_decision_html(d, translated.get(r["id"], {}).get(d["id"]), lang, "h4")
                       for r in rs for d in r["decisions"] if d["layer"] == "meaning" and about_verse(d))
-    wording = "".join(verse_decision_html(d, translated.get(r["id"], {}).get(d["id"]), lang)
+    wording = "".join(verse_decision_html(d, translated.get(r["id"], {}).get(d["id"]), lang, "h4")
                       for r in rs for d in r["decisions"]
                       if d["layer"] != "meaning" and d.get("language") == lang and about_verse(d))
     why = ""
@@ -4255,6 +4267,90 @@ def quotation_ot(span):
     return span_verses(span)
 
 
+def votd_archive_page(lang="en"):
+    """Every verse of the day in lang, in the order they come round from
+    the day the site was built (web/site.js marks the reader's own day),
+    each with its Balanced text and a link into the reader."""
+    verses = verses_of_the_day(lang)
+    start = (datetime.date.today() - datetime.date(1970, 1, 1)).days % len(verses)
+    q = owb_languages.READING[lang]["quotes"]
+    inner = inner_quotes if q.startswith("&ldquo;") else (lambda text: text)
+    today = f' <span class="votd-today">{t(lang, "votd.today")}</span>'
+    items = "".join(
+        f'<li data-votd-n="{n}"><p class="q-text"{lang_attr(v["l"], lang) if "l" in v else ""}>{q.format(html.escape(inner(v["t"])))}</p>'
+        f'<p class="q-refs"><a href="{v["u"]}">{html.escape(v["r"])}</a>'
+        f'{today if n == start else ""}</p></li>'
+        for n, v in (((i + start) % len(verses), verses[(i + start) % len(verses)]) for i in range(len(verses))))
+    body = f"""
+<header class="page-head">
+<p class="eyebrow">{icon(ICONS["calendar"], 16)}{t(lang, "votd.title")}</p>
+<h1>{t(lang, "votd.heading")}</h1>
+<p class="dek">{t(lang, "votd.dek", n=len(verses))}</p>
+<p class="actions"><a class="button ghost" href="{votd_feed_url(lang)}">{icon(ICONS["feed"])}{t(lang, "home.votd_feed")}</a></p>
+</header>
+<ol class="q-list votd-list">{items}</ol>
+"""
+    return page(lang, t(lang, "votd.title"), body, path="/verse-of-the-day/", current="/read/",
+                description=shorten(t(lang, "votd.dek", n=len(verses))))
+
+
+SAYINGS_BOOKS = ("MAT", "MRK", "LUK", "JHN")
+
+
+def sayings(lang="en"):
+    """[(book, [(heading, href, first words, their language)])]: each
+    section of the Gospels where Jesus speaks (data/words_of_jesus/), with
+    the first words he says in it, at Balanced, in lang where translated."""
+    out = []
+    for book in SAYINGS_BOOKS:
+        sections, seen = [], set()
+        for b, chapter in chapters():
+            if b != book:
+                continue
+            current = None
+            for r in chapter_records(book, chapter):
+                if r["id"] in seen:
+                    continue
+                seen.add(r["id"])
+                heading = headings().get(r["id"], {}).get(lang) or headings().get(r["id"], {}).get("en")
+                if heading or current is None:
+                    title = (plain(markup.render(heading)) if heading else f"{chapter_book(book, lang)} {chapter}")
+                    href = url(lang, chapter_url(book, chapter)) + (f"#{section_id(r, chapter)}" if heading else "")
+                    current = [title, href, None, None, f"{chapter}:{refs.parse(r['refs'][0]).verse}"]
+                    sections.append(current)
+                tl = text_lang(r, lang)
+                if current[2] is None and r.get("wj", {}).get(tl, {}).get("B"):
+                    start, end = r["wj"][tl]["B"][0]
+                    words = plain(r["renderings"][tl]["B"][start:end]).strip().strip(QUOTE_MARKS).rstrip(",;:").strip()
+                    if words:
+                        current[2], current[3] = shorten(words), tl
+        out.append((book, [tuple(x) for x in sections if x[2]]))
+    return out
+
+
+def sayings_page(lang="en"):
+    q = owb_languages.READING[lang]["quotes"]
+    groups = "".join(
+        f'<section aria-labelledby="say-{book.lower()}"><h2 id="say-{book.lower()}">{html.escape(chapter_book(book, lang))}</h2>'
+        f'<ol class="q-list sayings">'
+        + "".join(f'<li><p class="q-refs"><a href="{href}">{html.escape(title)}</a> '
+                  f'<span class="say-ref">{html.escape(chapter_book(book, lang))} {where}</span></p>'
+                  f'<p class="q-text"{lang_attr(tl, lang)}>{q.format(html.escape(words))}</p></li>'
+                  for title, href, words, tl, where in items)
+        + "</ol></section>"
+        for book, items in sayings(lang) if items)
+    body = f"""
+<header class="page-head">
+<p class="eyebrow">{t(lang, "sayings.title")}</p>
+<h1>{t(lang, "sayings.heading")}</h1>
+<p class="dek">{t(lang, "sayings.dek")}</p>
+</header>
+{groups}
+"""
+    return page(lang, t(lang, "sayings.title"), body, path="/sayings/", current="/read/",
+                description=shorten(t(lang, "sayings.dek")))
+
+
 def quotations_page(lang="en"):
     """/quotations/: every explicit quotation of the Old Testament in the
     New, by New Testament book: the New Testament words as we translate
@@ -4672,6 +4768,7 @@ def worker_language(lang):
     c = catalog(lang)
     return {"ui": c["verse_page"], "cui": c["compare.ui"], "levels": c["levels"], "levelPage": c["level_page"],
             "forward": forward(lang), "notTranslated": t(lang, "footer.not_translated"),
+            "quotes": owb_languages.READING[lang]["quotes"],
             "books": {b: chapter_book(b, lang) for b, _ in books()},
             "crumbs": {b: book_crumbs(b, lang) for b, _ in books()},
             "chapters": {f"{b}.{ch}": chapter_name(load_chapter(b, ch)[0], b, ch, lang) for b, ch in chapters()},
@@ -8936,6 +9033,8 @@ def build(out):
         for j in journeys():
             add(journey_path(j["id"]), journey_page(j, lang))
         add("/quotations/", quotations_page(lang))
+        add("/verse-of-the-day/", votd_archive_page(lang))
+        add("/sayings/", sayings_page(lang))
         if lang == "en":
             for section in ENTITY_SECTIONS:
                 add(ENTITY_SECTIONS[section], entity_index_page(section))

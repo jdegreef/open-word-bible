@@ -3341,6 +3341,14 @@ html[dir="rtl"] .term-book:not([open]) summary::before { transform: translateY(-
 @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
 @media print { .toast { display: none; } }
 
+/* The verse-of-the-day archive and the words of Jesus (votd_archive_page,
+   sayings_page): quotation lists, the day's verse marked. */
+.votd-today { display: inline-block; margin-inline-start: 8px; padding: 1px 9px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: var(--accent); color: var(--accent-contrast); }
+.votd-list li:first-child .q-text { font-size: 1.12em; }
+.say-ref { color: var(--muted); font-size: 13px; margin-inline-start: 6px; font-variant-numeric: tabular-nums; }
+.sayings .q-refs a { font-weight: 600; }
+.vd-choice { font-family: var(--sans); font-size: 16px; font-weight: 400; line-height: 1.45; margin: 0 0 4px; }
 /* Finding the way (web/reader.js "Finding the way"). */
 /* A first visit's tip over the text, until a verse is tapped. */
 .verse-tip {
