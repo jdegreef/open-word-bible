@@ -192,7 +192,7 @@
   // A verse start is always a line start; text with no marker is prose.
   var LINE = / ?\\q ?/;
   var LINES = / ?\\q ?/g;
-  // Text on one line (panel, speech, verse images, copy): a line break reads as a space.
+  // Text on one line (panel, verse images, copy): a line break reads as a space.
   function flat(text) { return text.replace(LINES, " "); }
   // A record is set as poetry in a language when any of its levels there
   // has line markers, so every verse of it starts its own line even at a
@@ -970,6 +970,7 @@
         if (m && m.b) span.classList.add("bookmarked");
         if (m && m.n) span.classList.add("noted");
         if (inPassageNote(part[0])) span.classList.add("passage-noted");
+        if (DATA.familiar && DATA.familiar[verseId(part[0])] && !plain()) span.classList.add("familiar");
         if (current && current.id === r.id) span.setAttribute("aria-current", "true");
         // Poetry: the verse is a block of lines, each a block with a
         // hanging indent; a space between lines keeps copied text apart.
@@ -1091,7 +1092,6 @@
     drawMargin();
     markMemo();
     if (recall()) hideWords(page);
-    if (listen.on) mark(false);
   }
 
   function disputedNote() {
@@ -2317,6 +2317,81 @@
     return box;
   }
 
+  // Which words change between the levels (the panel's "Mark what
+  // changes"): a word of one level is marked when the longest run of words
+  // it shares with each other level leaves it out. Words compare without
+  // case or punctuation.
+  var levelDiffMemo = null;
+  function levelDiffOn() {
+    if (levelDiffMemo === null) {
+      try { levelDiffMemo = localStorage.getItem("owb.lvldiff") === "1"; } catch (e) { levelDiffMemo = false; }
+    }
+    return levelDiffMemo;
+  }
+  function levelWords(r, lang, code) {
+    var words = [];
+    splitVerses(r, render(r.renderings[lang][code])).forEach(function (part) {
+      part[1].split(/\s+/).forEach(function (w) { if (w) words.push(w); });
+    });
+    return words;
+  }
+  function levelKept(a, b) {
+    // a's words in a longest common subsequence with b.
+    var key = function (w) { return w.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ""); };
+    var A = a.map(key), B = b.map(key), n = A.length, m = B.length;
+    var dp = [];
+    for (var i = 0; i <= n; i++) { dp.push(new Array(m + 1).fill(0)); }
+    for (i = n - 1; i >= 0; i--) {
+      for (var j = m - 1; j >= 0; j--) {
+        dp[i][j] = A[i] === B[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+      }
+    }
+    var out = new Array(n).fill(false);
+    i = 0; j = 0;
+    while (i < n && j < m) {
+      if (A[i] === B[j]) { out[i] = true; i++; j++; }
+      else if (dp[i + 1][j] >= dp[i][j + 1]) i++;
+      else j++;
+    }
+    return out;
+  }
+  function levelChanges(r, lang) {
+    var w = { L: levelWords(r, lang, "L"), B: levelWords(r, lang, "B"), R: levelWords(r, lang, "R") };
+    var out = {};
+    Object.keys(w).forEach(function (code) {
+      var others = Object.keys(w).filter(function (c) { return c !== code; });
+      var keeps = others.map(function (c) { return levelKept(w[code], w[c]); });
+      out[code] = w[code].map(function (_, i) { return keeps.some(function (k) { return !k[i]; }); });
+    });
+    return out;
+  }
+
+  // A famous older English wording the text does not use (DATA.familiar,
+  // English pages only): a note in the panel leading to the decision that
+  // says why.
+  function familiarFor(r) {
+    var known = DATA.familiar || {};
+    var vid = r.refs.filter(function (v) { return known[v]; })[0];
+    return vid ? known[vid] : null;
+  }
+  function familiarNote(known) {
+    var box = el("div", "familiar-note");
+    var q = el("p");
+    var parts = t("familiar").split("{phrase}");
+    q.appendChild(document.createTextNode(parts[0]));
+    q.appendChild(el("q", null, known[0]));
+    q.appendChild(document.createTextNode(parts[1] || ""));
+    box.appendChild(q);
+    var why = el("button", "link-button", t("familiar_why"));
+    why.type = "button";
+    why.addEventListener("click", function () {
+      var card = panelEl.querySelector('.card[data-decision="' + known[2] + '"]');
+      if (card) { card.focus({ preventScroll: true }); card.scrollIntoView({ block: "start", behavior: scrollMotion() }); }
+    });
+    box.appendChild(why);
+    return box;
+  }
+
   function drawPanel() {
     var panel = panelEl;
     panel.textContent = "";
@@ -2360,6 +2435,8 @@
     panel.appendChild(citeBox(currentVerse));
     if (MEM) panel.appendChild(memoBox());
     panel.appendChild(moreBox(currentVerse));
+    var known = familiarFor(current);
+    if (known) panel.appendChild(familiarNote(known));
     var mine = myNoteBox(currentVerse);
     if (mine) panel.appendChild(mine);
     var passages = passageNotesBox(currentVerse);
@@ -2459,6 +2536,8 @@
     var lang = textLang(current);
     var levels = el("div", "levels");
     if (lang !== settings.lang) levels.lang = lang;
+    var diffOn = levelDiffOn();
+    var changed = diffOn ? levelChanges(current, lang) : null;
     ["L", "B", "R"].forEach(function (code) {
       var on = code === settings.level;
       var b = el("button", "lvl-row" + (on ? " on" : ""));
@@ -2468,15 +2547,33 @@
       if (on) name.appendChild(el("span", "badge", t("reading")));
       b.appendChild(name);
       var text = el("span", "lvl-text");
+      var at = 0;
       splitVerses(current, render(current.renderings[lang][code])).forEach(function (part, i) {
         if (i > 0) text.appendChild(el("sup", null, " " + part[0] + " "));
-        text.appendChild(document.createTextNode(part[1]));
+        if (!changed) { text.appendChild(document.createTextNode(part[1])); return; }
+        // Each word that the other levels say differently, marked.
+        part[1].split(/(\s+)/).forEach(function (bit) {
+          if (!bit) return;
+          if (/^\s+$/.test(bit)) { text.appendChild(document.createTextNode(bit)); return; }
+          if (changed[code][at++]) text.appendChild(el("mark", "lvl-diff", bit));
+          else text.appendChild(document.createTextNode(bit));
+        });
       });
       b.appendChild(text);
       b.addEventListener("click", function () { if (!on) setSetting("level", code); });
       levels.appendChild(b);
     });
-    panel.appendChild(el("p", "hint", t("levels_hint")));
+    var hintRow = el("p", "hint lvl-hint", t("levels_hint") + " ");
+    var diff = el("button", "lvl-diff-toggle", t("lvl_diff"));
+    diff.type = "button";
+    diff.setAttribute("aria-pressed", diffOn ? "true" : "false");
+    diff.addEventListener("click", function () {
+      try { localStorage.setItem("owb.lvldiff", diffOn ? "0" : "1"); } catch (e) { /* this view only */ }
+      levelDiffMemo = !diffOn;
+      drawPanelKeep();
+    });
+    hintRow.appendChild(diff);
+    panel.appendChild(hintRow);
     panel.appendChild(levels);
     drawWordCards(panel);
 
@@ -2984,8 +3081,51 @@
       noteKind = k;
       kinds.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.kind === k ? "true" : "false"); });
       field.placeholder = t("note_placeholder_" + k);
+      checks.hidden = k !== "check";
     }
-    ["suggestion", "question"].forEach(function (k) {
+    // "Check this sentence": for a reader who reads the original, three
+    // questions to answer against it, sent with the note as one message
+    // for editors (kind "check"). It never approves anything.
+    var checks = el("div", "check-questions");
+    checks.appendChild(el("p", "hint", t("check_intro")));
+    var answers = {};
+    var ANSWERS = ["yes", "no", "unsure"];
+    var QUESTIONS = [["q1", t("check_q1").replace("{L}", t("L")), "Literal follows the original"],
+                     ["q2", t("check_q2"), "Meaning decisions right"],
+                     ["q3", t("check_q3").replace("{B}", t("B")), "Balanced reads naturally"]];
+    QUESTIONS.forEach(function (q) {
+      var row = el("div", "check-q");
+      var id = "check-" + q[0];
+      var label = el("span", "check-label", q[1]);
+      label.id = id;
+      row.appendChild(label);
+      var seg = el("span", "seg seg-small");
+      seg.setAttribute("role", "group");
+      seg.setAttribute("aria-labelledby", id);
+      ANSWERS.forEach(function (a) {
+        var b = el("button", null, t("check_" + a));
+        b.type = "button";
+        b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          answers[q[0]] = answers[q[0]] === a ? null : a;
+          seg.querySelectorAll("button").forEach(function (x, i) {
+            x.setAttribute("aria-pressed", answers[q[0]] === ANSWERS[i] ? "true" : "false");
+          });
+        });
+        seg.appendChild(b);
+      });
+      row.appendChild(seg);
+      checks.appendChild(row);
+    });
+    // What editors read: the answers in English, then the note.
+    function messageText() {
+      if (noteKind !== "check") return field.value;
+      var lines = QUESTIONS.filter(function (q) { return answers[q[0]]; }).map(function (q) {
+        return q[2] + ": " + { yes: "yes", no: "no", unsure: "not sure" }[answers[q[0]]];
+      });
+      return lines.concat(field.value.trim() ? ["", field.value.trim()] : []).join("\n");
+    }
+    ["suggestion", "question", "check"].forEach(function (k) {
       var b = el("button", null, t("note_" + k));
       b.type = "button";
       b.dataset.kind = k;
@@ -3000,14 +3140,18 @@
     var status = el("p", "note-status");
     status.setAttribute("role", "status");
     send.addEventListener("click", function () {
-      if (!field.value.trim()) { status.textContent = t("note_empty"); field.focus(); return; }
+      if (!messageText().trim()) {
+        status.textContent = t(noteKind === "check" ? "check_empty" : "note_empty");
+        field.focus();
+        return;
+      }
       send.disabled = true;
       var api = document.querySelector('meta[name="owb-api"]').content;
       fetch(api + "/api/messages", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: "Bearer " + me.token },
         body: JSON.stringify({ kind: noteKind, verse: verseId(verse), lang: settings.lang, level: settings.level,
-                               text: field.value })
+                               text: messageText() })
       }).then(function (r) {
         if (r.status === 401) {
           try { localStorage.removeItem("owb.account"); } catch (e) { /* none */ }
@@ -3018,12 +3162,15 @@
           status.textContent = t("note_error");
         } else {
           noteDraft = field.value = "";
+          answers = {};
+          checks.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
           status.textContent = t("note_sent");
         }
       }, function () { status.textContent = t("note_error"); }).then(function () { send.disabled = false; });
     });
     box.appendChild(label);
     box.appendChild(kinds);
+    box.appendChild(checks);
     box.appendChild(field);
     var row = el("div", "note-row");
     row.appendChild(send);
@@ -4116,8 +4263,6 @@
     drawText();
     drawPanel();
     panelEl.scrollTop = top;
-    // New wording: read the sentence again as it now stands.
-    if (listen.on && !listen.paused) speakRecord(listen.at);
   }
 
   // Copying from the passage adds where it comes from: "John 2:4 (Open
@@ -4525,363 +4670,58 @@
     });
   }
 
-  // Listen: the browser's own voices read the passage aloud, one sentence
-  // (record) at a time, in the wording the settings give, from the verse
-  // the reader is at. A sentence shown in English on another language's
-  // page is read in English. No audio files, so it works offline too.
-  // Speed, and a voice per language, are kept as owb.listen.
-  var speech = window.speechSynthesis;
-  var LISTEN = "owb.listen";
-  var RATES = [0.8, 1, 1.25, 1.5, 2];
-  var listen = { on: false, paused: false, at: 0, utter: null, rate: 1, voices: {}, both: false };
-  try {
-    var kept = JSON.parse(localStorage.getItem(LISTEN) || "{}");
-    if (RATES.indexOf(kept.rate) >= 0) listen.rate = kept.rate;
-    if (kept.voices) listen.voices = kept.voices;
-    listen.both = !!kept.both;
-  } catch (e) { /* defaults */ }
-  function keepListen() {
-    try { localStorage.setItem(LISTEN, JSON.stringify({ rate: listen.rate, voices: listen.voices, both: listen.both })); } catch (e) { /* ignore */ }
-  }
-
-  // A sentence as it is read: its language, and its text without verse
-  // markers, in pieces of up to about 220 characters split at punctuation
-  // (some voices stop after about fifteen seconds of one utterance).
-  // Each part keeps where it starts in the whole (starts), so the word a
-  // voice is saying can be found on the page.
-  function spoken(r, lang, level) {
-    lang = lang || textLang(r);
-    var full = flat(render(r.renderings[lang][level || settings.level])).replace(new RegExp(VERSE.source, "g"), "").replace(/\s+/g, " ").trim();
-    var parts = [], starts = [], pos = 0;
-    while (full.length - pos > 220) {
-      var rest = full.slice(pos);
-      var cut = -1, re = /[,;:\u2014.!?\u3001\u3002]\s?/g, m;
-      while ((m = re.exec(rest)) && m.index < 220) cut = m.index + 1;
-      if (cut < 40) cut = rest.lastIndexOf(" ", 220);
-      if (cut < 40) cut = 220;
-      parts.push(rest.slice(0, cut).trim());
-      starts.push(pos);
-      pos += cut;
-      while (full[pos] === " ") pos++;
-    }
-    if (pos < full.length) { parts.push(full.slice(pos)); starts.push(pos); }
-    return { lang: lang, parts: parts, starts: starts, full: full };
-  }
-
-  // What is read for a sentence: its text, and in Parallel, when the
-  // reader asks for both, the other language's after it.
-  function readings(r) {
-    var out = [{ s: spoken(r), side: "pfirst" }];
-    var other = parallel() && partner();
-    if (listen.both && other && r.renderings[other] && r.renderings[other][partnerLevel()])
-      out.push({ s: spoken(r, other, partnerLevel()), side: "pother" });
-    return out;
-  }
-
-  // The word being said, lit where the browser can mark text (CSS custom
-  // highlights) and the voice says where it is (boundary events). Found in
-  // the sentence's text on the page, after the word lit before it.
-  var SKIP = ".pv, sup, .fn, .speaker-label, rt, button, .verse-num, .vn";
-  var spokenAt = { node: null, from: 0 };
-  function spokenText(root) {
-    var map = [], text = "";
-    var walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-      acceptNode: function (n) { return n.parentElement && n.parentElement.closest(SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
+  // Three levels side by side: the whole chapter, sentence by sentence,
+  // Literal, Balanced and Readable in columns (one under another on a
+  // phone), in a dialog over the reader.
+  var levelsBtn = document.getElementById("levels-open");
+  if (levelsBtn) {
+    levelsBtn.hidden = false;
+    levelsBtn.addEventListener("click", function () {
+      var old = document.getElementById("levels-table");
+      if (old) old.remove();
+      var dialog = el("dialog", "levels-table");
+      dialog.id = "levels-table";
+      dialog.setAttribute("aria-labelledby", "levels-table-h");
+      var head = el("div", "levels-table-head");
+      var h = el("h2", null, t("levels_table_title").replace("{title}", DATA.title));
+      h.id = "levels-table-h";
+      head.appendChild(h);
+      var close = el("button", "lt-close", "\u00d7");
+      close.type = "button";
+      close.setAttribute("aria-label", t("close"));
+      close.addEventListener("click", function () { dialog.close(); });
+      head.appendChild(close);
+      dialog.appendChild(head);
+      var table = el("table");
+      var thead = el("thead");
+      var row = el("tr");
+      row.appendChild(el("th", "lt-v", ""));
+      ["L", "B", "R"].forEach(function (code) { row.appendChild(el("th", null, t(code))); });
+      thead.appendChild(row);
+      table.appendChild(thead);
+      var body = el("tbody");
+      DATA.records.forEach(function (r) {
+        var lang = textLang(r);
+        var tr = el("tr");
+        if (lang !== settings.lang) tr.lang = lang;
+        tr.appendChild(el("th", "lt-v", verseRange(r)));
+        ["L", "B", "R"].forEach(function (code) {
+          var td = el("td");
+          td.setAttribute("data-level", t(code));
+          splitVerses(r, render(r.renderings[lang][code])).forEach(function (part, i) {
+            if (i > 0) td.appendChild(el("sup", null, " " + part[0] + " "));
+            td.appendChild(document.createTextNode(part[1]));
+          });
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+      table.appendChild(body);
+      dialog.appendChild(table);
+      document.body.appendChild(dialog);
+      dialog.addEventListener("close", function () { dialog.remove(); levelsBtn.focus(); });
+      dialog.showModal();
     });
-    for (var n = walk.nextNode(); n; n = walk.nextNode()) {
-      for (var i = 0; i < n.data.length; i++) {
-        var c = n.data[i];
-        if (/\s/.test(c)) { if (!text || text[text.length - 1] === " ") continue; c = " "; }
-        text += c;
-        map.push([n, i]);
-      }
-    }
-    return { text: text, map: map };
-  }
-  function sayingRoots(r, side) {
-    if (parallel()) return Array.prototype.slice.call(document.querySelectorAll('#text .prow[data-record="' + r.id + '"] .' + side + " .ptext"));
-    return Array.prototype.slice.call(document.querySelectorAll('#text .verse[data-record="' + r.id + '"]'));
-  }
-  function lightSpoken(r, side, said, at, len) {
-    if (!window.CSS || !CSS.highlights || typeof Highlight !== "function") return;
-    if (!len) {
-      var rest = said.slice(at);
-      var seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter(undefined, { granularity: "word" }) : null;
-      var first = seg ? seg.segment(rest)[Symbol.iterator]().next().value : null;
-      len = first ? first.segment.length : (rest.search(/[\s,.;:!?]/) + 1 || rest.length + 1) - 1;
-    }
-    var word = said.slice(at, at + len).trim();
-    if (!word) return;
-    var roots = sayingRoots(r, side);
-    if (!roots.length) return;
-    // One run of text across the sentence's verses.
-    var all = { text: "", map: [] };
-    roots.forEach(function (root) {
-      var part = spokenText(root);
-      if (all.text && part.text && all.text[all.text.length - 1] !== " ") { all.text += " "; all.map.push(all.map[all.map.length - 1]); }
-      all.text += part.text;
-      all.map = all.map.concat(part.map);
-    });
-    var key = r.id + side;
-    var from = spokenAt.node === key ? spokenAt.from : 0;
-    var hit = all.text.indexOf(word, from);
-    if (hit < 0) hit = all.text.indexOf(word);
-    if (hit < 0) return;
-    spokenAt = { node: key, from: hit + word.length };
-    var a = all.map[hit], b = all.map[hit + word.length - 1];
-    var range = document.createRange();
-    range.setStart(a[0], a[1]);
-    range.setEnd(b[0], b[1] + 1);
-    CSS.highlights.set("owb-spoken", new Highlight(range));
-  }
-  function clearSpoken() {
-    spokenAt = { node: null, from: 0 };
-    if (window.CSS && CSS.highlights) CSS.highlights.delete("owb-spoken");
-  }
-
-  // The device's voices for a language, the most natural first, without
-  // the novelty voices macOS ships (Bells, Bubbles, Zarvox...).
-  var NATURAL = /google|neural|natural|premium|enhanced|siri/i;
-  // Whole names only: "Flo" is a novelty voice, "Florian" is not.
-  var NAMED = /\b(samantha|daniel|karen|moira|tessa|serena|allison|ava|zoe|nicky|aaron|fiona|rishi|monica|paulina|jorge|thomas|amelie|audrey)\b/i;
-  var NOVELTY = /^(albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|jester|organ|pipe organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|grandma|grandpa|rocko|eddy|flo|reed|sandy|shelley)\b/i;
-  function voicesFor(lang) {
-    function score(v) { return (NATURAL.test(v.name) ? 4 : 0) + (NAMED.test(v.name) ? 2 : 0) + (v.default ? 1 : 0); }
-    var seen = {};
-    var all = speech.getVoices().filter(function (v) {
-      if (v.lang.toLowerCase().split(/[-_]/)[0] !== lang || seen[v.name]) return false;
-      seen[v.name] = true;
-      return true;
-    });
-    var plain = all.filter(function (v) { return !NOVELTY.test(v.name); });
-    // Only novelty voices for a language are still better than none.
-    return (plain.length ? plain : all).sort(function (a, b) { return score(b) - score(a); });
-  }
-  function voiceFor(lang) {
-    var all = voicesFor(lang);
-    return all.filter(function (v) { return v.voiceURI === listen.voices[lang]; })[0] || all[0] || null;
-  }
-
-  // Light up the sentence being read, and follow it down the page: always
-  // when the reader moved to it, otherwise only while the reader is still
-  // watching the one before (not when they have scrolled away to read).
-  function inView(v) {
-    var box = v.getBoundingClientRect();
-    return box.bottom > readingLine() && box.top < window.innerHeight - bar.offsetHeight;
-  }
-  function mark(follow) {
-    var r = DATA.records[listen.at];
-    var before = document.querySelector("#text .speaking");
-    if (follow === "auto") follow = !before || inView(before);
-    var first = null;
-    document.querySelectorAll("#text .verse, #text .prow[data-record]").forEach(function (v) {
-      var on = r && v.dataset.record === r.id;
-      v.classList.toggle("speaking", on);
-      if (on && !first) first = v;
-    });
-    if (follow && first) {
-      var box = first.getBoundingClientRect();
-      if (box.top < readingLine() || box.bottom > window.innerHeight - bar.offsetHeight - 16)
-        window.scrollBy(0, box.top - readingLine());
-    }
-    // "John 3:16", or "John 7:53\u20138:11" for a sentence across chapters.
-    var range = r ? verseRange(r) : "";
-    where.textContent = r ? DATA.books[DATA.book] + " " + (/:/.test(range) ? range : DATA.chapter + ":" + range) : "";
-  }
-
-  // jump: the reader moved here (start, previous/next, a new setting), so
-  // the page follows; reading on by itself follows only a watching reader.
-  function speakRecord(i, jump) {
-    listen.utter = null;
-    speech.cancel();
-    if (i < 0) i = 0;
-    if (i >= DATA.records.length) {
-      // At the end of the chapter, go on to the next: its page opens with
-      // the player ready, one tap from carrying on (a browser will not
-      // start speaking on a new page by itself).
-      var nextCh = document.querySelector('.edge-turn[data-turn="next"]');
-      if (nextCh && jump === false) {
-        try { sessionStorage.setItem("owb-listen-next", nextCh.pathname); } catch (e) { /* ignore */ }
-        location.href = nextCh.href;
-        return;
-      }
-      stopListening();
-      return;
-    }
-    listen.at = i;
-    listen.paused = false;
-    clearSpoken();
-    var r = DATA.records[i];
-    var queue = readings(r).filter(function (q, n) { return n === 0 || voiceFor(q.s.lang); });
-    var s = queue[0].s;
-    var voice = voiceFor(s.lang);
-    // Voices known but none for this language: say so rather than read
-    // the words in another language's voice.
-    if (!voice && speech.getVoices().length) {
-      note.hidden = false;
-      listen.paused = true;
-      drawBar();
-      return;
-    }
-    note.hidden = true;
-    mark(jump === false ? "auto" : true);
-    drawBar();
-    var q = 0;
-    (function next(k) {
-      var u = new SpeechSynthesisUtterance(s.parts[k]);
-      var side = queue[q].side, said = s;
-      u.lang = s.lang;
-      if (voice) u.voice = voice;
-      u.rate = listen.rate;
-      u.onboundary = function (e) {
-        if (listen.utter !== u || (e.name && e.name !== "word")) return;
-        lightSpoken(r, side, said.full, said.starts[k] + e.charIndex, e.charLength);
-      };
-      u.onend = function () {
-        if (listen.utter !== u) return;   // stopped or moved on
-        if (k + 1 < s.parts.length) { next(k + 1); return; }
-        if (q + 1 < queue.length) {
-          q++;
-          s = queue[q].s;
-          voice = voiceFor(s.lang);
-          next(0);
-          return;
-        }
-        speakRecord(i + 1, false);
-      };
-      u.onerror = function (e) {
-        if (listen.utter === u && e.error !== "interrupted" && e.error !== "canceled") stopListening();
-      };
-      listen.utter = u;
-      speech.speak(u);
-    })(0);
-  }
-
-  function startListening() {
-    // From the sentence chosen, or else the one at the reading line.
-    var r = current || recordFor(topVerse());
-    listen.on = true;
-    bar.hidden = false;
-    document.body.classList.add("listening");
-    startBtn.setAttribute("aria-pressed", "true");
-    voiceMenu();
-    speakRecord(Math.max(0, DATA.records.indexOf(r)));
-  }
-
-  function stopListening() {
-    listen.on = false;
-    listen.utter = null;
-    speech.cancel();
-    bar.hidden = true;
-    note.hidden = true;
-    document.body.classList.remove("listening");
-    document.querySelectorAll("#text .speaking").forEach(function (v) { v.classList.remove("speaking"); });
-    clearSpoken();
-    startBtn.setAttribute("aria-pressed", "false");
-    startBtn.focus({ preventScroll: true });
-  }
-
-  // Pausing stops the voice; playing again starts the sentence over (the
-  // engine's own pause is unreliable on phones).
-  function togglePause() {
-    if (listen.paused) { speakRecord(listen.at); return; }
-    listen.paused = true;
-    listen.utter = null;
-    speech.cancel();
-    drawBar();
-  }
-
-  // The bar at the foot of the window while listening.
-  var ICON = {
-    play: "M8 5v14l11-7z", pause: "M7 5h3v14H7zM14 5h3v14h-3z",
-    prev: "M18 5v14L8 12zM6 5v14", next: "M6 5v14l10-7zM18 5v14", stop: "M18 6 6 18M6 6l12 12"
-  };
-  function button(name, label, onClick) {
-    var b = el("button", "listen-btn");
-    b.type = "button";
-    b.setAttribute("aria-label", label);
-    b.title = label;
-    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("viewBox", "0 0 24 24");
-    svg.setAttribute("aria-hidden", "true");
-    var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    path.setAttribute("d", ICON[name]);
-    svg.appendChild(path);
-    b.appendChild(svg);
-    b.addEventListener("click", onClick);
-    return b;
-  }
-  var bar = el("div", "listen-bar");
-  bar.hidden = true;
-  bar.setAttribute("role", "region");
-  bar.setAttribute("aria-label", t("listen_bar"));
-  var row = el("div", "listen-row");
-  var prevBtn = button("prev", t("listen_prev"), function () { speakRecord(listen.at - 1); });
-  var playBtn = button("pause", t("listen_pause"), togglePause);
-  playBtn.classList.add("listen-play");
-  var nextBtn = button("next", t("listen_next"), function () { speakRecord(listen.at + 1); });
-  var where = el("span", "listen-where");
-  var rateBtn = el("button", "listen-rate");
-  rateBtn.type = "button";
-  rateBtn.setAttribute("aria-label", t("listen_speed"));
-  rateBtn.title = t("listen_speed");
-  rateBtn.addEventListener("click", function () {
-    listen.rate = RATES.filter(function (x) { return x > listen.rate; })[0] || RATES[0];
-    keepListen();
-    if (!listen.paused) speakRecord(listen.at);
-    drawBar();
-  });
-  var voiceSel = el("select", "listen-voice");
-  voiceSel.setAttribute("aria-label", t("listen_voice"));
-  voiceSel.addEventListener("change", function () {
-    listen.voices[DATA.lang] = voiceSel.value;
-    keepListen();
-    if (!listen.paused) speakRecord(listen.at);
-  });
-  // In Parallel: read each sentence in both languages, one after the other.
-  var bothBtn = el("button", "listen-rate listen-both", t("listen_both"));
-  bothBtn.type = "button";
-  bothBtn.addEventListener("click", function () {
-    listen.both = !listen.both;
-    keepListen();
-    if (!listen.paused) speakRecord(listen.at);
-    drawBar();
-  });
-  var stopBtn = button("stop", t("listen_stop"), stopListening);
-  [prevBtn, playBtn, nextBtn, where, rateBtn, bothBtn, voiceSel, stopBtn].forEach(function (n) { row.appendChild(n); });
-  var note = el("p", "listen-note", t("listen_no_voice"));
-  note.hidden = true;
-  bar.appendChild(row);
-  bar.appendChild(note);
-  document.body.appendChild(bar);
-  // The page keeps room for the bar at its foot, however tall it grows.
-  if (window.ResizeObserver) new ResizeObserver(function () {
-    document.documentElement.style.setProperty("--listen-h", bar.offsetHeight + "px");
-  }).observe(bar);
-
-  function drawBar() {
-    var paused = listen.paused;
-    playBtn.setAttribute("aria-label", t(paused ? "listen_play" : "listen_pause"));
-    playBtn.title = playBtn.getAttribute("aria-label");
-    playBtn.querySelector("path").setAttribute("d", ICON[paused ? "play" : "pause"]);
-    rateBtn.textContent = listen.rate + "\u00d7";
-    bothBtn.hidden = !parallel();
-    bothBtn.setAttribute("aria-pressed", listen.both ? "true" : "false");
-  }
-
-  // The voice menu offers the page language's best few voices, when there
-  // is a choice.
-  function voiceMenu() {
-    var all = voicesFor(DATA.lang).slice(0, 5);
-    voiceSel.textContent = "";
-    all.forEach(function (v) {
-      var o = el("option", null, v.name.replace(/^(Microsoft|Google)\s+/, ""));
-      o.value = v.voiceURI;
-      voiceSel.appendChild(o);
-    });
-    var chosen = voiceFor(DATA.lang);
-    if (chosen) voiceSel.value = chosen.voiceURI;
-    voiceSel.hidden = all.length < 2;
   }
 
   // Projector mode: the chapter a verse at a time in large type, full
@@ -4958,39 +4798,6 @@
       box.focus();
       if (box.requestFullscreen) box.requestFullscreen().then(function () { box.dataset.full = "1"; }).catch(function () { /* stays a full-window overlay */ });
     });
-  }
-
-  var startBtn = document.getElementById("listen-start");
-  if (speech && window.SpeechSynthesisUtterance && startBtn) {
-    startBtn.hidden = false;
-    startBtn.setAttribute("aria-pressed", "false");
-    startBtn.addEventListener("click", function () {
-      if (listen.on) stopListening(); else startListening();
-    });
-    // Voices arrive after the page in some browsers.
-    if (speech.addEventListener) speech.addEventListener("voiceschanged", function () { if (listen.on) voiceMenu(); });
-    // Leaving the page stops the voice (some browsers would read on).
-    window.addEventListener("pagehide", function () { speech.cancel(); });
-    // Back to this page from the browser's cache: the voice has stopped.
-    window.addEventListener("pageshow", function (e) { if (e.persisted && listen.on) stopListening(); });
-    // Arrived from the end of the last chapter while listening: the player
-    // is open at the first sentence, paused, so one tap reads on.
-    var cameFrom = null;
-    try {
-      cameFrom = sessionStorage.getItem("owb-listen-next");
-      sessionStorage.removeItem("owb-listen-next");
-    } catch (e) { /* ignore */ }
-    if (cameFrom && cameFrom === location.pathname) {
-      listen.on = true;
-      listen.paused = true;
-      listen.at = 0;
-      bar.hidden = false;
-      document.body.classList.add("listening");
-      startBtn.setAttribute("aria-pressed", "true");
-      voiceMenu();
-      drawBar();
-      playBtn.focus({ preventScroll: true });
-    }
   }
 
   // Marks and settings from the reader's other devices (site.js, after a

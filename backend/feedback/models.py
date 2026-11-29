@@ -9,6 +9,15 @@ class ReaderMessage(models.Model):
     class Kind(models.TextChoices):
         SUGGESTION = "suggestion", "Suggestion"
         QUESTION = "question", "Question"
+        # A reader who reads the original checks one sentence against it
+        # (web/reader.js "Check this sentence"): three answers and a note.
+        # It is a message for editors, never an approval: only a named
+        # reviewer's ReviewEvent approves.
+        CHECK = "check", "Sentence check"
+        # An offer to review a book in one layer (the site's /review/
+        # board): verse is the book's first verse and language the layer
+        # (grc, hbo or a reading language). An editor assigns it.
+        OFFER = "offer", "Offer to review"
 
     class Status(models.TextChoices):
         NEW = "new", "New"

@@ -38,7 +38,7 @@ from staff.permissions import AREAS
 from staff.verses import covers
 from texts.models import Edition, Verse, Word
 from translation import counts
-from translation.models import ContentFile, Decision, ImportRun, Rendering, Sentence
+from translation.models import ContentFile, Decision, ImportRun, Rendering, ReviewEvent, Sentence
 
 SITE = "https://openwordbible.org"
 User = get_user_model()
@@ -413,6 +413,36 @@ class MessagesTest(AdminTestCase):
             self.assertEqual(self.send(**bad).status_code, 400, bad)
         mine = self.reader.get("/api/messages").json()
         self.assertEqual([m["verse"] for m in mine], ["JHN.1.1"])
+
+    def test_a_reader_sends_a_sentence_check(self):
+        # A check is a message for editors, never an approval.
+        text = "Literal follows the original: yes\nMeaning decisions right: not sure"
+        self.assertEqual(self.send(kind="check", text=text).status_code, 201)
+        m = ReaderMessage.objects.get(user=self.reader_user)
+        self.assertEqual((m.kind, m.text), ("check", text))
+        self.assertFalse(ReviewEvent.objects.exists())
+
+    def test_a_reader_offers_to_review_a_book(self):
+        # The review board's offer: the layer goes in language, the book's first verse in verse.
+        self.assertEqual(self.send(kind="offer", lang="grc", text="Offer to review John").status_code, 201)
+        self.assertEqual(self.send(kind="offer", lang="xx", text="Offer").status_code, 400)
+        m = ReaderMessage.objects.get(user=self.reader_user)
+        self.assertEqual((m.kind, m.language, m.verse), ("offer", "grc", "JHN.1.1"))
+
+    def test_the_review_board_counts_books_and_names_no_one(self):
+        from staff.models import ReviewAssignment
+        for rid in ("JHN.3.1.s1", "JHN.3.2.s1"):
+            sentence(rid, ("en", "fr"))
+        cache.clear()
+        board = APIClient().get("/api/review-board").json()["layers"]
+        self.assertEqual(board["fr"]["JHN"], {"sentences": 2, "approved": 0, "taken": False})
+        self.assertEqual(board["grc"]["JHN"]["sentences"], 2)
+        ReviewAssignment.objects.create(layer="fr", book="JHN", assignee=self.reader_user)
+        cache.clear()
+        board = APIClient().get("/api/review-board").json()
+        self.assertTrue(board["layers"]["fr"]["JHN"]["taken"])
+        self.assertNotIn("reader@example.org", json.dumps(board))
+        cache.clear()
 
     def test_rate_limit(self):
         for _ in range(10):

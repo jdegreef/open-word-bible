@@ -79,6 +79,8 @@ class LicensingTest(unittest.TestCase):
             if "verses" not in data:   # not a word extract (e.g. key_terms.json)
                 continue
             for words in data["verses"].values():
+                if not isinstance(words, list):   # a verse's text, not its words (familiar_wordings.json)
+                    continue
                 for word in words:
                     leaked = values.get(word["id"], set()) & {str(v) for v in word.values()}
                     self.assertFalse(leaked, (path, word["id"], leaked))

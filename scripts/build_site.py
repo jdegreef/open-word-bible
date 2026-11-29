@@ -210,7 +210,6 @@ ICONS = {
     "check": '<path d="M20 6 9 17l-5-5"/>',
     "calendar": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
     "bookmark": '<path d="M6 3h12v18l-6-4-6 4z"/>',
-    "listen": '<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>',
     "download": '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>',
     "user": '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
     "search": '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
@@ -1003,6 +1002,7 @@ def footer_links(lang):
                *feeds,
                (url(lang, "/about/#credits"), t(lang, "nav.credits"), None),
                (url(lang, "/#help"), t(lang, "nav.help"), None),
+               (REVIEW_PATH, t(lang, "footer.adopt"), None if lang == "en" else "en"),
                (GITHUB_URL, t(lang, "nav.source"), None)]
     tail = [(url(lang, "/about/privacy/"), t(lang, "nav.privacy"), None),
             (url(lang, "/about/terms-of-use/"), t(lang, "nav.terms_of_use"), None)]
@@ -2579,6 +2579,32 @@ def chapter_has(book, chapter, lang):
     return lang in chapter_languages(load_chapter(book, chapter)[0])
 
 
+FAMILIAR = ROOT / "data" / "familiar_wordings.json"
+
+
+@functools.lru_cache(maxsize=None)
+def familiar_wordings():
+    """{verse id: [phrase, record id, decision id]}: each famous older
+    wording (data/familiar_wordings.json) that no English level of its
+    verse uses and a decision on the verse names, a meaning decision
+    first, then an English one."""
+    out = {}
+    for vid, phrase in json.loads(FAMILIAR.read_text(encoding="utf-8"))["verses"].items():
+        ref = refs.parse(vid)
+        if (ref.book, ref.chapter) not in chapter_set():
+            continue
+        rs = [r for r in chapter_records(ref.book, ref.chapter) if vid in r["refs"]]
+        low = phrase.lower()
+        if any(low in plain(text).lower() for r in rs for text in r["renderings"].get("en", {}).values()):
+            continue
+        named = [(r, d) for r in rs for d in r["decisions"] if d.get("language") in (None, "en") and low in
+                 " ".join([d["choice"], d.get("reason", ""), *d.get("alternatives", [])]).lower()]
+        named.sort(key=lambda rd: rd[1]["layer"] != "meaning")
+        if named:
+            out[vid] = [phrase, named[0][0]["id"], named[0][1]["id"]]
+    return out
+
+
 def chapter_page(book, chapter, lang="en"):
     records, words = load_chapter(book, chapter)
     title = chapter_name(records, book, chapter, lang)
@@ -2604,6 +2630,10 @@ def chapter_page(book, chapter, lang="en"):
             # The article a note's words link to (data/article_links.json).
             "noteArticles": note_articles(records, words, lang),
             "headings": {r["id"]: headings()[r["id"]] for r in records if r["id"] in headings()},
+            # Famous older English wordings the text does not use, with the
+            # decision that says why (English pages only).
+            "familiar": {v: f for v, f in familiar_wordings().items()
+                         if lang == "en" and refs.parse(v).book == book and refs.parse(v).chapter == chapter},
             # Who speaks, where the voice changes (data/speakers/, a pilot: Job, Jeremiah).
             "speakers": speakers.labels(book, [r["id"] for r in records], lang),
             # Where previews of other verses come from (verse_files), and the
@@ -3896,10 +3926,10 @@ def chapter_strip(book, chapter, lang="en"):
             f'{icon(ICONS["search"], 15)}{t(lang, "reader.goto")}</button>'
             f'<a class="chap-goto chap-edition" href="{url(lang, edition_url(book))}">'
             f'{icon(ICONS["book"], 15)}{catalog(lang)["edition"]["read"]}</a>'
+            f'<button type="button" class="chap-goto chap-levels" id="levels-open" hidden>'
+            f'{icon(ICONS["sliders"], 15)}{catalog(lang)["reader.ui"]["levels_table"]}</button>'
             f'<button type="button" class="chap-goto chap-project" id="project-start" hidden>'
             f'{icon(ICONS["sliders"], 15)}{catalog(lang)["reader.ui"]["project"]}</button>'
-            f'<button type="button" class="chap-goto chap-listen" id="listen-start" hidden>'
-            f'{icon(ICONS["listen"], 15)}{t(lang, "reader.listen")}</button>'
             f'<span class="chap-progress">{progress}</span></nav>')
 
 
@@ -4130,6 +4160,31 @@ def entity_page(path, e):
         where = (f'<dt>{ui["where"]}</dt><dd>{abs(lat):.3f}\u00b0{"N" if lat >= 0 else "S"}, '
                  f'{abs(lon):.3f}\u00b0{"E" if lon >= 0 else "W"} ({sure})</dd>')
     n = len(e["verses"])
+    mentions = f"""<h2>{ui["mentions_one"] if n == 1 else ui["mentions"].format(n=n)}</h2>
+{entity_mentions(e["verses"], lang)}"""
+    entry = entries().get(path)
+    if entry:
+        # A full entry: the answer first, then the facts, passages and body
+        # (entry_body); the original words and every chapter still close it.
+        words = entry[lang]
+        body = f"""
+<article class="ent-entry">
+<header class="page-head ent-head">
+<p class="eyebrow"><a href="{ENTITY_SECTIONS[section]}">{t(lang, f"entities.{section}_title")}</a> · {kind}</p>
+<h1>{html.escape(e["name"])}</h1>
+<p class="dek ent-answer">{entry_text(words["answer"], lang)}</p>
+{entry_status_html(entry, lang)}
+</header>
+{entry_body(path, e, entry, lang)}
+<section class="ent-section"><h2>{ui["original"]}</h2><dl class="ent-facts"><dt>{ui["lemmas"]}</dt><dd>{original}</dd>{where}</dl></section>
+<section class="ent-section">{mentions}</section>
+</article>
+{entry_ld(path, e, entry, lang)}
+{breadcrumb_ld(lang, [(SITE_NAME, "/"), (t(lang, f"entities.{section}_title"), ENTITY_SECTIONS[section]), (e["name"], path)])}
+"""
+        return page(lang, words.get("seo_title") or e["name"], body, path=path, current="/read/",
+                    description=shorten(entry_plain(words["answer"], lang), 320), translated=("en",),
+                    og=[("og:type", "article")])
     body = f"""
 <header class="page-head ent-head">
 <p class="eyebrow"><a href="{ENTITY_SECTIONS[section]}">{t(lang, f"entities.{section}_title")}</a> · {kind}</p>
@@ -4137,8 +4192,8 @@ def entity_page(path, e):
 <p class="dek">{html.escape(e["note"])}</p>
 </header>
 <dl class="ent-facts"><dt>{ui["original"]}</dt><dd>{original}</dd>{where}</dl>
-<h2>{ui["mentions_one"] if n == 1 else ui["mentions"].format(n=n)}</h2>
-{entity_mentions(e["verses"], lang)}
+{mentions}
+{entry_relations_html(path, lang)}
 <p class="fine">{t(lang, "entities.draft")}</p>
 {entity_ld(e, path)}
 """
@@ -4152,6 +4207,10 @@ def entity_index_page(section):
     lang = "en"
     items = sorted(((p, e) for p, e in entities()[0].items() if p.startswith(ENTITY_SECTIONS[section])),
                    key=lambda pe: (slugify(pe[1]["name"]), pe[0]))
+    if section == "names":
+        # The names shared by many people (entries(): Mary, James) list them.
+        items += [(p, {"name": d["en"]["title"], "note": "", "same_name": False}) for p, d in disambiguations().items()]
+        items.sort(key=lambda pe: (slugify(pe[1]["name"]), pe[0]))
     letters = {}
     for p, e in items:
         hint = f' <span class="ent-hint">{html.escape(shorten(e["note"], 70))}</span>' if e["same_name"] else ""
@@ -4168,6 +4227,287 @@ def entity_index_page(section):
 """
     return page(lang, t(lang, f"entities.{section}_title"), body, path=ENTITY_SECTIONS[section], current="/read/",
                 description=shorten(t(lang, f"entities.{section}_dek")), translated=("en",))
+
+
+# Full entries (data/entries/*.json): the people, places, peoples and
+# subjects most searched for get more than a card's note on their page: an
+# answer of 40 to 60 words first (which search snippets and AI answers lift,
+# and the page's description), facts with the verse behind each, key
+# passages printed from the translation, a body of short sections under
+# question-shaped headings, the story in order of reading, connected
+# entries, questions and answers (FAQPage) and the sources. A
+# disambiguation entry (Mary, James) is a page of its own listing the people
+# of that name. Words are per language ("en"); references, relations and
+# links are entered once. Every entry is an AI draft until a named reviewer
+# approves it (docs/entries.md).
+ENTRIES_DIR = ROOT / "data" / "entries"
+# Each relation type and the type its target sees (born in: birthplace of).
+# A relation is stored once, on one side; the other page shows its inverse.
+RELATION_INVERSE = {
+    "parent": "child", "child": "parent", "spouse": "spouse", "sibling": "sibling",
+    "relative": "relative", "mentor": "student", "student": "mentor", "companion": "companion",
+    "opponent": "opponent", "same_person": "same_person", "born_in": "birthplace_of",
+    "birthplace_of": "born_in", "lived_in": "home_of", "home_of": "lived_in",
+    "died_in": "death_place_of", "death_place_of": "died_in", "visited": "visited_by",
+    "visited_by": "visited", "ruled": "ruled_by", "ruled_by": "ruled", "located_in": "contains",
+    "contains": "located_in", "part_of": "includes", "includes": "part_of", "member_of": "members",
+    "members": "member_of", "see_also": "see_also"}
+ENTRY_MARKUP = re.compile(r"\{(quote|ref|link):([^}|]+)(?:\|([^}]*))?\}")
+
+
+@functools.lru_cache(maxsize=None)
+def entries():
+    """{path: entry} from data/entries/, each file one entry."""
+    out = {}
+    if ENTRIES_DIR.is_dir():
+        for path in sorted(ENTRIES_DIR.glob("*.json")):
+            e = json.loads(path.read_text(encoding="utf-8"))
+            out[e["path"]] = {**e, "file": path.name}
+    return out
+
+
+def disambiguations():
+    return {p: e for p, e in entries().items() if e["kind"] == "disambiguation"}
+
+
+def entry_sources(path):
+    """The file a page's full entry is in, for its lastmod, if it has one."""
+    entry = entries().get(path)
+    return (f"data/entries/{entry['file']}",) if entry else ()
+
+
+def entry_ref_vids(ref):
+    """The verse ids of an entry's reference: "ACT.9.15", "ACT.9.1-19", or a
+    whole chapter, "ACT.9" (its first verse only)."""
+    parts = ref.split(".")
+    if len(parts) == 2:
+        return [f"{parts[0]}.{parts[1]}.1"]
+    book, chapter, verses = parts
+    first, _, last = verses.partition("-")
+    return [f"{book}.{chapter}.{v}" for v in range(int(first), int(last or first) + 1)]
+
+
+def entry_ref_name(ref, lang="en"):
+    parts = ref.split(".")
+    if len(parts) == 2:
+        return f"{chapter_book(parts[0], lang)} {parts[1]}"
+    vids = entry_ref_vids(ref)
+    name = verse_ref_name(vids[0], lang)
+    return f"{name}–{refs.parse(vids[-1]).verse}" if len(vids) > 1 else name
+
+
+def entry_ref_href(ref, lang="en"):
+    first = refs.parse(entry_ref_vids(ref)[0])
+    return f"{url(lang, chapter_url(first.book, first.chapter))}#v{first.verse}"
+
+
+def entry_ref_link(ref, lang="en", label=None):
+    return f'<a href="{entry_ref_href(ref, lang)}">{html.escape(label or entry_ref_name(ref, lang))}</a>'
+
+
+def entry_quote(ref, lang="en"):
+    """A reference's Balanced text, as the translation has it."""
+    return " ".join(x for v in entry_ref_vids(ref) if (x := verse_levels(v, lang).get("B")))
+
+
+def entry_target_name(path):
+    """What a link to another page is called: an entity's or entry's name."""
+    e = entities()[0].get(path)
+    if e:
+        return e["name"]
+    d = disambiguations().get(path)
+    return d["en"]["title"] if d else path
+
+
+def entry_text(text, lang="en"):
+    """An entry's paragraph as HTML: text escaped, {quote:REF} the verse
+    quoted from the translation with its reference linked, {ref:REF} and
+    {ref:REF|label} a link to the chapter, {link:/path/|label} a link to
+    another page of the site."""
+    out, at = [], 0
+    for m in ENTRY_MARKUP.finditer(text):
+        out.append(html.escape(text[at:m.start()], quote=False))
+        kind, target, label = m.groups()
+        if kind == "quote":
+            out.append(f"“{html.escape(entry_quote(target, lang), quote=False)}” "
+                       f"({entry_ref_link(target, lang)})")
+        elif kind == "ref":
+            out.append(entry_ref_link(target, lang, label))
+        else:
+            out.append(f'<a href="{url(lang, target)}">{html.escape(label or entry_target_name(target))}</a>')
+        at = m.end()
+    out.append(html.escape(text[at:], quote=False))
+    return "".join(out)
+
+
+def entry_plain(text, lang="en"):
+    """An entry's text without its markup, for schema.org data: a quote
+    becomes the verse and its reference, a link its label."""
+    def sub(m):
+        kind, target, label = m.groups()
+        if kind == "quote":
+            return f"“{entry_quote(target, lang)}” ({entry_ref_name(target, lang)})"
+        if kind == "ref":
+            return label or entry_ref_name(target, lang)
+        return label or entry_target_name(target)
+    return ENTRY_MARKUP.sub(sub, text)
+
+
+@functools.lru_cache(maxsize=None)
+def entry_relations():
+    """{path: [(relation type as seen from path, other path, refs)]}: each
+    relation an entry states, and its inverse on the page it points to."""
+    out = {}
+    for path, e in entries().items():
+        for r in e.get("relations", []):
+            out.setdefault(path, []).append((r["type"], r["to"], tuple(r.get("refs", ()))))
+            out.setdefault(r["to"], []).append((RELATION_INVERSE[r["type"]], path, tuple(r.get("refs", ()))))
+    return out
+
+
+def entry_relations_html(path, lang="en"):
+    """Connected entries, grouped by relation, each with the verse behind it."""
+    rels = entry_relations().get(path)
+    if not rels:
+        return ""
+    ui = catalog(lang)["entities.ui"]
+    groups = {}
+    for kind, other, rrefs in rels:
+        cite = f' <span class="ent-cite">({", ".join(entry_ref_link(r, lang) for r in rrefs)})</span>' if rrefs else ""
+        groups.setdefault(kind, []).append(f'<a href="{url(lang, other)}">{html.escape(entry_target_name(other))}</a>{cite}')
+    order = list(RELATION_INVERSE)
+    rows = "".join(f'<dt>{ui["relations"][k]}</dt><dd>{"; ".join(v)}</dd>'
+                   for k, v in sorted(groups.items(), key=lambda kv: order.index(kv[0])))
+    return f'<section class="ent-section"><h2>{ui["connected"]}</h2><dl class="ent-facts ent-rel">{rows}</dl></section>'
+
+
+def entry_ld(path, e, entry, lang="en"):
+    """schema.org data for a full entry: the entity with its other names,
+    sameAs links and relations, the page with its date and author, and its
+    questions and answers."""
+    words = entry[lang]
+    kind = entry.get("schema_type") or {"person": "Person", "place": "Place", "concept": "DefinedTerm"}.get(e["kind"], "Thing")
+    data = {"@context": "https://schema.org", "@type": kind, "name": e["name"],
+            "description": entry_plain(words["answer"], lang), "url": SITE_URL + url(lang, path),
+            "alternateName": list(dict.fromkeys(words.get("aliases", []) + [lemma for _, lemma in e["lemmas"]]))}
+    if entry.get("same_as"):
+        data["sameAs"] = entry["same_as"]
+    if kind == "DefinedTerm":
+        data["inDefinedTermSet"] = {"@type": "DefinedTermSet", "name": t(lang, "entities.glossary_title"),
+                                    "url": SITE_URL + "/glossary/"}
+    if kind == "Place" and e["where"]:
+        lon, lat = e["where"]["at"]
+        data["geo"] = {"@type": "GeoCoordinates", "latitude": lat, "longitude": lon}
+    props = {"Person": {"parent": "parent", "child": "children", "spouse": "spouse", "sibling": "sibling",
+                        "relative": "relatedTo", "mentor": "knows", "student": "knows", "companion": "knows",
+                        "born_in": "birthPlace", "died_in": "deathPlace", "lived_in": "homeLocation"},
+             "Place": {"located_in": "containedInPlace", "part_of": "containedInPlace", "contains": "containsPlace",
+                       "includes": "containsPlace"}}.get(kind, {})
+    for rkind, other, _ in entry_relations().get(path, []):
+        if rkind in props:
+            data.setdefault(props[rkind], []).append({"@type": "Place" if rkind in ("born_in", "died_in", "lived_in")
+                                                      or kind == "Place" else "Person",
+                                                      "name": entry_target_name(other), "url": SITE_URL + url(lang, other)})
+    page_data = {"@context": "https://schema.org", "@type": "WebPage", "url": SITE_URL + url(lang, path),
+                 "name": words.get("title") or e["name"], "inLanguage": lang, "dateModified": entry["updated"],
+                 "author": ORGANIZATION, "publisher": ORGANIZATION, "about": {"@id": SITE_URL + url(lang, path) + "#entity"},
+                 "creativeWorkStatus": "AI draft" if entry["status"] == "ai_draft" else "Reviewed"}
+    data["@id"] = SITE_URL + url(lang, path) + "#entity"
+    out = ld_script(data) + ld_script(page_data)
+    if words.get("faq"):
+        out += ld_script({"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": lang, "mainEntity": [
+            {"@type": "Question", "name": qa["q"], "acceptedAnswer": {"@type": "Answer", "text": entry_plain(qa["a"], lang)}}
+            for qa in words["faq"]]})
+    return out
+
+
+def entry_status_html(entry, lang="en"):
+    ui = catalog(lang)["entities.ui"]
+    status = ui["status_draft"] if entry["status"] == "ai_draft" else ui["status_reviewed"].format(
+        reviewer=html.escape(entry.get("reviewer", "")))
+    return (f'<p class="ent-status">{status} · '
+            f'<time datetime="{entry["updated"]}">{ui["updated"].format(date=_date(entry["updated"], lang))}</time></p>')
+
+
+def entry_body(path, e, entry, lang="en"):
+    """The parts of a full entry after its answer, as HTML."""
+    esc = html.escape
+    ui = catalog(lang)["entities.ui"]
+    words = entry[lang]
+    parts = []
+    facts = "".join(f'<dt>{esc(f["label"])}</dt><dd>{entry_text(f["text"], lang)}'
+                    + (f' <span class="ent-cite">({", ".join(entry_ref_link(r, lang) for r in f["refs"])})</span>'
+                       if f.get("refs") else "") + "</dd>" for f in words.get("facts", []))
+    parts.append(f'<section class="ent-box" aria-labelledby="ent-facts-h"><h2 id="ent-facts-h" class="label">{ui["facts"]}</h2>'
+                 f'<dl class="ent-facts">{facts}</dl></section>')
+    passages = "".join(f'<li><p class="ent-passage">{esc(entry_quote(r, lang), quote=False)}</p>'
+                       f'<p class="fine">{entry_ref_link(r, lang)}</p></li>' for r in entry.get("key_passages", []))
+    if passages:
+        parts.append(f'<section class="ent-section"><h2>{ui["key_passages"]}</h2><ul class="ent-passages">{passages}</ul></section>')
+    for s in words.get("sections", []):
+        paras = "".join(f"<p>{entry_text(p, lang)}</p>" for p in s["text"])
+        parts.append(f'<section class="ent-section ent-prose"><h2>{esc(s["heading"])}</h2>{paras}</section>')
+    story = "".join(f'<li>{entry_ref_link(s["ref"], lang)} <span>{esc(s["label"])}</span></li>'
+                    for s in words.get("story", []))
+    if story:
+        trips = "".join(f'<li><a href="{journeys_url(lang, j["id"])}">{esc(j["name"].get(lang, j["name"]["en"]))}</a></li>'
+                        for jid in entry.get("journeys", []) for j in journeys() if j["id"] == jid)
+        trips = f'<p class="fine">{ui["on_the_map"]}</p><ul class="ent-journeys">{trips}</ul>' if trips else ""
+        parts.append(f'<section class="ent-section"><h2>{ui["story"]}</h2><ol class="ent-story">{story}</ol>{trips}</section>')
+    parts.append(entry_relations_html(path, lang))
+    if words.get("faq"):
+        qas = "".join(f'<div class="ent-qa"><h3>{esc(qa["q"])}</h3><p>{entry_text(qa["a"], lang)}</p></div>'
+                      for qa in words["faq"])
+        parts.append(f'<section class="ent-section"><h2>{ui["faq"]}</h2>{qas}</section>')
+    if entry.get("ochorus"):
+        links = "".join(f'<li><a href="{esc(o["url"])}">{esc(o["title"])}</a></li>' for o in entry["ochorus"])
+        parts.append(f'<section class="ent-section"><h2>{ui["ochorus"]}</h2><ul>{links}</ul></section>')
+    if words.get("sources"):
+        items = "".join("<li>" + (f'<a href="{esc(s["url"])}">{esc(s["title"])}</a>' if s.get("url") else esc(s["title"]))
+                        + "</li>" for s in words["sources"])
+        parts.append(f'<section class="ent-section ent-sources"><h2>{ui["sources"]}</h2><ul>{items}</ul></section>')
+    return "\n".join(p for p in parts if p)
+
+
+def disambiguation_page(path, entry, lang="en"):
+    """/names/mary/: the people of a name, one line each."""
+    esc = html.escape
+    ui = catalog(lang)["entities.ui"]
+    words = entry[lang]
+    items = "".join("<li>" + (f'<a href="{url(lang, it["to"])}">{esc(it["name"])}</a>' if it.get("to")
+                              else f'<b>{esc(it["name"])}</b>')
+                    + f' <span>{entry_text(it["line"], lang)}</span></li>' for it in words["items"])
+    prose = "".join(f'<section class="ent-section ent-prose"><h2>{esc(s["heading"])}</h2>'
+                    + "".join(f"<p>{entry_text(p, lang)}</p>" for p in s["text"]) + "</section>"
+                    for s in words.get("sections", []))
+    qas = "".join(f'<div class="ent-qa"><h3>{esc(qa["q"])}</h3><p>{entry_text(qa["a"], lang)}</p></div>'
+                  for qa in words.get("faq", []))
+    faq = f'<section class="ent-section"><h2>{ui["faq"]}</h2>{qas}</section>' if qas else ""
+    ld = ld_script({"@context": "https://schema.org", "@type": "ItemList", "name": words.get("seo_title") or words["title"],
+                    "itemListElement": [{"@type": "ListItem", "position": i, "url": SITE_URL + url(lang, it["to"]),
+                                         "name": it["name"]}
+                                        for i, it in enumerate((x for x in words["items"] if x.get("to")), 1)]})
+    if words.get("faq"):
+        ld += ld_script({"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": lang, "mainEntity": [
+            {"@type": "Question", "name": qa["q"], "acceptedAnswer": {"@type": "Answer", "text": entry_plain(qa["a"], lang)}}
+            for qa in words["faq"]]})
+    body = f"""
+<article class="ent-entry">
+<header class="page-head ent-head">
+<p class="eyebrow"><a href="{ENTITY_SECTIONS["names"]}">{t(lang, "entities.names_title")}</a> · {ui["disambiguation"]}</p>
+<h1>{esc(words["title"])}</h1>
+<p class="dek ent-answer">{entry_text(words["answer"], lang)}</p>
+{entry_status_html(entry, lang)}
+</header>
+<ul class="ent-people">{items}</ul>
+{prose}
+{faq}
+</article>
+{ld}
+{breadcrumb_ld(lang, [(SITE_NAME, "/"), (t(lang, "entities.names_title"), "/names/"), (words["title"], path)])}
+"""
+    return page(lang, words.get("seo_title") or words["title"], body, path=path, current="/read/",
+                description=shorten(entry_plain(words["answer"], lang), 320), translated=("en",))
 
 
 @functools.lru_cache(maxsize=None)
@@ -7065,6 +7405,68 @@ def legal_page(lang, key, path):
     return page(lang, c["title"], body, path=path, current="/about/", description=c["description"])
 
 
+# The review board (/review/, English): which books still need a named
+# reviewer in each layer, the meaning (checked against the Greek or Hebrew)
+# and each language's wording, so a reader who can review offers to adopt
+# one. The books and chapters come from content/; site.js fills in from
+# /api/review-board (backend/feedback/board.py) how much is approved and
+# whether a reviewer is on it, and sends an offer as a reader message of
+# kind "offer" for an editor to assign. It never names a reviewer.
+REVIEW_PATH = "/review/"
+REVIEW_LAYERS = (("grc", "Greek meaning", "Checked against the Greek New Testament by someone who reads it."),
+                 ("hbo", "Hebrew meaning", "Checked against the Hebrew and Aramaic Old Testament by someone who reads it."))
+
+
+def review_layers():
+    """(layer, name, note, [(book, chapters)]) for every review layer with
+    drafted books: the two meaning layers, then each reading language."""
+    out = []
+    for code, name, note in REVIEW_LAYERS:
+        found = [(b, len(ps)) for b, ps in books() if source_language(b) == code]
+        if found:
+            out.append((code, name, note, found))
+    for code in LANGUAGES:
+        found = [(b, len(ps)) for b, ps in books(code)]
+        if found:
+            name = owb_languages.READING[code]["name"]
+            native = owb_languages.native(code)
+            out.append((code, f"{name} wording" + (f" ({native})" if native != name else ""),
+                        f"Read by a native speaker of {name}, for whether it is natural, clear and faithful.", found))
+    return out
+
+
+def review_page(lang="en"):
+    layers = review_layers()
+    options = "".join(f'<option value="{code}">{html.escape(name)}</option>' for code, name, _, _ in layers)
+    sections = []
+    for i, (code, name, note, found) in enumerate(layers):
+        items = "".join(f'<li data-b="{b}"><span class="rb-name">{html.escape(BOOK_NAMES[b]["en"])}</span>'
+                        f' <span class="rb-ch">{n} ch.</span><span class="rb-state"></span></li>' for b, n in found)
+        sections.append(f'<section class="rb-layer" data-layer="{code}"{"" if i == 0 else " hidden"}>'
+                        f'<h2>{html.escape(name)}</h2><p class="fine">{html.escape(note)}</p><ul class="rb-books">{items}</ul></section>')
+    body = f"""
+<div class="prose review-board" id="review-board">
+<h1>Adopt a book</h1>
+<p class="dek">Every sentence of Open Word Bible is drafted with AI and stays marked as a draft until a named person reviews it. Pick a book you could review and offer to take it on. An editor will write to you about how review works.</p>
+<p>There are two kinds of review. A <strong>meaning</strong> reviewer reads Greek or Hebrew and checks what each sentence says against the original, with the reasons given for it. A <strong>wording</strong> reviewer is a native speaker of one of the reading languages and checks that the sentence is natural, clear and says that meaning.</p>
+<p>Offering doesn't commit you to anything, and your name is never shown on the site unless you agree to it.</p>
+<p class="rb-pick"><label for="rb-layer">Review layer</label> <select id="rb-layer">{options}</select></p>
+{"".join(sections)}
+<div class="rb-offer" hidden>
+<h2 class="rb-offer-title"></h2>
+<label for="rb-note">Anything an editor should know (optional): how you read the original or the language, and how much time you have.</label>
+<textarea id="rb-note" rows="4" maxlength="1500"></textarea>
+<p class="rb-actions"><button type="button" class="copy-link rb-send">Send my offer</button> <button type="button" class="copy-link rb-cancel">Cancel</button></p>
+<p class="rb-status" role="status"></p>
+</div>
+<p class="fine">Readers can also check a single sentence from the reader: open a verse, then <em>Send a note</em> and <em>Sentence check</em>.</p>
+</div>
+"""
+    return page(lang, "Adopt a book", body, path=REVIEW_PATH, current="/about/",
+                description="Help review Open Word Bible: pick a book that still needs a Greek or Hebrew reviewer or a native speaker, and offer to adopt it.",
+                translated=("en",))
+
+
 # The key-terms glossary: /terms/ lists every key term (data/key_terms.json)
 # and /terms/<slug>/ shows one with every place it is used in the drafted
 # text, so a reader can check that the translation keeps its word.
@@ -9187,7 +9589,7 @@ def release_language_caches():
 def build(out):
     for cached in (_chapters, chapter_has, load_memory_plans, load_intro, book_languages, status_counts, _book_records, reader_verse_starts, _chapter_words, _reader_book_words, chapter_verses, versification_chapter_verses, book_reader_verses, _all_records, nav_menus, footer_links, passages, asset, served_web_file, translated_verses, catalog, book_refs, name_cards, term_uses,
                    search_documents, word_uses, series_numbers, chapter_articles, load_plans, plans_json, plans_json_url,
-                   downloads, download_listing, chapter_shared, reader_shared, article_link, places, places_more, journeys, basemap_file,
+                   downloads, download_listing, chapter_shared, reader_shared, article_link, places, places_more, journeys, basemap_file, entries, entry_relations,
                    book_notes, article_links, card_translation, owb_notes.load_notes, owb_notes.load_cards,
                    owb_notes.book_records, owb_notes.book_decisions, owb_notes.english_cards, word_entries, word_slugs):
         cached.cache_clear()
@@ -9232,6 +9634,8 @@ def build(out):
         add("/download/", download_page(lang))
         add("/about/privacy/", legal_page(lang, "privacy", "/about/privacy/"))
         add("/about/terms-of-use/", legal_page(lang, "terms_of_use", "/about/terms-of-use/"))
+        if lang == "en":
+            add(REVIEW_PATH, review_page(lang))
         add("/search/", search_page(lang), index=False)
         add("/compare/", compare_page(lang))
         add("/word/", word_page(lang))
@@ -9255,7 +9659,9 @@ def build(out):
             for section in ENTITY_SECTIONS:
                 add(ENTITY_SECTIONS[section], entity_index_page(section))
             for path, e in entities()[0].items():
-                add(path, entity_page(path, e), sources=())
+                add(path, entity_page(path, e), sources=entry_sources(path))
+            for path, entry in disambiguations().items():
+                add(path, disambiguation_page(path, entry), sources=entry_sources(path))
         for audience in AUDIENCES:
             add(audience_url(audience), audience_page(audience, lang))
         plans = available_plans(lang)

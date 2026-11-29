@@ -331,8 +331,8 @@ inside a rendering with `\q `, the way `\v N ` marks a verse:
 - **Where it shows.** The reading, study, parallel and interlinear views set
   the lines with a hanging indent (a verse's later lines one step in, a wrap
   two steps in). Everywhere text is shown on one line (the reasoning panel,
-  search, share cards, article quotes, copied quotations, verse images,
-  listening), a line break reads as a space.
+  search, share cards, article quotes, copied quotations, verse images),
+  a line break reads as a space.
 
 ### Marking up a chapter
 
