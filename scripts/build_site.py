@@ -110,6 +110,26 @@ BUILD_COMMIT = _build_commit()
 SITE_VERIFICATION = tuple((name, os.environ.get(key, "").strip()) for name, key in (
     ("google-site-verification", "OWB_GOOGLE_SITE_VERIFICATION"),
     ("msvalidate.01", "OWB_BING_SITE_VERIFICATION")))
+# Cloudflare Web Analytics (chosen 2026-11-29): its beacon counts page views
+# and measures how fast pages load (Core Web Vitals), with no cookies and
+# nothing kept in the browser. OWB_CF_ANALYTICS_TOKEN is the site token
+# from Cloudflare (Analytics & Logs > Web Analytics > Add a site); unset, no
+# beacon is written. render.yaml's Content-Security-Policy allows its script
+# and where it reports; the privacy page says what Cloudflare sees.
+CF_ANALYTICS_TOKEN = os.environ.get("OWB_CF_ANALYTICS_TOKEN", "").strip()
+if CF_ANALYTICS_TOKEN and not re.fullmatch(r"[0-9a-f]{32}", CF_ANALYTICS_TOKEN):
+    raise SystemExit("OWB_CF_ANALYTICS_TOKEN should be the 32 hex digits Cloudflare gives")
+CF_BEACON_SRC = "https://static.cloudflareinsights.com/beacon.min.js"
+
+
+def analytics_tag():
+    """The Cloudflare Web Analytics beacon, or nothing when no token is set."""
+    if not CF_ANALYTICS_TOKEN:
+        return ""
+    beacon = json.dumps({"token": CF_ANALYTICS_TOKEN}, separators=(",", ":"))
+    return f"\n<script defer src=\"{CF_BEACON_SRC}\" data-cf-beacon='{beacon}'></script>"
+
+
 # The Django API (backend/), for accounts and search. OWB_API_URL points a
 # local build at a local API.
 API_URL = os.environ.get("OWB_API_URL", "https://api.openwordbible.org").rstrip("/")
@@ -692,7 +712,7 @@ def page(lang, title, body, path=None, current="", description="", card="site", 
 <link rel="stylesheet" href="{asset("style.css")}">
 <script src="{nav_script(lang)[1]}" defer></script>
 <script src="{asset("site.js")}" defer></script>
-<script src="{asset("search.js")}" defer></script>
+<script src="{asset("search.js")}" defer></script>{analytics_tag()}
 </head>
 <body>
 <a class="skip" href="#main">{t(lang, "skip")}</a>
