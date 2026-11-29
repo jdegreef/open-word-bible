@@ -5002,6 +5002,161 @@
     if (current) { drawPanel(); panelEl.scrollTop = top; }
   });
 
+  // ---- Finding the way ----
+  // A first visit's tip: the reasoning is behind a tap on a verse, which
+  // the page otherwise only says in the side panel (hidden on phones). It
+  // shows once, over the text, and goes when the reader taps a verse or
+  // closes it; it is never shown again in this browser.
+  var TIP = "owb.tip";
+  (function firstTip() {
+    var seen = null;
+    try { seen = localStorage.getItem(TIP); } catch (e) { return; }
+    var text = document.getElementById("text");
+    if (seen || !text || plain() || current || document.prerendering) return;
+    var first = text.querySelector(".verse[data-v]");
+    if (!first) return;
+    var tip = el("div", "verse-tip");
+    tip.setAttribute("role", "note");
+    tip.appendChild(el("p", null, t("tip_verse")));
+    var ok = el("button", "verse-tip-ok", t("tip_close"));
+    ok.type = "button";
+    tip.appendChild(ok);
+    function done() {
+      if (!tip.parentNode) return;
+      tip.parentNode.removeChild(tip);
+      try { localStorage.setItem(TIP, "1"); } catch (e) { /* shown again next time */ }
+    }
+    ok.addEventListener("click", function (e) { e.stopPropagation(); done(); });
+    text.addEventListener("click", done, true);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") done(); });
+    text.parentNode.insertBefore(tip, text);
+  })();
+
+  // In the settings, one sentence as the chosen settings make it read, so
+  // a choice shows what it does before the settings are closed (on a phone
+  // they cover the text). The first verse with words of its own.
+  var sampleEl = (function () {
+    var box = document.getElementById("settings");
+    if (!box) return null;
+    var p = el("p", "settings-sample");
+    p.appendChild(el("span", "settings-sample-label", t("sample")));
+    var quote = el("q");
+    p.appendChild(quote);
+    box.appendChild(p);
+    return quote;
+  })();
+  function drawSample() {
+    if (!sampleEl) return;
+    var verse = document.querySelector("#text .verse[data-v]");
+    if (!verse) { sampleEl.parentNode.hidden = true; return; }
+    var copy = verse.cloneNode(true);
+    copy.querySelectorAll(SKIP).forEach(function (n) { n.parentNode.removeChild(n); });
+    var words = copy.textContent.replace(/\s+/g, " ").trim();
+    sampleEl.parentNode.hidden = !words;
+    sampleEl.textContent = words.length > 220 ? words.slice(0, 210).replace(/\s+\S*$/, "") + "…" : words;
+    sampleEl.lang = verse.getAttribute("lang") || document.documentElement.lang;
+  }
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("#settings button")) setTimeout(drawSample, 0);
+  });
+  drawSample();
+
+  // On a phone the chapter's sections (the outline the wide panel shows)
+  // are a sheet from a button beside the title.
+  (function phoneOutline() {
+    var row = document.querySelector(".title-row");
+    if (!row || !document.querySelector("#text .section-head")) return;
+    var b = el("button", "outline-pick", t("outline"));
+    b.type = "button";
+    b.setAttribute("aria-expanded", "false");
+    var sheet = el("div", "outline-sheet");
+    sheet.hidden = true;
+    sheet.id = "outline-sheet";
+    b.setAttribute("aria-controls", sheet.id);
+    function open(show) {
+      sheet.hidden = !show;
+      b.setAttribute("aria-expanded", show ? "true" : "false");
+      if (show) {
+        sheet.textContent = "";
+        var outline = chapterOutline();
+        if (outline) sheet.appendChild(outline);
+        var a = sheet.querySelector("a");
+        if (a) a.focus({ preventScroll: true });
+      }
+    }
+    b.addEventListener("click", function (e) { e.stopPropagation(); open(sheet.hidden); });
+    sheet.addEventListener("click", function (e) { if (e.target.closest("a")) open(false); });
+    document.addEventListener("click", function (e) { if (!sheet.hidden && !sheet.contains(e.target)) open(false); });
+    row.addEventListener("keydown", function (e) { if (e.key === "Escape" && !sheet.hidden) { open(false); b.focus(); } });
+    row.appendChild(b);
+    row.appendChild(sheet);
+  })();
+
+  // After following a reference to another chapter (a cross-reference, a
+  // quotation, a note's link), a pill leads back to the verse the reader
+  // left. It is kept for the page the link opened, in this tab only.
+  var BACK = "owb.back";
+  var CHAPTER_PATH = /^(\/[a-z]{2,3})?\/([0-9a-z]{3})\/(\d+)\/(?:\d+\/)?$/;
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === "_blank") return;
+    if (!a.closest("main, #panel") || a.closest("nav, .turns, .chapstrip, .chap-pills, .read-bar, .edge-turn, .title-row")) return;
+    var to = new URL(a.href, location.href);
+    if (to.origin !== location.origin || !CHAPTER_PATH.test(to.pathname) || to.pathname === location.pathname) return;
+    var verse = a.closest(".verse[data-v]");
+    var v = verse ? verse.getAttribute("data-v") : current && currentVerse ? String(currentVerse) : null;
+    var back = { to: to.pathname, href: location.pathname + (v ? "#v" + v : ""),
+                 label: DATA.title + (v ? ":" + v.split(".").pop() : "") };
+    try { sessionStorage.setItem(BACK, JSON.stringify(back)); } catch (err) { /* no pill */ }
+  }, true);
+  (function backPill() {
+    var back = null;
+    try { back = JSON.parse(sessionStorage.getItem(BACK) || "null"); } catch (e) { return; }
+    if (!back || back.to !== location.pathname) {
+      try { sessionStorage.removeItem(BACK); } catch (e) { /* ignore */ }
+      return;
+    }
+    var pill = el("a", "back-pill", t("back_to").replace("{ref}", back.label));
+    pill.href = back.href;
+    pill.addEventListener("click", function () {
+      try { sessionStorage.removeItem(BACK); } catch (e) { /* ignore */ }
+    });
+    var x = el("button", "back-pill-x", "×");
+    x.type = "button";
+    x.setAttribute("aria-label", t("close"));
+    var wrap = el("div", "back-pill-wrap");
+    x.addEventListener("click", function () {
+      wrap.parentNode.removeChild(wrap);
+      try { sessionStorage.removeItem(BACK); } catch (e) { /* ignore */ }
+    });
+    wrap.appendChild(pill);
+    wrap.appendChild(x);
+    document.body.appendChild(wrap);
+  })();
+
+  // Chapters read to the end are kept as owb.done, {"JHN": [1, 3]}, in
+  // this browser only (web/site.js ticks them in the chapter lists). A
+  // chapter counts once its last verse has been on screen.
+  (function markRead() {
+    var verses = document.querySelectorAll("#text .verse[data-v]");
+    var last = verses[verses.length - 1];
+    if (!last || !("IntersectionObserver" in window)) return;
+    var seen = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (x) { return x.isIntersecting; }) || document.prerendering) return;
+      seen.disconnect();
+      var all = {};
+      try { all = JSON.parse(localStorage.getItem("owb.done") || "{}") || {}; } catch (e) { /* none */ }
+      var list = Array.isArray(all[DATA.book]) ? all[DATA.book] : [];
+      if (list.indexOf(DATA.chapter) >= 0) return;
+      list.push(DATA.chapter);
+      list.sort(function (a, b) { return a - b; });
+      all[DATA.book] = list;
+      try { localStorage.setItem("owb.done", JSON.stringify(all)); } catch (e) { /* this visit only */ }
+      try { document.dispatchEvent(new CustomEvent("owb:done")); } catch (e) { /* old browser */ }
+    });
+    seen.observe(last);
+  })();
+
   var start = hashVerse();
   var record = start && recordFor(start);
   drawControls();
