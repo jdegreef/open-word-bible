@@ -11,6 +11,7 @@ import argparse
 import base64
 import contextlib
 import datetime
+import difflib
 import functools
 import gc
 import hashlib
@@ -41,6 +42,7 @@ from owb.export import record_verses  # noqa: E402
 sys.path.insert(0, str(ROOT / "scripts"))
 import indexnow  # noqa: E402  (scripts/indexnow.py)
 import minify  # noqa: E402  (scripts/minify.py)
+import parallels  # noqa: E402  (scripts/parallels.py)
 
 # The interface languages, English first (data/languages.json; see catalog below).
 LANGUAGES = owb_languages.CODES
@@ -955,6 +957,8 @@ def footer_links(lang):
     learn.append((url(lang, "/terms/"), t(lang, "nav.terms"), None))
     learn.append((url(lang, "/journeys/"), t(lang, "journeys.title"), None))
     learn.append((url(lang, "/quotations/"), t(lang, "quotations.title"), None))
+    learn.append((url(lang, "/sayings/"), t(lang, "sayings.title"), None))
+    learn.append((url(lang, "/verse-of-the-day/"), t(lang, "votd.title"), None))
     learn.append((url(lang, "/topics/"), catalog(lang)["topics"]["title"], None) if topics_in(lang)
                  else ("/topics/", catalog("en")["topics"]["title"], "en"))
     learn += [(section_path, t("en", f"entities.{section}_title") if lang != "en" else t(lang, f"entities.{section}_title"),
@@ -2709,6 +2713,7 @@ def chapter_page(book, chapter, lang="en"):
     {verse_page_links(book, chapter, lang)}
     {chapter_passage_links(book, chapter, lang)}
     {interlinear_link(book, chapter, lang) if not partial else ""}
+    {chapter_told_twice(book, chapter, lang)}
     {chapter_terms_html(book, chapter, lang)}
     {chapter_articles_html(book, chapter, lang)}
     {logia_chapter_html(book, chapter, lang)}
@@ -2902,6 +2907,7 @@ def book_page(book, lang="en"):
 <h2 id="book-chapters-h">{ui["chapters"]}</h2>
 <ol class="book-outline">{"".join(outline)}</ol>
 </section>
+{book_words_html(book, lang)}
 </article>
 </div>
 {more}
@@ -2913,6 +2919,56 @@ def book_page(book, lang="en"):
                 description=intro["summary"], translated=book_languages(book))
 
 
+@functools.lru_cache(maxsize=None)
+def book_core_words(book):
+    """The fewest dictionary forms that make up half of a book's words in
+    the original, most frequent first: [(lemma, count)], and the book's
+    word count."""
+    counts, total = {}, 0
+    for b, chapter in chapters():
+        if b != book:
+            continue
+        for ws in reader_chapter_words(book, chapter).values():
+            for w in ws:
+                if not w.get("lemma"):
+                    continue
+                counts[w["lemma"]] = counts.get(w["lemma"], 0) + 1
+                total += 1
+    out, seen = [], 0
+    for lemma, n in sorted(counts.items(), key=lambda kv: -kv[1]):
+        if seen * 2 >= total:
+            break
+        out.append((lemma, n))
+        seen += n
+    return out, total
+
+
+BOOK_WORDS_SHOWN = 60
+
+
+def book_words_html(book, lang):
+    """A book page's core vocabulary (book_core_words): each word with its
+    commonest English gloss and count, linking to its word page in English."""
+    core, total = book_core_words(book)
+    if not core or len(core) > BOOK_WORDS_SHOWN:
+        return ""
+    ui = catalog(lang)["book_page"]
+    entries = word_entries()
+    source = source_language(book)
+    items = []
+    for lemma, n in core:
+        e = entries.get(lemma)
+        gloss = e["g"][0][0] if e and e.get("g") else ""
+        word = f'<span class="cw-lemma" lang="{e["lang"] if e else source}">{html.escape(lemma)}</span>'
+        if e and word_has_page(e):
+            word = f'<a href="{word_path(lemma)}">{word}</a>'
+        items.append(f'<li>{word} <span class="cw-gloss"{lang_attr("en", lang)}>{html.escape(gloss)}</span>'
+                     f' <span class="cw-n">{n}</span></li>')
+    name = BOOK_NAMES[book][lang]
+    return (f'<section class="core-words" aria-labelledby="core-words-h">'
+            f'<h2 id="core-words-h">{ui["words_title"].replace("{n}", str(len(core))).replace("{book}", html.escape(name))}</h2>'
+            f'<p class="fine">{ui["words_note"].replace("{total}", str(total))}</p>'
+            f'<ol class="core-word-list">{"".join(items)}</ol></section>')
 # Reading speed for a book's reading time: words a minute, or characters a
 # minute for languages written without spaces between words.
 READ_WPM = 200
@@ -3222,7 +3278,7 @@ def verse_page_links(book, chapter, lang):
     return f'<p class="verse-pages">{catalog(lang)["verse_page"]["in_chapter"]} {links}</p>'
 
 
-def verse_decision_html(d, own, lang):
+def verse_decision_html(d, own, lang, tag="h3"):
     """One decision on a verse page: the choice, whether it is uncertain,
     the alternatives and the reason. own is its translation into lang
     (data/notes/), if any; a meaning decision not translated, and every
@@ -3233,10 +3289,20 @@ def verse_decision_html(d, own, lang):
     shown = {**d, **(own or {})}
     choice_attr = english if d["layer"] == "meaning" and not own else ""
     reason_attr = english if not (own and own.get("reason")) else ""
-    out = f'<li><p class="vd-choice"{choice_attr}><strong>{esc(markup.render(shown["choice"]), quote=False)}</strong>'
+    # Headed by the question it answers ("Why "the Word was God", not ...?"),
+    # as people ask search engines and AI tools.
+    q = owb_languages.READING[lang]["quotes"]
+    vui = catalog(lang)["verse_page"]
+    choice = f'<strong{choice_attr}>{q.format(esc(markup.render(shown["choice"]), quote=False))}</strong>'
+    if shown.get("alternatives"):
+        alt = f'<span{choice_attr}>{q.format(esc(markup.render(shown["alternatives"][0]), quote=False))}</span>'
+        question = vui["why_not_q"].replace("{choice}", choice).replace("{alt}", alt)
+    else:
+        question = vui["why_q"].replace("{choice}", choice)
+    out = f'<li><{tag} class="vd-choice">{question}'
     if d.get("uncertain"):
         out += f' <span class="vd-unsure">{esc(ui["uncertain"], quote=False)}</span>'
-    out += "</p>"
+    out += f"</{tag}>"
     if shown.get("alternatives"):
         alts = "; ".join(markup.render(a) for a in shown["alternatives"])
         out += (f'<p class="vd-alts">{esc(ui["also"], quote=False)}'
@@ -3281,9 +3347,9 @@ def verse_page(vid, lang="en"):
 
     def about_verse(d):
         return not d.get("tokens") or bool(in_verse & set(d["tokens"]))
-    meaning = "".join(verse_decision_html(d, translated.get(r["id"], {}).get(d["id"]), lang)
+    meaning = "".join(verse_decision_html(d, translated.get(r["id"], {}).get(d["id"]), lang, "h4")
                       for r in rs for d in r["decisions"] if d["layer"] == "meaning" and about_verse(d))
-    wording = "".join(verse_decision_html(d, translated.get(r["id"], {}).get(d["id"]), lang)
+    wording = "".join(verse_decision_html(d, translated.get(r["id"], {}).get(d["id"]), lang, "h4")
                       for r in rs for d in r["decisions"]
                       if d["layer"] != "meaning" and d.get("language") == lang and about_verse(d))
     why = ""
@@ -3803,6 +3869,8 @@ def chapter_strip(book, chapter, lang="en"):
             f'{icon(ICONS["search"], 15)}{t(lang, "reader.goto")}</button>'
             f'<a class="chap-goto chap-edition" href="{url(lang, edition_url(book))}">'
             f'{icon(ICONS["book"], 15)}{catalog(lang)["edition"]["read"]}</a>'
+            f'<button type="button" class="chap-goto chap-project" id="project-start" hidden>'
+            f'{icon(ICONS["sliders"], 15)}{catalog(lang)["reader.ui"]["project"]}</button>'
             f'<span class="chap-progress">{progress}</span></nav>')
 
 
@@ -4252,6 +4320,215 @@ def quotation_ot(span):
     return span_verses(span)
 
 
+# Passages told twice (scripts/parallels.py PARALLELS: Samuel-Kings and
+# Chronicles, 2 Samuel 22 and Psalm 18, the Gospels...), side by side in
+# English, verses paired by their source words as the consistency check
+# pairs them. English only: the pairs' names are English.
+TOLD_TWICE = "/told-twice/"
+
+
+@functools.cache
+def told_twice():
+    """[{"name", "slug", "a", "b", "rows": [(left verse or None, right verse
+    or None, same source word for word)]}] for each pair with both sides
+    drafted, in PARALLELS' order."""
+    out = []
+    for name, a, b in parallels.PARALLELS:
+        left, right = parallels.passage_verses(a), parallels.passage_verses(b)
+        if not left or not right or any(parallels.verse_text(v, "en", "B") is None for v in left + right):
+            continue
+        bar = parallels.SIMILAR["grc" if parallels.parse_passage(a)[0] not in refs.OT_CODES else "hbo"]
+        lem = {v: parallels.lemmas(v) for v in left + right}
+        sims = {}
+
+        def score(x, y):
+            if (x, y) not in sims:
+                sim = parallels.similarity(lem[x], lem[y])
+                sims[x, y] = sim if sim >= bar else 0.0
+            return sims[x, y]
+        rows, i, j = [], 0, 0
+        for pi, pj in parallels.align(left, right, score):
+            rows += [(v, None, False) for v in left[i:pi]] + [(None, v, False) for v in right[j:pj]]
+            rows.append((left[pi], right[pj], parallels.same_source(left[pi], right[pj])))
+            i, j = pi + 1, pj + 1
+        rows += [(v, None, False) for v in left[i:]] + [(None, v, False) for v in right[j:]]
+        out.append({"name": name, "slug": slugify(name.replace("'", "")), "a": a, "b": b, "rows": rows})
+    return out
+
+
+def told_twice_label(passage, lang="en"):
+    book, (c1, v1), (c2, v2) = parallels.parse_passage(passage)
+    return f"{chapter_book(book, lang)} {c1}:{v1}\u2013" + (f"{v2}" if c1 == c2 else f"{c2}:{v2}")
+
+
+def told_twice_text(vid):
+    return smart_quotes(plain(parallels.verse_text(vid, "en", "B") or ""))
+
+
+def word_marks(text, other):
+    """text escaped, with the words other does not share marked."""
+    words, theirs = text.split(" "), other.split(" ")
+    keep = set()
+    for op, i1, i2, _, _ in difflib.SequenceMatcher(None, [re.sub(r"[^\w]", "", w.lower()) for w in words],
+                                                    [re.sub(r"[^\w]", "", w.lower()) for w in theirs],
+                                                    autojunk=False).get_opcodes():
+        if op == "equal":
+            keep.update(range(i1, i2))
+    return " ".join(html.escape(w, quote=False) if n in keep or not other else f"<mark>{html.escape(w, quote=False)}</mark>"
+                    for n, w in enumerate(words))
+
+
+def told_twice_cell(vid, other):
+    if not vid:
+        return '<td class="tt-gap"></td>'
+    ref = refs.parse(vid)
+    href = url("en", chapter_url(ref.book, ref.chapter)) + f"#v{ref.verse}"
+    return (f'<td><a class="tt-ref" href="{href}">{ref.chapter}:{ref.verse}</a> '
+            f'{word_marks(told_twice_text(vid), told_twice_text(other) if other else "")}</td>')
+
+
+def told_twice_page(pair):
+    rows = "".join(f'<tr{" class=tt-same" if same else ""}>{told_twice_cell(x, y)}{told_twice_cell(y, x)}</tr>'
+                   for x, y, same in pair["rows"])
+    same = sum(1 for _, _, s in pair["rows"] if s)
+    source = "Greek" if parallels.parse_passage(pair["a"])[0] not in refs.OT_CODES else "Hebrew"
+    body = f"""
+<header class="page-head">
+<p class="eyebrow"><a href="{TOLD_TWICE}">Told twice</a></p>
+<h1>{html.escape(pair["name"])}</h1>
+<p class="dek">{told_twice_label(pair["a"])} and {told_twice_label(pair["b"])}, side by side at the Balanced level.
+Verses are paired by their {source} words. Highlighted words are where the two English texts differ; a tinted row is
+where the {source} is word for word the same ({same} of {len(pair["rows"])} rows).</p>
+</header>
+<div class="tt-wrap"><table class="told-twice">
+<thead><tr><th>{told_twice_label(pair["a"])}</th><th>{told_twice_label(pair["b"])}</th></tr></thead>
+<tbody>{rows}</tbody></table></div>
+"""
+    return page("en", f'{pair["name"]} · Told twice', body, path=f'{TOLD_TWICE}{pair["slug"]}/', current="/read/",
+                translated=("en",), description=shorten(f'{told_twice_label(pair["a"])} and {told_twice_label(pair["b"])} '
+                                                        f'side by side, verse by verse, with the differences marked.'))
+
+
+def told_twice_index():
+    groups = {}
+    for pair in told_twice():
+        nt = parallels.parse_passage(pair["a"])[0] not in refs.OT_CODES
+        groups.setdefault("The Gospels" if nt else "The Old Testament", []).append(
+            f'<li><a href="{TOLD_TWICE}{pair["slug"]}/">{html.escape(pair["name"])}</a> '
+            f'<span class="say-ref">{told_twice_label(pair["a"])} · {told_twice_label(pair["b"])}</span></li>')
+    sections = "".join(f'<section><h2>{name}</h2><ul class="tt-index">{"".join(items)}</ul></section>'
+                       for name, items in sorted(groups.items(), key=lambda kv: kv[0] != "The Old Testament"))
+    body = f"""
+<header class="page-head">
+<p class="eyebrow">Study</p>
+<h1>Passages told twice</h1>
+<p class="dek">Some passages appear twice in the Bible: David's song in 2 Samuel 22 and Psalm 18, the reigns of the kings
+in Samuel-Kings and again in Chronicles, the same scene in two Gospels. Each page sets the two side by side,
+verse by verse, with the differences marked.</p>
+</header>
+{sections}
+"""
+    return page("en", "Passages told twice", body, path=TOLD_TWICE, current="/read/", translated=("en",),
+                description="Parallel passages side by side: Samuel-Kings and Chronicles, Psalms told twice, and the Gospels.")
+
+
+def chapter_told_twice(book, chapter, lang):
+    """On an English chapter page, links to the passages it shares."""
+    if lang != "en":
+        return ""
+    links = []
+    for pair in told_twice():
+        for side, other in ((pair["a"], pair["b"]), (pair["b"], pair["a"])):
+            b, (c1, _), (c2, _) = parallels.parse_passage(side)
+            if b == book and c1 <= chapter <= c2:
+                links.append(f'<a href="{TOLD_TWICE}{pair["slug"]}/">{html.escape(pair["name"])}</a> '
+                             f'<span class="say-ref">(also {told_twice_label(other)})</span>')
+    return (f'<p class="chapter-told-twice"><strong>Told twice:</strong> {" · ".join(dict.fromkeys(links))}</p>'
+            if links else "")
+def votd_archive_page(lang="en"):
+    """Every verse of the day in lang, in the order they come round from
+    the day the site was built (web/site.js marks the reader's own day),
+    each with its Balanced text and a link into the reader."""
+    verses = verses_of_the_day(lang)
+    start = (datetime.date.today() - datetime.date(1970, 1, 1)).days % len(verses)
+    q = owb_languages.READING[lang]["quotes"]
+    inner = inner_quotes if q.startswith("&ldquo;") else (lambda text: text)
+    today = f' <span class="votd-today">{t(lang, "votd.today")}</span>'
+    items = "".join(
+        f'<li data-votd-n="{n}"><p class="q-text"{lang_attr(v["l"], lang) if "l" in v else ""}>{q.format(html.escape(inner(v["t"])))}</p>'
+        f'<p class="q-refs"><a href="{v["u"]}">{html.escape(v["r"])}</a>'
+        f'{today if n == start else ""}</p></li>'
+        for n, v in (((i + start) % len(verses), verses[(i + start) % len(verses)]) for i in range(len(verses))))
+    body = f"""
+<header class="page-head">
+<p class="eyebrow">{icon(ICONS["calendar"], 16)}{t(lang, "votd.title")}</p>
+<h1>{t(lang, "votd.heading")}</h1>
+<p class="dek">{t(lang, "votd.dek", n=len(verses))}</p>
+<p class="actions"><a class="button ghost" href="{votd_feed_url(lang)}">{icon(ICONS["feed"])}{t(lang, "home.votd_feed")}</a></p>
+</header>
+<ol class="q-list votd-list">{items}</ol>
+"""
+    return page(lang, t(lang, "votd.title"), body, path="/verse-of-the-day/", current="/read/",
+                description=shorten(t(lang, "votd.dek", n=len(verses))))
+
+
+SAYINGS_BOOKS = ("MAT", "MRK", "LUK", "JHN")
+
+
+def sayings(lang="en"):
+    """[(book, [(heading, href, first words, their language)])]: each
+    section of the Gospels where Jesus speaks (data/words_of_jesus/), with
+    the first words he says in it, at Balanced, in lang where translated."""
+    out = []
+    for book in SAYINGS_BOOKS:
+        sections, seen = [], set()
+        for b, chapter in chapters():
+            if b != book:
+                continue
+            current = None
+            for r in chapter_records(book, chapter):
+                if r["id"] in seen:
+                    continue
+                seen.add(r["id"])
+                heading = headings().get(r["id"], {}).get(lang) or headings().get(r["id"], {}).get("en")
+                if heading or current is None:
+                    title = (plain(markup.render(heading)) if heading else f"{chapter_book(book, lang)} {chapter}")
+                    href = url(lang, chapter_url(book, chapter)) + (f"#{section_id(r, chapter)}" if heading else "")
+                    current = [title, href, None, None, f"{chapter}:{refs.parse(r['refs'][0]).verse}"]
+                    sections.append(current)
+                tl = text_lang(r, lang)
+                if current[2] is None and r.get("wj", {}).get(tl, {}).get("B"):
+                    start, end = r["wj"][tl]["B"][0]
+                    words = plain(r["renderings"][tl]["B"][start:end]).strip().strip(QUOTE_MARKS).rstrip(",;:").strip()
+                    if words:
+                        current[2], current[3] = shorten(words), tl
+        out.append((book, [tuple(x) for x in sections if x[2]]))
+    return out
+
+
+def sayings_page(lang="en"):
+    q = owb_languages.READING[lang]["quotes"]
+    groups = "".join(
+        f'<section aria-labelledby="say-{book.lower()}"><h2 id="say-{book.lower()}">{html.escape(chapter_book(book, lang))}</h2>'
+        f'<ol class="q-list sayings">'
+        + "".join(f'<li><p class="q-refs"><a href="{href}">{html.escape(title)}</a> '
+                  f'<span class="say-ref">{html.escape(chapter_book(book, lang))} {where}</span></p>'
+                  f'<p class="q-text"{lang_attr(tl, lang)}>{q.format(html.escape(words))}</p></li>'
+                  for title, href, words, tl, where in items)
+        + "</ol></section>"
+        for book, items in sayings(lang) if items)
+    body = f"""
+<header class="page-head">
+<p class="eyebrow">{t(lang, "sayings.title")}</p>
+<h1>{t(lang, "sayings.heading")}</h1>
+<p class="dek">{t(lang, "sayings.dek")}</p>
+</header>
+{groups}
+"""
+    return page(lang, t(lang, "sayings.title"), body, path="/sayings/", current="/read/",
+                description=shorten(t(lang, "sayings.dek")))
+
+
 def quotations_page(lang="en"):
     """/quotations/: every explicit quotation of the Old Testament in the
     New, by New Testament book: the New Testament words as we translate
@@ -4669,6 +4946,7 @@ def worker_language(lang):
     c = catalog(lang)
     return {"ui": c["verse_page"], "cui": c["compare.ui"], "levels": c["levels"], "levelPage": c["level_page"],
             "forward": forward(lang), "notTranslated": t(lang, "footer.not_translated"),
+            "quotes": owb_languages.READING[lang]["quotes"],
             "books": {b: chapter_book(b, lang) for b, _ in books()},
             "crumbs": {b: book_crumbs(b, lang) for b, _ in books()},
             "chapters": {f"{b}.{ch}": chapter_name(load_chapter(b, ch)[0], b, ch, lang) for b, ch in chapters()},
@@ -8933,6 +9211,12 @@ def build(out):
         for j in journeys():
             add(journey_path(j["id"]), journey_page(j, lang))
         add("/quotations/", quotations_page(lang))
+        add("/verse-of-the-day/", votd_archive_page(lang))
+        add("/sayings/", sayings_page(lang))
+        if lang == "en":
+            add(TOLD_TWICE, told_twice_index())
+            for pair in told_twice():
+                add(f'{TOLD_TWICE}{pair["slug"]}/', told_twice_page(pair))
         if lang == "en":
             for section in ENTITY_SECTIONS:
                 add(ENTITY_SECTIONS[section], entity_index_page(section))
