@@ -13,6 +13,22 @@ from tests.site_build import built_site, foot_data_in, sitemap_text  # noqa: E40
 from owb import validate  # noqa: E402
 
 
+class VerseLinkTest(unittest.TestCase):
+    """Needs no built site."""
+    def test_verse_references_in_prose_link_with_their_text(self):
+        cited = {}
+        out = build_site.article_html("See John 3:16-17 and [John 3](/jhn/3/), or Malachi 3:19 in the "
+                                      "Hebrew numbering, and Romans 8:38-39.\n\n## John 1:1", lang="es",
+                                      text_language="en", cited=cited)
+        self.assertIn('<a class="vref" href="/es/jhn/3/#v16" data-v="JHN.3.16" data-n="2">John 3:16-17</a>', out)
+        self.assertIn('<a href="/es/jhn/3/">John 3</a>', out)              # a link stays as written
+        self.assertIn("Malachi 3:19 in the", out)                          # a numbering word: left alone
+        self.assertNotIn('data-v="MAL', out)
+        self.assertNotIn('vref', out.split("<h2")[1])                     # nor are headings
+        self.assertEqual(list(cited), ["JHN.3.16", "JHN.3.17", "ROM.8.38", "ROM.8.39"])
+        self.assertTrue(build_site.article_verses(cited, "en")["JHN.3.16"]["B"])
+
+
 class ArticlesTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

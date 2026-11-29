@@ -27,6 +27,7 @@ build() takes records in the content/ file format, of which it reads only
 "refs", "renderings" and "status", so the admin (from the database,
 backend/staff/export.py) and scripts (from content/) make the same file.
 """
+import html
 import io
 import json
 import zipfile
@@ -38,7 +39,7 @@ BOOKS = json.loads((Path(__file__).resolve().parents[1] / "data" / "books.json")
                    .read_text(encoding="utf-8"))["books"]
 
 LEVELS = {"L": "Literal", "B": "Balanced", "R": "Readable"}
-FORMATS = ("usfm", "json")
+FORMATS = ("usfm", "json", "osis", "epub")
 NUMBERINGS = ("english", "source")
 
 # The settings every language has, with the English labels of their options
@@ -250,6 +251,198 @@ def json_books(lang, entries, titles):
     return books
 
 
+# OSIS book names (the OSIS 2.1 manual's), in the order of refs.BOOK_CODES.
+OSIS_BOOKS = dict(zip(refs.BOOK_CODES, (
+    "Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song "
+    "Isa Jer Lam Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal "
+    "Matt Mark Luke John Acts Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2Thess 1Tim 2Tim Titus Phlm Heb Jas "
+    "1Pet 2Pet 1John 2John 3John Jude Rev").split()))
+
+
+def _marked(text, open_tag, close_tag):
+    """One verse's text, XML-escaped, its words of Jesus between open_tag
+    and close_tag."""
+    plain_text, runs = wj_runs(text)
+    out, at = [], 0
+    for start, end in runs:
+        while end > start and plain_text[end - 1] == " ":
+            end -= 1
+        while start < end and plain_text[start] == " ":
+            start += 1
+        out += [html.escape(plain_text[at:start], quote=False), open_tag,
+                html.escape(plain_text[start:end], quote=False), close_tag]
+        at = end
+    out.append(html.escape(plain_text[at:], quote=False))
+    return "".join(out)
+
+
+def _osis_ids(e):
+    """A verse entry's osisID: one id, or several for a bridge or a verse
+    that holds others."""
+    book = OSIS_BOOKS[e["book"]]
+    if "holds" in e:
+        return " ".join(f"{OSIS_BOOKS[h.split('.')[0]]}.{'.'.join(h.split('.')[1:])}" for h in e["holds"])
+    last = e.get("to", e["verse"])
+    return " ".join(f"{book}.{e['chapter']}.{v}" for v in range(e["verse"], last + 1))
+
+
+def osis(lang, level, entries, titles, manifest):
+    """The whole text as one OSIS 2.1 document: a div per book, a chapter
+    per chapter, a verse per entry (Jesus's words a q who="Jesus"), a psalm
+    title as a canonical title. CrossWire's osis2mod makes a SWORD module
+    from it."""
+    work = f"OWB.{lang}.{level}"
+    name = languages.READING[lang]["name"]
+    out = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<osis xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace" '
+           'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" '
+           'xsi:schemaLocation="http://www.bibletechnologies.net/2003/OSIS/namespace '
+           'http://www.bibletechnologies.net/osisCore.2.1.1.xsd">',
+           f'<osisText osisIDWork="{work}" osisRefWork="Bible" xml:lang="{lang}" canonical="true">',
+           '<header>',
+           f'<work osisWork="{work}"><title>Open Word Bible, {html.escape(name)}, {LEVELS[level]}</title>'
+           '<creator role="translator">Open Word Bible</creator>'
+           + (f'<date>{html.escape(manifest["generated_at"][:10])}</date>' if manifest["generated_at"] else "") +
+           f'<description>{html.escape(DRAFT_NOTE)}</description><type type="OSIS">Bible</type>'
+           f'<identifier type="URL">{SITE}</identifier><language type="IETF">{lang}</language>'
+           f'<rights type="x-copyright">{LICENCE} {LICENCE_URL}</rights><refSystem>Bible.KJV</refSystem></work>',
+           '</header>']
+    book = chapter = None
+    for e in entries:
+        if e["book"] != book:
+            if chapter is not None:
+                out.append("</chapter>")
+            if book is not None:
+                out.append("</div>")
+            book, chapter = e["book"], None
+            name_here = html.escape(book_name(book, lang))
+            out.append(f'<div type="book" osisID="{OSIS_BOOKS[book]}" canonical="true">'
+                       f'<title type="main" short="{name_here}">{name_here}</title>')
+        if e["chapter"] != chapter:
+            if chapter is not None:
+                out.append("</chapter>")
+            chapter = e["chapter"]
+            out.append(f'<chapter osisID="{OSIS_BOOKS[book]}.{chapter}">')
+            if (book, chapter) in titles:
+                title = html.escape(titles[book, chapter], quote=False)
+                out.append(f'<title type="psalm" canonical="true">{title}</title>')
+        text = _marked(e["text"], '<q who="Jesus" marker="">', "</q>")
+        out.append(f'<verse osisID="{_osis_ids(e)}">{text}</verse>')
+    if chapter is not None:
+        out.append("</chapter>")
+    if book is not None:
+        out.append("</div>")
+    out += ["</osisText>", "</osis>"]
+    return "\n".join(out) + "\n"
+
+
+EPUB_CSS = """body { font-family: serif; line-height: 1.5; margin: 0 1em; }
+h1 { text-align: center; margin: 2em 0 1em; }
+h2 { font-size: 1.1em; margin: 1.6em 0 .4em; }
+p { margin: 0 0 .6em; text-indent: 0; }
+p.title { font-style: italic; }
+sup.v { font-size: .65em; font-family: sans-serif; color: #666; margin-inline-end: .15em; }
+.wj { color: #8b1a1a; }
+.note { font-size: .9em; color: #444; }
+"""
+
+
+def _epub_book(code, lang, entries, titles):
+    """One book's XHTML body for the EPUB: its chapters, each with its psalm
+    title, in paragraphs, verse numbers small and Jesus's words marked."""
+    name = html.escape(book_name(code, lang))
+    parts, chapter, para = [f"<h1>{name}</h1>"], None, []
+
+    def close():
+        if para:
+            parts.append("<p>" + " ".join(para) + "</p>")
+            para.clear()
+    for e in entries:
+        if e["chapter"] != chapter:
+            close()
+            chapter = e["chapter"]
+            parts.append(f'<h2 id="c{chapter}">{name} {chapter}</h2>')
+            if (code, chapter) in titles:
+                parts.append(f'<p class="title">{html.escape(titles[code, chapter], quote=False)}</p>')
+        elif e.get("paragraph"):
+            close()
+        number = f"{e['verse']}-{e['to']}" if "to" in e else str(e["verse"])
+        para.append(f'<sup class="v">{number}</sup>' + _marked(e["text"], '<span class="wj">', "</span>"))
+    close()
+    return "".join(parts)
+
+
+def epub(lang, level, entries, titles, manifest):
+    """The whole text as an EPUB 3 book for e-readers: a title page, then a
+    page per book with its chapters, verse numbers small, a paragraph where
+    the source text opens one, Jesus's words marked. Right-to-left for a
+    right-to-left language."""
+    name = languages.READING[lang]["name"]
+    rtl = languages.READING[lang].get("dir") == "rtl"
+    direction = ' dir="rtl"' if rtl else ""
+    title = f"Open Word Bible ({name}, {LEVELS[level]})"
+    ident = f"urn:openwordbible:{edition_code(lang, level)}"
+
+    def page(head, body):
+        return (f'<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html>\n'
+                f'<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" '
+                f'lang="{lang}" xml:lang="{lang}"{direction}><head><meta charset="utf-8"/>'
+                f'<title>{html.escape(head)}</title><link rel="stylesheet" href="style.css"/></head>'
+                f'<body>{body}</body></html>\n')
+
+    books = []
+    for e in entries:
+        if not books or books[-1][0] != e["book"]:
+            books.append((e["book"], []))
+        books[-1][1].append(e)
+    files = {}
+    for code, book_entries in books:
+        number = refs.BOOK_CODES.index(code) + 1
+        files[f"b{number:02d}-{code.lower()}.xhtml"] = (code, page(book_name(code, lang),
+                                                                   _epub_book(code, lang, book_entries, titles)))
+
+    front = (f"<h1>{html.escape(title)}</h1><p>Translated from the Hebrew and Greek, with the reasoning behind "
+             f"every sentence, at {SITE}.</p><p class=\"note\">{html.escape(DRAFT_NOTE)}</p>"
+             f"<p class=\"note\">{LICENCE}: {LICENCE_URL}. Credit: {manifest['credit']}.</p>"
+             f"<p class=\"note\">Edition {manifest['edition']}, {manifest['generated_at'][:10]}"
+             f"{', commit ' + manifest['commit'][:12] if manifest.get('commit') else ''}.</p>")
+    nav_items = "".join(f'<li><a href="{f}">{html.escape(book_name(code, lang))}</a></li>'
+                        for f, (code, _) in files.items())
+    nav = page(title, f'<nav epub:type="toc" id="toc"><h1>{html.escape(title)}</h1><ol>{nav_items}</ol></nav>')
+    manifest_items = "".join(f'<item id="{f[:-6]}" href="{f}" media-type="application/xhtml+xml"/>' for f in files)
+    spine = "".join(f'<itemref idref="{f[:-6]}"/>' for f in files)
+    modified = (manifest["generated_at"][:19] or "2026-01-01T00:00:00") + "Z"
+    opf = (f'<?xml version="1.0" encoding="UTF-8"?>\n<package xmlns="http://www.idpf.org/2007/opf" version="3.0" '
+           f'unique-identifier="id" xml:lang="{lang}"{direction}><metadata xmlns:dc="http://purl.org/dc/elements/1.1/">'
+           f'<dc:identifier id="id">{ident}</dc:identifier><dc:title>{html.escape(title)}</dc:title>'
+           f'<dc:language>{lang}</dc:language><dc:creator>Open Word Bible</dc:creator>'
+           f'<dc:rights>{LICENCE}</dc:rights><meta property="dcterms:modified">{modified}</meta></metadata>'
+           f'<manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>'
+           f'<item id="front" href="front.xhtml" media-type="application/xhtml+xml"/>'
+           f'<item id="css" href="style.css" media-type="text/css"/>{manifest_items}</manifest>'
+           f'<spine{" page-progression-direction=" + chr(34) + "rtl" + chr(34) if rtl else ""}>'
+           f'<itemref idref="front"/><itemref idref="nav"/>{spine}</spine></package>\n')
+    container = ('<?xml version="1.0" encoding="UTF-8"?>\n<container version="1.0" '
+                 'xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles>'
+                 '<rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/>'
+                 '</rootfiles></container>\n')
+    data = io.BytesIO()
+    with zipfile.ZipFile(data, "w") as z:
+        def put(path, text, method=zipfile.ZIP_DEFLATED):
+            info = zipfile.ZipInfo(path, ZIP_DATE)
+            info.compress_type = method
+            z.writestr(info, text.encode())
+        put("mimetype", "application/epub+zip", zipfile.ZIP_STORED)   # first and stored, as EPUB requires
+        put("META-INF/container.xml", container)
+        put("OEBPS/content.opf", opf)
+        put("OEBPS/nav.xhtml", nav)
+        put("OEBPS/front.xhtml", page(title, front))
+        put("OEBPS/style.css", EPUB_CSS)
+        for f, (_, text) in files.items():
+            put(f"OEBPS/{f}", text)
+    return data.getvalue()
+
+
 def build(records, lang, level, fmt="usfm", numbering="english", settings=None, books=None,
           expected=None, generated_at="", commit="", paragraphs=frozenset(), words_of_jesus=None):
     """The export of records in lang at level: (filename, content type,
@@ -316,6 +509,10 @@ def build(records, lang, level, fmt="usfm", numbering="english", settings=None, 
         manifest["missing"] = {"count": len(missing), "by_book": by_book, "verses": missing}
 
     stem = edition_code(lang, level) + ("" if numbering == "english" else "-source")
+    if fmt == "osis":
+        return f"{stem}.osis.xml", "application/xml", osis(lang, level, entries, titles, manifest).encode(), manifest
+    if fmt == "epub":
+        return f"{stem}.epub", "application/epub+zip", epub(lang, level, entries, titles, manifest), manifest
     if fmt == "json":
         body = {"manifest": manifest, "books": json_books(lang, entries, titles)}
         return f"{stem}.json", "application/json", json.dumps(body, ensure_ascii=False, indent=1).encode(), manifest
