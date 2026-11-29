@@ -3765,3 +3765,17 @@ a.unc-sq:hover, a.unc-sq:focus-visible { outline: 2px solid var(--text); outline
 .ww-title { font-weight: 700; color: var(--text); }
 .ww-era { margin: 6px 0; }
 .ww-map { margin: 6px 0 0; max-width: 560px; }
+
+/* Echoes in poetry (reader.js markEchoes): lines lettered A, B, C and a
+   word that comes back in another line underlined in its own colour. */
+.echoes .poem .line, .echoes .poem .line + .line { padding-inline-start: 0; text-indent: 0; }
+.echoes .verse .line[data-ab]::before {
+  content: attr(data-ab); display: inline-block; width: 1.4em; font-family: var(--sans);
+  font-size: 11px; font-weight: 700; color: var(--muted); vertical-align: .15em;
+}
+.echoes .echo { text-decoration: underline; text-decoration-thickness: 2.5px; text-underline-offset: 4px; text-decoration-color: var(--echo); }
+.echo-0 { --echo: #4f6fd8; }
+.echo-1 { --echo: #c0712b; }
+.echo-2 { --echo: #2f9a73; }
+.echo-3 { --echo: #b04a8b; }
+.echo-4 { --echo: #8a7a2c; }

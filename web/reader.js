@@ -994,7 +994,50 @@
 
   function drawText() {
     drawTextOnly();
+    markEchoes();
     rove();
+  }
+
+  // Echoes in poetry: within a verse, a word whose dictionary form comes
+  // back in another of its lines (Psalm 1:6 "way" ... "way"; Proverbs'
+  // repeated pairs) is underlined in one colour per word, and each line is
+  // lettered A, B, C, so the parallel lines can be read against each
+  // other. Only nouns, verbs and adjectives count. Kept as owb.echoes.
+  var echoMemo = null;
+  function echoesOn() {
+    if (echoMemo === null) {
+      try { echoMemo = localStorage.getItem("owb.echoes") === "1"; } catch (e) { echoMemo = false; }
+    }
+    return echoMemo;
+  }
+  var CONTENT = /^(?:[NVA]-|[NVA][a-z]|V[A-Za-z])/;
+  function markEchoes() {
+    var box = document.getElementById("text");
+    box.classList.toggle("echoes", echoesOn());
+    if (!echoesOn()) return;
+    var hue = 0;
+    box.querySelectorAll(".verse").forEach(function (verse) {
+      var lines = verse.querySelectorAll(".line");
+      if (lines.length < 2) return;
+      var where = {};
+      lines.forEach(function (line, i) {
+        line.setAttribute("data-ab", String.fromCharCode(65 + i % 26));
+        line.querySelectorAll(".aw").forEach(function (w) {
+          w.dataset.tokens.split(" ").forEach(function (id) {
+            var word = WORD[id];
+            // Names (Np, N-PRI) repeat for other reasons: "the LORD".
+            if (!word || !CONTENT.test(word.morph || "") || /^Np|PRI/.test(word.morph)) return;
+            (where[word.lemma] = where[word.lemma] || { lines: {}, spans: [] }).lines[i] = true;
+            where[word.lemma].spans.push(w);
+          });
+        });
+      });
+      Object.keys(where).forEach(function (lemma) {
+        if (Object.keys(where[lemma].lines).length < 2) return;
+        var cls = "echo echo-" + (hue++ % 5);
+        where[lemma].spans.forEach(function (w) { w.className += " " + cls; w.title = lemma; });
+      });
+    });
   }
   function drawTextOnly() {
     closeNote(false);
@@ -1763,8 +1806,24 @@
       bar.insertBefore(play, b);
     }
     play.hidden = !voiced;
+    var poems = !parallel() && !interlinear() && DATA.records.some(function (r) { return poetic(r, textLang(r)); });
+    var echo = document.getElementById("echo-toggle");
+    if (!echo) {
+      echo = el("button", "text-tool");
+      echo.id = "echo-toggle";
+      echo.type = "button";
+      echo.textContent = t("echoes");
+      echo.addEventListener("click", function () {
+        echoMemo = !echoesOn();
+        try { localStorage.setItem("owb.echoes", echoMemo ? "1" : "0"); } catch (e) { /* this page only */ }
+        drawText();
+      });
+      bar.insertBefore(echo, b);
+    }
+    echo.hidden = !poems;
+    echo.setAttribute("aria-pressed", echoesOn() ? "true" : "false");
     play.setAttribute("aria-pressed", scriptView() ? "true" : "false");
-    bar.hidden = !n && !voiced;
+    bar.hidden = !n && !voiced && !poems;
     b.hidden = !n;
     b.setAttribute("aria-pressed", settings.uncertain ? "true" : "false");
     b.textContent = t("unsure_toggle").replace("{n}", n);
