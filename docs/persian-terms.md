@@ -398,6 +398,53 @@ section for the book, here.
   say شما to each other at B and R; the townswomen and the elders say تو in
   their blessings.
 
+### Numbers
+
+- **Names**: as in the Persian Old Version: بلعام بن بعور, بالاق بن صفور,
+  قورح, داتان, ابیرام, فینحاس, صلفحاد and his daughters محله, نوعه, حجله,
+  ملکه, ترصه; حوباب; the Midianite kings اوی, راقم, صور, حور, رابع (31:8).
+  Leaders' and clan lists use بن at L and پسر at B and R; clans in 26 are
+  قبیلهٔ حنوکیان and the like. The stages of 33 follow Exodus for the
+  shared places (رعمسیس, سکوت, ایتام, فی‌هحیروت, ماره, ایلیم, رفیدیم).
+- **Census and camp (1-4, 10, 26)**: lift up the head شمارهٔ ... را بگیرید
+  (L); tsava لشکر (L) / دسته (B); alafim هزاره‌ها (L) / طایفه‌ها (B, R);
+  mishmeret ودیعت / شعائر (L) / پاسداری (B, R); toledot پیدایش (L).
+- **Gendered tribe names**: "sons of Israel" is بنی‌اسرائیل (L, B) /
+  اسرائیلیان (R) with no span, as in Exodus and Leviticus. "Sons of
+  Reuben" and the other tribes are بنی‌روبین or پسران روبین (L) and
+  روبینیان / قبیلهٔ روبین (B, R), each with a decision.
+- **Worship**: the Leviticus offering words; terumah هدیهٔ افراشتنی (L) /
+  هدیه (B) / هدیهٔ مخصوص (R); Passover فصح (L) / عید پسح (B, R); Sabbath
+  سبت (L) / شبات (B, R), fixed in 15:32 to match Leviticus; miqra qodesh
+  محفل مقدس (L) / اجتماع مقدس (B) / گردهمایی مقدس برای عبادت (R); atseret
+  جشن مقدس (L) / جشن باشکوه (B). Units as in Leviticus (a tenth of an
+  ephah about 2 litres; a quarter, third and half hin about 1, 1.3 and 2
+  litres); 1,000 and 2,000 cubits about 450 and 900 metres (35:4-5).
+- **Law and holiness**: Nazirite نذیره; tsara'at مبروص (L) / بیماری پوستی
+  سخت (B, R); the water of 19 آب تطهیر; go'el ولی (L) / خویشاوند نزدیک (B,
+  R) in 5:8; the avenger of blood (35) ولی خون (L) / انتقام‌گیرندهٔ خون (B) /
+  خویشاوندی که انتقام خون را می‌گیرد (R); cities of refuge شهرهای ملجأ (L,
+  B) / شهرهای امن (R). Murmur همهمه کردند (L), as 1 Corinthians 10:10
+  recalls it; with a high hand به دست بلند (L).
+- **Seas**: yam suf دریای نی (L) / دریای سرخ (B, R); Salt Sea دریای نمک
+  (L) / دریای مرده (B, R); Great Sea دریای بزرگ (L, B) / دریای مدیترانه
+  (R).
+- **Address**: messengers to Balaam, and Balak's written words, use شما at
+  B and R; Balak face to face uses تو. Balaam's donkey says شما at B and R
+  (as a servant to a master) and تو at L. The Reubenites and Gadites say
+  شما to Moses at B and R (32), calling themselves بندگانت (L) /
+  خادمانتان (B, R).
+- **Balaam's oracles (23-24)**: set as poetry with \q as in the English;
+  be-acharit ha-yamim در ایام آخر (L) / در روزهای آینده (B) / در آینده (R).
+
+For reviewers:
+
+- "Sons of Israel" again has no gender span (see Exodus and Leviticus).
+  Numbers has the phrase in almost every chapter, so a decision here
+  settles hundreds of verses.
+- The oracles of Balaam are drafted fresh at every level, not from the
+  Old Version; a reader of poetry should check that the lines sound right.
+
 ### Mark
 
 People: یایروس, بارتیمائوس پسر تیمائوس, یوشا (Joses), هیرودیا, ابیاتار,
