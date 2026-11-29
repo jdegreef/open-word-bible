@@ -1509,6 +1509,24 @@ window.OWBRenumber = (function () {
   window.addEventListener("storage", function (e) { if (e.key === "owb.done" || e.key === null) tick(); });
 })();
 
+// The verse-of-the-day archive (votd_archive_page in scripts/build_site.py):
+// built in the order the verses come round from the build day; this puts
+// the reader's own day first, as the home page counts it, and marks it.
+(function () {
+  "use strict";
+  var list = document.querySelector(".votd-list");
+  if (!list) return;
+  var items = Array.prototype.slice.call(list.children);
+  var tag = list.querySelector(".votd-today");
+  var now = new Date();
+  var day = Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 86400000) % items.length;
+  var first = items.filter(function (li) { return +li.getAttribute("data-votd-n") === day; })[0];
+  if (!first || !tag) return;
+  var at = items.indexOf(first);
+  items.slice(at).concat(items.slice(0, at)).forEach(function (li) { list.appendChild(li); });
+  first.querySelector(".q-refs").appendChild(tag);
+})();
+
 // The review board (/review/, scripts/build_site.py review_page): switch
 // layers, fill in from /api/review-board how much of each book is approved
 // and whether a reviewer is on it, and send an offer to adopt a book as a

@@ -956,6 +956,8 @@ def footer_links(lang):
     learn.append((url(lang, "/terms/"), t(lang, "nav.terms"), None))
     learn.append((url(lang, "/journeys/"), t(lang, "journeys.title"), None))
     learn.append((url(lang, "/quotations/"), t(lang, "quotations.title"), None))
+    learn.append((url(lang, "/sayings/"), t(lang, "sayings.title"), None))
+    learn.append((url(lang, "/verse-of-the-day/"), t(lang, "votd.title"), None))
     learn.append((url(lang, "/topics/"), catalog(lang)["topics"]["title"], None) if topics_in(lang)
                  else ("/topics/", catalog("en")["topics"]["title"], "en"))
     learn += [(section_path, t("en", f"entities.{section}_title") if lang != "en" else t(lang, f"entities.{section}_title"),
@@ -3224,7 +3226,7 @@ def verse_page_links(book, chapter, lang):
     return f'<p class="verse-pages">{catalog(lang)["verse_page"]["in_chapter"]} {links}</p>'
 
 
-def verse_decision_html(d, own, lang):
+def verse_decision_html(d, own, lang, tag="h3"):
     """One decision on a verse page: the choice, whether it is uncertain,
     the alternatives and the reason. own is its translation into lang
     (data/notes/), if any; a meaning decision not translated, and every
@@ -3235,10 +3237,20 @@ def verse_decision_html(d, own, lang):
     shown = {**d, **(own or {})}
     choice_attr = english if d["layer"] == "meaning" and not own else ""
     reason_attr = english if not (own and own.get("reason")) else ""
-    out = f'<li><p class="vd-choice"{choice_attr}><strong>{esc(markup.render(shown["choice"]), quote=False)}</strong>'
+    # Headed by the question it answers ("Why "the Word was God", not ...?"),
+    # as people ask search engines and AI tools.
+    q = owb_languages.READING[lang]["quotes"]
+    vui = catalog(lang)["verse_page"]
+    choice = f'<strong{choice_attr}>{q.format(esc(markup.render(shown["choice"]), quote=False))}</strong>'
+    if shown.get("alternatives"):
+        alt = f'<span{choice_attr}>{q.format(esc(markup.render(shown["alternatives"][0]), quote=False))}</span>'
+        question = vui["why_not_q"].replace("{choice}", choice).replace("{alt}", alt)
+    else:
+        question = vui["why_q"].replace("{choice}", choice)
+    out = f'<li><{tag} class="vd-choice">{question}'
     if d.get("uncertain"):
         out += f' <span class="vd-unsure">{esc(ui["uncertain"], quote=False)}</span>'
-    out += "</p>"
+    out += f"</{tag}>"
     if shown.get("alternatives"):
         alts = "; ".join(markup.render(a) for a in shown["alternatives"])
         out += (f'<p class="vd-alts">{esc(ui["also"], quote=False)}'
@@ -3283,9 +3295,9 @@ def verse_page(vid, lang="en"):
 
     def about_verse(d):
         return not d.get("tokens") or bool(in_verse & set(d["tokens"]))
-    meaning = "".join(verse_decision_html(d, translated.get(r["id"], {}).get(d["id"]), lang)
+    meaning = "".join(verse_decision_html(d, translated.get(r["id"], {}).get(d["id"]), lang, "h4")
                       for r in rs for d in r["decisions"] if d["layer"] == "meaning" and about_verse(d))
-    wording = "".join(verse_decision_html(d, translated.get(r["id"], {}).get(d["id"]), lang)
+    wording = "".join(verse_decision_html(d, translated.get(r["id"], {}).get(d["id"]), lang, "h4")
                       for r in rs for d in r["decisions"]
                       if d["layer"] != "meaning" and d.get("language") == lang and about_verse(d))
     why = ""
@@ -4256,6 +4268,90 @@ def quotation_ot(span):
     return span_verses(span)
 
 
+def votd_archive_page(lang="en"):
+    """Every verse of the day in lang, in the order they come round from
+    the day the site was built (web/site.js marks the reader's own day),
+    each with its Balanced text and a link into the reader."""
+    verses = verses_of_the_day(lang)
+    start = (datetime.date.today() - datetime.date(1970, 1, 1)).days % len(verses)
+    q = owb_languages.READING[lang]["quotes"]
+    inner = inner_quotes if q.startswith("&ldquo;") else (lambda text: text)
+    today = f' <span class="votd-today">{t(lang, "votd.today")}</span>'
+    items = "".join(
+        f'<li data-votd-n="{n}"><p class="q-text"{lang_attr(v["l"], lang) if "l" in v else ""}>{q.format(html.escape(inner(v["t"])))}</p>'
+        f'<p class="q-refs"><a href="{v["u"]}">{html.escape(v["r"])}</a>'
+        f'{today if n == start else ""}</p></li>'
+        for n, v in (((i + start) % len(verses), verses[(i + start) % len(verses)]) for i in range(len(verses))))
+    body = f"""
+<header class="page-head">
+<p class="eyebrow">{icon(ICONS["calendar"], 16)}{t(lang, "votd.title")}</p>
+<h1>{t(lang, "votd.heading")}</h1>
+<p class="dek">{t(lang, "votd.dek", n=len(verses))}</p>
+<p class="actions"><a class="button ghost" href="{votd_feed_url(lang)}">{icon(ICONS["feed"])}{t(lang, "home.votd_feed")}</a></p>
+</header>
+<ol class="q-list votd-list">{items}</ol>
+"""
+    return page(lang, t(lang, "votd.title"), body, path="/verse-of-the-day/", current="/read/",
+                description=shorten(t(lang, "votd.dek", n=len(verses))))
+
+
+SAYINGS_BOOKS = ("MAT", "MRK", "LUK", "JHN")
+
+
+def sayings(lang="en"):
+    """[(book, [(heading, href, first words, their language)])]: each
+    section of the Gospels where Jesus speaks (data/words_of_jesus/), with
+    the first words he says in it, at Balanced, in lang where translated."""
+    out = []
+    for book in SAYINGS_BOOKS:
+        sections, seen = [], set()
+        for b, chapter in chapters():
+            if b != book:
+                continue
+            current = None
+            for r in chapter_records(book, chapter):
+                if r["id"] in seen:
+                    continue
+                seen.add(r["id"])
+                heading = headings().get(r["id"], {}).get(lang) or headings().get(r["id"], {}).get("en")
+                if heading or current is None:
+                    title = (plain(markup.render(heading)) if heading else f"{chapter_book(book, lang)} {chapter}")
+                    href = url(lang, chapter_url(book, chapter)) + (f"#{section_id(r, chapter)}" if heading else "")
+                    current = [title, href, None, None, f"{chapter}:{refs.parse(r['refs'][0]).verse}"]
+                    sections.append(current)
+                tl = text_lang(r, lang)
+                if current[2] is None and r.get("wj", {}).get(tl, {}).get("B"):
+                    start, end = r["wj"][tl]["B"][0]
+                    words = plain(r["renderings"][tl]["B"][start:end]).strip().strip(QUOTE_MARKS).rstrip(",;:").strip()
+                    if words:
+                        current[2], current[3] = shorten(words), tl
+        out.append((book, [tuple(x) for x in sections if x[2]]))
+    return out
+
+
+def sayings_page(lang="en"):
+    q = owb_languages.READING[lang]["quotes"]
+    groups = "".join(
+        f'<section aria-labelledby="say-{book.lower()}"><h2 id="say-{book.lower()}">{html.escape(chapter_book(book, lang))}</h2>'
+        f'<ol class="q-list sayings">'
+        + "".join(f'<li><p class="q-refs"><a href="{href}">{html.escape(title)}</a> '
+                  f'<span class="say-ref">{html.escape(chapter_book(book, lang))} {where}</span></p>'
+                  f'<p class="q-text"{lang_attr(tl, lang)}>{q.format(html.escape(words))}</p></li>'
+                  for title, href, words, tl, where in items)
+        + "</ol></section>"
+        for book, items in sayings(lang) if items)
+    body = f"""
+<header class="page-head">
+<p class="eyebrow">{t(lang, "sayings.title")}</p>
+<h1>{t(lang, "sayings.heading")}</h1>
+<p class="dek">{t(lang, "sayings.dek")}</p>
+</header>
+{groups}
+"""
+    return page(lang, t(lang, "sayings.title"), body, path="/sayings/", current="/read/",
+                description=shorten(t(lang, "sayings.dek")))
+
+
 def quotations_page(lang="en"):
     """/quotations/: every explicit quotation of the Old Testament in the
     New, by New Testament book: the New Testament words as we translate
@@ -4673,6 +4769,7 @@ def worker_language(lang):
     c = catalog(lang)
     return {"ui": c["verse_page"], "cui": c["compare.ui"], "levels": c["levels"], "levelPage": c["level_page"],
             "forward": forward(lang), "notTranslated": t(lang, "footer.not_translated"),
+            "quotes": owb_languages.READING[lang]["quotes"],
             "books": {b: chapter_book(b, lang) for b, _ in books()},
             "crumbs": {b: book_crumbs(b, lang) for b, _ in books()},
             "chapters": {f"{b}.{ch}": chapter_name(load_chapter(b, ch)[0], b, ch, lang) for b, ch in chapters()},
@@ -6449,7 +6546,10 @@ def number(n, lang):
 # would be 54 MB). The files are named for what they hold, not the deploy,
 # so a link to one keeps working; the service worker leaves them alone.
 DOWNLOADS_DIR = "downloads"
-DOWNLOAD_FORMATS = ("usfm", "json")
+# OSIS is the format CrossWire's osis2mod makes SWORD modules from (the
+# modules many free Bible apps read); EPUB is for e-readers and phones, a
+# file to open as it is rather than a zip.
+DOWNLOAD_FORMATS = ("usfm", "json", "osis", "epub")
 # Where the downloads are published instead, when set: the GitHub release
 # .github/workflows/downloads.yml uploads them to, with downloads.json
 # (scripts/build_downloads.py) listing them. Making the 96 zips (131 MB)
@@ -6475,8 +6575,10 @@ def build_commit():
 
 def download_readme(m, fmt):
     missing = m["missing"]["count"]
-    what = ("one USFM file per book, numbered in canonical order" if fmt == "usfm"
-            else f"{m['edition']}.json: the books, chapters and verses as JSON")
+    what = {"usfm": "one USFM file per book, numbered in canonical order",
+            "json": f"{m['edition']}.json: the books, chapters and verses as JSON",
+            "osis": f"{m['edition']}.osis.xml: the whole text as one OSIS 2.1 document, from which\n"
+                    "CrossWire's osis2mod makes a SWORD module (versification KJV)"}[fmt]
     return f"""{m["title"]}, {m["language_name"]}, {m["level_name"]}
 {"=" * 40}
 
@@ -6531,19 +6633,23 @@ def downloads():
                 name, _, data, m = export.build(records, lang, level, fmt, expected=expected, paragraphs=paragraphs,
                                                 words_of_jesus=words_of_jesus.marked(),
                                                 generated_at=date, commit=commit)
+                if fmt == "epub":
+                    out[lang, level, fmt] = (name, data, m)   # an e-book is opened as it is; its first page has the licence
+                    continue
                 buf = io.BytesIO()
                 if fmt == "usfm":
                     buf.write(data)   # manifest.json and the books, to which the README and licence are added
                     mode = "a"
                 else:
-                    mode, name = "w", name.replace(".json", "-json.zip")
+                    mode, name = "w", (name.replace(".json", "-json.zip") if fmt == "json"
+                                       else name.replace(".osis.xml", "-osis.zip"))
                 with zipfile.ZipFile(buf, mode, zipfile.ZIP_DEFLATED) as z:
                     def put(path, text):
                         info = zipfile.ZipInfo(path, export.ZIP_DATE)
                         info.compress_type = zipfile.ZIP_DEFLATED
                         z.writestr(info, text.encode())
-                    if fmt == "json":
-                        put(f"{m['edition']}.json", data.decode())
+                    if fmt in ("json", "osis"):
+                        put(f"{m['edition']}.{'json' if fmt == 'json' else 'osis.xml'}", data.decode())
                         put("manifest.json", json.dumps(m, ensure_ascii=False, indent=1) + "\n")
                     put("README.txt", download_readme(m, fmt))
                     put("LICENSE", licence)
@@ -6604,12 +6710,18 @@ def download_page(lang="en"):
     levels = catalog(lang)["levels"]
     files, _ = download_listing()
     langs = sorted({code for code, _, _ in files}, key=lambda code: code != lang)
+    # The formats the listing has: a release made before a format was added lacks it.
+    formats = [fmt for fmt in DOWNLOAD_FORMATS if any(f == fmt for _, _, f in files)]
+    heads = "".join(f'<th scope="col">{d[fmt]}</th>' for fmt in formats)
     sections = []
     for code in langs:
         rows = []
         for level in export.LEVELS:
             cells = []
-            for fmt in DOWNLOAD_FORMATS:
+            for fmt in formats:
+                if (code, level, fmt) not in files:
+                    cells.append("<td></td>")
+                    continue
                 name, size, href, _ = files[code, level, fmt]
                 cells.append(f'<td><a href="{href}" download>{d[fmt]}</a> '
                              f'<span class="fine">{file_size(size, lang)}</span></td>')
@@ -6619,8 +6731,8 @@ def download_page(lang="en"):
         sections.append(f'<h2 id="dl-{code}"><span lang="{code}">{owb_languages.native(code)}</span></h2>\n'
                         f'<p>{counts}</p>\n'
                         f'<table class="status-table" aria-labelledby="dl-{code}"><thead><tr>'
-                        f'<th scope="col">{d["level"]}</th><th scope="col">{d["usfm"]}</th>'
-                        f'<th scope="col">{d["json"]}</th></tr></thead><tbody>{"".join(rows)}</tbody></table>')
+                        f'<th scope="col">{d["level"]}</th>{heads}'
+                        f'</tr></thead><tbody>{"".join(rows)}</tbody></table>')
     m = next(iter(files.values()))[3]
     built = d["built"].format(date=m["generated_at"][:10]) if m["generated_at"] else ""
     body = f"""
@@ -6632,6 +6744,7 @@ def download_page(lang="en"):
 <ul>
 <li>{d["usfm_note"]}</li>
 <li>{d["json_note"]}</li>
+{"".join(f"<li>{d[fmt + '_note']}</li>" for fmt in formats if fmt in ("osis", "epub"))}
 <li>{d["settings_note"]}</li>
 </ul>
 <p>{d["licence"]}</p>
@@ -8985,6 +9098,8 @@ def build(out):
         for j in journeys():
             add(journey_path(j["id"]), journey_page(j, lang))
         add("/quotations/", quotations_page(lang))
+        add("/verse-of-the-day/", votd_archive_page(lang))
+        add("/sayings/", sayings_page(lang))
         if lang == "en":
             for section in ENTITY_SECTIONS:
                 add(ENTITY_SECTIONS[section], entity_index_page(section))
