@@ -12,6 +12,7 @@ import base64
 import contextlib
 import datetime
 import functools
+import gc
 import hashlib
 import html
 import io
@@ -1881,6 +1882,12 @@ def chapter_pills(chaps, lang="en", current=None, total=None):
     return "".join(pill(have[n]) if n in have else
                    f'<span class="chap none" title="{missing}" aria-label="{n}: {missing}">{n}</span>'
                    for n in range(1, total + 1))
+
+
+def read_label(lang):
+    """The chapter lists' word for a chapter read to the end, which
+    web/site.js adds to the ones this browser has read (owb.done)."""
+    return f' data-read="{html.escape(catalog(lang)["reader.ui"]["chapter_read"])}"'
 
 
 def meter(done, total):
@@ -3804,7 +3811,7 @@ def chapter_strip(book, chapter, lang="en"):
     return (f'<nav class="chapstrip" aria-label="{t(lang, "reader.strip", book=name)}">'
             f'<a class="chap-book" href="{url(lang, book_url(book) if lang in book_languages(book) else f"/read/#{book.lower()}")}">'
             f'{icon(ICONS["book"], 16)}{name}</a>'
-            f'<span class="chap-pills">{chapter_pills(chaps, lang, chapter, BOOK_CHAPTERS[book])}</span>'
+            f'<span class="chap-pills"{read_label(lang)}>{chapter_pills(chaps, lang, chapter, BOOK_CHAPTERS[book])}</span>'
             f'<button type="button" class="chap-goto" data-open-search aria-keyshortcuts="/">'
             f'{icon(ICONS["search"], 15)}{t(lang, "reader.goto")}</button>'
             f'<a class="chap-goto chap-edition" href="{url(lang, edition_url(book))}">'
@@ -5368,7 +5375,7 @@ def read_page(lang="en"):
             f'<summary class="book-tile"><span class="book-tile-name">{name}</span>'
             f'<span class="book-progress{" done" if done == total else ""}">{progress}</span>'
             f'{meter(done, total)}</summary>'
-            f'<div class="book-open"><div class="chap-pills">{chapter_pills(chaps, lang, total=total)}</div>'
+            f'<div class="book-open"><div class="chap-pills"{read_label(lang)}>{chapter_pills(chaps, lang, total=total)}</div>'
             f'<p class="book-open-links">{page_link}{save_button(book, chaps, lang)}</p>'
             f'<details class="previews"><summary>{t(lang, "read.previews")}</summary>'
             f'<ul class="a-grid">{"".join(passage_card(p.book, p.chapter, lang) for p in chaps)}</ul>'
@@ -8740,7 +8747,7 @@ def search_page(lang="en"):
     browse = "".join(
         f'<div class="browse-book"><a class="browse-name" href="{url(lang, f"/read/#{book.lower()}")}">'
         f'{icon(ICONS["book"], 16)}{BOOK_NAMES[book][lang]}</a>'
-        f'<span class="chap-pills">{chapter_pills(chaps, lang)}</span></div>'
+        f'<span class="chap-pills"{read_label(lang)}>{chapter_pills(chaps, lang)}</span></div>'
         for book, chaps in books())
     ui = catalog(lang)["search.ui"]
     body = f"""
@@ -8939,6 +8946,16 @@ class Stages:
         return warnings
 
 
+# Caches keyed by language. Each language's pages are written in one pass, so
+# what these hold for a finished language is never read again; kept, they grew
+# the build by about 95 MB a language and took main to 7.6 GB of Render's 8 GB.
+def release_language_caches():
+    for cached in (book_notes, card_translation, chapter_indexed, reader_shared, article_link,
+                   search_documents, owb_notes.load_notes, owb_notes.load_cards):
+        cached.cache_clear()
+    gc.collect()
+
+
 def build(out):
     for cached in (_chapters, chapter_has, load_memory_plans, load_intro, book_languages, status_counts, _book_records, reader_verse_starts, _chapter_words, _reader_book_words, chapter_verses, versification_chapter_verses, book_reader_verses, _all_records, nav_menus, footer_links, passages, asset, served_web_file, translated_verses, catalog, book_refs, name_cards, term_uses,
                    search_documents, word_uses, series_numbers, chapter_articles, load_plans, plans_json, plans_json_url,
@@ -9065,6 +9082,7 @@ def build(out):
         add(MEMORIZE_PATH, memorize_page(lang))
         add(MY_PLANS_PATH, my_plans_page(lang), index=False)
         add("/groups/", groups_page(lang), index=False)
+        release_language_caches()
         stage.end()
     # The admin is in English only (admin_page).
     write(page_file("/admin/"), admin_page())
