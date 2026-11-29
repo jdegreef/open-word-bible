@@ -361,6 +361,67 @@ priest), باراباس, قیصر, آگوستوس, پولس, سولس, برنا�
 Each book's drafting pull request adds the names and terms it settled, in a
 section for the book, here.
 
+### Exodus
+
+- **Names**: موسی, هارون, مریم, فرعون, نیل, جوشن, رعمسیس, فیتوم, مدیان,
+  یترو / رعوئیل, صفوره, جرشوم, الیعزر, حوریب, سینا, ماره, ایلیم, بیابان سین,
+  رفیدیم, مسا و مریبه, عمالیق, یوشع, حور, ناداب, ابیهو, العازار, ایتامار,
+  بصلئیل بن اوری بن حور, اهولیاب بن اخیسامک.
+- **God's speech**: فرمود at L and B, گفت at R; Adonai YHWH as «خداوند
+  خدا» in decisions; no deity_pronoun spans. Aaron says شما to Moses at B
+  and R.
+- **Law (21-23)**: mishpatim احکام (L) / قوانین (B, R); Hebrew slave غلام
+  عبرانی (L, B) / برده (R); mot yumat «البته کشته شود» (L) / «باید کشته
+  شود» (B, R); ger غریب; mohar مهر (L) / بهای عروس (B, R). Speech from
+  20:22 runs open to 23:33, and 25:2 to 30:10, with “” inside «».
+- **Sanctuary**: mishkan مسکن (L, B) / خیمهٔ مقدس (R); خیمهٔ ملاقات;
+  صندوق (R صندوق عهد); شهادت (L, B) / لوح‌های عهد (R); کرسی رحمت (R adds
+  سرپوش صندوق); کروبی / کروبیان; parokhet پرده (L) / پردهٔ درونی (B, R);
+  قدس, قدس‌الاقداس (L) / بسیار مقدس (B, R); چراغدان; kaftor سیب (L) /
+  غنچه (B, R); نان تقدمه (L) / نان حضور (B, R); bronze برنج (L) / مفرغ
+  (B, R); tachash پوست خز (L) / چرم مرغوب (B, R); frames تخته (L) /
+  چارچوب (B, R); bars پشت‌بند; clasps تکمه (L) / گیره (B, R); molding
+  تاج (L) / حاشیه (B, R); poles عصا (L) / چوب‌دست (B) / میله (R); laver
+  حوض (L, B) / لگن بزرگ مفرغی (R).
+- **Priestly garments**: ایفود, سینه‌بند داوری, ردا, عمامه, اوریم و تمیم,
+  تنکه «قدوسیت برای خداوند» (L) / «مقدس برای خداوند» (B, R). Stones (28,
+  39): عقیق سرخ, یاقوت زرد, بریل / فیروزه, یاقوت کبود, زمرد / لعل, عقیق,
+  جمشت / زبرجد, جزع, یشم; shoham (onyx) is جزع throughout.
+- **Offerings**: terumah هدیهٔ افراشتنی (L) / هدیه (B) / هدیهٔ مخصوص (R);
+  tenufah هدیهٔ جنبانیدنی; milluim تخصیص (L) / انتصاب (B, R), "fill the
+  hand" literal at L; قربانی گناه, قربانی سوختنی, قربانی سلامتی, هدیهٔ
+  آردی, ریختنی (L) / نوشیدنی (B, R), هدیهٔ آتشین, بوی خوشایند, کفاره.
+  Sabbath is شبات. Feasts: عید فطیر / عید نان فطیر; عید حصاد / عید جمع
+  (L), عید درو / عید برداشت (B, R); عید هفته‌ها.
+- **Units** (spans at B and R, numbers in words at L): cubit about 45 cm
+  (ذراع); handbreadth یک کف دست, about 7.5 cm (L چهار انگشت); span یک وجب,
+  about 22 cm; shekel شکل, about 11.5 g; beka بقع, half a shekel; talent
+  قنطار, 3,000 shekels, about 34 kg; hin about 4 litres; a tenth of an
+  ephah about 2 litres.
+- **34:6** at L: «خدای رحیم و پرفیض، دیرخشم و سرشار از محبت وفادارانه و
+  وفا», Jonah 4:2's words in the order of Exodus. nacham (32:12, 14)
+  پشیمان شد (L) / منصرف شد (B) / تصمیمش را تغییر داد (R).
+- **Matched to the Persian NT**: 3:6 (Mark 12:26), 20:12 (Ephesians 6:2),
+  21:17 (Matthew 15:4), 21:24 (Matthew 5:38), 22:27 (Acts 23:5), 24:8
+  (Hebrews 9:20), 25:40 (Hebrews 8:5), 32:6 (1 Corinthians 10:7), 33:19
+  (Romans 9:15), 34:33 نقاب (2 Corinthians 3:13).
+- **Chapters 35-40** carry out 25-31 in the same words in the past tense;
+  L keeps the Hebrew singular ساخت for Bezalel, B and R often the plural.
+
+For reviewers:
+
+- "Sons of Israel" is بنی‌اسرائیل (L, B) / اسرائیلیان (R) with no gender
+  span, since the Persian names the whole people; the Persian NT puts a
+  gender span on the same phrase. Should one policy be chosen for both?
+- nacham (32:14): is «پشیمان شد» at L acceptable to readers when God is the
+  subject, or should L also use «منصرف شد»?
+- The stone names in 28:17-20 and 39:10-13 follow the English list, and
+  differ in places from Revelation 21:19-20; should both use one set?
+- 21:22-23: the injury that brings "life for life" is read as harm to the
+  mother or the child; does the Persian leave both readings open?
+- 38:8 «زنانی که ... خدمت می‌کردند»: the right weight for the women's
+  service at the tent?
+
 ### Jonah
 
 - **Names**: یونس, اَمِتّای (vowels marked at first use), نینوا, ترشیش, یافا.
