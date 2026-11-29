@@ -4883,6 +4883,82 @@
     voiceSel.hidden = all.length < 2;
   }
 
+  // Projector mode: the chapter a verse at a time in large type, full
+  // screen, for a church's screen. Arrow keys, space or a tap step
+  // through it; O shows the original under the verse; Esc closes.
+  var projectBtn = document.getElementById("project-start");
+  if (projectBtn) {
+    projectBtn.hidden = false;
+    projectBtn.addEventListener("click", function () {
+      var slides = [];
+      DATA.records.forEach(function (r) {
+        var lang = textLang(r);
+        splitVerses(r, render(r.renderings[lang][settings.level])).forEach(function (part) {
+          var last = slides[slides.length - 1];
+          if (last && last.v === part[0]) { last.text += " " + part[1]; return; }
+          slides.push({ v: part[0], text: part[1], lang: lang });
+        });
+      });
+      if (!slides.length) return;
+      var at = Math.max(0, slides.findIndex(function (x) { return x.v === String(currentVerse || ""); }));
+      var original = false;
+      var box = el("div", "projector");
+      box.setAttribute("role", "dialog");
+      box.setAttribute("aria-modal", "true");
+      box.setAttribute("aria-label", DATA.title);
+      box.tabIndex = -1;
+      var ref = el("p", "pj-ref");
+      var text = el("p", "pj-text");
+      text.setAttribute("aria-live", "polite");
+      var orig = el("p", "pj-orig");
+      orig.lang = DATA.source;
+      if (HEBREW) orig.dir = "rtl";
+      var hint = el("p", "pj-hint", t("project_hint"));
+      [ref, text, orig, hint].forEach(function (n) { box.appendChild(n); });
+      function show() {
+        var s = slides[at];
+        ref.textContent = DATA.title.replace(/[\d:\u2013\s]+$/, "") + " " + DATA.chapter + ":" + shownVerse(s.v);
+        text.textContent = s.text.trim();
+        if (s.lang !== settings.lang) text.lang = s.lang; else text.removeAttribute("lang");
+        var words = DATA.words[verseId(s.v)] || [];
+        orig.textContent = original ? OWBMarkup.joinWords(words) : "";
+        orig.hidden = !original;
+        // Long verses get smaller type, so each fits the screen.
+        box.style.setProperty("--pj-size", Math.max(2.2, Math.min(5.2, 520 / Math.sqrt(s.text.length + 40))) + "vmin");
+      }
+      function step(d) { at = Math.min(slides.length - 1, Math.max(0, at + d)); show(); }
+      function close() {
+        document.removeEventListener("keydown", keys, true);
+        if (document.fullscreenElement) document.exitFullscreen().catch(function () { /* already out */ });
+        box.remove();
+        projectBtn.focus();
+      }
+      function keys(e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === " " || e.key === "PageDown") step(1);
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp") step(-1);
+        else if (e.key === "Home") { at = 0; show(); }
+        else if (e.key === "End") { at = slides.length - 1; show(); }
+        else if (e.key === "o" || e.key === "O") { original = !original; show(); }
+        else if (e.key === "Escape") close();
+        else return;
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      box.addEventListener("click", function (e) {
+        var r = box.getBoundingClientRect();
+        step(e.clientX - r.left < r.width / 3 ? -1 : 1);
+      });
+      document.addEventListener("keydown", keys, true);
+      document.addEventListener("fullscreenchange", function gone() {
+        if (!document.fullscreenElement && box.isConnected && box.dataset.full) { document.removeEventListener("fullscreenchange", gone); close(); }
+      });
+      document.body.appendChild(box);
+      show();
+      box.focus();
+      if (box.requestFullscreen) box.requestFullscreen().then(function () { box.dataset.full = "1"; }).catch(function () { /* stays a full-window overlay */ });
+    });
+  }
+
   var startBtn = document.getElementById("listen-start");
   if (speech && window.SpeechSynthesisUtterance && startBtn) {
     startBtn.hidden = false;

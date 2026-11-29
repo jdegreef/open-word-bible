@@ -3341,6 +3341,29 @@ html[dir="rtl"] .term-book:not([open]) summary::before { transform: translateY(-
 @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
 @media print { .toast { display: none; } }
 
+/* Projector mode (reader.js): a verse at a time, full screen. */
+.projector { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; justify-content: center; gap: 3vmin;
+  padding: 6vmin 8vmin; background: #120f0b; color: #f4ecdf; cursor: pointer; outline: none; }
+.pj-ref { margin: 0; font-family: var(--sans); font-size: 2.6vmin; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #e0b45c; }
+.pj-text { margin: 0; font-family: var(--read-font, var(--serif)); font-size: var(--pj-size, 4.4vmin); line-height: 1.35; max-width: 70ch; }
+.pj-orig { margin: 0; font-family: var(--serif); font-size: calc(var(--pj-size, 4.4vmin) * .62); line-height: 1.4; color: #b9ad98; }
+.pj-hint { position: absolute; bottom: 2vmin; inset-inline: 8vmin; margin: 0; font-family: var(--sans); font-size: 13px; color: #8d826f; }
+.core-words h2 { font-size: 22px; }
+.core-word-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px 18px; }
+.core-word-list li { display: flex; align-items: baseline; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--line); }
+.cw-lemma { font-family: var(--serif); font-size: 18px; }
+.cw-gloss { flex: 1; color: var(--muted); font-size: 14px; }
+.cw-n { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.told-twice { width: 100%; border-collapse: collapse; font-family: var(--read-font, var(--serif)); font-size: 16.5px; line-height: 1.5; }
+.told-twice th { position: sticky; top: 0; padding: 8px 12px; background: var(--surface-2); text-align: start; font-family: var(--sans); font-size: 13px; }
+.told-twice td { width: 50%; padding: 10px 12px; vertical-align: top; border-bottom: 1px solid var(--line); }
+.told-twice tr.tt-same td { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.told-twice mark { background: var(--mark); color: inherit; border-radius: 3px; }
+.tt-ref { font-family: var(--sans); font-size: 12.5px; font-weight: 700; color: var(--muted); text-decoration: none; }
+.tt-index { padding-inline-start: 20px; display: grid; gap: 6px; }
+.chapter-told-twice { margin-top: 22px; font-size: 15px; }
+@media (max-width: 640px) { .told-twice { font-size: 15px; } .told-twice td { padding: 8px 6px; } }
+@media print { .chap-project { display: none !important; } }
 /* The verse-of-the-day archive and the words of Jesus (votd_archive_page,
    sayings_page): quotation lists, the day's verse marked. */
 .votd-today { display: inline-block; margin-inline-start: 8px; padding: 1px 9px; border-radius: 999px; font-size: 12px; font-weight: 700;
