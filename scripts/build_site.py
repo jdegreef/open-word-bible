@@ -1882,6 +1882,12 @@ def chapter_pills(chaps, lang="en", current=None, total=None):
                    for n in range(1, total + 1))
 
 
+def read_label(lang):
+    """The chapter lists' word for a chapter read to the end, which
+    web/site.js adds to the ones this browser has read (owb.done)."""
+    return f' data-read="{html.escape(catalog(lang)["reader.ui"]["chapter_read"])}"'
+
+
 def meter(done, total):
     """A progress meter, done of total (decorative: the text says it too)."""
     return f'<span class="meter" aria-hidden="true"><span style="width:{100 * done / total:.0f}%"></span></span>'
@@ -3793,7 +3799,7 @@ def chapter_strip(book, chapter, lang="en"):
     return (f'<nav class="chapstrip" aria-label="{t(lang, "reader.strip", book=name)}">'
             f'<a class="chap-book" href="{url(lang, book_url(book) if lang in book_languages(book) else f"/read/#{book.lower()}")}">'
             f'{icon(ICONS["book"], 16)}{name}</a>'
-            f'<span class="chap-pills">{chapter_pills(chaps, lang, chapter, BOOK_CHAPTERS[book])}</span>'
+            f'<span class="chap-pills"{read_label(lang)}>{chapter_pills(chaps, lang, chapter, BOOK_CHAPTERS[book])}</span>'
             f'<button type="button" class="chap-goto" data-open-search aria-keyshortcuts="/">'
             f'{icon(ICONS["search"], 15)}{t(lang, "reader.goto")}</button>'
             f'<a class="chap-goto chap-edition" href="{url(lang, edition_url(book))}">'
@@ -5272,7 +5278,7 @@ def read_page(lang="en"):
             f'<summary class="book-tile"><span class="book-tile-name">{name}</span>'
             f'<span class="book-progress{" done" if done == total else ""}">{progress}</span>'
             f'{meter(done, total)}</summary>'
-            f'<div class="book-open"><div class="chap-pills">{chapter_pills(chaps, lang, total=total)}</div>'
+            f'<div class="book-open"><div class="chap-pills"{read_label(lang)}>{chapter_pills(chaps, lang, total=total)}</div>'
             f'<p class="book-open-links">{page_link}{save_button(book, chaps, lang)}</p>'
             f'<details class="previews"><summary>{t(lang, "read.previews")}</summary>'
             f'<ul class="a-grid">{"".join(passage_card(p.book, p.chapter, lang) for p in chaps)}</ul>'
@@ -8644,7 +8650,7 @@ def search_page(lang="en"):
     browse = "".join(
         f'<div class="browse-book"><a class="browse-name" href="{url(lang, f"/read/#{book.lower()}")}">'
         f'{icon(ICONS["book"], 16)}{BOOK_NAMES[book][lang]}</a>'
-        f'<span class="chap-pills">{chapter_pills(chaps, lang)}</span></div>'
+        f'<span class="chap-pills"{read_label(lang)}>{chapter_pills(chaps, lang)}</span></div>'
         for book, chaps in books())
     ui = catalog(lang)["search.ui"]
     body = f"""
