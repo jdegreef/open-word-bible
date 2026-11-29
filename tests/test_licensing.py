@@ -56,10 +56,11 @@ class LicensingTest(unittest.TestCase):
 
     def pages(self):
         """Every text file the site serves, and each file in the downloads'
-        zips, one at a time (the site is gigabytes; held at once it fills
-        a CI runner's memory); fonts, share images and icons are binary."""
+        zips and e-books (an EPUB is a zip of text files), one at a time
+        (the site is gigabytes; held at once it fills a CI runner's memory);
+        fonts, share images and icons are binary."""
         for p in sorted(self.site.rglob("*")):
-            if p.suffix == ".zip":
+            if p.suffix in (".zip", ".epub"):
                 with zipfile.ZipFile(p) as z:
                     for name in z.namelist():
                         yield f"{p}/{name}", z.read(name).decode("utf-8")
