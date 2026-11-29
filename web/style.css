@@ -3132,6 +3132,31 @@ body.view-recall .text .memo-blank { min-height: 1em; }
 .ent-list { list-style: none; padding: 0; margin: 0 0 20px; columns: 3 14rem; column-gap: 24px; }
 .ent-list li { break-inside: avoid; margin: 0 0 4px; }
 .ent-hint { display: block; font-size: 12px; color: var(--muted); }
+/* A full entry (data/entries/): answer, facts box, passages, body, story, Q&A. */
+.ent-entry { max-width: 46rem; }
+.ent-answer { color: var(--text); }
+.ent-status { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+.ent-box { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 2px; margin: 0 0 28px; }
+.ent-box .label { margin: 0 0 10px; }
+.ent-section { margin: 0 0 28px; }
+.ent-section h2 { margin: 0 0 10px; }
+.ent-prose p { font-family: var(--serif); font-size: 18px; line-height: 1.6; margin: 0 0 14px; }
+.ent-cite { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.ent-passages, .ent-story, .ent-people, .ent-journeys { padding: 0; margin: 0 0 12px; list-style: none; }
+.ent-passages li { border-inline-start: 3px solid var(--accent-soft-border); padding: 2px 0 2px 14px; margin: 0 0 14px; }
+.ent-passage { font-family: var(--serif); font-size: 17px; line-height: 1.55; margin: 0 0 4px; }
+.ent-story { counter-reset: step; }
+.ent-story li { counter-increment: step; margin: 0 0 8px; padding-inline-start: 30px; position: relative; }
+.ent-story li::before { content: counter(step); position: absolute; inset-inline-start: 0; width: 22px; text-align: center;
+  font-size: 13px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 50%; }
+.ent-story li span, .ent-people li span { color: var(--muted); }
+.ent-story li a { font-weight: 600; margin-inline-end: 6px; }
+.ent-journeys { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.ent-people li { margin: 0 0 12px; }
+.ent-people li a { font-weight: 600; display: block; }
+.ent-qa h3 { font-size: 17px; margin: 0 0 4px; }
+.ent-qa p { margin: 0 0 16px; }
+.ent-sources ul { font-size: 14px; color: var(--muted); padding-inline-start: 18px; }
 
 /* Right to left (docs/adding-a-language.md, "Right to left"). A page in a
    language written right to left is <html dir="rtl">; margins, padding,
