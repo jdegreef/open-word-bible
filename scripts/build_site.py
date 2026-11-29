@@ -996,6 +996,7 @@ def footer_links(lang):
                *feeds,
                (url(lang, "/about/#credits"), t(lang, "nav.credits"), None),
                (url(lang, "/#help"), t(lang, "nav.help"), None),
+               (REVIEW_PATH, t(lang, "footer.adopt"), None if lang == "en" else "en"),
                (GITHUB_URL, t(lang, "nav.source"), None)]
     tail = [(url(lang, "/about/privacy/"), t(lang, "nav.privacy"), None),
             (url(lang, "/about/terms-of-use/"), t(lang, "nav.terms_of_use"), None)]
@@ -7086,6 +7087,68 @@ def legal_page(lang, key, path):
     return page(lang, c["title"], body, path=path, current="/about/", description=c["description"])
 
 
+# The review board (/review/, English): which books still need a named
+# reviewer in each layer, the meaning (checked against the Greek or Hebrew)
+# and each language's wording, so a reader who can review offers to adopt
+# one. The books and chapters come from content/; site.js fills in from
+# /api/review-board (backend/feedback/board.py) how much is approved and
+# whether a reviewer is on it, and sends an offer as a reader message of
+# kind "offer" for an editor to assign. It never names a reviewer.
+REVIEW_PATH = "/review/"
+REVIEW_LAYERS = (("grc", "Greek meaning", "Checked against the Greek New Testament by someone who reads it."),
+                 ("hbo", "Hebrew meaning", "Checked against the Hebrew and Aramaic Old Testament by someone who reads it."))
+
+
+def review_layers():
+    """(layer, name, note, [(book, chapters)]) for every review layer with
+    drafted books: the two meaning layers, then each reading language."""
+    out = []
+    for code, name, note in REVIEW_LAYERS:
+        found = [(b, len(ps)) for b, ps in books() if source_language(b) == code]
+        if found:
+            out.append((code, name, note, found))
+    for code in LANGUAGES:
+        found = [(b, len(ps)) for b, ps in books(code)]
+        if found:
+            name = owb_languages.READING[code]["name"]
+            native = owb_languages.native(code)
+            out.append((code, f"{name} wording" + (f" ({native})" if native != name else ""),
+                        f"Read by a native speaker of {name}, for whether it is natural, clear and faithful.", found))
+    return out
+
+
+def review_page(lang="en"):
+    layers = review_layers()
+    options = "".join(f'<option value="{code}">{html.escape(name)}</option>' for code, name, _, _ in layers)
+    sections = []
+    for i, (code, name, note, found) in enumerate(layers):
+        items = "".join(f'<li data-b="{b}"><span class="rb-name">{html.escape(BOOK_NAMES[b]["en"])}</span>'
+                        f' <span class="rb-ch">{n} ch.</span><span class="rb-state"></span></li>' for b, n in found)
+        sections.append(f'<section class="rb-layer" data-layer="{code}"{"" if i == 0 else " hidden"}>'
+                        f'<h2>{html.escape(name)}</h2><p class="fine">{html.escape(note)}</p><ul class="rb-books">{items}</ul></section>')
+    body = f"""
+<div class="prose review-board" id="review-board">
+<h1>Adopt a book</h1>
+<p class="dek">Every sentence of Open Word Bible is drafted with AI and stays marked as a draft until a named person reviews it. Pick a book you could review and offer to take it on. An editor will write to you about how review works.</p>
+<p>There are two kinds of review. A <strong>meaning</strong> reviewer reads Greek or Hebrew and checks what each sentence says against the original, with the reasons given for it. A <strong>wording</strong> reviewer is a native speaker of one of the reading languages and checks that the sentence is natural, clear and says that meaning.</p>
+<p>Offering doesn't commit you to anything, and your name is never shown on the site unless you agree to it.</p>
+<p class="rb-pick"><label for="rb-layer">Review layer</label> <select id="rb-layer">{options}</select></p>
+{"".join(sections)}
+<div class="rb-offer" hidden>
+<h2 class="rb-offer-title"></h2>
+<label for="rb-note">Anything an editor should know (optional): how you read the original or the language, and how much time you have.</label>
+<textarea id="rb-note" rows="4" maxlength="1500"></textarea>
+<p class="rb-actions"><button type="button" class="copy-link rb-send">Send my offer</button> <button type="button" class="copy-link rb-cancel">Cancel</button></p>
+<p class="rb-status" role="status"></p>
+</div>
+<p class="fine">Readers can also check a single sentence from the reader: open a verse, then <em>Send a note</em> and <em>Sentence check</em>.</p>
+</div>
+"""
+    return page(lang, "Adopt a book", body, path=REVIEW_PATH, current="/about/",
+                description="Help review Open Word Bible: pick a book that still needs a Greek or Hebrew reviewer or a native speaker, and offer to adopt it.",
+                translated=("en",))
+
+
 # The key-terms glossary: /terms/ lists every key term (data/key_terms.json)
 # and /terms/<slug>/ shows one with every place it is used in the drafted
 # text, so a reader can check that the translation keeps its word.
@@ -9253,6 +9316,8 @@ def build(out):
         add("/download/", download_page(lang))
         add("/about/privacy/", legal_page(lang, "privacy", "/about/privacy/"))
         add("/about/terms-of-use/", legal_page(lang, "terms_of_use", "/about/terms-of-use/"))
+        if lang == "en":
+            add(REVIEW_PATH, review_page(lang))
         add("/search/", search_page(lang), index=False)
         add("/compare/", compare_page(lang))
         add("/word/", word_page(lang))

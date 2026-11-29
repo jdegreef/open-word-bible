@@ -3082,8 +3082,51 @@
       noteKind = k;
       kinds.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.kind === k ? "true" : "false"); });
       field.placeholder = t("note_placeholder_" + k);
+      checks.hidden = k !== "check";
     }
-    ["suggestion", "question"].forEach(function (k) {
+    // "Check this sentence": for a reader who reads the original, three
+    // questions to answer against it, sent with the note as one message
+    // for editors (kind "check"). It never approves anything.
+    var checks = el("div", "check-questions");
+    checks.appendChild(el("p", "hint", t("check_intro")));
+    var answers = {};
+    var ANSWERS = ["yes", "no", "unsure"];
+    var QUESTIONS = [["q1", t("check_q1").replace("{L}", t("L")), "Literal follows the original"],
+                     ["q2", t("check_q2"), "Meaning decisions right"],
+                     ["q3", t("check_q3").replace("{B}", t("B")), "Balanced reads naturally"]];
+    QUESTIONS.forEach(function (q) {
+      var row = el("div", "check-q");
+      var id = "check-" + q[0];
+      var label = el("span", "check-label", q[1]);
+      label.id = id;
+      row.appendChild(label);
+      var seg = el("span", "seg seg-small");
+      seg.setAttribute("role", "group");
+      seg.setAttribute("aria-labelledby", id);
+      ANSWERS.forEach(function (a) {
+        var b = el("button", null, t("check_" + a));
+        b.type = "button";
+        b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          answers[q[0]] = answers[q[0]] === a ? null : a;
+          seg.querySelectorAll("button").forEach(function (x, i) {
+            x.setAttribute("aria-pressed", answers[q[0]] === ANSWERS[i] ? "true" : "false");
+          });
+        });
+        seg.appendChild(b);
+      });
+      row.appendChild(seg);
+      checks.appendChild(row);
+    });
+    // What editors read: the answers in English, then the note.
+    function messageText() {
+      if (noteKind !== "check") return field.value;
+      var lines = QUESTIONS.filter(function (q) { return answers[q[0]]; }).map(function (q) {
+        return q[2] + ": " + { yes: "yes", no: "no", unsure: "not sure" }[answers[q[0]]];
+      });
+      return lines.concat(field.value.trim() ? ["", field.value.trim()] : []).join("\n");
+    }
+    ["suggestion", "question", "check"].forEach(function (k) {
       var b = el("button", null, t("note_" + k));
       b.type = "button";
       b.dataset.kind = k;
@@ -3098,14 +3141,18 @@
     var status = el("p", "note-status");
     status.setAttribute("role", "status");
     send.addEventListener("click", function () {
-      if (!field.value.trim()) { status.textContent = t("note_empty"); field.focus(); return; }
+      if (!messageText().trim()) {
+        status.textContent = t(noteKind === "check" ? "check_empty" : "note_empty");
+        field.focus();
+        return;
+      }
       send.disabled = true;
       var api = document.querySelector('meta[name="owb-api"]').content;
       fetch(api + "/api/messages", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: "Bearer " + me.token },
         body: JSON.stringify({ kind: noteKind, verse: verseId(verse), lang: settings.lang, level: settings.level,
-                               text: field.value })
+                               text: messageText() })
       }).then(function (r) {
         if (r.status === 401) {
           try { localStorage.removeItem("owb.account"); } catch (e) { /* none */ }
@@ -3116,12 +3163,15 @@
           status.textContent = t("note_error");
         } else {
           noteDraft = field.value = "";
+          answers = {};
+          checks.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
           status.textContent = t("note_sent");
         }
       }, function () { status.textContent = t("note_error"); }).then(function () { send.disabled = false; });
     });
     box.appendChild(label);
     box.appendChild(kinds);
+    box.appendChild(checks);
     box.appendChild(field);
     var row = el("div", "note-row");
     row.appendChild(send);

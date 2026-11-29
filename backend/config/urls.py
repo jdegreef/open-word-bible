@@ -4,6 +4,7 @@ from django.urls import include, path
 from accounts import controls, google, passkeys
 from accounts import views as accounts
 from api import views
+from feedback import board as feedback_board
 from feedback import views as feedback
 from groups import views as groups
 from logia import views as logia
@@ -57,6 +58,7 @@ urlpatterns = [
     path("api/logia/likes", logia.like_counts),
     path("api/logia/likes/<str:key>", logia.liked),
     path("api/messages", feedback.messages),
+    path("api/review-board", feedback_board.board),
     path("api/admin/", include("staff.urls")),
     path("healthz", views.healthz),
 ]
