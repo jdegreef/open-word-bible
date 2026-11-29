@@ -61,6 +61,25 @@ class WordIndexTest(unittest.TestCase):
         self.assertTrue(all(len(row) == 4 for row in love))
 
 
+class FamilyTreesTest(unittest.TestCase):
+    def test_every_name_is_in_its_verse(self):
+        """Each name is spelled as our English has it in the sentence that
+        holds its verse, at some level."""
+        texts = {}
+        for tree in more_pages.FAMILY_TREES:
+            for _, line in tree["lines"]:
+                for name, vid, _ in line:
+                    book, chapter, _ = vid.split(".")
+                    if (book, chapter) not in texts:
+                        path = ROOT / "content" / book / f"{book}.{chapter}.json"
+                        if not path.exists():
+                            self.skipTest(f"{book} {chapter} is not in this build")
+                        texts[book, chapter] = json.loads(path.read_text(encoding="utf-8"))["records"]
+                    english = " ".join(text for r in texts[book, chapter] if vid in r["refs"]
+                                       for text in r["renderings"]["en"].values())
+                    self.assertIn(name, english, vid)
+
+
 class MorePagesTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -90,6 +109,11 @@ class MorePagesTest(unittest.TestCase):
         self.assertIn('class="unc-map"', text)
         self.assertIn(more_pages.uncertain_path("JHN"), text)
         self.assertIn('class="unc-list"', self.read(more_pages.uncertain_path("JHN")))
+
+    def test_family_trees_page(self):
+        text = self.read(more_pages.TREES_PATH)
+        self.assertIn('data-person="Kenan"', text)
+        self.assertEqual(text.count('id="jesus"'), 1)
 
     def test_readability_and_people_pages(self):
         self.assertIn("Flesch-Kincaid", self.read(more_pages.READABILITY_PATH))

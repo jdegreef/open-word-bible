@@ -3779,3 +3779,18 @@ a.unc-sq:hover, a.unc-sq:focus-visible { outline: 2px solid var(--text); outline
 .echo-2 { --echo: #2f9a73; }
 .echo-3 { --echo: #b04a8b; }
 .echo-4 { --echo: #8a7a2c; }
+
+/* Family trees (/family-trees/). */
+.ft-toc { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 0; list-style: none; }
+.ft-tree { margin: 28px 0; }
+.ft-lines { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); align-items: start; }
+.ft-line h3 { margin: 0 0 8px; font-size: 1rem; }
+.ft-line ol { list-style: none; padding: 0; margin: 0; position: relative; }
+.ft-line ol::before { content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px; background: var(--line-strong); }
+.ft-person { position: relative; padding: 3px 0 3px 24px; cursor: pointer; }
+.ft-person::before { content: ""; position: absolute; left: 2px; top: .72em; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+.ft-person a { font-weight: 600; }
+.ft-person span { display: block; font-size: .86rem; color: var(--muted); }
+.ft-person.hover::before { background: color-mix(in srgb, var(--accent) 40%, var(--bg)); }
+.ft-person.lit { background: var(--accent-soft, #ecebf7); border-radius: 6px; }
+.ft-person.lit::before { background: var(--accent); }

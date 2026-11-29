@@ -182,4 +182,29 @@
       })
       .catch(failed);
   })();
+  // ---- Family trees (/family-trees/) -------------------------------------
+  // A tap on a name (not its link) lights up the same person in every line.
+  (function () {
+    var box = document.getElementById("family-trees");
+    if (!box) return;
+    function light(key) {
+      box.querySelectorAll(".ft-person").forEach(function (li) {
+        li.classList.toggle("lit", li.getAttribute("data-person") === key);
+      });
+    }
+    box.addEventListener("click", function (e) {
+      var li = e.target.closest(".ft-person");
+      if (!li || e.target.closest("a")) return;
+      var key = li.getAttribute("data-person");
+      light(li.classList.contains("lit") ? null : key);
+    });
+    box.addEventListener("mouseover", function (e) {
+      var li = e.target.closest(".ft-person");
+      if (li) box.querySelectorAll('.ft-person[data-person="' + li.getAttribute("data-person").replace(/"/g, "") + '"]')
+        .forEach(function (x) { x.classList.add("hover"); });
+    });
+    box.addEventListener("mouseout", function () {
+      box.querySelectorAll(".ft-person.hover").forEach(function (x) { x.classList.remove("hover"); });
+    });
+  })();
 })();
