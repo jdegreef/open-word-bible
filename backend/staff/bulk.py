@@ -170,6 +170,14 @@ def bulk(request):
     seen = data.get("seen") if action == "approve" else None
     if seen is not None and not (isinstance(seen, dict) and all(isinstance(v, str) for v in seen.values())):
         raise ValidationError({"seen": "Send the digests the preview gave, by record.", "code": "invalid"})
+    # A sentence the preview didn't show (an import put it back on the
+    # chapter's list since) is never approved unread.
+    unseen = [s for s in todo if seen is not None and s.record_id not in seen]
+    if unseen:
+        s = unseen[0]
+        return Response({"detail": f"{verse_label(s.refs[0])} wasn't in the preview, so nothing was approved. "
+                                   "Preview again to see what is there now.", "code": "changed",
+                         "record": s.record_id}, status=status.HTTP_409_CONFLICT)
     events = {}
     try:
         with transaction.atomic():

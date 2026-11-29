@@ -152,8 +152,13 @@ def revoke(request, role_id):
                          "code": "super_admin"}, status=status.HTTP_400_BAD_REQUEST)
     label = role.as_json()["label"]
     email = role.user.username
+    user, layer = role.user, role.language
     role.delete()
     record(request.user, "role.revoke", email, role=label)
+    # Their open review in that layer will never be finished by them now.
+    if role.kind in (K.SCHOLAR_REVIEWER, K.LANGUAGE_REVIEWER) and layer:
+        from .assignments import close_for   # assignments imports notify, which reads this module's callers
+        close_for(user, [layer], by=request.user)
     return Response(status=status.HTTP_204_NO_CONTENT)
 
 
