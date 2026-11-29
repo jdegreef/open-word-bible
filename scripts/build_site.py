@@ -181,7 +181,6 @@ ICONS = {
     "check": '<path d="M20 6 9 17l-5-5"/>',
     "calendar": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
     "bookmark": '<path d="M6 3h12v18l-6-4-6 4z"/>',
-    "listen": '<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>',
     "download": '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>',
     "user": '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
     "search": '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
@@ -3804,8 +3803,6 @@ def chapter_strip(book, chapter, lang="en"):
             f'{icon(ICONS["search"], 15)}{t(lang, "reader.goto")}</button>'
             f'<a class="chap-goto chap-edition" href="{url(lang, edition_url(book))}">'
             f'{icon(ICONS["book"], 15)}{catalog(lang)["edition"]["read"]}</a>'
-            f'<button type="button" class="chap-goto chap-listen" id="listen-start" hidden>'
-            f'{icon(ICONS["listen"], 15)}{t(lang, "reader.listen")}</button>'
             f'<span class="chap-progress">{progress}</span></nav>')
 
 

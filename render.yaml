@@ -79,9 +79,8 @@ services:
         name: X-Frame-Options
         value: DENY
       # Nothing on the site uses these but passkeys (web/account.js), which
-      # the site's own pages may make and use. Listen uses speechSynthesis,
-      # and sharing uses navigator.share and the clipboard, none of which
-      # these cover.
+      # the site's own pages may make and use. Sharing uses navigator.share
+      # and the clipboard, which these don't cover.
       - path: /*
         name: Permissions-Policy
         value: "accelerometer=(), autoplay=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), hid=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-create=(self), publickey-credentials-get=(self), serial=(), usb=(), xr-spatial-tracking=(), browsing-topics=()"
