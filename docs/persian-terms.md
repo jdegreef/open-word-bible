@@ -375,6 +375,52 @@ section for the book, here.
 - **Exodus 34:6** as Jonah quotes it (4:2): خدایی پرفیض و رحیم، دیرخشم و سرشار
   از محبت وفادارانه (L); to be matched when Exodus is drafted.
 
+### Leviticus
+
+- **Names**: هارون, ناداب, ابیهو, العازار, ایتامار, میشائیل, الصافان,
+  عزیئیل, عزازیل (16:8-26, kept as a name), مولک, شلومیت دختر دبری از سبط
+  دان (24:11).
+- **God's speech**: «موسی را خطاب کرده، گفت» (L) / «با موسی سخن گفت و
+  فرمود» (B) / «به موسی گفت» (R); no deity_pronoun spans. The long speeches
+  open with «“ and close where the English does (25:2 to 26:45).
+- **Offerings**: قربانی سوختنی, هدیهٔ آردی, قربانی سلامتی, قربانی گناه,
+  قربانی جبران, as in Genesis, Exodus and the NT (the glossary's older terms
+  are not used); هدیهٔ آتشین, بوی خوشایند, کفاره. Fat پیه.
+- **Clean and unclean**: پاک / نجس, طهارت / تطهیر; the priest's ruling حکم
+  به نجاست/طهارت (L) / نجس، پاک اعلام کند (B) / بگوید که نجس است (R); shut
+  up محبوس سازد (L) / جدا نگاه دارد (B) / دور از دیگران نگاه دارد (R).
+- **Skin disease (13-14)**: tsara'at برص (L) / بیماری پوستی سخت (B, R);
+  nega بلا (L) / زخم; قوبا (scall), بهق (rash), آماس / ورم, قشر / پوسته,
+  لکهٔ براق, گوشت زنده / خام. Mold in cloth and houses بلای برص (L) / کپک
+  (B, R). Discharge (15) جریان (L) / ترشح.
+- **Day of Atonement (16)**: کرسی رحمت, حجاب / پرده; haqqodesh (the inner
+  room) قدس (L) / قدس‌الاقداس (B, R). Afflict yourselves جان‌های خود را ذلیل
+  سازید (L) / با روزه فروتن سازید (B) / روزه بگیرید و فروتن سازید (R).
+- **Holiness laws (17-22)**: statute forever فریضهٔ ابدی (L) / قانونی
+  همیشگی (B) / قانونی برای همیشه (R); abomination مکروه (L, B) /
+  نفرت‌انگیز (R); uncover nakedness کشف عورت (L) / همبستر شدن (B, R);
+  tevel آمیختگی (L) / آمیختگی ناروا (B) / درهم آمیخته (R); goat-demons
+  دیوها (L) / دیوهای بزشکل (B, R).
+- **Festivals (23)**: Sabbath سبت (L) / شبات (B, R); mo'adim مواسم (L) /
+  عیدهای مقرر (B) / عیدهای مخصوص (R); miqra qodesh محفل مقدس (L) / اجتماع
+  مقدس (B) / گردهمایی مقدس برای عبادت (R); Passover فصح (L) / عید پسح (B,
+  R); Booths عید خیمه‌ها, with سایبان (B) / کلبه (R); blasts کرنا.
+- **Land (25)**: یوبیل; go'el ولی (L) / خویشاوند رهاننده (B) / رهاننده (R).
+  cherem (27) حرام‌شده (L) / کاملا وقف (B, R).
+- **Units** (spans at B and R): shekel شکل (L keeps مثقال in 27), gerah
+  جیره; ephah about 20 litres; a tenth of an ephah about 2 litres (two
+  tenths about 4, three about 6); hin about 4 litres (a quarter about 1);
+  log لج about a third of a litre; homer حومر about 200 litres.
+- **Matched to the Persian NT**: 11:44-45 (1 Peter 1:16), 18:5 (Romans 10:5,
+  Galatians 3:12), 19:18 (Matthew 22:39), 26:12 at B (2 Corinthians 6:16).
+
+For reviewers:
+
+- "Sons of Israel" again has no gender span (see Exodus). The same applies
+  to هر کس / کسی / یکدیگر / فرزندان where the English has a gender span.
+- برص at L for tsara'at: some readers will take it as leprosy in the modern
+  sense. Is the B and R wording «بیماری پوستی سخت» enough of a guide?
+
 ### Ruth
 
 - **Names**: الیملک, محلون, کلیون, عُرفه (with the damma, so it is not read
