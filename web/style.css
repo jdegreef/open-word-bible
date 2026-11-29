@@ -3688,3 +3688,53 @@ html[dir="rtl"] .tl-whole, html[dir="rtl"] .tl-track { direction: ltr; }
 .find-word { display: inline-flex; gap: 6px; align-items: baseline; text-decoration: none; color: inherit; }
 .find-text { font-family: var(--serif); font-size: 1.15em; }
 .find-gloss { color: var(--muted); font-size: .9em; }
+
+/* Where we weren't sure (/uncertain/, scripts/more_pages.py). */
+.unc-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 5px; margin: 8px 0 6px; }
+.unc-sq { display: grid; gap: 1px; padding: 7px 4px; border-radius: 7px; text-align: center; text-decoration: none; color: var(--text); font-size: .78rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.unc-code { font-weight: 700; }
+.unc-pct { opacity: .85; }
+.unc-0 { background: var(--accent-soft, #ecebf7); }
+.unc-1 { background: color-mix(in srgb, var(--accent) 25%, var(--bg)); }
+.unc-2 { background: color-mix(in srgb, var(--accent) 45%, var(--bg)); }
+.unc-3 { background: color-mix(in srgb, var(--accent) 70%, var(--bg)); color: var(--bg); }
+.unc-4 { background: var(--accent); color: var(--bg); }
+a.unc-sq:hover, a.unc-sq:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
+.unc-legend { display: flex; gap: 4px; align-items: center; }
+.unc-legend i { width: 22px; height: 10px; padding: 0; border-radius: 3px; display: inline-block; }
+.unc-list { list-style: none; padding: 0; display: grid; gap: 10px; }
+.unc-item { padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.unc-item p { margin: 0; }
+.unc-meta { font-size: .88rem; color: var(--muted); }
+.unc-choice { font-family: var(--serif); margin-top: 4px !important; }
+.unc-alt { color: var(--muted); font-size: .92rem; margin-top: 4px !important; }
+
+/* How hard is each level to read? (/readability/) */
+.table-scroll { overflow-x: auto; }
+.read-levels { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 1.05rem; }
+
+/* "Was this note helpful?" under a footnote (web/reader.js noteVote). */
+.note-vote { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px !important; padding-top: 8px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.note-vote-btn { padding: 2px 10px; border: 1px solid var(--line-strong); border-radius: 999px; background: none; font: inherit; color: var(--text); cursor: pointer; }
+.note-vote-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.note-vote-status { flex-basis: 100%; }
+.note-vote-status:empty { display: none; }
+
+/* History of this sentence, at the foot of the panel (reader.js historySection). */
+.history { margin: 18px 0 6px; border-top: 1px solid var(--line); padding-top: 10px; font-family: var(--sans); }
+.history summary { cursor: pointer; font-weight: 700; }
+.history-status { margin: 8px 0; color: var(--muted); font-size: .92rem; }
+.history-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: .92rem; }
+.history-list li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 2px 10px; }
+.history-at { color: var(--muted); font-variant-numeric: tabular-nums; }
+.history-before, .history-after { grid-column: 2; font-family: var(--serif); }
+.history-before { color: var(--muted); }
+.history-after { text-decoration: none; }
+
+/* The people behind the text (/people/). */
+.people-list { list-style: none; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.people-card { padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.people-card h3 { margin: 0 0 4px; }
+.people-card p { margin: 4px 0; }
+.people-approved { font-weight: 600; }
+.people-checkers { columns: 14rem; padding-left: 1.2em; }

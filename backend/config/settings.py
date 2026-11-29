@@ -88,6 +88,7 @@ INSTALLED_APPS = [
     "groups",
     "staff",
     "logia",
+    "public",
 ]
 
 MIDDLEWARE = [

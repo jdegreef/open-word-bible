@@ -598,6 +598,19 @@
     });
     api("/api/me/prefs", {}, T).then(showPrefs).catch(function () { /* offline */ });
 
+    // Thank me by name on /people/ for the sentences I check
+    // (backend/public/, PublicProfile.credit).
+    var creditForm = document.getElementById("credit-form"), creditNote = document.getElementById("credit-note");
+    if (creditForm) {
+      creditForm.addEventListener("change", function () {
+        api("/api/me/credit", { method: "PATCH", body: { credit: creditForm.credit.checked } }, T)
+          .then(function (c) { creditForm.credit.checked = c.credit; creditNote.textContent = T.saved; })
+          .catch(function (err) { failed(err, creditNote); });
+      });
+      api("/api/me/credit", {}, T).then(function (c) { creditForm.credit.checked = c.credit; })
+        .catch(function () { /* offline */ });
+    }
+
     // Signed-in devices.
     var devicesNote = document.getElementById("devices-note");
     function showDevices(list) {
