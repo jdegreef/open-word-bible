@@ -4853,6 +4853,9 @@
     box.appendChild(p);
     return quote;
   })();
+  // What a verse shows that is not its words: the verse number, footnote
+  // letters and cross-reference marks (all in <sup>) and echo tags.
+  var SKIP = "sup, .echo-tags";
   function drawSample() {
     if (!sampleEl) return;
     var verse = document.querySelector("#text .verse[data-v]");
