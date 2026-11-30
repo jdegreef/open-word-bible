@@ -25,7 +25,8 @@ OWBAdmin.module(function (A) {
   // approval (which forgets the queue's reads) and keeps its order.
   var QUEUE = null;
   // The queue's filters, kept in the address (#review?layer=grc&book=ISA).
-  var REVIEW = { layer: sessionTab("review.layer", ""), book: sessionTab("review.book", ""), state: sessionTab("review.state", "todo") };
+  var REVIEW = { layer: sessionTab("review.layer", ""), book: sessionTab("review.book", ""), state: sessionTab("review.state", "todo"),
+                 order: sessionTab("review.order", "") };
   VIEWS.review = function (arg) {
     var parts = arg ? arg.split("/") : [];
     return parts[1] ? reviewSentence(parts[0], parts[1]) : reviewQueue(parts[0] || REVIEW.layer);
@@ -169,7 +170,7 @@ OWBAdmin.module(function (A) {
     var more = A.moreButton();
     var offset = 0, d = null, rows = null;
     function query() {
-      return "/api/admin/review/?layer=" + encodeURIComponent(layer) + "&book=" + filters.book + "&state=" + filters.state + "&offset=" + offset;
+      return "/api/admin/review/?layer=" + encodeURIComponent(layer) + "&book=" + filters.book + "&state=" + filters.state + "&order=" + filters.order + "&offset=" + offset;
     }
     function draw(page) {
       if (!offset) {
@@ -213,7 +214,14 @@ OWBAdmin.module(function (A) {
     });
     var status = h("p", { class: "admin-note", role: "status" });
     var pick = queuePicker(function () { return layer; }, status, function () { return d && d.layer ? d.layer.name : ""; });
-    function refilter() { offset = 0; rememberTab("review.book", filters.book); rememberTab("review.state", filters.state); keepAddress(true); later(more, load()); }
+    function refilter() {
+      offset = 0;
+      rememberTab("review.book", filters.book);
+      rememberTab("review.state", filters.state);
+      rememberTab("review.order", filters.order);
+      keepAddress(true);
+      later(more, load());
+    }
     // A layer remembered from before may no longer be the account's.
     return load().catch(function (e) {
       if (e.status !== 403 || !layer) throw e;
@@ -230,11 +238,14 @@ OWBAdmin.module(function (A) {
       var stateSel = select("review-state", [["todo", "To review"], ["", "Every sentence"], ["not_reviewed", "Not reviewed"],
         ["changed", "Changed since approval"], ["flagged", "Flagged"], ["approved", "Approved"]], filters.state);
       stateSel.addEventListener("change", function () { filters.state = stateSel.value; refilter(); });
+      // Most read first: the chapters readers opened most in the last 30 days.
+      var orderSel = select("review-order", [["", "Bible order"], ["reads", "Most read first"]], filters.order);
+      orderSel.addEventListener("change", function () { filters.order = orderSel.value; refilter(); });
       return [head("Text", "Review: " + d.layer.name, d.layer.kind === "meaning"
         ? "Check what the " + d.layer.books + " says: the literal gloss and the meaning decisions behind every language. Approving moves a sentence on from AI-assisted."
         : "Check how " + d.layer.name.replace(/ wording$/, "") + " says it, at every level, against the meaning. Each approval names you and holds until the wording changes."),
         h("div", { class: "admin-toolbar" }, layerSel ? h("label", null, "Layer ", layerSel) : null,
-          h("label", null, "Book ", bookSel), h("label", null, "Show ", stateSel)),
+          h("label", null, "Book ", bookSel), h("label", null, "Show ", stateSel), h("label", null, "Order ", orderSel)),
         status, pick.bar, body, more];
     });
   }

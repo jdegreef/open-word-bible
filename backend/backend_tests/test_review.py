@@ -375,6 +375,14 @@ class QueueOrderTest(AdminTestCase):
         self.assertEqual(list(Sentence.objects.order_by("book_order").values_list("book", flat=True).distinct()),
                          ["MAT", "JHN", "ACT", "REV"])
 
+    def test_most_read_chapters_first(self):
+        from staff.models import ChapterReads
+        ChapterReads.objects.create(book="ACT", chapter=1, views=50)
+        ChapterReads.objects.create(book="JHN", chapter=10, views=20)
+        self.assertEqual(self.records("&order=reads"),
+                         ["ACT.1.1.s1", "JHN.10.1.s1", "MAT.1.1.s1", "JHN.2.1.s1", "JHN.2.1.s2", "REV.1.1.s1"])
+        self.assertEqual(self.reviewer.get("/api/admin/review/?layer=en&order=x").status_code, 400)
+
     def test_paging_and_state_filters(self):
         self.act("JHN.2.1.s1")
         self.act("ACT.1.1.s1", "flag", "Wrong word")
