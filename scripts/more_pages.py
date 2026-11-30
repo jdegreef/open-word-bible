@@ -669,7 +669,7 @@ def debated_page(bs):
         slug = vid.lower().replace(".", "-")
         ours = " ".join(bs.verse_text(r, vid) for r in records)
         rows = []
-        for r, d in debated_decisions(records, entry):
+        for _r, d in debated_decisions(records, entry):
             alts = "".join(f"<li>{esc(bs.plain(a))}</li>" for a in d["alternatives"])
             rows.append(f'<div class="deb-decision"><p class="deb-cat">{esc(cats.get(d["category"], d["category"]))}'
                         f'{" · uncertain" if d.get("uncertain") else ""}</p>'
