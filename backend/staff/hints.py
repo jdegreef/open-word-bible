@@ -74,14 +74,15 @@ def _check_hits(s, layer):
     from . import checks
     if layer not in languages.READING:
         return []
-    answer = cache.get(f"staff.checks.{layer}.{checks.content_stamp(layer)}")
+    answer = checks.cached(layer)
     if answer is None:
         answer = ChecksAnswer.objects.filter(language=layer).values_list("answer", flat=True).first()
     if not answer:
         return []
-    hits = answer["notes"]["hits"] + answer["glossary"]["verses"]["hits"]
+    hits = [h for h in answer["notes"]["hits"] + answer["glossary"]["verses"]["hits"] if h.get("record") == s.record_id]
+    fine = checks.dismissed(layer) if hits else set()   # found fine in Checks: not shown here either
     return [{"kind": h["kind"], "levels": h.get("levels", [h.get("level")]), "text": h.get("text", ""),
-             "term": h.get("term") or h.get("choice", "")} for h in hits if h.get("record") == s.record_id]
+             "term": h.get("term") or h.get("choice", "")} for h in hits if checks.signature(h) not in fine]
 
 
 def _shared_runs(s, layer):

@@ -11,7 +11,7 @@ the migration that adds them and for `manage.py recount_drafted`.
 from collections import Counter
 
 from django.db import transaction
-from django.db.models import Count, F
+from django.db.models import Count, F, Max, Sum
 from django.db.models.expressions import RawSQL
 
 from .models import DraftedCount, Rendering, Sentence
@@ -70,3 +70,13 @@ def using(word_ids):
     if not ids:
         return Sentence.objects.none()
     return Sentence.objects.filter(id__in=RawSQL(_USING.format(table=Sentence._meta.db_table), (ids,)))
+
+
+def content_stamp():
+    """A string that changes when a sentence is added, saved again (an
+    import saves each one it changes) or removed, from two index lookups
+    and the stored drafted counts: counting the sentences read the whole
+    61 MB table each time, on the busiest admin pages."""
+    s = Sentence.objects.aggregate(i=Max("id"), t=Max("updated_at"))
+    drafted = DraftedCount.objects.aggregate(n=Sum("sentences"))["n"] or 0
+    return "{}.{}.{}".format(s["i"] or 0, s["t"].timestamp() if s["t"] else 0, drafted)
