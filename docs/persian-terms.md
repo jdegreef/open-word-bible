@@ -1493,3 +1493,63 @@ For reviewers:
   کبود, عقیق سفید, زمرد, جزع, عقیق سرخ, زبرجد, یاقوت سبز, یاقوت زرد, عقیق
   سبز, یاقوت آسمانی, جمست). Several ancient stones are uncertain; would a
   reviewer prefer other names?
+
+### Genesis
+
+- **Names, chapters 1-11**: عدن, فیشون, حویله, جیحون, کوش, دجله, فرات,
+  آشور; قائن, هابیل, نود, خنوخ, لمک, عاده, ظله, یابال, یوبال, توبال‌قائن,
+  نعمه, شیث, انوش, متوشالح; نفیلیم; نوح, سام, حام, یافث, آرارات; the table
+  of nations (ch 10) as جومر, ماجوج, مادای, یاوان, ترشیش, کتیم, مصرایم (L
+  only), نمرود, شنعار, صیدون, سدوم, عموره, عابر, یقطان, اوفیر; بابل, تارح,
+  ناحور, هاران (the man) / حاران (the town), اور کلدانیان.
+- **Names, chapters 12-50**: ابرام / ابراهیم, سارای / سارا, لوط,
+  ملکیصدق, شالیم, هاجر, اسماعیل, اسحاق, ابیملک, جرار, بئرشبع, موریا,
+  ربکا, لابان, عیسو, ادوم, یعقوب, اسرائیل, لیه, راحیل, زلفه, بلهه, دینه,
+  بیت‌ئیل, لوز, ایل‌بیت‌ئیل, فدان‌ارام, جلعاد, مصفه, محنایم, یبوق,
+  فنی‌ئیل / فنوئیل, سوکوت, شکیم, حمور, حوی, مکفیله, عفرون, ممری, حبرون,
+  قریهٔ اربع, بنی‌حت (L) / حیتیان; دبوره, الون‌باکوت, افراته, بیت‌لحم,
+  بن‌اونی, بنیامین, مجدل‌عدر; the twelve sons روبین, شمعون, لاوی, یهودا,
+  دان, نفتالی, جاد, اشیر, یساکار, زبولون, یوسف, بنیامین; عیر, اونان,
+  شیله, تامار, حیره, عدولام, عینایم, تمنه, فارص, زارح; فوطیفار,
+  صفنات‌فعنیح, اسنات, فوطی‌فارع, اون, منسی, افرایم, جوشن, رعمسیس, اطاد,
+  آبل‌مصرایم, ماکیر. Esau's and Seir's lines (ch 36) and Jacob's family
+  (46:8-27) follow the older Persian spellings; Serah is ساره, apart from
+  Sarah سارا.
+- **Names of God**: خدای متعال (El Elyon), خدای قادر مطلق (El Shaddai),
+  خدای جاودان (El Olam), قادر یعقوب, شبان, صخرهٔ اسرائیل (49:24).
+- **Words**: گنبد (raqia), ژرفا (tehom), صورت and شباهت (image, likeness),
+  یاور ... همتا (ezer kenegdo), کروبیان, کشتی (the ark), طوفان (L, B) / سیل
+  (R), کمان (L, B) / رنگین‌کمان (R), قربانی سوختنی, پلکان (Jacob's
+  stairway), بت‌های خانگی (teraphim), مهرگیاه (mandrakes), مهر (L) /
+  شیربها (B, R) for the bride-price, حق نخست‌زادگی, عروس (daughter-in-law),
+  حق برادرشوهری (levirate duty, 38:8), امیر (L) / سر طایفه (B) / رهبر
+  طایفه (R) for alluf, ردای بلند تا مچ‌ها (L) / ردای آستین‌بلند (B) /
+  ردای ویژه با آستین‌های بلند (R) for Joseph's robe, چاه (L, R) /
+  آب‌انبار (B) for bor, جادوگران (chartummim), فال گرفتن (divination),
+  شئول (L) / گور (B, R) for Sheol, پیدایش (L) for toledot.
+- **Hinneni**: اینک حاضرم (L, B), بله، اینجا هستم (R); Joseph to his father
+  in 37:13 حاضرم / حاضرم، می‌روم.
+- **Hesed**: of God as the table above (محبت وفادارانه / پایدار / همیشگی);
+  between people نیکویی (L), وفاداری (B), مهربانی (R) (21:23, 40:14), and
+  محبت و وفاداری for hesed ve'emet (24:49, 47:29).
+- **God's speech**: فرمود at L and B, گفت at R; the angel of
+  {{divine_name:خداوند|یهوه}} uses گفت at every level.
+- **Address (B and R)**: شما to masters, kings, guests and officials:
+  Jacob to Esau, Joseph to Potiphar's wife and to Pharaoh's officials, the
+  brothers to Joseph and to his steward, the Egyptians to Joseph, the court
+  to Pharaoh. Court speech of Pharaoh in the third person at L and B
+  (41:10, 41:16, 41:25). Literal keeps the Hebrew singular.
+- **Quotations kept with the New Testament**: 15:6 (Romans 4:3), 21:10
+  (Galatians 4:30), 25:23 (Romans 9:12).
+- **Units at B and R**: شکل with metric weight (20:16, 23:15-16, 37:28,
+  45:22), پیمانه for seah (18:6), ذراع for the ark's cubits.
+
+For reviewers:
+
+- 6:6-7 God's regret (nacham): پشیمان شد (L), افسوس خورد (B), متأسف شد (R),
+  apart from the relenting forms used in Jonah. Is that the right split?
+- 37:3 Joseph's robe: is «ردای بلند تا مچ‌ها» clear at Literal, or would
+  readers expect the traditional «ردای رنگارنگ» with a footnote?
+- 49:10 «تا آن که از آن اوست بیاید» for Shiloh: keep this reading, or
+  transliterate «شیلوه» at Literal with a footnote?
+- 46:17 «ساره» for Serah: clear enough beside «سارا»?
