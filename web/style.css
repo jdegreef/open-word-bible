@@ -3883,3 +3883,19 @@ a.unc-sq:hover, a.unc-sq:focus-visible { outline: 2px solid var(--text); outline
   .ws-tools, .worksheet .actions, .worksheet + script { display: none; }
   .worksheet .verse-section { break-inside: avoid; }
 }
+
+/* Embeds (/embed/, web/embed.js) and the developer page */
+.owb-verse { margin: 1em 0; padding: .8em 1em; border-inline-start: 4px solid var(--accent); background: var(--surface); line-height: 1.55; }
+.owb-verse sup { font-size: .7em; color: var(--muted); margin-inline-end: .15em; }
+.owb-verse footer { margin-top: .5em; font-size: .85em; }
+.owb-pop { position: absolute; z-index: 50; max-width: min(360px, 90vw); padding: 10px 12px; border-radius: 8px; background: var(--surface); color: var(--text); box-shadow: 0 6px 24px rgba(0,0,0,.18); font-size: .9rem; line-height: 1.5; }
+.owb-pop b { display: block; margin-bottom: 2px; }
+.owb-pop small { display: block; margin-top: 6px; color: var(--muted); }
+.dev-section { margin: 28px 0; }
+.dev-code { overflow-x: auto; padding: 12px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); font-size: .85rem; line-height: 1.5; white-space: pre; }
+
+/* A collection shared as a link (web/saved.js #share=) */
+.saved-shared { margin: 0 0 32px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.saved-shared h2 { margin-top: 0; }
+.saved-share { margin-inline-start: 8px; }
+.saved-share-done { color: var(--muted); }

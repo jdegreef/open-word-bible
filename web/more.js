@@ -455,6 +455,21 @@
     tools.appendChild(print);
     box.insertBefore(tools, box.firstChild);
   })();
+  // ---- Embed code (/embed/) ------------------------------------------------------
+  (function () {
+    var ref = document.getElementById("embed-ref"), level = document.getElementById("embed-level"),
+      out = document.getElementById("embed-code");
+    if (!ref || !out) return;
+    function draw() {
+      var r = ref.value.trim().toUpperCase().replace(/\s+/g, "");
+      out.textContent = '<blockquote class="owb-verse" data-ref="' + r + '" data-level="' + level.value + '">\n' +
+        "  " + r + "\n</blockquote>\n" +
+        '<script src="' + location.origin + '/embed.js" async></' + "script>";
+    }
+    ref.addEventListener("input", draw);
+    level.addEventListener("change", draw);
+    draw();
+  })();
   // ---- Bible stories (/stories/N/): larger text, remembered ------------------
   (function () {
     var story = document.getElementById("story"), button = document.getElementById("story-size");

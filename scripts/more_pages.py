@@ -924,15 +924,175 @@ def classroom_page(bs):
                                "to set a class, free to copy and hand out.")
 
 
+# --- Sharing: verse embeds and the reference tagger (/embed/, /embed.js) ------------
+#
+# web/embed.js, served at a fixed URL with the English book names filled in:
+# the names, SBL abbreviations (data/book_abbreviations.json), each with and
+# without the space after a numeral ("1 Cor", "1Cor"), and a few others
+# people write.
+
+EMBED_PATH = "/embed/"
+EXTRA_NAMES = {"PSA": ["Psalms", "Ps", "Pss", "Psa"], "SNG": ["Song of Solomon", "Song"],
+               "PRO": ["Prov"], "JHN": ["Jn"], "MRK": ["Mk"], "MAT": ["Mt"], "LUK": ["Lk"],
+               "REV": ["Rev"], "PHM": ["Philem"], "JUD": ["Jude"]}
+
+
+def embed_books(bs):
+    out = []
+    for code in bs.refs._ORDER:
+        name = bs.chapter_book(code, "en")
+        short = bs.BOOK_ABBREVIATIONS.get(code, {}).get("en", name)
+        names = [name, short, *EXTRA_NAMES.get(code, [])]
+        for n in list(names):
+            m = re.match(r"^([123]) ?(.+)$", n)
+            if m:
+                names += [f"{m[1]} {m[2]}", f"{m[1]}{m[2]}"]
+        others = sorted({n for n in names if n != name}, key=names.index)
+        out.append([code, bs.chapter_url(code, 1).split("/")[1], name, others])
+    return out
+
+
+def embed_js(bs):
+    text = (bs.ROOT / "web" / "embed.js").read_text(encoding="utf-8")
+    return text.replace("/*BOOKS*/[]", json.dumps(embed_books(bs), ensure_ascii=False, separators=(",", ":")), 1)
+
+
+DATA_VERSION = 1
+DEVELOPERS_PATH = "/developers/"
+SITE = "https://openwordbible.org"
+
+
+def _code(text):
+    return f"<pre class=\"dev-code\"><code>{html.escape(text)}</code></pre>"
+
+
+def embed_page(bs):
+    verse = (f'<blockquote class="owb-verse" data-ref="JHN.3.16" data-level="B">\n'
+             f'  For God so loved the world... (John 3:16)\n</blockquote>\n'
+             f'<script src="{SITE}/embed.js" async></script>')
+    tagger = f'<script src="{SITE}/embed.js" data-tag async></script>'
+    body = f"""
+<header class="page-head">
+<p class="eyebrow"><a href="{DEVELOPERS_PATH}">For developers</a></p>
+<h1>Put the Bible on your site</h1>
+<p class="dek">Show verses on a church site, a blog or a course page with one line of HTML, or let every reference on your pages show its verse when someone points at it. The text is public domain (CC0), so there is nothing to sign up for and no licence line you must keep.</p>
+</header>
+<section class="dev-section" id="verse">
+<h2>A verse on your page</h2>
+<p>Write the reference as <code>BOOK.chapter.verse</code>, or a range like <code>ROM.8.28-30</code>, with the book's three-letter code (<code>GEN</code>, <code>PSA</code>, <code>MAT</code>, <code>1CO</code>...). Whatever you put inside is shown until the verse loads, and stays if it can't.</p>
+{_code(verse)}
+<p><code>data-level</code> is <code>L</code> (Literal), <code>B</code> (Balanced, the default) or <code>R</code> (Readable). <code>data-lang</code> picks one of our languages (<code>es</code>, <code>fr</code>, <code>sw</code>...), falling back to English for a verse not yet translated.</p>
+<form class="cls-form" id="embed-form">
+<label>Reference <input id="embed-ref" value="PSA.23.1-3"></label>
+<label>Level <select id="embed-level"><option value="L">Literal</option><option value="B" selected>Balanced</option><option value="R">Readable</option></select></label>
+</form>
+<p class="fine">Copy this:</p>
+<pre class="dev-code"><code id="embed-code"></code></pre>
+<p>Sites that read oEmbed (WordPress, Ghost, Discourse and others) can embed a verse from its link alone: paste a verse's address, like <code>{SITE}/jhn/3/16/</code>, on a line of its own.</p>
+</section>
+<section class="dev-section" id="tagger">
+<h2>References that show their verse</h2>
+<p class="owb-no-tag">Add this once, before <code>&lt;/body&gt;</code>. References in your text, such as "John 3:16", "Rom 8:28-30" or "1 Cor 13:4", become links to the verse here and show it when pointed at or focused. Links, headings you mark <code>class="owb-no-tag"</code>, code and form fields are left alone.</p>
+{_code(tagger)}
+</section>
+<section class="dev-section">
+<h2>Try it</h2>
+<p class="embed-demo">This week we read John 3:16-17, Rom 8:28 and Psalm 23:1.</p>
+<blockquote class="owb-verse" data-ref="PSA.23.1-3" data-level="R">The LORD is my shepherd (Psalm 23:1-3).</blockquote>
+</section>
+<p class="fine">Verses load from this site's public files (<a href="{DEVELOPERS_PATH}">documented here</a>). Nothing is tracked.</p>
+<script src="{bs.asset("more.js")}" defer></script>
+<script src="/embed.js" data-tag data-no-style defer></script>
+"""
+    return bs.page("en", "Put the Bible on your site", body, path=EMBED_PATH, current="/about/", translated=("en",),
+                   description="Embed Bible verses on any website with one line of HTML, or turn references into "
+                               "verse previews. Public domain text, free and without sign-up.")
+
+
+def data_version(bs):
+    return json.dumps({"version": DATA_VERSION, "commit": bs.BUILD_COMMIT,
+                       "verses": f"/{bs.VERSES_DIR}/{{BOOK}}/{{chapter}}.json",
+                       "editions": f"/{bs.EDITIONS_DIR}/{{BOOK}}/{{chapter}}.json",
+                       "words": f"/{bs.WORDS_DIR}/{{shard}}.json", "word_shards": bs.WORD_SHARDS,
+                       "licence": "CC0-1.0 (our text); editions keep their own licences"}, indent=1)
+
+
+def developers_page(bs):
+    verses = """{
+  "v": {"16": {"en": {"L": "...", "B": "...", "R": "..."}, "es": {...}}},
+  "p": [1, 16],               verses that open a paragraph
+  "q": {"en": [21]},          verses set as poetry lines, by language
+  "c": {"web": {"17": "..."}} other Bibles' text where ours is not ready yet
+}"""
+    words = """{
+  "<lemma>": {
+    "s": "G26", "lang": "grc", "tr": "agapē",
+    "g": [["love", 106]],     glosses and how often
+    "n": 116,                 occurrences
+    "v": ["MAT.24.12", ...],  the first verses
+    "r": {"en": [["love", 98, "MAT.24.12"]]}   how our text renders it
+  }
+}"""
+    shard = """function shard(lemma) {          // FNV-1a over UTF-16 code units
+  var h = 0x811c9dc5;
+  for (var i = 0; i < lemma.length; i++) {
+    h ^= lemma.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h % 256;
+}"""
+    body = f"""
+<header class="page-head">
+<h1>For developers</h1>
+<p class="dek">The whole translation as plain JSON files you can fetch from any site or app: no key, no sign-up, no rate limit beyond good manners. The text is CC0, so you may copy, change and ship it however you like.</p>
+</header>
+<section class="dev-section">
+<h2>Version</h2>
+<p><a href="/data-version.json"><code>/data-version.json</code></a> names the layout of these files. Its <code>version</code> changes only when a shape changes in a way that could break you; <code>commit</code> changes with every deploy, so you can tell when to fetch again.</p>
+{_code(data_version(bs))}
+<p>All of these are served with <code>Access-Control-Allow-Origin: *</code>.</p>
+</section>
+<section class="dev-section">
+<h2>Verses</h2>
+<p><code>/verses/&lt;BOOK&gt;/&lt;chapter&gt;.json</code>, for example <a href="/verses/JHN/3.json"><code>/verses/JHN/3.json</code></a>: every verse of a chapter in every language it has, at the three levels: L (Literal), B (Balanced) and R (Readable). Book codes are the USFM three-letter codes.</p>
+{_code(verses)}
+<p>The text keeps two kinds of markup. <code>{{{{name:first|second}}}}</code> is a reader setting (how God's name is shown, inclusive language and so on): show the first option unless you offer the choice, except <code>deity_pronoun</code>, whose default is the second. <code>\\q</code> starts a poetry line; read it as a space or a line break. The rules are in <a href="https://github.com/jdegreef/open-word-bible/blob/main/owb/markup.py">owb/markup.py</a>.</p>
+</section>
+<section class="dev-section">
+<h2>Other Bibles</h2>
+<p><code>/editions/&lt;BOOK&gt;/&lt;chapter&gt;.json</code>: public-domain Bibles in our verse numbering, <code>{{"kjv": {{"16": "..."}}, "web": {{...}}}}</code>, for comparison. Each keeps its own licence (see <a href="/about/#credits">credits</a>).</p>
+</section>
+<section class="dev-section">
+<h2>Words</h2>
+<p><code>/words/&lt;n&gt;.json</code>, n from 0 to {bs.WORD_SHARDS - 1}: each Greek, Hebrew and Aramaic dictionary form, with its glosses, where it occurs and how our text translates it. A word is in shard n:</p>
+{_code(shard)}
+{_code(words)}
+</section>
+<section class="dev-section">
+<h2>Whole books and more</h2>
+<ul>
+<li><a href="/download/">Downloads</a>: the whole translation as OSIS, USFM, plain text and more, and modules for Bible software.</li>
+<li><a href="{EMBED_PATH}">Embeds and the reference tagger</a>: verses on any web page with one line of HTML.</li>
+<li><a href="https://github.com/jdegreef/open-word-bible">The source</a>: every sentence's record, its decisions and its alignment to the original words, under <code>content/</code>.</li>
+</ul>
+</section>
+<p class="fine">Glosses are MACULA's Berean and Cherith glosses. Please don't scrape the HTML pages: everything on them is in these files.</p>
+"""
+    return bs.page("en", "For developers", body, path=DEVELOPERS_PATH, current="/about/", translated=("en",),
+                   description="Free Bible JSON files: every verse in every language and level, other public-domain "
+                               "Bibles, and Greek and Hebrew words, CC0 with CORS.")
+
+
 def english_pages(bs):
     """{path: html}: the English-only pages this module adds."""
     return {GRAMMAR_PATH: grammar_page(bs), FIND_PATH: find_page(bs), **uncertain_pages(bs),
             READABILITY_PATH: readability_page(bs), PEOPLE_PATH: people_page(bs),
             TREES_PATH: family_trees_page(bs), SAY_PATH: say_page(bs),
             DEBATED_PATH: debated_page(bs), REVIEW_WORDS_PATH: word_review_page(bs),
-            CLASSROOM_PATH: classroom_page(bs), **story_pages(bs)}
+            CLASSROOM_PATH: classroom_page(bs), **story_pages(bs),
+            EMBED_PATH: embed_page(bs), DEVELOPERS_PATH: developers_page(bs)}
 
 
 def site_files(bs):
     """{path: text}: the data files this module adds."""
-    return {}
+    return {"embed.js": embed_js(bs), "data-version.json": data_version(bs)}

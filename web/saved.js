@@ -110,7 +110,100 @@
         draw();
       });
       tagsBox.appendChild(del);
+      var share = el("button", "button ghost saved-share", T.share);
+      share.type = "button";
+      share.addEventListener("click", function () { shareCollection(tag, share); });
+      tagsBox.appendChild(share);
     }
+  }
+
+  // ---- A collection shared as a link ------------------------------------------
+  // /saved/#share=<data>: the collection itself, deflated and base64url, so
+  // nothing is stored anywhere but in the link. {v: 1, n: name, i: [[id,
+  // text, note, lang], ...]}, id a verse ("JHN.3.16") or a passage
+  // ("JHN.3.16-21").
+  function b64(bytes) {
+    var s = "";
+    for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function unb64(text) {
+    var s = atob(text.replace(/-/g, "+").replace(/_/g, "/"));
+    var out = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+    return out;
+  }
+  function squeeze(text, way) {
+    var stream = new Blob([text]).stream().pipeThrough(way === "in" ? new CompressionStream("deflate-raw")
+                                                                     : new DecompressionStream("deflate-raw"));
+    return new Response(stream).arrayBuffer().then(function (b) { return new Uint8Array(b); });
+  }
+  function shareCollection(name, button) {
+    var its = items().filter(function (it) { return S.hasTag(it.m, name); }).map(function (it) {
+      return [it.id, it.m.text || "", it.m.n || "", it.m.lang || ""];
+    });
+    var json = JSON.stringify({ v: 1, n: name, i: its });
+    squeeze(json, "in").then(function (bytes) {
+      var link = location.origin + location.pathname + "#share=" + b64(bytes);
+      if (navigator.share) return navigator.share({ title: name, url: link }).catch(function () { return copy(link); });
+      return copy(link);
+    }).catch(function () { button.textContent = T.share_failed; });
+    function copy(link) {
+      return navigator.clipboard.writeText(link).then(function () { button.textContent = T.share_copied; });
+    }
+  }
+  function drawShared(raw) {
+    var panel = el("section", "saved-shared");
+    box.parentNode.insertBefore(panel, box);
+    squeeze(unb64(raw), "out").then(function (bytes) {
+      var d = JSON.parse(new TextDecoder().decode(bytes));
+      if (!d || d.v !== 1 || !Array.isArray(d.i)) throw new Error("bad");
+      var name = S.cleanTag(d.n) || "Shared";
+      panel.appendChild(el("h2", null, fill(T.shared_title, { name: name })));
+      panel.appendChild(el("p", "fine", T.shared_dek));
+      var ul = el("ul", "saved-items");
+      var good = d.i.filter(function (x) {
+        return Array.isArray(x) && /^([1-4A-Z]{3})\.(\d+)\.(\d+)(?:-(\d+))?$/.test(x[0]) &&
+          data.order.indexOf(x[0].split(".")[0]) >= 0;
+      });
+      good.forEach(function (x) {
+        var p = x[0].match(/^([1-4A-Z]{3})\.(\d+)\.(\d+)(?:-(\d+))?$/);
+        var it = { book: p[1], chapter: +p[2], from: +p[3], to: +(p[4] || p[3]) };
+        var li = el("li", "saved-item"), head = el("p", "saved-head"), a = el("a", null, ref(it));
+        a.href = href(it);
+        head.appendChild(a);
+        li.appendChild(head);
+        if (x[1]) {
+          var q = el("p", "saved-text", String(x[1]));
+          if (x[3] && x[3] !== LANG) q.lang = String(x[3]);
+          li.appendChild(q);
+        }
+        if (x[2]) li.appendChild(el("p", "saved-note", String(x[2])));
+        ul.appendChild(li);
+      });
+      panel.appendChild(ul);
+      var save = el("button", "button", T.shared_save);
+      save.type = "button";
+      save.addEventListener("click", function () {
+        var marks = S.read("owb.marks"), notes = S.read("owb.notes"), now = Date.now();
+        good.forEach(function (x) {
+          var all = x[0].indexOf("-") > 0 ? notes : marks, m = S.kept(all[x[0]]) ? all[x[0]] : {};
+          if (!m.text && x[1]) { m.text = String(x[1]).slice(0, 2000); if (x[3]) m.lang = String(x[3]); }
+          if (!m.n && x[2]) m.n = String(x[2]).slice(0, 5000);
+          m.t = S.withTag(m.t, name, true);
+          m.at = now;
+          all[x[0]] = m;
+        });
+        S.write("owb.marks", marks, "owb:marks");
+        S.write("owb.notes", notes, "owb:notes");
+        save.replaceWith(el("p", "saved-share-done", fill(T.shared_saved, { name: name })));
+        tag = name;
+        draw();
+      });
+      panel.appendChild(save);
+    }).catch(function () {
+      panel.appendChild(el("p", "notice", T.shared_broken));
+    });
   }
 
   function drawBooks() {
@@ -365,6 +458,7 @@
   var hash = decodeURIComponent(location.hash.slice(1));
   if (hash === "words") view = "words";
   else if (hash.indexOf("c=") === 0) tag = hash.slice(2);
+  else if (location.hash.indexOf("#share=") === 0) drawShared(location.hash.slice(7));
   // Changes in another tab, or from another device (a sync).
   window.addEventListener("storage", function (e) {
     if (/^owb\.(marks|notes|words|lookups)$/.test(e.key || "")) draw();

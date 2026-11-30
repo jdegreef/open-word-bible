@@ -3469,7 +3469,18 @@ def verse_page(vid, lang="en"):
                 description=shorten(f"{name}: {levels.get('B', '')}") if levels.get("B")
                 else ui["description" + suffix].format(ref=name),
                 card=og_card_chapter(book, chapter), translated=verse_languages(vid),
-                head=markdown_alternate(verse_page_url(vid), lang) if vid in verse_page_ids() else "")
+                head=(markdown_alternate(verse_page_url(vid), lang) if vid in verse_page_ids() else "")
+                + oembed_link(verse_page_url(vid), lang))
+
+
+# The oEmbed answer for a verse page (cloudflare/worker.js oembed, so only
+# where the Worker serves the site), named in the page's head for the sites
+# that look for it there; cloudflare/render.js writes the same link.
+def oembed_link(path, lang):
+    if not WORKER_PAGES:
+        return ""
+    target = urllib.parse.quote(SITE_URL + url(lang, path), safe="")
+    return f'\n<link rel="alternate" type="application/json+oembed" href="{html.escape(SITE_URL)}/oembed?url={html.escape(target)}">'
 
 
 # Plain Markdown copies of the English chapter and verse pages, beside each

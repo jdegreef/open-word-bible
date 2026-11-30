@@ -77,3 +77,26 @@ test("the data scripts and a chapter page's notes read as JSON", () => {
   assert.deepEqual(R.pageNotes('<script type="application/json" id="owb-data">{"notes":{"r":{"d":{"reason":"y"}}}}</script>'),
                    { r: { d: { reason: "y" } } });
 });
+
+test("oEmbed answers a verse page's link with a blockquote embed.js fills", async () => {
+  const { oembed } = await import("../../cloudflare/worker.js");
+  const files = {
+    "/verses/JHN/3.json": { v: { 16: { en: { B: "For God so loved {{divine_name:the LORD|Yahweh}}'s world." } } } },
+    "/_worker/en.json": { books: { JHN: "John" } },
+  };
+  const env = { ASSETS: { fetch: async (req) => {
+    const path = new URL(req.url).pathname;
+    return path in files ? new Response(JSON.stringify(files[path])) : new Response("", { status: 404 });
+  } } };
+  const ask = (target) => oembed(env, new Request(`https://openwordbible.org/oembed?url=${encodeURIComponent(target)}`));
+  const r = await ask("https://openwordbible.org/jhn/3/16/");
+  assert.equal(r.status, 200);
+  const body = await r.json();
+  assert.equal(body.type, "rich");
+  assert.equal(body.title, "John 3:16");
+  assert.match(body.html, /data-ref="JHN\.3\.16"/);
+  assert.match(body.html, /the LORD&#x27;s world/);
+  assert.match(body.html, /src="https:\/\/openwordbible\.org\/embed\.js"/);
+  assert.equal((await ask("https://openwordbible.org/jhn/3/")).status, 404);
+  assert.equal((await ask("https://example.com/jhn/3/16/")).status, 404);
+});
