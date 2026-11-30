@@ -1083,6 +1083,59 @@ def developers_page(bs):
                                "Bibles, and Greek and Hebrew words, CC0 with CORS.")
 
 
+# --- Church kit (/church/) ----------------------------------------------------------
+#
+# A passage as slides (shown full screen here, or as text that worship
+# software and PowerPoint's "Slides from Outline" read), and as bulletin text
+# with a credit line. web/more.js reads the verses from /verses/.
+
+CHURCH_PATH = "/church/"
+CREDIT_LINE = "Scripture from the Open Word Bible (openwordbible.org), public domain."
+
+
+def church_page(bs):
+    data = {"books": classroom_books(bs), "verses": f"/{bs.VERSES_DIR}/", "credit": CREDIT_LINE}
+    body = f"""
+<header class="page-head">
+<h1>Church kit</h1>
+<p class="dek">Put a reading on the screen, in the bulletin or in a newsletter. The Open Word Bible is public domain: there are no fees, no reporting and no limits on how much you use.</p>
+</header>
+<form class="cls-form" id="ck-form">
+<label>Book <select id="ws-book"></select></label>
+<label>Chapter <input id="ws-chapter" type="number" min="1" value="1" inputmode="numeric"></label>
+<label>Verses <input id="ws-from" type="number" min="1" value="1" inputmode="numeric"></label>
+<label>to <input id="ws-to" type="number" min="1" value="6" inputmode="numeric"></label>
+<label>Level <select id="ck-level"><option value="L">Literal</option><option value="B" selected>Balanced</option><option value="R">Readable</option></select></label>
+<label>God's name <select id="ck-name"><option value="0" selected>the LORD</option><option value="1">Yahweh</option></select></label>
+<label class="cls-check"><input type="checkbox" id="ck-numbers"> Verse numbers</label>
+<button class="button" type="submit">Make slides</button>
+</form>
+<p class="cls-status" id="ck-status" aria-live="polite"></p>
+<section class="ck-out" id="ck-out" hidden>
+<h2>Slides</h2>
+<p class="actions"><button class="button" type="button" id="ck-present">Show full screen</button>
+<button class="button ghost" type="button" id="ck-worship">Download for worship software</button>
+<button class="button ghost" type="button" id="ck-outline">Download for PowerPoint</button></p>
+<p class="fine">Worship software (ProPresenter, EasyWorship, OpenLP and others) imports the first file as one slide for each paragraph. In PowerPoint, choose New Slide, then Slides from Outline, and pick the second. In full screen, use the arrow keys or tap; Escape leaves.</p>
+<div class="ck-slides" id="ck-slides"></div>
+<h2>Bulletin text</h2>
+<textarea class="ck-bulletin" id="ck-bulletin" rows="8" readonly></textarea>
+<p class="actions"><button class="button ghost" type="button" id="ck-copy">Copy</button></p>
+</section>
+<section class="cls-section">
+<h2>Using it</h2>
+<p>Credit is welcome but not required: <q>{html.escape(CREDIT_LINE)}</q> Every sentence is still a draft until a named reviewer approves it, so read a passage through before Sunday. The <a href="/download/">downloads</a> have the whole text for software that takes a full Bible.</p>
+</section>
+<noscript><p class="notice">The church kit needs JavaScript.</p></noscript>
+<script type="application/json" id="ck-data">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>
+<script src="{bs.asset("markup.js")}" defer></script>
+<script src="{bs.asset("more.js")}" defer></script>
+"""
+    return bs.page("en", "Church kit", body, path=CHURCH_PATH, current="/read/", translated=("en",),
+                   description="Free Bible slides for worship software and PowerPoint, and bulletin text, from a "
+                               "public-domain translation: no fees and no reporting.")
+
+
 def english_pages(bs):
     """{path: html}: the English-only pages this module adds."""
     return {GRAMMAR_PATH: grammar_page(bs), FIND_PATH: find_page(bs), **uncertain_pages(bs),
@@ -1090,7 +1143,7 @@ def english_pages(bs):
             TREES_PATH: family_trees_page(bs), SAY_PATH: say_page(bs),
             DEBATED_PATH: debated_page(bs), REVIEW_WORDS_PATH: word_review_page(bs),
             CLASSROOM_PATH: classroom_page(bs), **story_pages(bs),
-            EMBED_PATH: embed_page(bs), DEVELOPERS_PATH: developers_page(bs)}
+            EMBED_PATH: embed_page(bs), DEVELOPERS_PATH: developers_page(bs), CHURCH_PATH: church_page(bs)}
 
 
 def site_files(bs):
