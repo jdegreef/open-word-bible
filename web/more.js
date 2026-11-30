@@ -13,6 +13,49 @@
     var node = document.getElementById(id);
     return node ? JSON.parse(node.textContent) : null;
   }
+  // The book, chapter and verse fields of the classroom and church kits
+  // (#ws-book, #ws-chapter, #ws-from, #ws-to), for books [[code, name,
+  // source, {chapter: last verse}]]. Returns {book, chapter, from, to}, or
+  // null after saying why on the chapter field.
+  function passagePicker(list) {
+    var books = {};
+    var pick = document.getElementById("ws-book"), chapter = document.getElementById("ws-chapter"),
+      from = document.getElementById("ws-from"), to = document.getElementById("ws-to");
+    list.forEach(function (b) {
+      books[b[0]] = { name: b[1], chapters: b[3] };
+      var o = el("option", null, b[1]);
+      o.value = b[0];
+      pick.appendChild(o);
+    });
+    function limits() {
+      var chs = books[pick.value].chapters, nums = Object.keys(chs).map(Number);
+      chapter.min = Math.min.apply(null, nums);
+      chapter.max = Math.max.apply(null, nums);
+      var last = chs[chapter.value];
+      if (last) { from.max = last; to.max = last; }
+    }
+    var q = new URLSearchParams(location.search);
+    if (q.get("b") && books[q.get("b")]) pick.value = q.get("b");
+    if (q.get("c")) chapter.value = q.get("c");
+    limits();
+    pick.addEventListener("change", function () { chapter.value = chapter.min; limits(); });
+    chapter.addEventListener("change", limits);
+    return {
+      books: books,
+      value: function () {
+        var chs = books[pick.value].chapters;
+        if (!chs[chapter.value]) {
+          chapter.setCustomValidity("Not translated yet");
+          chapter.reportValidity();
+          chapter.setCustomValidity("");
+          return null;
+        }
+        var a = Math.max(1, +from.value || 1);
+        return { book: pick.value, name: books[pick.value].name, chapter: +chapter.value, from: a,
+                 to: Math.min(chs[chapter.value], Math.max(a, +to.value || a)) };
+      },
+    };
+  }
 
   // ---- Search by original word and grammar (/grammar/find/) -------------
   (function () {
@@ -334,47 +377,19 @@
   (function () {
     var DATA = json("cls-data");
     if (!DATA) return;
-    var books = {}, byName = {};
+    var picker = passagePicker(DATA.books), books = picker.books, byName = {};
     DATA.books.forEach(function (b) {
-      books[b[0]] = { name: b[1], chapters: b[3] };
       // "Psalm" or "Psalms", "John" or "JHN".
       [b[1].toLowerCase(), b[1].toLowerCase() + "s", b[0].toLowerCase()].forEach(function (k) {
         if (!byName[k]) byName[k] = b[0];
       });
     });
-    var form = document.getElementById("ws-form"), pick = document.getElementById("ws-book");
-    var chapter = document.getElementById("ws-chapter"), from = document.getElementById("ws-from"),
-      to = document.getElementById("ws-to");
-    DATA.books.forEach(function (b) {
-      var o = el("option", null, b[1]);
-      o.value = b[0];
-      pick.appendChild(o);
-    });
-    function limits() {
-      var chs = books[pick.value].chapters, nums = Object.keys(chs).map(Number);
-      chapter.min = Math.min.apply(null, nums);
-      chapter.max = Math.max.apply(null, nums);
-      var last = chs[chapter.value];
-      if (last) { from.max = last; to.max = last; }
-    }
-    var q = new URLSearchParams(location.search);
-    if (q.get("b") && books[q.get("b")]) pick.value = q.get("b");
-    if (q.get("c")) chapter.value = q.get("c");
-    limits();
-    pick.addEventListener("change", function () { chapter.value = chapter.min; limits(); });
-    chapter.addEventListener("change", limits);
-    form.addEventListener("submit", function (ev) {
+    document.getElementById("ws-form").addEventListener("submit", function (ev) {
       ev.preventDefault();
-      var chs = books[pick.value].chapters;
-      if (!chs[chapter.value]) {
-        chapter.setCustomValidity("Not translated yet");
-        chapter.reportValidity();
-        chapter.setCustomValidity("");
-        return;
-      }
-      var a = Math.max(1, +from.value || 1), b = Math.min(chs[chapter.value], Math.max(a, +to.value || a));
-      location.href = DATA.interlinear.replace("{b}", pick.value.toLowerCase()).replace("{c}", chapter.value) +
-        "?worksheet=1&from=" + a + "&to=" + b + (document.getElementById("ws-key").checked ? "&key=1" : "");
+      var r = picker.value();
+      if (!r) return;
+      location.href = DATA.interlinear.replace("{b}", r.book.toLowerCase()).replace("{c}", r.chapter) +
+        "?worksheet=1&from=" + r.from + "&to=" + r.to + (document.getElementById("ws-key").checked ? "&key=1" : "");
     });
 
     // Lessons: each a day of the plan, of one or more chapters.
@@ -454,6 +469,153 @@
     var tools = el("p", "ws-tools");
     tools.appendChild(print);
     box.insertBefore(tools, box.firstChild);
+  })();
+  // ---- Embed code (/embed/) ------------------------------------------------------
+  (function () {
+    var ref = document.getElementById("embed-ref"), level = document.getElementById("embed-level"),
+      out = document.getElementById("embed-code");
+    if (!ref || !out) return;
+    function draw() {
+      var r = ref.value.trim().toUpperCase().replace(/\s+/g, "");
+      out.textContent = '<blockquote class="owb-verse" data-ref="' + r + '" data-level="' + level.value + '">\n' +
+        "  " + r + "\n</blockquote>\n" +
+        '<script src="' + location.origin + '/embed.js" async></' + "script>";
+    }
+    ref.addEventListener("input", draw);
+    level.addEventListener("change", draw);
+    draw();
+  })();
+  // ---- Church kit (/church/) ------------------------------------------------------
+  (function () {
+    var DATA = json("ck-data");
+    if (!DATA || !window.OWBMarkup) return;
+    var M = window.OWBMarkup, picker = passagePicker(DATA.books), slides = [], ref = "", status = document.getElementById("ck-status");
+    var MAX = 240;   // characters on a slide
+    // A verse's text as slides: whole sentences, at most MAX characters each.
+    function pieces(text) {
+      if (text.length <= MAX) return [text];
+      var out = [], cur = "";
+      (text.match(/[^.!?;:]+[.!?;:]+[\u201d\u2019"')]*\s*|[^.!?;:]+$/g) || [text]).forEach(function (s) {
+        if (cur && (cur + s).length > MAX) { out.push(cur.trim()); cur = ""; }
+        cur += s;
+      });
+      if (cur.trim()) out.push(cur.trim());
+      return out;
+    }
+    function draw() {
+      var box = document.getElementById("ck-slides");
+      box.textContent = "";
+      slides.forEach(function (t, i) {
+        var s = el("div", "ck-slide");
+        s.appendChild(el("p", null, t));
+        s.appendChild(el("span", "ck-ref", ref + (slides.length > 1 ? " · " + (i + 1) + "/" + slides.length : "")));
+        box.appendChild(s);
+      });
+    }
+    function save(name, text) {
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+    }
+    function fileName(suffix) {
+      return ref.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + suffix;
+    }
+    document.getElementById("ck-form").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var r = picker.value();
+      if (!r) return;
+      var level = document.getElementById("ck-level").value, numbers = document.getElementById("ck-numbers").checked;
+      var settings = { divine_name: +document.getElementById("ck-name").value };
+      status.textContent = "Loading\u2026";
+      fetch(DATA.verses + r.book + "/" + r.chapter + ".json").then(function (res) {
+        if (!res.ok) throw new Error(res.status);
+        return res.json();
+      }).then(function (data) {
+        var verses = [];
+        for (var v = r.from; v <= r.to; v++) {
+          var t = data.v && data.v[v] && data.v[v].en;
+          if (!t) continue;
+          var text = M.render(t[level] || t.B, settings).replace(/\\v \d+ ?/g, "").replace(/ ?\\q ?/g, " ")
+            .replace(/\s+/g, " ").trim();
+          verses.push([v, text]);
+        }
+        if (!verses.length) { status.textContent = "Those verses are not translated yet."; return; }
+        status.textContent = "";
+        ref = r.name + " " + r.chapter + ":" + r.from + (r.to > r.from ? "\u2013" + r.to : "");
+        slides = [];
+        verses.forEach(function (x) {
+          pieces(x[1]).forEach(function (piece, i) { slides.push((numbers && !i ? x[0] + " " : "") + piece); });
+        });
+        draw();
+        document.getElementById("ck-bulletin").value = verses.map(function (x) {
+          return (numbers ? x[0] + " " : "") + x[1];
+        }).join(" ") + "\n\u2014 " + ref + "\n\n" + DATA.credit;
+        document.getElementById("ck-out").hidden = false;
+      }).catch(function () { status.textContent = "Couldn\u2019t load the verses. Try again."; });
+    });
+    document.getElementById("ck-worship").addEventListener("click", function () {
+      save(fileName("-slides.txt"), ref + "\n\n" + slides.join("\n\n") + "\n\n" + DATA.credit + "\n");
+    });
+    document.getElementById("ck-outline").addEventListener("click", function () {
+      save(fileName("-outline.txt"), [ref].concat(slides).join("\r\n") + "\r\n");
+    });
+    document.getElementById("ck-copy").addEventListener("click", function (ev) {
+      var area = document.getElementById("ck-bulletin");
+      navigator.clipboard.writeText(area.value).then(function () { ev.target.textContent = "Copied"; },
+        function () { area.select(); });
+    });
+    // Full screen: one slide at a time.
+    document.getElementById("ck-present").addEventListener("click", function () {
+      var stage = el("div", "ck-stage"), at = 0, p = el("p"), foot = el("span", "ck-ref");
+      stage.tabIndex = 0;
+      stage.appendChild(p);
+      stage.appendChild(foot);
+      function show() {
+        p.textContent = slides[at];
+        foot.textContent = ref;
+      }
+      function close() {
+        document.removeEventListener("keydown", key);
+        if (document.fullscreenElement) document.exitFullscreen();
+        stage.remove();
+      }
+      function key(e) {
+        if (e.key === "Escape") close();
+        else if (/^(ArrowRight|ArrowDown|PageDown| )$/.test(e.key)) { at = Math.min(slides.length - 1, at + 1); show(); }
+        else if (/^(ArrowLeft|ArrowUp|PageUp)$/.test(e.key)) { at = Math.max(0, at - 1); show(); }
+        else return;
+        e.preventDefault();
+      }
+      stage.addEventListener("click", function (e) {
+        at = e.clientX < innerWidth / 3 ? Math.max(0, at - 1) : Math.min(slides.length - 1, at + 1);
+        show();
+      });
+      document.addEventListener("keydown", key);
+      document.addEventListener("fullscreenchange", function gone() {
+        if (!document.fullscreenElement) { document.removeEventListener("fullscreenchange", gone); close(); }
+      });
+      document.body.appendChild(stage);
+      show();
+      stage.focus();
+      if (stage.requestFullscreen) stage.requestFullscreen().catch(function () { /* stays as an overlay */ });
+    });
+  })();
+  // ---- Lectionary (/lectionary/): the coming Sunday -----------------------------
+  (function () {
+    var days = document.querySelectorAll(".lx-day[data-date]"), next = document.getElementById("lx-next");
+    if (!days.length || !next) return;
+    var d = new Date(), today = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+    for (var i = 0; i < days.length; i++) {
+      if (days[i].getAttribute("data-date") >= today) {
+        days[i].classList.add("lx-next");
+        next.href = "#" + days[i].id;
+        next.hidden = false;
+        return;
+      }
+    }
   })();
   // ---- Bible stories (/stories/N/): larger text, remembered ------------------
   (function () {

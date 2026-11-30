@@ -456,10 +456,14 @@ ${turns ? `<p class="actions verse-turns">${turns}</p>` : ""}
 ${verseLd}
 ${crumbs}
 `;
-  return fillShell({ meta, words: w, shell, lang, path, body, translated: verseLanguages(meta, rs),
+  const page = fillShell({ meta, words: w, shell, lang, path, body, translated: verseLanguages(meta, rs),
     title: format(ui["title" + suffix] || ui.title, { ref: name }),
     description: levels.B ? shorten(meta, `${name}: ${levels.B}`) : format(ui["description" + suffix], { ref: name }),
     card: `${book.toLowerCase()}-${chapter}` });
+  // build_site.oembed_link: where sites that read oEmbed ask for an embed.
+  const oembed = `\n<link rel="alternate" type="application/json+oembed" href="${esc(meta.siteUrl)}/oembed?url=` +
+    `${esc(encodeURIComponent(meta.siteUrl + url(lang, path)))}">`;
+  return page.replace("\n<meta name=\"owb-api\"", () => `${oembed}\n<meta name="owb-api"`);
 }
 
 // A chapter at the Literal (L) or Readable (R) level, set as the reader's

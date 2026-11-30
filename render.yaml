@@ -190,6 +190,31 @@ services:
         name: Cache-Control
         value: public, max-age=31536000, immutable
     # Renamed pages keep their old addresses working.
+      # Open to other sites (/developers/): the verse, edition and word files,
+      # the embed script that reads them (/embed/), and the data version.
+      - path: /verses/*
+        name: Access-Control-Allow-Origin
+        value: "*"
+      - path: /editions/*
+        name: Access-Control-Allow-Origin
+        value: "*"
+      - path: /words/*
+        name: Access-Control-Allow-Origin
+        value: "*"
+      - path: /data-version.json
+        name: Access-Control-Allow-Origin
+        value: "*"
+      - path: /embed.js
+        name: Access-Control-Allow-Origin
+        value: "*"
+      # The lectionary's calendar feed (/lectionary/), which calendars fetch by its address.
+      - path: /lectionary.ics
+        name: Content-Type
+        value: text/calendar; charset=utf-8
+      # Other sites load it by this fixed name, so it is kept an hour.
+      - path: /embed.js
+        name: Cache-Control
+        value: public, max-age=3600
     routes:
       - type: redirect
         source: /about/ai

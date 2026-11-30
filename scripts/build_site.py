@@ -36,7 +36,7 @@ sys.path.insert(0, str(ROOT))
 from typing import NamedTuple  # noqa: E402
 
 from owb import crossrefs, export, languages as owb_languages, markup, morph, refs, translit, validate, versification  # noqa: E402
-from owb import furigana, notes as owb_notes, renumber, speakers, subset, words_of_jesus  # noqa: E402
+from owb import furigana, modules, notes as owb_notes, renumber, speakers, subset, words_of_jesus  # noqa: E402
 from owb.export import record_verses  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -3469,7 +3469,18 @@ def verse_page(vid, lang="en"):
                 description=shorten(f"{name}: {levels.get('B', '')}") if levels.get("B")
                 else ui["description" + suffix].format(ref=name),
                 card=og_card_chapter(book, chapter), translated=verse_languages(vid),
-                head=markdown_alternate(verse_page_url(vid), lang) if vid in verse_page_ids() else "")
+                head=(markdown_alternate(verse_page_url(vid), lang) if vid in verse_page_ids() else "")
+                + oembed_link(verse_page_url(vid), lang))
+
+
+# The oEmbed answer for a verse page (cloudflare/worker.js oembed, so only
+# where the Worker serves the site), named in the page's head for the sites
+# that look for it there; cloudflare/render.js writes the same link.
+def oembed_link(path, lang):
+    if not WORKER_PAGES:
+        return ""
+    target = urllib.parse.quote(SITE_URL + url(lang, path), safe="")
+    return f'\n<link rel="alternate" type="application/json+oembed" href="{html.escape(SITE_URL)}/oembed?url={html.escape(target)}">'
 
 
 # Plain Markdown copies of the English chapter and verse pages, beside each
@@ -7574,6 +7585,12 @@ def downloads():
                     put("README.txt", download_readme(m, fmt))
                     put("LICENSE", licence)
                 out[lang, level, fmt] = (name, buf.getvalue(), m)
+        # Modules for Bible software (owb/modules.py), Balanced only.
+        for fmt in modules.MODULE_FORMATS:
+            made = modules.build(records, lang, "B", fmt, licence, expected=expected, paragraphs=paragraphs,
+                                 words_of_jesus=words_of_jesus.marked(), generated_at=date, commit=commit)
+            if made:
+                out[lang, "B", fmt] = made
     return out
 
 
@@ -7631,7 +7648,7 @@ def download_page(lang="en"):
     files, _ = download_listing()
     langs = sorted({code for code, _, _ in files}, key=lambda code: code != lang)
     # The formats the listing has: a release made before a format was added lacks it.
-    formats = [fmt for fmt in DOWNLOAD_FORMATS if any(f == fmt for _, _, f in files)]
+    formats = [fmt for fmt in DOWNLOAD_FORMATS + modules.MODULE_FORMATS if any(f == fmt for _, _, f in files)]
     heads = "".join(f'<th scope="col">{d[fmt]}</th>' for fmt in formats)
     sections = []
     for code in langs:
@@ -7665,6 +7682,7 @@ def download_page(lang="en"):
 <li>{d["usfm_note"]}</li>
 <li>{d["json_note"]}</li>
 {"".join(f"<li>{d[fmt + '_note']}</li>" for fmt in formats if fmt in ("osis", "epub"))}
+{f"<li>{d['modules_note']}</li>" if set(formats) & set(modules.MODULE_FORMATS) else ""}
 <li>{d["settings_note"]}</li>
 </ul>
 <p>{d["licence"]}</p>

@@ -3883,3 +3883,38 @@ a.unc-sq:hover, a.unc-sq:focus-visible { outline: 2px solid var(--text); outline
   .ws-tools, .worksheet .actions, .worksheet + script { display: none; }
   .worksheet .verse-section { break-inside: avoid; }
 }
+
+/* Embeds (/embed/, web/embed.js) and the developer page */
+.owb-verse { margin: 1em 0; padding: .8em 1em; border-inline-start: 4px solid var(--accent); background: var(--surface); line-height: 1.55; }
+.owb-verse sup { font-size: .7em; color: var(--muted); margin-inline-end: .15em; }
+.owb-verse footer { margin-top: .5em; font-size: .85em; }
+.owb-pop { position: absolute; z-index: 50; max-width: min(360px, 90vw); padding: 10px 12px; border-radius: 8px; background: var(--surface); color: var(--text); box-shadow: 0 6px 24px rgba(0,0,0,.18); font-size: .9rem; line-height: 1.5; }
+.owb-pop b { display: block; margin-bottom: 2px; }
+.owb-pop small { display: block; margin-top: 6px; color: var(--muted); }
+.dev-section { margin: 28px 0; }
+.dev-code { overflow-x: auto; padding: 12px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); font-size: .85rem; line-height: 1.5; white-space: pre; }
+
+/* A collection shared as a link (web/saved.js #share=) */
+.saved-shared { margin: 0 0 32px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.saved-shared h2 { margin-top: 0; }
+.saved-share { margin-inline-start: 8px; }
+.saved-share-done { color: var(--muted); }
+
+/* Church kit (/church/) */
+.ck-slides { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 12px 0 28px; }
+.ck-slide { aspect-ratio: 16 / 9; display: flex; flex-direction: column; justify-content: center; padding: 14px 18px; border-radius: 8px; background: #1d1b3a; color: #fff; font-size: .85rem; line-height: 1.45; position: relative; }
+.ck-slide p { margin: 0; }
+.ck-slide .ck-ref { position: absolute; bottom: 6px; right: 10px; font-size: .7rem; opacity: .7; }
+.ck-bulletin { width: 100%; box-sizing: border-box; font: inherit; padding: 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+.ck-stage { position: fixed; inset: 0; z-index: 100; background: #111; color: #fff; display: flex; flex-direction: column; justify-content: center; padding: 6vh 8vw; cursor: pointer; }
+.ck-stage p { margin: 0; font-size: clamp(24px, 4.4vw, 64px); line-height: 1.35; }
+.ck-stage .ck-ref { position: absolute; bottom: 4vh; right: 5vw; font-size: clamp(14px, 1.8vw, 28px); opacity: .7; }
+
+/* Lectionary (/lectionary/) */
+.lx-days { list-style: none; padding: 0; }
+.lx-day { padding: 12px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 80px; }
+.lx-day.lx-next { background: var(--surface); border-radius: 10px; padding: 12px 14px; border: 2px solid var(--accent); }
+.lx-head { margin: 0 0 4px; }
+.lx-head time { color: var(--muted); margin-inline-end: 6px; }
+.lx-readings { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.lx-kind { font-size: .8rem; color: var(--muted); }

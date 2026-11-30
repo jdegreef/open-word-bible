@@ -10,9 +10,11 @@ Each page here is in English only, like the timeline and the word pages:
 its explanations are written for English readers first, and the build gives
 it hreflang for English alone.
 """
+import datetime
 import html
 import json
 import re
+import urllib.parse
 
 from owb import readability
 
@@ -924,15 +926,429 @@ def classroom_page(bs):
                                "to set a class, free to copy and hand out.")
 
 
+# --- Sharing: verse embeds and the reference tagger (/embed/, /embed.js) ------------
+#
+# web/embed.js, served at a fixed URL with the English book names filled in:
+# the names, SBL abbreviations (data/book_abbreviations.json), each with and
+# without the space after a numeral ("1 Cor", "1Cor"), and a few others
+# people write.
+
+EMBED_PATH = "/embed/"
+EXTRA_NAMES = {"PSA": ["Psalms", "Ps", "Pss", "Psa"], "SNG": ["Song of Solomon", "Song"],
+               "PRO": ["Prov"], "JHN": ["Jn"], "MRK": ["Mk"], "MAT": ["Mt"], "LUK": ["Lk"],
+               "REV": ["Rev"], "PHM": ["Philem"], "JUD": ["Jude"]}
+
+
+def embed_books(bs):
+    out = []
+    for code in bs.refs._ORDER:
+        name = bs.chapter_book(code, "en")
+        short = bs.BOOK_ABBREVIATIONS.get(code, {}).get("en", name)
+        names = [name, short, *EXTRA_NAMES.get(code, [])]
+        for n in list(names):
+            m = re.match(r"^([123]) ?(.+)$", n)
+            if m:
+                names += [f"{m[1]} {m[2]}", f"{m[1]}{m[2]}"]
+        others = sorted({n for n in names if n != name}, key=names.index)
+        out.append([code, bs.chapter_url(code, 1).split("/")[1], name, others])
+    return out
+
+
+def embed_js(bs):
+    text = (bs.ROOT / "web" / "embed.js").read_text(encoding="utf-8")
+    return text.replace("/*BOOKS*/[]", json.dumps(embed_books(bs), ensure_ascii=False, separators=(",", ":")), 1)
+
+
+DATA_VERSION = 1
+DEVELOPERS_PATH = "/developers/"
+SITE = "https://openwordbible.org"
+
+
+def _code(text):
+    return f"<pre class=\"dev-code\"><code>{html.escape(text)}</code></pre>"
+
+
+def embed_page(bs):
+    verse = (f'<blockquote class="owb-verse" data-ref="JHN.3.16" data-level="B">\n'
+             f'  For God so loved the world... (John 3:16)\n</blockquote>\n'
+             f'<script src="{SITE}/embed.js" async></script>')
+    tagger = f'<script src="{SITE}/embed.js" data-tag async></script>'
+    body = f"""
+<header class="page-head">
+<p class="eyebrow"><a href="{DEVELOPERS_PATH}">For developers</a></p>
+<h1>Put the Bible on your site</h1>
+<p class="dek">Show verses on a church site, a blog or a course page with one line of HTML, or let every reference on your pages show its verse when someone points at it. The text is public domain (CC0), so there is nothing to sign up for and no licence line you must keep.</p>
+</header>
+<section class="dev-section" id="verse">
+<h2>A verse on your page</h2>
+<p>Write the reference as <code>BOOK.chapter.verse</code>, or a range like <code>ROM.8.28-30</code>, with the book's three-letter code (<code>GEN</code>, <code>PSA</code>, <code>MAT</code>, <code>1CO</code>...). Whatever you put inside is shown until the verse loads, and stays if it can't.</p>
+{_code(verse)}
+<p><code>data-level</code> is <code>L</code> (Literal), <code>B</code> (Balanced, the default) or <code>R</code> (Readable). <code>data-lang</code> picks one of our languages (<code>es</code>, <code>fr</code>, <code>sw</code>...), falling back to English for a verse not yet translated.</p>
+<form class="cls-form" id="embed-form">
+<label>Reference <input id="embed-ref" value="PSA.23.1-3"></label>
+<label>Level <select id="embed-level"><option value="L">Literal</option><option value="B" selected>Balanced</option><option value="R">Readable</option></select></label>
+</form>
+<p class="fine">Copy this:</p>
+<pre class="dev-code"><code id="embed-code"></code></pre>
+<p>Sites that read oEmbed (WordPress, Ghost, Discourse and others) can embed a verse from its link alone: paste a verse's address, like <code>{SITE}/jhn/3/16/</code>, on a line of its own.</p>
+</section>
+<section class="dev-section" id="tagger">
+<h2>References that show their verse</h2>
+<p class="owb-no-tag">Add this once, before <code>&lt;/body&gt;</code>. References in your text, such as "John 3:16", "Rom 8:28-30" or "1 Cor 13:4", become links to the verse here and show it when pointed at or focused. Links, headings you mark <code>class="owb-no-tag"</code>, code and form fields are left alone.</p>
+{_code(tagger)}
+</section>
+<section class="dev-section">
+<h2>Try it</h2>
+<p class="embed-demo">This week we read John 3:16-17, Rom 8:28 and Psalm 23:1.</p>
+<blockquote class="owb-verse" data-ref="PSA.23.1-3" data-level="R">The LORD is my shepherd (Psalm 23:1-3).</blockquote>
+</section>
+<p class="fine">Verses load from this site's public files (<a href="{DEVELOPERS_PATH}">documented here</a>). Nothing is tracked.</p>
+<script src="{bs.asset("more.js")}" defer></script>
+<script src="/embed.js" data-tag data-no-style defer></script>
+"""
+    return bs.page("en", "Put the Bible on your site", body, path=EMBED_PATH, current="/about/", translated=("en",),
+                   description="Embed Bible verses on any website with one line of HTML, or turn references into "
+                               "verse previews. Public domain text, free and without sign-up.")
+
+
+def data_version(bs):
+    return json.dumps({"version": DATA_VERSION, "commit": bs.BUILD_COMMIT,
+                       "verses": f"/{bs.VERSES_DIR}/{{BOOK}}/{{chapter}}.json",
+                       "editions": f"/{bs.EDITIONS_DIR}/{{BOOK}}/{{chapter}}.json",
+                       "words": f"/{bs.WORDS_DIR}/{{shard}}.json", "word_shards": bs.WORD_SHARDS,
+                       "licence": "CC0-1.0 (our text); editions keep their own licences"}, indent=1)
+
+
+def developers_page(bs):
+    verses = """{
+  "v": {"16": {"en": {"L": "...", "B": "...", "R": "..."}, "es": {...}}},
+  "p": [1, 16],               verses that open a paragraph
+  "q": {"en": [21]},          verses set as poetry lines, by language
+  "c": {"web": {"17": "..."}} other Bibles' text where ours is not ready yet
+}"""
+    words = """{
+  "<lemma>": {
+    "s": "G26", "lang": "grc", "tr": "agapē",
+    "g": [["love", 106]],     glosses and how often
+    "n": 116,                 occurrences
+    "v": ["MAT.24.12", ...],  the first verses
+    "r": {"en": [["love", 98, "MAT.24.12"]]}   how our text renders it
+  }
+}"""
+    shard = """function shard(lemma) {          // FNV-1a over UTF-16 code units
+  var h = 0x811c9dc5;
+  for (var i = 0; i < lemma.length; i++) {
+    h ^= lemma.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h % 256;
+}"""
+    body = f"""
+<header class="page-head">
+<h1>For developers</h1>
+<p class="dek">The whole translation as plain JSON files you can fetch from any site or app: no key, no sign-up, no rate limit beyond good manners. The text is CC0, so you may copy, change and ship it however you like.</p>
+</header>
+<section class="dev-section">
+<h2>Version</h2>
+<p><a href="/data-version.json"><code>/data-version.json</code></a> names the layout of these files. Its <code>version</code> changes only when a shape changes in a way that could break you; <code>commit</code> changes with every deploy, so you can tell when to fetch again.</p>
+{_code(data_version(bs))}
+<p>All of these are served with <code>Access-Control-Allow-Origin: *</code>.</p>
+</section>
+<section class="dev-section">
+<h2>Verses</h2>
+<p><code>/verses/&lt;BOOK&gt;/&lt;chapter&gt;.json</code>, for example <a href="/verses/JHN/3.json"><code>/verses/JHN/3.json</code></a>: every verse of a chapter in every language it has, at the three levels: L (Literal), B (Balanced) and R (Readable). Book codes are the USFM three-letter codes.</p>
+{_code(verses)}
+<p>The text keeps two kinds of markup. <code>{{{{name:first|second}}}}</code> is a reader setting (how God's name is shown, inclusive language and so on): show the first option unless you offer the choice, except <code>deity_pronoun</code>, whose default is the second. <code>\\q</code> starts a poetry line; read it as a space or a line break. The rules are in <a href="https://github.com/jdegreef/open-word-bible/blob/main/owb/markup.py">owb/markup.py</a>.</p>
+</section>
+<section class="dev-section">
+<h2>Other Bibles</h2>
+<p><code>/editions/&lt;BOOK&gt;/&lt;chapter&gt;.json</code>: public-domain Bibles in our verse numbering, <code>{{"kjv": {{"16": "..."}}, "web": {{...}}}}</code>, for comparison. Each keeps its own licence (see <a href="/about/#credits">credits</a>).</p>
+</section>
+<section class="dev-section">
+<h2>Words</h2>
+<p><code>/words/&lt;n&gt;.json</code>, n from 0 to {bs.WORD_SHARDS - 1}: each Greek, Hebrew and Aramaic dictionary form, with its glosses, where it occurs and how our text translates it. A word is in shard n:</p>
+{_code(shard)}
+{_code(words)}
+</section>
+<section class="dev-section">
+<h2>Whole books and more</h2>
+<ul>
+<li><a href="/download/">Downloads</a>: the whole translation as OSIS, USFM, plain text and more, and modules for Bible software.</li>
+<li><a href="{EMBED_PATH}">Embeds and the reference tagger</a>: verses on any web page with one line of HTML.</li>
+<li><a href="https://github.com/jdegreef/open-word-bible">The source</a>: every sentence's record, its decisions and its alignment to the original words, under <code>content/</code>.</li>
+</ul>
+</section>
+<p class="fine">Glosses are MACULA's Berean and Cherith glosses. Please don't scrape the HTML pages: everything on them is in these files.</p>
+"""
+    return bs.page("en", "For developers", body, path=DEVELOPERS_PATH, current="/about/", translated=("en",),
+                   description="Free Bible JSON files: every verse in every language and level, other public-domain "
+                               "Bibles, and Greek and Hebrew words, CC0 with CORS.")
+
+
+# --- Church kit (/church/) ----------------------------------------------------------
+#
+# A passage as slides (shown full screen here, or as text that worship
+# software and PowerPoint's "Slides from Outline" read), and as bulletin text
+# with a credit line. web/more.js reads the verses from /verses/.
+
+CHURCH_PATH = "/church/"
+CREDIT_LINE = "Scripture from the Open Word Bible (openwordbible.org), public domain."
+
+
+def church_page(bs):
+    data = {"books": classroom_books(bs), "verses": f"/{bs.VERSES_DIR}/", "credit": CREDIT_LINE}
+    body = f"""
+<header class="page-head">
+<h1>Church kit</h1>
+<p class="dek">Put a reading on the screen, in the bulletin or in a newsletter. The Open Word Bible is public domain: there are no fees, no reporting and no limits on how much you use.</p>
+</header>
+<form class="cls-form" id="ck-form">
+<label>Book <select id="ws-book"></select></label>
+<label>Chapter <input id="ws-chapter" type="number" min="1" value="1" inputmode="numeric"></label>
+<label>Verses <input id="ws-from" type="number" min="1" value="1" inputmode="numeric"></label>
+<label>to <input id="ws-to" type="number" min="1" value="6" inputmode="numeric"></label>
+<label>Level <select id="ck-level"><option value="L">Literal</option><option value="B" selected>Balanced</option><option value="R">Readable</option></select></label>
+<label>God's name <select id="ck-name"><option value="0" selected>the LORD</option><option value="1">Yahweh</option></select></label>
+<label class="cls-check"><input type="checkbox" id="ck-numbers"> Verse numbers</label>
+<button class="button" type="submit">Make slides</button>
+</form>
+<p class="cls-status" id="ck-status" aria-live="polite"></p>
+<section class="ck-out" id="ck-out" hidden>
+<h2>Slides</h2>
+<p class="actions"><button class="button" type="button" id="ck-present">Show full screen</button>
+<button class="button ghost" type="button" id="ck-worship">Download for worship software</button>
+<button class="button ghost" type="button" id="ck-outline">Download for PowerPoint</button></p>
+<p class="fine">Worship software (ProPresenter, EasyWorship, OpenLP and others) imports the first file as one slide for each paragraph. In PowerPoint, choose New Slide, then Slides from Outline, and pick the second. In full screen, use the arrow keys or tap; Escape leaves.</p>
+<div class="ck-slides" id="ck-slides"></div>
+<h2>Bulletin text</h2>
+<textarea class="ck-bulletin" id="ck-bulletin" rows="8" readonly></textarea>
+<p class="actions"><button class="button ghost" type="button" id="ck-copy">Copy</button></p>
+</section>
+<section class="cls-section">
+<h2>Using it</h2>
+<p>Credit is welcome but not required: <q>{html.escape(CREDIT_LINE)}</q> Every sentence is still a draft until a named reviewer approves it, so read a passage through before Sunday. The <a href="/download/">downloads</a> have the whole text for software that takes a full Bible.</p>
+</section>
+<noscript><p class="notice">The church kit needs JavaScript.</p></noscript>
+<script type="application/json" id="ck-data">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>
+<script src="{bs.asset("markup.js")}" defer></script>
+<script src="{bs.asset("more.js")}" defer></script>
+"""
+    return bs.page("en", "Church kit", body, path=CHURCH_PATH, current="/read/", translated=("en",),
+                   description="Free Bible slides for worship software and PowerPoint, and bulletin text, from a "
+                               "public-domain translation: no fees and no reporting.")
+
+
+# --- Lectionary (/lectionary/) ------------------------------------------------------
+#
+# The Revised Common Lectionary's Sunday and feast readings
+# (data/lectionary.json) on their dates, for this church year and the next:
+# a page, a plan of one's own (web/plans.js #n=&d=) and a calendar feed.
+
+LECTIONARY_PATH = "/lectionary/"
+LECTIONARY_FEED = "lectionary.ics"
+SEASON_LABELS = {"advent": "Sunday of Advent", "lent": "Sunday in Lent", "easter": "Sunday of Easter",
+                 "epiphany": "Sunday after the Epiphany"}
+ORDINALS = ["", "First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth"]
+DAY_LABELS = {"christmas1": "First Sunday after Christmas Day", "baptism": "Baptism of the Lord",
+              "transfiguration": "Transfiguration Sunday", "palm": "Palm Sunday (Passion Sunday)",
+              "easter": "Easter Day", "pentecost": "Day of Pentecost", "trinity": "Trinity Sunday",
+              "proper29": "Christ the King (Reign of Christ)"}
+
+
+def easter(year):
+    """Western Easter Day (the anonymous Gregorian computus)."""
+    a, b, c = year % 19, year // 100, year % 100
+    d, e = divmod(b, 4)
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = divmod(c, 4)
+    l_ = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l_) // 451
+    month, day = divmod(h + l_ - 7 * m + 114, 31)
+    return datetime.date(year, month, day + 1)
+
+
+def _sunday_from(day):
+    return day + datetime.timedelta(days=(6 - day.weekday()) % 7)
+
+
+def church_year(start):
+    """(year letter, [(date, key)]) for the church year that begins at
+    Advent in the calendar year start."""
+    week = datetime.timedelta(days=7)
+    letter = "ABC"[(start - 2025) % 3]
+    advent = _sunday_from(datetime.date(start, 11, 27))
+    days = [(advent + week * i, f"advent{i + 1}") for i in range(4)]
+    days.append((datetime.date(start, 12, 25), "christmas"))
+    first = _sunday_from(datetime.date(start, 12, 26))
+    days.append((first, "christmas1"))
+    if first + week <= datetime.date(start + 1, 1, 5):
+        days.append((first + week, "christmas2"))
+    days.append((datetime.date(start + 1, 1, 6), "epiphany"))
+    pascha = easter(start + 1)
+    baptism = _sunday_from(datetime.date(start + 1, 1, 7))
+    days.append((baptism, "baptism"))
+    transfiguration = pascha - week * 7
+    n, day = 2, baptism + week
+    while day < transfiguration and n <= 8:
+        days.append((day, f"epiphany{n}"))
+        n, day = n + 1, day + week
+    days.append((transfiguration, "transfiguration"))
+    days.append((pascha - datetime.timedelta(days=46), "ash"))
+    days += [(pascha - week * (7 - i), f"lent{i}") for i in range(1, 6)]
+    days += [(pascha - week, "palm"), (pascha - datetime.timedelta(days=2), "goodfriday"), (pascha, "easter")]
+    days += [(pascha + week * (i - 1), f"easter{i}") for i in range(2, 8)]
+    days += [(pascha + datetime.timedelta(days=39), "ascension"), (pascha + week * 7, "pentecost"),
+             (pascha + week * 8, "trinity")]
+    day, end = pascha + week * 9, _sunday_from(datetime.date(start + 1, 11, 27))
+    while day < end:
+        may29 = datetime.date(day.year, 5, 29)
+        proper = 3 if day < may29 else 4 + (day - may29).days // 7
+        days.append((day, f"proper{proper}"))
+        day += week
+    return letter, sorted(days)
+
+
+def lectionary_label(key):
+    if key in DAY_LABELS:
+        return DAY_LABELS[key]
+    m = re.match(r"^(advent|lent|easter|epiphany)(\d)$", key)
+    if m:
+        return f"{ORDINALS[int(m[2])]} {SEASON_LABELS[m[1]]}"
+    m = re.match(r"^proper(\d+)$", key)
+    if m:
+        return f"Proper {m[1]} (Ordinary Time)"
+    return key
+
+
+def reading_parts(ref):
+    """"GEN 2:15-17; 3:1-7" as [(book, chapter, first verse), ...] and its
+    chapters [(book, chapter)]."""
+    book, rest = ref.split(" ", 1)
+    starts, chapters = [], []
+    for part in rest.split(";"):
+        part = part.strip()
+        m = re.match(r"^(\d+)(?::(\d+))?", part)
+        chapter = int(m[1])
+        starts.append((book, chapter, int(m[2] or 1)))
+        last = max([chapter] + [int(x) for x in re.findall(r"-(\d+):", part)])
+        chapters += [(book, c) for c in range(chapter, last + 1)]
+    return starts, list(dict.fromkeys(chapters))
+
+
+def reading_link(bs, ref):
+    esc = html.escape
+    book, rest = ref.split(" ", 1)
+    name = bs.chapter_book(book, "en")
+    (b, c, v), *_ = reading_parts(ref)[0]
+    href = bs.verse_link(b, c, v) or (bs.url("en", bs.chapter_url(b, c)) if (b, c) in set(bs.chapters()) else None)
+    label = f"{name} {rest}"
+    return f'<a href="{href}">{esc(label)}</a>' if href else esc(label)
+
+
+def lectionary_days(bs, today=None):
+    """[(letter, start, [(date, key, readings)])] for the church year we are
+    in and the next."""
+    data = json.loads((bs.ROOT / "data" / "lectionary.json").read_text(encoding="utf-8"))
+    today = today or datetime.date.today()
+    start = today.year if today >= _sunday_from(datetime.date(today.year, 11, 27)) else today.year - 1
+    out = []
+    for y in (start, start + 1):
+        letter, days = church_year(y)
+        year = data["years"][letter]
+        rows = []
+        for day, key in days:
+            readings = data["feasts"].get(key) or year.get(key)
+            if readings:
+                rows.append((day, key, readings))
+        out.append((letter, y, rows))
+    return out
+
+
+def lectionary_page(bs):
+    esc = html.escape
+    years = lectionary_days(bs)
+    sections = []
+    for letter, start, rows in years:
+        items, plan = [], []
+        for day, key, r in rows:
+            label = r.get("label") or lectionary_label(key)
+            kinds = (("first", "First reading"), ("psalm", "Psalm" if r.get("psalm", "").startswith("PSA") else "Canticle"),
+                     ("second", "Second reading"), ("gospel", "Gospel"))
+            parts = [f'<li><span class="lx-kind">{kind}</span> {reading_link(bs, r[name])}</li>'
+                     for name, kind in kinds if r.get(name)]
+            items.append(f'<li class="lx-day" data-date="{day.isoformat()}" id="d-{day.isoformat()}">'
+                         f'<p class="lx-head"><time datetime="{day.isoformat()}">{day.strftime("%a %-d %B %Y")}</time>'
+                         f' <b>{esc(label)}</b></p><ul class="lx-readings">{"".join(parts)}</ul></li>')
+            chs = []
+            for name in ("first", "psalm", "second", "gospel"):
+                if r.get(name):
+                    chs += [f"{b}.{c}" for b, c in reading_parts(r[name])[1]]
+            plan.append(",".join(dict.fromkeys(chs)))
+        plan_href = (bs.url("en", bs.MY_PLANS_PATH) + "#n=" + urllib.parse.quote(f"Lectionary Year {letter}, {start}-{start + 1 - 2000:02d}")
+                     + "&d=" + ";".join(plan))
+        sections.append(f'<section class="lx-year" id="year-{start}"><h2>Year {letter}: Advent {start} to '
+                        f'November {start + 1}</h2><p class="actions"><a class="button ghost" href="{esc(plan_href)}">'
+                        f'Follow as a reading plan</a></p><ol class="lx-days">{"".join(items)}</ol></section>')
+    body = f"""
+<header class="page-head">
+<h1>Lectionary readings</h1>
+<p class="dek">The Revised Common Lectionary's readings for each Sunday and the main holy days, for this church year and the next, linked to the text. Many churches read these each week.</p>
+</header>
+<p class="actions"><a class="button" href="#" id="lx-next" hidden>This Sunday</a>
+<a class="button ghost" href="/{LECTIONARY_FEED}">Add to your calendar</a></p>
+<p class="fine">The calendar link is an .ics feed: add it by its address in Google Calendar, Apple Calendar or Outlook (Add calendar, From URL) to keep it up to date, or open it to import once.</p>
+{"".join(sections)}
+<p class="fine">For the Sundays after Pentecost the lectionary offers two tracks for the first reading and psalm; we list the second reading and Gospel, which both share. Optional verses are included. References from the Revised Common Lectionary, &copy; 1992 Consultation on Common Texts. This list is a draft: check it against the published table before relying on it.</p>
+<script src="{bs.asset("more.js")}" defer></script>
+"""
+    return bs.page("en", "Lectionary readings", body, path=LECTIONARY_PATH, current="/read/", translated=("en",),
+                   description="This Sunday's Revised Common Lectionary readings and the whole church year's, linked "
+                               "to a free Bible, with a calendar feed and a reading plan.")
+
+
+def lectionary_ics(bs):
+    def fold(line):
+        out, line = [], line
+        while len(line.encode("utf-8")) > 74:
+            cut = 74
+            while len(line[:cut].encode("utf-8")) > 74:
+                cut -= 1
+            out.append(line[:cut])
+            line = " " + line[cut:]
+        return "\r\n".join(out + [line])
+
+    def text(value):
+        return value.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Open Word Bible//Lectionary//EN", "CALSCALE:GREGORIAN",
+             "X-WR-CALNAME:Lectionary readings (Open Word Bible)", "REFRESH-INTERVAL;VALUE=DURATION:P1W"]
+    for letter, _, rows in lectionary_days(bs):
+        for day, key, r in rows:
+            label = r.get("label") or lectionary_label(key)
+            readings = [f"{bs.chapter_book(r[n].split(' ')[0], 'en')} {r[n].split(' ', 1)[1]}"
+                        for n in ("first", "psalm", "second", "gospel") if r.get(n)]
+            lines += ["BEGIN:VEVENT", f"UID:{day.isoformat()}-{key}@openwordbible.org",
+                      f"DTSTAMP:{day.strftime('%Y%m%d')}T000000Z", f"DTSTART;VALUE=DATE:{day.strftime('%Y%m%d')}",
+                      f"DTEND;VALUE=DATE:{(day + datetime.timedelta(days=1)).strftime('%Y%m%d')}",
+                      fold(f"SUMMARY:{text(label)} (Year {letter})"),
+                      fold(f"DESCRIPTION:{text(chr(10).join(readings))}"),
+                      fold(f"URL:{SITE}{LECTIONARY_PATH}#d-{day.isoformat()}"), "END:VEVENT"]
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(lines) + "\r\n"
+
+
 def english_pages(bs):
     """{path: html}: the English-only pages this module adds."""
     return {GRAMMAR_PATH: grammar_page(bs), FIND_PATH: find_page(bs), **uncertain_pages(bs),
             READABILITY_PATH: readability_page(bs), PEOPLE_PATH: people_page(bs),
             TREES_PATH: family_trees_page(bs), SAY_PATH: say_page(bs),
             DEBATED_PATH: debated_page(bs), REVIEW_WORDS_PATH: word_review_page(bs),
-            CLASSROOM_PATH: classroom_page(bs), **story_pages(bs)}
+            CLASSROOM_PATH: classroom_page(bs), **story_pages(bs),
+            EMBED_PATH: embed_page(bs), DEVELOPERS_PATH: developers_page(bs), CHURCH_PATH: church_page(bs),
+            LECTIONARY_PATH: lectionary_page(bs)}
 
 
 def site_files(bs):
     """{path: text}: the data files this module adds."""
-    return {}
+    return {"embed.js": embed_js(bs), "data-version.json": data_version(bs), LECTIONARY_FEED: lectionary_ics(bs)}

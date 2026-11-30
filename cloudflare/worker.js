@@ -9,11 +9,15 @@
 //   /<book>/<chapter>/readable/           Readable level, in each language
 //                                         it is wholly in
 //
+// and /oembed?url=<a verse page>, the oEmbed answer that lets sites which
+// read oEmbed (WordPress, Ghost, Discourse...) embed a verse from its link:
+// a blockquote that web/embed.js fills, as on /embed/.
+//
 // Everything else, and a page that does not exist, goes on to the site's
 // 404 page as before. The verses with a page of their own built (the verses
 // of the day, and in English every verse with a footnoted question of
 // meaning) are files, so they never reach here.
-import { levelPage, pageNotes, scriptData, versePage } from "./render.js";
+import { esc, levelPage, pageNotes, plain, render, scriptData, versePage } from "./render.js";
 
 const PAGE = /^\/(?:([a-z]{2,3})\/)?([0-9a-z]{3})\/(\d+)\/(?:(\d+)|(literal|readable))\/$/;
 
@@ -97,9 +101,44 @@ async function cached(request, env, m) {
   return html;
 }
 
+// ---- oEmbed (/oembed?url=https://openwordbible.org/jhn/3/16/) ----------------
+const OEMBED_WIDTH = 550;
+
+export async function oembed(env, request) {
+  const params = new URL(request.url).searchParams;
+  const json = (body, status = 200) => new Response(JSON.stringify(body), {
+    status, headers: { "Content-Type": "application/json; charset=utf-8", "Access-Control-Allow-Origin": "*",
+                       "Cache-Control": "public, max-age=86400" } });
+  if ((params.get("format") || "json") !== "json") return new Response("Only JSON", { status: 501 });
+  let target;
+  try { target = new URL(params.get("url") || ""); } catch { return json({ error: "no url" }, 404); }
+  const self = new URL(request.url);
+  const m = PAGE.exec(target.pathname);
+  if (target.host.replace(/^www\./, "") !== self.host.replace(/^www\./, "") || !m || !m[4]) {
+    return json({ error: "not a verse page" }, 404);
+  }
+  const [, prefix, slug, chapterText, verseText] = m;
+  const lang = prefix || "en", book = slug.toUpperCase(), verse = Number(verseText);
+  const [verses, words] = await Promise.all([asset(env, `/verses/${book}/${Number(chapterText)}.json`, "json"),
+                                             keep(env, `/_worker/${lang}.json`, "json")]);
+  const levels = verses && verses.v && verses.v[verse] && (verses.v[verse][lang] || verses.v[verse].en);
+  if (!levels) return json({ error: "not translated yet" }, 404);
+  const name = `${(words && words.books[book]) || book} ${Number(chapterText)}:${verse}`;
+  const text = plain(render(levels.B || levels.L || levels.R));
+  const width = Math.min(Number(params.get("maxwidth")) || OEMBED_WIDTH, OEMBED_WIDTH);
+  const origin = `${self.protocol}//${self.host}`;
+  const html = `<blockquote class="owb-verse" data-ref="${book}.${Number(chapterText)}.${verse}"` +
+    (lang === "en" ? "" : ` data-lang="${lang}"`) + `><p>${esc(text)}</p>` +
+    `<footer><a href="${esc(target.href)}">${esc(name)}</a> · Open Word Bible</footer></blockquote>` +
+    `<script src="${origin}/embed.js" async></script>`;
+  return json({ type: "rich", version: "1.0", title: name, provider_name: "Open Word Bible",
+                provider_url: `${origin}/`, html, width, height: null, cache_age: 86400 });
+}
+
 export default {
   async fetch(request, env) {
     const path = new URL(request.url).pathname;
+    if (path === "/oembed" || path === "/oembed/") return oembed(env, request);
     // /jhn/3/16 is /jhn/3/16/, as html_handling has it for files.
     if (!path.endsWith("/") && PAGE.test(`${path}/`)) {
       const to = new URL(request.url);
