@@ -327,6 +327,134 @@
     }
     drawDecks();
   })();
+  // ---- Classroom kit (/classroom/) -------------------------------------------
+  // The worksheet form opens a chapter's interlinear page in worksheet mode;
+  // the lessons list becomes a plan of the teacher's own, shared as a link
+  // to the my-plans page (#n=&d=, web/plans.js), which offers to save it.
+  (function () {
+    var DATA = json("cls-data");
+    if (!DATA) return;
+    var books = {}, byName = {};
+    DATA.books.forEach(function (b) {
+      books[b[0]] = { name: b[1], chapters: b[3] };
+      // "Psalm" or "Psalms", "John" or "JHN".
+      [b[1].toLowerCase(), b[1].toLowerCase() + "s", b[0].toLowerCase()].forEach(function (k) {
+        if (!byName[k]) byName[k] = b[0];
+      });
+    });
+    var form = document.getElementById("ws-form"), pick = document.getElementById("ws-book");
+    var chapter = document.getElementById("ws-chapter"), from = document.getElementById("ws-from"),
+      to = document.getElementById("ws-to");
+    DATA.books.forEach(function (b) {
+      var o = el("option", null, b[1]);
+      o.value = b[0];
+      pick.appendChild(o);
+    });
+    function limits() {
+      var chs = books[pick.value].chapters, nums = Object.keys(chs).map(Number);
+      chapter.min = Math.min.apply(null, nums);
+      chapter.max = Math.max.apply(null, nums);
+      var last = chs[chapter.value];
+      if (last) { from.max = last; to.max = last; }
+    }
+    var q = new URLSearchParams(location.search);
+    if (q.get("b") && books[q.get("b")]) pick.value = q.get("b");
+    if (q.get("c")) chapter.value = q.get("c");
+    limits();
+    pick.addEventListener("change", function () { chapter.value = chapter.min; limits(); });
+    chapter.addEventListener("change", limits);
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var chs = books[pick.value].chapters;
+      if (!chs[chapter.value]) {
+        chapter.setCustomValidity("Not translated yet");
+        chapter.reportValidity();
+        chapter.setCustomValidity("");
+        return;
+      }
+      var a = Math.max(1, +from.value || 1), b = Math.min(chs[chapter.value], Math.max(a, +to.value || a));
+      location.href = DATA.interlinear.replace("{b}", pick.value.toLowerCase()).replace("{c}", chapter.value) +
+        "?worksheet=1&from=" + a + "&to=" + b + (document.getElementById("ws-key").checked ? "&key=1" : "");
+    });
+
+    // Lessons: each a day of the plan, of one or more chapters.
+    var lessons = [], list = document.getElementById("cls-lessons"), status = document.getElementById("cls-status");
+    var save = document.getElementById("cls-save"), name = document.getElementById("cls-name");
+    function parse(text) {
+      var out = [], bad = [];
+      text.split(/[,;]/).forEach(function (part) {
+        var m = part.trim().match(/^(.+?)\s+(\d+)(?:\s*-\s*(\d+))?$/);
+        var code = m && byName[m[1].toLowerCase()];
+        if (!code) { if (part.trim()) bad.push(part.trim()); return; }
+        for (var c = +m[2]; c <= +(m[3] || m[2]); c++) {
+          if (books[code].chapters[c]) out.push([code + "." + c, books[code].name + " " + c]);
+          else bad.push(books[code].name + " " + c);
+        }
+      });
+      return { chapters: out, bad: bad };
+    }
+    function draw() {
+      list.textContent = "";
+      lessons.forEach(function (l, i) {
+        var li = el("li", null, l.map(function (c) { return c[1]; }).join(", ") + " ");
+        var x = el("button", "chip", "Remove");
+        x.type = "button";
+        x.addEventListener("click", function () { lessons.splice(i, 1); draw(); });
+        li.appendChild(x);
+        list.appendChild(li);
+      });
+      save.hidden = !lessons.length;
+      save.href = DATA.mine + "#n=" + encodeURIComponent(name.value.trim() || "Our class") + "&d=" +
+        lessons.map(function (l) { return l.map(function (c) { return c[0]; }).join(","); }).join(";");
+    }
+    name.addEventListener("input", draw);
+    document.getElementById("cls-add").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var input = document.getElementById("cls-chapters"), r = parse(input.value);
+      status.textContent = r.bad.length ? "Not found or not translated yet: " + r.bad.join(", ") : "";
+      if (!r.chapters.length) return;
+      lessons.push(r.chapters);
+      input.value = "";
+      draw();
+    });
+  })();
+  // ---- Worksheet mode on an interlinear page (?worksheet=1&from=&to=&key=1) -------
+  (function () {
+    var box = document.getElementById("worksheet"), q = new URLSearchParams(location.search);
+    if (!box || !q.get("worksheet")) return;
+    var article = box.closest("article"), a = +q.get("from") || 1, b = +q.get("to") || 999;
+    var sections = Array.prototype.filter.call(document.querySelectorAll(".verse-section"), function (s) {
+      var v = +s.id.slice(1);
+      if (v < a || v > b) { s.remove(); return false; }
+      return true;
+    });
+    if (q.get("key")) {
+      var key = el("section", "ws-key");
+      key.appendChild(el("h2", null, "Answer key"));
+      sections.forEach(function (s) {
+        var c = s.cloneNode(true);
+        c.removeAttribute("id");
+        key.appendChild(c);
+      });
+      article.insertBefore(key, article.querySelector(".actions"));
+    }
+    sections.forEach(function (s) {
+      var lines = el("div", "ws-lines");
+      lines.appendChild(el("span", null, "In your own words:"));
+      s.appendChild(lines);
+    });
+    article.classList.add("worksheet");
+    box.hidden = false;
+    box.appendChild(el("p", "ws-names", "Name ____________________   Date ____________"));
+    box.appendChild(el("p", "ws-how", "Under each " + box.getAttribute("data-language") +
+      " word, write what it means in English. Then write each verse in your own words."));
+    var print = el("button", "button", "Print");
+    print.type = "button";
+    print.addEventListener("click", function () { window.print(); });
+    var tools = el("p", "ws-tools");
+    tools.appendChild(print);
+    box.insertBefore(tools, box.firstChild);
+  })();
   // ---- Bible stories (/stories/N/): larger text, remembered ------------------
   (function () {
     var story = document.getElementById("story"), button = document.getElementById("story-size");

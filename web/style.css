@@ -3862,3 +3862,24 @@ a.unc-sq:hover, a.unc-sq:focus-visible { outline: 2px solid var(--text); outline
 .story-talk p { margin: 0; }
 .story-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 20px 0; }
 @media print { .story-tools, .story-nav { display: none; } }
+
+/* Classroom kit (/classroom/) and worksheet mode on interlinear pages */
+.cls-section { margin: 28px 0; }
+.cls-form { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; margin: 12px 0; }
+.cls-form label { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; }
+.cls-form input[type=number] { width: 5.5em; }
+.cls-form .cls-check { flex-direction: row; align-items: center; }
+.cls-lessons li { margin: 4px 0; }
+.cls-status { color: var(--muted); }
+.worksheet .iw-e { color: transparent; border-bottom: 1px solid var(--text); min-width: 4em; }
+.worksheet .iw-e + .iw-e, .worksheet .verse-section > p, .worksheet .notice { display: none; }
+.worksheet .ws-key .iw-e { color: inherit; border: 0; }
+.worksheet .ws-key .verse-section > p { display: block; }
+.worksheet .ws-key .ws-lines { display: none; }
+.ws-lines { margin: 10px 0 0; height: 5.2em; background: repeating-linear-gradient(transparent 0 1.7em, var(--line) 1.7em calc(1.7em + 1px)); font-size: .85rem; color: var(--muted); }
+.ws-names { font-size: 1.05rem; letter-spacing: .02em; }
+.ws-key { break-before: page; margin-top: 40px; }
+@media print {
+  .ws-tools, .worksheet .actions, .worksheet + script { display: none; }
+  .worksheet .verse-section { break-inside: avoid; }
+}

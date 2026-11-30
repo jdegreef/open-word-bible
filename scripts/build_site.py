@@ -3715,9 +3715,12 @@ def interlinear_page(book, chapter, lang="en"):
 <h1>{esc(name)}</h1>
 <p class="notice">{catalog(lang)["verse_page"]["draft"]}</p>
 </header>
+<div id="worksheet" data-language="{"Hebrew" if source == "hbo" else "Greek"}" hidden></div>
 {"".join(rows)}
-<p class="actions"><a class="button" href="{url(lang, chapter_url(book, chapter))}">{catalog(lang)["compare.ui"]["read"]}&nbsp;{forward(lang)}</a></p>
+<p class="actions"><a class="button" href="{url(lang, chapter_url(book, chapter))}">{catalog(lang)["compare.ui"]["read"]}&nbsp;{forward(lang)}</a>
+<a class="button ghost" href="/classroom/?b={book}&amp;c={chapter}#worksheets">Make a worksheet</a></p>
 </article>
+<script src="{asset("more.js")}" defer></script>
 {breadcrumb_ld(lang, book_crumbs(book, lang) + [(title, chapter_url(book, chapter)), (name, interlinear_url(book, chapter))])}
 """
     return page(lang, name, body, path=interlinear_url(book, chapter), current="/read/",

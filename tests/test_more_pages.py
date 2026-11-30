@@ -124,6 +124,13 @@ class MorePagesTest(unittest.TestCase):
         self.assertIn('id="people-data"', people)
         self.assertIn("/api/people", people)
 
+    def test_classroom_and_stories_pages(self):
+        text = self.read(more_pages.CLASSROOM_PATH)
+        self.assertIn('id="cls-data"', text)
+        self.assertIn('"interlinear": "/{b}/{c}/interlinear/"', text)
+        self.assertIn('class="story-list"', self.read(more_pages.STORIES_PATH))
+        self.assertIn('id="story"', self.read(more_pages.story_path(1)))
+
 
 class SayItTest(unittest.TestCase):
     def test_respellings_mark_a_stress(self):

@@ -849,13 +849,88 @@ def story_pages(bs):
     return pages
 
 
+# --- Classroom kit (/classroom/) --------------------------------------------------
+#
+# Printable interlinear worksheets: a chapter's interlinear page with
+# ?worksheet=1&from=&to= hides the glosses and the English for students to
+# fill in (web/more.js), with an answer key after it if &key=1. Assignments
+# are a plan of the teacher's own (web/plans.js #n=&d=), which a class
+# follows as a reading group.
+
+CLASSROOM_PATH = "/classroom/"
+
+
+def classroom_books(bs):
+    """[[book, name, source language, {chapter: last verse}]] for the
+    chapters with an interlinear page."""
+    out = {}
+    for book, chapter in bs.chapters():
+        if not bs.chapter_indexed(book, chapter, "en"):
+            continue
+        verses = [bs.refs.parse(v).verse for v in bs.chapter_verses(book, chapter)]
+        if verses:
+            out.setdefault(book, {})[chapter] = max(verses)
+    return [[book, bs.chapter_book(book, "en"), bs.source_language(book), chs] for book, chs in out.items()]
+
+
+def classroom_page(bs):
+    data = {"books": classroom_books(bs), "interlinear": bs.interlinear_url("JHN", 1).replace("jhn", "{b}").replace("/1/", "/{c}/"),
+            "mine": bs.url("en", bs.MY_PLANS_PATH), "groups": bs.url("en", "/groups/")}
+    body = f"""
+<header class="page-head">
+<h1>Classroom kit</h1>
+<p class="dek">Worksheets to print from any chapter's Greek or Hebrew, and readings to set a class through a reading group. Everything here is free to copy, change and hand out.</p>
+</header>
+<section class="cls-section" id="worksheets">
+<h2>Interlinear worksheets</h2>
+<p>Students see each original word with its transliteration and write the English under it, then put the verse into their own words. Add the answer key to print our glosses and translation after the worksheet.</p>
+<form class="cls-form" id="ws-form">
+<label>Book <select name="b" id="ws-book"></select></label>
+<label>Chapter <input name="c" id="ws-chapter" type="number" min="1" value="1" inputmode="numeric"></label>
+<label>Verses <input name="from" id="ws-from" type="number" min="1" value="1" inputmode="numeric"></label>
+<label>to <input name="to" id="ws-to" type="number" min="1" value="5" inputmode="numeric"></label>
+<label class="cls-check"><input type="checkbox" name="key" id="ws-key" checked> Answer key</label>
+<button class="button" type="submit">Make the worksheet</button>
+</form>
+<p class="fine">Five verses make about one printed page. The worksheet opens as a page to print.</p>
+</section>
+<section class="cls-section" id="assignments">
+<h2>Readings for a class</h2>
+<p>List the chapters for each lesson. Save them as a plan, then start a reading group with it and share the group's link with the class: students see each lesson's reading, mark it read, and can leave a note for the group.</p>
+<ol class="cls-lessons" id="cls-lessons"></ol>
+<form class="cls-form" id="cls-add">
+<label>Lesson name <input id="cls-name" placeholder="Our class"></label>
+<label>Chapters for the next lesson <input id="cls-chapters" placeholder="John 1, John 2"></label>
+<button class="button ghost" type="submit">Add the lesson</button>
+</form>
+<p class="cls-status" id="cls-status" aria-live="polite"></p>
+<p class="actions"><a class="button" id="cls-save" href="{data["mine"]}" hidden>Save as a plan</a>
+<a class="button ghost" href="{data["groups"]}">Start a group</a></p>
+</section>
+<section class="cls-section">
+<h2>More for teaching</h2>
+<ul>
+<li><a href="{STORIES_PATH}">Bible stories for families</a>: 52 stories in plain English with a question for each.</li>
+<li><a href="{GRAMMAR_PATH}">Grammar in plain English</a>, and <a href="{REVIEW_WORDS_PATH}">word review</a> for vocabulary.</li>
+<li><a href="{DEBATED_PATH}">Debated passages</a>, for discussion.</li>
+</ul>
+</section>
+<noscript><p class="notice">The worksheet and lesson tools need JavaScript.</p></noscript>
+<script type="application/json" id="cls-data">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>
+<script src="{bs.asset("more.js")}" defer></script>
+"""
+    return bs.page("en", "Classroom kit", body, path=CLASSROOM_PATH, current="/read/", translated=("en",),
+                   description="Printable Greek and Hebrew interlinear worksheets with answer keys, and readings "
+                               "to set a class, free to copy and hand out.")
+
+
 def english_pages(bs):
     """{path: html}: the English-only pages this module adds."""
     return {GRAMMAR_PATH: grammar_page(bs), FIND_PATH: find_page(bs), **uncertain_pages(bs),
             READABILITY_PATH: readability_page(bs), PEOPLE_PATH: people_page(bs),
             TREES_PATH: family_trees_page(bs), SAY_PATH: say_page(bs),
             DEBATED_PATH: debated_page(bs), REVIEW_WORDS_PATH: word_review_page(bs),
-            **story_pages(bs)}
+            CLASSROOM_PATH: classroom_page(bs), **story_pages(bs)}
 
 
 def site_files(bs):
