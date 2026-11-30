@@ -6028,7 +6028,8 @@ def word_page(lang="en"):
 # They are for comparison only, never the basis of our wording.
 EDITIONS_DIR = "editions"
 EDITIONS = (("bsb", "Berean Standard Bible", "en"), ("web", "World English Bible", "en"),
-            ("rv1909", "Reina-Valera 1909", "es"))
+            ("kjv", "King James Version", "en"), ("asv", "American Standard Version", "en"),
+            ("ylt", "Young's Literal Translation (NT)", "en"), ("rv1909", "Reina-Valera 1909", "es"))
 
 
 def editions_files():
@@ -6071,6 +6072,7 @@ def compare_page(lang="en"):
 <noscript><p class="notice">{t(lang, "compare.noscript")}</p></noscript>
 <p class="sr-only" id="cmp-status" aria-live="polite"></p>
 <div class="cmp" id="cmp"></div>
+<p class="fine">{t(lang, "compare.licences")}</p>
 <script type="application/json" id="cmp-data">{blob}</script>
 <script src="{asset("markup.js")}"></script>
 <script src="{asset("compare.js")}"></script>

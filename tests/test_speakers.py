@@ -17,7 +17,7 @@ class SpeakersTest(unittest.TestCase):
     def test_pilot_files_cover_every_record(self):
         codes = list(languages.CODES)
         paths = sorted(speakers.DIR.glob("*.json"))
-        self.assertEqual([p.stem for p in paths], ["JER", "JOB"])
+        self.assertEqual([p.stem for p in paths], ["JER", "JOB", "JON", "RUT"])
         for path in paths:
             self.assertEqual(speakers.errors(path.stem, records(path.stem), codes), [], path.stem)
 

@@ -71,10 +71,12 @@ class FamilyTreesTest(unittest.TestCase):
                 for name, vid, _ in line:
                     book, chapter, _ = vid.split(".")
                     if (book, chapter) not in texts:
-                        path = ROOT / "content" / book / f"{book}.{chapter}.json"
-                        if not path.exists():
+                        paths = [*(ROOT / "content" / book).glob(f"{book}.{chapter}.json"),
+                                 *(ROOT / "content" / book).glob(f"{book}.{chapter}.*-*.json")]
+                        if not paths:
                             self.skipTest(f"{book} {chapter} is not in this build")
-                        texts[book, chapter] = json.loads(path.read_text(encoding="utf-8"))["records"]
+                        texts[book, chapter] = [r for path in paths
+                                                for r in json.loads(path.read_text(encoding="utf-8"))["records"]]
                     english = " ".join(text for r in texts[book, chapter] if vid in r["refs"]
                                        for text in r["renderings"]["en"].values())
                     self.assertIn(name, english, vid)
@@ -120,3 +122,10 @@ class MorePagesTest(unittest.TestCase):
         people = self.read(more_pages.PEOPLE_PATH)
         self.assertIn('id="people-data"', people)
         self.assertIn("/api/people", people)
+
+
+class SayItTest(unittest.TestCase):
+    def test_respellings_mark_a_stress(self):
+        for n in more_pages.pronunciations(build_site):
+            self.assertRegex(n["say"], r"[A-Z]{2,}|^[A-Z]+$", n["name"])
+            self.assertNotRegex(n["say"], r"[^A-Za-z -]", n["name"])

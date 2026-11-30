@@ -207,4 +207,19 @@
       box.querySelectorAll(".ft-person.hover").forEach(function (x) { x.classList.remove("hover"); });
     });
   })();
+  // ---- How to say it (/say-it/) --------------------------------------------
+  (function () {
+    var box = document.getElementById("say-it");
+    if (!box || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+    box.querySelectorAll("[data-say]").forEach(function (b) {
+      b.hidden = false;
+      b.addEventListener("click", function () {
+        var u = new SpeechSynthesisUtterance(b.getAttribute("data-say"));
+        u.lang = "en-US";
+        u.rate = 0.8;
+        speechSynthesis.cancel();
+        speechSynthesis.speak(u);
+      });
+    });
+  })();
 })();

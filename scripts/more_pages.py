@@ -590,11 +590,53 @@ def family_trees_page(bs):
                                "side by side, with each name linked to its verse.")
 
 
+# --- Say it (/say-it/) -------------------------------------------------------
+#
+# Names readers stumble on, respelled (data/pronunciations.json), each with a
+# button that has the browser read the respelling aloud.
+
+SAY_PATH = "/say-it/"
+
+
+def pronunciations(bs):
+    return json.loads((bs.ROOT / "data" / "pronunciations.json").read_text(encoding="utf-8"))["names"]
+
+
+def say_page(bs):
+    esc = html.escape
+    rows = sorted(pronunciations(bs), key=lambda n: n["name"])
+    groups = {}
+    for n in rows:
+        groups.setdefault(n["name"][0], []).append(n)
+    letters = "".join(f'<a href="#say-{k}">{k}</a>' for k in groups)
+    sections = "".join(
+        f'<section id="say-{k}"><h2>{k}</h2><dl class="say-list">' + "".join(
+            f'<div class="say-row"><dt><a href="{bs.url("en", "/search/")}?q={esc(n["name"])}">{esc(n["name"])}</a></dt>'
+            f'<dd><span class="say-respell">{esc(n["say"])}</span> '
+            f'<button class="say-btn" type="button" data-say="{esc(n["say"].replace("-", " ").lower())}" hidden>&#9654; Say it</button></dd></div>'
+            for n in names) + "</dl></section>"
+        for k, names in groups.items())
+    body = f"""
+<header class="page-head">
+<p class="eyebrow">Reading aloud</p>
+<h1>How to say it</h1>
+<p class="dek">{len(rows)} names that readers stumble on, respelled the way most English-speaking Bible readers say them today. The capitals mark the stressed syllable.</p>
+</header>
+<p class="say-letters">{letters}</p>
+<div id="say-it">{sections}</div>
+<p class="fine">Pronunciations differ between churches and countries, and none is how the names were said in Hebrew or Greek. On a word's own page, and when you tap a word in the reader, the original word can be read aloud too.</p>
+<script src="{bs.asset("more.js")}" defer></script>
+"""
+    return bs.page("en", "How to say it", body, path=SAY_PATH, current="/read/", translated=("en",),
+                   description="How to pronounce over 100 Bible names, respelled with the stressed syllable "
+                               "marked, and read aloud.")
+
+
 def english_pages(bs):
     """{path: html}: the English-only pages this module adds."""
     return {GRAMMAR_PATH: grammar_page(bs), FIND_PATH: find_page(bs), **uncertain_pages(bs),
             READABILITY_PATH: readability_page(bs), PEOPLE_PATH: people_page(bs),
-            TREES_PATH: family_trees_page(bs)}
+            TREES_PATH: family_trees_page(bs), SAY_PATH: say_page(bs)}
 
 
 def site_files(bs):
