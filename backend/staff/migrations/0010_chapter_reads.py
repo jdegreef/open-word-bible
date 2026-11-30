@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("staff", "0007_release"),
+        ("staff", "0009_flag_fixed"),
     ]
 
     operations = [
