@@ -23,7 +23,7 @@ from translation.models import Decision, Rendering
 from . import consistency
 from .inbox import verse_label
 from .permissions import admin_view
-from .progress import book_name
+from .progress import book_name, counted
 
 PAGE = 50
 
@@ -39,15 +39,20 @@ def _decision_json(d):
 @admin_view("overview")
 def decisions(request):
     params = request.query_params
-    base = Decision.objects.all() if params.get("all") == "1" else Decision.objects.filter(uncertain=True)
+    every = params.get("all") == "1"
+    base = Decision.objects.all() if every else Decision.objects.filter(uncertain=True)
     layer = params.get("layer", "")
-    by_layer = {row["language"] or "meaning": row["n"]
-                for row in base.values("language").annotate(n=Count("id"))}
+    # The facets' counts change only with an import: kept under the content
+    # stamp (progress.counted), each set of filters in its own key.
+    by_layer = counted(f"decisions.layers.{every}", lambda: {
+        row["language"] or "meaning": row["n"] for row in base.values("language").annotate(n=Count("id"))})
     if layer == "meaning":
         base = base.filter(language="")
     elif layer in languages.CODES:
         base = base.filter(language=layer)
-    by_category = dict(base.values("category").annotate(n=Count("id")).values_list("category", "n"))
+    facet = layer if layer == "meaning" or layer in languages.CODES else ""
+    by_category = counted(f"decisions.categories.{every}.{facet}", lambda: dict(
+        base.values("category").annotate(n=Count("id")).values_list("category", "n")))
     found = base
     if params.get("category"):
         found = found.filter(category=params["category"])
@@ -79,8 +84,9 @@ def decisions(request):
 def terms(request):
     # Kept until the content or the key terms change (warm_admin fills it
     # after a deploy).
-    key = f"staff.terms.{consistency.TERMS_DIGEST}.{consistency._stamp()}"
-    cached = cache.get(key)
+    stamp = f"{consistency.TERMS_DIGEST}.{consistency._stamp()}"
+    kept = cache.get("staff.terms")
+    cached = kept["value"] if kept and kept.get("stamp") == stamp else None
     if cached is None:
         # The sentences come from consistency's lookup: two queries for every
         # term, in Bible order. The languages each is drafted in, one more.
@@ -99,6 +105,6 @@ def terms(request):
                            "by_language": by_lang,
                            "first": [{"verse": r["refs"][0], "label": verse_label(r["refs"][0])}
                                      for r in rows[:8] if r["refs"]]})
-        cache.set(key, cached, 7 * 86400)
+        cache.set("staff.terms", {"stamp": stamp, "value": cached}, 7 * 86400)   # one key, overwritten
     return Response({"terms": cached,
                      "languages": [{"code": c, "name": lang["name"]} for c, lang in languages.READING.items()]})

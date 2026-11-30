@@ -74,7 +74,7 @@ def _check_hits(s, layer):
     from . import checks
     if layer not in languages.READING:
         return []
-    answer = cache.get(f"staff.checks.{layer}.{checks.content_stamp(layer)}")
+    answer = checks.cached(layer)
     if answer is None:
         answer = ChecksAnswer.objects.filter(language=layer).values_list("answer", flat=True).first()
     if not answer:

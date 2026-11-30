@@ -102,12 +102,15 @@ def send_due(now=None, dry_run=False, out=None):
     now = now or timezone.now()
     today = timezone.localdate(now)
     sent = 0
-    for a in ReviewAssignment.objects.filter(closed_at__isnull=True, due__isnull=False,
-                                             due__lte=today + datetime.timedelta(days=REMIND_BEFORE),
-                                             due__gte=today).select_related("assignee", "assigned_by"):
+    due = list(ReviewAssignment.objects.filter(closed_at__isnull=True, due__isnull=False,
+                                               due__in=[today, today + datetime.timedelta(days=REMIND_BEFORE)])
+               .select_related("assignee", "assigned_by"))
+    counted = asg.tables(due)
+    for a in due:
         if not asg.reviews(a.assignee, a.layer):
             continue   # gone from the team, or from the layer: not theirs to finish
-        if asg.standing(a, asg.progress(a), today) not in ("open", "overdue"):
+        counts = asg.progress(a, counted[a.layer])
+        if asg.standing(a, counts, today) not in ("open", "overdue"):
             continue
         # The date is in the key, so a date moved after its reminder gets one.
         when = f"today-{a.due.isoformat()}" if a.due == today else f"soon-{a.due.isoformat()}"
@@ -120,7 +123,6 @@ def send_due(now=None, dry_run=False, out=None):
         if _sent("reminder", key):
             continue
         label, layer, _, _ = _assignment_text(a)
-        counts = asg.progress(a)
         left = counts["total"] - counts["approved"]
         heading = "Due today" if a.due == today else f"Due in {REMIND_BEFORE} days"
         day = "today" if a.due == today else f"on {a.due:%A %d %B}"
@@ -142,10 +144,17 @@ def _weekly(today, dry_run, out):
     reviewers = (get_user_model().objects.filter(is_active=True, roles__kind__in=[K.SCHOLAR_REVIEWER,
                                                                                   K.LANGUAGE_REVIEWER])
                  .distinct())
+    # This week's already sent, read once, and each layer counted once.
+    done = set(AdminAction.objects.filter(action="notify.week", target__endswith=f" {week}")
+               .values_list("target", flat=True))
+    open_asg = list(ReviewAssignment.objects.filter(assignee__in=reviewers, closed_at__isnull=True))
+    counted = asg.tables(open_asg)
     for user in reviewers:
+        if f"{user.id} {week}" in done:
+            continue
         lines = []
-        for a in ReviewAssignment.objects.filter(assignee=user, closed_at__isnull=True):
-            counts = asg.progress(a)
+        for a in (x for x in open_asg if x.assignee_id == user.id):
+            counts = asg.progress(a, counted[a.layer])
             standing = asg.standing(a, counts, today)
             if standing in ("open", "overdue"):
                 due = f", due {a.due:%d %B}" if a.due else ""

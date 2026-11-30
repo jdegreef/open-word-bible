@@ -15,7 +15,8 @@ What became fully reviewed counts the sentences drafted in the language
 whose meaning and wording are both approved now, the later approval since
 the last release. Nothing here changes a sentence or its review.
 """
-from django.db.models import Max
+from django.db.models import Max, OuterRef, Subquery
+from django.db.models.functions import Greatest
 from django.utils import timezone
 from rest_framework import status
 from rest_framework.exceptions import ValidationError
@@ -39,12 +40,16 @@ def fully_reviewed(lang, since):
     the later of the two approvals after since (all of them if None)."""
     for code in (lang, *ORIGINAL_LAYERS):
         refresh(code)
-    drafted = _scope(lang).values("id")
-    wording = dict(ReviewState.objects.filter(layer=lang, state=RS.APPROVED, sentence__in=drafted)
-                   .values_list("sentence_id", "event__created_at"))
-    meaning = dict(ReviewState.objects.filter(layer__in=ORIGINAL_LAYERS, state=RS.APPROVED, sentence_id__in=wording)
-                   .values_list("sentence_id", "event__created_at"))
-    return sum(1 for sid, at in meaning.items() if since is None or max(at, wording[sid]) > since)
+    # One count in the database: a wording approval of lang (which only a
+    # drafted sentence has) beside an approval of the sentence's meaning.
+    meaning = (ReviewState.objects.filter(layer__in=ORIGINAL_LAYERS, state=RS.APPROVED,
+                                          sentence_id=OuterRef("sentence_id"))
+               .values("event__created_at")[:1])
+    both = (ReviewState.objects.filter(layer=lang, state=RS.APPROVED)
+            .annotate(meaning_at=Subquery(meaning)).filter(meaning_at__isnull=False))
+    if since is not None:
+        both = both.annotate(last=Greatest("event__created_at", "meaning_at")).filter(last__gt=since)
+    return both.count()
 
 
 def readiness(lang):
@@ -63,7 +68,7 @@ def readiness(lang):
     name = languages.READING[lang]["name"]
     return [
         {"key": "flags", "label": f"Open flags on the {name} wording", "count": flags, "ok": not flags,
-         "href": "#flags"},
+         "href": f"#flags?layer={lang}"},
         {"key": "meaning_flags", "label": f"Open flags on the meaning of sentences drafted in {name}",
          "count": meaning_flags, "ok": not meaning_flags, "href": "#flags"},
         {"key": "changed", "label": "Approvals the wording has changed under", "count": changed, "ok": not changed,
@@ -127,7 +132,7 @@ def _cut(request):
     since = last.cut_at if last else None
     checks, ci = readiness(lang)
     now = timezone.now()
-    notes = release_notes(lang, since or now.replace(year=2000), now)
+    notes = release_notes(lang, since or now.replace(year=2000), now, diffs=False)
     r = Release.objects.create(language=lang, name=name, commit=ci["sha"] if ci else "", cut_by=request.user,
                                summary={"totals": notes["totals"], "imports": notes["imports"],
                                         "since": since.isoformat() if since else None,
