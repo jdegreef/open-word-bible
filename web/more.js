@@ -57,7 +57,7 @@
     };
   }
 
-  // ---- Search by original word and grammar (/grammar/search/) -------------
+  // ---- Search by original word and grammar (/grammar/find/) -------------
   (function () {
     var form = document.getElementById("find-form");
     var DATA = json("find-data");
