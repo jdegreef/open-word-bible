@@ -129,3 +129,18 @@ class SayItTest(unittest.TestCase):
         for n in more_pages.pronunciations(build_site):
             self.assertRegex(n["say"], r"[A-Z]{2,}|^[A-Z]+$", n["name"])
             self.assertNotRegex(n["say"], r"[^A-Za-z -]", n["name"])
+
+
+class DebatedTest(unittest.TestCase):
+    def test_every_passage_has_decisions_to_show(self):
+        data = json.loads((ROOT / "data" / "debated.json").read_text(encoding="utf-8"))
+        self.assertEqual(data["status"], "ai_draft")
+        for entry in data["passages"]:
+            b, c, _ = entry["verse"].split(".")
+            records = [r for r in build_site.chapter_records(b, int(c)) if entry["verse"] in r["refs"]]
+            if not records:
+                continue
+            shown = more_pages.debated_decisions(records, entry)
+            self.assertTrue(shown, entry["verse"])
+            if entry.get("decisions"):
+                self.assertEqual(len(shown), len(entry["decisions"]), entry["verse"])
