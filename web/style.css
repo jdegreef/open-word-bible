@@ -3825,3 +3825,16 @@ a.unc-sq:hover, a.unc-sq:focus-visible { outline: 2px solid var(--text); outline
 .deb-cat { font-family: var(--sans); font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .deb-alts ul { margin: 2px 0 4px; padding-left: 1.2em; }
 .deb-decision details summary { cursor: pointer; color: var(--accent); font-family: var(--sans); font-size: .9rem; }
+
+/* Word review (/words/review/). */
+.wr-decks { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); margin: 16px 0; }
+.wr-deck { display: grid; gap: 4px; text-align: start; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+.wr-deck span { color: var(--muted); font-size: .9rem; }
+.wr-deck.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.wr-deck:disabled { cursor: default; opacity: .75; }
+.wr-card { margin: 10px 0 24px; padding: 28px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); text-align: center; }
+.wr-word { font-family: var(--serif); font-size: 2.6rem; margin: 0 0 10px; }
+.wr-tr { color: var(--muted); margin: 0; }
+.wr-gloss { font-size: 1.35rem; font-weight: 600; margin: 4px 0 8px; }
+.wr-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+.wr-status { color: var(--muted); font-size: .9rem; }

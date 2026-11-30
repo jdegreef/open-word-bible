@@ -222,4 +222,109 @@
       });
     });
   })();
+  // ---- Word review (/words/review/) ---------------------------------------
+  // A deck is the reader's saved words (owb.words, web/site.js) or a starter
+  // deck; each word's progress ({iv, n, due, at}) is kept as owb.wordreview
+  // and scheduled by OWBMemoryCore.review, as memory verses are.
+  (function () {
+    var DATA = json("wr-data");
+    if (!DATA || !window.OWBMemoryCore) return;
+    var C = window.OWBMemoryCore, KEY = "owb.wordreview", NEW_A_DAY = 10;
+    var decksBox = document.getElementById("wr-decks");
+    var card = document.getElementById("wr-card");
+    var status = document.getElementById("wr-status");
+    function load() { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
+    function save(all) { try { localStorage.setItem(KEY, JSON.stringify(all)); } catch (e) { /* this visit only */ } }
+    function saved() {
+      var words = window.OWBStudy ? window.OWBStudy.read("owb.words") : {};
+      return Object.keys(words).filter(function (k) { return words[k].s; })
+        .map(function (k) { return [k, words[k].g || "", "", 0, words[k].l || ""]; });
+    }
+    var DECKS = [
+      { id: "mine", name: "Your saved words", words: function () { return saved(); } },
+      { id: "grc", name: "The 100 most common New Testament words", words: function () { return DATA.decks.grc.map(function (w) { return w.concat("grc"); }); } },
+      { id: "hbo", name: "The 100 most common Hebrew words", words: function () { return DATA.decks.hbo.map(function (w) { return w.concat("hbo"); }); } }
+    ];
+    var deck = null, queue = [];
+    function hebrew(w) { return w[4] === "hbo" || w[4] === "arc" || /[֐-׿]/.test(w[0]); }
+    // Due words first (soonest first), then up to NEW_A_DAY new ones today.
+    function build(d) {
+      var all = load(), now = Date.now(), due = [], fresh = [];
+      d.words().forEach(function (w) {
+        var e = all[w[0]];
+        if (e && e.n) { if ((e.due || 0) <= now) due.push(w); }
+        else fresh.push(w);
+      });
+      due.sort(function (a, b) { return (all[a[0]].due || 0) - (all[b[0]].due || 0); });
+      var newToday = Object.keys(all).filter(function (k) { return all[k].first && now - all[k].first < C.DAY; }).length;
+      return due.concat(fresh.slice(0, Math.max(0, NEW_A_DAY - newToday)));
+    }
+    function drawDecks() {
+      decksBox.textContent = "";
+      var all = load();
+      DECKS.forEach(function (d) {
+        var words = d.words(), known = words.filter(function (w) { return all[w[0]] && (all[w[0]].iv || 0) >= 21; }).length;
+        var b = el("button", "wr-deck" + (deck === d ? " on" : ""));
+        b.type = "button";
+        b.setAttribute("aria-pressed", deck === d ? "true" : "false");
+        b.appendChild(el("strong", null, d.name));
+        b.appendChild(el("span", null, words.length ? (build(d).length + " to review now · " + known + " of " + words.length + " known")
+          : "Save words from the reader or a word page to review them here."));
+        b.disabled = !words.length;
+        b.addEventListener("click", function () { deck = d; queue = build(d); drawDecks(); next(); });
+        decksBox.appendChild(b);
+      });
+    }
+    function next() {
+      card.textContent = "";
+      if (!queue.length) {
+        card.hidden = false;
+        card.appendChild(el("p", "wr-done", "That's all for today in this deck. Come back tomorrow."));
+        status.textContent = "Nothing more to review today.";
+        drawDecks();
+        return;
+      }
+      var w = queue[0];
+      card.hidden = false;
+      var word = el("p", "wr-word", w[0]);
+      word.lang = hebrew(w) ? "he" : "grc";
+      if (hebrew(w)) word.dir = "rtl";
+      card.appendChild(word);
+      var back = el("div", "wr-back");
+      back.hidden = true;
+      if (w[2]) back.appendChild(el("p", "wr-tr", w[2]));
+      back.appendChild(el("p", "wr-gloss", w[1] || "(no gloss yet)"));
+      var more = el("a", "wr-more", "Everything about this word");
+      more.href = DATA.word + "?w=" + encodeURIComponent(w[0]);
+      back.appendChild(more);
+      card.appendChild(back);
+      var row = el("div", "wr-actions");
+      var show = el("button", "button", "Show the meaning");
+      show.type = "button";
+      show.addEventListener("click", function () {
+        back.hidden = false;
+        row.textContent = "";
+        [["Again", 0], ["Hard", 1], ["Knew it", 2]].forEach(function (g) {
+          var b = el("button", "button" + (g[1] === 2 ? "" : " ghost"), g[0]);
+          b.type = "button";
+          b.addEventListener("click", function () { grade(w, g[1]); });
+          row.appendChild(b);
+        });
+        row.querySelector("button").focus();
+      });
+      row.appendChild(show);
+      card.appendChild(row);
+      status.textContent = queue.length + " to go";
+      show.focus();
+    }
+    function grade(w, g) {
+      var all = load(), now = Date.now(), e = all[w[0]] || { first: now };
+      all[w[0]] = C.review(e, g, now);
+      save(all);
+      queue.shift();
+      if (g === 0) queue.push(w);   // missed: once more before the end
+      next();
+    }
+    drawDecks();
+  })();
 })();

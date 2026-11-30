@@ -12,6 +12,7 @@ it hreflang for English alone.
 """
 import html
 import json
+import re
 
 from owb import readability
 
@@ -698,12 +699,73 @@ def debated_page(bs):
                                "readings, and why the Open Word Bible reads as it does.")
 
 
+# --- Word review (/words/review/) ----------------------------------------------
+#
+# Spaced review of the reader's word list (owb.words, web/site.js) on the
+# schedule Memorize uses for verses (OWBMemoryCore.review in web/memorize.js),
+# with starter decks: the most common content words of the New Testament
+# and of the Hebrew Bible. Progress is kept in this browser (owb.wordreview).
+
+REVIEW_WORDS_PATH = "/words/review/"
+DECK_SIZE = 100
+_NAME_MORPH = re.compile(r"^(?:Np|N-PRI)")
+# Nouns, verbs, adjectives and adverbs (Greek's capitalised lemmas are names).
+_CONTENT_MORPH = {"grc": re.compile(r"^(?:N-|V-|A-|ADV)"), "hbo": re.compile(r"^[NVA][a-z]")}
+
+
+def word_decks(bs):
+    """{"grc": [[lemma, gloss, translit, count]], "hbo": [...]}: the most
+    common nouns, verbs, adjectives and adverbs, names left out."""
+    counts = {"grc": {}, "hbo": {}}
+    for book, chapter in bs.chapters():
+        _, words = bs.load_chapter(book, chapter)
+        for verse in words.values():
+            for w in verse:
+                morph = w.get("morph", "")
+                language = "hbo" if w["id"].startswith("o") else "grc"
+                if not _CONTENT_MORPH[language].match(morph) or _NAME_MORPH.match(morph) or w.get("lang") == "A" \
+                        or w["lemma"][:1].isupper():
+                    continue
+                counts[language][w["lemma"]] = counts[language].get(w["lemma"], 0) + 1
+    entries = bs.word_entries()
+    out = {}
+    for language, found in counts.items():
+        top = sorted(found.items(), key=lambda x: -x[1])[:DECK_SIZE]
+        out[language] = [[lemma, entries[lemma]["g"][0][0] if lemma in entries and entries[lemma]["g"] else "",
+                          bs.word_translit(lemma, entries.get(lemma, {"lang": language})), n] for lemma, n in top]
+    return out
+
+
+def word_review_page(bs):
+    data = {"decks": word_decks(bs), "word": bs.url("en", "/word/")}
+    body = f"""
+<header class="page-head">
+<p class="eyebrow"><a href="{bs.url("en", "/saved/")}#words">Your word list</a></p>
+<h1>Word review</h1>
+<p class="dek">Learn the Greek and Hebrew words you have saved, or start with the most common ones, a few minutes a day. Words come back on the same schedule as memory verses: sooner when you miss one, later each time you know it.</p>
+</header>
+<div class="wr" id="word-review">
+<div class="wr-decks" id="wr-decks" role="group" aria-label="Words to review"></div>
+<p class="wr-status" id="wr-status" aria-live="polite"></p>
+<div class="wr-card" id="wr-card" hidden></div>
+</div>
+<noscript><p class="notice">Word review needs JavaScript.</p></noscript>
+<p class="fine">Your progress is kept in this browser. Glosses are the commonest English word for each, from the word-for-word gloss.</p>
+<script type="application/json" id="wr-data">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>
+<script src="{bs.asset("memorize.js")}" defer></script>
+<script src="{bs.asset("more.js")}" defer></script>
+"""
+    return bs.page("en", "Word review", body, path=REVIEW_WORDS_PATH, current="/read/", translated=("en",),
+                   description="Spaced review of Greek and Hebrew words: your own word list, or the 100 most "
+                               "common words of the New Testament and the Hebrew Bible.")
+
+
 def english_pages(bs):
     """{path: html}: the English-only pages this module adds."""
     return {GRAMMAR_PATH: grammar_page(bs), FIND_PATH: find_page(bs), **uncertain_pages(bs),
             READABILITY_PATH: readability_page(bs), PEOPLE_PATH: people_page(bs),
             TREES_PATH: family_trees_page(bs), SAY_PATH: say_page(bs),
-            DEBATED_PATH: debated_page(bs)}
+            DEBATED_PATH: debated_page(bs), REVIEW_WORDS_PATH: word_review_page(bs)}
 
 
 def site_files(bs):
