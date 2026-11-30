@@ -3,9 +3,9 @@
 pace, Drafting jobs and Reviewer flags each show apart.
 
 GET /api/admin/plan/?lang=fr
-        unassigned: books drafted in the language that nobody has an open
-            assignment for and aren't fully approved, with how far review
-            has got (Assign on each row)
+        unassigned: books with chapters drafted in the language that no open
+            assignment covers and aren't fully approved, which chapters, and
+            how far review has got (Assign on each row)
         undrafted: books English has and this language hasn't, or has in
             part (File a drafting job on each row), and the open drafting
             jobs that name the language
@@ -32,7 +32,7 @@ from . import assignments as asg
 from . import people
 from .models import FlagReply, ReviewAssignment
 from .permissions import admin_view
-from .review import _scope, refresh
+from .review import _in_layer, _scope, refresh
 from .work import kept_items
 
 RS = ReviewState.State
@@ -50,7 +50,22 @@ def plan(request):
     approved = dict(ReviewState.objects.filter(layer=lang, state=RS.APPROVED).values("sentence__book")
                     .annotate(n=Count("id")).values_list("sentence__book", "n"))
     listed = asg.listed(ReviewAssignment.objects.filter(layer=lang, closed_at__isnull=True))
-    covered = {x["book"] for x in listed}
+    # Cover is by chapter: an assignment of John 1 leaves John 2-21 to plan.
+    per_chapter = {}
+    for b, c, st, n in (_in_layer(_scope(lang), lang).order_by().values("book", "chapter", "st")
+                        .annotate(n=Count("id")).values_list("book", "chapter", "st", "n")):
+        row = per_chapter.setdefault(b, {}).setdefault(c, [0, 0])
+        row[0] += n
+        row[1] += n if st == RS.APPROVED else 0
+    covered = {}
+    for x in listed:
+        lo, hi = x["chapter_from"] or 1, x["chapter_to"] or 10_000
+        covered.setdefault(x["book"], []).append((lo, hi))
+
+    def open_chapters(code):
+        """Chapters drafted, not all approved, that no open assignment covers."""
+        return [c for c, (n, ok) in sorted(per_chapter.get(code, {}).items())
+                if ok < n and not any(lo <= c <= hi for lo, hi in covered.get(code, []))]
 
     def book(code, **extra):
         return {"code": code, "name": refs.BOOK_NAMES.get(code, code), **extra}
@@ -59,8 +74,10 @@ def plan(request):
     for code in refs.BOOK_CODES:
         here = drafted.get(code, {}).get(lang, 0)
         english = drafted.get(code, {}).get("en", 0)
-        if here and code not in covered and approved.get(code, 0) < here:
-            unassigned.append(book(code, drafted=here, approved=approved.get(code, 0)))
+        left = open_chapters(code) if here else []
+        if left:
+            unassigned.append(book(code, drafted=here, approved=approved.get(code, 0),
+                                   chapters=asg.chapters_text(left)))
         if english and here < english:
             undrafted.append(book(code, drafted=here, of=english))
     jobs = [{"number": w["number"], "title": w["title"], "url": w["url"], "state": w["state"],

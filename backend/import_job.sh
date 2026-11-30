@@ -30,6 +30,11 @@ python backend/manage.py import_content --if-texts-loaded --budget "$BUDGET" \
   --search-budget "$SEARCH_BUDGET" --deadline "$END" --separate-processes
 status=$?
 python backend/manage.py send_alerts
+# Fix requests settled on GitHub since: readers told of merged changes, and
+# messages whose fix was declined back in the inbox with a reply drafted.
+# A declined fix causes no deploy, so this can't wait for one. Says so and
+# stops without OWB_GITHUB_TOKEN; never fails the job.
+python backend/manage.py sync_fixes || true
 # Each reading language's content checks, measured and kept in the database
 # (staff/checks.py), so the admin's Checks page opens on them rather than
 # measuring for 10-15 seconds a language. Only languages whose content

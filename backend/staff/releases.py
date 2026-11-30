@@ -7,8 +7,9 @@ GET  /api/admin/releases/?lang=fr
         main, the last import); and since: when the last release was cut,
         where the next release's notes start
 POST /api/admin/releases/  {lang, name}
-        cut one: main's commit, the readiness and the notes' totals since
-        the last release are kept with it
+        cut one (editors and super admins; a name once per language):
+        main's commit, the readiness and the notes' totals since the last
+        release are kept with it
 
 What became fully reviewed counts the sentences drafted in the language
 whose meaning and wording are both approved now, the later approval since
@@ -88,9 +89,14 @@ def _lang(value):
     return value
 
 
-@admin_view("export", methods=("GET", "POST"))
+@admin_view("export", methods=("GET", "POST"), once=True)
 def releases(request):
     if request.method == "POST":
+        # Anyone with Export reads it; cutting is for editors and super
+        # admins (a release goes out under the project's name).
+        if "inbox" not in request.admin_areas:
+            return Response({"detail": "Editors and super admins cut releases.", "code": "forbidden"},
+                            status=status.HTTP_403_FORBIDDEN)
         return _cut(request)
     lang = _lang(request.query_params.get("lang") or "en")
     rows = Release.objects.filter(language=lang).select_related("cut_by")
@@ -115,6 +121,8 @@ def _cut(request):
         raise ValidationError({"name": "Name the release.", "code": "empty"})
     if len(name) > 80:
         raise ValidationError({"name": "Keep the name under 80 characters.", "code": "too_long"})
+    if Release.objects.filter(language=lang, name=name).exists():
+        raise ValidationError({"name": f"There is already a release called {name}.", "code": "duplicate"})
     last = Release.objects.filter(language=lang).first()
     since = last.cut_at if last else None
     checks, ci = readiness(lang)

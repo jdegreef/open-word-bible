@@ -636,7 +636,7 @@ OWBAdmin.module(function (A) {
   // and how it ended. Editors reply, file a fix, decline (with why) or
   // resolve; the reviewer who flagged it replies.
   var FLAG_OUTCOME = { open: ["Open", "bad"], fix: ["Fix requested", "info"], declined: ["Declined", ""],
-    resolved: ["Resolved", "good"], approved: ["Approved again", "good"] };
+    resolved: ["Resolved", "good"], approved: ["Approved again", "good"], fixed: ["Fix merged", "good"] };
   function flagCard(f, mine) {
     var editor = A.ME.admin.indexOf("inbox") >= 0;
     var card = h("article", { class: "admin-message admin-flag" });
@@ -810,9 +810,10 @@ OWBAdmin.module(function (A) {
           tile(num(d.overdue.length), "assignments overdue", d.overdue.length ? "bad" : ""),
           tile(num(d.blocked.length), "books with open flags", d.blocked.length ? "warn" : ""),
           tile(num(d.undrafted.length), "books English has and " + name + " hasn't, in whole or part")),
-        block("Drafted, nobody reviewing", "Books drafted in " + name + " with no open review assignment and not every sentence approved.",
-          d.unassigned.length ? [table(["Book", "Approved", ""], d.unassigned.map(function (b) {
-            return h("tr", null, h("th", { scope: "row" }, b.name), h("td", null, bar(b.approved, b.drafted), " " + num(b.approved) + " of " + num(b.drafted)),
+        block("Drafted, nobody reviewing", "Chapters drafted in " + name + " that no open review assignment covers and aren't all approved.",
+          d.unassigned.length ? [table(["Book", "Chapters nobody has", "Approved", ""], d.unassigned.map(function (b) {
+            return h("tr", null, h("th", { scope: "row" }, b.name), h("td", null, b.chapters),
+              h("td", null, bar(b.approved, b.drafted), " " + num(b.approved) + " of " + num(b.drafted)),
               h("td", null, mayAssign ? h("a", { href: "#assignments" }, "Assign") : null, " ", queueLink(f.lang, b.code, "todo", "Queue")));
           }))] : [], "Every book drafted in " + name + " is assigned or approved."),
         block("Reviewers", null, d.reviewers.length ? [table(["Reviewer", "Assigned", "Last approval"], d.reviewers.map(function (r) {
@@ -867,7 +868,7 @@ OWBAdmin.module(function (A) {
         return h("li", null, pill(c.ok ? "Ready" : c.count ? num(c.count) : "Not ready", c.ok ? "good" : "warn"), " ",
           h("a", { href: c.href }, c.label), c.detail ? h("span", { class: "admin-sub" }, ": " + c.detail) : null);
       })),
-      form, status,
+      A.ME.admin.indexOf("inbox") >= 0 ? [form, status] : h("p", { class: "admin-sub" }, "Editors and super admins cut releases."),
       h("p", { class: "admin-sub" }, h("a", { href: "#export?lang=" + lang }, "Export " + r.language.name), " for Bible software and apps, from the same text."),
       r.releases.length ? table(["Release", "Cut", "Commit", "Since the one before"], r.releases.map(function (x) {
         var t = (x.summary || {}).totals || {};

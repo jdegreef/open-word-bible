@@ -2361,3 +2361,96 @@ Babylon, which R explains).
 - Chapter 52 follows 2 Kings 24:18-25:30; 2 Kings should share its wording
   when it is drafted. Measurements use the units setting
   (`{{units:ਲਗਭਗ 8.1 ਮੀਟਰ|ਅਠਾਰਾਂ ਹੱਥ}}`).
+
+### Psalms
+
+Verse numbers follow the Hebrew, so a psalm's title is verse 1; the reader
+renumbers to English verses (PSA.13.6 has a `data/reader_verses.json` entry).
+
+- The divine name is `{{divine_name:ਪ੍ਰਭੂ|ਯਾਹਵੇ}}`, Yah `{{divine_name:ਪ੍ਰਭੂ|ਯਾਹ}}`;
+  hallelu-yah is "{{divine_name:ਪ੍ਰਭੂ|ਯਾਹ}} ਦੀ ਉਸਤਤ ਕਰੋ" (with "।" at L, "!"
+  at B and R). Adonai YHWH is "ਹੇ `DN` ਮੇਰੇ ਮਾਲਕ" (L), "ਹੇ ਮਾਲਕ `DN`" (B, R).
+  God in the third person takes the honorific plural (ਉਹ ... ਹਨ, ਉਨ੍ਹਾਂ);
+  prayers address God as ਤੂੰ.
+- Titles: mizmor ਭਜਨ; "of David" ਦਾਊਦ ਦਾ (R ਦਾਊਦ ਦਾ ਲਿਖਿਆ ...); "for the
+  director" ਸੰਗੀਤ ਨਿਰਦੇਸ਼ਕ ਲਈ (L, B), ਸੰਗੀਤ ਦੇ ਆਗੂ ਲਈ (R); maskil ਮਸਕੀਲ
+  (R ਸਿੱਖਿਆ ਦੇਣ ਵਾਲਾ ਗੀਤ); song of ascents ਚੜ੍ਹਾਈ ਦਾ ਗੀਤ (L, B), ਯਰੂਸ਼ਲਮ ਨੂੰ
+  ਉਤਾਂਹ ਜਾਂਦਿਆਂ ਗਾਉਣ ਦਾ ਗੀਤ (R); tehillah ਉਸਤਤ. Selah stays ਸਲਹ.
+- hesed ਅਟੱਲ ਪਿਆਰ (L, B), ਵਫ਼ਾਦਾਰ ਪਿਆਰ (R); the refrain of Psalm 136 (and
+  106:1, 107:1, 118) "ਕਿਉਂਕਿ ਉਨ੍ਹਾਂ ਦਾ ਅਟੱਲ ਪਿਆਰ ਸਦਾ ਲਈ [ਹੈ]" (L), "... ਸਦਾ
+  ਕਾਇਮ ਰਹਿੰਦਾ ਹੈ" (B), "ਉਨ੍ਹਾਂ ਦਾ ਵਫ਼ਾਦਾਰ ਪਿਆਰ ਸਦਾ ਰਹਿੰਦਾ ਹੈ" (R).
+- nephesh ਜਾਨ; Sheol ਪਤਾਲ (R ਮੁਰਦਿਆਂ ਦੀ ਥਾਂ); fear of the LORD ਭੈ ਮੰਨਣਾ (R
+  adds ਅਤੇ ਆਦਰ ਕਰਨਾ); ashrei ਕਿੰਨਾ ਧੰਨ (R ਜੀਵਨ ਸੱਚਮੁੱਚ ਚੰਗਾ ਹੈ); temple ਹੈਕਲ;
+  peoples ਉੱਮਤਾਂ; statutes ਬਿਧੀਆਂ; judgments ਨਿਆਂ (L), ਫ਼ੈਸਲੇ (B, R).
+- Torah is ਬਿਵਸਥਾ at L and B and ਸਿੱਖਿਆ at R (Psalms 1, 19, 119), unlike
+  Jeremiah's ਸਿੱਖਿਆ at every level. Reviewer question: one word for both books?
+- Shepherd: ਅਯਾਲੀ in Psalms 23 and 28, ਚਰਵਾਹਾ in 78-80 ("ਇਸਰਾਏਲ ਦੇ ਚਰਵਾਹੇ").
+  Reviewer question: unify.
+- Gender spans as elsewhere: `{{gender:ਇਨਸਾਨ|ਮਨੁੱਖ}}`,
+  `{{gender:ਨਾਸਵਾਨ ਪ੍ਰਾਣੀ|ਮਨੁੱਖ ਦਾ ਪੁੱਤਰ}}` (8:5, 144:3, 146:3),
+  `{{gender:ਬੱਚੇ|ਪੁੱਤਰ}}`; 147:10 keeps plain ਮਨੁੱਖ (a man's legs).
+- New Testament quotations share wording with the NT where the D lines say
+  so: 2:7, 16:8-11, 22:2, 31:6, 69:10, 110:1, 118:22-23, 132:11 (Acts 2:30),
+  140:4 (Romans 3:13), 143:2 (Romans 3:20), 146:6 (Acts 4:24). Psalm 14 and
+  53, 40:14-18 and 70, 57:8-12 + 60:7-14 and 108, and 135 with 115:4-8 share
+  wording where the Hebrew is the same.
+
+### Genesis
+
+- Address: God takes the honorific plural in the narrative (ਉਨ੍ਹਾਂ ਨੇ,
+  ਦਿੰਦੇ ਹਨ) with no deity_pronoun span, and says ਤੂੰ to one person and
+  ਤੁਸੀਂ to many. Everyone who speaks to God uses ਤੂੰ (Adam, Abraham's plea
+  in 18, Hagar's "God who sees" ਵੇਖਣ ਵਾਲਾ ਪਰਮੇਸ਼ੁਰ, Jacob's prayers, 49:18).
+  Children say ਤੁਸੀਂ to parents and parents ਤੂੰ to children; Abraham says
+  ਤੁਸੀਂ to the three visitors, the Hittites say ਤੁਸੀਂ to Abraham, Rebekah
+  says ਤੁਸੀਂ to the servant; courtiers and Joseph's brothers say ਤੁਸੀਂ to
+  Pharaoh and to Joseph as governor, with "your servant" kept as
+  self-reference at L and B. The angel of 48:16 takes the honorific plural,
+  since the text identifies it with God; the angel of the LORD speaks God's
+  words in the first person.
+- Divine names: YHWH Elohim "DN ਪਰਮੇਸ਼ੁਰ" (2-3); Adonai YHWH
+  "ਪ੍ਰਭੂ {{divine_name:ਪਰਮੇਸ਼ੁਰ|ਯਾਹਵੇ}}" (15); God Most High ਅੱਤ ਮਹਾਨ
+  ਪਰਮੇਸ਼ੁਰ; El Shaddai ਸਰਬ ਸ਼ਕਤੀਮਾਨ ਪਰਮੇਸ਼ੁਰ; Fear of Isaac ਇਸਹਾਕ ਦਾ ਭੈ
+  (R "ਜਿਨ੍ਹਾਂ ਦਾ ਇਸਹਾਕ ਭੈ ਮੰਨਦਾ ਹੈ"); Mighty One of Jacob ਯਾਕੂਬ ਦਾ
+  ਸਮਰੱਥੀ (as in Isaiah); Stone of Israel ਇਸਰਾਏਲ ਦੀ ਚਟਾਨ.
+- Creation (1-3): create ਰਚਣਾ; heavens ਅਕਾਸ਼ਾਂ (L), ਅਕਾਸ਼ (B, R); formless
+  and void ਬੇਡੌਲ ਅਤੇ ਸੁੰਞੀ (L); vault ਗੁੰਬਦ; lights ਜੋਤਾਂ; after its kind
+  ਆਪਣੀ ਕਿਸਮ ਅਨੁਸਾਰ; be fruitful and multiply ਫਲੋ ਅਤੇ ਵਧੋ (L, B, through
+  the book); adam ਮਨੁੱਖ (L), ਮਨੁੱਖਾਂ (B), ਲੋਕਾਂ (R); ha-adam ਆਦਮੀ until
+  4:25, then the name ਆਦਮ; ishshah ... ish ਨਾਰੀ ... ਨਰ (L, B); helper fit
+  for him "ਸਹਾਇਕ ... ਜਿਹੜਾ ਉਸ ਦੇ ਮੇਲ ਦਾ ਹੋਵੇ" (L); rib ਪਸਲੀ; serpent ਸੱਪ;
+  offspring ਸੰਤਾਨ (3:15 "ਉਹ"), the promise's seed ਅੰਸ (L); cherubim ਕਰੂਬੀ;
+  toledot ਵੰਸ਼ਾਵਲੀ (L), ਬਿਰਤਾਂਤ / ਵੰਸ਼ਾਵਲੀ (B), ਕਹਾਣੀ (R); "knew" ਜਾਣਿਆ
+  (L), ਕੋਲ ਗਿਆ (B).
+- Flood and nations (6-11): sons of God ਪਰਮੇਸ਼ੁਰ ਦੇ ਪੁੱਤਰ at every level;
+  Nephilim ਨਫ਼ੀਲੀਮ; ark ਕਿਸ਼ਤੀ; flood ਜਲ-ਪਰਲੋ (L, B), ਪਾਣੀ ਦਾ ਹੜ੍ਹ (R);
+  the great deep ਵੱਡੀ ਡੂੰਘਿਆਈ; raven ਕਾਂ, dove ਘੁੱਗੀ; bow ਧਣੁਖ (L, B),
+  rainbow ਸਤਰੰਗੀ ਪੀਂਘ (R); clans ਗੋਤ, nations ਕੌਮਾਂ, languages ਬੋਲੀਆਂ;
+  tower ਬੁਰਜ; Babel ਬਾਬਲ. Table of Nations names follow 1 Chronicles 1
+  except where Genesis spells them differently.
+- Patriarchs: bless ਬਰਕਤ ਦੇਣੀ (L, R), ਅਸੀਸ ਦੇਣੀ (B); covenant ਨੇਮ;
+  circumcise ਸੁੰਨਤ ਕਰਨੀ, foreskin ਖੱਲੜੀ; great tree ਵੱਡਾ ਰੁੱਖ; tithe ਦਸਵੰਧ
+  (R ਦਸਵਾਂ ਹਿੱਸਾ); believed ... counted as righteousness as in Romans 4 and
+  James 2:23; Hebrew ਇਬਰਾਨੀ; birthright ਪਹਿਲੌਠੇ ਦਾ ਹੱਕ; mandrakes ਮੰਡਰਾਕ;
+  shrine woman ਮੰਦਰ ਵਾਲੀ ਔਰਤ (L), ਮੰਦਰ ਦੀ ਵੇਸਵਾ (B, R); Sheol ਪਤਾਲ (R
+  ਕਬਰ). Measures: L names the unit; B and R use units spans (cubit about
+  45 cm, seah about 7 litres, shekel about 11.5 grams).
+- Joseph (37-50): cupbearer ਸਾਕੀ; baker ਨਾਨਬਾਈ; "lift up the head" kept at
+  L and B; Abrek ਅਬਰੇਕ (L), ਝੁਕ ਜਾਓ (B, R); steward ਮੁਖਤਿਆਰ (R ਨੌਕਰ);
+  divination ਸ਼ਗਨ ਵਿਚਾਰਨਾ (L), ਸ਼ਗਨ ਵੇਖਣਾ (B), ਗੁਪਤ ਗੱਲਾਂ ਜਾਣਨਾ (R);
+  surety ਜ਼ਾਮਨ; tribes ਗੋਤ; embalm ਮਸਾਲੇ ਲਾਉਣਾ; physicians ਵੈਦ; coffin
+  ਸੰਦੂਕ (L), ਤਾਬੂਤ (B, R); 48:22 "ridge" names Shechem ਸ਼ਕਮ at B and R.
+- Names: Abram ਅਬਰਾਮ / Abraham ਅਬਰਾਹਾਮ (from 17:5), Sarai ਸਾਰਈ / Sarah
+  ਸਾਰਾਹ (from 17:15), Isaac ਇਸਹਾਕ, Jacob ਯਾਕੂਬ, Esau ਏਸਾਓ, Rebekah ਰਿਬਕਾਹ,
+  Laban ਲਾਬਾਨ, Rachel ਰਾਖ਼ੇਲ, Leah ਲੇਆਹ, Noah ਨੂਹ, Eve ਹੱਵਾਹ, Eden ਅਦਨ,
+  Hagar ਹਾਜ਼ਰਾ (as in Galatians 4), Ishmael ਇਸਮਾਏਲ, Melchizedek ਮਲਕਿਸਿਦਕ,
+  Salem ਸ਼ਾਲੇਮ, Arioch ਅਰਯੋਕ (as in Daniel), Joseph ਯੂਸੁਫ਼, Potiphar
+  ਪੋਟੀਫ਼ਰ, Zaphenath-paneah ਸਾਫ਼ਨਥ-ਪਾਨੇਆਹ, Asenath ਆਸਨਥ; Jegar-sahadutha
+  ਯਗਰ-ਸਾਹਦੂਥਾ. Chapter 46: ਸ਼ਾਊਲ, ਯੋਬ (Iob), ਪੁੱਵਾਹ, ਸਿਫ਼ਯੋਨ, ਅਸਬੋਨ, ਏਰੀ,
+  ਅਰੋਦੀ, ਅਰੇਲੀ, ਮਲਕੀਏਲ, ਬਕਰ, ਏਹੀ, ਰੋਸ਼, ਮੁੱਪੀਮ, ਹੁੱਪੀਮ, ਅਰਦ, ਯਹਸਏਲ,
+  ਯੇਸਰ, ਸ਼ਿੱਲੇਮ, ਯਹਲਏਲ, ਸਰਦ. Places: Goshen ਗੋਸ਼ਨ, Rameses ਰਾਮਸੇਸ, Paddan
+  ਪੱਦਨ, Ephrath ਅਫ਼ਰਾਥ, Bethlehem ਬੈਤਲਹਮ, Sidon ਸੈਦਾ, Machpelah ਮਕਫ਼ੇਲਾਹ,
+  Atad ਆਟਾਦ, Abel-mizraim ਆਬੇਲ-ਮਿਸਰਾਇਮ; Anah is treated as Zibeon's son
+  (36:24). Reviewer question: dream is ਸੁਪਨਾ here (as in Daniel, Joel,
+  Matthew, Acts) against ਸੁਫ਼ਨਾ in some other books (Numbers, Deuteronomy,
+  Judges, Job, Isaiah); one form should be chosen across the Bible.
