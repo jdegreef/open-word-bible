@@ -488,10 +488,155 @@ def people_page(bs):
                                                    "and the readers who check them.")
 
 
+# --- Family trees (/family-trees/) ------------------------------------------
+#
+# The Bible's main genealogies as lines of descent, each name as our English
+# spells it in the verse given (tests/test_more_pages.py checks), so a tap on
+# a name lights up the same person in every line: Matthew and Luke's lines
+# meet at David, Shealtiel and Zerubbabel and part again, and Matthew leaves
+# out kings 1 Chronicles 3 lists.
+
+TREES_PATH = "/family-trees/"
+# Two spellings of one person, the key every line lights up by.
+TREE_SAME = {"Arphaxad": "Arpachshad", "Cainan": "Kenan", "Sala": "Salmon", "Jeconiah": "Jechoniah",
+             "Azariah": "Uzziah", "Abram": "Abraham"}
+
+
+def _line(book, chapter, rows):
+    """[(name, verse, note)] from "verse:Name|note" strings."""
+    out = []
+    for row in rows.split(","):
+        v, _, rest = row.strip().partition(":")
+        name, _, note = rest.partition("|")
+        out.append((name, f"{book}.{chapter}.{v}", note))
+    return out
+
+
+FAMILY_TREES = [
+    {"id": "adam-noah", "title": "From Adam to Noah", "ref": ("GEN", 5),
+     "intro": "Genesis 5 gives each father's age when his son was born and how long he lived. Enoch does not die: God takes him.",
+     "lines": [("Genesis 5", _line("GEN", 5, "3:Adam|lived 930 years, 3:Seth|912 years, 6:Enosh|905 years, 9:Kenan|910 years, "
+                                     "12:Mahalalel|895 years, 15:Jared|962 years, 18:Enoch|365 years; God took him, "
+                                     "21:Methuselah|969 years, 25:Lamech|777 years, 29:Noah, 32:Shem|with Ham and Japheth"))]},
+    {"id": "shem-abram", "title": "From Shem to Abram", "ref": ("GEN", 11),
+     "intro": "Genesis 11 carries Noah's son Shem's line on to Abram, whom God calls in the next chapter.",
+     "lines": [("Genesis 11", _line("GEN", 11, "10:Shem, 10:Arpachshad, 12:Shelah, 14:Eber, 16:Peleg, 18:Reu, 20:Serug, "
+                                      "22:Nahor, 24:Terah, 26:Abram|with Nahor and Haran"))]},
+    {"id": "jesus", "title": "The family line of Jesus: Matthew and Luke", "ref": ("MAT", 1),
+     "intro": "Matthew goes forward from Abraham through the kings, in three sets of fourteen, and names four women before Mary. "
+              "Luke goes back from Jesus to Adam through David's son Nathan, not Solomon. The two meet at David and again at Shealtiel and Zerubbabel. "
+              "Why they differ is an old question: one view is that Luke gives Mary's line, another that one line is legal and the other natural.",
+     "lines": [("Matthew 1, from Abraham", _line("MAT", 1, "2:Abraham, 2:Isaac, 2:Jacob, 2:Judah, 3:Perez|mother Tamar, 3:Hezron, 3:Ram, "
+                                                    "4:Amminadab, 4:Nahshon, 4:Salmon, 5:Boaz|mother Rahab, 5:Obed|mother Ruth, 5:Jesse, "
+                                                    "6:David, 6:Solomon|mother the wife of Uriah, 7:Rehoboam, 7:Abijah, 7:Asa, 8:Jehoshaphat, "
+                                                    "8:Joram, 8:Uzziah, 9:Jotham, 9:Ahaz, 9:Hezekiah, 10:Manasseh, 10:Amon, 10:Josiah, "
+                                                    "11:Jechoniah, 12:Shealtiel, 12:Zerubbabel, 13:Abiud, 13:Eliakim, 13:Azor, 14:Zadok, "
+                                                    "14:Achim, 14:Eliud, 15:Eleazar, 15:Matthan, 15:Jacob, 16:Joseph|husband of Mary, 16:Jesus|born of Mary")),
+               ("Luke 3, which counts back from Jesus", list(reversed(_line("LUK", 3, "23:Jesus, 23:Joseph, 23:Heli, 24:Matthat, 24:Levi, 24:Melchi, 24:Jannai, "
+                                                                  "24:Joseph, 25:Mattathias, 25:Amos, 25:Nahum, 25:Esli, 25:Naggai, 26:Maath, "
+                                                                  "26:Mattathias, 26:Semein, 26:Josech, 26:Joda, 27:Joanan, 27:Rhesa, 27:Zerubbabel, "
+                                                                  "27:Shealtiel, 27:Neri, 28:Melchi, 28:Addi, 28:Cosam, 28:Elmadam, 28:Er, 29:Joshua, "
+                                                                  "29:Eliezer, 29:Jorim, 29:Matthat, 29:Levi, 30:Simeon, 30:Judah, 30:Joseph, 30:Jonam, "
+                                                                  "30:Eliakim, 31:Melea, 31:Menna, 31:Mattatha, 31:Nathan, 31:David, 32:Jesse, 32:Obed, "
+                                                                  "32:Boaz, 32:Sala, 32:Nahshon, 33:Amminadab, 33:Admin, 33:Arni, 33:Hezron, 33:Perez, "
+                                                                  "33:Judah, 34:Jacob, 34:Isaac, 34:Abraham, 34:Terah, 34:Nahor, 35:Serug, 35:Reu, "
+                                                                  "35:Peleg, 35:Eber, 35:Shelah, 36:Cainan, 36:Arphaxad, 36:Shem, 36:Noah, 36:Lamech, "
+                                                                  "37:Methuselah, 37:Enoch, 37:Jared, 37:Mahalalel, 37:Cainan, 38:Enosh, 38:Seth, 38:Adam"))))]},
+    {"id": "kings", "title": "The kings of Judah: 1 Chronicles and Matthew", "ref": ("1CH", 3),
+     "intro": "1 Chronicles 3 lists Solomon's descendants king by king. Matthew's list, set beside it, leaves out Ahaziah, Joash, Amaziah and Jehoiakim, "
+              "which keeps his second set of fourteen. Leaving out generations was a usual way to write a family line.",
+     "lines": [("1 Chronicles 3", _line("1CH", 3, "10:Solomon, 10:Rehoboam, 10:Abijah, 10:Asa, 10:Jehoshaphat, 11:Joram, 11:Ahaziah, "
+                                         "11:Joash, 12:Amaziah, 12:Azariah, 12:Jotham, 13:Ahaz, 13:Hezekiah, 13:Manasseh, 14:Amon, "
+                                         "14:Josiah, 15:Jehoiakim, 16:Jeconiah, 17:Shealtiel, 19:Zerubbabel|son of Pedaiah")),
+               ("Matthew 1", _line("MAT", 1, "6:Solomon, 7:Rehoboam, 7:Abijah, 7:Asa, 8:Jehoshaphat, 8:Joram, 8:Uzziah, 9:Jotham, "
+                                    "9:Ahaz, 9:Hezekiah, 10:Manasseh, 10:Amon, 10:Josiah, 11:Jechoniah, 12:Shealtiel, 12:Zerubbabel"))]},
+]
+
+
+def tree_key(name):
+    return TREE_SAME.get(name, name)
+
+
+def family_trees_page(bs):
+    esc = html.escape
+    sections, toc = [], []
+    for tree in FAMILY_TREES:
+        cols = []
+        for label, line in tree["lines"]:
+            items = []
+            for name, vid, note in line:
+                b, c, v = vid.split(".")
+                href = bs.verse_link(b, int(c), int(v)) or bs.chapter_url(b, int(c))
+                key = esc(tree_key(name))
+                items.append(f'<li class="ft-person" data-person="{key}"><a href="{href}" title="{esc(bs.verse_label(vid, "en"))}">'
+                             f'{esc(name)}</a>{f"<span>{esc(note)}</span>" if note else ""}</li>')
+            cols.append(f'<div class="ft-line"><h3>{esc(label)}</h3><ol>{"".join(items)}</ol></div>')
+        sections.append(f'<section class="ft-tree" id="{tree["id"]}"><h2>{esc(tree["title"])}</h2><p>{esc(tree["intro"])}</p>'
+                        f'<div class="ft-lines">{"".join(cols)}</div></section>')
+        toc.append(f'<li><a href="#{tree["id"]}">{esc(tree["title"])}</a></li>')
+    body = f"""
+<header class="page-head">
+<p class="eyebrow"><a href="{bs.url("en", "/timeline/")}">Timeline</a></p>
+<h1>Family trees</h1>
+<p class="dek">The Bible's main family lines, name by name. Tap a name to light up the same person in every line; each name links to the verse that gives it.</p>
+</header>
+<ul class="ft-toc">{"".join(toc)}</ul>
+<div id="family-trees">{"".join(sections)}</div>
+<p class="fine">Names are spelled as our English translation spells them in each verse, so one person can appear under two spellings (Kenan and Cainan, Salmon and Sala); those still light up together.</p>
+<script src="{bs.asset("more.js")}" defer></script>
+"""
+    return bs.page("en", "Family trees", body, path=TREES_PATH, current="/read/", translated=("en",),
+                   description="The family lines of Genesis 5 and 11, Matthew 1, Luke 3 and 1 Chronicles 3, "
+                               "side by side, with each name linked to its verse.")
+
+
+# --- Say it (/say-it/) -------------------------------------------------------
+#
+# Names readers stumble on, respelled (data/pronunciations.json), each with a
+# button that has the browser read the respelling aloud.
+
+SAY_PATH = "/say-it/"
+
+
+def pronunciations(bs):
+    return json.loads((bs.ROOT / "data" / "pronunciations.json").read_text(encoding="utf-8"))["names"]
+
+
+def say_page(bs):
+    esc = html.escape
+    rows = sorted(pronunciations(bs), key=lambda n: n["name"])
+    groups = {}
+    for n in rows:
+        groups.setdefault(n["name"][0], []).append(n)
+    letters = "".join(f'<a href="#say-{k}">{k}</a>' for k in groups)
+    sections = "".join(
+        f'<section id="say-{k}"><h2>{k}</h2><dl class="say-list">' + "".join(
+            f'<div class="say-row"><dt><a href="{bs.url("en", "/search/")}?q={esc(n["name"])}">{esc(n["name"])}</a></dt>'
+            f'<dd><span class="say-respell">{esc(n["say"])}</span> '
+            f'<button class="say-btn" type="button" data-say="{esc(n["say"].replace("-", " ").lower())}" hidden>&#9654; Say it</button></dd></div>'
+            for n in names) + "</dl></section>"
+        for k, names in groups.items())
+    body = f"""
+<header class="page-head">
+<p class="eyebrow">Reading aloud</p>
+<h1>How to say it</h1>
+<p class="dek">{len(rows)} names that readers stumble on, respelled the way most English-speaking Bible readers say them today. The capitals mark the stressed syllable.</p>
+</header>
+<p class="say-letters">{letters}</p>
+<div id="say-it">{sections}</div>
+<p class="fine">Pronunciations differ between churches and countries, and none is how the names were said in Hebrew or Greek. On a word's own page, and when you tap a word in the reader, the original word can be read aloud too.</p>
+<script src="{bs.asset("more.js")}" defer></script>
+"""
+    return bs.page("en", "How to say it", body, path=SAY_PATH, current="/read/", translated=("en",),
+                   description="How to pronounce over 100 Bible names, respelled with the stressed syllable "
+                               "marked, and read aloud.")
+
+
 def english_pages(bs):
     """{path: html}: the English-only pages this module adds."""
     return {GRAMMAR_PATH: grammar_page(bs), FIND_PATH: find_page(bs), **uncertain_pages(bs),
-            READABILITY_PATH: readability_page(bs), PEOPLE_PATH: people_page(bs)}
+            READABILITY_PATH: readability_page(bs), PEOPLE_PATH: people_page(bs),
+            TREES_PATH: family_trees_page(bs), SAY_PATH: say_page(bs)}
 
 
 def site_files(bs):

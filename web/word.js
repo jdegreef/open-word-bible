@@ -58,6 +58,21 @@ if (typeof document !== "undefined") (function () {
     if (e.tr) facts.unshift(e.tr);
     if (e.s) facts.push(UI.strong + " " + (e.lang === "grc" ? "G" : "H") + e.s.replace(/^0+/, ""));
     dek.textContent = facts.join(" · ");
+    // "Say it": a modern Greek or Hebrew voice, where the browser has one.
+    if (window.speechSynthesis && window.SpeechSynthesisUtterance) {
+      var say = el("button", "say-btn", "\u25B6 " + UI.say_it);
+      say.type = "button";
+      say.title = UI.say_modern;
+      say.addEventListener("click", function () {
+        var u = new SpeechSynthesisUtterance(lemma);
+        u.lang = e.lang === "grc" ? "el-GR" : "he-IL";
+        u.rate = 0.8;
+        speechSynthesis.cancel();
+        speechSynthesis.speak(u);
+      });
+      dek.appendChild(document.createTextNode(" "));
+      dek.appendChild(say);
+    }
     box.textContent = "";
 
     if (e.g.length) {

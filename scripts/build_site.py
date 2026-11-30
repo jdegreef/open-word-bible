@@ -2632,6 +2632,8 @@ def chapter_page(book, chapter, lang="en"):
             "disputed": disputed_block(records, lang),
             # The article on how manuscripts differ, from a manuscript-reading footnote.
             "variants": article_link(VARIANTS_ARTICLE, lang),
+            # Images of the manuscripts this chapter's variant notes name.
+            "manuscripts": chapter_manuscripts(records),
             "compare": comparison_verses(records, lang),
             "cards": word_cards(records, words, lang),
             # Decision notes translated into the page's language (data/notes/),
@@ -2646,6 +2648,9 @@ def chapter_page(book, chapter, lang="en"):
                          if lang == "en" and refs.parse(v).book == book and refs.parse(v).chapter == chapter},
             # Who speaks, where the voice changes (data/speakers/, a pilot: Job, Jeremiah).
             "speakers": speakers.labels(book, [r["id"] for r in records], lang),
+            # Roughly when (data/timeline.json; English pages, as the timeline is).
+            "when": ({**chapter_when(book, chapter), "href": f"{TIMELINE_PATH}#{chapter_when(book, chapter)['era_id']}"}
+                     if lang == "en" and chapter_when(book, chapter) else None),
             # Where previews of other verses come from (verse_files), and the
             # comparison edition for verses not translated yet: the page
             # language's, then the World English Bible.
@@ -4688,6 +4693,47 @@ def years_label(a, b):
     return f"{year_label(a)} \u2013 {year_label(b)}"
 
 
+@functools.cache
+def manuscripts():
+    """data/manuscripts.json: where to see the manuscripts notes name."""
+    return json.loads((ROOT / "data" / "manuscripts.json").read_text(encoding="utf-8"))["manuscripts"]
+
+
+def chapter_manuscripts(records):
+    """The manuscripts (name, match, links) any of the chapter's text-variant
+    decisions names, for reader.js manuscriptLinks."""
+    text = " ".join(d.get("reason", "") for r in records for d in r["decisions"] if d.get("category") == "text_variant")
+    return [m for m in manuscripts() if text and re.search(m["match"], text)]
+
+
+# Entries a Gospel tells of, at the chapter they begin there, where the
+# timeline's own reference is in another Gospel: (entry id, chapter).
+WHEN_ALSO = {"MAT": [("ministry", 3)], "LUK": [("ministry", 4)], "JHN": [("ministry", 1)]}
+# Entries whose reference is a prophecy of them, not when the chapter is set.
+WHEN_NOT = {"temple-falls"}
+
+
+@functools.cache
+def chapter_when(book, chapter):
+    """The timeline entry a chapter falls under, for the reader's "When and
+    where" strip: the book's last entry at or before the chapter, or its
+    first if that is no more than 3 chapters on (WHEN_ALSO, WHEN_NOT). None
+    where nothing fits (Genesis 1-11, Psalms, most letters). {"name",
+    "years", "era", "era_id"}."""
+    data = timeline()
+    eras = {e["id"]: e for e in data["eras"]}
+    by_id = {e["id"]: e for e in data["entries"]}
+    mine = [(refs.parse(e["ref"]).chapter, e) for e in data["entries"]
+            if e.get("ref") and refs.parse(e["ref"]).book == book and e["id"] not in WHEN_NOT]
+    mine = sorted(mine + [(c, by_id[i]) for i, c in WHEN_ALSO.get(book, [])], key=lambda x: x[0])
+    before = [e for c, e in mine if c <= chapter]
+    found = before[-1] if before else next((e for c, e in mine if c - chapter <= 3), None)
+    if not found:
+        return None
+    return {"name": found["name"], "years": years_label(found["from"], found["to"]),
+            "era": eras[found["era"]]["name"], "era_id": found["era"]}
+
+
 def timeline_page():
     """/timeline/ (English only): people, kings, prophets and events on a
     true time scale. The whole span is one band of eras to scale; each era
@@ -5982,7 +6028,8 @@ def word_page(lang="en"):
 # They are for comparison only, never the basis of our wording.
 EDITIONS_DIR = "editions"
 EDITIONS = (("bsb", "Berean Standard Bible", "en"), ("web", "World English Bible", "en"),
-            ("rv1909", "Reina-Valera 1909", "es"))
+            ("kjv", "King James Version", "en"), ("asv", "American Standard Version", "en"),
+            ("ylt", "Young's Literal Translation (NT)", "en"), ("rv1909", "Reina-Valera 1909", "es"))
 
 
 def editions_files():
@@ -6025,6 +6072,7 @@ def compare_page(lang="en"):
 <noscript><p class="notice">{t(lang, "compare.noscript")}</p></noscript>
 <p class="sr-only" id="cmp-status" aria-live="polite"></p>
 <div class="cmp" id="cmp"></div>
+<p class="fine">{t(lang, "compare.licences")}</p>
 <script type="application/json" id="cmp-data">{blob}</script>
 <script src="{asset("markup.js")}"></script>
 <script src="{asset("compare.js")}"></script>

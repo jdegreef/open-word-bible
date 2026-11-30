@@ -680,6 +680,8 @@
         !(article && article.url === DATA.variants.url)) box.appendChild(articleLink(DATA.variants, "fn-pop-article"));
     // The article the note's words are explained in (data/article_links.json).
     if (article) box.appendChild(readArticle(article, "note-article"));
+    var mss = manuscriptLinks(n.decision);
+    if (mss) box.appendChild(mss);
     box.appendChild(noteVote(n.record, n.decision));
     box.addEventListener("click", function (e) { e.stopPropagation(); });
     document.body.appendChild(box);
@@ -994,7 +996,50 @@
 
   function drawText() {
     drawTextOnly();
+    markEchoes();
     rove();
+  }
+
+  // Echoes in poetry: within a verse, a word whose dictionary form comes
+  // back in another of its lines (Psalm 1:6 "way" ... "way"; Proverbs'
+  // repeated pairs) is underlined in one colour per word, and each line is
+  // lettered A, B, C, so the parallel lines can be read against each
+  // other. Only nouns, verbs and adjectives count. Kept as owb.echoes.
+  var echoMemo = null;
+  function echoesOn() {
+    if (echoMemo === null) {
+      try { echoMemo = localStorage.getItem("owb.echoes") === "1"; } catch (e) { echoMemo = false; }
+    }
+    return echoMemo;
+  }
+  var CONTENT = /^(?:[NVA]-|[NVA][a-z]|V[A-Za-z])/;
+  function markEchoes() {
+    var box = document.getElementById("text");
+    box.classList.toggle("echoes", echoesOn());
+    if (!echoesOn()) return;
+    var hue = 0;
+    box.querySelectorAll(".verse").forEach(function (verse) {
+      var lines = verse.querySelectorAll(".line");
+      if (lines.length < 2) return;
+      var where = {};
+      lines.forEach(function (line, i) {
+        line.setAttribute("data-ab", String.fromCharCode(65 + i % 26));
+        line.querySelectorAll(".aw").forEach(function (w) {
+          w.dataset.tokens.split(" ").forEach(function (id) {
+            var word = WORD[id];
+            // Names (Np, N-PRI) repeat for other reasons: "the LORD".
+            if (!word || !CONTENT.test(word.morph || "") || /^Np|PRI/.test(word.morph)) return;
+            (where[word.lemma] = where[word.lemma] || { lines: {}, spans: [] }).lines[i] = true;
+            where[word.lemma].spans.push(w);
+          });
+        });
+      });
+      Object.keys(where).forEach(function (lemma) {
+        if (Object.keys(where[lemma].lines).length < 2) return;
+        var cls = "echo echo-" + (hue++ % 5);
+        where[lemma].spans.forEach(function (w) { w.className += " " + cls; w.title = lemma; });
+      });
+    });
   }
   function drawTextOnly() {
     closeNote(false);
@@ -1009,6 +1054,9 @@
     document.getElementById("title").textContent = DATA.title;
     if (parallel()) { drawParallel(box); drawUnsureToggle(0); drawViewTools(); drawNotes([]); drawMargin(); return; }
     drawViewTools();
+    drawWhenWhere();
+    var voices = [];
+    box.classList.toggle("script-view", scriptView() && settings.headings === 0);
     var shown = null;   // last verse number printed
     var anchored = new Set();   // verses whose first span has its #v anchor
     var marked = marks();
@@ -1054,6 +1102,9 @@
         box.appendChild(para);
       }
       if (speaker && settings.headings === 0) {
+        // Each voice of the chapter keeps one colour in script view.
+        if (voices.indexOf(speaker) < 0) voices.push(speaker);
+        para.className = "para voice voice-" + (voices.indexOf(speaker) % 6);
         var who = el("span", "speaker-label", speaker);
         who.setAttribute("aria-label", t("speaker_label").replace("{name}", speaker));
         para.appendChild(who);
@@ -1661,6 +1712,116 @@
   // Above the text: mark the sentences where a decision is uncertain and,
   // while they are marked, list their verses ("5:9, 5:11"); each opens
   // that verse's reasoning.
+  // Above the text: roughly when the chapter is set (DATA.when, from the
+  // timeline; English pages) and a map of every place it names (the word
+  // cards with a location), drawn when first opened.
+  function drawWhenWhere() {
+    if (document.getElementById("when-where")) return;
+    var seen = {}, placed = [];
+    DATA.records.forEach(function (r) {
+      r.source.tokens.forEach(function (id) {
+        var i = DATA.cards.tokens[id], c = i === undefined ? null : DATA.cards.list[i];
+        if (c && c.at && !seen[i]) { seen[i] = true; placed.push(c); }
+      });
+    });
+    if (!DATA.map) placed = [];
+    if (!DATA.when && !placed.length) return;
+    var box = el("details", "when-where");
+    box.id = "when-where";
+    var sum = el("summary");
+    sum.appendChild(el("span", "ww-title", t("when_where")));
+    if (DATA.when) {
+      var when = el("span", "ww-when", DATA.when.name + " \u00b7 " + DATA.when.years);
+      when.lang = "en";
+      sum.appendChild(when);
+    }
+    if (placed.length) {
+      sum.appendChild(el("span", "ww-places", placed.length === 1 ? t("when_place")
+        : t("when_places").replace("{n}", placed.length)));
+    }
+    box.appendChild(sum);
+    var body = el("div", "ww-body");
+    box.appendChild(body);
+    if (DATA.when) {
+      var era = el("p", "ww-era");
+      var a = el("a", null, DATA.when.era);
+      a.href = DATA.when.href;
+      a.lang = "en";
+      era.appendChild(a);
+      era.appendChild(el("span", "fine", " " + t("when_rough")));
+      body.appendChild(era);
+    }
+    box.addEventListener("toggle", function () {
+      if (!box.open || box.dataset.drawn || !placed.length) return;
+      box.dataset.drawn = "1";
+      var fig = el("figure", "pmap ww-map");
+      body.appendChild(fig);
+      var go = function () {
+        OWBMap.draw(fig, placed, DATA.cards.list.filter(function (c) { return c.at; }), { base: DATA.map.base, t: t });
+      };
+      if (window.OWBMap) return go();
+      var js = document.createElement("script");
+      js.src = DATA.map.script;
+      js.onload = go;
+      document.head.appendChild(js);
+    });
+    var text = document.getElementById("text");
+    text.parentNode.insertBefore(box, text);
+  }
+
+  // "Say it": the browser reads a word aloud with a modern Greek or Hebrew
+  // voice, where it has one. Modern pronunciation, which the title says.
+  var SPEECH = { grc: "el-GR", hbo: "he-IL", arc: "he-IL" };
+  function sayButton(text, language) {
+    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance || !SPEECH[language]) return null;
+    var b = el("button", "say-btn", "\u25B6 " + t("say_it"));
+    b.type = "button";
+    b.title = t("say_modern");
+    b.addEventListener("click", function () {
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = SPEECH[language];
+      u.rate = 0.8;
+      var voice = speechSynthesis.getVoices().filter(function (v) { return v.lang.replace("_", "-").indexOf(u.lang.slice(0, 2)) === 0; })[0];
+      if (voice) u.voice = voice;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+    });
+    return b;
+  }
+
+  // "See the manuscript": under a manuscript-reading note, links to images
+  // of the manuscripts its reasoning names (data/manuscripts.json).
+  function manuscriptLinks(d) {
+    if (d.category !== "text_variant" || !DATA.manuscripts || !DATA.manuscripts.length) return null;
+    var found = DATA.manuscripts.filter(function (m) { return new RegExp(m.match).test(d.reason || ""); });
+    if (!found.length) return null;
+    var p = el("p", "mss-links");
+    p.appendChild(el("span", "mss-label", t("see_manuscripts")));
+    found.forEach(function (m, i) {
+      if (i) p.appendChild(document.createTextNode(" \u00b7 "));
+      var name = el("span", "mss-name", m.name + ": ");
+      name.lang = "en";
+      p.appendChild(name);
+      m.links.forEach(function (l, j) {
+        if (j) p.appendChild(document.createTextNode(", "));
+        var a = el("a", null, l[0]);
+        a.href = l[1];
+        a.rel = "noopener";
+        a.target = "_blank";
+        p.appendChild(a);
+      });
+    });
+    return p;
+  }
+
+  var scriptMemo = null;
+  function scriptView() {
+    if (scriptMemo === null) {
+      try { scriptMemo = localStorage.getItem("owb.script") === "1"; } catch (e) { scriptMemo = false; }
+    }
+    return scriptMemo;
+  }
+
   function drawUnsureToggle(n) {
     var bar = document.getElementById("unsure-bar");
     var b = document.getElementById("unsure-toggle");
@@ -1675,7 +1836,42 @@
       var box = document.getElementById("text");
       box.parentNode.insertBefore(bar, box);
     }
-    bar.hidden = b.hidden = !n;
+    // Script view: where the chapter marks who speaks (data/speakers/),
+    // each voice's name in the margin, as in a play, for reading aloud.
+    var voiced = Object.keys(DATA.speakers || {}).length > 0 && settings.headings === 0 && !parallel();
+    var play = document.getElementById("script-toggle");
+    if (!play) {
+      play = el("button", "text-tool");
+      play.id = "script-toggle";
+      play.type = "button";
+      play.textContent = t("script_view");
+      play.addEventListener("click", function () {
+        try { localStorage.setItem("owb.script", scriptView() ? "0" : "1"); } catch (e) { /* this page only */ }
+        scriptMemo = !scriptView();
+        drawText();
+      });
+      bar.insertBefore(play, b);
+    }
+    play.hidden = !voiced;
+    var poems = !parallel() && !interlinear() && DATA.records.some(function (r) { return poetic(r, textLang(r)); });
+    var echo = document.getElementById("echo-toggle");
+    if (!echo) {
+      echo = el("button", "text-tool");
+      echo.id = "echo-toggle";
+      echo.type = "button";
+      echo.textContent = t("echoes");
+      echo.addEventListener("click", function () {
+        echoMemo = !echoesOn();
+        try { localStorage.setItem("owb.echoes", echoMemo ? "1" : "0"); } catch (e) { /* this page only */ }
+        drawText();
+      });
+      bar.insertBefore(echo, b);
+    }
+    echo.hidden = !poems;
+    echo.setAttribute("aria-pressed", echoesOn() ? "true" : "false");
+    play.setAttribute("aria-pressed", scriptView() ? "true" : "false");
+    bar.hidden = !n && !voiced && !poems;
+    b.hidden = !n;
     b.setAttribute("aria-pressed", settings.uncertain ? "true" : "false");
     b.textContent = t("unsure_toggle").replace("{n}", n);
     var old = bar.querySelector(".unsure-list");
@@ -2352,6 +2548,8 @@
     var why = linked("p", "why", d.reason, away);
     if (d.english) why.lang = "en";
     card.appendChild(why);
+    var mss = manuscriptLinks(d);
+    if (mss) card.appendChild(mss);
     if (away.length) card.appendChild(refCards(away));
     var article = noteArticle(record, d);
     if (article) card.appendChild(readArticle(article, "note-article"));
@@ -2625,6 +2823,8 @@
         var strong = word.strong ? (HEBREW ? " H" + word.strong.replace(/^0+/, "") : " G" + word.strong) : "";
         head.appendChild(el("span", "wi-label", t("lemma") + (strong ? " \u00b7 " + t("strong") + strong : "")));
         if (word.translit) head.appendChild(el("span", "wi-label", word.translit));
+        var say = sayButton(word.lemma, HEBREW ? (word.lang === "A" ? "arc" : "hbo") : "grc");
+        if (say) head.appendChild(say);
         info.appendChild(head);
         var key = (word.lang === "A" ? "A:" : "") + word.morph;
         var grammar = el("p", "wi-grammar");

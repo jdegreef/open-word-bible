@@ -93,9 +93,9 @@ applies in the United Kingdom), Young's Literal Translation (New Testament)
 and the Reina-Valera 1909. These are used for comparison and review only; Open
 Word Bible is translated from the Hebrew and Greek.
 
-The Berean Standard Bible, World English Bible and Reina-Valera 1909 verse
-texts are kept in `data/comparison/`. The comparison page (`/compare/`) sets
-a verse of ours beside all three. Where a note or a cross-reference names a
+All six verse texts are kept in `data/comparison/`. The comparison page
+(`/compare/`) sets a verse of ours beside them, with the King James Version's
+UK Crown copyright noted there. Where a note or a cross-reference names a
 verse Open Word Bible has not yet translated, the reader shows that verse
 from the World English Bible or the Reina-Valera 1909. Each is labelled as a
 comparison text and not Open Word Bible wording.

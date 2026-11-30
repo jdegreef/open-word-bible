@@ -1,9 +1,11 @@
-"""Write the verse text of three public-domain reference Bibles to
+"""Write the verse text of six public-domain reference Bibles to
 data/comparison/: the Berean Standard Bible (bsb.json), the World English
-Bible (web.json) and the Reina-Valera 1909 (rv1909.json), from
+Bible (web.json), the King James Version (kjv.json), the American Standard
+Version (asv.json), Young's Literal Translation, New Testament only in this
+source (ylt.json), and the Reina-Valera 1909 (rv1909.json), from
 seven1m/open-bibles (pinned in sources.lock.json).
 
-The comparison page sets a verse of ours beside all three. When a note
+The comparison page sets a verse of ours beside all of them. When a note
 names a verse Open Word Bible has not translated yet, the reader shows that
 verse from the WEB or the RV1909, labelled as a comparison text. The site
 is built from these files so a deploy never needs the source clones. They
@@ -24,7 +26,7 @@ sys.path.insert(0, str(ROOT))
 from owb import refs  # noqa: E402
 from owb.sources import open_bibles  # noqa: E402
 
-EDITIONS = ("bsb", "web", "rv1909")
+EDITIONS = ("bsb", "web", "kjv", "asv", "ylt", "rv1909")
 OUT = ROOT / "data" / "comparison"
 
 

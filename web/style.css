@@ -3738,3 +3738,76 @@ a.unc-sq:hover, a.unc-sq:focus-visible { outline: 2px solid var(--text); outline
 .people-card p { margin: 4px 0; }
 .people-approved { font-weight: 600; }
 .people-checkers { columns: 14rem; padding-inline-start: 1.2em; }
+
+/* Script view (reader.js scriptView): each voice's name in the margin, as
+   in a play, and a colour per voice down the left edge. */
+.script-view .voice { position: relative; padding-inline-start: 12px; border-inline-start: 3px solid var(--voice, var(--line-strong)); }
+.script-view .voice-0 { --voice: var(--line-strong); }
+.script-view .voice-1 { --voice: #4f6fd8; }
+.script-view .voice-2 { --voice: #c0712b; }
+.script-view .voice-3 { --voice: #2f9a73; }
+.script-view .voice-4 { --voice: #b04a8b; }
+.script-view .voice-5 { --voice: #8a7a2c; }
+.script-view .speaker-label { color: var(--voice); font-size: 12.5px; }
+@media (min-width: 900px) {
+  .script-view { padding-inline-start: 8.5rem; }
+  .script-view .voice .speaker-label {
+    position: absolute; inset-inline-start: -8.5rem; width: 7.6rem; top: .55em; text-align: end; margin: 0;
+    white-space: normal; line-height: 1.25;
+  }
+  .script-view > .section-head { margin-inline-start: -8.5rem; }
+}
+
+/* When and where, above the text (reader.js drawWhenWhere). */
+.when-where { margin: 0 0 10px; font-family: var(--sans); font-size: 14px; }
+.when-where summary { cursor: pointer; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; color: var(--muted); }
+.when-where summary::marker { color: var(--muted); }
+.ww-title { font-weight: 700; color: var(--text); }
+.ww-era { margin: 6px 0; }
+.ww-map { margin: 6px 0 0; max-width: 560px; }
+
+/* Echoes in poetry (reader.js markEchoes): lines lettered A, B, C and a
+   word that comes back in another line underlined in its own colour. */
+.echoes .poem .line, .echoes .poem .line + .line { padding-inline-start: 0; text-indent: 0; }
+.echoes .verse .line[data-ab]::before {
+  content: attr(data-ab); display: inline-block; width: 1.4em; font-family: var(--sans);
+  font-size: 11px; font-weight: 700; color: var(--muted); vertical-align: .15em;
+}
+.echoes .echo { text-decoration: underline; text-decoration-thickness: 2.5px; text-underline-offset: 4px; text-decoration-color: var(--echo); }
+.echo-0 { --echo: #4f6fd8; }
+.echo-1 { --echo: #c0712b; }
+.echo-2 { --echo: #2f9a73; }
+.echo-3 { --echo: #b04a8b; }
+.echo-4 { --echo: #8a7a2c; }
+
+/* Family trees (/family-trees/). */
+.ft-toc { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 0; list-style: none; }
+.ft-tree { margin: 28px 0; }
+.ft-lines { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); align-items: start; }
+.ft-line h3 { margin: 0 0 8px; font-size: 1rem; }
+.ft-line ol { list-style: none; padding: 0; margin: 0; position: relative; }
+.ft-line ol::before { content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px; background: var(--line-strong); }
+.ft-person { position: relative; padding: 3px 0 3px 24px; cursor: pointer; }
+.ft-person::before { content: ""; position: absolute; left: 2px; top: .72em; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+.ft-person a { font-weight: 600; }
+.ft-person span { display: block; font-size: .86rem; color: var(--muted); }
+.ft-person.hover::before { background: color-mix(in srgb, var(--accent) 40%, var(--bg)); }
+.ft-person.lit { background: var(--accent-soft, #ecebf7); border-radius: 6px; }
+.ft-person.lit::before { background: var(--accent); }
+
+/* "Say it" (reader.js sayButton, more.js names). */
+.say-btn { padding: 1px 9px; border: 1px solid var(--line-strong); border-radius: 999px; background: none; font: inherit; font-size: 12.5px; color: var(--accent); cursor: pointer; }
+.say-btn:hover { border-color: var(--accent); }
+
+/* "See the manuscript" (reader.js manuscriptLinks). */
+.mss-links { margin: 6px 0 0; font-family: var(--sans); font-size: 13px; color: var(--muted); }
+.mss-label { font-weight: 700; margin-inline-end: 6px; }
+.mss-name { color: var(--text); }
+
+/* How to say it (/say-it/). */
+.say-letters { display: flex; flex-wrap: wrap; gap: 4px 10px; font-weight: 700; }
+.say-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 6px 24px; margin: 0; }
+.say-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.say-row dt { font-weight: 700; min-width: 9rem; }
+.say-row dd { margin: 0; display: flex; gap: 8px; align-items: baseline; }
+.say-respell { font-family: var(--sans); letter-spacing: .02em; }
