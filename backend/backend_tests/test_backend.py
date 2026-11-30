@@ -356,3 +356,47 @@ class AdminTest(TestCase):
         self.assertContains(page, "PHP.4.5.s2")
         ReviewEvent.objects.create(sentence=s, user=user, action="comment", note="test")
         self.assertEqual(s.review_events.get().user, user)
+
+
+class FindWordsTest(TestCase):
+    """/api/words/find/ (api/views.py find_words): words by form and grammar."""
+
+    @classmethod
+    def setUpTestData(cls):
+        load_extract_words(books=("JHN", "GEN"))
+
+    def find(self, **params):
+        return self.client.get("/api/words/find/", params)
+
+    def test_a_greek_lemma_in_an_aorist_imperative(self):
+        from api.views import find_pattern
+        self.assertEqual(find_pattern("grc", {"tense": "A", "mood": "M"}), "^V-2?A.M")
+        self.assertEqual(find_pattern("grc", {"pos": "noun", "case": "G"}), "^N-G..")
+        answer = self.find(language="grc", lemma="λέγω", book="JHN").json()
+        self.assertGreater(answer["count"], 50)
+        self.assertTrue(all(v["v"].startswith("JHN.") for v in answer["verses"]))
+        self.assertTrue(answer["more"])
+        self.assertEqual(len(answer["verses"]), 50)
+        imperatives = self.find(language="grc", tense="A", mood="M", book="JHN").json()
+        for verse in imperatives["verses"]:
+            for w in verse["words"]:
+                self.assertRegex(w["morph"], r"^V-2?A.M")
+
+    def test_hebrew_stem_and_state(self):
+        answer = self.find(language="hbo", stem="h", book="GEN").json()
+        self.assertTrue(answer["verses"])
+        for verse in answer["verses"]:
+            self.assertTrue(all(w["morph"].startswith("Vh") for w in verse["words"]))
+        construct = self.find(language="hbo", pos="noun", state="c", book="GEN").json()
+        self.assertTrue(all(w["morph"].endswith("c") for v in construct["verses"] for w in v["words"]))
+
+    def test_bad_letters_are_refused(self):
+        self.assertEqual(self.find(language="grc", tense="Z").status_code, 400)
+        self.assertEqual(self.find(language="grc", tense=".*").status_code, 400)
+        self.assertEqual(self.find(language="xx", lemma="x").status_code, 400)
+        self.assertEqual(self.find(language="grc").status_code, 400)
+
+    def test_paging(self):
+        first = self.find(language="grc", lemma="λέγω").json()
+        second = self.find(language="grc", lemma="λέγω", offset=50).json()
+        self.assertNotEqual(first["verses"][0]["v"], second["verses"][0]["v"])

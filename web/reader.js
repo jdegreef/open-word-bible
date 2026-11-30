@@ -317,6 +317,21 @@
     return node;
   }
 
+  // Where /grammar/ (scripts/more_pages.py) explains the most telling part
+  // of a word's grammar: a Greek verb's tense or a noun's case, a Hebrew
+  // verb's stem or a noun's state; the page's top otherwise.
+  function grammarAnchor(morph, hebrew) {
+    var m;
+    if (hebrew) {
+      if (/^V../.test(morph)) return "hbo-stem-" + morph.charAt(1);
+      if (/^[NA].{2,}[ac]$/.test(morph)) return "hbo-state-" + morph.slice(-1);
+      return "hbo-stem";
+    }
+    if ((m = /^V-2?([PIFARL])/.exec(morph))) return "grc-tense-" + m[1];
+    if ((m = /^[A-Z]+-([NGDAV])/.exec(morph))) return "grc-case-" + m[1];
+    return "grc-tense";
+  }
+
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -2490,7 +2505,11 @@
         if (word.translit) head.appendChild(el("span", "wi-label", word.translit));
         info.appendChild(head);
         var key = (word.lang === "A" ? "A:" : "") + word.morph;
-        info.appendChild(el("p", "wi-grammar", DATA.grammar[key][settings.lang]));
+        var grammar = el("p", "wi-grammar");
+        var explain = el("a", null, DATA.grammar[key][settings.lang]);
+        explain.href = "/grammar/#" + grammarAnchor(word.morph, HEBREW && word.lang !== "A");
+        grammar.appendChild(explain);
+        info.appendChild(grammar);
         info.appendChild(el("p", "wi-gloss", "\u201c" + (HEBREW ? word.gloss.replace(/\./g, " ") : word.gloss) + "\u201d"));
         info.appendChild(drawUses(word));
         // Everything about this dictionary form (/word/), and the reader's

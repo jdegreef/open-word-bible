@@ -73,6 +73,32 @@ if (typeof document !== "undefined") (function () {
       box.appendChild(g);
     }
 
+    // How our text renders it, in this page's language where it has word
+    // links (build_site.renderings_html draws the same).
+    var rows = (e.r || {})[DATA.lang];
+    if (rows && rows.length) {
+      var rs = section(UI.renderings);
+      var ol = el("ol", "renderings");
+      rows.forEach(function (row) {
+        var li = el("li");
+        var a = el("a", null, row[0]);
+        a.href = verseUrl(row[2]);
+        a.title = verseName(row[2]);
+        li.appendChild(a);
+        var bar = el("span", "bar");
+        bar.setAttribute("aria-hidden", "true");
+        var fill = el("i");
+        fill.style.width = Math.max(2, Math.round(100 * row[1] / rows[0][1])) + "%";
+        bar.appendChild(fill);
+        li.appendChild(bar);
+        li.appendChild(el("span", "word-count", String(row[1])));
+        ol.appendChild(li);
+      });
+      rs.appendChild(ol);
+      rs.appendChild(el("p", "word-note", UI.renderings_note.replace("{n}", e.rn[DATA.lang])));
+      box.appendChild(rs);
+    }
+
     var verses = e.b.reduce(function (n, b) { return n + b[1]; }, 0);
     var where = section(UI.where);
     where.appendChild(el("p", "word-total", e.n === 1 ? UI.count_one

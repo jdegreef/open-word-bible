@@ -42,6 +42,7 @@ from owb.export import record_verses  # noqa: E402
 sys.path.insert(0, str(ROOT / "scripts"))
 import indexnow  # noqa: E402  (scripts/indexnow.py)
 import minify  # noqa: E402  (scripts/minify.py)
+import more_pages  # noqa: E402  (scripts/more_pages.py)
 import parallels  # noqa: E402  (scripts/parallels.py)
 
 # The interface languages, English first (data/languages.json; see catalog below).
@@ -273,7 +274,7 @@ def url(lang, path):
 # on every visit.
 WEB_FILES = ("style.css", "markup.js", "memorize.js", "reader.js", "site.js", "account.js", "search.js", "plans.js", "compare.js",
              "word.js", "saved.js", "groups.js", "edition.js", "map.js", "journeys.js", "admin-core.js", "admin.js",
-             "admin-review.js", "admin-quality.js", "admin-publish.js", "admin.css")
+             "admin-review.js", "admin-quality.js", "admin-publish.js", "admin.css", "more.js")
 # The admin's sections loaded when first opened (web/admin.js MODULE_OF).
 ADMIN_MODULES = ("review", "quality", "publish")
 
@@ -5552,15 +5553,62 @@ def word_shard(lemma):
     return h % WORD_SHARDS
 
 
-@functools.cache
+# How our own text renders each word ("r" in word_entries), counted from
+# the Balanced level's word links in the languages that have them. In a link
+# that holds several words ("the earth", "his loyal love") only the content
+# words are credited: the Greek article and Hebrew prefixes, the object
+# marker and pronoun suffixes go with the word they belong to. Leading
+# articles and possessives are dropped from English, so "the word" and
+# "his word" count as "word".
+RENDERING_LANGS = ("en", "ja")
+RENDERINGS_SHOWN = 12
+_FUNCTION_MORPH = re.compile(r"^(?:T-|T$|PREP$|CONJ$|[RCTS](?:[a-z0-9]|$))")
+_LEADING_EN = re.compile(r"^(?:the|a|an|my|your|his|her|its|our|their|this|these|that|those|of)\s+", re.I)
+
+
+def rendering_key(span, language):
+    """A link's words as one rendering: setting spans at their default,
+    line and verse marks dropped, and in English lowercased without a
+    leading article or possessive."""
+    text = markup.flat(markup.render(span))
+    text = re.sub(r"\\v \d+\s*", "", text).strip(" ,.;:!?\u201c\u201d\u2018\u2019\"'")
+    if language == "en":
+        text = text.lower()
+        while True:
+            shorter = _LEADING_EN.sub("", text, count=1)
+            if shorter == text:
+                break
+            text = shorter
+    return text.strip()
+
+
+def credited_tokens(tokens, by_id):
+    """The tokens of one alignment that its words render (see above)."""
+    known = [t for t in tokens if t in by_id]
+    content = [t for t in known if not _FUNCTION_MORPH.match(by_id[t][1].get("morph", ""))]
+    return content or known
+
+
 def word_entries():
-    """{lemma: entry} for every dictionary form in the translated sentences:
+    """word_index()'s entries: {lemma: entry} (see word_index)."""
+    return word_index()[0]
+
+
+@functools.cache
+def word_index():
+    """({lemma: entry}, {English word: {lemma: count}}): the entries, and for
+    each word of the Balanced English's word links the source words behind
+    it (behind_files).
+
+    An entry is {lemma: entry} for every dictionary form in the translated sentences:
     {"s": Strong's, "lang": "grc"/"hbo"/"arc", "tr": transliteration (Greek),
      "g": [[gloss, count], ...], "n": occurrences, "b": [[book, verses], ...],
      "v": [verse id, ...] (the first WORD_VERSES), "d": [decision, ...],
-     "t": key-term slug}. Callers must not change the result: it is cached. A decision is {"v": verse id, "layer", "c":
+     "t": key-term slug, "r": {language: [[rendering, count, first verse id], ...]} (RENDERING_LANGS),
+     "rn": {language: links counted}}. Callers must not change the result: it is cached. A decision is {"v": verse id, "layer", "c":
      category, "ch": choice, "lang": its language or null, "u": uncertain}."""
     entries, seen = {}, set()
+    renderings, behind = {}, {}
     terms = {term_key(term): term_slug(term) for term in validate.KEY_TERMS.values()}
     for book, chapter in chapters():
         records, words = load_chapter(book, chapter)
@@ -5582,6 +5630,26 @@ def word_entries():
                 gloss = (w.get("english") or w.get("gloss") or "").replace(".", " ").strip()
                 if gloss:
                     e["glosses"][gloss] = e["glosses"].get(gloss, 0) + 1
+            for a in r.get("alignments", ()):
+                if a.get("level") != "B" or a.get("language") not in RENDERING_LANGS:
+                    continue
+                key = rendering_key(a.get("target_span", ""), a["language"])
+                if not key:
+                    continue
+                credited = credited_tokens(a["tokens"], by_id)
+                if a["language"] == "en":
+                    for word in set(re.findall(r"[a-z]+(?:'[a-z]+)?", key)):
+                        for token in credited:
+                            lemma = by_id[token][1]["lemma"]
+                            under = behind.setdefault(word, {})
+                            under[lemma] = under.get(lemma, 0) + 1
+                for token in credited:
+                    vid, w = by_id[token]
+                    counts = renderings.setdefault(w["lemma"], {}).setdefault(a["language"], {})
+                    if key in counts:
+                        counts[key][0] += 1
+                    else:
+                        counts[key] = [1, vid]
             for d in r["decisions"]:
                 lemmas = []
                 for token in d["tokens"]:
@@ -5607,8 +5675,35 @@ def word_entries():
         slug = terms.get(("hbo" if e["lang"] == "arc" else e["lang"], e["s"]))
         if slug:
             entry["t"] = slug
+        if lemma in renderings:
+            entry["r"], entry["rn"] = {}, {}
+            for language, counts in renderings[lemma].items():
+                ranked = sorted(counts.items(), key=lambda kv: (-kv[1][0], refs.parse(kv[1][1]).sort_key(), kv[0]))
+                entry["r"][language] = [[k, n, vid] for k, (n, vid) in ranked[:RENDERINGS_SHOWN]]
+                entry["rn"][language] = sum(n for n, _ in counts.values())
         out[lemma] = entry
-    return out
+    return out, behind
+
+
+BEHIND_DIR = "behind"
+BEHIND_SHOWN = 10
+
+
+def behind_files():
+    """{path: text}: for each English word of the Balanced text's word links,
+    the Hebrew, Aramaic and Greek words it renders, most often first, as
+    [[lemma, times, commonest gloss, "grc"/"hbo"/"arc"], ...], in
+    WORD_SHARDS shards by word_shard of the English word. Search shows them
+    above the results for a one-word English query ("love": חֶסֶד, ἀγάπη,
+    אָהֵב...)."""
+    entries, behind = word_index()
+    shards = {}
+    for word, lemmas in behind.items():
+        ranked = sorted(lemmas.items(), key=lambda kv: (-kv[1], kv[0]))[:BEHIND_SHOWN]
+        shards.setdefault(word_shard(word), {})[word] = [
+            [lm, n, entries[lm]["g"][0][0] if entries[lm]["g"] else "", entries[lm]["lang"]] for lm, n in ranked]
+    return {f"{BEHIND_DIR}/{n}.json": json.dumps(shards.get(n, {}), ensure_ascii=False, separators=(",", ":"))
+            for n in range(WORD_SHARDS)}
 
 
 def word_files():
@@ -5717,6 +5812,7 @@ def word_static_html(lemma, e, lang="en"):
         tags = "".join(f'<li class="tag">{esc(g)}<span class="word-count"> {n}</span></li>' for g, n in e["g"])
         out.append(f'<section class="word-section"><h2 class="label">{ui["glosses"]}</h2>'
                    f'<ul class="tags">{tags}</ul><p class="word-note">{ui["glosses_note"]}</p></section>')
+    out.append(renderings_html(e, lang))
     verses = sum(n for _, n in e["b"])
     total = ui["count_one"] if e["n"] == 1 else ui["count"].replace("{n}", str(e["n"])).replace("{v}", str(verses))
     books_ = " · ".join(f"<span>{esc(BOOK_NAMES.get(b, {}).get(lang, b))} {n}</span>" for b, n in e["b"])
@@ -5729,6 +5825,10 @@ def word_static_html(lemma, e, lang="en"):
     if e.get("t"):
         out.append(f'<p class="word-term"><a class="button ghost" href="{url(lang, "/terms/")}{e["t"]}/">'
                    f'{ui["term"]} \u2192</a></p>')
+    if lang == "en":
+        language = "grc" if e["lang"] == "grc" else "hbo"
+        out.append(f'<p class="fine"><a href="/grammar/find/?language={language}&amp;lemma={urllib.parse.quote(lemma)}">'
+                   f'Every form of this word, by grammar</a></p>')
     decisions = [d for d in e["d"] if d["layer"] == "meaning" or d["lang"] == lang]
     cards = []
     for d in decisions:
@@ -5741,6 +5841,32 @@ def word_static_html(lemma, e, lang="en"):
     out.append(f'<section class="word-section"><h2 class="label">{ui["decisions"]}</h2>'
                + ("".join(cards) or f'<p class="word-note">{ui["none"]}</p>') + "</section>")
     return "".join(out)
+
+
+def renderings_html(e, lang):
+    """How our text renders the word in lang (word_entries "r"), each
+    rendering linked to its first verse, or "" where lang has no links."""
+    rows = e.get("r", {}).get(lang)
+    if not rows:
+        return ""
+    esc = html.escape
+    ui = catalog(lang)["word.ui"]
+    top = rows[0][1]
+    items = []
+    for text, n, vid in rows:
+        b, c, v = vid.split(".")
+        href = f'{url(lang, chapter_url(b, int(c)))}#v{v}'
+        items.append(f'<li><a href="{href}" title="{esc(verse_label(vid, lang))}">{esc(text)}</a>'
+                     f'<span class="bar" aria-hidden="true"><i style="width:{max(2, round(100 * n / top))}%"></i></span>'
+                     f'<span class="word-count">{n}</span></li>')
+    return (f'<section class="word-section"><h2 class="label">{ui["renderings"]}</h2>'
+            f'<ol class="renderings">{"".join(items)}</ol>'
+            f'<p class="word-note">{ui["renderings_note"].replace("{n}", str(e["rn"][lang]))}</p></section>')
+
+
+def verse_label(vid, lang):
+    b, c, v = vid.split(".")
+    return f"{chapter_book(b, lang)} {c}:{v}"
 
 
 def word_static_page(lemma, e, lang="en"):
@@ -9454,6 +9580,7 @@ def search_documents(lang, shared_notes=True):
     ui["levels"] = catalog(lang)["levels"]
     ui["category"] = catalog(lang)["reader.ui"]["category"]
     ui["read_url"] = url(lang, "/read/")
+    ui["word_url"] = url(lang, "/word/")
     content = {b for b, _ in books()}
     names = {code: BOOK_NAMES.get(code, {}).get(lang, name) for code, name in refs.BOOK_NAMES.items()}
     book_list = []
@@ -9766,7 +9893,7 @@ def build(out):
                    search_documents, word_uses, series_numbers, chapter_articles, load_plans, plans_json, plans_json_url,
                    downloads, download_listing, chapter_shared, reader_shared, article_link, places, places_more, journeys, basemap_file, entries, entry_relations,
                    book_notes, article_links, card_translation, owb_notes.load_notes, owb_notes.load_cards,
-                   owb_notes.book_records, owb_notes.book_decisions, owb_notes.english_cards, word_entries, word_slugs):
+                   owb_notes.book_records, owb_notes.book_decisions, owb_notes.english_cards, word_index, word_slugs):
         cached.cache_clear()
     stage = Stages()
     if out.exists():
@@ -9827,6 +9954,10 @@ def build(out):
         add("/quotations/", quotations_page(lang))
         add("/verse-of-the-day/", votd_archive_page(lang))
         add("/sayings/", sayings_page(lang))
+        if lang == "en":
+            for path, text in more_pages.english_pages(sys.modules[__name__]).items():
+                # The grammar search, like /search/, is a form, not a page to list.
+                add(path, text, index=path != more_pages.FIND_PATH)
         if lang == "en":
             add(TIMELINE_PATH, timeline_page())
             add(TOLD_TWICE, told_twice_index())
@@ -9933,10 +10064,11 @@ def build(out):
     files["sw.js"] = service_worker()
     files["word-uses.json"] = word_uses()[0]
     files["basemap.json"] = basemap_file()[0]
+    files.update(more_pages.site_files(sys.modules[__name__]))
     with stage("site files"):
         for rel, text in files.items():
             write(rel, text)
-    for made in (verse_files, editions_files, word_files, chapter_data_files) + ((worker_files,) if WORKER_PAGES else ()):
+    for made in (verse_files, editions_files, word_files, behind_files, chapter_data_files) + ((worker_files,) if WORKER_PAGES else ()):
         with stage(made.__name__.replace("_", " ")):
             for rel, text in made().items():
                 write(rel, text)
@@ -9960,7 +10092,7 @@ def build(out):
         shutil.copytree(OG, out / "og", ignore=shutil.ignore_patterns("*.digest"))
     stage.summary()
     return sorted(set(written)) + sorted(blobs) + ["admin.css", "admin.js", "compare.js", "word.js", "markup.js", "memorize.js", "plans.js", "reader.js",
-                            "saved.js", "groups.js", "search.js", "site.js", "style.css"]
+                            "saved.js", "groups.js", "search.js", "site.js", "style.css", "more.js"]
 
 
 def main():

@@ -1,0 +1,86 @@
+"""The word-study additions: how a word is rendered (build_site.word_index
+"r"), the words behind an English word (behind_files), and the pages in
+scripts/more_pages.py."""
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import build_site  # noqa: E402
+import more_pages  # noqa: E402
+from tests.site_build import built_site  # noqa: E402
+
+
+class RenderingKeyTest(unittest.TestCase):
+    def test_english_drops_leading_articles_and_possessives(self):
+        key = build_site.rendering_key
+        self.assertEqual(key("the Word", "en"), "word")
+        self.assertEqual(key("his loyal love", "en"), "loyal love")
+        self.assertEqual(key("\\v 13 my soul; \\q", "en"), "soul")
+        self.assertEqual(key("to {{deity_pronoun:him|Him}}", "en"), "to him")
+        # Japanese is kept as written.
+        self.assertEqual(key("わたしの命", "ja"), "わたしの命")
+
+    def test_only_content_words_are_credited(self):
+        by_id = {"a": ("GEN.1.1", {"morph": "Td"}), "b": ("GEN.1.1", {"morph": "Ncbsa"}),
+                 "c": ("JHN.1.1", {"morph": "T-NSM"}), "d": ("JHN.1.1", {"morph": "N-NSM"}),
+                 "e": ("JHN.1.1", {"morph": "PREP"})}
+        self.assertEqual(build_site.credited_tokens(["a", "b"], by_id), ["b"])
+        self.assertEqual(build_site.credited_tokens(["c", "d"], by_id), ["d"])
+        self.assertEqual(build_site.credited_tokens(["e", "d"], by_id), ["d"])
+        # A link of function words alone credits them.
+        self.assertEqual(build_site.credited_tokens(["e"], by_id), ["e"])
+
+
+class WordIndexTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.entries = build_site.word_entries()
+
+    def test_renderings_count_our_english(self):
+        e = self.entries.get("λόγος")
+        if not e:
+            self.skipTest("John is not in this build")
+        rows = e["r"]["en"]
+        self.assertEqual(rows[0][0], "word")
+        self.assertEqual([r[1] for r in rows], sorted((r[1] for r in rows), reverse=True))
+        self.assertLessEqual(len(rows), build_site.RENDERINGS_SHOWN)
+        self.assertGreaterEqual(e["rn"]["en"], sum(r[1] for r in rows))
+
+    def test_behind_love(self):
+        files = build_site.behind_files()
+        self.assertEqual(len(files), build_site.WORD_SHARDS)
+        love = json.loads(files[f"{build_site.BEHIND_DIR}/{build_site.word_shard('love')}.json"]).get("love")
+        if not love:
+            self.skipTest("no love in this build")
+        lemmas = [row[0] for row in love]
+        self.assertIn("ἀγάπη", lemmas)
+        self.assertTrue(all(len(row) == 4 for row in love))
+
+
+class MorePagesTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.out = built_site()
+
+    def read(self, path):
+        return (self.out / path.strip("/") / "index.html").read_text(encoding="utf-8")
+
+    def test_grammar_page_has_every_anchor_the_reader_links(self):
+        text = self.read(more_pages.GRAMMAR_PATH)
+        for letter in "PIFARL":
+            self.assertIn(f'id="grc-tense-{letter}"', text)
+        for letter in "NGDAV":
+            self.assertIn(f'id="grc-case-{letter}"', text)
+        for letter in "qNphHPt":
+            self.assertIn(f'id="hbo-stem-{letter}"', text)
+        self.assertIn('id="hbo-state-c"', text)
+
+    def test_find_page(self):
+        text = self.read(more_pages.FIND_PATH)
+        self.assertIn('id="find-form"', text)
+        self.assertIn("/api/words/find/", text)
+        self.assertIn("more.js", text)

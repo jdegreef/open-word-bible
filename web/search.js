@@ -29,6 +29,14 @@
   var PAGE = 20;
   var LEVELS = ["B", "L", "R"];
 
+  // The shard of a word in /behind/ and /words/: FNV-1a of its UTF-16 code
+  // units, as build_site.word_shard and web/word.js compute it.
+  function shard(s) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return h % 256;
+  }
+
   // ---- Text --------------------------------------------------------------
 
   // Lower case, accents removed, full-width letters, digits and signs as
@@ -826,8 +834,43 @@
         main.appendChild(section);
       });
       results.appendChild(main);
+      behind(q, main);
       links = Array.prototype.slice.call(results.querySelectorAll(".ref-go, .hit-link"));
       say(countLabel(type === "all" ? sum : totals[type]));
+    }
+
+    // The Hebrew, Aramaic and Greek words behind a one-word English query,
+    // from the Balanced text's word links (build_site.behind_files), above
+    // the results: "love" is חֶסֶד, ἀγάπη, אָהֵב...
+    function behind(q, main) {
+      var word = q.toLowerCase();
+      if (LANG !== "en" || !/^[a-z]+(?:'[a-z]+)?$/.test(word)) return;
+      fetch("/behind/" + shard(word) + ".json", { credentials: "same-origin" }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      }).then(function (all) {
+        var rows = all[word];
+        if (!rows || !rows.length || !answer || answer.query.toLowerCase() !== word || !main.isConnected) return;
+        var box = el("section", "behind");
+        box.appendChild(el("h2", "section-label", fill(ui("behind"), { q: q })));
+        var ul = el("ul", "behind-list");
+        rows.forEach(function (row) {
+          var li = el("li");
+          var a = el("a", "behind-word");
+          a.href = ui("word_url") + "?w=" + encodeURIComponent(row[0]);
+          var w = el("span", "behind-lemma", row[0]);
+          w.lang = row[3] === "grc" ? "grc" : "he";
+          if (row[3] !== "grc") w.dir = "rtl";
+          a.appendChild(w);
+          a.appendChild(el("span", "behind-gloss", row[2]));
+          a.appendChild(el("span", "facet-n", String(row[1])));
+          li.appendChild(a);
+          ul.appendChild(li);
+        });
+        box.appendChild(ul);
+        box.appendChild(el("p", "fine", ui("behind_note")));
+        main.insertBefore(box, main.firstChild);
+      }).catch(function () { /* the results stand alone */ });
     }
 
     // The search's message when the API could not be asked: offline, or

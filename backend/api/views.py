@@ -16,6 +16,9 @@ GET /api/search/?q=light&lang=en         search the site's passages, sentences, 
                                          kind a page at a time (&offset, &limit,
                                          &sort=relevance|order, with every kind's
                                          count in "totals")
+GET /api/words/find/?language=grc&lemma=ἀγαπάω&tense=A&mood=M
+                                         the verses where Greek or Hebrew words of a
+                                         form occur (find_words), for /grammar/find/
 GET /healthz                             liveness check
 """
 from django.db import connection
@@ -169,6 +172,102 @@ def search(request):
         per=_number(params, "per", 8, 1, 20))
     response = Response(answer)
     # Answers change only when a deploy re-imports content/.
+    response["Cache-Control"] = "public, max-age=300"
+    return response
+
+
+# /api/words/find/: words by dictionary form and grammar, as the codes in
+# data/grc/ and data/hbo/ spell it (owb/morph.py). Each parameter is one
+# code letter and the pattern is built here from a fixed list, so a caller
+# never writes a regular expression. Greek: pos (verb, noun, adjective),
+# tense, voice, mood, case, number, gender, person. Hebrew: pos (verb, noun,
+# adjective), stem, form (the conjugation), gender, number, state, person.
+FIND_LETTERS = {
+    "grc": {"tense": "PIFARL", "voice": "AMPEDONQ", "mood": "ISOMNPR", "case": "NGDAV",
+            "number": "SP", "gender": "MFN", "person": "123"},
+    "hbo": {"stem": "qNpPhHtoOrmMkKQlLfDjiucvwyz", "form": "pqiwhjvrsac", "gender": "mfbc",
+            "number": "spd", "state": "acd", "person": "123"},
+}
+FIND_POS = ("verb", "noun", "adjective")
+FIND_PAGE = 50
+
+
+def _find_letter(params, language, name):
+    value = params.get(name, "")
+    if not value:
+        return "."
+    if len(value) != 1 or value not in FIND_LETTERS[language][name]:
+        raise ValidationError({name: f"one of {', '.join(FIND_LETTERS[language][name])}"})
+    return value
+
+
+def find_pattern(language, params):
+    """The morph pattern for find_words' parameters (None: any form)."""
+    pos = params.get("pos", "")
+    if pos and pos not in FIND_POS:
+        raise ValidationError({"pos": f"one of {', '.join(FIND_POS)}"})
+    letter = {name: _find_letter(params, language, name) for name in FIND_LETTERS[language]}
+    if language == "grc":
+        if pos == "verb" or (not pos and any(letter[k] != "." for k in ("tense", "voice", "mood", "person"))):
+            tail = ""
+            if letter["mood"] == "P" or (letter["case"] != "." and letter["mood"] == "."):
+                tail = f"-{letter['case']}{letter['number']}{letter['gender']}"
+            elif letter["person"] != "." or letter["number"] != ".":
+                tail = f"-{letter['person']}{letter['number']}"
+            return f"^V-2?{letter['tense']}{letter['voice']}{letter['mood']}{tail}"
+        if pos or any(letter[k] != "." for k in ("case", "number", "gender")):
+            head = {"noun": "N", "adjective": "A"}.get(pos, "[NA]")
+            return f"^{head}-{letter['case']}{letter['number']}{letter['gender']}"
+        return None
+    if pos == "verb" or (not pos and any(letter[k] != "." for k in ("stem", "form", "person"))):
+        tail = ""
+        if letter["form"] in "rs" and letter["form"] != ".":
+            tail = f"{letter['gender']}{letter['number']}{letter['state']}"
+        elif any(letter[k] != "." for k in ("person", "gender", "number")):
+            tail = f"{letter['person']}{letter['gender']}{letter['number']}"
+        return f"^V{letter['stem']}{letter['form']}{tail}"
+    if pos or any(letter[k] != "." for k in ("gender", "number", "state")):
+        head = {"noun": "N", "adjective": "A"}.get(pos, "[NA]")
+        return f"^{head}.{letter['gender']}{letter['number']}{letter['state']}$"
+    return None
+
+
+@api_view(["GET"])
+@throttle_classes([SearchThrottle])
+def find_words(request):
+    """{"count": words found, "verses": [{"v": verse id, "words": [{"text",
+    "lemma", "morph", "gloss"}]}, ...], "more": whether verses follow}: a
+    page of FIND_PAGE verses, in Bible order, from offset (in verses)."""
+    params = request.query_params
+    language = params.get("language", "grc")
+    if language not in FIND_LETTERS:
+        raise ValidationError({"language": "grc or hbo"})
+    lemma = params.get("lemma", "").strip()
+    pattern = find_pattern(language, params)
+    if not lemma and not pattern:
+        raise ValidationError({"detail": "Give a dictionary form or some grammar."})
+    words = Word.objects.filter(lang="grc") if language == "grc" else Word.objects.filter(lang__in=("H", "A"))
+    if lemma:
+        words = words.filter(lemma=lemma)
+    if pattern:
+        words = words.filter(morph__regex=pattern)
+    book = params.get("book", "").upper()
+    if book:
+        words = words.filter(book=_book(book))
+    offset = _number(params, "offset", 0, 0, 100000)
+    verses, order = {}, []
+    for w in words.order_by("seq").values("book", "chapter", "verse", "text", "lemma", "morph", "gloss").iterator():
+        vid = f"{w['book']}.{w['chapter']}.{w['verse']}"
+        if vid not in verses:
+            if len(order) == offset + FIND_PAGE:
+                break
+            verses[vid] = []
+            order.append(vid)
+        verses[vid].append({k: w[k] for k in ("text", "lemma", "morph", "gloss")})
+    shown = order[offset:]
+    response = Response({"count": words.count(), "offset": offset,
+                         "more": len(order) == offset + FIND_PAGE,
+                         "verses": [{"v": vid, "words": verses[vid]} for vid in shown]})
     response["Cache-Control"] = "public, max-age=300"
     return response
 
