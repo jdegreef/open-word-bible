@@ -203,11 +203,17 @@
 html:not([lang="am"]) .lang-native[lang="am"],
 html:not([lang="hi"]) .lang-native[lang="hi"],
 html:not([lang="pa"]) .lang-native[lang="pa"],
-html:not([lang="ru"]) .lang-native[lang="ru"],
-html:not([lang="uk"]) .lang-native[lang="uk"],
 html:not([lang="ar"]) .lang-native[lang="ar"],
 html:not([lang="fa"]) .lang-native[lang="fa"] {
   font-family: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+/* Russian and Ukrainian names name the device's Latin-and-Cyrillic faces
+   before system-ui: on a Japanese or Chinese page system-ui can be the
+   device's CJK face (Hiragino, Yu Gothic, Microsoft YaHei), whose Cyrillic
+   letters are full width, so "Русский" came out spaced like "Р у с с к и й". */
+html:not([lang="ru"]) .lang-native[lang="ru"],
+html:not([lang="uk"]) .lang-native[lang="uk"] {
+  font-family: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
 }
 :root[data-size="s"] { --read-scale: .88; }
 :root[data-size="l"] { --read-scale: 1.15; }
@@ -543,8 +549,12 @@ header.site .tools { display: flex; align-items: center; gap: 8px; flex: none; }
 .lang-menu { position: relative; }
 .lang-btn { display: inline-flex; align-items: center; width: auto; gap: 5px; padding: 0 10px; color: var(--text); }
 .lang-code { font-size: 12.5px; font-weight: 700; letter-spacing: .04em; }
+/* Wide enough for two columns of the longest names and glosses (Bahasa
+   Indonesia, (パンジャーブ語)), never wider than the window, and scrolling
+   when the window is short. */
 .lang-pop {
-  position: absolute; inset-inline-end: 0; top: calc(100% + 10px); z-index: 30; width: 240px; padding: 12px;
+  position: absolute; inset-inline-end: 0; top: calc(100% + 10px); z-index: 30; width: min(340px, calc(100vw - 32px)); padding: 12px;
+  max-height: calc(100vh - var(--header-h) - 24px); overflow-y: auto; overscroll-behavior: contain;
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-pop);
 }
 .lang-pop .prefs-langs .check { position: absolute; top: 4px; inset-inline-end: 6px; font-size: 11px; }
@@ -576,9 +586,12 @@ header.site .tools { display: flex; align-items: center; gap: 8px; flex: none; }
 .prefs-menu [data-pref="motion"] button { padding: 9px 4px; }
 /* The language links: tiles like the settings', the page's own language
    marked as chosen. */
-.prefs-langs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+/* minmax(0, 1fr): a long name wraps inside its tile instead of widening
+   its column past the menu's edge. The tiles leave room at each side for
+   the chosen one's check mark. */
+.prefs-langs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .prefs-langs a, .prefs-langs span[aria-current] {
-  position: relative; display: block; padding: 9px 4px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  position: relative; display: block; height: 100%; padding: 9px 12px; overflow-wrap: anywhere; border: 1px solid var(--line); border-radius: var(--radius-sm);
   color: var(--text); font-size: 12.5px; line-height: 1.2; text-align: center; text-decoration: none;
 }
 .prefs-langs a:hover { background: var(--accent-soft); }

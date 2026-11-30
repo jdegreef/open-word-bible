@@ -2712,6 +2712,9 @@
     var S = window.OWBStudy;
     var m = marks()[verseId(v)] || {}, mine = m.t || [];
     var box = el("div", "collections");
+    // site.js (deferred) defines OWBStudy after this script first draws a
+    // verse opened from the address; the row comes with the next drawing.
+    if (!S) return box;
     box.setAttribute("role", "group");
     box.setAttribute("aria-label", t("collections"));
     box.appendChild(el("span", "my-note-label", t("collections")));
@@ -4872,6 +4875,9 @@
     box.appendChild(p);
     return quote;
   })();
+  // What a verse shows that is not its words: the verse number, footnote
+  // letters and cross-reference marks (all in <sup>) and echo tags.
+  var SKIP = "sup, .echo-tags";
   function drawSample() {
     if (!sampleEl) return;
     var verse = document.querySelector("#text .verse[data-v]");

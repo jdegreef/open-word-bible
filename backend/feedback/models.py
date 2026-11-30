@@ -50,6 +50,9 @@ class ReaderMessage(models.Model):
     fix_issue = models.PositiveIntegerField(null=True, blank=True,
                                             help_text="The fix request filed from it (a GitHub issue number)")
     follow_up = models.TextField(blank=True, help_text="A reply drafted for an editor when the fix was declined")
+    returned_at = models.DateTimeField(null=True, blank=True,
+                                       help_text="When it came back to New after a declined fix: its wait counts "
+                                                 "from here, not from when the reader wrote")
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
 
     class Meta:
