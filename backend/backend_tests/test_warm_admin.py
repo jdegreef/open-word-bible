@@ -32,7 +32,7 @@ class WarmAdminTest(AdminTestCase):
         self.assertIsNotNone(cache.get(f"staff.terms.{consistency.TERMS_DIGEST}.{consistency._stamp()}"))
         # Each language's content checks too, which take seconds to measure.
         self.assertIn("checks/?lang=fr", warm_admin.pages())
-        self.assertIsNotNone(cache.get(f"staff.checks.fr.{checks._stamp()}.{checks._files_stamp('fr')}"))
+        self.assertIsNotNone(cache.get(f"staff.checks.fr.{checks._stamp('fr')}.{checks._files_stamp('fr')}"))
 
     def test_starts_nothing_after_the_deadline(self):
         out = self.run_warm(deadline=time.time() - 1)

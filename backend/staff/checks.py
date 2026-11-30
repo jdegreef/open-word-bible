@@ -32,14 +32,14 @@ import json
 import time
 
 from django.core.cache import cache
-from django.db.models import Count, Max
+from django.db.models import Max, Sum
 from rest_framework import status
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 
 from owb import content_checks as cc
 from owb import languages, notes, refs
-from translation.models import Decision, Rendering, Sentence
+from translation.models import Decision, DraftedCount, RecordChange, Rendering, Sentence, SentenceChange
 
 from .inbox import verse_label
 from .models import CheckDismissal, ChecksAnswer, record
@@ -48,9 +48,17 @@ from .permissions import admin_view
 LEVELS = ("L", "B", "R")
 
 
-def _stamp():
-    s = Sentence.objects.aggregate(n=Count("id"), t=Max("updated_at"))
-    return "{}.{}".format(s["n"], s["t"].timestamp() if s["t"] else 0)
+def _stamp(lang):
+    """What lang's checks are measured from in the database, by what the
+    imports recorded changing: its renderings and English's (which the
+    checks compare against), any decision, and the sentences drafted. A
+    change in another language leaves it as it is, so an import that
+    touches one language re-measures that one, not all 18."""
+    langs = {lang, "en"}
+    changed = SentenceChange.objects.filter(language__in=langs).aggregate(m=Max("id"))["m"] or 0
+    decided = RecordChange.objects.filter(language__in=langs | {""}).aggregate(m=Max("id"))["m"] or 0
+    drafted = DraftedCount.objects.filter(language__in=langs).aggregate(n=Sum("sentences"))["n"] or 0
+    return f"{changed}.{decided}.{drafted}"
 
 
 # Each file's digest, by where it is and its size and modification time, so
@@ -132,7 +140,7 @@ def _kinds(hits):
 
 
 def _english_stop(recs):
-    key = f"staff.checks.en-stop.{_stamp()}"
+    key = f"staff.checks.en-stop.{_stamp('en')}"
     stop = cache.get(key)
     if stop is None:
         stop = cc.language_function_words(recs, "en")
@@ -166,7 +174,7 @@ def measure(lang):
 def content_stamp(lang):
     """What lang's answer is measured from: the sentences, and its note and
     glossary files by what they hold."""
-    return f"{_stamp()}.{_files_stamp(lang)}"
+    return f"{_stamp(lang)}.{_files_stamp(lang)}"
 
 
 def store(lang, stamp, answer, seconds=0.0):
