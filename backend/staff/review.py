@@ -474,13 +474,15 @@ class Changed(Exception):
     """The sentence isn't what the reviewer was shown (apply's seen)."""
 
 
-def apply(user, s, layer, action, note, seen=None):
+def apply(user, s, layer, action, note, seen=None, settle=True):
     """Record user's action ("approve", "flag" or "comment", already
     checked) on s in layer, which user may review and s is in: one
     ReviewEvent, with the digest and snapshot of what an approval approves.
     seen, for an approval, is the digest of what the reviewer was shown:
     Changed is raised if the sentence no longer matches it. staff/bulk.py
-    applies it a sentence at a time."""
+    applies it a sentence at a time, with settle=False, and settles the
+    statuses once at the end (settle_status reads every approval in the
+    layer, so once per sentence was most of a chapter's time)."""
     kind = {"approve": _approve(layer), "flag": A.FLAGGED, "comment": A.COMMENT}[action]
     with transaction.atomic():
         # One step at a time on a sentence (two reviewers at once, an
@@ -500,7 +502,8 @@ def apply(user, s, layer, action, note, seen=None):
         if action == "approve":
             # The digest was just taken from s as it is: no need to compare again.
             ReviewState.objects.filter(sentence=s, layer=layer, event=event).update(checked_at=s.updated_at)
-        settle_status(layer, [s.pk])
+        if settle:
+            settle_status(layer, [s.pk])
     return event
 
 

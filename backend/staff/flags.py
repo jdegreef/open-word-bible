@@ -1,9 +1,9 @@
 """Reviewer flags as a conversation that ends.
 
-GET  /api/admin/review/flags/?closed=1
-        open flags in every layer, newest first, each with its thread and
-        where it stands (editors); closed=1 adds the flags closed in the
-        last CLOSED_DAYS days
+GET  /api/admin/review/flags/?closed=1&layer=fr&offset=0
+        open flags in every layer (or one), newest first, each with its
+        thread and where it stands (editors), a page of PAGE at a time;
+        closed=1 adds the flags closed in the last CLOSED_DAYS days
 POST /api/admin/review/flags/<event id>/  {action, text}
         reply: an editor, or the reviewer who flagged it
         decline {text}: an editor settles it with the text as it is, for
@@ -113,12 +113,37 @@ def closed_recently(user=None):
     return flags.order_by("-closed_at", "-id")
 
 
+PAGE = 50
+
+
 @admin_view("inbox")
 def flags(request):
-    out = listed(open_flags())
-    if request.query_params.get("closed"):
-        out += listed(closed_recently())
-    return Response({"flags": out})
+    """A page of PAGE flags, open ones first (newest first), then with
+    closed=1 those settled lately; layer= narrows to one layer."""
+    params = request.query_params
+    layer = params.get("layer") or ""
+    if layer and layer not in (*languages.ORIGINAL, *languages.READING):
+        raise ValidationError({"layer": "Choose a layer.", "code": "invalid_layer"})
+    try:
+        offset = max(int(params.get("offset") or 0), 0)
+    except ValueError:
+        offset = 0
+    parts = [open_flags()] + ([closed_recently()] if params.get("closed") else [])
+    if layer:
+        parts = [in_layer(p, layer) for p in parts]
+    out, total, skip = [], 0, offset
+    for part in parts:
+        n = part.count()
+        total += n
+        if skip >= n:
+            skip -= n
+            continue
+        want = PAGE - len(out)
+        if want > 0:
+            out += listed(part[skip:skip + want])
+        skip = 0
+    return Response({"flags": out, "total": total, "offset": offset, "page": PAGE,
+                     "layers": [layer_json(c) for c in (*languages.ORIGINAL, *languages.READING)]})
 
 
 @admin_view("overview", methods=("POST",))

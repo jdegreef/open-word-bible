@@ -96,11 +96,11 @@ class BulkTest(AdminTestCase):
         real = review.apply
         calls = []
 
-        def failing(user, s, layer, action, note, seen=None):
+        def failing(user, s, layer, action, note, seen=None, settle=True):
             calls.append(s.record_id)
             if len(calls) == 2:
                 raise RuntimeError("boom")
-            return real(user, s, layer, action, note, seen=seen)
+            return real(user, s, layer, action, note, seen=seen, settle=settle)
 
         with mock.patch.object(review, "apply", failing):
             r = self.post(self.french, layer="fr", action="approve", records=["JHN.3.1.s1", "JHN.3.2.s1", "JHN.3.3.s1"])

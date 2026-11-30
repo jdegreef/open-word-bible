@@ -686,18 +686,27 @@ OWBAdmin.module(function (A) {
     card.appendChild(status);
     return card;
   }
-  var FLAGS = { closed: "" };
+  var FLAGS = { closed: "", layer: "", offset: 0 };
   VIEWS.flags = function () {
-    return api("/api/admin/review/flags/" + (FLAGS.closed ? "?closed=1" : "")).then(function (d) {
-      var shown = h("label", { class: "admin-check" }, h("input", { type: "checkbox", checked: !!FLAGS.closed, onchange: function () {
-        FLAGS.closed = this.checked ? "1" : ""; keepAddress(true); route();
+    var f = FLAGS;
+    f.offset = Math.max(0, parseInt(f.offset, 10) || 0);
+    var q = ["offset=" + f.offset, f.closed ? "closed=1" : "", f.layer ? "layer=" + encodeURIComponent(f.layer) : ""].filter(Boolean).join("&");
+    return api("/api/admin/review/flags/?" + q).then(function (d) {
+      var shown = h("label", { class: "admin-check" }, h("input", { type: "checkbox", checked: !!f.closed, onchange: function () {
+        f.closed = this.checked ? "1" : ""; f.offset = 0; keepAddress(true); route();
       } }), " Show flags settled in the last 30 days");
+      var layerSel = select("flags-layer", [["", "Every layer"]].concat((d.layers || []).map(function (l) { return [l.code, l.name]; })), f.layer);
+      layerSel.setAttribute("aria-label", "Layer");
+      layerSel.addEventListener("change", function () { f.layer = layerSel.value; f.offset = 0; keepAddress(true); route(); });
+      var pages = A.pager(d, d.flags.length, "flags", function (o) { f.offset = o; route(); });
       return [head("Text", "Reviewer flags", "Problems reviewers have flagged, newest first, each with its conversation. A flag ends when an editor files a fix that merges, declines it with a reason or resolves it, or when the layer is approved again. The reviewer hears each reply."),
-        h("div", { class: "admin-toolbar" }, shown),
-        d.flags.length ? h("div", { class: "admin-messages" }, d.flags.map(function (f) { return flagCard(f, false); })) : h("p", { class: "admin-ok" }, "No open flags.")];
+        h("div", { class: "admin-toolbar" }, layerSel, shown),
+        d.flags.length ? h("div", { class: "admin-messages" }, d.flags.map(function (x) { return flagCard(x, false); }))
+          : h("p", { class: "admin-ok" }, f.layer ? "No open flags in this layer." : "No open flags."),
+        pages];
     });
   };
-  A.filtered("flags", FLAGS);
+  A.filtered("flags", FLAGS, { closed: "", layer: "", offset: 0 });
 
   // Changes: what each import (each deploy) changed in sentences already
   // drafted, word by word.
@@ -828,7 +837,7 @@ OWBAdmin.module(function (A) {
         block("Held up by flags", "Books with open flags in the " + name + " wording; those with a fix request filed are waiting on it.",
           d.blocked.length ? [table(["Book", "Open flags", "Waiting on a fix"], d.blocked.map(function (b) {
             return h("tr", null, h("th", { scope: "row" }, b.name), h("td", { class: "admin-num" }, num(b.flags)), h("td", { class: "admin-num" }, num(b.fixing)));
-          })), h("p", null, h("a", { href: "#flags" }, "Open the flags"))] : [], "No open flags in " + name + "."),
+          })), h("p", null, h("a", { href: "#flags?layer=" + encodeURIComponent(f.lang) }, "Open the " + name + " flags"))] : [], "No open flags in " + name + "."),
         block("Still to draft", "Books English has that " + name + " hasn't, or has in part." + (d.jobs.length ? " Open drafting jobs: " + d.jobs.map(function (j) { return "#" + j.number; }).join(", ") + "." : ""),
           d.undrafted.length ? [table(["Book", "Drafted", ""], d.undrafted.map(function (b) {
             return h("tr", null, h("th", { scope: "row" }, b.name), h("td", null, bar(b.drafted, b.of), " " + num(b.drafted) + " of " + num(b.of)),
