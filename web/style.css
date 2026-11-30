@@ -203,17 +203,11 @@
 html:not([lang="am"]) .lang-native[lang="am"],
 html:not([lang="hi"]) .lang-native[lang="hi"],
 html:not([lang="pa"]) .lang-native[lang="pa"],
+html:not([lang="ru"]) .lang-native[lang="ru"],
+html:not([lang="uk"]) .lang-native[lang="uk"],
 html:not([lang="ar"]) .lang-native[lang="ar"],
 html:not([lang="fa"]) .lang-native[lang="fa"] {
   font-family: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-}
-/* Russian and Ukrainian names name the device's Latin-and-Cyrillic faces
-   before system-ui: on a Japanese or Chinese page system-ui can be the
-   device's CJK face (Hiragino, Yu Gothic, Microsoft YaHei), whose Cyrillic
-   letters are full width, so "Русский" came out spaced like "Р у с с к и й". */
-html:not([lang="ru"]) .lang-native[lang="ru"],
-html:not([lang="uk"]) .lang-native[lang="uk"] {
-  font-family: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
 }
 :root[data-size="s"] { --read-scale: .88; }
 :root[data-size="l"] { --read-scale: 1.15; }
@@ -549,12 +543,8 @@ header.site .tools { display: flex; align-items: center; gap: 8px; flex: none; }
 .lang-menu { position: relative; }
 .lang-btn { display: inline-flex; align-items: center; width: auto; gap: 5px; padding: 0 10px; color: var(--text); }
 .lang-code { font-size: 12.5px; font-weight: 700; letter-spacing: .04em; }
-/* Wide enough for two columns of the longest names and glosses (Bahasa
-   Indonesia, (パンジャーブ語)), never wider than the window, and scrolling
-   when the window is short. */
 .lang-pop {
-  position: absolute; inset-inline-end: 0; top: calc(100% + 10px); z-index: 30; width: min(340px, calc(100vw - 32px)); padding: 12px;
-  max-height: calc(100vh - var(--header-h) - 24px); overflow-y: auto; overscroll-behavior: contain;
+  position: absolute; inset-inline-end: 0; top: calc(100% + 10px); z-index: 30; width: 240px; padding: 12px;
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-pop);
 }
 .lang-pop .prefs-langs .check { position: absolute; top: 4px; inset-inline-end: 6px; font-size: 11px; }
@@ -586,12 +576,9 @@ header.site .tools { display: flex; align-items: center; gap: 8px; flex: none; }
 .prefs-menu [data-pref="motion"] button { padding: 9px 4px; }
 /* The language links: tiles like the settings', the page's own language
    marked as chosen. */
-/* minmax(0, 1fr): a long name wraps inside its tile instead of widening
-   its column past the menu's edge. The tiles leave room at each side for
-   the chosen one's check mark. */
-.prefs-langs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.prefs-langs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .prefs-langs a, .prefs-langs span[aria-current] {
-  position: relative; display: block; height: 100%; padding: 9px 12px; overflow-wrap: anywhere; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  position: relative; display: block; padding: 9px 4px; border: 1px solid var(--line); border-radius: var(--radius-sm);
   color: var(--text); font-size: 12.5px; line-height: 1.2; text-align: center; text-decoration: none;
 }
 .prefs-langs a:hover { background: var(--accent-soft); }
@@ -3701,3 +3688,53 @@ html[dir="rtl"] .tl-whole, html[dir="rtl"] .tl-track { direction: ltr; }
 .find-word { display: inline-flex; gap: 6px; align-items: baseline; text-decoration: none; color: inherit; }
 .find-text { font-family: var(--serif); font-size: 1.15em; }
 .find-gloss { color: var(--muted); font-size: .9em; }
+
+/* Where we weren't sure (/uncertain/, scripts/more_pages.py). */
+.unc-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 5px; margin: 8px 0 6px; }
+.unc-sq { display: grid; gap: 1px; padding: 7px 4px; border-radius: 7px; text-align: center; text-decoration: none; color: var(--text); font-size: .78rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.unc-code { font-weight: 700; }
+.unc-pct { opacity: .85; }
+.unc-0 { background: var(--accent-soft, #ecebf7); }
+.unc-1 { background: color-mix(in srgb, var(--accent) 25%, var(--bg)); }
+.unc-2 { background: color-mix(in srgb, var(--accent) 45%, var(--bg)); }
+.unc-3 { background: color-mix(in srgb, var(--accent) 70%, var(--bg)); color: var(--bg); }
+.unc-4 { background: var(--accent); color: var(--bg); }
+a.unc-sq:hover, a.unc-sq:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
+.unc-legend { display: flex; gap: 4px; align-items: center; }
+.unc-legend i { width: 22px; height: 10px; padding: 0; border-radius: 3px; display: inline-block; }
+.unc-list { list-style: none; padding: 0; display: grid; gap: 10px; }
+.unc-item { padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.unc-item p { margin: 0; }
+.unc-meta { font-size: .88rem; color: var(--muted); }
+.unc-choice { font-family: var(--serif); margin-top: 4px !important; }
+.unc-alt { color: var(--muted); font-size: .92rem; margin-top: 4px !important; }
+
+/* How hard is each level to read? (/readability/) */
+.table-scroll { overflow-x: auto; }
+.read-levels { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 1.05rem; }
+
+/* "Was this note helpful?" under a footnote (web/reader.js noteVote). */
+.note-vote { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px !important; padding-top: 8px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.note-vote-btn { padding: 2px 10px; border: 1px solid var(--line-strong); border-radius: 999px; background: none; font: inherit; color: var(--text); cursor: pointer; }
+.note-vote-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.note-vote-status { flex-basis: 100%; }
+.note-vote-status:empty { display: none; }
+
+/* History of this sentence, at the foot of the panel (reader.js historySection). */
+.history { margin: 18px 0 6px; border-top: 1px solid var(--line); padding-top: 10px; font-family: var(--sans); }
+.history summary { cursor: pointer; font-weight: 700; }
+.history-status { margin: 8px 0; color: var(--muted); font-size: .92rem; }
+.history-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: .92rem; }
+.history-list li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 2px 10px; }
+.history-at { color: var(--muted); font-variant-numeric: tabular-nums; }
+.history-before, .history-after { grid-column: 2; font-family: var(--serif); }
+.history-before { color: var(--muted); }
+.history-after { text-decoration: none; }
+
+/* The people behind the text (/people/). */
+.people-list { list-style: none; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.people-card { padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.people-card h3 { margin: 0 0 4px; }
+.people-card p { margin: 4px 0; }
+.people-approved { font-weight: 600; }
+.people-checkers { columns: 14rem; padding-inline-start: 1.2em; }

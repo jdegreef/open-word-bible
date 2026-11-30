@@ -8,6 +8,7 @@ from feedback import board as feedback_board
 from feedback import views as feedback
 from groups import views as groups
 from logia import views as logia
+from public import views as public
 
 admin.site.site_header = "Open Word Bible"
 admin.site.site_title = "Open Word Bible admin"
@@ -61,5 +62,9 @@ urlpatterns = [
     path("api/messages", feedback.messages),
     path("api/review-board", feedback_board.board),
     path("api/admin/", include("staff.urls")),
+    path("api/history/<str:record_id>", public.history),
+    path("api/people", public.people),
+    path("api/notes/vote", public.vote),
+    path("api/me/credit", public.credit),
     path("healthz", views.healthz),
 ]

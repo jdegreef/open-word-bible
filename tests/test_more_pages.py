@@ -84,3 +84,15 @@ class MorePagesTest(unittest.TestCase):
         self.assertIn('id="find-form"', text)
         self.assertIn("/api/words/find/", text)
         self.assertIn("more.js", text)
+
+    def test_uncertain_pages(self):
+        text = self.read(more_pages.UNCERTAIN_PATH)
+        self.assertIn('class="unc-map"', text)
+        self.assertIn(more_pages.uncertain_path("JHN"), text)
+        self.assertIn('class="unc-list"', self.read(more_pages.uncertain_path("JHN")))
+
+    def test_readability_and_people_pages(self):
+        self.assertIn("Flesch-Kincaid", self.read(more_pages.READABILITY_PATH))
+        people = self.read(more_pages.PEOPLE_PATH)
+        self.assertIn('id="people-data"', people)
+        self.assertIn("/api/people", people)

@@ -9134,6 +9134,15 @@ def account_page(lang="en"):
 </form>
 </section>
 
+<section class="set-block" id="credit">
+<h2>{a("credit")}</h2>
+<p>{a("credit_text")}</p>
+<form class="account-form" id="credit-form">
+<label class="handout-check"><input type="checkbox" name="credit"> {a("credit_label")}</label>
+<p class="form-note" id="credit-note" role="status"></p>
+</form>
+</section>
+
 <section class="set-block" id="devices">
 <h2>{a("devices")}</h2>
 <p>{a("devices_text")}</p>

@@ -680,6 +680,7 @@
         !(article && article.url === DATA.variants.url)) box.appendChild(articleLink(DATA.variants, "fn-pop-article"));
     // The article the note's words are explained in (data/article_links.json).
     if (article) box.appendChild(readArticle(article, "note-article"));
+    box.appendChild(noteVote(n.record, n.decision));
     box.addEventListener("click", function (e) { e.stopPropagation(); });
     document.body.appendChild(box);
     popover = box;
@@ -688,6 +689,127 @@
     button.setAttribute("aria-controls", "fn-pop");
     placeNote();
     more.focus({ preventScroll: true });
+  }
+
+  // The site's API (the owb-api meta tag), or "" where a page has none.
+  function apiBase() {
+    var meta = document.querySelector('meta[name="owb-api"]');
+    return meta ? meta.content : "";
+  }
+
+  // "Was this note helpful?" under a footnote (POST /api/notes/vote; see
+  // backend/public/). A browser votes once per note, under a random id
+  // kept in this browser (owb.voter) that the server stores only hashed;
+  // owb.votes remembers the answer so the buttons show it next time.
+  function voterId() {
+    try {
+      var id = localStorage.getItem("owb.voter");
+      if (!id) {
+        var bytes = new Uint8Array(16);
+        (window.crypto || window.msCrypto).getRandomValues(bytes);
+        id = Array.prototype.map.call(bytes, function (b) { return (b + 256).toString(16).slice(1); }).join("");
+        localStorage.setItem("owb.voter", id);
+      }
+      return id;
+    } catch (e) { return null; }
+  }
+  function votes() {
+    try { return JSON.parse(localStorage.getItem("owb.votes") || "{}"); } catch (e) { return {}; }
+  }
+  function noteVote(r, d) {
+    var row = el("p", "note-vote");
+    var api = apiBase(), key = r.id + "/" + d.id;
+    if (!api || !/^[a-z0-9-]{1,16}$/.test(d.id)) return row;
+    row.appendChild(el("span", "note-vote-q", t("note_helpful")));
+    var said = votes()[key];
+    var status = el("span", "note-vote-status");
+    status.setAttribute("role", "status");
+    [["yes", true], ["no", false]].forEach(function (pair) {
+      var b = el("button", "note-vote-btn", t("note_" + pair[0]));
+      b.type = "button";
+      b.setAttribute("aria-pressed", said === pair[1] ? "true" : "false");
+      b.addEventListener("click", function () {
+        var voter = voterId();
+        if (!voter) return;
+        row.querySelectorAll(".note-vote-btn").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        fetch(api + "/api/notes/vote", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "omit",
+          body: JSON.stringify({ record: r.id, key: d.id, language: settings.lang, helpful: pair[1], voter: voter })
+        }).then(function (res) {
+          if (!res.ok) throw new Error(res.status);
+          var all = votes();
+          all[key] = pair[1];
+          try { localStorage.setItem("owb.votes", JSON.stringify(all)); } catch (e) { /* this time only */ }
+          status.textContent = t("note_thanks");
+        }).catch(function () { status.textContent = t("note_vote_failed"); });
+      });
+      row.appendChild(b);
+    });
+    row.appendChild(status);
+    return row;
+  }
+
+  // "History of this sentence", at the foot of the panel: when it was
+  // drafted, each change to its wording in this language, and each review,
+  // with the reviewer named where they agreed to be (GET /api/history/).
+  // Asked for only when opened, so reading costs nothing.
+  function historySection(r) {
+    var api = apiBase();
+    var box = el("details", "history");
+    if (!api) return null;
+    var sum = el("summary", null, t("history"));
+    box.appendChild(sum);
+    var body = el("div", "history-body");
+    box.appendChild(body);
+    function day(iso) {
+      return new Date(iso).toLocaleDateString(settings.lang, { year: "numeric", month: "short", day: "numeric" });
+    }
+    box.addEventListener("toggle", function () {
+      if (!box.open || box.dataset.loaded) return;
+      box.dataset.loaded = "1";
+      body.appendChild(el("p", "hint", t("history_loading")));
+      fetch(api + "/api/history/" + encodeURIComponent(r.id) + "?lang=" + encodeURIComponent(settings.lang),
+            { credentials: "omit" })
+        .then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
+        .then(function (h) {
+          body.textContent = "";
+          body.appendChild(el("p", "history-status", t("history_status_" + (h.status === "ai_draft" ? "draft" : "reviewed"))));
+          var rows = [];
+          h.reviews.forEach(function (x) {
+            var text = t("history_" + x.action);
+            if (x.reviewer) text += " " + t("history_by").replace("{name}", x.reviewer.name);
+            rows.push([x.at, text]);
+          });
+          h.changes.forEach(function (x) {
+            rows.push([x.at, t("history_changed").replace("{level}", t(x.level)), x.before, x.after]);
+          });
+          h.decisions.forEach(function (x) {
+            rows.push([x.at, t(x.language ? "history_wording_decision" : "history_meaning_decision"), null, x.choice]);
+          });
+          if (h.drafted) rows.push([h.drafted, t("history_drafted")]);
+          rows.sort(function (a, b) { return a[0] < b[0] ? 1 : a[0] > b[0] ? -1 : 0; });
+          if (!rows.length) { body.appendChild(el("p", "empty", t("history_none"))); return; }
+          var list = el("ol", "history-list");
+          rows.forEach(function (row) {
+            var li = el("li");
+            li.appendChild(el("time", "history-at", day(row[0])));
+            li.lastChild.dateTime = row[0];
+            li.appendChild(el("span", "history-what", row[1]));
+            if (row[2]) li.appendChild(el("del", "history-before", render(row[2])));
+            if (row[3]) li.appendChild(el("ins", "history-after", render(row[3])));
+            list.appendChild(li);
+          });
+          body.appendChild(list);
+        })
+        .catch(function () {
+          body.textContent = "";
+          body.appendChild(el("p", "empty", t("history_failed")));
+          delete box.dataset.loaded;
+        });
+    });
+    return box;
   }
 
   // "Why?" at the end of each sentence (Study view): the few decisions that
@@ -2606,6 +2728,8 @@
     ds.rendering.forEach(function (d) { panel.appendChild(drawCard(d, current)); });
     var xr = xrefSection(current);
     if (xr) panel.appendChild(xr);
+    var hist = historySection(current);
+    if (hist) panel.appendChild(hist);
     panel.appendChild(feedback(currentVerse || verseOf(current.refs[0])));
   }
 

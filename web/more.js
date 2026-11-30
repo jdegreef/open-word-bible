@@ -133,4 +133,53 @@
       run(false);
     }
   })();
+  // ---- The people behind the text (/people/) -----------------------------
+  (function () {
+    var DATA = json("people-data");
+    if (!DATA) return;
+    var box = document.getElementById("people");
+    var reviewers = document.getElementById("people-reviewers");
+    var checkers = document.getElementById("people-checkers");
+    function failed() {
+      box.removeAttribute("aria-busy");
+      reviewers.textContent = "";
+      reviewers.appendChild(el("p", "notice", "The list could not load. Check your connection and try again."));
+    }
+    fetch(DATA.api, { credentials: "omit" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (answer) {
+        box.removeAttribute("aria-busy");
+        reviewers.textContent = "";
+        if (!answer.reviewers.length) {
+          reviewers.appendChild(el("p", "empty", "No reviewer has been listed yet. Every sentence is still a draft."));
+        }
+        var list = el("ul", "people-list");
+        answer.reviewers.forEach(function (p) {
+          var li = el("li", "people-card");
+          li.id = "r-" + p.slug;
+          li.appendChild(el("h3", null, p.name));
+          if (p.bio) li.appendChild(el("p", null, p.bio));
+          var approved = Object.keys(p.approved).map(function (layer) {
+            var n = p.approved[layer];
+            return (DATA.layers[layer] || layer) + ": " + n.toLocaleString("en") + (n === 1 ? " sentence" : " sentences");
+          });
+          if (approved.length) li.appendChild(el("p", "people-approved", "Approved " + approved.join(", ")));
+          if (p.books.length) {
+            li.appendChild(el("p", "fine", p.books.map(function (b) { return DATA.books[b] || b; }).join(", ")));
+          }
+          list.appendChild(li);
+        });
+        reviewers.appendChild(list);
+        if (!answer.checkers.length) {
+          checkers.appendChild(el("p", "empty", "No one has asked to be listed yet."));
+          return;
+        }
+        var names = el("ul", "people-checkers");
+        answer.checkers.forEach(function (c) {
+          names.appendChild(el("li", null, c.name + " (" + c.checks + (c.checks === 1 ? " check)" : " checks)")));
+        });
+        checkers.appendChild(names);
+      })
+      .catch(failed);
+  })();
 })();

@@ -13,6 +13,8 @@ it hreflang for English alone.
 import html
 import json
 
+from owb import readability
+
 # --- Grammar in plain words (/grammar/) -------------------------------------
 #
 # The reader's interlinear names a word's grammar ("Verb · aorist active
@@ -284,9 +286,212 @@ def find_page(bs):
                                                    "form: tense, voice, mood, case, Hebrew stem and more.")
 
 
+# --- Where we weren't sure (/uncertain/) ------------------------------------
+#
+# Every decision marked uncertain in the records: the meaning decisions,
+# shared by every language, and the English wording decisions. The index
+# maps them by book (the share of each book's decisions that are uncertain)
+# and by kind; each book's page lists them with the verse, the choice and
+# the alternatives that were weighed.
+
+UNCERTAIN_PATH = "/uncertain/"
+UNCERTAIN_SHADES = (5.0, 7.5, 10.0, 13.0)   # % at which a book's square darkens a step
+
+
+def uncertain_decisions(bs):
+    """({book: [(verse id, decision), ...]}, {book: decisions counted}): the
+    uncertain meaning and English wording decisions, by book in reading
+    order, and how many such decisions each book has in all."""
+    seen, out, totals = set(), {}, {}
+    for book, chapter in bs.chapters():
+        records, _ = bs.load_chapter(book, chapter)
+        for r in records:
+            if r["id"] in seen:
+                continue
+            seen.add(r["id"])
+            for d in r["decisions"]:
+                if d["layer"] != "meaning" and d.get("language") != "en":
+                    continue
+                totals[book] = totals.get(book, 0) + 1
+                if d.get("uncertain"):
+                    out.setdefault(book, []).append((r["refs"][0], d))
+    return out, totals
+
+
+def uncertain_path(book=None):
+    return UNCERTAIN_PATH + (f"{book.lower()}/" if book else "")
+
+
+def _shade(pct):
+    return sum(pct >= edge for edge in UNCERTAIN_SHADES)
+
+
+def uncertain_pages(bs):
+    """{path: html}: the index and a page for each book with uncertain decisions."""
+    esc = html.escape
+    found, totals = uncertain_decisions(bs)
+    category = bs.catalog("en")["reader.ui"]["category"]
+    n_all = sum(len(v) for v in found.values())
+    d_all = sum(totals.values())
+    by_kind = {}
+    for rows in found.values():
+        for _, d in rows:
+            by_kind[d["category"]] = by_kind.get(d["category"], 0) + 1
+    squares = []
+    for book in bs.refs.BOOK_CODES:
+        if book not in totals:
+            continue
+        n = len(found.get(book, ()))
+        pct = 100 * n / totals[book]
+        name = esc(bs.chapter_book(book, "en"))
+        inner = f'<span class="unc-code">{esc(book)}</span><span class="unc-pct">{pct:.1f}%</span>'
+        title = f"{name}: {n} of {totals[book]} decisions ({pct:.1f}%)"
+        squares.append(f'<a class="unc-sq unc-{_shade(pct)}" href="{uncertain_path(book)}" title="{title}" '
+                       f'aria-label="{title}">{inner}</a>' if n else
+                       f'<span class="unc-sq unc-0" title="{title}">{inner}</span>')
+    kinds = "".join(f'<tr><th scope="row">{esc(category.get(k, k.replace("_", " ")))}</th><td>{v:,}</td></tr>'
+                    for k, v in sorted(by_kind.items(), key=lambda kv: -kv[1]))
+    legend = "".join(f'<i class="unc-sq unc-{i}"></i>' for i in range(len(UNCERTAIN_SHADES) + 1))
+    body = f"""
+<header class="page-head">
+<p class="eyebrow">Translation</p>
+<h1>Where we weren't sure</h1>
+<p class="dek">Every translation decision we marked uncertain: {n_all:,} of {d_all:,} meaning and English wording decisions ({100 * n_all / max(d_all, 1):.1f}%). Each square is a book. A darker square has a larger share of uncertain decisions.</p>
+</header>
+<div class="unc-map">{"".join(squares)}</div>
+<p class="unc-legend fine">Fewer {legend} More</p>
+<div class="prose">
+<p>A decision is marked uncertain when the Hebrew or Greek can fairly be read more than one way, a manuscript reading is in doubt, or a rare word's meaning is not known for sure. Poetry, with its rare words and compressed lines, has the most. Each uncertain decision names the alternatives, and many have a footnote in the reader.</p>
+</div>
+<h2>By kind</h2>
+<table class="status-table unc-kinds"><thead><tr><th scope="col">Kind of decision</th><th scope="col">Uncertain</th></tr></thead><tbody>{kinds}</tbody></table>
+"""
+    pages = {UNCERTAIN_PATH: bs.page("en", "Where we weren't sure", body, path=UNCERTAIN_PATH, current="/read/",
+                                     translated=("en",),
+                                     description=f"All {n_all:,} translation decisions marked uncertain in the "
+                                                 "Open Word Bible, mapped by book and listed with the alternatives.")}
+    for book, rows in found.items():
+        name = bs.chapter_book(book, "en")
+        items = []
+        for vid, d in rows:
+            b, c, v = vid.split(".")
+            layer = "Meaning" if d["layer"] == "meaning" else "English wording"
+            alts = d.get("alternatives") or []
+            also = f'<p class="unc-alt">Also weighed: {esc("; ".join(bs.plain(a) for a in alts))}</p>' if alts else ""
+            items.append(f'<li class="unc-item"><p class="unc-meta"><a href="{bs.chapter_url(b, int(c))}#v{v}">'
+                         f'{esc(name)} {c}:{v}</a> · {layer} · {esc(category.get(d["category"], d["category"]))}</p>'
+                         f'<p class="unc-choice">{esc(bs.plain(d["choice"]))}</p>{also}</li>')
+        path = uncertain_path(book)
+        body = f"""
+<header class="page-head">
+<p class="eyebrow"><a href="{UNCERTAIN_PATH}">Where we weren't sure</a></p>
+<h1>{esc(name)}: uncertain decisions</h1>
+<p class="dek">{len(rows):,} of {totals[book]:,} meaning and English wording decisions in {esc(name)} are marked uncertain. Each links to its verse, where the reasoning panel gives the full reason.</p>
+</header>
+<ol class="unc-list">{"".join(items)}</ol>
+"""
+        pages[path] = bs.page("en", f"{name}: where we weren't sure", body, path=path, current="/read/",
+                              translated=("en",),
+                              description=f"The {len(rows):,} uncertain translation decisions in {name}, "
+                                          "with the alternatives weighed.")
+    return pages
+
+
+# --- Readability by level (/readability/) -----------------------------------
+#
+# The Flesch-Kincaid grade of each book's English at each level
+# (owb/readability.py): a check that Readable stays plain and Literal is the
+# hardest, and a guide for readers choosing a level.
+
+READABILITY_PATH = "/readability/"
+
+
+def readability_by_book(bs):
+    """{book: {level: (sentences, words, syllables)}} of the English text."""
+    seen, out = set(), {}
+    for book, chapter in bs.chapters():
+        records, _ = bs.load_chapter(book, chapter)
+        for r in records:
+            if r["id"] in seen or "en" not in r["renderings"]:
+                continue
+            seen.add(r["id"])
+            for level, text in r["renderings"]["en"].items():
+                plain = bs.markup.flat(bs.markup.render(text)).replace("\\v ", " ")
+                c = readability.counts(plain)
+                acc = out.setdefault(book, {}).setdefault(level, [0, 0, 0])
+                for i in range(3):
+                    acc[i] += c[i]
+    return out
+
+
+def readability_page(bs):
+    esc = html.escape
+    data = readability_by_book(bs)
+    levels = bs.catalog("en")["levels"]
+    whole = {lv: [sum(data[b][lv][i] for b in data if lv in data[b]) for i in range(3)] for lv in "LBR"}
+    rows = []
+    for book in bs.refs.BOOK_CODES:
+        if book not in data:
+            continue
+        cells = "".join(f"<td>{readability.grade(*data[book][lv]):.1f}</td>" if lv in data[book] else "<td></td>"
+                        for lv in "LBR")
+        rows.append(f'<tr><th scope="row"><a href="{bs.chapter_url(book, 1)}">{esc(bs.chapter_book(book, "en"))}</a></th>{cells}</tr>')
+    summary = "".join(f'<li><b>{esc(levels[lv])}</b>: grade {readability.grade(*whole[lv]):.1f}</li>' for lv in "LBR")
+    head = "".join(f'<th scope="col">{esc(levels[lv])}</th>' for lv in "LBR")
+    body = f"""
+<header class="page-head">
+<p class="eyebrow">Translation</p>
+<h1>How hard is each level to read?</h1>
+<p class="dek">The reading grade of our English at each level, for the whole Bible and book by book: roughly the US school grade a reader needs to follow it easily.</p>
+</header>
+<ul class="read-levels">{summary}</ul>
+<div class="prose"><p>Grades are Flesch-Kincaid, worked out from sentence length and syllables per word. They say nothing about how well a sentence follows the original, only how easy its English is. Letters and poetry score higher than stories because their sentences are longer. The build checks that the Readable level stays the plainest.</p></div>
+<div class="table-scroll"><table class="status-table"><thead><tr><th scope="col">Book</th>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>
+"""
+    return bs.page("en", "How hard is each level to read?", body, path=READABILITY_PATH, current="/read/",
+                   translated=("en",), description="The reading grade of the Open Word Bible's Literal, Balanced "
+                                                   "and Readable English, for the whole Bible and each book.")
+
+
+# --- The people behind the text (/people/) ----------------------------------
+#
+# Reviewers who agreed to be named, with what they approved, and readers who
+# asked to be thanked for checking sentences (GET /api/people; backend/public/).
+# Drawn in the browser, since reviews land after the site is built.
+
+PEOPLE_PATH = "/people/"
+
+
+def people_page(bs):
+    data = {"api": f"{bs.API_URL}/api/people", "books": {c: bs.chapter_book(c, "en") for c in bs.refs.BOOK_CODES},
+            "layers": {"grc": "Greek", "hbo": "Hebrew", **{code: bs.catalog("en")["language_names"].get(code, code)
+                                                             for code in bs.LANGUAGES}}}
+    body = f"""
+<header class="page-head">
+<p class="eyebrow">About</p>
+<h1>The people behind the text</h1>
+<p class="dek">Every sentence is drafted with AI and stays marked as a draft until a named person reviews it. These are the reviewers who have agreed to be listed, and the readers who check sentences for us.</p>
+</header>
+<section class="people" id="people" aria-busy="true">
+<h2>Reviewers</h2>
+<div id="people-reviewers"><p class="hint">Loading…</p></div>
+<h2>Readers who check sentences</h2>
+<p>Anyone with an account can tap <b>Check this sentence</b> in the reader and say whether it reads clearly. Readers who tick <a href="{bs.url("en", "/account/")}#credit">Thank me by name</a> on their account page are listed here.</p>
+<div id="people-checkers"></div>
+</section>
+<noscript><p class="notice">This list needs JavaScript.</p></noscript>
+<script type="application/json" id="people-data">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>
+<script src="{bs.asset("more.js")}" defer></script>
+"""
+    return bs.page("en", "The people behind the text", body, path=PEOPLE_PATH, current="/about/",
+                   translated=("en",), description="The reviewers who approve the Open Word Bible's sentences, "
+                                                   "and the readers who check them.")
+
+
 def english_pages(bs):
     """{path: html}: the English-only pages this module adds."""
-    return {GRAMMAR_PATH: grammar_page(bs), FIND_PATH: find_page(bs)}
+    return {GRAMMAR_PATH: grammar_page(bs), FIND_PATH: find_page(bs), **uncertain_pages(bs),
+            READABILITY_PATH: readability_page(bs), PEOPLE_PATH: people_page(bs)}
 
 
 def site_files(bs):
