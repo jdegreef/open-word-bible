@@ -529,6 +529,11 @@ def take_back(user, s, layer, event_id):
                                         "older. Add a new one instead.", "code": "too_late"})
     if (latest.language or s.source_edition.language) != layer:
         raise ValidationError({"event": "That step is in another review layer.", "code": "not_in_layer"})
+    # A flag someone has answered or acted on is a conversation now (a
+    # reply, a fix filed from it, a decline): taking it back would delete it.
+    if latest.action == A.FLAGGED and (latest.closed_at or latest.replies.exists()):
+        raise ValidationError({"event": "Someone has replied to this flag or acted on it, so it can't be taken "
+                                        "back. Add a comment, or reply on the flag.", "code": "answered"})
     label = latest.get_action_display()
     latest.delete()
     return label

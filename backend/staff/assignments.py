@@ -103,6 +103,22 @@ def range_label(a):
     return f"{name} {lo}" if lo == hi else f"{name} {lo}–{hi}"
 
 
+def chapters_text(chapters):
+    """[1, 2, 3, 5] as "1–3, 5"."""
+    runs, start, prev = [], None, None
+    for c in chapters:
+        if start is None:
+            start = prev = c
+        elif c == prev + 1:
+            prev = c
+        else:
+            runs.append(f"{start}" if start == prev else f"{start}–{prev}")
+            start = prev = c
+    if start is not None:
+        runs.append(f"{start}" if start == prev else f"{start}–{prev}")
+    return ", ".join(runs)
+
+
 def _person(user):
     return people.person(user)
 
@@ -138,10 +154,24 @@ def attention(user):
 
 
 def reviews(user, layer):
-    """Whether user holds a role that reviews layer (a super admin too
-    needs one: review.reviewing)."""
+    """Whether user, an active account, holds a role that reviews layer (a
+    super admin too needs one: review.reviewing)."""
     kind = K.SCHOLAR_REVIEWER if layer in languages.ORIGINAL else K.LANGUAGE_REVIEWER
-    return user.roles.filter(kind=kind, language=layer).exists()
+    return user.is_active and user.roles.filter(kind=kind, language=layer).exists()
+
+
+def close_for(user, layers=None, by=None):
+    """Close user's open assignments (in layers, or all): their role or their
+    account has gone, so nobody will finish them. Returns how many."""
+    rows = ReviewAssignment.objects.filter(assignee=user, closed_at__isnull=True)
+    if layers is not None:
+        rows = rows.filter(layer__in=layers)
+    closed = list(rows)
+    rows.update(closed_at=timezone.now())
+    for a in closed:
+        record(by, "review.assignment", user.username, layer=a.layer, range=range_label(a), changed=["closed_at"],
+               closed=True, why="no longer reviews it")
+    return len(closed)
 
 
 def reviewers():
@@ -156,7 +186,7 @@ def reviewers():
     return out
 
 
-@admin_view("overview", methods=("GET", "POST"))
+@admin_view("overview", methods=("GET", "POST"), once=True)
 def assignments(request):
     if request.method == "POST":
         if not may_assign(request):

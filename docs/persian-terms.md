@@ -361,6 +361,67 @@ priest), باراباس, قیصر, آگوستوس, پولس, سولس, برنا�
 Each book's drafting pull request adds the names and terms it settled, in a
 section for the book, here.
 
+### Exodus
+
+- **Names**: موسی, هارون, مریم, فرعون, نیل, جوشن, رعمسیس, فیتوم, مدیان,
+  یترو / رعوئیل, صفوره, جرشوم, الیعزر, حوریب, سینا, ماره, ایلیم, بیابان سین,
+  رفیدیم, مسا و مریبه, عمالیق, یوشع, حور, ناداب, ابیهو, العازار, ایتامار,
+  بصلئیل بن اوری بن حور, اهولیاب بن اخیسامک.
+- **God's speech**: فرمود at L and B, گفت at R; Adonai YHWH as «خداوند
+  خدا» in decisions; no deity_pronoun spans. Aaron says شما to Moses at B
+  and R.
+- **Law (21-23)**: mishpatim احکام (L) / قوانین (B, R); Hebrew slave غلام
+  عبرانی (L, B) / برده (R); mot yumat «البته کشته شود» (L) / «باید کشته
+  شود» (B, R); ger غریب; mohar مهر (L) / بهای عروس (B, R). Speech from
+  20:22 runs open to 23:33, and 25:2 to 30:10, with “” inside «».
+- **Sanctuary**: mishkan مسکن (L, B) / خیمهٔ مقدس (R); خیمهٔ ملاقات;
+  صندوق (R صندوق عهد); شهادت (L, B) / لوح‌های عهد (R); کرسی رحمت (R adds
+  سرپوش صندوق); کروبی / کروبیان; parokhet پرده (L) / پردهٔ درونی (B, R);
+  قدس, قدس‌الاقداس (L) / بسیار مقدس (B, R); چراغدان; kaftor سیب (L) /
+  غنچه (B, R); نان تقدمه (L) / نان حضور (B, R); bronze برنج (L) / مفرغ
+  (B, R); tachash پوست خز (L) / چرم مرغوب (B, R); frames تخته (L) /
+  چارچوب (B, R); bars پشت‌بند; clasps تکمه (L) / گیره (B, R); molding
+  تاج (L) / حاشیه (B, R); poles عصا (L) / چوب‌دست (B) / میله (R); laver
+  حوض (L, B) / لگن بزرگ مفرغی (R).
+- **Priestly garments**: ایفود, سینه‌بند داوری, ردا, عمامه, اوریم و تمیم,
+  تنکه «قدوسیت برای خداوند» (L) / «مقدس برای خداوند» (B, R). Stones (28,
+  39): عقیق سرخ, یاقوت زرد, بریل / فیروزه, یاقوت کبود, زمرد / لعل, عقیق,
+  جمشت / زبرجد, جزع, یشم; shoham (onyx) is جزع throughout.
+- **Offerings**: terumah هدیهٔ افراشتنی (L) / هدیه (B) / هدیهٔ مخصوص (R);
+  tenufah هدیهٔ جنبانیدنی; milluim تخصیص (L) / انتصاب (B, R), "fill the
+  hand" literal at L; قربانی گناه, قربانی سوختنی, قربانی سلامتی, هدیهٔ
+  آردی, ریختنی (L) / نوشیدنی (B, R), هدیهٔ آتشین, بوی خوشایند, کفاره.
+  Sabbath is شبات. Feasts: عید فطیر / عید نان فطیر; عید حصاد / عید جمع
+  (L), عید درو / عید برداشت (B, R); عید هفته‌ها.
+- **Units** (spans at B and R, numbers in words at L): cubit about 45 cm
+  (ذراع); handbreadth یک کف دست, about 7.5 cm (L چهار انگشت); span یک وجب,
+  about 22 cm; shekel شکل, about 11.5 g; beka بقع, half a shekel; talent
+  قنطار, 3,000 shekels, about 34 kg; hin about 4 litres; a tenth of an
+  ephah about 2 litres.
+- **34:6** at L: «خدای رحیم و پرفیض، دیرخشم و سرشار از محبت وفادارانه و
+  وفا», Jonah 4:2's words in the order of Exodus. nacham (32:12, 14)
+  پشیمان شد (L) / منصرف شد (B) / تصمیمش را تغییر داد (R).
+- **Matched to the Persian NT**: 3:6 (Mark 12:26), 20:12 (Ephesians 6:2),
+  21:17 (Matthew 15:4), 21:24 (Matthew 5:38), 22:27 (Acts 23:5), 24:8
+  (Hebrews 9:20), 25:40 (Hebrews 8:5), 32:6 (1 Corinthians 10:7), 33:19
+  (Romans 9:15), 34:33 نقاب (2 Corinthians 3:13).
+- **Chapters 35-40** carry out 25-31 in the same words in the past tense;
+  L keeps the Hebrew singular ساخت for Bezalel, B and R often the plural.
+
+For reviewers:
+
+- "Sons of Israel" is بنی‌اسرائیل (L, B) / اسرائیلیان (R) with no gender
+  span, since the Persian names the whole people; the Persian NT puts a
+  gender span on the same phrase. Should one policy be chosen for both?
+- nacham (32:14): is «پشیمان شد» at L acceptable to readers when God is the
+  subject, or should L also use «منصرف شد»?
+- The stone names in 28:17-20 and 39:10-13 follow the English list, and
+  differ in places from Revelation 21:19-20; should both use one set?
+- 21:22-23: the injury that brings "life for life" is read as harm to the
+  mother or the child; does the Persian leave both readings open?
+- 38:8 «زنانی که ... خدمت می‌کردند»: the right weight for the women's
+  service at the tent?
+
 ### Jonah
 
 - **Names**: یونس, اَمِتّای (vowels marked at first use), نینوا, ترشیش, یافا.
@@ -444,6 +505,53 @@ For reviewers:
   say شما to each other at B and R; the townswomen and the elders say تو in
   their blessings.
 
+### Numbers
+
+- **Names**: as in the Persian Old Version: بلعام بن بعور, بالاق بن صفور,
+  قورح, داتان, ابیرام, فینحاس, صلفحاد and his daughters محله, نوعه, حجله,
+  ملکه, ترصه; حوباب; the Midianite kings اوی, راقم, صور, حور, رابع (31:8).
+  Leaders' and clan lists use بن at L and پسر at B and R; clans in 26 are
+  قبیلهٔ حنوکیان and the like. The stages of 33 follow Exodus for the
+  shared places (رعمسیس, سکوت, ایتام, فی‌هحیروت, ماره, ایلیم, رفیدیم).
+- **Census and camp (1-4, 10, 26)**: lift up the head شمارهٔ ... را بگیرید
+  (L); tsava لشکر (L) / دسته (B); alafim هزاره‌ها (L) / طایفه‌ها (B, R);
+  mishmeret ودیعت / شعائر (L) / پاسداری (B, R); toledot پیدایش (L).
+- **Gendered tribe names**: "sons of Israel" is بنی‌اسرائیل (L, B) /
+  اسرائیلیان (R) with no span, as in Exodus and Leviticus. "Sons of
+  Reuben" and the other tribes are بنی‌روبین or پسران روبین (L) and
+  روبینیان / قبیلهٔ روبین (B, R), each with a decision.
+- **Worship**: the Leviticus offering words; terumah هدیهٔ افراشتنی (L) /
+  هدیه (B) / هدیهٔ مخصوص (R); Passover فصح (L) / عید پسح (B, R); Sabbath
+  سبت (L) / شبات (B, R), fixed in 15:32 to match Leviticus; miqra qodesh
+  محفل مقدس (L) / اجتماع مقدس (B) / گردهمایی مقدس برای عبادت (R); atseret
+  جشن مقدس (L) / جشن باشکوه (B). Units as in Leviticus (a tenth of an
+  ephah about 2 litres; a quarter, third and half hin about 1, 1.3 and 2
+  litres); 1,000 and 2,000 cubits about 450 and 900 metres (35:4-5).
+- **Law and holiness**: Nazirite نذیره; tsara'at مبروص (L) / بیماری پوستی
+  سخت (B, R); the water of 19 آب تطهیر; go'el ولی (L) / خویشاوند نزدیک (B,
+  R) in 5:8; the avenger of blood (35) ولی خون (L) / انتقام‌گیرندهٔ خون (B) /
+  خویشاوندی که انتقام خون را می‌گیرد (R); cities of refuge شهرهای ملجأ (L,
+  B) / شهرهای امن (R). Murmur همهمه کردند (L), as 1 Corinthians 10:10
+  recalls it; with a high hand به دست بلند (L).
+- **Seas**: yam suf دریای نی (L) / دریای سرخ (B, R); Salt Sea دریای نمک
+  (L) / دریای مرده (B, R); Great Sea دریای بزرگ (L, B) / دریای مدیترانه
+  (R).
+- **Address**: messengers to Balaam, and Balak's written words, use شما at
+  B and R; Balak face to face uses تو. Balaam's donkey says شما at B and R
+  (as a servant to a master) and تو at L. The Reubenites and Gadites say
+  شما to Moses at B and R (32), calling themselves بندگانت (L) /
+  خادمانتان (B, R).
+- **Balaam's oracles (23-24)**: set as poetry with \q as in the English;
+  be-acharit ha-yamim در ایام آخر (L) / در روزهای آینده (B) / در آینده (R).
+
+For reviewers:
+
+- "Sons of Israel" again has no gender span (see Exodus and Leviticus).
+  Numbers has the phrase in almost every chapter, so a decision here
+  settles hundreds of verses.
+- The oracles of Balaam are drafted fresh at every level, not from the
+  Old Version; a reader of poetry should check that the lines sound right.
+
 ### Mark
 
 People: یایروس, بارتیمائوس پسر تیمائوس, یوشا (Joses), هیرودیا, ابیاتار,
@@ -482,6 +590,61 @@ The units setting: {{units:مزد هشت ماه|دویست دینار}} (6:37), 
 the wage of a year (14:5), a denarius as a day's wage (12:15), and دو لپتا
 که یک کودرانت می‌شود (12:42). جهنم stays at every level (9:43-47), and
 برده at every level in 10:43-44.
+
+### Deuteronomy
+
+- **Address**: L and B follow the Hebrew's change between singular تو and
+  plural شما (for example 28:62-63, 29:11-12 and 30:18-19). R mostly uses
+  شما for the whole people, but keeps تو where the singular carries the
+  passage: 8, 10:20-22, 13:7-12, 26:2-15, 28 and 30. Each switch has a
+  decision.
+- **Speeches and quotation marks**: Moses' long speech opens « at 5:1 and
+  closes at 26:19; 27:12 opens a command that runs through chapter 28 and
+  closes at 28:68; 29:1 opens a speech that closes at 30:20. The Song of
+  Moses (32:1-43) and the blessing (33:2-29) are set as poetry with \q, as
+  in the English. God's speech inside the song uses “ ” and a third level
+  goes back to « » (32:26-27).
+- **Law words**: torah شریعت (L, B) / تعلیم (R); the law "book" is کتاب
+  (L, B) / طومار (R) in 31; cherem بالکل هلاک (L) / برای نابودی وقف (B) /
+  به‌کلی نابود، چون وقف خداوند (R); am segullah قوم خاص; tithe عشر (L) /
+  ده‌یک (B) / یک دهم محصولات (R); tsara'at برص (L) / بیماری پوستی سخت (B,
+  R); the year of release سال انفکاک (L) / سال بخشودگی (B) / سالی که
+  بدهی‌ها بخشیده می‌شود (R).
+- **Festivals**: Passover فصح (L) / عید پسح (B, R); Unleavened Bread عید
+  فطیر (L) / عید نان فطیر (B, R); Weeks عید هفته‌ها; Booths عید خیمه‌ها.
+- **People**: the Levitical priests لاویان کهنه (L) / کاهنان لاوی (B) /
+  کاهنان از سبط لاوی (R); "brother" meaning a fellow Israelite برادر (L) /
+  هم‌قوم اسرائیلی (B, R); ger غریب and nokhri بیگانه at every level; the
+  avenger of blood ولی خون (L) / انتقام‌گیرندهٔ خون (B) / خویشاوندی که
+  انتقام خون را می‌گیرد (R); cities of refuge شهر ملجأ. "Sons of Israel"
+  is بنی‌اسرائیل (L, B) / اسرائیلیان (R) with no span, as in Exodus to
+  Numbers; Jeshurun یشورون (L, B) / اسرائیل (R).
+- **Names and places**: بلعام پسر بعور; Amalek عمالیق (R عمالیقیان);
+  Belial بلیعال; Gerizim جرزیم, Ebal عیبال, Moreh موره, Pisgah فسجه,
+  Beth-peor بیت‌فغور, Zoar صوغر, Aram-naharaim ارام نهرین (R بین‌النهرین);
+  the nations حتیان، جرجاشیان، اموریان، کنعانیان، فرزیان، حویان، یبوسیان.
+  Urim and Thummim are تمیم و اوریم in 33:8, in the Hebrew order. Hoshea
+  هوشع stays at L in 32:44.
+- **God**: the Rock صخره (32); the Most High حضرت متعال (L) / خدای متعال
+  (B, R); Sheol شئول (L) / عالم مردگان (B, R) in 32:22. Moses' title is
+  بندهٔ خداوند (L) / خادم خداوند (B, R) in 34:5.
+- **Animals**: deer گوزن, gazelle غزال, roe deer شوکا; the birds of 14
+  follow Leviticus 11.
+- **Units**: shekel مثقال (L) with metric units spans at B and R.
+- **NT matches**: 18:15-19 as in Acts 3:22 and 7:37; 19:15 and 17:6 as in
+  Matthew 18:16; 19:21 as in Matthew 5:38; 21:23 as in Galatians 3:13; 24:1 as in Matthew and Mark
+  (طلاق‌نامه); 25:4 as in 1 Corinthians 9:9; 27:26 as in Galatians 3:10;
+  30:12-14 as in Romans 10:6-8; 31:6, 8 as in Hebrews 13:5; 32:17 as in 1
+  Corinthians 10:20; 32:21 as in Romans 10:19; 32:35-36 as in Romans 12:19
+  and Hebrews 10:30; 32:43 as in Romans 15:10.
+
+For reviewers:
+
+- "Sons of Israel" again has no gender span (see Exodus to Numbers).
+- Is R's mix of شما and تو clear enough for readers, or should R use one
+  form throughout?
+- The Song of Moses and the blessing of Moses are drafted fresh at every
+  level, not from the Old Version; a reader of poetry should check them.
 
 ### John
 
@@ -556,6 +719,70 @@ For reviewers:
   sounds like human uprightness when said of God.
 - مدافع for the Advocate. The Old Version's تسلی‌دهنده is well known; a
   reviewer may prefer it or یاور.
+
+### Joshua
+
+- **Address**: God and Joshua use تو to one person and شما to the people.
+  Subordinates who speak to Joshua (the eastern tribes in 1:16-18, the
+  scouts in 2 and 7:3, the Gibeonites in 9-10, the house of Joseph in
+  17:14-16), and Joshua speaking to the commander in 5:14, say تو at L and the polite شما at B and R, each with a
+  decision. Caleb speaks to Joshua as an old companion, with تو at every
+  level (14:6-12). Where the Hebrew has Israel or the house of Joseph
+  speak as one ("me", 9:7, 17:14), L keeps the singular and B and R use
+  ما.
+- **Moses and Joshua**: "the slave of the LORD" is بندهٔ خداوند (L) /
+  خادم خداوند (B, R), as in Deuteronomy 34:5.
+- **Holy war words**: cherem as a verb is بالکل هلاک کرد (L) / برای
+  نابودی وقف کرد (B) / به‌کلی نابود کرد، چون وقف خداوند بود (R, with
+  the divine_name span); the devoted things are حرام (L) / چیزهای
+  وقف‌شده (B, R). Forced labor is بندگان خراج‌گزار or غلام (L) / بیگاری
+  or برده (B, R). Hamstringing horses is پی کردن (L, B).
+- **Worship words**: the ark تابوت عهد (L) / صندوق عهد (B, R); the
+  ram's-horn trumpet کرنای یوبیل (L) / شاخ قوچ (B) / شیپور ساخته از شاخ
+  قوچ (R); the tent of meeting خیمهٔ اجتماع (L) / خیمهٔ ملاقات (B, R);
+  Passover فصح (L) / عید پسح (B, R); the offerings by fire هدایای آتشین
+  (L) / هدایای خوراکی (B, R); torah شریعت (L, B) / تعلیم (R), and "the
+  book of the law of Moses" کتاب تورات موسی (L, B) / کتاب تعلیم موسی
+  (R). The altar of 22:34 is عید at L (the Hebrew name) and شاهد at B and
+  R.
+- **People**: the Levitical priests لاویان کهنه (L) / کاهنان لاوی (B) /
+  کاهنان از سبط لاوی (R); the avenger of blood and the cities of refuge
+  as in Numbers 35 and Deuteronomy 19 (R شهرهای امن). Tribe names with
+  "sons of" are بنی‌X at L (بنی‌رؤبین، بنی‌یهودا، بنی‌یوسف) and نسل X,
+  X‌یان or سبط X at B and R; none has a span, since بنی carries no gender.
+  Clan lists use قبایل (L) / طایفه به طایفه (B) / خاندان به خاندان or
+  طایفه به طایفه (R). "Thousands of Israel" is هزاره‌ها (L) / طایفه‌ها (B,
+  R).
+- **Land words**: the Shephelah شفله (L) / دامنه‌های غربی (B, R); the
+  Negev جنوب (L) / نگب (B) / بیابان جنوبی (R); the Arabah عربه (L, B) /
+  درهٔ اردن (R); Chinneroth کنروت (L, B) / دریاچهٔ جلیل (R); the Salt
+  Sea دریای نمک (L) / دریای مرده (B, R); the Great Sea دریای بزرگ (L, B)
+  / دریای مدیترانه (R); yam suf دریای نی (L) / دریای سرخ (B, R); the
+  River نهر (L) / رود (B) / رود فرات (R); the plateau همواری (L) / فلات
+  (B) / دشت بلند (R); pasturelands حوالی (L) / چراگاه‌ها (B, R); the
+  "daughters" of a city قصبه‌ها (L) / شهرها (B, R). "Right" and "left"
+  for south and north stay at L only (17:7, 19:27).
+- **Names and places**: راحاب; عخان بن کرمی; عای, بیت‌آون, بیت‌ئیل,
+  جلجال, جبعون, کفیره, بئیروت, قریه‌یعاریم; ادونی‌صدق, مقیده, عزیقه,
+  بیت‌حورون, ایلون (Aijalon), الون (Elon, 19:43); کتاب یاشر; یابین
+  پادشاه حاصور, آب‌های مروم, مسرفوت‌مایم; عناقیان; لبو حمات (B, R) /
+  مدخل حمات (L); کالیب بن یفنهٔ قنزی, عتنیئیل, عکسه; صلفحاد and his
+  daughters as in Numbers; شیلوه; تمنه‌سارح; فینحاس; Shinar شنعار (L) /
+  بابل (B, R); Gibeah of Phinehas تل فینحاس (L) / جبعه (B, R); the unit
+  qesitah قسیطه (L) / سکهٔ نقره (B, R). The long town lists in 15, 18,
+  19 and 21 use the same names at every level: "and" between names at L,
+  commas at B and R.
+- **NT matches**: 1:5 «تو را رها نخواهم کرد و ترک نخواهم نمود» as in
+  Hebrews 13:5; Rahab is راحاب as in Hebrews 11:31 and James 2:25.
+
+For reviewers:
+
+- "Sons of Israel" again has no gender span (see Exodus to Deuteronomy).
+- R adds "as given over to the LORD" to every cherem verb, as the English
+  R does, so R has more divine_name spans than L and B in 6, 8, 10 and 11.
+- The town lists were drafted from the Old Version's spellings where we
+  know them; a reader should check rare names (for example 15:21-62 and
+  19:2-46) against a modern Persian atlas.
 
 ### Luke
 
@@ -635,6 +862,68 @@ For reviewers:
 - The bath and cor converted to liters (16:6-7). Is metric volume natural
   for oil and wheat, or should Readable say "کیسه"?
 - ولی‌نعمت for *euergetai* (22:25); نیکوکاران is the literal alternative.
+
+### Judges
+
+- **Address**: God, the angel and the judges use تو to one person and شما
+  to the people. Prayer to God uses تو. Subordinates speaking up say تو at
+  L and the polite شما at B and R, each with a decision: servants to
+  masters, Barak to Deborah, Jael to Sisera and Barak, Manoah to the angel,
+  children to parents, Zebul to Abimelech, and Israel asking Gideon to rule
+  (8:22). Enemies, peers and mockers say تو at every level.
+- **Titles**: the shophetim are داوران, and judging is داوری, at every
+  level, as in the Old Version; R explains that they were leaders. Deborah
+  is نبیه at L (the Hebrew feminine form) and نبی at B and R. Lord GOD is
+  خداوند {{divine_name:خدا|یهوه}}; the angel of the LORD is فرشتهٔ
+  {{divine_name:خداوند|یهوه}} and the Spirit of the LORD روح
+  {{divine_name:خداوند|یهوه}}. When the Spirit "clothes" Gideon (6:34), L
+  keeps ملبس ساخت and B and R say the Spirit took hold of him.
+- **Worship and law words**: ephod ایفود; teraphim ترافیم (L) / بت‌های
+  خانگی (B, R); the ark تابوت عهد (L) / صندوق عهد (B, R); Nazirite نذیره
+  and strong drink مسکر / مسکرات at every level (13, 16:17); "played the
+  harlot" after other gods is زنا کرده at L, "like prostitutes" at B and an
+  unfaithful wife at R; hesed between people is احسان (L) / وفاداری (B, R),
+  as in Joshua 2; herem is worded as in Joshua; forced labor خراج‌گزار (L) /
+  بیگاری (B, R). "Sons of worthlessness" is بنی‌بلیعال at L and worthless or
+  wicked men at B and R.
+- **People and tribes**: "sons of" a people with no English span is بنی‌ at
+  L (بنی‌اسرائیل، بنی‌عمون، بنی‌بنیامین، بنی‌دان، بنی‌مشرق) and
+  اسرائیلیان، عمونیان، بنیامینیان، دانیان at B, with مردان بنیامین and the
+  like at R. Where the English has a gender span, a setting_alternative
+  decision says the Persian word carries no gender instead of adding a span
+  (also خدا و انسان in 9:9 and 9:13, مردم in 9:49). Ehud is چپ‌دست at every
+  level (3:15, 20:16), giving the sense of "bound in the right hand". The
+  Levite's partner in 19 is کنیز at every level.
+- **Units**: shekel مثقال (L) / {{units:حدود ... کیلوگرم|... شکل}} at B
+  and R (8:26 1,700 shekels حدود ۱۹ کیلوگرم; 16:5 1,100 shekels حدود ۱۲ و
+  نیم کیلوگرم; 17:4 200 shekels حدود ۲ و نیم کیلوگرم; 17:10 ten shekels
+  حدود ۱۱۵ گرم); ephah {{units:حدود ۲۰ لیتر|یک ایفه}} (6:19).
+- **Land words**: as in Joshua: Negev جنوب (L) / نگب (B) / بیابان جنوبی
+  (R); Shephelah شفله (L) / دامنه‌های غربی (B, R); yam suf دریای نی (L) /
+  دریای سرخ (B, R); the Kishon نهر قیشون.
+- **Names and places**: عتنیئیل, عکسه; ایهود, عجلون پادشاه موآب; شمجر;
+  یابین, سیسرا, دبوره, باراق, یاعیل, حابر قینی; جدعون / یروبعل, یوآش,
+  زبح و صلمونع, غراب و ذئب; ابیملک, یوتام, کوه جرزیم, زبول, جعل, تاباص;
+  تولع, یائیر; یفتاح جلعادی; ابصان, الون (Elon, kept apart from Aijalon
+  ایلون), عبدون; مانوح, شمشون, تمنه, دلیله, داجون, غزه; میخا, یهوناتان;
+  لایش; جبعه, مصفه, یابیش جلعاد, شیلوه, بوکیم. Shibboleth is شبولت and
+  sibboleth سبولت (12:6). Foxes are شغال at every level, as in the Old
+  Version.
+- **Parallels and poetry**: 1:12-15 is worded as Joshua 15:16-19, 2:6-9 as
+  Joshua 24:28-31, and 21:25 as 17:6. The Song of Deborah (5) and Jotham's
+  fable (9:8-15) are set as poetry with `\q` where the English has it; the
+  trees' words are inner quotations in “ ”.
+
+For reviewers:
+
+- "Sons of Israel" again has no gender span (see Exodus to Joshua).
+- Jephthah's vow (11:31) is هر چه at L and هر کس یا هر چه at B and R,
+  following the English; check that this keeps the Hebrew's openness.
+- 19 calls the Levite's partner کنیز; a reviewer may prefer همسر صیغه‌ای or
+  another word for a secondary wife.
+- The Song of Deborah has many hard lines (5:2, 5:11, 5:13-15, 5:30); the
+  Persian follows the English sense at each level and should be read
+  against the Hebrew by a reviewer.
 
 ### Acts
 
@@ -1446,3 +1735,63 @@ For reviewers:
   کبود, عقیق سفید, زمرد, جزع, عقیق سرخ, زبرجد, یاقوت سبز, یاقوت زرد, عقیق
   سبز, یاقوت آسمانی, جمست). Several ancient stones are uncertain; would a
   reviewer prefer other names?
+
+### Genesis
+
+- **Names, chapters 1-11**: عدن, فیشون, حویله, جیحون, کوش, دجله, فرات,
+  آشور; قائن, هابیل, نود, خنوخ, لمک, عاده, ظله, یابال, یوبال, توبال‌قائن,
+  نعمه, شیث, انوش, متوشالح; نفیلیم; نوح, سام, حام, یافث, آرارات; the table
+  of nations (ch 10) as جومر, ماجوج, مادای, یاوان, ترشیش, کتیم, مصرایم (L
+  only), نمرود, شنعار, صیدون, سدوم, عموره, عابر, یقطان, اوفیر; بابل, تارح,
+  ناحور, هاران (the man) / حاران (the town), اور کلدانیان.
+- **Names, chapters 12-50**: ابرام / ابراهیم, سارای / سارا, لوط,
+  ملکیصدق, شالیم, هاجر, اسماعیل, اسحاق, ابیملک, جرار, بئرشبع, موریا,
+  ربکا, لابان, عیسو, ادوم, یعقوب, اسرائیل, لیه, راحیل, زلفه, بلهه, دینه,
+  بیت‌ئیل, لوز, ایل‌بیت‌ئیل, فدان‌ارام, جلعاد, مصفه, محنایم, یبوق,
+  فنی‌ئیل / فنوئیل, سوکوت, شکیم, حمور, حوی, مکفیله, عفرون, ممری, حبرون,
+  قریهٔ اربع, بنی‌حت (L) / حیتیان; دبوره, الون‌باکوت, افراته, بیت‌لحم,
+  بن‌اونی, بنیامین, مجدل‌عدر; the twelve sons روبین, شمعون, لاوی, یهودا,
+  دان, نفتالی, جاد, اشیر, یساکار, زبولون, یوسف, بنیامین; عیر, اونان,
+  شیله, تامار, حیره, عدولام, عینایم, تمنه, فارص, زارح; فوطیفار,
+  صفنات‌فعنیح, اسنات, فوطی‌فارع, اون, منسی, افرایم, جوشن, رعمسیس, اطاد,
+  آبل‌مصرایم, ماکیر. Esau's and Seir's lines (ch 36) and Jacob's family
+  (46:8-27) follow the older Persian spellings; Serah is ساره, apart from
+  Sarah سارا.
+- **Names of God**: خدای متعال (El Elyon), خدای قادر مطلق (El Shaddai),
+  خدای جاودان (El Olam), قادر یعقوب, شبان, صخرهٔ اسرائیل (49:24).
+- **Words**: گنبد (raqia), ژرفا (tehom), صورت and شباهت (image, likeness),
+  یاور ... همتا (ezer kenegdo), کروبیان, کشتی (the ark), طوفان (L, B) / سیل
+  (R), کمان (L, B) / رنگین‌کمان (R), قربانی سوختنی, پلکان (Jacob's
+  stairway), بت‌های خانگی (teraphim), مهرگیاه (mandrakes), مهر (L) /
+  شیربها (B, R) for the bride-price, حق نخست‌زادگی, عروس (daughter-in-law),
+  حق برادرشوهری (levirate duty, 38:8), امیر (L) / سر طایفه (B) / رهبر
+  طایفه (R) for alluf, ردای بلند تا مچ‌ها (L) / ردای آستین‌بلند (B) /
+  ردای ویژه با آستین‌های بلند (R) for Joseph's robe, چاه (L, R) /
+  آب‌انبار (B) for bor, جادوگران (chartummim), فال گرفتن (divination),
+  شئول (L) / گور (B, R) for Sheol, پیدایش (L) for toledot.
+- **Hinneni**: اینک حاضرم (L, B), بله، اینجا هستم (R); Joseph to his father
+  in 37:13 حاضرم / حاضرم، می‌روم.
+- **Hesed**: of God as the table above (محبت وفادارانه / پایدار / همیشگی);
+  between people نیکویی (L), وفاداری (B), مهربانی (R) (21:23, 40:14), and
+  محبت و وفاداری for hesed ve'emet (24:49, 47:29).
+- **God's speech**: فرمود at L and B, گفت at R; the angel of
+  {{divine_name:خداوند|یهوه}} uses گفت at every level.
+- **Address (B and R)**: شما to masters, kings, guests and officials:
+  Jacob to Esau, Joseph to Potiphar's wife and to Pharaoh's officials, the
+  brothers to Joseph and to his steward, the Egyptians to Joseph, the court
+  to Pharaoh. Court speech of Pharaoh in the third person at L and B
+  (41:10, 41:16, 41:25). Literal keeps the Hebrew singular.
+- **Quotations kept with the New Testament**: 15:6 (Romans 4:3), 21:10
+  (Galatians 4:30), 25:23 (Romans 9:12).
+- **Units at B and R**: شکل with metric weight (20:16, 23:15-16, 37:28,
+  45:22), پیمانه for seah (18:6), ذراع for the ark's cubits.
+
+For reviewers:
+
+- 6:6-7 God's regret (nacham): پشیمان شد (L), افسوس خورد (B), متأسف شد (R),
+  apart from the relenting forms used in Jonah. Is that the right split?
+- 37:3 Joseph's robe: is «ردای بلند تا مچ‌ها» clear at Literal, or would
+  readers expect the traditional «ردای رنگارنگ» with a footnote?
+- 49:10 «تا آن که از آن اوست بیاید» for Shiloh: keep this reading, or
+  transliterate «شیلوه» at Literal with a footnote?
+- 46:17 «ساره» for Serah: clear enough beside «سارا»?

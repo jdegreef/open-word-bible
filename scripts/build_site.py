@@ -10013,7 +10013,8 @@ def build(out):
         add("/sayings/", sayings_page(lang))
         if lang == "en":
             for path, text in more_pages.english_pages(sys.modules[__name__]).items():
-                add(path, text)
+                # The grammar search, like /search/, is a form, not a page to list.
+                add(path, text, index=path != more_pages.FIND_PATH)
         if lang == "en":
             add(TIMELINE_PATH, timeline_page())
             add(TOLD_TWICE, told_twice_index())
