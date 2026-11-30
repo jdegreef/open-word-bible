@@ -181,3 +181,44 @@ class StoriesTest(unittest.TestCase):
             if entry["from"] not in build_site.translated_verses():
                 continue
             self.assertTrue(more_pages.story_paragraphs(build_site, entry), entry["title"])
+
+
+class LectionaryTest(unittest.TestCase):
+    def test_easter_and_every_day_has_readings(self):
+        import datetime
+        self.assertEqual(more_pages.easter(2026), datetime.date(2026, 4, 5))
+        self.assertEqual(more_pages.easter(2027), datetime.date(2027, 3, 28))
+        self.assertEqual(more_pages.easter(2038), datetime.date(2038, 4, 25))
+        data = json.loads((ROOT / "data" / "lectionary.json").read_text(encoding="utf-8"))
+        self.assertEqual(data["status"], "ai_draft")
+        for start in range(2025, 2045):
+            letter, days = more_pages.church_year(start)
+            self.assertEqual(days[0][1], "advent1")
+            self.assertEqual(days[-1][1], "proper29", start)
+            self.assertEqual(len({d for d, _ in days}), len(days), start)
+            for day, key in days:
+                readings = data["feasts"].get(key) or data["years"][letter].get(key)
+                self.assertTrue(readings, (start, key))
+                self.assertTrue(key in ("christmas", "ash", "goodfriday", "ascension", "epiphany")
+                                or day.weekday() == 6, (start, key, day))
+
+    def test_references_are_books_we_know(self):
+        data = json.loads((ROOT / "data" / "lectionary.json").read_text(encoding="utf-8"))
+        days = list(data["feasts"].values()) + [d for y in data["years"].values() for d in y.values()]
+        for d in days:
+            for name in ("first", "psalm", "second", "gospel"):
+                if name in d:
+                    book = d[name].split(" ")[0]
+                    self.assertIn(book, build_site.refs.BOOK_CODES, d[name])
+                    starts, chapters = more_pages.reading_parts(d[name])
+                    self.assertTrue(starts and chapters, d[name])
+
+
+class EmbedTest(unittest.TestCase):
+    def test_every_book_has_a_name_and_slug(self):
+        books = more_pages.embed_books(build_site)
+        self.assertEqual([b[0] for b in books], list(build_site.refs.BOOK_CODES))
+        names = [n.lower() for b in books for n in [b[2], *b[3]]]
+        self.assertEqual(len(names), len(set(names)), "a name shared by two books")
+        self.assertIn("1 cor", names)
+        self.assertNotIn("/*BOOKS*/[]", more_pages.embed_js(build_site))

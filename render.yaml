@@ -207,6 +207,10 @@ services:
       - path: /embed.js
         name: Access-Control-Allow-Origin
         value: "*"
+      # The lectionary's calendar feed (/lectionary/), which calendars fetch by its address.
+      - path: /lectionary.ics
+        name: Content-Type
+        value: text/calendar; charset=utf-8
       # Other sites load it by this fixed name, so it is kept an hour.
       - path: /embed.js
         name: Cache-Control

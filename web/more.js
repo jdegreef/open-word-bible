@@ -603,6 +603,20 @@
       if (stage.requestFullscreen) stage.requestFullscreen().catch(function () { /* stays as an overlay */ });
     });
   })();
+  // ---- Lectionary (/lectionary/): the coming Sunday -----------------------------
+  (function () {
+    var days = document.querySelectorAll(".lx-day[data-date]"), next = document.getElementById("lx-next");
+    if (!days.length || !next) return;
+    var d = new Date(), today = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+    for (var i = 0; i < days.length; i++) {
+      if (days[i].getAttribute("data-date") >= today) {
+        days[i].classList.add("lx-next");
+        next.href = "#" + days[i].id;
+        next.hidden = false;
+        return;
+      }
+    }
+  })();
   // ---- Bible stories (/stories/N/): larger text, remembered ------------------
   (function () {
     var story = document.getElementById("story"), button = document.getElementById("story-size");

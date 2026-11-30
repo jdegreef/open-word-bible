@@ -10,9 +10,11 @@ Each page here is in English only, like the timeline and the word pages:
 its explanations are written for English readers first, and the build gives
 it hreflang for English alone.
 """
+import datetime
 import html
 import json
 import re
+import urllib.parse
 
 from owb import readability
 
@@ -1136,6 +1138,206 @@ def church_page(bs):
                                "public-domain translation: no fees and no reporting.")
 
 
+# --- Lectionary (/lectionary/) ------------------------------------------------------
+#
+# The Revised Common Lectionary's Sunday and feast readings
+# (data/lectionary.json) on their dates, for this church year and the next:
+# a page, a plan of one's own (web/plans.js #n=&d=) and a calendar feed.
+
+LECTIONARY_PATH = "/lectionary/"
+LECTIONARY_FEED = "lectionary.ics"
+SEASON_LABELS = {"advent": "Sunday of Advent", "lent": "Sunday in Lent", "easter": "Sunday of Easter",
+                 "epiphany": "Sunday after the Epiphany"}
+ORDINALS = ["", "First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth"]
+DAY_LABELS = {"christmas1": "First Sunday after Christmas Day", "baptism": "Baptism of the Lord",
+              "transfiguration": "Transfiguration Sunday", "palm": "Palm Sunday (Passion Sunday)",
+              "easter": "Easter Day", "pentecost": "Day of Pentecost", "trinity": "Trinity Sunday",
+              "proper29": "Christ the King (Reign of Christ)"}
+
+
+def easter(year):
+    """Western Easter Day (the anonymous Gregorian computus)."""
+    a, b, c = year % 19, year // 100, year % 100
+    d, e = divmod(b, 4)
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = divmod(c, 4)
+    l_ = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l_) // 451
+    month, day = divmod(h + l_ - 7 * m + 114, 31)
+    return datetime.date(year, month, day + 1)
+
+
+def _sunday_from(day):
+    return day + datetime.timedelta(days=(6 - day.weekday()) % 7)
+
+
+def church_year(start):
+    """(year letter, [(date, key)]) for the church year that begins at
+    Advent in the calendar year start."""
+    week = datetime.timedelta(days=7)
+    letter = "ABC"[(start - 2025) % 3]
+    advent = _sunday_from(datetime.date(start, 11, 27))
+    days = [(advent + week * i, f"advent{i + 1}") for i in range(4)]
+    days.append((datetime.date(start, 12, 25), "christmas"))
+    first = _sunday_from(datetime.date(start, 12, 26))
+    days.append((first, "christmas1"))
+    if first + week <= datetime.date(start + 1, 1, 5):
+        days.append((first + week, "christmas2"))
+    days.append((datetime.date(start + 1, 1, 6), "epiphany"))
+    pascha = easter(start + 1)
+    baptism = _sunday_from(datetime.date(start + 1, 1, 7))
+    days.append((baptism, "baptism"))
+    transfiguration = pascha - week * 7
+    n, day = 2, baptism + week
+    while day < transfiguration and n <= 8:
+        days.append((day, f"epiphany{n}"))
+        n, day = n + 1, day + week
+    days.append((transfiguration, "transfiguration"))
+    days.append((pascha - datetime.timedelta(days=46), "ash"))
+    days += [(pascha - week * (7 - i), f"lent{i}") for i in range(1, 6)]
+    days += [(pascha - week, "palm"), (pascha - datetime.timedelta(days=2), "goodfriday"), (pascha, "easter")]
+    days += [(pascha + week * (i - 1), f"easter{i}") for i in range(2, 8)]
+    days += [(pascha + datetime.timedelta(days=39), "ascension"), (pascha + week * 7, "pentecost"),
+             (pascha + week * 8, "trinity")]
+    day, end = pascha + week * 9, _sunday_from(datetime.date(start + 1, 11, 27))
+    while day < end:
+        may29 = datetime.date(day.year, 5, 29)
+        proper = 3 if day < may29 else 4 + (day - may29).days // 7
+        days.append((day, f"proper{proper}"))
+        day += week
+    return letter, sorted(days)
+
+
+def lectionary_label(key):
+    if key in DAY_LABELS:
+        return DAY_LABELS[key]
+    m = re.match(r"^(advent|lent|easter|epiphany)(\d)$", key)
+    if m:
+        return f"{ORDINALS[int(m[2])]} {SEASON_LABELS[m[1]]}"
+    m = re.match(r"^proper(\d+)$", key)
+    if m:
+        return f"Proper {m[1]} (Ordinary Time)"
+    return key
+
+
+def reading_parts(ref):
+    """"GEN 2:15-17; 3:1-7" as [(book, chapter, first verse), ...] and its
+    chapters [(book, chapter)]."""
+    book, rest = ref.split(" ", 1)
+    starts, chapters = [], []
+    for part in rest.split(";"):
+        part = part.strip()
+        m = re.match(r"^(\d+)(?::(\d+))?", part)
+        chapter = int(m[1])
+        starts.append((book, chapter, int(m[2] or 1)))
+        last = max([chapter] + [int(x) for x in re.findall(r"-(\d+):", part)])
+        chapters += [(book, c) for c in range(chapter, last + 1)]
+    return starts, list(dict.fromkeys(chapters))
+
+
+def reading_link(bs, ref):
+    esc = html.escape
+    book, rest = ref.split(" ", 1)
+    name = bs.chapter_book(book, "en")
+    (b, c, v), *_ = reading_parts(ref)[0]
+    href = bs.verse_link(b, c, v) or (bs.url("en", bs.chapter_url(b, c)) if (b, c) in set(bs.chapters()) else None)
+    label = f"{name} {rest}"
+    return f'<a href="{href}">{esc(label)}</a>' if href else esc(label)
+
+
+def lectionary_days(bs, today=None):
+    """[(letter, start, [(date, key, readings)])] for the church year we are
+    in and the next."""
+    data = json.loads((bs.ROOT / "data" / "lectionary.json").read_text(encoding="utf-8"))
+    today = today or datetime.date.today()
+    start = today.year if today >= _sunday_from(datetime.date(today.year, 11, 27)) else today.year - 1
+    out = []
+    for y in (start, start + 1):
+        letter, days = church_year(y)
+        year = data["years"][letter]
+        rows = []
+        for day, key in days:
+            readings = data["feasts"].get(key) or year.get(key)
+            if readings:
+                rows.append((day, key, readings))
+        out.append((letter, y, rows))
+    return out
+
+
+def lectionary_page(bs):
+    esc = html.escape
+    years = lectionary_days(bs)
+    sections = []
+    for letter, start, rows in years:
+        items, plan = [], []
+        for day, key, r in rows:
+            label = r.get("label") or lectionary_label(key)
+            kinds = (("first", "First reading"), ("psalm", "Psalm" if r.get("psalm", "").startswith("PSA") else "Canticle"),
+                     ("second", "Second reading"), ("gospel", "Gospel"))
+            parts = [f'<li><span class="lx-kind">{kind}</span> {reading_link(bs, r[name])}</li>'
+                     for name, kind in kinds if r.get(name)]
+            items.append(f'<li class="lx-day" data-date="{day.isoformat()}" id="d-{day.isoformat()}">'
+                         f'<p class="lx-head"><time datetime="{day.isoformat()}">{day.strftime("%a %-d %B %Y")}</time>'
+                         f' <b>{esc(label)}</b></p><ul class="lx-readings">{"".join(parts)}</ul></li>')
+            chs = []
+            for name in ("first", "psalm", "second", "gospel"):
+                if r.get(name):
+                    chs += [f"{b}.{c}" for b, c in reading_parts(r[name])[1]]
+            plan.append(",".join(dict.fromkeys(chs)))
+        plan_href = (bs.url("en", bs.MY_PLANS_PATH) + "#n=" + urllib.parse.quote(f"Lectionary Year {letter}, {start}-{start + 1 - 2000:02d}")
+                     + "&d=" + ";".join(plan))
+        sections.append(f'<section class="lx-year" id="year-{start}"><h2>Year {letter}: Advent {start} to '
+                        f'November {start + 1}</h2><p class="actions"><a class="button ghost" href="{esc(plan_href)}">'
+                        f'Follow as a reading plan</a></p><ol class="lx-days">{"".join(items)}</ol></section>')
+    body = f"""
+<header class="page-head">
+<h1>Lectionary readings</h1>
+<p class="dek">The Revised Common Lectionary's readings for each Sunday and the main holy days, for this church year and the next, linked to the text. Many churches read these each week.</p>
+</header>
+<p class="actions"><a class="button" href="#" id="lx-next" hidden>This Sunday</a>
+<a class="button ghost" href="/{LECTIONARY_FEED}">Add to your calendar</a></p>
+<p class="fine">The calendar link is an .ics feed: add it by its address in Google Calendar, Apple Calendar or Outlook (Add calendar, From URL) to keep it up to date, or open it to import once.</p>
+{"".join(sections)}
+<p class="fine">For the Sundays after Pentecost the lectionary offers two tracks for the first reading and psalm; we list the second reading and Gospel, which both share. Optional verses are included. References from the Revised Common Lectionary, &copy; 1992 Consultation on Common Texts. This list is a draft: check it against the published table before relying on it.</p>
+<script src="{bs.asset("more.js")}" defer></script>
+"""
+    return bs.page("en", "Lectionary readings", body, path=LECTIONARY_PATH, current="/read/", translated=("en",),
+                   description="This Sunday's Revised Common Lectionary readings and the whole church year's, linked "
+                               "to a free Bible, with a calendar feed and a reading plan.")
+
+
+def lectionary_ics(bs):
+    def fold(line):
+        out, line = [], line
+        while len(line.encode("utf-8")) > 74:
+            cut = 74
+            while len(line[:cut].encode("utf-8")) > 74:
+                cut -= 1
+            out.append(line[:cut])
+            line = " " + line[cut:]
+        return "\r\n".join(out + [line])
+
+    def text(value):
+        return value.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Open Word Bible//Lectionary//EN", "CALSCALE:GREGORIAN",
+             "X-WR-CALNAME:Lectionary readings (Open Word Bible)", "REFRESH-INTERVAL;VALUE=DURATION:P1W"]
+    for letter, _, rows in lectionary_days(bs):
+        for day, key, r in rows:
+            label = r.get("label") or lectionary_label(key)
+            readings = [f"{bs.chapter_book(r[n].split(' ')[0], 'en')} {r[n].split(' ', 1)[1]}"
+                        for n in ("first", "psalm", "second", "gospel") if r.get(n)]
+            lines += ["BEGIN:VEVENT", f"UID:{day.isoformat()}-{key}@openwordbible.org",
+                      f"DTSTAMP:{day.strftime('%Y%m%d')}T000000Z", f"DTSTART;VALUE=DATE:{day.strftime('%Y%m%d')}",
+                      f"DTEND;VALUE=DATE:{(day + datetime.timedelta(days=1)).strftime('%Y%m%d')}",
+                      fold(f"SUMMARY:{text(label)} (Year {letter})"),
+                      fold(f"DESCRIPTION:{text(chr(10).join(readings))}"),
+                      fold(f"URL:{SITE}{LECTIONARY_PATH}#d-{day.isoformat()}"), "END:VEVENT"]
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(lines) + "\r\n"
+
+
 def english_pages(bs):
     """{path: html}: the English-only pages this module adds."""
     return {GRAMMAR_PATH: grammar_page(bs), FIND_PATH: find_page(bs), **uncertain_pages(bs),
@@ -1143,9 +1345,10 @@ def english_pages(bs):
             TREES_PATH: family_trees_page(bs), SAY_PATH: say_page(bs),
             DEBATED_PATH: debated_page(bs), REVIEW_WORDS_PATH: word_review_page(bs),
             CLASSROOM_PATH: classroom_page(bs), **story_pages(bs),
-            EMBED_PATH: embed_page(bs), DEVELOPERS_PATH: developers_page(bs), CHURCH_PATH: church_page(bs)}
+            EMBED_PATH: embed_page(bs), DEVELOPERS_PATH: developers_page(bs), CHURCH_PATH: church_page(bs),
+            LECTIONARY_PATH: lectionary_page(bs)}
 
 
 def site_files(bs):
     """{path: text}: the data files this module adds."""
-    return {"embed.js": embed_js(bs), "data-version.json": data_version(bs)}
+    return {"embed.js": embed_js(bs), "data-version.json": data_version(bs), LECTIONARY_FEED: lectionary_ics(bs)}
