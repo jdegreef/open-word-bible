@@ -987,6 +987,8 @@ def footer_links(lang):
     learn.append((url(lang, "/quotations/"), t(lang, "quotations.title"), None))
     learn.append((TIMELINE_PATH, t(lang, "timeline.title"), None if lang == "en" else "en"))
     learn.append((url(lang, "/sayings/"), t(lang, "sayings.title"), None))
+    # The study pages and tools (scripts/more_pages.py), in English for now.
+    learn.append(("/tools/", t(lang, "footer.tools"), None if lang == "en" else "en"))
     learn.append((url(lang, "/verse-of-the-day/"), t(lang, "votd.title"), None))
     learn.append((url(lang, "/topics/"), catalog(lang)["topics"]["title"], None) if topics_in(lang)
                  else ("/topics/", catalog("en")["topics"]["title"], "en"))
@@ -5527,6 +5529,8 @@ def worker_meta():
             # Which build this is: the Worker keeps the pages it draws in
             # Cloudflare's cache under it, so a deploy starts afresh.
             "build": BUILD_STAMP,
+            # The API, for searches the Worker passes on (worker.js search).
+            "api": API_URL,
             "languages": list(LANGUAGES), "rtl": sorted(owb_languages.RTL), "rtlReading": bool(owb_languages.RTL_READING),
             "digits": owb_languages.DIGITS, "ot": list(refs.OT_CODES), "hebrewNumbers": hebrew_numbering(),
             "levelPaths": LEVEL_PATHS, "slots": WORKER_SLOTS,
@@ -9743,8 +9747,10 @@ def search_ui_url(lang):
 
 
 def search_source(lang):
-    """Where search.js searches (<meta name="owb-search">): the API."""
-    return f"{API_URL}/api/search/"
+    """Where search.js searches (<meta name="owb-search">): the API, or,
+    where the Worker serves the site, the Worker, which keeps repeat
+    searches in Cloudflare's cache (cloudflare/worker.js search)."""
+    return "/api/search/" if WORKER_PAGES else f"{API_URL}/api/search/"
 
 
 def palette(lang):

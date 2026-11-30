@@ -100,3 +100,42 @@ test("oEmbed answers a verse page's link with a blockquote embed.js fills", asyn
   assert.equal((await ask("https://openwordbible.org/jhn/3/")).status, 404);
   assert.equal((await ask("https://example.com/jhn/3/16/")).status, 404);
 });
+
+test("a search is asked of the API once, then answered from the edge cache", async () => {
+  const { search } = await import("../../cloudflare/worker.js");
+  const store = new Map();
+  globalThis.caches = { default: {
+    match: async (key) => (store.has(key) ? store.get(key).clone() : undefined),
+    put: async (key, response) => { store.set(key, response); },
+  } };
+  const asked = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    asked.push([url, init.headers]);
+    return new Response(JSON.stringify({ results: [1] }), { headers: { "Content-Type": "application/json" } });
+  };
+  try {
+    const env = { OWB_API_KEY: "k", ASSETS: { fetch: async () =>
+      new Response(JSON.stringify({ build: "b1", api: "https://api.example" })) } };
+    const ask = (qs) => search(new Request(`https://openwordbible.org/api/search/?${qs}`,
+                                           { headers: { "CF-Connecting-IP": "203.0.113.9" } }), env);
+    assert.deepEqual(await (await ask("q=love&lang=en")).json(), { results: [1] });
+    // The same search in another order, with other spacing.
+    const again = await ask("lang=en&q=%20love%20");
+    assert.equal(again.status, 200);
+    assert.equal(asked.length, 1);
+    assert.equal(asked[0][0], "https://api.example/api/search/?lang=en&q=love");
+    assert.equal(asked[0][1]["X-OWB-Key"], "k");
+    assert.equal(asked[0][1]["X-OWB-Client"], "203.0.113.9");
+    await ask("q=light&lang=en");
+    assert.equal(asked.length, 2);
+    // Without the key the browser goes to the API itself.
+    const sent = await search(new Request("https://openwordbible.org/api/search/?q=x"),
+                              { ...env, OWB_API_KEY: "" });
+    assert.equal(sent.status, 307);
+    assert.equal(sent.headers.get("Location"), "https://api.example/api/search/?q=x");
+  } finally {
+    globalThis.fetch = realFetch;
+    delete globalThis.caches;
+  }
+});

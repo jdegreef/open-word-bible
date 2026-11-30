@@ -82,3 +82,21 @@ class SearchThrottleTest(TestCase):
                  for i in range(3)]
         self.assertNotIn(429, codes[:2])
         self.assertEqual(codes[2], 429)
+
+    @override_settings(OWB_API_KEYS=["edge"])
+    @mock.patch.object(SearchThrottle, "rate", "2/min", create=True)
+    def test_searches_through_the_worker_count_by_visitor(self):
+        # The Worker asks from Cloudflare's address, with our key and the
+        # visitor's address (cloudflare/worker.js search).
+        def ask(client, key="edge"):
+            return self.client.get("/api/search/", {"q": "light"}, HTTP_X_OWB_KEY=key,
+                                   HTTP_X_OWB_CLIENT=client,
+                                   HTTP_X_FORWARDED_FOR="198.51.100.1").status_code
+        self.assertEqual([ask("203.0.113.1") for _ in range(3)][2], 429)
+        self.assertNotEqual(ask("203.0.113.2"), 429)
+        # Without the key, X-OWB-Client is not believed.
+        cache.clear()
+        codes = [self.client.get("/api/search/", {"q": "light"}, HTTP_ORIGIN=SITE,
+                                 HTTP_X_OWB_CLIENT=f"203.0.113.{i}",
+                                 HTTP_X_FORWARDED_FOR="198.51.100.1").status_code for i in range(3)]
+        self.assertEqual(codes[2], 429)
