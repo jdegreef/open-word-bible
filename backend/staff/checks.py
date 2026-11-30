@@ -32,14 +32,14 @@ import json
 import time
 
 from django.core.cache import cache
-from django.db.models import Count, Max
+from django.db.models import Max, Sum
 from rest_framework import status
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 
 from owb import content_checks as cc
 from owb import languages, notes, refs
-from translation.models import Decision, Rendering, Sentence
+from translation.models import Decision, DraftedCount, RecordChange, Rendering, Sentence, SentenceChange
 
 from .inbox import verse_label
 from .models import CheckDismissal, ChecksAnswer, record
@@ -48,9 +48,17 @@ from .permissions import admin_view
 LEVELS = ("L", "B", "R")
 
 
-def _stamp():
-    s = Sentence.objects.aggregate(n=Count("id"), t=Max("updated_at"))
-    return "{}.{}".format(s["n"], s["t"].timestamp() if s["t"] else 0)
+def _stamp(lang):
+    """What lang's checks are measured from in the database, by what the
+    imports recorded changing: its renderings and English's (which the
+    checks compare against), any decision, and the sentences drafted. A
+    change in another language leaves it as it is, so an import that
+    touches one language re-measures that one, not all 18."""
+    langs = {lang, "en"}
+    changed = SentenceChange.objects.filter(language__in=langs).aggregate(m=Max("id"))["m"] or 0
+    decided = RecordChange.objects.filter(language__in=langs | {""}).aggregate(m=Max("id"))["m"] or 0
+    drafted = DraftedCount.objects.filter(language__in=langs).aggregate(n=Sum("sentences"))["n"] or 0
+    return f"{changed}.{decided}.{drafted}"
 
 
 # Each file's digest, by where it is and its size and modification time, so
@@ -131,12 +139,24 @@ def _kinds(hits):
     return out
 
 
+def stamped(key, stamp):
+    """What is kept under key for stamp, or None. Each answer has one key
+    with its stamp inside, so a new one replaces the old: stamped keys
+    piled up in the 25 MB cache and pushed out the answers still in use."""
+    kept = cache.get(key)
+    return kept["value"] if kept and kept.get("stamp") == stamp else None
+
+
+def keep(key, stamp, value, seconds=86400):
+    cache.set(key, {"stamp": stamp, "value": value}, seconds)
+
+
 def _english_stop(recs):
-    key = f"staff.checks.en-stop.{_stamp()}"
-    stop = cache.get(key)
+    stamp = _stamp("en")
+    stop = stamped("staff.checks.en-stop", stamp)
     if stop is None:
         stop = cc.language_function_words(recs, "en")
-        cache.set(key, stop, 86400)
+        keep("staff.checks.en-stop", stamp, stop)
     return stop
 
 
@@ -166,13 +186,13 @@ def measure(lang):
 def content_stamp(lang):
     """What lang's answer is measured from: the sentences, and its note and
     glossary files by what they hold."""
-    return f"{_stamp()}.{_files_stamp(lang)}"
+    return f"{_stamp(lang)}.{_files_stamp(lang)}"
 
 
 def store(lang, stamp, answer, seconds=0.0):
     ChecksAnswer.objects.update_or_create(language=lang,
                                           defaults={"stamp": stamp, "answer": answer, "seconds": seconds})
-    cache.set(f"staff.checks.{lang}.{stamp}", answer, 86400)
+    keep(f"staff.checks.{lang}", stamp, answer)
 
 
 def precompute(lang, force=False):
@@ -189,17 +209,21 @@ def precompute(lang, force=False):
     return took
 
 
+def cached(lang, stamp=None):
+    """lang's answer in the cache for the content as it is, or None."""
+    return stamped(f"staff.checks.{lang}", content_stamp(lang) if stamp is None else stamp)
+
+
 def kept_answer(lang):
     """lang's answer for the content as it is: from the cache, else the
     ChecksAnswer row, else measured now (and kept in both)."""
     stamp = content_stamp(lang)
-    key = f"staff.checks.{lang}.{stamp}"
-    answer = cache.get(key)
+    answer = cached(lang, stamp)
     if answer is not None:
         return answer
     row = ChecksAnswer.objects.filter(language=lang, stamp=stamp).values_list("answer", flat=True).first()
     if row is not None:
-        cache.set(key, row, 86400)
+        keep(f"staff.checks.{lang}", stamp, row)
         return row
     start = time.perf_counter()
     answer = measure(lang)

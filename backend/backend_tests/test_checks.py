@@ -16,7 +16,7 @@ from owb import content_checks as cc
 from owb import notes
 from staff import checks
 from staff.models import ChecksAnswer
-from translation.models import Decision, Rendering, Sentence
+from translation.models import Decision, Rendering
 
 from .test_admin import AdminTestCase, account, client_for, sentence
 
@@ -40,6 +40,13 @@ GLOSSARY = """# Indonesian terms
 
 CHOICE = "I will hold innocent their blood: I will vindicate it"
 ALTERNATIVES = ["the Greek translation: \"I will avenge their blood\""]
+
+
+def changed(lang):
+    """What an import records when it changes a rendering in lang."""
+    from translation.models import ImportRun, SentenceChange
+    SentenceChange.objects.create(run=ImportRun.objects.create(), record_id="x", verse="JHN.1.1", book="JHN",
+                                  chapter=1, language=lang, level="B", kind="changed")
 
 
 class ChecksBase(AdminTestCase):
@@ -127,11 +134,16 @@ class ChecksTest(ChecksBase):
         editor = client_for(account("editor@example.org", (K.EDITOR,)))
         self.assertEqual(editor.get("/api/admin/checks/?lang=id").status_code, 200)
 
-    def test_cached_until_a_sentence_changes(self):
+    def test_cached_until_an_import_changes_the_language(self):
         self.get("?lang=id")
         with mock.patch("staff.checks.measure", side_effect=AssertionError("measured again")):
             self.get("?lang=id")
-        Sentence.objects.get(id=self.sentence.id).save()
+        # A change elsewhere leaves it as it is; an import's change to this
+        # language (or to English, which it compares against) measures again.
+        changed("fr")
+        with mock.patch("staff.checks.measure", side_effect=AssertionError("measured for French")):
+            self.get("?lang=id")
+        changed("id")
         empty = {"notes": {"total": 0, "kinds": {}, "hits": []},
                  "glossary": {"file": None, "verses": {"total": 0, "kinds": {}, "hits": []}, "rows": []}}
         with mock.patch("staff.checks.measure", return_value=empty) as measure:
@@ -177,12 +189,12 @@ class KeptAnswerTest(ChecksBase):
         self.assertEqual(d["notes"]["total"], 1)
         self.assertEqual(d["language"], "id")
         # And puts it back in the cache.
-        self.assertIsNotNone(cache.get(f"staff.checks.id.{checks.content_stamp('id')}"))
+        self.assertIsNotNone(checks.cached("id"))
 
     def test_measures_again_once_the_content_has_changed(self):
         checks.precompute("id")
         cache.clear()
-        Sentence.objects.get(id=self.sentence.id).save()
+        changed("id")
         with mock.patch("staff.checks.measure", return_value=EMPTY) as measure:
             self.assertEqual(self.get("?lang=id")["notes"]["total"], 0)
         measure.assert_called_once_with("id")
@@ -206,8 +218,12 @@ class PrecomputeChecksTest(ChecksBase):
         self.assertEqual(ChecksAnswer.objects.get(language="id").answer["notes"]["total"], 1)
         with mock.patch("staff.checks.measure", side_effect=AssertionError("measured again")):
             self.assertIn(f"0 measured, {n} already current", self.run_command())
-        # A sentence changed: every language is measured again.
-        Sentence.objects.get(id=self.sentence.id).save()
+        # An import changed Indonesian: only Indonesian is measured again.
+        changed("id")
+        with mock.patch("staff.checks.measure", return_value=EMPTY) as measure:
+            self.assertIn(f"1 measured, {n - 1} already current", self.run_command())
+        # English, which every language is checked against: all of them.
+        changed("en")
         with mock.patch("staff.checks.measure", return_value=EMPTY) as measure:
             self.assertIn(f"{n} measured, 0 already current", self.run_command())
         self.assertEqual(measure.call_count, n)

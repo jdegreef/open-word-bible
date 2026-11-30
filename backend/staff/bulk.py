@@ -183,7 +183,8 @@ def bulk(request):
         with transaction.atomic():
             for s in todo:
                 events[s.id] = review.apply(request.user, s, layer, action, note,
-                                            seen=seen.get(s.record_id) if seen else None)
+                                            seen=seen.get(s.record_id) if seen else None, settle=False)
+            review.settle_status(layer, [s.pk for s in todo])
     except review.Changed:
         return Response({"detail": f"{verse_label(s.refs[0])} changed after the preview, so nothing was approved. "
                                    "Preview again to see what is there now.", "code": "changed",

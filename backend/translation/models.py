@@ -315,6 +315,9 @@ class SentenceChange(models.Model):
 
     class Meta:
         ordering = ["id"]
+        # The latest change in a language: staff/checks.py's stamp of what a
+        # language's checks were measured from.
+        indexes = [models.Index(fields=["language", "id"], name="sentence_change_language")]
 
     def __str__(self):
         return f"{self.record_id} {self.language}/{self.level} {self.kind}"
@@ -346,7 +349,8 @@ class RecordChange(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        indexes = [models.Index(fields=["language", "kind"])]
+        indexes = [models.Index(fields=["language", "kind"]),
+                   models.Index(fields=["language", "id"], name="record_change_language")]
         ordering = ["id"]
 
     def __str__(self):

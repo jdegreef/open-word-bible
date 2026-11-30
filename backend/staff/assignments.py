@@ -69,12 +69,31 @@ def in_range(sentences, a):
     return sentences
 
 
-def progress(a):
-    """{state: count, "total": n} for the sentences in a's range in its layer."""
+def layer_counts(layer):
+    """{book: [(chapter, state, n)]}: the layer's sentences counted once, so
+    every assignment in it sums its range from one query rather than
+    joining the whole layer once each."""
+    out = {}
+    for book, chapter, st, n in (_in_layer(_scope(layer), layer).order_by().values("book", "chapter", "st")
+                                 .annotate(n=Count("id")).values_list("book", "chapter", "st", "n")):
+        out.setdefault(book, []).append((chapter, st, n))
+    return out
+
+
+def tables(assignments):
+    """{layer: layer_counts(layer)} for the layers of assignments."""
+    return {layer: layer_counts(layer) for layer in {a.layer for a in assignments}}
+
+
+def progress(a, table=None):
+    """{state: count, "total": n} for the sentences in a's range in its layer
+    (table: its layer's layer_counts, when several are counted at once)."""
+    table = layer_counts(a.layer) if table is None else table
     counts = {s: 0 for s in STATES}
-    rows = _in_layer(in_range(_scope(a.layer), a), a.layer).order_by().values("st").annotate(n=Count("id"))
-    for row in rows:
-        counts[row["st"]] = row["n"]
+    lo, hi = a.chapter_from or 1, a.chapter_to or 10_000
+    for chapter, st, n in table.get(a.book, ()):
+        if lo <= chapter <= hi:
+            counts[st] += n
     counts["total"] = sum(counts.values())
     return counts
 
@@ -137,7 +156,9 @@ def assignment_json(a, today=None, counts=None):
 
 def listed(assignments):
     today = timezone.localdate()
-    out = [assignment_json(a, today) for a in assignments.select_related("assignee", "assigned_by")]
+    rows = list(assignments.select_related("assignee", "assigned_by"))
+    counted = tables(rows)
+    out = [assignment_json(a, today, progress(a, counted[a.layer])) for a in rows]
     # Overdue first, then by date (none last), then oldest first.
     rank = {"overdue": 0, "open": 1, "reviewed": 2, "done": 3, "closed": 4}
     out.sort(key=lambda x: (rank[x["standing"]], x["due"] is None, x["due"] or datetime.date.max))
@@ -148,8 +169,9 @@ def attention(user):
     """(open, overdue): the assignments to user not closed nor done, and
     those of them past their date, for the dashboard."""
     today = timezone.localdate()
-    mine = [a for a in ReviewAssignment.objects.filter(assignee=user, closed_at__isnull=True)]
-    left = [a for a in mine if standing(a, progress(a), today) in ("open", "overdue")]
+    mine = list(ReviewAssignment.objects.filter(assignee=user, closed_at__isnull=True))
+    counted = tables(mine)
+    left = [a for a in mine if standing(a, progress(a, counted[a.layer]), today) in ("open", "overdue")]
     return len(left), sum(1 for a in left if a.due and a.due < today)
 
 

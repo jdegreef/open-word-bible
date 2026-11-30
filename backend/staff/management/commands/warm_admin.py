@@ -18,6 +18,7 @@ from django.conf import settings
 from django.core.management.base import BaseCommand
 
 from owb import languages
+from staff import kept, progress
 
 from .check_admin_speed import super_admin_client
 
@@ -55,6 +56,14 @@ class Command(BaseCommand):
     def handle(self, *args, deadline, **options):
         started = time.perf_counter()
         warmed = failed = 0
+        # CI's state on main, which Health and Releases show: read here and
+        # waited for, since a page that finds none kept reads it in the
+        # background and says "unknown" meanwhile.
+        try:
+            kept._read("staff.kept.ci", progress._read_ci)
+            self.stdout.write("  ok CI on main")
+        except Exception as e:   # noqa: BLE001 -- GitHub out of reach: the pages say so
+            self.stdout.write(f"FAIL CI on main: {e.__class__.__name__}")
         with super_admin_client(USERNAME) as client:
             for path in pages():
                 if deadline and time.time() > deadline:
