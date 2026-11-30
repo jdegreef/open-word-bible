@@ -216,7 +216,7 @@ def signature(hit):
 
 
 def _without_dismissed(lang, answer):
-    gone = set(CheckDismissal.objects.filter(language=lang).values_list("signature", flat=True))
+    gone = dismissed(lang)
     dropped = 0
 
     def keep(hits):
@@ -237,12 +237,28 @@ def _without_dismissed(lang, answer):
             "dismissed": dropped}
 
 
-@admin_view("overview", methods=("POST",))
+def dismissed(lang):
+    """The signatures of lang's hits found fine."""
+    return set(CheckDismissal.objects.filter(language=lang).values_list("signature", flat=True))
+
+
+@admin_view("overview", methods=("POST", "DELETE"))
 def dismiss(request):
-    data = request.data if isinstance(request.data, dict) else {}
+    """POST {lang, signature}: found fine; DELETE ?lang=&signature=: take it
+    back. For editors and the language's reviewers."""
+    data = request.data if request.method == "POST" and isinstance(request.data, dict) else request.query_params
     lang, sig = data.get("lang"), str(data.get("signature") or "")
     if lang not in languages.READING:
         raise ValidationError({"lang": "Choose a reading language."})
+    from .review import reviewing   # review imports what imports this module
+    if "inbox" not in request.admin_areas and lang not in reviewing(request.user):
+        return Response({"detail": "Editors and the language's reviewers decide a hit is fine.", "code": "forbidden"},
+                        status=status.HTTP_403_FORBIDDEN)
+    if request.method == "DELETE":
+        gone, _ = CheckDismissal.objects.filter(language=lang, signature=sig).delete()
+        if gone:
+            record(request.user, "check.undismiss", f"{lang} hit", language=lang)
+        return Response(status=status.HTTP_204_NO_CONTENT)
     answer = kept_answer(lang)
     hit = next((h for h in answer["notes"]["hits"] + answer["glossary"]["verses"]["hits"] if signature(h) == sig), None)
     if hit is None:
