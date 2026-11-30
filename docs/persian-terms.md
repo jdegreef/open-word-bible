@@ -591,6 +591,61 @@ the wage of a year (14:5), a denarius as a day's wage (12:15), and دو لپتا
 که یک کودرانت می‌شود (12:42). جهنم stays at every level (9:43-47), and
 برده at every level in 10:43-44.
 
+### Deuteronomy
+
+- **Address**: L and B follow the Hebrew's change between singular تو and
+  plural شما (for example 28:62-63, 29:11-12 and 30:18-19). R mostly uses
+  شما for the whole people, but keeps تو where the singular carries the
+  passage: 8, 10:20-22, 13:7-12, 26:2-15, 28 and 30. Each switch has a
+  decision.
+- **Speeches and quotation marks**: Moses' long speech opens « at 5:1 and
+  closes at 26:19; 27:12 opens a command that runs through chapter 28 and
+  closes at 28:68; 29:1 opens a speech that closes at 30:20. The Song of
+  Moses (32:1-43) and the blessing (33:2-29) are set as poetry with \q, as
+  in the English. God's speech inside the song uses “ ” and a third level
+  goes back to « » (32:26-27).
+- **Law words**: torah شریعت (L, B) / تعلیم (R); the law "book" is کتاب
+  (L, B) / طومار (R) in 31; cherem بالکل هلاک (L) / برای نابودی وقف (B) /
+  به‌کلی نابود، چون وقف خداوند (R); am segullah قوم خاص; tithe عشر (L) /
+  ده‌یک (B) / یک دهم محصولات (R); tsara'at برص (L) / بیماری پوستی سخت (B,
+  R); the year of release سال انفکاک (L) / سال بخشودگی (B) / سالی که
+  بدهی‌ها بخشیده می‌شود (R).
+- **Festivals**: Passover فصح (L) / عید پسح (B, R); Unleavened Bread عید
+  فطیر (L) / عید نان فطیر (B, R); Weeks عید هفته‌ها; Booths عید خیمه‌ها.
+- **People**: the Levitical priests لاویان کهنه (L) / کاهنان لاوی (B) /
+  کاهنان از سبط لاوی (R); "brother" meaning a fellow Israelite برادر (L) /
+  هم‌قوم اسرائیلی (B, R); ger غریب and nokhri بیگانه at every level; the
+  avenger of blood ولی خون (L) / انتقام‌گیرندهٔ خون (B) / خویشاوندی که
+  انتقام خون را می‌گیرد (R); cities of refuge شهر ملجأ. "Sons of Israel"
+  is بنی‌اسرائیل (L, B) / اسرائیلیان (R) with no span, as in Exodus to
+  Numbers; Jeshurun یشورون (L, B) / اسرائیل (R).
+- **Names and places**: بلعام پسر بعور; Amalek عمالیق (R عمالیقیان);
+  Belial بلیعال; Gerizim جرزیم, Ebal عیبال, Moreh موره, Pisgah فسجه,
+  Beth-peor بیت‌فغور, Zoar صوغر, Aram-naharaim ارام نهرین (R بین‌النهرین);
+  the nations حتیان، جرجاشیان، اموریان، کنعانیان، فرزیان، حویان، یبوسیان.
+  Urim and Thummim are تمیم و اوریم in 33:8, in the Hebrew order. Hoshea
+  هوشع stays at L in 32:44.
+- **God**: the Rock صخره (32); the Most High حضرت متعال (L) / خدای متعال
+  (B, R); Sheol شئول (L) / عالم مردگان (B, R) in 32:22. Moses' title is
+  بندهٔ خداوند (L) / خادم خداوند (B, R) in 34:5.
+- **Animals**: deer گوزن, gazelle غزال, roe deer شوکا; the birds of 14
+  follow Leviticus 11.
+- **Units**: shekel مثقال (L) with metric units spans at B and R.
+- **NT matches**: 18:15-19 as in Acts 3:22 and 7:37; 19:15 and 17:6 as in
+  Matthew 18:16; 19:21 as in Matthew 5:38; 21:23 as in Galatians 3:13; 24:1 as in Matthew and Mark
+  (طلاق‌نامه); 25:4 as in 1 Corinthians 9:9; 27:26 as in Galatians 3:10;
+  30:12-14 as in Romans 10:6-8; 31:6, 8 as in Hebrews 13:5; 32:17 as in 1
+  Corinthians 10:20; 32:21 as in Romans 10:19; 32:35-36 as in Romans 12:19
+  and Hebrews 10:30; 32:43 as in Romans 15:10.
+
+For reviewers:
+
+- "Sons of Israel" again has no gender span (see Exodus to Numbers).
+- Is R's mix of شما and تو clear enough for readers, or should R use one
+  form throughout?
+- The Song of Moses and the blessing of Moses are drafted fresh at every
+  level, not from the Old Version; a reader of poetry should check them.
+
 ### John
 
 People: یحیی for John the Baptist (یوحنا only for Simon Peter's father,
