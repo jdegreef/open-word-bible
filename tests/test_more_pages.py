@@ -2,6 +2,7 @@
 "r"), the words behind an English word (behind_files), and the pages in
 scripts/more_pages.py."""
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -144,3 +145,20 @@ class DebatedTest(unittest.TestCase):
             self.assertTrue(shown, entry["verse"])
             if entry.get("decisions"):
                 self.assertEqual(len(shown), len(entry["decisions"]), entry["verse"])
+
+
+class QuestionsTest(unittest.TestCase):
+    def test_quotations_are_our_wording(self):
+        """Words a question quotes are our English, at some level, in that chapter."""
+        def norm(text):
+            return re.sub(r"\s+", " ", re.sub(r"[^a-z ]", "", text.lower().replace("’", "")))
+        for path in sorted((ROOT / "data" / "questions").glob("*.json")):
+            data = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(data["status"], "ai_draft")
+            for chapter, questions in data["chapters"].items():
+                self.assertEqual(len(questions), 3, f"{path.stem} {chapter}")
+                records = build_site.chapter_records(path.stem, int(chapter))
+                text = norm(" ".join(build_site.plain(t) for r in records for t in r["renderings"]["en"].values()))
+                for q in questions:
+                    for quoted in re.findall(r'"([^"]+)"', q):
+                        self.assertIn(norm(quoted).strip(), text, f"{path.stem} {chapter}: {quoted}")
