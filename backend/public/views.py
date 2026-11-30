@@ -9,9 +9,17 @@ GET   /api/people                 reviewers who agreed to be named, with what
 POST  /api/notes/vote             {record, key, language, helpful, voter}:
                                   "Was this note helpful?"
 GET/PATCH /api/me/credit          {credit}: thank me by name for my checks
+GET   /api/languages/votes        {"votes": {code: n}, "reviewers": {code: n},
+                                  "mine": code or null (with ?voter=)}
+POST  /api/languages/vote         {language, voter, review}: the next
+                                  language, one per browser; review (signed
+                                  in) offers to help review it
 """
+import functools
 import hashlib
+import json
 import re
+from pathlib import Path
 
 from django.db.models import Count
 from rest_framework.decorators import api_view, parser_classes, permission_classes, throttle_classes
@@ -25,7 +33,7 @@ from feedback.models import ReaderMessage
 from owb import languages
 from translation.models import RecordChange, ReviewEvent, Sentence, SentenceChange
 
-from .models import NoteVote, PublicProfile
+from .models import LanguageVote, NoteVote, PublicProfile
 
 RECORD_ID = re.compile(r"^[1-3A-Z]{3}\.\d{1,3}\.\d{1,3}\.s\d{1,2}$")
 KEY = re.compile(r"^[a-z0-9-]{1,16}$")
@@ -140,3 +148,53 @@ def credit(request):
         profile.credit = value
         profile.save()
     return Response({"credit": bool(profile and profile.credit)})
+
+
+@functools.cache
+def language_candidates():
+    path = Path(__file__).resolve().parents[2] / "data" / "language_candidates.json"
+    return {x["code"] for x in json.loads(path.read_text(encoding="utf-8"))["languages"]}
+
+
+def _voter(data):
+    voter = str(data.get("voter", ""))
+    if not 16 <= len(voter) <= 64:
+        raise ValidationError({"voter": "Send the browser's voter id."})
+    return hashlib.sha256(voter.encode("utf-8")).hexdigest()
+
+
+@api_view(["GET"])
+def language_votes(request):
+    votes = dict(LanguageVote.objects.values_list("language").annotate(n=Count("id")))
+    reviewers = dict(LanguageVote.objects.filter(reviewer__isnull=False).values_list("language")
+                     .annotate(n=Count("id")))
+    mine = None
+    if request.query_params.get("voter"):
+        hashed = _voter(request.query_params)
+        vote = LanguageVote.objects.filter(voter=hashed).first()
+        mine = vote and {"language": vote.language, "review": bool(vote.reviewer_id)}
+    return Response({"votes": votes, "reviewers": reviewers, "mine": mine})
+
+
+class LanguageVoteThrottle(AnonRateThrottle):
+    scope = "language_vote"
+    rate = "20/hour"
+
+
+@api_view(["POST"])
+@parser_classes([JSONParser])
+@throttle_classes([LanguageVoteThrottle])
+def language_vote(request):
+    data = request.data if isinstance(request.data, dict) else {}
+    language = str(data.get("language", ""))
+    if language not in language_candidates():
+        raise ValidationError({"language": "Not one of the languages on the list."})
+    hashed = _voter(data)
+    review = data.get("review", False)
+    if not isinstance(review, bool):
+        raise ValidationError({"review": "Send true or false."})
+    if review and not request.user.is_authenticated:
+        raise ValidationError({"review": "Sign in to offer to review."})
+    LanguageVote.objects.update_or_create(voter=hashed, defaults={
+        "language": language, "reviewer": request.user if review else None})
+    return Response({"ok": True})

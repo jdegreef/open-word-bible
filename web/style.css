@@ -3918,3 +3918,34 @@ a.unc-sq:hover, a.unc-sq:focus-visible { outline: 2px solid var(--text); outline
 .lx-head time { color: var(--muted); margin-inline-end: 6px; }
 .lx-readings { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .lx-kind { font-size: .8rem; color: var(--muted); }
+
+/* Your Bible map (/your-bible/) */
+.bm-part { margin: 24px 0 8px; font-size: 1rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.bm-book { display: grid; grid-template-columns: 9.5em 1fr 3.5em; gap: 10px; align-items: start; padding: 4px 0; }
+.bm-name { font-size: .9rem; text-decoration: none; color: inherit; }
+.bm-grid { display: flex; flex-wrap: wrap; gap: 3px; }
+.bm-ch { width: 12px; height: 12px; border-radius: 2px; background: var(--line); display: block; }
+.bm-ch.read { background: var(--accent); }
+.bm-ch:hover, .bm-ch:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.bm-count { font-size: .8rem; color: var(--muted); text-align: end; }
+.bm-total { font-size: 1.1rem; }
+@media (max-width: 560px) { .bm-book { grid-template-columns: 1fr auto; } .bm-grid { grid-column: 1 / -1; grid-row: 2; } }
+/* Your year (/your-year/) */
+.yr-pick { display: flex; gap: 6px; margin: 0 0 16px; }
+.yr-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.yr-stat { padding: 14px 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+.yr-stat b { display: block; font-size: 1.8rem; }
+.yr-stat span { color: var(--muted); font-size: .9rem; }
+.yr-months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; height: 160px; align-items: end; }
+.yr-month { display: flex; flex-direction: column; align-items: center; justify-content: end; height: 100%; }
+.yr-bar { width: 100%; max-width: 32px; background: var(--accent); border-radius: 4px 4px 0 0; min-height: 0; }
+.yr-n, .yr-m { font-size: .75rem; color: var(--muted); }
+.yr-verse { font-size: 1.15rem; border-inline-start: 4px solid var(--accent); margin: 0; padding: 6px 14px; }
+/* Vote for the next language */
+.lv-form { display: flex; flex-direction: column; gap: 10px; align-items: start; max-width: 36em; }
+.lv-form label { display: flex; flex-direction: column; gap: 4px; }
+.lv-form .cls-check { flex-direction: row; gap: 8px; align-items: center; }
+.lv-list { padding: 0; list-style: none; }
+.lv-row { display: grid; grid-template-columns: 9em 1fr auto; gap: 10px; align-items: center; padding: 4px 0; }
+.lv-bar { height: 12px; border-radius: 6px; background: var(--accent); }
+.lv-n { font-size: .85rem; color: var(--muted); }

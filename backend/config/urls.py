@@ -66,5 +66,7 @@ urlpatterns = [
     path("api/people", public.people),
     path("api/notes/vote", public.vote),
     path("api/me/credit", public.credit),
+    path("api/languages/votes", public.language_votes),
+    path("api/languages/vote", public.language_vote),
     path("healthz", views.healthz),
 ]

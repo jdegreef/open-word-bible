@@ -41,3 +41,23 @@ class NoteVote(models.Model):
 
     def __str__(self):
         return f"{self.record_id} {self.key} {'+' if self.helpful else '-'}"
+
+
+class LanguageVote(models.Model):
+    """A reader's vote for the next language (/languages/vote/), one per
+    browser (voter is a hash of a random id it keeps). A signed-in reader may
+    also offer to help review it: then the vote names them, so an editor
+    can write to them; nothing else about a reader is kept."""
+    language = models.CharField(max_length=3, help_text="ISO 639-3, from data/language_candidates.json")
+    voter = models.CharField(max_length=64)
+    reviewer = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL,
+                                 related_name="language_offers",
+                                 help_text="Set when a signed-in reader offered to help review this language")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["voter"], name="one_language_vote_per_voter")]
+        indexes = [models.Index(fields=["language"])]
+
+    def __str__(self):
+        return f"{self.language}{' (reviewer)' if self.reviewer_id else ''}"

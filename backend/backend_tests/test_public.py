@@ -5,7 +5,7 @@ from rest_framework.test import APIClient
 
 from backend_tests.test_admin import K, account, client_for, sentence
 from feedback.models import ReaderMessage
-from public.models import NoteVote, PublicProfile
+from public.models import LanguageVote, NoteVote, PublicProfile
 from translation.models import ImportRun, ReviewEvent, SentenceChange
 
 
@@ -88,3 +88,32 @@ class CreditTest(TestCase):
         self.assertEqual(api.patch("/api/me/credit", {"credit": True}, format="json").json(), {"credit": True})
         self.assertEqual(api.patch("/api/me/credit", {"credit": "x"}, format="json").status_code, 400)
         self.assertEqual(APIClient().get("/api/me/credit").status_code, 401)
+
+
+class LanguageVoteTest(TestCase):
+    def vote(self, api=None, **data):
+        body = {"language": "deu", "voter": "v" * 20, **data}
+        return (api or APIClient()).post("/api/languages/vote", body, format="json")
+
+    def test_one_vote_per_browser_and_counts(self):
+        self.assertEqual(self.vote().status_code, 200)
+        self.assertEqual(self.vote(language="yor").status_code, 200)   # a change of mind
+        self.vote(voter="w" * 20)
+        answer = APIClient().get("/api/languages/votes").json()
+        self.assertEqual(answer["votes"], {"yor": 1, "deu": 1})
+        self.assertEqual(answer["reviewers"], {})
+        mine = APIClient().get("/api/languages/votes?voter=" + "v" * 20).json()["mine"]
+        self.assertEqual(mine, {"language": "yor", "review": False})
+        self.assertNotEqual(LanguageVote.objects.first().voter, "v" * 20)   # kept hashed
+
+    def test_offering_to_review_needs_an_account(self):
+        self.assertEqual(self.vote(review=True).status_code, 400)
+        reader = account("r@example.org")
+        self.assertEqual(self.vote(client_for(reader), review=True).status_code, 200)
+        self.assertEqual(LanguageVote.objects.get().reviewer, reader)
+        self.assertEqual(APIClient().get("/api/languages/votes").json()["reviewers"], {"deu": 1})
+
+    def test_bad_votes(self):
+        self.assertEqual(self.vote(language="eng").status_code, 400)   # the site has it
+        self.assertEqual(self.vote(voter="short").status_code, 400)
+        self.assertEqual(self.vote(review="yes").status_code, 400)
