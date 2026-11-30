@@ -632,11 +632,78 @@ def say_page(bs):
                                "marked, and read aloud.")
 
 
+# --- Debated passages (/debated/) ---------------------------------------------
+#
+# The verses readers most often ask about (data/debated.json): the question,
+# our Balanced wording, and the readings weighed, from the verse's own meaning
+# decisions, with the reasoning a tap away.
+
+DEBATED_PATH = "/debated/"
+DEBATED_FIRST = ("text_variant", "theology", "punctuation")
+
+
+def debated_decisions(records, entry):
+    """The meaning decisions to show for an entry: those it names, or its
+    uncertain, footnoted, manuscript, theology and punctuation decisions
+    (at most 3), first those with alternatives."""
+    ds = [(r, d) for r in records for d in r["decisions"] if d["language"] is None]
+    if entry.get("decisions"):
+        return [(r, d) for r, d in ds if d["id"] in entry["decisions"]]
+    picked = [(r, d) for r, d in ds
+              if d.get("uncertain") or d.get("footnote") or d["category"] in DEBATED_FIRST]
+    return sorted(picked, key=lambda x: not x[1]["alternatives"])[:3]
+
+
+def debated_page(bs):
+    esc = html.escape
+    data = json.loads((bs.ROOT / "data" / "debated.json").read_text(encoding="utf-8"))["passages"]
+    cats = bs.catalog("en")["reader.ui"]["category"]
+    toc, items = [], []
+    for entry in data:
+        vid = entry["verse"]
+        b, c, v = vid.split(".")
+        records = [r for r in bs.chapter_records(b, int(c)) if vid in r["refs"]]
+        if not records:
+            continue
+        name = bs.verse_label(vid, "en")
+        slug = vid.lower().replace(".", "-")
+        ours = " ".join(bs.verse_text(r, vid) for r in records)
+        rows = []
+        for _r, d in debated_decisions(records, entry):
+            alts = "".join(f"<li>{esc(bs.plain(a))}</li>" for a in d["alternatives"])
+            rows.append(f'<div class="deb-decision"><p class="deb-cat">{esc(cats.get(d["category"], d["category"]))}'
+                        f'{" · uncertain" if d.get("uncertain") else ""}</p>'
+                        f'<p class="deb-choice"><b>We read:</b> {esc(bs.plain(d["choice"]))}</p>'
+                        + (f'<div class="deb-alts"><b>Also read:</b><ul>{alts}</ul></div>' if alts else "")
+                        + f'<details><summary>Why we read it this way</summary><p>{esc(bs.plain(d["reason"]))}</p></details></div>')
+        link = bs.verse_link(b, int(c), int(v)) or bs.chapter_url(b, int(c))
+        items.append(f'<section class="deb-item" id="{slug}"><h2><a href="#{slug}">{esc(entry["title"])}</a></h2>'
+                     f'<p class="deb-ref">{esc(name)} · <a href="{link}">Read it</a> · '
+                     f'<a href="{bs.compare_url("en", vid)}">Compare Bibles</a></p>'
+                     f'<p class="deb-q">{esc(entry["question"])}</p>'
+                     f'<blockquote class="deb-ours">{esc(ours)}</blockquote>{"".join(rows)}</section>')
+        toc.append(f'<li><a href="#{slug}">{esc(name)}</a> <span>{esc(entry["title"])}</span></li>')
+    body = f"""
+<header class="page-head">
+<p class="eyebrow"><a href="{UNCERTAIN_PATH}">Where we weren't sure</a></p>
+<h1>Debated passages</h1>
+<p class="dek">{len(items)} verses that readers and scholars read in more than one way: the question each raises, how ours reads, the other readings, and our reasons.</p>
+</header>
+<ol class="deb-toc">{"".join(toc)}</ol>
+{"".join(items)}
+<p class="fine">Our reasons come from each verse's translation decisions, which are drafts until a named reviewer approves them. Where a reading is marked uncertain, the other is a real possibility.</p>
+"""
+    return bs.page("en", "Debated passages", body, path=DEBATED_PATH, current="/read/", translated=("en",),
+                   description="The most debated verses of the Bible, from Isaiah 7:14 to 1 John 5:7: the "
+                               "readings, and why the Open Word Bible reads as it does.")
+
+
 def english_pages(bs):
     """{path: html}: the English-only pages this module adds."""
     return {GRAMMAR_PATH: grammar_page(bs), FIND_PATH: find_page(bs), **uncertain_pages(bs),
             READABILITY_PATH: readability_page(bs), PEOPLE_PATH: people_page(bs),
-            TREES_PATH: family_trees_page(bs), SAY_PATH: say_page(bs)}
+            TREES_PATH: family_trees_page(bs), SAY_PATH: say_page(bs),
+            DEBATED_PATH: debated_page(bs)}
 
 
 def site_files(bs):
