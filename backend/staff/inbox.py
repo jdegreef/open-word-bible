@@ -124,7 +124,7 @@ def fix_state(number, kept=None):
 
 
 def message_json(m, kept=None):
-    age = timezone.now() - m.created_at
+    age = timezone.now() - (m.returned_at or m.created_at)   # back after a declined fix: waiting since then
     return {"id": m.id, "kind": m.kind, "verse": m.verse, "verse_label": verse_label(m.verse),
             "language": m.language, "level": m.level, "text": m.text, "status": m.status,
             "reply": m.reply, "replied_by": people.name(m.replied_by) if m.replied_by else "",
@@ -222,6 +222,9 @@ def message(request, message_id):
     # when the whole change will be saved.
     if len(reply) > 4000:
         raise ValidationError({"reply": "Keep the reply under 4,000 characters."})
+    # Awaiting a fix is set by filing one (staff/fixes.py), never by hand.
+    if new_status == S.FIXING:
+        raise ValidationError({"status": "A message awaits a fix once one is filed from it.", "code": "invalid"})
     if new_status and new_status not in S.values:
         raise ValidationError({"status": "Choose new, done or declined (answering takes a reply)."})
     assign = "assigned_to" in data

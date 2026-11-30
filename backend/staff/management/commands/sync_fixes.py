@@ -15,8 +15,9 @@ ones, with a reply to the reader drafted from the issue's closing comment
 for an editor to read, change and send (ReaderMessage.follow_up). Nothing
 is sent to the reader without an editor.
 
-It runs on every deploy (render.yaml's preDeployCommand), since a merged
-fix is what triggers one; without OWB_GITHUB_TOKEN, or when GitHub can't be
+It runs on every deploy (render.yaml's preDeployCommand), which a merged
+fix causes, and every hour in the import job (import_job.sh), since a
+declined fix causes none. Without OWB_GITHUB_TOKEN, or when GitHub can't be
 reached, it says so and exits cleanly, so it never blocks a deploy.
 """
 import json
@@ -26,13 +27,16 @@ import re
 from django.conf import settings
 from django.core.mail import send_mail
 from django.core.management.base import BaseCommand
+from django.db import transaction
 from django.utils import timezone
 
 from accounts import controls
 from feedback.models import ReaderMessage
 from staff import github
 from staff.inbox import verse_label, verse_url
-from staff.models import record
+from staff.models import FlagReply, record
+from staff.review import settle_status
+from translation.models import ReviewEvent, ReviewState
 from staff.work import fetch_work
 
 log = logging.getLogger(__name__)
@@ -85,6 +89,40 @@ def closing_reason(number):
     text = " ".join((comments[-1].get("body") or "").split()) if comments else ""
     text = re.sub(r"<!--.*?-->", "", text).strip()
     return text[:600] + ("…" if len(text) > 600 else "")
+
+
+def merged_fixes(work):
+    """The numbers of fix requests closed with a merged pull request."""
+    return {item["number"] for item in work if item["kind"] == "fix-request" and item["state"] == "closed"
+            and any(p["state"] == "merged" for p in item["prs"])}
+
+
+def close_fixed_flags(work, dry_run=False, out=None):
+    """Close each open flag whose fix request merged, as "fixed": the wording
+    has changed, so the sentence goes back to its reviewers (not reviewed),
+    and the reviewer who flagged it is told to look again."""
+    from staff import flags
+    merged = merged_fixes(work)
+    replies = (FlagReply.objects.filter(kind=FlagReply.Kind.FIX, fix_issue__in=merged, flag__closed_at__isnull=True)
+               .select_related("flag__user", "flag__sentence__source_edition"))
+    done = 0
+    for r in replies:
+        f = r.flag
+        if dry_run:
+            out and out(f"would close flag {f.id}: fix #{r.fix_issue} merged")
+            continue
+        with transaction.atomic():
+            note = FlagReply.objects.create(flag=f, user=None, kind=FlagReply.Kind.FIXED, fix_issue=r.fix_issue,
+                                            text=f"Fix #{r.fix_issue} has merged and the wording has changed. "
+                                                 "Read it again, then approve or flag.")
+            ReviewEvent.objects.filter(pk=f.pk).update(closed_at=timezone.now(), closed_as=FlagReply.Kind.FIXED)
+            f.refresh_from_db()
+            ReviewState.sync(f.sentence_id, f.language, saved=f.pk)
+            settle_status(flags.layer_of(f), [f.sentence_id])
+        record(None, "flag.fixed", f.sentence.record_id, flag=f.id, number=r.fix_issue)
+        flags.tell(f, note)
+        done += 1
+    return done
 
 
 def fixed_messages(work):
@@ -160,12 +198,14 @@ class Command(BaseCommand):
                 continue
             reason = closing_reason(number)
             m.status = ReaderMessage.Status.NEW
+            m.returned_at = timezone.now()
             m.follow_up = FOLLOW_UP.format(verse=verse_label(m.verse),
                                            reason=f"The editors' note: {reason}" if reason else "")
             note = f"Fix #{number} closed without a change; a reply is drafted."
             m.note = f"{m.note}\n{note}".strip() if m.note else note
-            m.save(update_fields=["status", "follow_up", "note"])
+            m.save(update_fields=["status", "returned_at", "follow_up", "note"])
             record(None, "message.fix_declined", f"{m.get_kind_display()} on {m.verse}", message=m.id,
                    number=number)
             back += 1
         self.stdout.write(f"{back} message(s) back in the inbox: their fix was declined.")
+        self.stdout.write(f"{close_fixed_flags(work, dry_run, self.stdout.write)} flag(s) closed: their fix merged.")

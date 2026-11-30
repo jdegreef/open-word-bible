@@ -88,11 +88,24 @@ def _expected(books):
     return [f"{b}.{c}.{v}" for b, c, v in verses.values_list("book", "chapter", "verse")]
 
 
-@admin_view("export")
-def options(request):
+def rendering_counts():
+    """{language: {level: renderings}}, kept under the content stamp in one
+    key: counting 1.46 million renderings read the whole table (1.4 s cold)
+    on every visit to Export and Releases."""
+    stamp = _stamps()[0]
+    kept = cache.get("staff.export.counts")
+    if kept and kept.get("stamp") == stamp:
+        return kept["counts"]
     counts = {}
     for row in Rendering.objects.values("language", "level").annotate(n=Count("id")):
         counts.setdefault(row["language"], {})[row["level"]] = row["n"]
+    cache.set("staff.export.counts", {"stamp": stamp, "counts": counts}, 7 * 86400)
+    return counts
+
+
+@admin_view("export")
+def options(request):
+    counts = rendering_counts()
     run = ImportRun.objects.exclude(finished_at=None).first()
     recent = AdminAction.objects.filter(action="export.download").select_related("actor")[:10]
     boss = is_super_admin(request.user)

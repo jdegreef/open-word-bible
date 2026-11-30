@@ -28,6 +28,7 @@ from datetime import timedelta
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.mail import send_mail
+from django.db.models.functions import Coalesce
 from django.utils import timezone
 
 from accounts.models import Role
@@ -104,8 +105,9 @@ def _stalled_problem():
 
 
 def _inbox_problem():
-    overdue = list(ReaderMessage.objects.filter(
-        status=ReaderMessage.Status.NEW, created_at__lt=timezone.now() - timedelta(days=INBOX_DAYS))
+    # Waiting counts from when it came back after a declined fix, if it did.
+    overdue = list(ReaderMessage.objects.annotate(since=Coalesce("returned_at", "created_at")).filter(
+        status=ReaderMessage.Status.NEW, since__lt=timezone.now() - timedelta(days=INBOX_DAYS))
         .order_by("id").values_list("id", flat=True))
     if not overdue:
         return None
