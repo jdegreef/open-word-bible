@@ -1,8 +1,9 @@
 """Review: people approving what the AI drafted, one sentence at a time.
 
-GET  /api/admin/review/?layer=&book=&chapter=&state=&offset=
-        the reviewer's queue for one layer, in Bible order, with each
-        sentence's state and the counts by state
+GET  /api/admin/review/?layer=&book=&chapter=&state=&order=&offset=
+        the reviewer's queue for one layer, in Bible order (or, with
+        order=reads, the chapters readers open most first: staff/reads.py),
+        with each sentence's state and the counts by state
 GET  /api/admin/review/<record_id>/?layer=
         one sentence for review: the record, its source words, its review
         trail, its state in the layer and the next sentence to review
@@ -46,7 +47,7 @@ from datetime import timedelta
 
 from django.core.cache import cache
 from django.db import connection, transaction
-from django.db.models import Count, F, FilteredRelation, Max, Prefetch, Q, Value
+from django.db.models import Count, F, FilteredRelation, Max, OuterRef, Prefetch, Q, Subquery, Value
 from django.db.models.functions import Coalesce
 from django.utils import timezone
 from rest_framework import status
@@ -62,7 +63,7 @@ from translation.models import Decision, Rendering, ReviewEvent, ReviewState, Se
 
 from . import hints
 from .inbox import verse_label
-from .models import record
+from .models import ChapterReads, record
 from . import people
 from .permissions import REFRESHED, admin_view, is_super_admin
 from .snapshot import snapshot
@@ -343,6 +344,9 @@ def queue(request):
         offset = max(int(request.query_params.get("offset") or 0), 0)
     except ValueError:
         raise ValidationError({"detail": "Chapter and offset are numbers."})
+    order = request.query_params.get("order") or ""
+    if order not in ("", "reads"):
+        raise ValidationError({"order": "Choose Bible order or reads.", "code": "invalid_order"})
     state = request.query_params.get("state") or ""
     if state and state not in (*STATES, "todo"):
         raise ValidationError({"state": "Choose a state.", "code": "invalid_state"})
@@ -363,8 +367,13 @@ def queue(request):
         rows, matching = rows.filter(st=state), counts[state]
     else:
         matching = total
-    page = list(rows.order_by(*BIBLE_ORDER)
-                .values_list("id", "record_id", "book", "chapter", "verse", "st", "last_id")[offset:offset + PAGE])
+    if order == "reads":
+        # The chapters readers open most first (staff/reads.py), then Bible order.
+        views = ChapterReads.objects.filter(book=OuterRef("book"), chapter=OuterRef("chapter")).values("views")[:1]
+        rows = rows.annotate(reads=Coalesce(Subquery(views), Value(0))).order_by("-reads", *BIBLE_ORDER)
+    else:
+        rows = rows.order_by(*BIBLE_ORDER)
+    page = list(rows.values_list("id", "record_id", "book", "chapter", "verse", "st", "last_id")[offset:offset + PAGE])
     ids = [r[0] for r in page]
     # For wording, where each sentence's meaning stands (its original
     # language's layer), so a flagged or unreviewed meaning shows in the list.

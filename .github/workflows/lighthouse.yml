@@ -1,0 +1,43 @@
+# A speed budget for five pages of openwordbible.org (lighthouserc.json):
+# the home page, a Gospel chapter, a psalm, the comparison page and search,
+# each loaded three times as a mid-range phone on a slow connection
+# (Lighthouse's mobile simulation). The run fails when a page's median
+# misses the budget (performance score, largest contentful paint, layout
+# shift, blocking time) and warns on page and script weight. Reports are
+# kept as the run's artifact. Daily after the morning deploy, and by hand.
+name: Speed budget
+
+on:
+  schedule:
+    - cron: "45 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lighthouse
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    name: Lighthouse on five pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: lighthouserc.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Run Lighthouse
+        run: npx --yes @lhci/cli@0.15.1 autorun
+      - name: Keep the reports
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: lighthouse
+          path: lighthouse/
+          retention-days: 14

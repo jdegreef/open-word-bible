@@ -1338,6 +1338,160 @@ def lectionary_ics(bs):
     return "\r\n".join(lines) + "\r\n"
 
 
+# --- Your Bible map (/your-bible/) and your year (/your-year/) ------------------------
+#
+# Every chapter as a square, filled in once read to the end in this browser
+# (owb.done, web/reader.js); and a summary of a year's reading (owb.readlog,
+# kept from December 2026), marks, notes and words. Private: nothing leaves
+# the browser, and there are no streaks to keep.
+
+BIBLE_MAP_PATH = "/your-bible/"
+YEAR_PATH = "/your-year/"
+
+
+def reading_books(bs):
+    """[[code, name, chapters, chapter URL with {c}]] for every book."""
+    counts = {}
+    for book, chapter in bs.chapters():
+        counts[book] = max(counts.get(book, 0), chapter)
+    return [[b, bs.chapter_book(b, "en"), counts[b], bs.url("en", bs.chapter_url(b, 0)).replace("/0/", "/{c}/")]
+            for b in bs.refs.BOOK_CODES if b in counts]
+
+
+def bible_map_page(bs):
+    data = {"books": reading_books(bs)}
+    body = f"""
+<header class="page-head">
+<h1>Your Bible map</h1>
+<p class="dek">Every chapter of the Bible is a square. Each one you read to the end in this browser fills in. Nothing is sent anywhere, and there are no streaks to keep: read at your own pace.</p>
+</header>
+<p class="bm-total" id="bm-total" aria-live="polite"></p>
+<div class="bm" id="bible-map"></div>
+<p class="actions"><a class="button ghost" href="{YEAR_PATH}">Your year in the Bible</a>
+<a class="button ghost" href="{bs.url("en", "/plans/")}">Reading plans</a></p>
+<noscript><p class="notice">The map needs JavaScript.</p></noscript>
+<p class="fine">A chapter counts once its last verse has been on screen. It is kept in this browser only, so another device has its own map.</p>
+<script type="application/json" id="bm-data">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>
+<script src="{bs.asset("more.js")}" defer></script>
+"""
+    return bs.page("en", "Your Bible map", body, path=BIBLE_MAP_PATH, current="/read/", translated=("en",),
+                   description="See every chapter of the Bible you have read, as a map that fills in. Private, "
+                               "kept in your browser, with no streaks.")
+
+
+def year_page(bs):
+    data = {"books": reading_books(bs)}
+    body = f"""
+<header class="page-head">
+<p class="eyebrow"><a href="{BIBLE_MAP_PATH}">Your Bible map</a></p>
+<h1 id="yr-title">Your year in the Bible</h1>
+<p class="dek">What you read, marked and learned this year, from what this browser keeps. It is yours alone: nothing here is sent anywhere.</p>
+</header>
+<div class="yr-pick" id="yr-pick" role="group" aria-label="Year"></div>
+<div class="yr" id="your-year"></div>
+<noscript><p class="notice">This page needs JavaScript.</p></noscript>
+<p class="fine">Days of reading are kept from December 2026, when this page began; chapters read before then are on <a href="{BIBLE_MAP_PATH}">your map</a> without a date. Marks and notes count in the year they were last changed.</p>
+<script type="application/json" id="yr-data">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>
+<script src="{bs.asset("more.js")}" defer></script>
+"""
+    return bs.page("en", "Your year in the Bible", body, path=YEAR_PATH, current="/read/", translated=("en",),
+                   description="A private summary of your year's Bible reading: chapters and books read, "
+                               "highlights, notes and words learned.")
+
+
+# --- Vote for the next language (/languages/vote/) ----------------------------------
+
+LANGUAGE_VOTE_PATH = "/languages/vote/"
+
+
+def language_vote_page(bs):
+    candidates = json.loads((bs.ROOT / "data" / "language_candidates.json").read_text(encoding="utf-8"))["languages"]
+    data = {"languages": candidates, "api": bs.API_URL, "login": bs.url("en", "/login/")}
+    have = ", ".join(bs.owb_languages.READING[c]["name"] for c in bs.LANGUAGES)
+    body = f"""
+<header class="page-head">
+<h1>Vote for the next language</h1>
+<p class="dek">The Open Word Bible is in {len(bs.LANGUAGES)} languages so far: {html.escape(have)}. Which should come next? Every language needs people who read it well to review the drafts, so if you could help, say so: the most votes and the most willing reviewers decide.</p>
+</header>
+<form class="lv-form" id="lv-form">
+<label>Your language <select id="lv-language" required><option value="">Choose a language</option></select></label>
+<label class="cls-check" id="lv-review-label"><input type="checkbox" id="lv-review"> I read this language well and could help review its drafts</label>
+<p class="fine" id="lv-signin" hidden>To offer to review, <a href="{data["login"]}?redirect={LANGUAGE_VOTE_PATH}">sign in</a> first, so we can write to you when work starts.</p>
+<button class="button" type="submit">Vote</button>
+<p class="cls-status" id="lv-status" aria-live="polite"></p>
+</form>
+<h2>The votes so far</h2>
+<ol class="lv-list" id="lv-list"><li class="fine">Loading the votes&hellip;</li></ol>
+<p class="fine">One vote a browser; vote again to change it. We keep a random number from your browser, never who you are, unless you offer to review: then your account is linked to the language so an editor can contact you. Your language isn't listed? <a href="{bs.GITHUB_URL}/issues/new">Tell us</a>.</p>
+<script type="application/json" id="lv-data">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>
+<script src="{bs.asset("more.js")}" defer></script>
+"""
+    return bs.page("en", "Vote for the next language", body, path=LANGUAGE_VOTE_PATH, current="/about/",
+                   translated=("en",),
+                   description="Choose the next language for the Open Word Bible, a free translation from Hebrew "
+                               "and Greek, and offer to help review it.")
+
+
+# ---- Tools and study pages (/tools/) ------------------------------------------
+TOOLS_PATH = "/tools/"
+
+
+def tool_groups(bs):
+    """[(heading, [(path, name, what it is for)])]: the pages here and a
+    few of the reader's, linked from the footer."""
+    return [
+        ("Study the words", [
+            (GRAMMAR_PATH, "Grammar explained", "What each Greek and Hebrew form means, in plain words."),
+            (FIND_PATH, "Grammar search", "Every verse where a word occurs in a given form."),
+            (REVIEW_WORDS_PATH, "Word review", "Spaced review of the words you saved, and starter decks."),
+            (SAY_PATH, "How to say it", "Names respelled and read aloud."),
+            (bs.MEMORIZE_PATH, "Memorize", "Learn verses by heart, a few words at a time."),
+        ]),
+        ("How we translated", [
+            (DEBATED_PATH, "Debated passages", "The verses where translations differ most, and why we chose as we did."),
+            (UNCERTAIN_PATH, "Where we weren't sure", "Every place we flagged a choice as uncertain, book by book."),
+            (READABILITY_PATH, "Readability", "How hard each level is to read, measured."),
+            (PEOPLE_PATH, "The people behind it", "Who drafted and who reviewed."),
+        ]),
+        ("Read and explore", [
+            (STORIES_PATH, "Bible stories", "A story a week for families, at the Readable level."),
+            (TREES_PATH, "Family trees", "The genealogies drawn out, with links to each verse."),
+            (bs.TIMELINE_PATH, "Timeline", "When things happened, roughly."),
+            (BIBLE_MAP_PATH, "Your Bible", "The chapters you have read, as a map of the whole Bible."),
+            (YEAR_PATH, "Your year", "Your year in the Bible: days, chapters and books."),
+        ]),
+        ("For groups, classes and churches", [
+            (CLASSROOM_PATH, "Classroom kit", "Printable interlinear worksheets and readings for a class."),
+            (CHURCH_PATH, "Church kit", "A passage as slides for worship software, and bulletin text."),
+            (LECTIONARY_PATH, "Lectionary", "The Sunday readings, with a calendar feed and a reading plan."),
+        ]),
+        ("For other sites and software", [
+            (EMBED_PATH, "Embed a verse", "Put verses on your site, and link the references in your pages."),
+            (DEVELOPERS_PATH, "For developers", "The open data files and how to use them."),
+            ("/download/", "Downloads", "The whole text in many formats, and modules for Bible software."),
+            (LANGUAGE_VOTE_PATH, "Vote for a language", "Tell us which language to translate into next."),
+        ]),
+    ]
+
+
+def tools_page(bs):
+    sections = []
+    for heading, rows in tool_groups(bs):
+        items = "".join(f'<li><a href="{path}">{html.escape(name)}</a> <span class="tool-what">{html.escape(what)}</span></li>'
+                        for path, name, what in rows)
+        sections.append(f'<section class="cls-section"><h2>{html.escape(heading)}</h2>\n<ul class="tool-list">{items}</ul></section>')
+    body = f"""
+<header class="page-head">
+<h1>Tools and study pages</h1>
+<p class="dek">Everything around the text: ways to study its words, see how it was translated, read it with others and use it elsewhere. These pages are in English for now.</p>
+</header>
+{chr(10).join(sections)}
+"""
+    return bs.page("en", "Tools and study pages", body, path=TOOLS_PATH, current="/read/", translated=("en",),
+                   description="Study tools, classroom and church kits, embeds and downloads for the Open Word Bible, "
+                               "a public-domain translation.")
+
+
 def english_pages(bs):
     """{path: html}: the English-only pages this module adds."""
     return {GRAMMAR_PATH: grammar_page(bs), FIND_PATH: find_page(bs), **uncertain_pages(bs),
@@ -1346,7 +1500,8 @@ def english_pages(bs):
             DEBATED_PATH: debated_page(bs), REVIEW_WORDS_PATH: word_review_page(bs),
             CLASSROOM_PATH: classroom_page(bs), **story_pages(bs),
             EMBED_PATH: embed_page(bs), DEVELOPERS_PATH: developers_page(bs), CHURCH_PATH: church_page(bs),
-            LECTIONARY_PATH: lectionary_page(bs)}
+            LECTIONARY_PATH: lectionary_page(bs), BIBLE_MAP_PATH: bible_map_page(bs), YEAR_PATH: year_page(bs),
+            LANGUAGE_VOTE_PATH: language_vote_page(bs), TOOLS_PATH: tools_page(bs)}
 
 
 def site_files(bs):

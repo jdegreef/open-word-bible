@@ -163,3 +163,19 @@ class Release(models.Model):
 
     def __str__(self):
         return f"{self.language} {self.name}"
+
+
+class ChapterReads(models.Model):
+    """How often each chapter was opened lately, from Cloudflare Web
+    Analytics (fetch_chapter_reads, every language's page counted
+    together), so reviewers can start where readers are."""
+    book = models.CharField(max_length=3)
+    chapter = models.PositiveSmallIntegerField()
+    views = models.PositiveIntegerField(default=0)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["book", "chapter"], name="one_count_per_chapter")]
+
+    def __str__(self):
+        return f"{self.book} {self.chapter}: {self.views}"

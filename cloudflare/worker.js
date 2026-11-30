@@ -13,6 +13,11 @@
 // read oEmbed (WordPress, Ghost, Discourse...) embed a verse from its link:
 // a blockquote that web/embed.js fills, as on /embed/.
 //
+// /api/search/ is the API's search (OWB_API_URL) through Cloudflare's cache:
+// the same search asked again within SEARCH_TTL, anywhere near the same
+// edge, is answered there, and the site's pages ask here rather than the
+// API (build_site.search_source). A deploy starts afresh.
+//
 // Everything else, and a page that does not exist, goes on to the site's
 // 404 page as before. The verses with a page of their own built (the verses
 // of the day, and in English every verse with a footnoted question of
@@ -135,10 +140,45 @@ export async function oembed(env, request) {
                 provider_url: `${origin}/`, html, width, height: null, cache_age: 86400 });
 }
 
+// ---- Search through the edge cache (/api/search/?q=...) ------------------------
+const SEARCH_TTL = 3600;
+
+export async function search(request, env) {
+  const meta = await keep(env, "/_worker/meta.json", "json");
+  if (!meta || !meta.api) return new Response("No API", { status: 503 });
+  const asked = new URL(request.url);
+  // One key for one search: parameters in order, the query trimmed.
+  const params = [...asked.searchParams.entries()].map(([k, v]) => [k, k === "q" ? v.trim().replace(/\s+/g, " ") : v])
+    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+  const query = new URLSearchParams(params).toString();
+  const cache = globalThis.caches && globalThis.caches.default;
+  const key = `${asked.origin}/api/search/?${query}&build=${meta.build || ""}`;
+  if (cache) {
+    const hit = await cache.match(key);
+    if (hit) return hit;
+  }
+  const upstream = `${meta.api}/api/search/?${query}`;
+  // The Worker asks with one of our own keys (OWB_API_KEY, a secret; the
+  // API's OWB_API_KEYS), and says which visitor is asking, so the API
+  // counts searches by visitor (backend api.views.SearchThrottle). Without
+  // the key the browser is sent to the API itself, as before.
+  if (!env.OWB_API_KEY) return Response.redirect(upstream, 307);
+  const headers = { Accept: "application/json", "X-OWB-Key": env.OWB_API_KEY,
+                    "X-OWB-Client": request.headers.get("CF-Connecting-IP") || "" };
+  const answer = await fetch(upstream, { headers });
+  const body = await answer.text();
+  const response = new Response(body, { status: answer.status, headers: {
+    "Content-Type": answer.headers.get("Content-Type") || "application/json",
+    "Cache-Control": answer.ok ? `public, max-age=${SEARCH_TTL}` : "no-store" } });
+  if (cache && answer.ok) await cache.put(key, response.clone());
+  return response;
+}
+
 export default {
   async fetch(request, env) {
     const path = new URL(request.url).pathname;
     if (path === "/oembed" || path === "/oembed/") return oembed(env, request);
+    if (path === "/api/search/" && request.method === "GET") return search(request, env);
     // /jhn/3/16 is /jhn/3/16/, as html_handling has it for files.
     if (!path.endsWith("/") && PAGE.test(`${path}/`)) {
       const to = new URL(request.url);

@@ -47,7 +47,9 @@ class SearchTest(unittest.TestCase):
             self.assertIn(f'class="tool-btn search-btn" href="{build_site.url(lang, "/search/")}"', text, page)
 
     def test_search_asks_the_api(self):
-        self.assertEqual(build_site.search_source("es"), f"{build_site.API_URL}/api/search/")
+        # Where the Worker serves the site, through it (cloudflare/worker.js search).
+        self.assertEqual(build_site.search_source("es"), "/api/search/" if build_site.WORKER_PAGES
+                         else f"{build_site.API_URL}/api/search/")
         for lang in build_site.LANGUAGES:
             data = json.loads((self.out / f"search-ui-{lang}.json").read_text(encoding="utf-8"))
             index = self.index(lang)

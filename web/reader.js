@@ -5307,6 +5307,22 @@
     document.body.appendChild(wrap);
   })();
 
+  // When: owb.readlog, {"2026-11-30": ["JHN.3", ...]}, the chapters read to
+  // the end each day, for the reader's year in review (/your-year/). In this
+  // browser only; days over three years old are dropped.
+  function logRead() {
+    var d = new Date(), day = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" +
+      ("0" + d.getDate()).slice(-2), key = DATA.book + "." + DATA.chapter, log = {};
+    try { log = JSON.parse(localStorage.getItem("owb.readlog") || "{}") || {}; } catch (e) { /* none */ }
+    var list = Array.isArray(log[day]) ? log[day] : [];
+    if (list.indexOf(key) >= 0) return;
+    list.push(key);
+    log[day] = list;
+    var oldest = (d.getFullYear() - 3) + day.slice(4);
+    Object.keys(log).forEach(function (k) { if (k < oldest) delete log[k]; });
+    try { localStorage.setItem("owb.readlog", JSON.stringify(log)); } catch (e) { /* full or blocked */ }
+  }
+
   // Chapters read to the end are kept as owb.done, {"JHN": [1, 3]}, in
   // this browser only (web/site.js ticks them in the chapter lists). A
   // chapter counts once its last verse has been on screen.
@@ -5317,6 +5333,7 @@
     var seen = new IntersectionObserver(function (entries) {
       if (!entries.some(function (x) { return x.isIntersecting; }) || document.prerendering) return;
       seen.disconnect();
+      logRead();
       var all = {};
       try { all = JSON.parse(localStorage.getItem("owb.done") || "{}") || {}; } catch (e) { /* none */ }
       var list = Array.isArray(all[DATA.book]) ? all[DATA.book] : [];

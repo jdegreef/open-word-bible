@@ -760,6 +760,16 @@ services:
           property: connectionString
       - key: OWB_SITE_URL
         value: https://openwordbible.org
+      # Cloudflare Web Analytics, read once a day for the review queue's
+      # "most read first" order (backend/staff/reads.py): an API token with
+      # Account Analytics: Read, the account ID and the Web Analytics site
+      # tag. Set in the dashboard; unset, nothing is fetched.
+      - key: CF_API_TOKEN
+        sync: false
+      - key: CF_ACCOUNT_ID
+        sync: false
+      - key: CF_ANALYTICS_SITE_TAG
+        sync: false
       - key: OWB_SUPER_ADMIN_EMAILS
         sync: false
       - key: EMAIL_HOST

@@ -38,6 +38,12 @@ python backend/manage.py send_alerts
 # A declined fix causes no deploy, so this can't wait for one. Says so and
 # stops without OWB_GITHUB_TOKEN; never fails the job.
 python backend/manage.py sync_fixes || true
+# Once a day, how often each chapter is read (Cloudflare Web Analytics), for
+# the review queue's "most read first" order (staff/reads.py). Never fails
+# the job; does nothing without the CF_* settings.
+if [ "$(date -u +%H)" = "03" ]; then
+  python backend/manage.py fetch_chapter_reads || true
+fi
 # Each reading language's content checks, measured and kept in the database
 # (staff/checks.py), so the admin's Checks page opens on them rather than
 # measuring for 10-15 seconds a language. Only languages whose content

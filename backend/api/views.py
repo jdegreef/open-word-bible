@@ -21,6 +21,8 @@ GET /api/words/find/?language=grc&lemma=ἀγαπάω&tense=A&mood=M
                                          form occur (find_words), for /grammar/find/
 GET /healthz                             liveness check
 """
+import ipaddress
+
 from django.db import connection
 from django.http import JsonResponse
 from rest_framework.decorators import api_view, throttle_classes
@@ -28,6 +30,7 @@ from rest_framework.exceptions import NotFound, ValidationError
 from rest_framework.response import Response
 from rest_framework.throttling import UserRateThrottle
 
+from config import access
 from owb import refs, versification
 from texts.models import Edition, Verse, Word
 from translation import search as site_search
@@ -139,8 +142,19 @@ def passages(request, book, chapter):
 
 
 class SearchThrottle(UserRateThrottle):
-    """Searches per visitor (or account) a minute: settings REST_FRAMEWORK."""
+    """Searches per visitor (or account) a minute: settings REST_FRAMEWORK.
+    A search the Cloudflare Worker passes on (cloudflare/worker.js search)
+    comes from Cloudflare's address with one of our keys, so it is counted
+    by the visitor's address the Worker sends as X-OWB-Client."""
     scope = "search"
+
+    def get_ident(self, request):
+        if access.has_key(request):
+            try:
+                return str(ipaddress.ip_address(request.headers.get("X-OWB-Client", "").strip()))
+            except ValueError:
+                pass
+        return super().get_ident(request)
 
 
 def _number(params, name, default, low, high):

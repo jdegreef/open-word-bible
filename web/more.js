@@ -617,6 +617,203 @@
       }
     }
   })();
+  // ---- Your Bible map (/your-bible/) ---------------------------------------------
+  function readDone() {
+    try { return JSON.parse(localStorage.getItem("owb.done") || "{}") || {}; } catch (e) { return {}; }
+  }
+  (function () {
+    var DATA = json("bm-data"), box = document.getElementById("bible-map");
+    if (!DATA || !box) return;
+    var done = readDone(), read = 0, all = 0;
+    DATA.books.forEach(function (b, i) {
+      if (b[0] === "MAT") box.appendChild(el("h2", "bm-part", "New Testament"));
+      if (i === 0) box.appendChild(el("h2", "bm-part", "Old Testament"));
+      var have = Array.isArray(done[b[0]]) ? done[b[0]] : [];
+      var row = el("div", "bm-book"), name = el("a", "bm-name", b[1]);
+      name.href = b[3].replace("{c}", 1);
+      row.appendChild(name);
+      var grid = el("div", "bm-grid");
+      for (var c = 1; c <= b[2]; c++) {
+        var a = el("a", "bm-ch" + (have.indexOf(c) >= 0 ? " read" : ""));
+        a.href = b[3].replace("{c}", c);
+        a.title = b[1] + " " + c;
+        a.setAttribute("aria-label", b[1] + " " + c + (have.indexOf(c) >= 0 ? ", read" : ""));
+        grid.appendChild(a);
+      }
+      read += have.filter(function (c) { return c >= 1 && c <= b[2]; }).length;
+      all += b[2];
+      row.appendChild(grid);
+      row.appendChild(el("span", "bm-count", have.length + "/" + b[2]));
+      box.appendChild(row);
+    });
+    document.getElementById("bm-total").textContent = read
+      ? read.toLocaleString() + " of " + all.toLocaleString() + " chapters read (" + Math.floor(read * 100 / all) + "%)."
+      : "Nothing read to the end yet in this browser. Pick any chapter to begin.";
+  })();
+  // ---- Your year in the Bible (/your-year/) ---------------------------------------
+  (function () {
+    var DATA = json("yr-data"), box = document.getElementById("your-year");
+    if (!DATA || !box) return;
+    var names = {}, order = {};
+    DATA.books.forEach(function (b, i) { names[b[0]] = b[1]; order[b[0]] = i; });
+    function read(key) {
+      try { return JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch (e) { return {}; }
+    }
+    var log = read("owb.readlog"), marks = read("owb.marks"), notes = read("owb.notes"), words = read("owb.words");
+    var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    var years = {};
+    Object.keys(log).forEach(function (d) { years[d.slice(0, 4)] = true; });
+    var now = new Date().getFullYear();
+    years[now] = true;
+    var list = Object.keys(years).sort().reverse(), pick = document.getElementById("yr-pick");
+    function inYear(at, y) { return at && new Date(at).getFullYear() === +y; }
+    function stat(n, label) {
+      var d = el("div", "yr-stat");
+      d.appendChild(el("b", null, n.toLocaleString()));
+      d.appendChild(el("span", null, label));
+      return d;
+    }
+    function draw(y) {
+      document.getElementById("yr-title").textContent = "Your " + y + " in the Bible";
+      Array.prototype.forEach.call(pick.children, function (b) { b.setAttribute("aria-pressed", b.textContent === y ? "true" : "false"); });
+      box.textContent = "";
+      var chapters = {}, months = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], days = 0, books = {};
+      Object.keys(log).forEach(function (d) {
+        if (d.slice(0, 4) !== y) return;
+        days++;
+        log[d].forEach(function (k) {
+          chapters[k] = true;
+          months[+d.slice(5, 7) - 1]++;
+          var b = k.split(".")[0];
+          books[b] = (books[b] || 0) + 1;
+        });
+      });
+      var kept = function (all, test) {
+        return Object.keys(all).filter(function (k) { return inYear(all[k].at, y) && test(all[k]); }).length;
+      };
+      var stats = el("div", "yr-stats");
+      stats.appendChild(stat(Object.keys(chapters).length, "chapters read"));
+      stats.appendChild(stat(Object.keys(books).length, "books opened"));
+      stats.appendChild(stat(days, "days with reading"));
+      stats.appendChild(stat(kept(marks, function (m) { return m.h; }), "verses highlighted"));
+      stats.appendChild(stat(kept(marks, function (m) { return m.n; }) + kept(notes, function (m) { return m.n; }), "notes written"));
+      stats.appendChild(stat(kept(words, function (w) { return w.s; }), "Greek and Hebrew words saved"));
+      box.appendChild(stats);
+      if (!days) {
+        box.appendChild(el("p", "notice", "No dated reading for " + y + " in this browser yet. Read a chapter to the end and it will count here."));
+        return;
+      }
+      box.appendChild(el("h2", null, "Month by month"));
+      var chart = el("div", "yr-months"), top = Math.max.apply(null, months) || 1;
+      months.forEach(function (n, i) {
+        var col = el("div", "yr-month");
+        var bar = el("span", "yr-bar");
+        bar.style.height = Math.round(n * 100 / top) + "%";
+        col.title = MONTHS[i] + ": " + n + " chapters";
+        col.appendChild(el("span", "yr-n", n ? String(n) : ""));
+        col.appendChild(bar);
+        col.appendChild(el("span", "yr-m", MONTHS[i]));
+        chart.appendChild(col);
+      });
+      box.appendChild(chart);
+      box.appendChild(el("h2", null, "Where you read most"));
+      var ol = el("ol", "yr-books");
+      Object.keys(books).sort(function (a, b) { return books[b] - books[a] || order[a] - order[b]; }).slice(0, 5)
+        .forEach(function (b) { ol.appendChild(el("li", null, names[b] + ": " + books[b] + " chapter" + (books[b] === 1 ? "" : "s"))); });
+      box.appendChild(ol);
+      var last = Object.keys(marks).filter(function (k) { return inYear(marks[k].at, y) && marks[k].h && marks[k].text; })
+        .sort(function (a, b) { return marks[b].at - marks[a].at; })[0];
+      if (last) {
+        box.appendChild(el("h2", null, "A verse you highlighted"));
+        var q = el("blockquote", "yr-verse", marks[last].text);
+        box.appendChild(q);
+        var p = last.split(".");
+        box.appendChild(el("p", "fine", (names[p[0]] || p[0]) + " " + p[1] + ":" + p[2]));
+      }
+    }
+    list.forEach(function (y) {
+      var b = el("button", "tag-chip", y);
+      b.type = "button";
+      b.addEventListener("click", function () { draw(y); });
+      pick.appendChild(b);
+    });
+    pick.hidden = list.length < 2;
+    draw(String(now));
+  })();
+  // ---- Vote for the next language (/languages/vote/) ----------------------------
+  (function () {
+    var DATA = json("lv-data"), form = document.getElementById("lv-form");
+    if (!DATA || !form) return;
+    var pick = document.getElementById("lv-language"), review = document.getElementById("lv-review");
+    var status = document.getElementById("lv-status"), listBox = document.getElementById("lv-list");
+    var names = {};
+    DATA.languages.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).forEach(function (l) {
+      names[l.code] = l.name;
+      var o = el("option", null, l.name);
+      o.value = l.code;
+      pick.appendChild(o);
+    });
+    var voter;
+    try {
+      voter = localStorage.getItem("owb.voter");
+      if (!voter) {
+        voter = Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(16)), function (x) {
+          return ("0" + x.toString(16)).slice(-2);
+        }).join("");
+        localStorage.setItem("owb.voter", voter);
+      }
+    } catch (e) { voter = null; }
+    var account = null;
+    try { account = JSON.parse(localStorage.getItem("owb.account") || "null"); } catch (e) { /* none */ }
+    var token = account && account.token;
+    if (!token) {
+      review.disabled = true;
+      document.getElementById("lv-signin").hidden = false;
+    }
+    function load() {
+      fetch(DATA.api + "/api/languages/votes" + (voter ? "?voter=" + voter : "")).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      }).then(function (d) {
+        listBox.textContent = "";
+        var codes = Object.keys(d.votes).sort(function (a, b) { return d.votes[b] - d.votes[a] || (names[a] || "").localeCompare(names[b] || ""); });
+        var top = d.votes[codes[0]] || 1;
+        if (!codes.length) listBox.appendChild(el("li", "fine", "No votes yet. Be the first."));
+        codes.forEach(function (c) {
+          if (!names[c]) return;
+          var li = el("li", "lv-row");
+          li.appendChild(el("span", "lv-name", names[c]));
+          var bar = el("span", "lv-bar");
+          bar.style.width = Math.max(2, Math.round(d.votes[c] * 100 / top)) + "%";
+          li.appendChild(bar);
+          var r = d.reviewers[c] || 0;
+          li.appendChild(el("span", "lv-n", d.votes[c] + (d.votes[c] === 1 ? " vote" : " votes") +
+            (r ? ", " + r + (r === 1 ? " reviewer" : " reviewers") : "")));
+          listBox.appendChild(li);
+        });
+        if (d.mine) {
+          pick.value = d.mine.language;
+          review.checked = d.mine.review;
+          status.textContent = "Your vote: " + (names[d.mine.language] || d.mine.language) + ". Vote again to change it.";
+        }
+      }).catch(function () { listBox.textContent = ""; listBox.appendChild(el("li", "fine", "The votes couldn\u2019t be loaded just now.")); });
+    }
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (!voter) { status.textContent = "Voting needs this browser to keep a small note (local storage)."; return; }
+      var headers = { "Content-Type": "application/json" };
+      if (token) headers.Authorization = "Bearer " + token;
+      fetch(DATA.api + "/api/languages/vote", { method: "POST", headers: headers,
+        body: JSON.stringify({ language: pick.value, voter: voter, review: review.checked && !!token }) })
+        .then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          status.textContent = "Thank you. Your vote for " + names[pick.value] + " is counted." +
+            (review.checked ? " We will write to you when work on it begins." : "");
+          load();
+        }).catch(function () { status.textContent = "The vote couldn\u2019t be sent. Please try again."; });
+    });
+    load();
+  })();
   // ---- Bible stories (/stories/N/): larger text, remembered ------------------
   (function () {
     var story = document.getElementById("story"), button = document.getElementById("story-size");

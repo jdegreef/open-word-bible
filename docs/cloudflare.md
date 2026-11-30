@@ -65,6 +65,14 @@ lets a browser's visit to a missing file reach the Worker at all.
    The next green push to main deploys to
    `open-word-bible.<account>.workers.dev`. Check pages, headers and
    redirects there.
+4. Optional, for searches answered at the edge: add one more key to the
+   API's `OWB_API_KEYS` (Render dashboard, owb-api) and give the same key
+   to the Worker as a secret, `npx wrangler secret put OWB_API_KEY` in
+   `cloudflare/`. The site's search then asks `/api/search/` on its own
+   domain; the Worker answers a search it has seen in the last hour from
+   Cloudflare's cache and passes the rest to the API with the key and the
+   visitor's address, so the API's per-visitor limit still holds. Without
+   the secret the Worker sends each search on to the API, as before.
 
 ## Moving the domain
 
