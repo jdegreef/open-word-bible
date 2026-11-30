@@ -18,7 +18,7 @@ GET /api/search/?q=light&lang=en         search the site's passages, sentences, 
                                          count in "totals")
 GET /api/words/find/?language=grc&lemma=ἀγαπάω&tense=A&mood=M
                                          the verses where Greek or Hebrew words of a
-                                         form occur (find_words), for /grammar/search/
+                                         form occur (find_words), for /grammar/find/
 GET /healthz                             liveness check
 """
 import ipaddress

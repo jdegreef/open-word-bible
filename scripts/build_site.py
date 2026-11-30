@@ -5892,7 +5892,7 @@ def word_static_html(lemma, e, lang="en"):
                    f'{ui["term"]} \u2192</a></p>')
     if lang == "en":
         language = "grc" if e["lang"] == "grc" else "hbo"
-        out.append(f'<p class="fine"><a href="/grammar/search/?language={language}&amp;lemma={urllib.parse.quote(lemma)}">'
+        out.append(f'<p class="fine"><a href="/grammar/find/?language={language}&amp;lemma={urllib.parse.quote(lemma)}">'
                    f'Every form of this word, by grammar</a></p>')
     decisions = [d for d in e["d"] if d["layer"] == "meaning" or d["lang"] == lang]
     cards = []
