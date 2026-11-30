@@ -139,12 +139,24 @@ def _kinds(hits):
     return out
 
 
+def stamped(key, stamp):
+    """What is kept under key for stamp, or None. Each answer has one key
+    with its stamp inside, so a new one replaces the old: stamped keys
+    piled up in the 25 MB cache and pushed out the answers still in use."""
+    kept = cache.get(key)
+    return kept["value"] if kept and kept.get("stamp") == stamp else None
+
+
+def keep(key, stamp, value, seconds=86400):
+    cache.set(key, {"stamp": stamp, "value": value}, seconds)
+
+
 def _english_stop(recs):
-    key = f"staff.checks.en-stop.{_stamp('en')}"
-    stop = cache.get(key)
+    stamp = _stamp("en")
+    stop = stamped("staff.checks.en-stop", stamp)
     if stop is None:
         stop = cc.language_function_words(recs, "en")
-        cache.set(key, stop, 86400)
+        keep("staff.checks.en-stop", stamp, stop)
     return stop
 
 
@@ -180,7 +192,7 @@ def content_stamp(lang):
 def store(lang, stamp, answer, seconds=0.0):
     ChecksAnswer.objects.update_or_create(language=lang,
                                           defaults={"stamp": stamp, "answer": answer, "seconds": seconds})
-    cache.set(f"staff.checks.{lang}.{stamp}", answer, 86400)
+    keep(f"staff.checks.{lang}", stamp, answer)
 
 
 def precompute(lang, force=False):
@@ -197,17 +209,21 @@ def precompute(lang, force=False):
     return took
 
 
+def cached(lang, stamp=None):
+    """lang's answer in the cache for the content as it is, or None."""
+    return stamped(f"staff.checks.{lang}", content_stamp(lang) if stamp is None else stamp)
+
+
 def kept_answer(lang):
     """lang's answer for the content as it is: from the cache, else the
     ChecksAnswer row, else measured now (and kept in both)."""
     stamp = content_stamp(lang)
-    key = f"staff.checks.{lang}.{stamp}"
-    answer = cache.get(key)
+    answer = cached(lang, stamp)
     if answer is not None:
         return answer
     row = ChecksAnswer.objects.filter(language=lang, stamp=stamp).values_list("answer", flat=True).first()
     if row is not None:
-        cache.set(key, row, 86400)
+        keep(f"staff.checks.{lang}", stamp, row)
         return row
     start = time.perf_counter()
     answer = measure(lang)

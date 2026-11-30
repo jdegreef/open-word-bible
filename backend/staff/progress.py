@@ -18,12 +18,14 @@ reader.
 """
 import json
 import logging
+import threading
 import urllib.request
 from datetime import timedelta
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
+from django.db import connections
 from django.db.models import CharField, Count, F, Func, Max, Q, Value
 from django.db.models.functions import TruncWeek
 from django.utils import timezone
@@ -216,11 +218,28 @@ def _ci_status():
     background while the kept copy is shown (staff/kept.py)."""
     if cache.get("staff.kept.ci.failed"):
         return None   # GitHub failed a minute ago: don't make the page wait on it again
+    # None kept (evicted, or the first visit after a deploy): read it in the
+    # background and say "unknown" now, rather than hold the page for up to
+    # 10 s of GitHub (warm_admin reads it after each import).
+    if cache.get("staff.kept.ci") is None:
+        if cache.add("staff.kept.ci.refreshing", 1, 300):
+            threading.Thread(target=_read_ci_quietly, daemon=True).start()
+        return None
     try:
         return kept.kept("staff.kept.ci", _read_ci, 300)
     except CIUnreachable:
         cache.set("staff.kept.ci.failed", 1, 60)
         return None
+
+
+def _read_ci_quietly():
+    try:
+        kept._read("staff.kept.ci", _read_ci)
+    except Exception:   # noqa: BLE001 -- unknown until the next try
+        cache.set("staff.kept.ci.failed", 1, 60)
+    finally:
+        cache.delete("staff.kept.ci.refreshing")
+        connections.close_all()
 
 
 class CIUnreachable(Exception):
@@ -324,10 +343,12 @@ def _summary(fresh=False):
     stamps = _stamps()
     # SUMMARY_SHAPE: raise when what is kept here changes, so an entry kept
     # by the code before a deploy isn't read as the new shape.
-    key = f"staff.overview.{SUMMARY_SHAPE}.{stamps[1]}"
-    out = None if fresh else cache.get(key)
-    if out is not None:
-        return out
+    # One key, its stamp inside: a new review overwrites it rather than
+    # adding a key per approval.
+    key, stamp = f"staff.overview.{SUMMARY_SHAPE}", stamps[1]
+    kept = None if fresh else cache.get(key)
+    if kept and kept.get("stamp") == stamp:
+        return kept["value"]
     books = _coverage()
     statuses = {}
     for b in books:
@@ -351,7 +372,7 @@ def _summary(fresh=False):
         "reviewed": _reviewed(),
         "counted_at": timezone.now(),
     }
-    cache.set(key, out, 7 * 86400)
+    cache.set(key, {"stamp": stamp, "value": out}, 7 * 86400)
     return out
 
 

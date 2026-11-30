@@ -189,7 +189,7 @@ class KeptAnswerTest(ChecksBase):
         self.assertEqual(d["notes"]["total"], 1)
         self.assertEqual(d["language"], "id")
         # And puts it back in the cache.
-        self.assertIsNotNone(cache.get(f"staff.checks.id.{checks.content_stamp('id')}"))
+        self.assertIsNotNone(checks.cached("id"))
 
     def test_measures_again_once_the_content_has_changed(self):
         checks.precompute("id")

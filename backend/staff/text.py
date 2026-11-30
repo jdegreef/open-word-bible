@@ -84,8 +84,9 @@ def decisions(request):
 def terms(request):
     # Kept until the content or the key terms change (warm_admin fills it
     # after a deploy).
-    key = f"staff.terms.{consistency.TERMS_DIGEST}.{consistency._stamp()}"
-    cached = cache.get(key)
+    stamp = f"{consistency.TERMS_DIGEST}.{consistency._stamp()}"
+    kept = cache.get("staff.terms")
+    cached = kept["value"] if kept and kept.get("stamp") == stamp else None
     if cached is None:
         # The sentences come from consistency's lookup: two queries for every
         # term, in Bible order. The languages each is drafted in, one more.
@@ -104,6 +105,6 @@ def terms(request):
                            "by_language": by_lang,
                            "first": [{"verse": r["refs"][0], "label": verse_label(r["refs"][0])}
                                      for r in rows[:8] if r["refs"]]})
-        cache.set(key, cached, 7 * 86400)
+        cache.set("staff.terms", {"stamp": stamp, "value": cached}, 7 * 86400)   # one key, overwritten
     return Response({"terms": cached,
                      "languages": [{"code": c, "name": lang["name"]} for c, lang in languages.READING.items()]})
