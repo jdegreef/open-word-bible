@@ -10156,8 +10156,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("-o", "--output", default=str(ROOT / "site"))
     args = ap.parse_args()
-    for rel in build(Path(args.output)):
-        print(f"built {rel}")
+    # One line, not one per file: the 72,000 lines a full build listed filled
+    # CI's log until GitHub cut it off, failing tests' output with it.
+    print(f"built {len(build(Path(args.output))):,} files in {args.output}")
 
 
 if __name__ == "__main__":
