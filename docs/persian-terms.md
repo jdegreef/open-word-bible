@@ -604,6 +604,70 @@ For reviewers:
 - مدافع for the Advocate. The Old Version's تسلی‌دهنده is well known; a
   reviewer may prefer it or یاور.
 
+### Joshua
+
+- **Address**: God and Joshua use تو to one person and شما to the people.
+  Subordinates who speak to Joshua (the eastern tribes in 1:16-18, the
+  scouts in 2 and 7:3, the Gibeonites in 9-10, the house of Joseph in
+  17:14-16), and Joshua speaking to the commander in 5:14, say تو at L and the polite شما at B and R, each with a
+  decision. Caleb speaks to Joshua as an old companion, with تو at every
+  level (14:6-12). Where the Hebrew has Israel or the house of Joseph
+  speak as one ("me", 9:7, 17:14), L keeps the singular and B and R use
+  ما.
+- **Moses and Joshua**: "the slave of the LORD" is بندهٔ خداوند (L) /
+  خادم خداوند (B, R), as in Deuteronomy 34:5.
+- **Holy war words**: cherem as a verb is بالکل هلاک کرد (L) / برای
+  نابودی وقف کرد (B) / به‌کلی نابود کرد، چون وقف خداوند بود (R, with
+  the divine_name span); the devoted things are حرام (L) / چیزهای
+  وقف‌شده (B, R). Forced labor is بندگان خراج‌گزار or غلام (L) / بیگاری
+  or برده (B, R). Hamstringing horses is پی کردن (L, B).
+- **Worship words**: the ark تابوت عهد (L) / صندوق عهد (B, R); the
+  ram's-horn trumpet کرنای یوبیل (L) / شاخ قوچ (B) / شیپور ساخته از شاخ
+  قوچ (R); the tent of meeting خیمهٔ اجتماع (L) / خیمهٔ ملاقات (B, R);
+  Passover فصح (L) / عید پسح (B, R); the offerings by fire هدایای آتشین
+  (L) / هدایای خوراکی (B, R); torah شریعت (L, B) / تعلیم (R), and "the
+  book of the law of Moses" کتاب تورات موسی (L, B) / کتاب تعلیم موسی
+  (R). The altar of 22:34 is عید at L (the Hebrew name) and شاهد at B and
+  R.
+- **People**: the Levitical priests لاویان کهنه (L) / کاهنان لاوی (B) /
+  کاهنان از سبط لاوی (R); the avenger of blood and the cities of refuge
+  as in Numbers 35 and Deuteronomy 19 (R شهرهای امن). Tribe names with
+  "sons of" are بنی‌X at L (بنی‌رؤبین، بنی‌یهودا، بنی‌یوسف) and نسل X,
+  X‌یان or سبط X at B and R; none has a span, since بنی carries no gender.
+  Clan lists use قبایل (L) / طایفه به طایفه (B) / خاندان به خاندان or
+  طایفه به طایفه (R). "Thousands of Israel" is هزاره‌ها (L) / طایفه‌ها (B,
+  R).
+- **Land words**: the Shephelah شفله (L) / دامنه‌های غربی (B, R); the
+  Negev جنوب (L) / نگب (B) / بیابان جنوبی (R); the Arabah عربه (L, B) /
+  درهٔ اردن (R); Chinneroth کنروت (L, B) / دریاچهٔ جلیل (R); the Salt
+  Sea دریای نمک (L) / دریای مرده (B, R); the Great Sea دریای بزرگ (L, B)
+  / دریای مدیترانه (R); yam suf دریای نی (L) / دریای سرخ (B, R); the
+  River نهر (L) / رود (B) / رود فرات (R); the plateau همواری (L) / فلات
+  (B) / دشت بلند (R); pasturelands حوالی (L) / چراگاه‌ها (B, R); the
+  "daughters" of a city قصبه‌ها (L) / شهرها (B, R). "Right" and "left"
+  for south and north stay at L only (17:7, 19:27).
+- **Names and places**: راحاب; عخان بن کرمی; عای, بیت‌آون, بیت‌ئیل,
+  جلجال, جبعون, کفیره, بئیروت, قریه‌یعاریم; ادونی‌صدق, مقیده, عزیقه,
+  بیت‌حورون, ایلون (Aijalon), الون (Elon, 19:43); کتاب یاشر; یابین
+  پادشاه حاصور, آب‌های مروم, مسرفوت‌مایم; عناقیان; لبو حمات (B, R) /
+  مدخل حمات (L); کالیب بن یفنهٔ قنزی, عتنیئیل, عکسه; صلفحاد and his
+  daughters as in Numbers; شیلوه; تمنه‌سارح; فینحاس; Shinar شنعار (L) /
+  بابل (B, R); Gibeah of Phinehas تل فینحاس (L) / جبعه (B, R); the unit
+  qesitah قسیطه (L) / سکهٔ نقره (B, R). The long town lists in 15, 18,
+  19 and 21 use the same names at every level: "and" between names at L,
+  commas at B and R.
+- **NT matches**: 1:5 «تو را رها نخواهم کرد و ترک نخواهم نمود» as in
+  Hebrews 13:5; Rahab is راحاب as in Hebrews 11:31 and James 2:25.
+
+For reviewers:
+
+- "Sons of Israel" again has no gender span (see Exodus to Deuteronomy).
+- R adds "as given over to the LORD" to every cherem verb, as the English
+  R does, so R has more divine_name spans than L and B in 6, 8, 10 and 11.
+- The town lists were drafted from the Old Version's spellings where we
+  know them; a reader should check rare names (for example 15:21-62 and
+  19:2-46) against a modern Persian atlas.
+
 ### Luke
 
 People: تئوفیلوس, زکریا, ابیا, الیزابت, جبرئیل, قیصر آگوستوس, کورینیوس,
