@@ -647,7 +647,7 @@ OWBAdmin.module(function (A) {
   // and how it ended. Editors reply, file a fix, decline (with why) or
   // resolve; the reviewer who flagged it replies.
   var FLAG_OUTCOME = { open: ["Open", "bad"], fix: ["Fix requested", "info"], declined: ["Declined", ""],
-    resolved: ["Resolved", "good"], approved: ["Approved again", "good"] };
+    resolved: ["Resolved", "good"], approved: ["Approved again", "good"], fixed: ["Fix merged", "good"] };
   function flagCard(f, mine) {
     var editor = A.ME.admin.indexOf("inbox") >= 0;
     var card = h("article", { class: "admin-message admin-flag" });
@@ -697,18 +697,27 @@ OWBAdmin.module(function (A) {
     card.appendChild(status);
     return card;
   }
-  var FLAGS = { closed: "" };
+  var FLAGS = { closed: "", layer: "", offset: 0 };
   VIEWS.flags = function () {
-    return api("/api/admin/review/flags/" + (FLAGS.closed ? "?closed=1" : "")).then(function (d) {
-      var shown = h("label", { class: "admin-check" }, h("input", { type: "checkbox", checked: !!FLAGS.closed, onchange: function () {
-        FLAGS.closed = this.checked ? "1" : ""; keepAddress(true); route();
+    var f = FLAGS;
+    f.offset = Math.max(0, parseInt(f.offset, 10) || 0);
+    var q = ["offset=" + f.offset, f.closed ? "closed=1" : "", f.layer ? "layer=" + encodeURIComponent(f.layer) : ""].filter(Boolean).join("&");
+    return api("/api/admin/review/flags/?" + q).then(function (d) {
+      var shown = h("label", { class: "admin-check" }, h("input", { type: "checkbox", checked: !!f.closed, onchange: function () {
+        f.closed = this.checked ? "1" : ""; f.offset = 0; keepAddress(true); route();
       } }), " Show flags settled in the last 30 days");
+      var layerSel = select("flags-layer", [["", "Every layer"]].concat((d.layers || []).map(function (l) { return [l.code, l.name]; })), f.layer);
+      layerSel.setAttribute("aria-label", "Layer");
+      layerSel.addEventListener("change", function () { f.layer = layerSel.value; f.offset = 0; keepAddress(true); route(); });
+      var pages = A.pager(d, d.flags.length, "flags", function (o) { f.offset = o; route(); });
       return [head("Text", "Reviewer flags", "Problems reviewers have flagged, newest first, each with its conversation. A flag ends when an editor files a fix that merges, declines it with a reason or resolves it, or when the layer is approved again. The reviewer hears each reply."),
-        h("div", { class: "admin-toolbar" }, shown),
-        d.flags.length ? h("div", { class: "admin-messages" }, d.flags.map(function (f) { return flagCard(f, false); })) : h("p", { class: "admin-ok" }, "No open flags.")];
+        h("div", { class: "admin-toolbar" }, layerSel, shown),
+        d.flags.length ? h("div", { class: "admin-messages" }, d.flags.map(function (x) { return flagCard(x, false); }))
+          : h("p", { class: "admin-ok" }, f.layer ? "No open flags in this layer." : "No open flags."),
+        pages];
     });
   };
-  A.filtered("flags", FLAGS);
+  A.filtered("flags", FLAGS, { closed: "", layer: "", offset: 0 });
 
   // Changes: what each import (each deploy) changed in sentences already
   // drafted, word by word.
@@ -821,9 +830,10 @@ OWBAdmin.module(function (A) {
           tile(num(d.overdue.length), "assignments overdue", d.overdue.length ? "bad" : ""),
           tile(num(d.blocked.length), "books with open flags", d.blocked.length ? "warn" : ""),
           tile(num(d.undrafted.length), "books English has and " + name + " hasn't, in whole or part")),
-        block("Drafted, nobody reviewing", "Books drafted in " + name + " with no open review assignment and not every sentence approved.",
-          d.unassigned.length ? [table(["Book", "Approved", ""], d.unassigned.map(function (b) {
-            return h("tr", null, h("th", { scope: "row" }, b.name), h("td", null, bar(b.approved, b.drafted), " " + num(b.approved) + " of " + num(b.drafted)),
+        block("Drafted, nobody reviewing", "Chapters drafted in " + name + " that no open review assignment covers and aren't all approved.",
+          d.unassigned.length ? [table(["Book", "Chapters nobody has", "Approved", ""], d.unassigned.map(function (b) {
+            return h("tr", null, h("th", { scope: "row" }, b.name), h("td", null, b.chapters),
+              h("td", null, bar(b.approved, b.drafted), " " + num(b.approved) + " of " + num(b.drafted)),
               h("td", null, mayAssign ? h("a", { href: "#assignments" }, "Assign") : null, " ", queueLink(f.lang, b.code, "todo", "Queue")));
           }))] : [], "Every book drafted in " + name + " is assigned or approved."),
         block("Reviewers", null, d.reviewers.length ? [table(["Reviewer", "Assigned", "Last approval"], d.reviewers.map(function (r) {
@@ -838,7 +848,7 @@ OWBAdmin.module(function (A) {
         block("Held up by flags", "Books with open flags in the " + name + " wording; those with a fix request filed are waiting on it.",
           d.blocked.length ? [table(["Book", "Open flags", "Waiting on a fix"], d.blocked.map(function (b) {
             return h("tr", null, h("th", { scope: "row" }, b.name), h("td", { class: "admin-num" }, num(b.flags)), h("td", { class: "admin-num" }, num(b.fixing)));
-          })), h("p", null, h("a", { href: "#flags" }, "Open the flags"))] : [], "No open flags in " + name + "."),
+          })), h("p", null, h("a", { href: "#flags?layer=" + encodeURIComponent(f.lang) }, "Open the " + name + " flags"))] : [], "No open flags in " + name + "."),
         block("Still to draft", "Books English has that " + name + " hasn't, or has in part." + (d.jobs.length ? " Open drafting jobs: " + d.jobs.map(function (j) { return "#" + j.number; }).join(", ") + "." : ""),
           d.undrafted.length ? [table(["Book", "Drafted", ""], d.undrafted.map(function (b) {
             return h("tr", null, h("th", { scope: "row" }, b.name), h("td", null, bar(b.drafted, b.of), " " + num(b.drafted) + " of " + num(b.of)),
@@ -878,7 +888,7 @@ OWBAdmin.module(function (A) {
         return h("li", null, pill(c.ok ? "Ready" : c.count ? num(c.count) : "Not ready", c.ok ? "good" : "warn"), " ",
           h("a", { href: c.href }, c.label), c.detail ? h("span", { class: "admin-sub" }, ": " + c.detail) : null);
       })),
-      form, status,
+      A.ME.admin.indexOf("inbox") >= 0 ? [form, status] : h("p", { class: "admin-sub" }, "Editors and super admins cut releases."),
       h("p", { class: "admin-sub" }, h("a", { href: "#export?lang=" + lang }, "Export " + r.language.name), " for Bible software and apps, from the same text."),
       r.releases.length ? table(["Release", "Cut", "Commit", "Since the one before"], r.releases.map(function (x) {
         var t = (x.summary || {}).totals || {};

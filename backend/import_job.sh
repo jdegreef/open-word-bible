@@ -29,7 +29,15 @@ python backend/manage.py import_texts --missing || exit $?
 python backend/manage.py import_content --if-texts-loaded --budget "$BUDGET" \
   --search-budget "$SEARCH_BUDGET" --deadline "$END" --separate-processes
 status=$?
+# Every review layer's approvals compared with what the import left, here
+# rather than in the first reviewer's page. Never fails the job.
+python backend/manage.py refresh_reviews || true
 python backend/manage.py send_alerts
+# Fix requests settled on GitHub since: readers told of merged changes, and
+# messages whose fix was declined back in the inbox with a reply drafted.
+# A declined fix causes no deploy, so this can't wait for one. Says so and
+# stops without OWB_GITHUB_TOKEN; never fails the job.
+python backend/manage.py sync_fixes || true
 # Once a day, how often each chapter is read (Cloudflare Web Analytics), for
 # the review queue's "most read first" order (staff/reads.py). Never fails
 # the job; does nothing without the CF_* settings.

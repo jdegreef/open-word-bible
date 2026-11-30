@@ -246,8 +246,10 @@ def _verse_ranges(verses):
     return "; ".join(parts)
 
 
-def release_notes(lang, since, until):
-    """What changed in lang from since to until (aware datetimes), by book."""
+def release_notes(lang, since, until, diffs=True):
+    """What changed in lang from since to until (aware datetimes), by book.
+    diffs=False leaves out the word-by-word differences, for a caller that
+    keeps only the totals (cutting a release)."""
     runs = ImportRun.objects.filter(started_at__gte=since, started_at__lt=until)
     drafted_counts = {}
     for counts in runs.values_list("drafted", flat=True):
@@ -280,10 +282,12 @@ def release_notes(lang, since, until):
         book(row.book)["renderings"].append({
             "record": rid, "verse": row.verse, "label": verse_label(row.verse), "level": level,
             "name": LEVEL_NAMES[level], "kind": kind, "before": c["before"], "after": c["after"],
-            "segments": word_diff(c["before"], c["after"])})
+            "segments": word_diff(c["before"], c["after"]) if diffs else []})
 
     # Meaning decisions count in the sentences drafted in lang.
-    drafted_here = set(Rendering.objects.filter(language=lang).values_list("sentence__record_id", flat=True))
+    # Once a sentence, not once a level (three times the rows).
+    drafted_here = set(Rendering.objects.filter(language=lang).order_by().values_list("sentence__record_id", flat=True)
+                       .distinct())
     decided = _collapse(RecordChange.objects.filter(run__in=runs).filter(Q(language=lang) | Q(language=""))
                         .exclude(kind=RecordChange.Kind.DRAFTED).order_by("id"),
                         lambda r: (r.record_id, r.key))

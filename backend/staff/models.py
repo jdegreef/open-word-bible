@@ -76,6 +76,7 @@ class FlagReply(models.Model):
         FIX = "fix", "Filed a fix request"
         DECLINED = "declined", "Declined"
         RESOLVED = "resolved", "Resolved"
+        FIXED = "fixed", "Fix merged"   # by sync_fixes: the wording changed, for another look
 
     flag = models.ForeignKey("translation.ReviewEvent", on_delete=models.CASCADE, related_name="replies")
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="+")
@@ -158,6 +159,7 @@ class Release(models.Model):
     class Meta:
         ordering = ["-cut_at", "-id"]
         indexes = [models.Index(fields=["language", "-cut_at"], name="release_language")]
+        constraints = [models.UniqueConstraint(fields=["language", "name"], name="one_release_name_per_language")]
 
     def __str__(self):
         return f"{self.language} {self.name}"

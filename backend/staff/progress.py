@@ -18,13 +18,15 @@ reader.
 """
 import json
 import logging
+import threading
 import urllib.request
 from datetime import timedelta
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
-from django.db.models import CharField, Count, F, Func, Max, Q, Sum, Value
+from django.db import connections
+from django.db.models import CharField, Count, F, Func, Max, Q, Value
 from django.db.models.functions import TruncWeek
 from django.utils import timezone
 from rest_framework.exceptions import NotFound
@@ -35,7 +37,7 @@ from feedback.models import ReaderMessage
 from owb import languages, refs
 from texts.models import Edition
 from translation import counts
-from translation.models import (ContentFile, Decision, DraftedCount, ImportRun, Rendering, ReviewEvent, ReviewState,
+from translation.models import (ContentFile, Decision, ImportRun, Rendering, ReviewEvent, ReviewState,
                                 Sentence)
 
 from . import assignments, inbox, kept
@@ -69,10 +71,29 @@ def _stamps():
     whenever its renderings change), when the drafted counts change
     (import_content, `manage.py recount_drafted`), and when a review is
     made. Cache keys for what is counted from them."""
-    stamp = Sentence.objects.aggregate(n=Count("id"), t=Max("updated_at"))
-    drafted = DraftedCount.objects.aggregate(n=Sum("sentences"))["n"] or 0
-    content = "{}.{}.{}".format(stamp["n"], stamp["t"].timestamp() if stamp["t"] else 0, drafted)
+    content = counts.content_stamp()
     return content, f"{content}.{ReviewEvent.objects.aggregate(i=Max('id'))['i'] or 0}"
+
+
+def counted(name, count):
+    """count()'s answer, kept under the content stamp in one key per name
+    (a new one overwrites the old, so the cache doesn't fill with stamps).
+    For counts over the decisions or renderings that change only with an
+    import."""
+    stamp = _stamps()[0]
+    key = f"staff.counted.{name}"
+    kept = cache.get(key)
+    if kept and kept.get("stamp") == stamp:
+        return kept["value"]
+    value = count()
+    cache.set(key, {"stamp": stamp, "value": value}, 7 * 86400)
+    return value
+
+
+def uncertain_by_language():
+    """{language ("" for meaning): uncertain decisions}."""
+    return counted("uncertain", lambda: dict(Decision.objects.filter(uncertain=True).values("language")
+                                              .annotate(n=Count("id")).values_list("language", "n")))
 
 
 def _by_book():
@@ -127,8 +148,7 @@ def coverage(request):
 def _language_rows(books):
     reviewers = dict(Role.objects.filter(kind=Role.Kind.LANGUAGE_REVIEWER).values("language")
                      .annotate(n=Count("id")).values_list("language", "n"))
-    uncertain = dict(Decision.objects.filter(uncertain=True).exclude(language="").values("language")
-                     .annotate(n=Count("id")).values_list("language", "n"))
+    uncertain = uncertain_by_language()
     waiting = dict(ReaderMessage.objects.filter(status=ReaderMessage.Status.NEW).values("language")
                    .annotate(n=Count("id")).values_list("language", "n"))
     total = sum(b["sentences"] for b in books)
@@ -155,7 +175,7 @@ def _language_rows(books):
 @admin_view("overview")
 def language_list(request):
     return Response({"languages": _language_rows(_coverage()),
-                     "meaning_uncertain": Decision.objects.filter(uncertain=True, language="").count()})
+                     "meaning_uncertain": uncertain_by_language().get("", 0)})
 
 
 @admin_view("overview")
@@ -163,6 +183,20 @@ def book(request, code):
     code = code.upper()
     if code not in CHAPTERS:
         raise NotFound(f"Unknown book {code!r}")
+    chapters, files, uncertain = counted(f"book.{code}", lambda: _book_counts(code))
+    messages = (ReaderMessage.objects.filter(verse__startswith=f"{code}.")
+                .exclude(status__in=[ReaderMessage.Status.DONE, ReaderMessage.Status.DECLINED]).count())
+    return Response({
+        "code": code, "name": book_name(code), "testament": "ot" if code in OT else "nt",
+        "languages": _languages(), "chapters": list(chapters.values()), "files": files,
+        "uncertain": uncertain,
+        "open_messages": messages,
+        "updated": Sentence.objects.filter(book=code).aggregate(t=Max("updated_at"))["t"],
+    })
+
+
+def _book_counts(code):
+    """(chapters, files, uncertain by layer) for one book, kept by counted()."""
     chapters = {n: {"chapter": n, "sentences": 0, "languages": {lang: 0 for lang in LANGS}, "statuses": {}}
                 for n in range(1, CHAPTERS[code] + 1)}
     for row in Sentence.objects.filter(book=code).values("chapter").annotate(n=Count("id")):
@@ -173,17 +207,9 @@ def book(request, code):
                 .annotate(n=Count("sentence", distinct=True))):
         chapters[row["sentence__chapter"]]["languages"][row["language"]] = row["n"]
     files = sorted(ContentFile.objects.filter(path__startswith=f"content/{code}/").values_list("path", flat=True))
-    uncertain = (Decision.objects.filter(sentence__book=code, uncertain=True)
-                 .values("language").annotate(n=Count("id")))
-    messages = (ReaderMessage.objects.filter(verse__startswith=f"{code}.")
-                .exclude(status__in=[ReaderMessage.Status.DONE, ReaderMessage.Status.DECLINED]).count())
-    return Response({
-        "code": code, "name": book_name(code), "testament": "ot" if code in OT else "nt",
-        "languages": _languages(), "chapters": list(chapters.values()), "files": files,
-        "uncertain": {row["language"] or "meaning": row["n"] for row in uncertain},
-        "open_messages": messages,
-        "updated": Sentence.objects.filter(book=code).aggregate(t=Max("updated_at"))["t"],
-    })
+    uncertain = {row["language"] or "meaning": row["n"] for row in (
+        Decision.objects.filter(sentence__book=code, uncertain=True).values("language").annotate(n=Count("id")))}
+    return chapters, files, uncertain
 
 
 def _ci_status():
@@ -192,11 +218,28 @@ def _ci_status():
     background while the kept copy is shown (staff/kept.py)."""
     if cache.get("staff.kept.ci.failed"):
         return None   # GitHub failed a minute ago: don't make the page wait on it again
+    # None kept (evicted, or the first visit after a deploy): read it in the
+    # background and say "unknown" now, rather than hold the page for up to
+    # 10 s of GitHub (warm_admin reads it after each import).
+    if cache.get("staff.kept.ci") is None:
+        if cache.add("staff.kept.ci.refreshing", 1, 300):
+            threading.Thread(target=_read_ci_quietly, daemon=True).start()
+        return None
     try:
         return kept.kept("staff.kept.ci", _read_ci, 300)
     except CIUnreachable:
         cache.set("staff.kept.ci.failed", 1, 60)
         return None
+
+
+def _read_ci_quietly():
+    try:
+        kept._read("staff.kept.ci", _read_ci)
+    except Exception:   # noqa: BLE001 -- unknown until the next try
+        cache.set("staff.kept.ci.failed", 1, 60)
+    finally:
+        cache.delete("staff.kept.ci.refreshing")
+        connections.close_all()
 
 
 class CIUnreachable(Exception):
@@ -300,10 +343,12 @@ def _summary(fresh=False):
     stamps = _stamps()
     # SUMMARY_SHAPE: raise when what is kept here changes, so an entry kept
     # by the code before a deploy isn't read as the new shape.
-    key = f"staff.overview.{SUMMARY_SHAPE}.{stamps[1]}"
-    out = None if fresh else cache.get(key)
-    if out is not None:
-        return out
+    # One key, its stamp inside: a new review overwrites it rather than
+    # adding a key per approval.
+    key, stamp = f"staff.overview.{SUMMARY_SHAPE}", stamps[1]
+    kept = None if fresh else cache.get(key)
+    if kept and kept.get("stamp") == stamp:
+        return kept["value"]
     books = _coverage()
     statuses = {}
     for b in books:
@@ -327,7 +372,7 @@ def _summary(fresh=False):
         "reviewed": _reviewed(),
         "counted_at": timezone.now(),
     }
-    cache.set(key, out, 7 * 86400)
+    cache.set(key, {"stamp": stamp, "value": out}, 7 * 86400)
     return out
 
 

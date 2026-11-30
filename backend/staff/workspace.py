@@ -58,10 +58,8 @@ def workspace(request):
 
     # Your flags still open, with their threads, then those settled in the
     # last weeks, so you hear how each ended.
-    mine_open = ReviewState.objects.filter(layer=layer, state=RS.FLAGGED, event__user=me).values("event_id")
-    lang = "" if review._meaning(layer) else layer
-    flags = (flagging.listed(ReviewEvent.objects.filter(id__in=mine_open).order_by("-created_at", "-id"))
-             + flagging.listed(flagging.closed_recently(me).filter(language=lang)))
+    flags = (flagging.listed(flagging.in_layer(flagging.open_flags().filter(user=me), layer))
+             + flagging.listed(flagging.in_layer(flagging.closed_recently(me), layer)))
 
     changed = (ReviewState.objects.filter(layer=layer, state=RS.CHANGED, event__user=me)
                .select_related("event__user", "event__sentence__source_edition")

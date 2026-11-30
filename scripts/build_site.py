@@ -10057,7 +10057,8 @@ def build(out):
         add("/sayings/", sayings_page(lang))
         if lang == "en":
             for path, text in more_pages.english_pages(sys.modules[__name__]).items():
-                add(path, text)
+                # The grammar search, like /search/, is a form, not a page to list.
+                add(path, text, index=path != more_pages.FIND_PATH)
         if lang == "en":
             add(TIMELINE_PATH, timeline_page())
             add(TOLD_TWICE, told_twice_index())
@@ -10199,8 +10200,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("-o", "--output", default=str(ROOT / "site"))
     args = ap.parse_args()
-    for rel in build(Path(args.output)):
-        print(f"built {rel}")
+    # One line, not one per file: the 72,000 lines a full build listed filled
+    # CI's log until GitHub cut it off, failing tests' output with it.
+    print(f"built {len(build(Path(args.output))):,} files in {args.output}")
 
 
 if __name__ == "__main__":
