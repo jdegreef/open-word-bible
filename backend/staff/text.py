@@ -23,7 +23,7 @@ from translation.models import Decision, Rendering
 from . import consistency
 from .inbox import verse_label
 from .permissions import admin_view
-from .progress import book_name
+from .progress import book_name, counted
 
 PAGE = 50
 
@@ -39,15 +39,20 @@ def _decision_json(d):
 @admin_view("overview")
 def decisions(request):
     params = request.query_params
-    base = Decision.objects.all() if params.get("all") == "1" else Decision.objects.filter(uncertain=True)
+    every = params.get("all") == "1"
+    base = Decision.objects.all() if every else Decision.objects.filter(uncertain=True)
     layer = params.get("layer", "")
-    by_layer = {row["language"] or "meaning": row["n"]
-                for row in base.values("language").annotate(n=Count("id"))}
+    # The facets' counts change only with an import: kept under the content
+    # stamp (progress.counted), each set of filters in its own key.
+    by_layer = counted(f"decisions.layers.{every}", lambda: {
+        row["language"] or "meaning": row["n"] for row in base.values("language").annotate(n=Count("id"))})
     if layer == "meaning":
         base = base.filter(language="")
     elif layer in languages.CODES:
         base = base.filter(language=layer)
-    by_category = dict(base.values("category").annotate(n=Count("id")).values_list("category", "n"))
+    facet = layer if layer == "meaning" or layer in languages.CODES else ""
+    by_category = counted(f"decisions.categories.{every}.{facet}", lambda: dict(
+        base.values("category").annotate(n=Count("id")).values_list("category", "n")))
     found = base
     if params.get("category"):
         found = found.filter(category=params["category"])

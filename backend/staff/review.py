@@ -57,6 +57,7 @@ from accounts.models import Role
 from api.views import record_json
 from owb import languages, refs
 from texts.models import Word
+from translation import counts
 from translation.models import Decision, Rendering, ReviewEvent, ReviewState, Sentence, Status
 
 from . import hints
@@ -281,8 +282,7 @@ def _next(layer, s):
 def _books(layer):
     """The layer's books in Bible order, cached until a sentence is added or
     saved again."""
-    stamp = Sentence.objects.aggregate(n=Count("id"), t=Max("updated_at"))
-    key = "staff.review.books.{}.{}.{}".format(layer, stamp["n"], stamp["t"].timestamp() if stamp["t"] else 0)
+    key = f"staff.review.books.{layer}.{counts.content_stamp()}"
     books = cache.get(key)
     if books is None:
         books = [b for _, b in _scope(layer).order_by("book_order").values_list("book_order", "book").distinct()]
