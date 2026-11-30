@@ -169,8 +169,9 @@ class ReviewEvent(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     # A flag an editor has settled without a new approval: declined (the
     # text stays as it is, for the reason given) or resolved (dealt with
-    # another way). A closed flag no longer decides the sentence's state
-    # (ReviewState.sync); its thread is staff.FlagReply.
+    # another way). A closed flag no longer makes the sentence flagged, but
+    # the approvals before it stay overruled (ReviewState.sync); its thread
+    # is staff.FlagReply.
     closed_at = models.DateTimeField(null=True, blank=True)
     closed_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True,
                                   related_name="+")
@@ -231,10 +232,12 @@ class ReviewState(models.Model):
         if original is None:   # the sentence is being deleted
             return
         layer = language or original
-        latest = (ReviewEvent.objects.filter(sentence_id=sentence_id, language=language, action__in=cls.DECIDING,
-                                             closed_at__isnull=True)
+        latest = (ReviewEvent.objects.filter(sentence_id=sentence_id, language=language, action__in=cls.DECIDING)
                   .order_by("-created_at", "-id").first())
-        if latest is None:
+        # A flag an editor has closed no longer makes the sentence flagged,
+        # but it still overrules the approvals before it: only a reviewer's
+        # new approval makes the sentence approved again.
+        if latest is None or latest.closed_at:
             cls.objects.filter(sentence_id=sentence_id, layer=layer).delete()
             return
         state = cls.State.FLAGGED if latest.action == ReviewEvent.Action.FLAGGED else cls.State.APPROVED

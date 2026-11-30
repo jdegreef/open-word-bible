@@ -85,13 +85,15 @@ def assigned(a):
                  f"It is in My review, with the brief and glossary:\n\n{workspace_url(a.layer)}\n")
 
 
-def _once(kind, key, user):
-    """Whether kind for key has been sent already; if not, record it (by
-    the admin itself, to user)."""
-    if AdminAction.objects.filter(action=f"notify.{kind}", target=key).exists():
-        return False
+def _sent(kind, key):
+    """Whether kind for key has been sent already."""
+    return AdminAction.objects.filter(action=f"notify.{kind}", target=key).exists()
+
+
+def _mark(kind, key, user):
+    """Record kind for key as sent (by the admin itself, to user): only
+    after the email went, so one lost to a mail outage is tried again."""
     record(None, f"notify.{kind}", key, to=user.username)
-    return True
 
 
 def send_due(now=None, dry_run=False, out=None):
@@ -103,25 +105,30 @@ def send_due(now=None, dry_run=False, out=None):
     for a in ReviewAssignment.objects.filter(closed_at__isnull=True, due__isnull=False,
                                              due__lte=today + datetime.timedelta(days=REMIND_BEFORE),
                                              due__gte=today).select_related("assignee", "assigned_by"):
+        if not asg.reviews(a.assignee, a.layer):
+            continue   # gone from the team, or from the layer: not theirs to finish
         if asg.standing(a, asg.progress(a), today) not in ("open", "overdue"):
             continue
-        when = "today" if a.due == today else f"soon-{a.due.isoformat()}"
+        # The date is in the key, so a date moved after its reminder gets one.
+        when = f"today-{a.due.isoformat()}" if a.due == today else f"soon-{a.due.isoformat()}"
         if a.due != today and (a.due - today).days != REMIND_BEFORE:
             continue
         key = f"assignment {a.id} {when}"
         if dry_run:
             out and out(f"would remind {a.assignee.username}: {key}")
             continue
-        if not _once("reminder", key, a.assignee):
+        if _sent("reminder", key):
             continue
         label, layer, _, _ = _assignment_text(a)
         counts = asg.progress(a)
         left = counts["total"] - counts["approved"]
         heading = "Due today" if a.due == today else f"Due in {REMIND_BEFORE} days"
         day = "today" if a.due == today else f"on {a.due:%A %d %B}"
-        sent += _send(a.assignee.username, f"{heading}: {label} ({layer})",
-                      f"Your review of {label} in {layer} is due {day}. {left:,} of {counts['total']:,} "
-                      f"sentences are still to approve.\n\n{workspace_url(a.layer)}\n")
+        if _send(a.assignee.username, f"{heading}: {label} ({layer})",
+                 f"Your review of {label} in {layer} is due {day}. {left:,} of {counts['total']:,} "
+                 f"sentences are still to approve.\n\n{workspace_url(a.layer)}\n"):
+            _mark("reminder", key, a.assignee)
+            sent += 1
     if today.weekday() == DIGEST_WEEKDAY:
         sent += _weekly(today, dry_run, out)
     return sent
@@ -156,8 +163,10 @@ def _weekly(today, dry_run, out):
         if dry_run:
             out and out(f"would send {user.username} their week")
             continue
-        if not _once("week", key, user):
+        if _sent("week", key):
             continue
-        sent += _send(user.username, "Your review this week on Open Word Bible",
-                      "Where your review stands:\n\n" + "\n".join(lines) + f"\n\n{workspace_url()}\n")
+        if _send(user.username, "Your review this week on Open Word Bible",
+                 "Where your review stands:\n\n" + "\n".join(lines) + f"\n\n{workspace_url()}\n"):
+            _mark("week", key, user)
+            sent += 1
     return sent

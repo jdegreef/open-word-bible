@@ -45,7 +45,7 @@ OWBAdmin.module(function (A) {
         (d.updated ? "; last changed " + when(d.updated) : "") + "." : "No sentence holds this verse yet."), verseSearch(d.label), nav];
       if (from && from.flag) {
         out.push(h("div", { class: "admin-reply" }, h("p", { class: "admin-sub" }, "Requesting a fix from " + from.by + "'s flag:"), h("p", null, from.text),
-          h("p", { class: "admin-sub" }, "The fix request joins the flag's conversation, and " + from.by + " is told.")));
+          h("p", { class: "admin-sub" }, "The fix request joins the flag's conversation, and " + from.by + " is told. It is a public GitHub issue: put the point in your own words under Why, since the flag's note is the team's and may repeat a reader's.")));
       } else if (from) {
         out.push(h("div", { class: "admin-reply" }, h("p", { class: "admin-sub" }, "Requesting a fix for " + (from.from.name || from.from.email) +
           "'s " + from.kind + " (" + from.language + "):"), h("p", null, from.text),
@@ -286,7 +286,6 @@ OWBAdmin.module(function (A) {
     }));
     var change = A.keepDraft(h("textarea", { id: "fix-change-" + r.id, rows: 3, maxlength: 2000, placeholder: "What should change, e.g. use “la Parole” for “le Verbe”" }), "fix." + r.id + ".change");
     var reason = A.keepDraft(h("textarea", { id: "fix-reason-" + r.id, rows: 3, maxlength: 4000, placeholder: "Why (optional): the source, the style brief, a reader's point" }), "fix." + r.id + ".reason");
-    if (from && from.flag && !reason.value) reason.value = "A reviewer flagged it: " + from.text;
     if (change.value || reason.value) {   // a request half-written: open, as it was left
       box.hidden = false;
       toggle.setAttribute("aria-expanded", "true");
@@ -536,9 +535,13 @@ OWBAdmin.module(function (A) {
         b.addEventListener("click", function () {
           busy(b, true);
           api("/api/admin/checks/dismiss/", { method: "POST", body: { lang: d.language, signature: x.signature } }).then(function () {
-            var row = b.closest("tr");
+            var row = b.closest("tr"), at = row && row.parentNode, next = row && row.nextSibling;
             if (row) row.remove();
-            toast("Left out until " + x.label + " changes.", null, 5);
+            toast("Left out until " + x.label + " changes.", { label: "Undo", run: function (t, u) {
+              api("/api/admin/checks/dismiss/?lang=" + encodeURIComponent(d.language) + "&signature=" + encodeURIComponent(x.signature), { method: "DELETE" })
+                .then(function () { t.close(); if (at) at.insertBefore(row, next); busy(b, false); toast("Back in the list.", null, 4); },
+                  function (e) { busy(u, false); t.close(); toast(e.message, null, 8); });
+            } }, 10);
           }, function (e) { busy(b, false); toast(e.message, null, 8); });
         });
         return b;

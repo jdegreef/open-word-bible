@@ -11,21 +11,26 @@ POST /api/admin/review/flags/<event id>/  {action, text}
         resolve {text}: an editor settles it another way; the flag closes
 
 A flag is "open" until it is settled; "fix" once a fix request has been
-filed from it (staff/fixes.py, flag=) and it waits on that; "declined" or
-"resolved" once an editor closes it; "approved" once the layer is
+filed from it (staff/fixes.py, flag=) and it waits on that; "fixed" once
+that fix merges (sync_fixes closes it and tells the reviewer to look
+again); "declined" or "resolved" once an editor closes it; "approved" once the layer is
 approved again (which settles it as before). A closed flag no longer makes
-the sentence flagged (translation ReviewState.sync), and the reviewer who
+the sentence flagged, but it leaves it "not reviewed", not approved: an
+approval the flag overruled doesn't come back by an editor's decision, only
+by a reviewer's new approval (translation ReviewState.sync). The reviewer who
 flagged it is emailed each reply and how it ended, and sees them in My
 review. Nothing here approves anything.
 """
 from datetime import timedelta
 
 from django.db import transaction
+from django.db.models import Exists, OuterRef
 from django.utils import timezone
 from rest_framework import status
 from rest_framework.exceptions import NotFound, ValidationError
 from rest_framework.response import Response
 
+from owb import languages
 from translation.models import ReviewEvent, ReviewState
 
 from . import notify, people
@@ -39,12 +44,24 @@ RS = ReviewState.State
 CLOSED_DAYS = 30
 
 
-def outcome(flag, replies, current):
+def _approved_after():
+    """Whether the flag's layer has been approved since it was raised."""
+    return Exists(ReviewEvent.objects.filter(sentence_id=OuterRef("sentence_id"), language=OuterRef("language"),
+                                             action__in=[A.MEANING_REVIEWED, A.REVIEWED],
+                                             created_at__gt=OuterRef("created_at")))
+
+
+def with_outcome(flags):
+    return flags.annotate(approved_after=_approved_after())
+
+
+def outcome(flag, replies):
     """Where a flag stands: "open", "fix", "declined", "resolved" or
-    "approved". current: the ReviewState row's event id for its layer."""
+    "approved" (its layer approved since: with_outcome). Each flag is its
+    own: a second flag on the sentence doesn't settle the first."""
     if flag.closed_at:
         return flag.closed_as or "resolved"
-    if current != flag.id:
+    if flag.approved_after:
         return "approved"
     return "fix" if any(r.kind == FlagReply.Kind.FIX for r in replies) else "open"
 
@@ -58,28 +75,34 @@ def layer_of(flag):
     return flag.language or flag.sentence.source_edition.language
 
 
-def flag_json(flag, current=None):
+def flag_json(flag):
+    """A flag (annotated by with_outcome) with its thread."""
     replies = list(flag.replies.all())
-    if current is None:
-        current = (ReviewState.objects.filter(sentence_id=flag.sentence_id, layer=layer_of(flag))
-                   .values_list("event_id", flat=True).first())
     vid = flag.sentence.refs[0]
     return {**_event_json(flag), "layer": layer_json(layer_of(flag)), "record": flag.sentence.record_id,
-            "verse": vid, "label": verse_label(vid), "outcome": outcome(flag, replies, current),
+            "verse": vid, "label": verse_label(vid), "outcome": outcome(flag, replies),
             "closed_at": flag.closed_at, "thread": [reply_json(r) for r in replies]}
 
 
 def listed(flags):
-    flags = list(flags.select_related("user", "sentence__source_edition").prefetch_related("replies__user"))
-    current = dict(((sid, layer), eid) for sid, layer, eid in ReviewState.objects.filter(
-        sentence_id__in={f.sentence_id for f in flags}).values_list("sentence_id", "layer", "event_id"))
-    return [flag_json(f, current.get((f.sentence_id, layer_of(f)))) for f in flags]
+    return [flag_json(f) for f in with_outcome(flags).select_related("user", "sentence__source_edition")
+            .prefetch_related("replies__user")]
+
+
+def in_layer(flags, layer):
+    """flags cut to one layer: a reading language's, or the meaning of the
+    sentences from one original language (meaning flags carry no language,
+    so Greek and Hebrew are told apart by the sentence)."""
+    if layer in languages.ORIGINAL:
+        return flags.filter(language="", sentence__source_edition__language=layer)
+    return flags.filter(language=layer)
 
 
 def open_flags():
-    """The flags that make a sentence flagged now, newest first."""
-    ids = ReviewState.objects.filter(state=RS.FLAGGED).values("event_id")
-    return ReviewEvent.objects.filter(id__in=ids).order_by("-created_at", "-id")
+    """Every flag still open, newest first: not closed, and its layer not
+    approved since. Two flags on one sentence are both open."""
+    return (with_outcome(ReviewEvent.objects.filter(action=A.FLAGGED, closed_at__isnull=True))
+            .filter(approved_after=False).order_by("-created_at", "-id"))
 
 
 def closed_recently(user=None):
@@ -100,7 +123,7 @@ def flags(request):
 
 @admin_view("overview", methods=("POST",))
 def flag(request, event_id):
-    f = (ReviewEvent.objects.filter(id=event_id, action=A.FLAGGED)
+    f = (with_outcome(ReviewEvent.objects.filter(id=event_id, action=A.FLAGGED))
          .select_related("user", "sentence__source_edition").first())
     if f is None:
         raise NotFound("No such flag.")
@@ -114,6 +137,9 @@ def flag(request, event_id):
         if not (editor or f.user_id == request.user.id):
             return Response({"detail": "Editors, and the reviewer who flagged it, reply to a flag.",
                              "code": "forbidden"}, status=status.HTTP_403_FORBIDDEN)
+        if f.closed_at or f.approved_after:
+            raise ValidationError({"detail": "This flag is settled, so it takes no more replies. Flag the sentence "
+                                             "again if something is still wrong.", "code": "closed"})
         if not text:
             raise ValidationError({"text": "Write the reply.", "code": "empty"})
         r = FlagReply.objects.create(flag=f, user=request.user, kind=FlagReply.Kind.REPLY, text=text)
@@ -139,15 +165,31 @@ def flag(request, event_id):
            flag=f.id)
     if f.user_id != request.user.id:
         tell(f, r)
+    else:
+        tell_editors(f, r)
     return Response({"flag": flag_json(f)}, status=status.HTTP_201_CREATED)
+
+
+def tell_editors(f, r):
+    """Email the editors in f's conversation (or, before any, every editor)
+    a reply from the reviewer who flagged it."""
+    from .inbox import inbox_team   # inbox imports what imports this module
+    ids = set(f.replies.exclude(user=f.user).exclude(user__isnull=True).values_list("user_id", flat=True))
+    team = [u for u in inbox_team() if u.is_active and (not ids or u.id in ids)]
+    name = layer_json(layer_of(f))["name"]
+    label = verse_label(f.sentence.refs[0])
+    body = (f"{people.name(f.user)} replied on their flag on {label} ({name}):\n\n{r.text}\n\n"
+            f"{notify.site_url('/admin/', fragment='flags')}\n")
+    for u in team:
+        notify._send(u.username, f"A reply on the flag on {label}", body)
 
 
 def tell(f, r):
     """Email the reviewer who flagged f what was said or done (r)."""
     name = layer_json(layer_of(f))["name"]
     what = {"reply": "replied to", "fix": "filed a fix request from", "declined": "declined",
-            "resolved": "resolved"}[r.kind]
-    by = people.name(r.user) if r.user else "An editor"
+            "resolved": "resolved", "fixed": "closed"}[r.kind]
+    by = people.name(r.user) if r.user else "The admin"
     body = f"{by} {what} your flag on {verse_label(f.sentence.refs[0])} ({name}).\n\n"
     if f.note:
         body += f"You wrote: {f.note}\n\n"
