@@ -3,6 +3,7 @@ import html
 import io
 import json
 import re
+import shutil
 import sys
 import unittest
 import zipfile
@@ -378,8 +379,12 @@ class SiteTest(unittest.TestCase):
         records = build_site._all_records()
         languages = build_site.status_counts()["languages"]
         built = build_site.downloads()
+        # And Bible software modules at Balanced (SWORD only where osis2mod is).
+        module_formats = [fmt for fmt in build_site.modules.MODULE_FORMATS
+                          if fmt != "sword" or shutil.which("osis2mod")]
         self.assertEqual(set(built), {(lang, level, fmt) for lang in languages for level in "LBR"
-                                      for fmt in build_site.DOWNLOAD_FORMATS})
+                                      for fmt in build_site.DOWNLOAD_FORMATS}
+                         | {(lang, "B", fmt) for lang in languages for fmt in module_formats})
         # Each zip holds its text, the manifest, a README and the licence.
         name, data, manifest = built["en", "B", "usfm"]
         self.assertEqual(name, "owb-en-b-usfm.zip")

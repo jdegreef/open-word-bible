@@ -1,5 +1,5 @@
 # The ready-made downloads (/download/): USFM, JSON and OSIS zips and EPUB
-# e-books for every language and level, published
+# e-books for every language and level, and SWORD, e-Sword and MySword modules, published
 # as the assets of the GitHub release tagged "downloads" rather than built
 # into every deploy of the site (about 5 minutes of each build). The site
 # reads the release's downloads.json for the download page and links the
@@ -25,12 +25,14 @@ jobs:
   publish:
     name: Build and publish the downloads
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
+      # osis2mod, for the SWORD modules (owb/modules.py).
+      - run: sudo apt-get update -q && sudo apt-get install -y -q libsword-utils
       - run: python3 scripts/build_downloads.py out
       - name: Publish to the "downloads" release
         env:
