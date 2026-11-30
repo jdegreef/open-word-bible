@@ -135,7 +135,9 @@ class PlanSiteTest(unittest.TestCase):
                         self.assertTrue((self.out / c["u"].lstrip("/") / "index.html").is_file(), c["u"])
                         self.assertTrue(c["u"].startswith(build_site.url(lang, "/")), c["u"])
         john = json.loads(self.read("/plans-en.json"))["plans"]["john"]
-        self.assertEqual(john["days"][2], [{"b": "JHN", "c": 3, "n": "John 3", "u": "/jhn/3/"}])
+        # A chapter with questions for groups (data/questions/) carries them as "q".
+        self.assertEqual([{k: v for k, v in c.items() if k != "q"} for c in john["days"][2]],
+                         [{"b": "JHN", "c": 3, "n": "John 3", "u": "/jhn/3/"}])
 
     def test_home_and_chapter_pages_carry_the_current_plan(self):
         for lang in build_site.LANGUAGES:

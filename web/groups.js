@@ -342,6 +342,19 @@
     pick.addEventListener("change", function () { dayShown = +pick.value; showGroup(g); });
     pickLabel.appendChild(pick);
     talk.appendChild(pickLabel);
+    // Questions for the day's chapters (data/questions/, English plans).
+    var plan = plansFile.plans[g.plan_id], today = plan && plan.days[dayShown - 1];
+    var asked = (today || []).filter(function (c) { return c.q && c.q.length; });
+    if (asked.length) {
+      var qs = el("div", "groups-questions");
+      asked.forEach(function (c) {
+        qs.appendChild(el("p", "groups-questions-head", fill(T.questions, { chapter: c.n })));
+        var ol = el("ol");
+        c.q.forEach(function (q) { ol.appendChild(el("li", null, q)); });
+        qs.appendChild(ol);
+      });
+      talk.appendChild(qs);
+    }
     var posts = g.posts.filter(function (p) { return p.day === dayShown; });
     var list = el("ul", "groups-posts");
     if (!posts.length) list.appendChild(el("li", "fine", T.no_posts));

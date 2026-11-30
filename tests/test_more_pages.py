@@ -2,6 +2,7 @@
 "r"), the words behind an English word (behind_files), and the pages in
 scripts/more_pages.py."""
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -123,6 +124,13 @@ class MorePagesTest(unittest.TestCase):
         self.assertIn('id="people-data"', people)
         self.assertIn("/api/people", people)
 
+    def test_classroom_and_stories_pages(self):
+        text = self.read(more_pages.CLASSROOM_PATH)
+        self.assertIn('id="cls-data"', text)
+        self.assertIn('"interlinear": "/{b}/{c}/interlinear/"', text)
+        self.assertIn('class="story-list"', self.read(more_pages.STORIES_PATH))
+        self.assertIn('id="story"', self.read(more_pages.story_path(1)))
+
 
 class SayItTest(unittest.TestCase):
     def test_respellings_mark_a_stress(self):
@@ -144,3 +152,32 @@ class DebatedTest(unittest.TestCase):
             self.assertTrue(shown, entry["verse"])
             if entry.get("decisions"):
                 self.assertEqual(len(shown), len(entry["decisions"]), entry["verse"])
+
+
+class QuestionsTest(unittest.TestCase):
+    def test_quotations_are_our_wording(self):
+        """Words a question quotes are our English, at some level, in that chapter."""
+        def norm(text):
+            return re.sub(r"\s+", " ", re.sub(r"[^a-z ]", "", text.lower().replace("’", "")))
+        for path in sorted((ROOT / "data" / "questions").glob("*.json")):
+            data = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(data["status"], "ai_draft")
+            for chapter, questions in data["chapters"].items():
+                self.assertEqual(len(questions), 3, f"{path.stem} {chapter}")
+                records = build_site.chapter_records(path.stem, int(chapter))
+                text = norm(" ".join(build_site.plain(t) for r in records for t in r["renderings"]["en"].values()))
+                for q in questions:
+                    for quoted in re.findall(r'"([^"]+)"', q):
+                        self.assertIn(norm(quoted).strip(), text, f"{path.stem} {chapter}: {quoted}")
+
+
+class StoriesTest(unittest.TestCase):
+    def test_a_year_of_stories_with_text(self):
+        data = json.loads((ROOT / "data" / "stories.json").read_text(encoding="utf-8"))
+        self.assertEqual(data["status"], "ai_draft")
+        self.assertEqual(len(data["stories"]), 52)
+        for entry in data["stories"]:
+            self.assertTrue(entry["question"].endswith("?"), entry["title"])
+            if entry["from"] not in build_site.translated_verses():
+                continue
+            self.assertTrue(more_pages.story_paragraphs(build_site, entry), entry["title"])

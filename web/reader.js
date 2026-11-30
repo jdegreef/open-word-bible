@@ -1055,6 +1055,7 @@
     if (parallel()) { drawParallel(box); drawUnsureToggle(0); drawViewTools(); drawNotes([]); drawMargin(); return; }
     drawViewTools();
     drawWhenWhere();
+    drawQuestions();
     var voices = [];
     box.classList.toggle("script-view", scriptView() && settings.headings === 0);
     var shown = null;   // last verse number printed
@@ -1812,6 +1813,21 @@
       });
     });
     return p;
+  }
+
+  // Under the text: three questions for a group to talk about
+  // (data/questions/; English pages).
+  function drawQuestions() {
+    if (!DATA.questions || !DATA.questions.length || document.getElementById("chapter-questions")) return;
+    var box = el("details", "chapter-questions");
+    box.id = "chapter-questions";
+    box.appendChild(el("summary", null, t("questions_title")));
+    var list = el("ol");
+    DATA.questions.forEach(function (q) { list.appendChild(el("li", null, q)); });
+    box.appendChild(list);
+    box.appendChild(el("p", "fine", t("questions_note")));
+    var text = document.getElementById("text");
+    text.parentNode.insertBefore(box, text.nextSibling);
   }
 
   var scriptMemo = null;

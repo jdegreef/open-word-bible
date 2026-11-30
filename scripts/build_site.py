@@ -2648,6 +2648,7 @@ def chapter_page(book, chapter, lang="en"):
                          if lang == "en" and refs.parse(v).book == book and refs.parse(v).chapter == chapter},
             # Who speaks, where the voice changes (data/speakers/, a pilot: Job, Jeremiah).
             "speakers": speakers.labels(book, [r["id"] for r in records], lang),
+            "questions": chapter_questions(book, chapter) if lang == "en" else [],
             # Roughly when (data/timeline.json; English pages, as the timeline is).
             "when": ({**chapter_when(book, chapter), "href": f"{TIMELINE_PATH}#{chapter_when(book, chapter)['era_id']}"}
                      if lang == "en" and chapter_when(book, chapter) else None),
@@ -3714,9 +3715,12 @@ def interlinear_page(book, chapter, lang="en"):
 <h1>{esc(name)}</h1>
 <p class="notice">{catalog(lang)["verse_page"]["draft"]}</p>
 </header>
+<div id="worksheet" data-language="{"Hebrew" if source == "hbo" else "Greek"}" hidden></div>
 {"".join(rows)}
-<p class="actions"><a class="button" href="{url(lang, chapter_url(book, chapter))}">{catalog(lang)["compare.ui"]["read"]}&nbsp;{forward(lang)}</a></p>
+<p class="actions"><a class="button" href="{url(lang, chapter_url(book, chapter))}">{catalog(lang)["compare.ui"]["read"]}&nbsp;{forward(lang)}</a>
+<a class="button ghost" href="/classroom/?b={book}&amp;c={chapter}#worksheets">Make a worksheet</a></p>
 </article>
+<script src="{asset("more.js")}" defer></script>
 {breadcrumb_ld(lang, book_crumbs(book, lang) + [(title, chapter_url(book, chapter)), (name, interlinear_url(book, chapter))])}
 """
     return page(lang, name, body, path=interlinear_url(book, chapter), current="/read/",
@@ -6316,13 +6320,29 @@ def plan_dek(plan, lang="en"):
     return lead + plan_length(plan, lang)
 
 
+def chapter_questions(book, chapter):
+    """Three questions for groups on a chapter (data/questions/<BOOK>.json),
+    or []. English only."""
+    path = ROOT / "data" / "questions" / f"{book}.json"
+    if not path.is_file():
+        return []
+    return _questions(path).get(str(chapter), [])
+
+
+@functools.cache
+def _questions(path):
+    return json.loads(path.read_text(encoding="utf-8"))["chapters"]
+
+
 @functools.lru_cache(maxsize=None)
 def plans_json(lang):
     """What web/plans.js needs for the plans offered in lang: its labels,
     and each plan's name, page and days, each chapter with its name and
     address in lang."""
     plans = {p.id: {"name": p.name[lang], "url": url(lang, plan_url(p)),
-                    "days": [[{"b": b, "c": c, "n": plan_ref(b, c, lang), "u": url(lang, chapter_url(b, c))}
+                    "days": [[{"b": b, "c": c, "n": plan_ref(b, c, lang), "u": url(lang, chapter_url(b, c)),
+                               # Questions for groups (English, data/questions/), for a group's day.
+                               **({"q": chapter_questions(b, c)} if lang == "en" and chapter_questions(b, c) else {})}
                               for b, c in day] for day in p.days]}
              for p in available_plans(lang)}
     # For the reader's own plans (my_plans_page): every chapter readable

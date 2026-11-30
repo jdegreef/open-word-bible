@@ -3825,3 +3825,61 @@ a.unc-sq:hover, a.unc-sq:focus-visible { outline: 2px solid var(--text); outline
 .deb-cat { font-family: var(--sans); font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .deb-alts ul { margin: 2px 0 4px; padding-inline-start: 1.2em; }
 .deb-decision details summary { cursor: pointer; color: var(--accent); font-family: var(--sans); font-size: .9rem; }
+
+/* Word review (/words/review/). */
+.wr-decks { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); margin: 16px 0; }
+.wr-deck { display: grid; gap: 4px; text-align: start; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+.wr-deck span { color: var(--muted); font-size: .9rem; }
+.wr-deck.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.wr-deck:disabled { cursor: default; opacity: .75; }
+.wr-card { margin: 10px 0 24px; padding: 28px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); text-align: center; }
+.wr-word { font-family: var(--serif); font-size: 2.6rem; margin: 0 0 10px; }
+.wr-tr { color: var(--muted); margin: 0; }
+.wr-gloss { font-size: 1.35rem; font-weight: 600; margin: 4px 0 8px; }
+.wr-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+.wr-status { color: var(--muted); font-size: .9rem; }
+
+/* Questions for groups (reader.js drawQuestions, groups.js). */
+.chapter-questions { margin: 22px 0 8px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-family: var(--sans); }
+.chapter-questions summary { cursor: pointer; font-weight: 700; }
+.chapter-questions ol { margin: 10px 0 6px; padding-inline-start: 1.3em; display: grid; gap: 6px; }
+.groups-questions { margin: 10px 0; padding: 10px 14px; border-inline-start: 3px solid var(--accent); background: var(--surface); }
+.groups-questions-head { font-weight: 700; margin: 0 0 4px; }
+.groups-questions ol { margin: 0 0 6px; padding-inline-start: 1.3em; }
+
+/* Bible stories for families (/stories/) */
+.story-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.story-list a { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); text-decoration: none; color: inherit; height: 100%; box-sizing: border-box; }
+.story-list a:hover { border-color: var(--accent); }
+.story-week, .story-ref { font-size: .85rem; color: var(--muted); }
+.story-list b { font-size: 1.05rem; }
+.story { font-size: 1.3rem; line-height: 1.7; max-width: 36em; }
+.story.story-large { font-size: 1.65rem; }
+.story p { margin: 0 0 1em; }
+.story-tools { margin: 0 0 12px; }
+.story-talk { margin: 24px 0; padding: 18px 20px; border-radius: 12px; background: var(--surface); border-inline-start: 4px solid var(--accent); font-size: 1.2rem; }
+.story-talk h2 { margin: 0 0 6px; font-size: 1rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.story-talk p { margin: 0; }
+.story-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 20px 0; }
+@media print { .story-tools, .story-nav { display: none; } }
+
+/* Classroom kit (/classroom/) and worksheet mode on interlinear pages */
+.cls-section { margin: 28px 0; }
+.cls-form { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; margin: 12px 0; }
+.cls-form label { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; }
+.cls-form input[type=number] { width: 5.5em; }
+.cls-form .cls-check { flex-direction: row; align-items: center; }
+.cls-lessons li { margin: 4px 0; }
+.cls-status { color: var(--muted); }
+.worksheet .iw-e { color: transparent; border-bottom: 1px solid var(--text); min-width: 4em; }
+.worksheet .iw-e + .iw-e, .worksheet .verse-section > p, .worksheet .notice { display: none; }
+.worksheet .ws-key .iw-e { color: inherit; border: 0; }
+.worksheet .ws-key .verse-section > p { display: block; }
+.worksheet .ws-key .ws-lines { display: none; }
+.ws-lines { margin: 10px 0 0; height: 5.2em; background: repeating-linear-gradient(transparent 0 1.7em, var(--line) 1.7em calc(1.7em + 1px)); font-size: .85rem; color: var(--muted); }
+.ws-names { font-size: 1.05rem; letter-spacing: .02em; }
+.ws-key { break-before: page; margin-top: 40px; }
+@media print {
+  .ws-tools, .worksheet .actions, .worksheet + script { display: none; }
+  .worksheet .verse-section { break-inside: avoid; }
+}
