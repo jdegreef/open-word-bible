@@ -18,6 +18,7 @@ screenshot of the admin finds the traceback.
 import hashlib
 import logging
 import uuid
+from contextvars import ContextVar
 from functools import wraps
 
 from django.core.cache import cache
@@ -85,6 +86,12 @@ def is_super_admin(user):
 ONCE_SECONDS = 600
 
 
+# The review layers refreshed in this request (staff/review.py refresh), a
+# fresh set for each: a page that reads a layer several ways refreshes it
+# once. Outside a request (the import job, a command) every call refreshes.
+REFRESHED = ContextVar("refreshed_layers", default=None)
+
+
 def admin_view(area, methods=("GET",), once=False):
     """An /api/admin/ endpoint in area: an API view taking JSON that answers
     401 to anyone signed out and 403 to an account whose roles don't open
@@ -114,6 +121,7 @@ def admin_view(area, methods=("GET",), once=False):
                                  "code": "duplicate"}, status=status.HTTP_409_CONFLICT)
             # Who is asking, for how people are shown in the answer (people.py).
             viewer = people.VIEWER.set((request.user, is_super_admin(request.user)))
+            refreshed = REFRESHED.set(set())
             try:
                 response = view(request, *args, **kwargs)
             except (APIException, Http404, PermissionDenied):
@@ -124,6 +132,7 @@ def admin_view(area, methods=("GET",), once=False):
                 response = failed(request, e)
             finally:
                 people.VIEWER.reset(viewer)
+                REFRESHED.reset(refreshed)
             if slot and response.status_code >= 400:
                 cache.delete(slot)   # nothing was done: trying again may
             return response

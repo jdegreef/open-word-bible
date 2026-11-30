@@ -43,11 +43,9 @@ status: when a sentence counts as "reviewed" is the charter's to decide.
 import hashlib
 import json
 from datetime import timedelta
-from functools import reduce
-from operator import or_
 
 from django.core.cache import cache
-from django.db import transaction
+from django.db import connection, transaction
 from django.db.models import Count, F, FilteredRelation, Max, Prefetch, Q, Value
 from django.db.models.functions import Coalesce
 from django.utils import timezone
@@ -65,7 +63,7 @@ from . import hints
 from .inbox import verse_label
 from .models import record
 from . import people
-from .permissions import admin_view, is_super_admin
+from .permissions import REFRESHED, admin_view, is_super_admin
 from .snapshot import snapshot
 
 A = ReviewEvent.Action
@@ -198,6 +196,21 @@ def _in_layer(sentences, layer):
             .annotate(st=Coalesce("rs__state", Value("not_reviewed")), last_id=F("rs__event_id")))
 
 
+def _write_states(rows):
+    """Set (review state id, event id, state, checked_at) for many rows in one
+    UPDATE, only where the row is still on that event (an approval made
+    meanwhile has reset its row, to be compared next time)."""
+    if not rows:
+        return
+    table = connection.ops.quote_name(ReviewState._meta.db_table)
+    values = ", ".join(["(%s, %s, %s, %s::timestamptz)"] * len(rows))
+    with connection.cursor() as c:
+        c.execute(f"UPDATE {table} AS rs SET state = v.state, checked_at = v.checked "
+                  f"FROM (VALUES {values}) AS v(id, event_id, state, checked) "
+                  "WHERE rs.id = v.id AND rs.event_id = v.event_id",
+                  [x for row in rows for x in row])
+
+
 def refresh(layer):
     """Compare each approval in layer whose sentence has been saved since it
     was last compared (an import saves the sentences it changes) with what
@@ -206,6 +219,11 @@ def refresh(layer):
     refresh of the layer began, are looked at; or SLACK before, for an
     import that had not committed yet then (updated_at is when a sentence
     was saved, not when the import committed it)."""
+    done_here = REFRESHED.get()
+    if done_here is not None:
+        if layer in done_here:
+            return
+        done_here.add(layer)
     began = timezone.now()
     newest = Sentence.objects.aggregate(t=Max("updated_at"))["t"]
     key = f"staff.review.refreshed.{layer}"
@@ -219,16 +237,12 @@ def refresh(layer):
     for start in range(0, len(stale), 500):
         chunk = stale[start:start + 500]
         sentences = _with_texts(Sentence.objects.filter(id__in=[row[1] for row in chunk]), layer).in_bulk()
-        groups = {}
-        for pk, sentence_id, event_id, approved in chunk:
-            s = sentences[sentence_id]
-            state = RS.APPROVED if matches(approved, s, layer) else RS.CHANGED
-            groups.setdefault((state, s.updated_at), []).append(Q(pk=pk, event_id=event_id))
-        for (state, checked), rows in groups.items():
-            # Only rows still on the approval compared: one made meanwhile
-            # has reset its row, to be compared next time.
-            ReviewState.objects.filter(reduce(or_, rows)).update(state=state, checked_at=checked)
-        settle_status(layer, [row[1] for row in chunk])
+        # One UPDATE a chunk: an import gives each sentence its own
+        # updated_at, so grouping by it made one UPDATE per approval.
+        _write_states([(pk, event_id, RS.APPROVED if matches(approved, sentences[sid], layer) else RS.CHANGED,
+                        sentences[sid].updated_at) for pk, sid, event_id, approved in chunk])
+    if stale:
+        settle_status(layer, [row[1] for row in stale])
     # Every sentence saved by then has been compared.
     done = min(newest, began - SLACK) if newest else None
     if done is not None and (since is None or done > since + timedelta(minutes=1)):
