@@ -216,13 +216,13 @@ def grammar_page(bs):
                                "construct state mean, in plain English, each with an example from the text.")
 
 
-# --- Search by original word and grammar (/grammar/search/) ----------------
+# --- Search by original word and grammar (/grammar/find/) ----------------
 #
 # A form over the API's /api/words/find/ (backend/api/views.py find_words):
 # a dictionary form, some grammar, or both, in Greek or Hebrew, and the
 # verses where such words occur. web/more.js (find) asks and draws.
 
-FIND_PATH = "/grammar/search/"
+FIND_PATH = "/grammar/find/"
 
 FIND_FIELDS = {
     "grc": (("pos", "Part of speech", (("verb", "Verb"), ("noun", "Noun"), ("adjective", "Adjective"))),
