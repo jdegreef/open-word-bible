@@ -747,6 +747,68 @@ For reviewers:
   for oil and wheat, or should Readable say "کیسه"?
 - ولی‌نعمت for *euergetai* (22:25); نیکوکاران is the literal alternative.
 
+### Judges
+
+- **Address**: God, the angel and the judges use تو to one person and شما
+  to the people. Prayer to God uses تو. Subordinates speaking up say تو at
+  L and the polite شما at B and R, each with a decision: servants to
+  masters, Barak to Deborah, Jael to Sisera and Barak, Manoah to the angel,
+  children to parents, Zebul to Abimelech, and Israel asking Gideon to rule
+  (8:22). Enemies, peers and mockers say تو at every level.
+- **Titles**: the shophetim are داوران, and judging is داوری, at every
+  level, as in the Old Version; R explains that they were leaders. Deborah
+  is نبیه at L (the Hebrew feminine form) and نبی at B and R. Lord GOD is
+  خداوند {{divine_name:خدا|یهوه}}; the angel of the LORD is فرشتهٔ
+  {{divine_name:خداوند|یهوه}} and the Spirit of the LORD روح
+  {{divine_name:خداوند|یهوه}}. When the Spirit "clothes" Gideon (6:34), L
+  keeps ملبس ساخت and B and R say the Spirit took hold of him.
+- **Worship and law words**: ephod ایفود; teraphim ترافیم (L) / بت‌های
+  خانگی (B, R); the ark تابوت عهد (L) / صندوق عهد (B, R); Nazirite نذیره
+  and strong drink مسکر / مسکرات at every level (13, 16:17); "played the
+  harlot" after other gods is زنا کرده at L, "like prostitutes" at B and an
+  unfaithful wife at R; hesed between people is احسان (L) / وفاداری (B, R),
+  as in Joshua 2; herem is worded as in Joshua; forced labor خراج‌گزار (L) /
+  بیگاری (B, R). "Sons of worthlessness" is بنی‌بلیعال at L and worthless or
+  wicked men at B and R.
+- **People and tribes**: "sons of" a people with no English span is بنی‌ at
+  L (بنی‌اسرائیل، بنی‌عمون، بنی‌بنیامین، بنی‌دان، بنی‌مشرق) and
+  اسرائیلیان، عمونیان، بنیامینیان، دانیان at B, with مردان بنیامین and the
+  like at R. Where the English has a gender span, a setting_alternative
+  decision says the Persian word carries no gender instead of adding a span
+  (also خدا و انسان in 9:9 and 9:13, مردم in 9:49). Ehud is چپ‌دست at every
+  level (3:15, 20:16), giving the sense of "bound in the right hand". The
+  Levite's partner in 19 is کنیز at every level.
+- **Units**: shekel مثقال (L) / {{units:حدود ... کیلوگرم|... شکل}} at B
+  and R (8:26 1,700 shekels حدود ۱۹ کیلوگرم; 16:5 1,100 shekels حدود ۱۲ و
+  نیم کیلوگرم; 17:4 200 shekels حدود ۲ و نیم کیلوگرم; 17:10 ten shekels
+  حدود ۱۱۵ گرم); ephah {{units:حدود ۲۰ لیتر|یک ایفه}} (6:19).
+- **Land words**: as in Joshua: Negev جنوب (L) / نگب (B) / بیابان جنوبی
+  (R); Shephelah شفله (L) / دامنه‌های غربی (B, R); yam suf دریای نی (L) /
+  دریای سرخ (B, R); the Kishon نهر قیشون.
+- **Names and places**: عتنیئیل, عکسه; ایهود, عجلون پادشاه موآب; شمجر;
+  یابین, سیسرا, دبوره, باراق, یاعیل, حابر قینی; جدعون / یروبعل, یوآش,
+  زبح و صلمونع, غراب و ذئب; ابیملک, یوتام, کوه جرزیم, زبول, جعل, تاباص;
+  تولع, یائیر; یفتاح جلعادی; ابصان, الون (Elon, kept apart from Aijalon
+  ایلون), عبدون; مانوح, شمشون, تمنه, دلیله, داجون, غزه; میخا, یهوناتان;
+  لایش; جبعه, مصفه, یابیش جلعاد, شیلوه, بوکیم. Shibboleth is شبولت and
+  sibboleth سبولت (12:6). Foxes are شغال at every level, as in the Old
+  Version.
+- **Parallels and poetry**: 1:12-15 is worded as Joshua 15:16-19, 2:6-9 as
+  Joshua 24:28-31, and 21:25 as 17:6. The Song of Deborah (5) and Jotham's
+  fable (9:8-15) are set as poetry with `\q` where the English has it; the
+  trees' words are inner quotations in “ ”.
+
+For reviewers:
+
+- "Sons of Israel" again has no gender span (see Exodus to Joshua).
+- Jephthah's vow (11:31) is هر چه at L and هر کس یا هر چه at B and R,
+  following the English; check that this keeps the Hebrew's openness.
+- 19 calls the Levite's partner کنیز; a reviewer may prefer همسر صیغه‌ای or
+  another word for a secondary wife.
+- The Song of Deborah has many hard lines (5:2, 5:11, 5:13-15, 5:30); the
+  Persian follows the English sense at each level and should be read
+  against the Hebrew by a reviewer.
+
 ### Acts
 
 Terms: روح‌القدس, رسولان, شاگردان, کلیسا, طریقت (the Way), مشایخ
