@@ -36,8 +36,27 @@ check_translations = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(check_translations)
 
 
+# The report, by what the article files were when it was read: they change
+# only with a deploy, and reading all 1,300 took 120-350 ms a visit.
+_kept = {}
+
+
+def _files_key(root):
+    """The files under root by name, size and modification time."""
+    return tuple(sorted((str(p.relative_to(root)), p.stat().st_size, p.stat().st_mtime_ns)
+                        for p in root.rglob("*.md")))
+
+
 def _articles(root=None):
     root = root or settings.REPO_ROOT / "articles"
+    key = (str(root), _files_key(root))
+    if key not in _kept:
+        _kept.clear()
+        _kept[key] = _read_articles(root)
+    return _kept[key]
+
+
+def _read_articles(root):
     english = []
     for path in sorted(root.glob("*.md")):
         meta, body = check_translations.split(path.read_text(encoding="utf-8"))

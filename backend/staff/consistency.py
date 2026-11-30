@@ -25,7 +25,7 @@ import re
 
 from django.conf import settings
 from django.core.cache import cache
-from django.db.models import Count, JSONField, Max
+from django.db.models import JSONField
 from django.db.models.expressions import RawSQL
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
@@ -84,8 +84,7 @@ def _pattern(form):
 
 
 def _stamp():
-    s = Sentence.objects.aggregate(n=Count("id"), t=Max("updated_at"))
-    return "{}.{}".format(s["n"], s["t"].timestamp() if s["t"] else 0)
+    return counts.content_stamp()
 
 
 def term_uses():

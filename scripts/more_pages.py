@@ -283,7 +283,7 @@ def find_page(bs):
 <script src="{bs.asset("more.js")}" defer></script>
 """
     return bs.page("en", "Search by original word and grammar", body, path=FIND_PATH, current="/read/",
-                   translated=("en",), description="Find every verse with a Greek or Hebrew word or grammatical "
+                   translated=("en",), indexed=False, description="Find every verse with a Greek or Hebrew word or grammatical "
                                                    "form: tense, voice, mood, case, Hebrew stem and more.")
 
 

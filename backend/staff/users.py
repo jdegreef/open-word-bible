@@ -199,6 +199,8 @@ def _activate(request, user, active):
     user.save(update_fields=["is_active"])
     if not active:
         user.api_tokens.all().delete()
+        from .assignments import close_for   # assignments imports what imports this module
+        close_for(user, by=request.user)
     record(request.user, "user.activate" if active else "user.deactivate", user.username)
 
 
