@@ -131,6 +131,12 @@ class MorePagesTest(unittest.TestCase):
         self.assertIn('class="story-list"', self.read(more_pages.STORIES_PATH))
         self.assertIn('id="story"', self.read(more_pages.story_path(1)))
 
+    def test_every_tool_is_a_page_and_the_footer_links_them(self):
+        for _, rows in more_pages.tool_groups(build_site):
+            for path, _, _ in rows:
+                self.assertTrue((self.out / path.strip("/") / "index.html").exists(), path)
+        self.assertIn('href="/tools/"', self.read("/"))
+
 
 class SayItTest(unittest.TestCase):
     def test_respellings_mark_a_stress(self):
