@@ -760,12 +760,102 @@ def word_review_page(bs):
                                "common words of the New Testament and the Hebrew Bible.")
 
 
+# --- Bible stories for families (/stories/) -------------------------------------
+#
+# Fifty-two stories, one a week for a year, read at the Readable level in
+# larger type, with a question to talk about after each (data/stories.json,
+# drafts like the rest of the editorial data).
+
+STORIES_PATH = "/stories/"
+
+
+def stories(bs):
+    data = json.loads((bs.ROOT / "data" / "stories.json").read_text(encoding="utf-8"))
+    return data["stories"]
+
+
+def story_path(n):
+    return f"{STORIES_PATH}{n}/"
+
+
+def story_label(bs, entry):
+    a, b = bs.refs.parse(entry["from"]), bs.refs.parse(entry["to"])
+    book = bs.chapter_book(a.book, "en")
+    if a.chapter == b.chapter:
+        return f"{book} {a.chapter}:{a.verse}-{b.verse}"
+    return f"{book} {a.chapter}:{a.verse}-{b.chapter}:{b.verse}"
+
+
+def story_paragraphs(bs, entry):
+    """The story at the Readable level: [[verse number, text], ...] per
+    paragraph, paragraphs where the chapter has them."""
+    a, b = bs.refs.parse(entry["from"]), bs.refs.parse(entry["to"])
+    starts = bs.paragraph_verses()
+    paras, seen = [], set()
+    for chapter in range(a.chapter, b.chapter + 1):
+        for r in bs.chapter_records(a.book, chapter):
+            vids = [v for v in r["refs"] if bs.refs.in_range(bs.refs.parse(v), a, b)]
+            if not vids or r["id"] in seen:
+                continue
+            seen.add(r["id"])
+            first = bs.refs.parse(vids[0])
+            if not paras or vids[0] in starts.get((a.book, chapter), ()) or (first.verse == 1 and chapter != a.chapter):
+                paras.append([])
+            paras[-1].append(bs.plain(r["renderings"]["en"]["R"]))
+    return [" ".join(p) for p in paras if p]
+
+
+def story_pages(bs):
+    esc = html.escape
+    entries = stories(bs)
+    pages, cards = {}, []
+    for n, entry in enumerate(entries, 1):
+        a = bs.refs.parse(entry["from"])
+        label = story_label(bs, entry)
+        reader = f'{bs.url("en", bs.chapter_url(a.book, a.chapter))}?level=R#v{a.verse}'
+        text = "".join(f"<p>{esc(p)}</p>" for p in story_paragraphs(bs, entry))
+        prev = (f'<a href="{story_path(n - 1)}" rel="prev">Week {n - 1}: {esc(entries[n - 2]["title"])}</a>'
+                if n > 1 else "<span></span>")
+        nxt = (f'<a href="{story_path(n + 1)}" rel="next">Week {n + 1}: {esc(entries[n]["title"])}</a>'
+               if n < len(entries) else "<span></span>")
+        body = f"""
+<header class="page-head">
+<p class="eyebrow"><a href="{STORIES_PATH}">Bible stories for families</a> · Week {n}</p>
+<h1>{esc(entry["title"])}</h1>
+<p class="dek">{esc(label)} · <a href="{reader}">Read it in the Bible</a></p>
+</header>
+<p class="story-tools"><button type="button" class="chip" id="story-size" aria-pressed="false">Larger text</button></p>
+<article class="story" id="story">{text}</article>
+<aside class="story-talk"><h2>Talk about it</h2><p>{esc(entry["question"])}</p></aside>
+<nav class="story-nav">{prev}{nxt}</nav>
+<p class="fine">The story is the Open Word Bible at its Readable level. The talk question is a draft until a named reviewer approves it.</p>
+<script src="{bs.asset("more.js")}" defer></script>
+"""
+        pages[story_path(n)] = bs.page("en", entry["title"], body, path=story_path(n), current="/read/",
+                                       translated=("en",),
+                                       description=f"{entry['title']} ({label}): a Bible story for families, "
+                                                   f"with a question to talk about.")
+        cards.append(f'<li><a href="{story_path(n)}"><span class="story-week">Week {n}</span>'
+                     f'<b>{esc(entry["title"])}</b><span class="story-ref">{esc(label)}</span></a></li>')
+    pages[STORIES_PATH] = bs.page("en", "Bible stories for families", f"""
+<header class="page-head">
+<h1>Bible stories for families</h1>
+<p class="dek">{len(entries)} stories, one a week for a year, from creation to the first churches. Each is the Bible itself in plain, easy English, in large type to read aloud, with a question to talk about afterwards.</p>
+</header>
+<ol class="story-list">{"".join(cards)}</ol>
+<p class="fine">Begin any week. The stories are in the order they happen, and each stands on its own.</p>
+""", path=STORIES_PATH, current="/read/", translated=("en",),
+        description="52 Bible stories for families, one a week, in plain English with a question to talk about after each.")
+    return pages
+
+
 def english_pages(bs):
     """{path: html}: the English-only pages this module adds."""
     return {GRAMMAR_PATH: grammar_page(bs), FIND_PATH: find_page(bs), **uncertain_pages(bs),
             READABILITY_PATH: readability_page(bs), PEOPLE_PATH: people_page(bs),
             TREES_PATH: family_trees_page(bs), SAY_PATH: say_page(bs),
-            DEBATED_PATH: debated_page(bs), REVIEW_WORDS_PATH: word_review_page(bs)}
+            DEBATED_PATH: debated_page(bs), REVIEW_WORDS_PATH: word_review_page(bs),
+            **story_pages(bs)}
 
 
 def site_files(bs):

@@ -327,4 +327,19 @@
     }
     drawDecks();
   })();
+  // ---- Bible stories (/stories/N/): larger text, remembered ------------------
+  (function () {
+    var story = document.getElementById("story"), button = document.getElementById("story-size");
+    if (!story || !button) return;
+    function set(on) {
+      story.classList.toggle("story-large", on);
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    try { set(localStorage.getItem("owb.storysize") === "large"); } catch (e) { /* private window */ }
+    button.addEventListener("click", function () {
+      var on = !story.classList.contains("story-large");
+      set(on);
+      try { localStorage.setItem("owb.storysize", on ? "large" : ""); } catch (e) { /* private window */ }
+    });
+  })();
 })();

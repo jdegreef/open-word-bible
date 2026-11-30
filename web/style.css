@@ -3846,3 +3846,19 @@ a.unc-sq:hover, a.unc-sq:focus-visible { outline: 2px solid var(--text); outline
 .groups-questions { margin: 10px 0; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--surface); }
 .groups-questions-head { font-weight: 700; margin: 0 0 4px; }
 .groups-questions ol { margin: 0 0 6px; padding-left: 1.3em; }
+
+/* Bible stories for families (/stories/) */
+.story-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.story-list a { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); text-decoration: none; color: inherit; height: 100%; box-sizing: border-box; }
+.story-list a:hover { border-color: var(--accent); }
+.story-week, .story-ref { font-size: .85rem; color: var(--muted); }
+.story-list b { font-size: 1.05rem; }
+.story { font-size: 1.3rem; line-height: 1.7; max-width: 36em; }
+.story.story-large { font-size: 1.65rem; }
+.story p { margin: 0 0 1em; }
+.story-tools { margin: 0 0 12px; }
+.story-talk { margin: 24px 0; padding: 18px 20px; border-radius: 12px; background: var(--surface); border-inline-start: 4px solid var(--accent); font-size: 1.2rem; }
+.story-talk h2 { margin: 0 0 6px; font-size: 1rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.story-talk p { margin: 0; }
+.story-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 20px 0; }
+@media print { .story-tools, .story-nav { display: none; } }

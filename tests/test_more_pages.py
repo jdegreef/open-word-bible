@@ -162,3 +162,15 @@ class QuestionsTest(unittest.TestCase):
                 for q in questions:
                     for quoted in re.findall(r'"([^"]+)"', q):
                         self.assertIn(norm(quoted).strip(), text, f"{path.stem} {chapter}: {quoted}")
+
+
+class StoriesTest(unittest.TestCase):
+    def test_a_year_of_stories_with_text(self):
+        data = json.loads((ROOT / "data" / "stories.json").read_text(encoding="utf-8"))
+        self.assertEqual(data["status"], "ai_draft")
+        self.assertEqual(len(data["stories"]), 52)
+        for entry in data["stories"]:
+            self.assertTrue(entry["question"].endswith("?"), entry["title"])
+            if entry["from"] not in build_site.translated_verses():
+                continue
+            self.assertTrue(more_pages.story_paragraphs(build_site, entry), entry["title"])
