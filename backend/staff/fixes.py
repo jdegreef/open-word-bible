@@ -176,7 +176,10 @@ def _file(request):
     return Response({"number": issue["number"], "url": issue["html_url"]}, status=status.HTTP_201_CREATED)
 
 
-@admin_view("review", methods=("POST",), once=True)
+# Every admin role reaches it; who may file is checked inside (editors, and
+# reviewers of the sentence's original language), since scholars hold the
+# review area and editors the inbox one.
+@admin_view("overview", methods=("POST",), once=True)
 def meaning(request):
     """A meaning-change request, from the meaning review page."""
     if not settings.OWB_GITHUB_TOKEN:
