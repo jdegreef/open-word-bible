@@ -284,7 +284,7 @@ OWBAdmin.module(function (A) {
         return t === undefined ? next : t;
       }
       function sentencePath(rec) { return "/api/admin/review/" + encodeURIComponent(rec) + "/?layer=" + encodeURIComponent(layer); }
-      var busyNow = false, reviewBar = null, overMeaning = false;
+      var busyNow = false, reviewBar = null, overMeaning = false, asking = false;
       // Wording is read against the meaning: where its review stands, and
       // whether this layer's approval stood on a meaning that has changed.
       function meaningLine() {
@@ -301,10 +301,17 @@ OWBAdmin.module(function (A) {
         // A flag or comment says something: with the note empty (on a
         // phone, folded away), open it and ask for the words first.
         // Approving wording over a flagged meaning asks first.
+        // A question, not an error: a plain note with a real button that
+        // takes focus, and a second a (or Approve) confirms (#37).
         if (action === "approve" && d.meaning && d.meaning.state === "flagged" && !overMeaning) {
-          note(status, "The meaning of this sentence is flagged. Approve the wording anyway? ", true);
-          status.appendChild(h("button", { type: "button", class: "admin-link", onclick: function () { overMeaning = true; act("approve", button); } },
-            "Approve anyway"));
+          if (asking) { overMeaning = true; act("approve", button); return; }
+          asking = true;
+          note(status, "The meaning of this sentence is flagged. Approve the wording anyway? ");
+          var yes = h("button", { type: "button", class: "admin-btn admin-ask-yes" }, "Approve anyway");
+          yes.addEventListener("click", function () { overMeaning = true; act("approve", button); });
+          status.appendChild(yes);
+          status.appendChild(h("span", { class: "admin-sub" }, " or press a again"));
+          yes.focus({ preventScroll: true });
           return;
         }
         if (action !== "approve" && !noteBox.value.trim()) {
@@ -390,7 +397,7 @@ OWBAdmin.module(function (A) {
       }
       A.KEYS = {
         at: drew,
-        a: function () { if (!approveBtn.disabled) act("approve", approveBtn); },
+        a: function () { if (!approveBtn.disabled && approveBtn.getAttribute("aria-busy") !== "true") act("approve", approveBtn); },
         f: function () {
           if (!mayReview) return;
           flagging = true;
@@ -435,7 +442,7 @@ OWBAdmin.module(function (A) {
         h("section", { class: "admin-block admin-record" }, h("header", { class: "admin-toolbar" }, h("h2", null, "State"), reviewPill(d.state)),
           meaningLine(), words, h("p", { class: "admin-gloss" }, "Literal gloss: " + r.literal_gloss), renderings,
           meaning.length ? [h("h3", { class: "admin-h3" }, "Meaning decisions"), h("div", { class: "admin-decisions" }, meaning.map(function (x) {
-            return kind === "meaning" && (mayReview || A.ME.admin.indexOf("inbox") >= 0) ? meaningChange(r, x) : decision(x);
+            return kind === "meaning" && (mayReview || A.ME.admin.indexOf("inbox") >= 0) ? A.meaningChange(r, x) : decision(x);
           }))] : null,
           mine.length ? [h("h3", { class: "admin-h3" }, (names[layer] || layer) + " decisions"), h("div", { class: "admin-decisions" }, mine.map(decision))] : null),
         hintsBlock(d.hints, layer),
@@ -451,43 +458,6 @@ OWBAdmin.module(function (A) {
         h("div", { class: "admin-review-keys" }, hint, help),
         h("section", { class: "admin-block" }, h("h2", null, "Review trail"), trail)];
     });
-  }
-  // A meaning decision with "Request a meaning change" (staff/fixes.py
-  // meaning): for the layer's scholars and editors. The worker changes the
-  // decision and every language's renderings it moves in one pull request.
-  function meaningChange(r, x) {
-    var node = decision(x);
-    var change = A.keepDraft(h("textarea", { id: "meaning-change-" + x.id, rows: 2, maxlength: 2000, placeholder: "What the meaning should be" }), "meaning." + r.id + "." + x.id);
-    var reason = A.keepDraft(h("textarea", { id: "meaning-reason-" + x.id, rows: 2, maxlength: 4000, placeholder: "Why, from the text: the words, their forms, the context" }), "meaning." + r.id + "." + x.id + ".why");
-    var status = h("p", { class: "admin-note", role: "status" });
-    var send = h("button", { type: "submit", class: "admin-btn primary" }, "File the request");
-    var form = h("form", { class: "admin-form stacked", hidden: !(change.value || reason.value), id: "meaning-form-" + x.id },
-      h("label", { class: "admin-field", for: "meaning-change-" + x.id }, "Change", change),
-      h("label", { class: "admin-field", for: "meaning-reason-" + x.id }, "Reason", reason),
-      h("p", { class: "admin-sub" }, "A public GitHub issue. A Claude session weighs it against the source and, if it holds, changes this decision and the wording in every language in one pull request; wording approvals then come back for another look."),
-      send, status);
-    var toggle = h("button", { type: "button", class: "admin-link", "aria-expanded": form.hidden ? "false" : "true", "aria-controls": "meaning-form-" + x.id }, "Request a meaning change");
-    toggle.addEventListener("click", function () {
-      form.hidden = !form.hidden;
-      toggle.setAttribute("aria-expanded", form.hidden ? "false" : "true");
-      if (!form.hidden) change.focus();
-    });
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (!change.value.trim()) { note(status, "Say what the meaning should be.", true); change.focus(); return; }
-      busy(send, true);
-      api("/api/admin/fixes/meaning/", { method: "POST", body: { record: r.id, decision: x.id, change: change.value, reason: reason.value } }).then(function (res) {
-        A.dropDraft("meaning." + r.id + "." + x.id, "meaning." + r.id + "." + x.id + ".why");
-        change.value = reason.value = "";
-        status.textContent = "";
-        add(status, ["Filed as ", h("a", { href: res.url, rel: "noopener" }, "#" + res.number), "."]);
-        status.className = "admin-note";
-        busy(send, false);
-      }, function (err) { busy(send, false); note(status, err, true); });
-    });
-    node.appendChild(h("p", null, toggle));
-    node.appendChild(form);
-    return node;
   }
   // Start here, in My review: the layer's documents, and what approving
   // and flagging mean (the charter's review rules, in short). Folded away
@@ -630,7 +600,9 @@ OWBAdmin.module(function (A) {
     var closed = sessionTab("assignments.closed", "") === "1";
     return api("/api/admin/assignments/" + (closed ? "?closed=1" : "")).then(function (d) {
       var status = h("p", { class: "admin-note", role: "status" });
-      var m = assignmentsManager(d, status);
+      // From Plan: #assignments?layer=fr&book=ROM&from=2&to=21&reviewer=7
+      // fills the form in (#34).
+      var m = assignmentsManager(d, status, N.parse(location.hash).params);
       var toggle = h("label", null, h("input", { type: "checkbox", checked: closed, onchange: function () {
         rememberTab("assignments.closed", this.checked ? "1" : "");
         route();
@@ -650,7 +622,7 @@ OWBAdmin.module(function (A) {
     resolved: ["Resolved", "good"], approved: ["Approved again", "good"], fixed: ["Fix merged", "good"] };
   function flagCard(f, mine) {
     var editor = A.ME.admin.indexOf("inbox") >= 0;
-    var card = h("article", { class: "admin-message admin-flag" });
+    var card = h("article", { class: "admin-message admin-flag", id: "flag-" + f.id, tabindex: "-1", "aria-label": "Flag on " + f.label });
     var status = h("p", { class: "admin-note", role: "status" });
     var o = FLAG_OUTCOME[f.outcome] || FLAG_OUTCOME.open;
     add(card, [
@@ -659,7 +631,8 @@ OWBAdmin.module(function (A) {
       h("blockquote", null, h("strong", null, f.by + ": "), f.note),
       f.thread.length ? h("ul", { class: "admin-feed" }, f.thread.map(function (t) {
         return h("li", null, h("time", { datetime: t.at, title: new Date(t.at).toLocaleString("en-GB") }, when(t.at)),
-          h("span", null, h("strong", null, t.by || "The admin"), " " + t.label.toLowerCase(), t.fix_issue ? " #" + t.fix_issue : "", t.text ? ": " + t.text : ""));
+          h("span", null, h("strong", null, t.by || "The admin"), " " + t.label.toLowerCase(),
+            t.fix_issue ? [" ", h("a", { href: A.ghIssue(t.fix_issue), rel: "noopener" }, "#" + t.fix_issue)] : "", t.text ? ": " + t.text : ""));
       })) : null]);
     var open = f.outcome === "open" || f.outcome === "fix";
     if (open && (editor || mine)) {
@@ -673,24 +646,38 @@ OWBAdmin.module(function (A) {
         busy(button, true);
         api("/api/admin/review/flags/" + f.id + "/", { method: "POST", body: { action: action, text: box.value } }).then(function () {
           A.dropDraft("flag." + f.id);
-          A.FLASH = said;
-          route();
+          // Said where it happened: a reply stays on this flag, with focus
+          // back in its box. Resolve and decline close the flag, which leaves
+          // the list, so the result is a toast naming the sentence and focus
+          // goes to the flag that took its place (#29).
+          if (action === "reply") { A.redrawThen(said, "flag-reply-" + f.id); return; }
+          var after = card.nextElementSibling || card.previousElementSibling;
+          toast(said, null, 8);
+          A.redrawThen(null, after && after.id ? after.id : "h1");
         }, function (e) { busy(button, false); note(status, e, true); });
       };
       var reply = h("button", { type: "button", class: "admin-btn" }, "Reply");
       reply.addEventListener("click", function () { send("reply", reply, "Reply sent; " + f.by + " is emailed it."); });
       var buttons = [reply];
       if (editor) {
-        var fix = h("button", { type: "button", class: "admin-btn" }, "File a fix from this flag");
+        // A meaning flag asks for a meaning-change request; a wording flag
+        // a fix to its one sentence in its language (#35). Once a fix is
+        // filed the flag waits on it, so a second is "another" (#36).
+        var meaningFlag = f.layer.kind === "meaning";
+        var fix = h("button", { type: "button", class: "admin-btn" }, f.outcome === "fix"
+          ? (meaningFlag ? "Ask for another meaning change" : "File another fix")
+          : (meaningFlag ? "Ask for a meaning change" : "File a fix from this flag"));
         fix.addEventListener("click", function () {
-          A.FIX_FROM = { flag: true, id: f.id, verse: f.verse, language: f.layer.kind === "meaning" ? null : f.layer.code, level: null, text: f.note, by: f.by };
+          A.FIX_FROM = { flag: true, meaning: meaningFlag, id: f.id, verse: f.verse, record: f.record,
+            language: meaningFlag ? null : f.layer.code, level: null, text: f.note, by: f.by };
           location.hash = "#verse/" + f.verse;
         });
         var decline = h("button", { type: "button", class: "admin-btn" }, "Decline");
-        decline.addEventListener("click", function () { send("decline", decline, "Declined; the flag is closed and " + f.by + " is told why."); });
+        decline.addEventListener("click", function () { send("decline", decline, "Declined the flag on " + f.label + "; " + f.by + " is told why."); });
         var resolve = h("button", { type: "button", class: "admin-btn" }, "Resolve");
-        resolve.addEventListener("click", function () { send("resolve", resolve, "Resolved; the flag is closed."); });
-        buttons.push(fix, decline, resolve);
+        resolve.addEventListener("click", function () { send("resolve", resolve, "Resolved the flag on " + f.label + "; it is closed."); });
+        buttons.push(decline, resolve);
+        if (f.outcome === "fix") buttons.push(fix); else buttons.splice(1, 0, fix);
       }
       add(card, [h("label", { class: "admin-label", for: "flag-reply-" + f.id }, "Reply"), box, h("div", { class: "admin-actions" }, buttons)]);
     }
@@ -823,6 +810,16 @@ OWBAdmin.module(function (A) {
         return h("section", { class: "admin-block" }, h("h2", null, title), sub ? h("p", { class: "admin-sub" }, sub) : null, rows.length ? rows : empty(none));
       }
       var idle = d.reviewers.filter(function (r) { return r.idle; });
+      // Assign carries the language, book, chapters and reviewer into the
+      // Assignments form (#34).
+      function assignLink(text, want, label) {
+        var q = Object.keys(want).filter(function (k) { return want[k] != null && want[k] !== ""; })
+          .map(function (k) { return k + "=" + encodeURIComponent(want[k]); }).join("&");
+        return mayAssign ? h("a", { href: "#assignments?" + q, "aria-label": label || null }, text) : null;
+      }
+      function jobLinks() {
+        return d.jobs.map(function (j, i) { return [i ? ", " : "", h("a", { href: j.url, rel: "noopener", title: j.title }, "#" + j.number)]; });
+      }
       return [head("Progress", "Plan: " + name, "What should happen next in " + name + ", from Coverage, Review assignments, Review pace, Drafting jobs and Reviewer flags on one page."),
         h("div", { class: "admin-toolbar" }, langSel),
         h("div", { class: "admin-tiles" }, tile(num(d.unassigned.length), "books drafted, nobody reviewing", d.unassigned.length ? "warn" : ""),
@@ -834,22 +831,28 @@ OWBAdmin.module(function (A) {
           d.unassigned.length ? [table(["Book", "Chapters nobody has", "Approved", ""], d.unassigned.map(function (b) {
             return h("tr", null, h("th", { scope: "row" }, b.name), h("td", null, b.chapters),
               h("td", null, bar(b.approved, b.drafted), " " + num(b.approved) + " of " + num(b.drafted)),
-              h("td", null, mayAssign ? h("a", { href: "#assignments" }, "Assign") : null, " ", queueLink(f.lang, b.code, "todo", "Queue")));
+              h("td", null, assignLink("Assign", { layer: f.lang, book: b.code, from: b.first, to: b.last }, "Assign " + b.name + " " + b.chapters), " ",
+                queueLink(f.lang, b.code, "todo", "Queue")));
           }))] : [], "Every book drafted in " + name + " is assigned or approved."),
-        block("Reviewers", null, d.reviewers.length ? [table(["Reviewer", "Assigned", "Last approval"], d.reviewers.map(function (r) {
+        block("Reviewers", null, d.reviewers.length ? [table(["Reviewer", "Assigned", "Last approval", ""], d.reviewers.map(function (r) {
+          var first = d.unassigned[0];
           return h("tr", null, h("th", { scope: "row" }, r.name, r.idle ? [" ", pill("nothing assigned", "warn")] : null),
             h("td", null, r.assignments.length ? r.assignments.map(function (a) { return h("div", null, a.label + " ", standingPill(a)); }) : "—"),
-            h("td", null, r.last_approval ? when(r.last_approval) : "never"));
+            h("td", null, r.last_approval ? when(r.last_approval) : "never"),
+            h("td", null, assignLink(r.idle ? "Assign" : "Assign more", { reviewer: r.id, layer: f.lang, book: first ? first.code : "",
+              from: first ? first.first : "", to: first ? first.last : "" }, "Assign work to " + r.name)));
         }))] : [], "No one reviews " + name + " yet. Grant a language reviewer role in Team & access."),
-        block("Overdue", null, d.overdue.length ? [table(["Assignment", "Reviewer", "Due", "Progress"], d.overdue.map(function (a) {
+        block("Overdue", "Move the date or close it in Review assignments; the queue is the work left.", d.overdue.length ? [table(["Assignment", "Reviewer", "Due", "Progress", ""], d.overdue.map(function (a) {
           return h("tr", null, h("th", { scope: "row" }, a.label), h("td", null, a.assignee.name), h("td", null, dueText(a)),
-            h("td", null, bar(a.progress.approved, a.progress.total), " " + progressText(a.progress)));
+            h("td", null, bar(a.progress.approved, a.progress.total), " " + progressText(a.progress)),
+            h("td", null, mayAssign ? h("a", { href: "#assignments", "aria-label": "Change " + a.assignee.name + "'s " + a.label + " in Review assignments" }, "Change it") : null, " ",
+              queueLink(a.layer.code, a.book, "todo", "Queue")));
         }))] : [], "Nothing is overdue."),
         block("Held up by flags", "Books with open flags in the " + name + " wording; those with a fix request filed are waiting on it.",
           d.blocked.length ? [table(["Book", "Open flags", "Waiting on a fix"], d.blocked.map(function (b) {
             return h("tr", null, h("th", { scope: "row" }, b.name), h("td", { class: "admin-num" }, num(b.flags)), h("td", { class: "admin-num" }, num(b.fixing)));
           })), h("p", null, h("a", { href: "#flags?layer=" + encodeURIComponent(f.lang) }, "Open the " + name + " flags"))] : [], "No open flags in " + name + "."),
-        block("Still to draft", "Books English has that " + name + " hasn't, or has in part." + (d.jobs.length ? " Open drafting jobs: " + d.jobs.map(function (j) { return "#" + j.number; }).join(", ") + "." : ""),
+        block("Still to draft", ["Books English has that " + name + " hasn't, or has in part.", d.jobs.length ? [" Open drafting jobs: ", jobLinks(), "."] : null],
           d.undrafted.length ? [table(["Book", "Drafted", ""], d.undrafted.map(function (b) {
             return h("tr", null, h("th", { scope: "row" }, b.name), h("td", null, bar(b.drafted, b.of), " " + num(b.drafted) + " of " + num(b.of)),
               h("td", null, mayJob ? h("a", { href: "#jobs" }, "File a drafting job") : null));
@@ -885,7 +888,7 @@ OWBAdmin.module(function (A) {
       h("p", { class: "admin-sub" }, (r.since ? "The last release was cut " + when(r.since) + ". " : "No release of " + r.language.name + " has been cut yet. ") +
         plural(r.fully_reviewed, "sentence") + " fully reviewed (meaning and wording) since."),
       h("ul", { class: "admin-checks" }, r.readiness.map(function (c) {
-        return h("li", null, pill(c.ok ? "Ready" : c.count ? num(c.count) : "Not ready", c.ok ? "good" : "warn"), " ",
+        return h("li", null, pill(c.ok ? "Ready" : c.count ? num(c.count) + (c.key === "ci" ? " failing" : c.key === "import" ? " failed" : " open") : "Not ready", c.ok ? "good" : "warn"), " ",
           h("a", { href: c.href }, c.label), c.detail ? h("span", { class: "admin-sub" }, ": " + c.detail) : null);
       })),
       A.ME.admin.indexOf("inbox") >= 0 ? [form, status] : h("p", { class: "admin-sub" }, "Editors and super admins cut releases."),
@@ -948,7 +951,6 @@ OWBAdmin.module(function (A) {
         });
       }
       var form = h("form", { class: "admin-form stacked" },
-        h("label", { class: "admin-field", for: "releases-lang" }, "Language", langSel),
         h("label", { class: "admin-field", for: "releases-since" }, "Since", since),
         h("label", { class: "admin-field", for: "releases-until" }, "Until (optional, inclusive)", until),
         h("div", { class: "admin-actions" }, show, download), status);
@@ -972,7 +974,9 @@ OWBAdmin.module(function (A) {
       });
       return [head("Text", "Releases", "Cut a release of one language once it is ready, and the notes of what changed since the last one, from what each deploy's import recorded: sentences drafted, renderings changed word by word, decisions added or changed, and footnotes added, by book. Nothing here changes a sentence's review state."),
         h("p", { class: "notice" }, "Every sentence is an AI-assisted draft until a named reviewer approves it. Imports before release notes existed recorded rendering changes and how many sentences were drafted, but not which sentences or decisions."),
-        releasePanel(rel, f.lang), h("h2", null, "Notes"), form, result];
+        // The language first: the panel, the notes and the cut are all its (#38).
+        h("div", { class: "admin-toolbar" }, h("label", { class: "admin-field", for: "releases-lang" }, "Language", langSel)),
+        releasePanel(rel, f.lang), h("h2", null, "Notes since the last release"), form, result];
     });
   };
   filtered("review", REVIEW, { layer: "", book: "", state: "todo" }, function (arg, f) {

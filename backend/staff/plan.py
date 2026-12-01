@@ -76,8 +76,12 @@ def plan(request):
         english = drafted.get(code, {}).get("en", 0)
         left = open_chapters(code) if here else []
         if left:
+            # One run of chapters goes into Assign as a range; several, the
+            # whole book (the form leaves out what is assigned already).
+            run = left[-1] - left[0] == len(left) - 1
             unassigned.append(book(code, drafted=here, approved=approved.get(code, 0),
-                                   chapters=asg.chapters_text(left)))
+                                   chapters=asg.chapters_text(left),
+                                   first=left[0] if run else None, last=left[-1] if run else None))
         if english and here < english:
             undrafted.append(book(code, drafted=here, of=english))
     jobs = [{"number": w["number"], "title": w["title"], "url": w["url"], "state": w["state"],

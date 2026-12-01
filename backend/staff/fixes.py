@@ -120,13 +120,7 @@ def _file(request):
         if not str(data["message"]).isdigit():
             raise ValidationError({"message": "That isn't a reader message's number.", "code": "invalid"})
         message = ReaderMessage.objects.select_related("user").filter(id=int(data["message"])).first()
-    # Filed from a reviewer's flag (staff/flags.py): the flag's thread says so.
-    flag = None
-    if data.get("flag"):
-        if not str(data["flag"]).isdigit():
-            raise ValidationError({"flag": "That isn't a flag's number.", "code": "invalid"})
-        flag = (ReviewEvent.objects.filter(id=int(data["flag"]), action=ReviewEvent.Action.FLAGGED,
-                                           sentence=sentence).select_related("user", "sentence").first())
+    flag = _flag(data, sentence, lang)
     label = verse_label(vid)
     path = content_file(sentence.book, sentence.chapter, sentence.verse)
     name = languages.READING[lang]["name"]
@@ -158,12 +152,7 @@ def _file(request):
                          "code": "github"}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
     record(request.user, "fix.request", f"#{issue['number']} {sentence.record_id}", verse=vid, language=lang,
            number=issue["number"], url=issue["html_url"])
-    if flag:
-        from . import flags   # flags imports review, which this module's importers need first
-        r = FlagReply.objects.create(flag=flag, user=request.user, kind=FlagReply.Kind.FIX, fix_issue=issue["number"],
-                                     text=change)
-        if flag.user_id != request.user.id:
-            flags.tell(flag, r)
+    _joined(flag, request.user, issue, change)
     if message:
         note = f"Fix requested: #{issue['number']}"
         message.note = f"{message.note}\n{note}".strip() if message.note else note
@@ -174,6 +163,28 @@ def _file(request):
         message.fix_issue = issue["number"]
         message.save(update_fields=["note", "status", "fix_issue"])
     return Response({"number": issue["number"], "url": issue["html_url"]}, status=status.HTTP_201_CREATED)
+
+
+def _flag(data, sentence, language):
+    """The reviewer's flag a request is filed from (staff/flags.py), if
+    any: a flag on this sentence in the request's layer (language "" for
+    a meaning flag)."""
+    if not data.get("flag"):
+        return None
+    if not str(data["flag"]).isdigit():
+        raise ValidationError({"flag": "That isn't a flag's number.", "code": "invalid"})
+    return (ReviewEvent.objects.filter(id=int(data["flag"]), action=ReviewEvent.Action.FLAGGED, sentence=sentence,
+                                       language=language).select_related("user", "sentence").first())
+
+
+def _joined(flag, user, issue, change):
+    """The request joins the flag's conversation, and its reviewer is told."""
+    if not flag:
+        return
+    from . import flags   # flags imports review, which this module's importers need first
+    r = FlagReply.objects.create(flag=flag, user=user, kind=FlagReply.Kind.FIX, fix_issue=issue["number"], text=change)
+    if flag.user_id != user.id:
+        flags.tell(flag, r)
 
 
 # Every admin role reaches it; who may file is checked inside (editors, and
@@ -200,6 +211,7 @@ def meaning(request):
         raise ValidationError({"decision": "Choose one of the sentence's meaning decisions.", "code": "invalid"})
     change = _text(data, "change", 2000)
     reason = _text(data, "reason", 4000, required=False)
+    flag = _flag(data, sentence, "")
     vid = sentence.refs[0]
     label = verse_label(vid)
     path = content_file(sentence.book, sentence.chapter, sentence.verse)
@@ -230,6 +242,7 @@ def meaning(request):
                          "code": "github"}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
     record(request.user, "fix.request", f"#{issue['number']} {sentence.record_id}", verse=vid, kind="meaning",
            decision=decision.key, number=issue["number"], url=issue["html_url"])
+    _joined(flag, request.user, issue, change)
     return Response({"number": issue["number"], "url": issue["html_url"]}, status=status.HTTP_201_CREATED)
 
 
