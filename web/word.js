@@ -239,7 +239,11 @@ if (typeof document !== "undefined") (function () {
     status.textContent = "";
     var e = words[lemma];
     if (!e) { if (!own) fail(UI.missing); return; }
-    if (!own && DATA.lang === "en" && e.p) { location.replace(e.p); return; }
+    // A word with a page of its own in this language goes there (e.p is
+    // its English address; word_page_languages in build_site.py).
+    var hasPage = e.p && (DATA.lang === "en"
+      || ((DATA.pageLangs || []).indexOf(DATA.lang) >= 0 && e.r && e.r[DATA.lang] && e.r[DATA.lang].length));
+    if (!own && hasPage) { location.replace(DATA.chapterUrl + e.p.slice(1)); return; }
     if (own) { box.appendChild(studyBox(lemma, e)); return; }
     show(lemma, e);
   }).catch(function () { if (!own) fail(UI.failed); });
