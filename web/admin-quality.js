@@ -44,14 +44,17 @@ OWBAdmin.module(function (A) {
       var out = [head("Verse inspector", d.label, d.records.length ? plural(d.records.length, "sentence") + " hold this verse" +
         (d.updated ? "; last changed " + when(d.updated) : "") + "." : "No sentence holds this verse yet."), verseSearch(d.label), nav];
       if (from && from.flag) {
-        out.push(h("div", { class: "admin-reply" }, h("p", { class: "admin-sub" }, "Requesting a fix from " + from.by + "'s flag:"), h("p", null, from.text),
-          h("p", { class: "admin-sub" }, "The fix request joins the flag's conversation, and " + from.by + " is told. It is a public GitHub issue: put the point in your own words under Why, since the flag's note is the team's and may repeat a reader's.")));
+        out.push(h("div", { class: "admin-reply" }, h("p", { class: "admin-sub" }, (from.meaning ? "Asking for a meaning change from " : "Requesting a fix from ") + from.by + "'s flag on " + from.record + ":"), h("p", null, from.text),
+          h("p", { class: "admin-sub" }, (from.meaning ? "Pick the meaning decision it is about under " + from.record + " and press Request a meaning change. " : "") +
+            "The request joins the flag's conversation, and " + from.by + " is told. It is a public GitHub issue: put the point in your own words under Why, since the flag's note is the team's and may repeat a reader's.")));
       } else if (from) {
         out.push(h("div", { class: "admin-reply" }, h("p", { class: "admin-sub" }, "Requesting a fix for " + (from.from.name || from.from.email) +
           "'s " + from.kind + " (" + from.language + "):"), h("p", null, from.text),
           h("p", { class: "admin-sub" }, "The request is a public GitHub issue: it names this message by number but doesn't quote it. Put the reader's point in your own words under Why.")));
       }
-      d.records.forEach(function (r) { out.push(recordCard(r, d, names, from)); });
+      // A flag names one sentence: only its form opens (#35). A reader's
+      // message is about the verse, so every sentence's form opens.
+      d.records.forEach(function (r) { out.push(recordCard(r, d, names, from && from.flag && from.record !== r.id ? null : from)); });
       if (d.records.length) out.push(approvalHistory(d.verse));
       if (d.messages && d.messages.length) {
         out.push(h("section", { class: "admin-block" }, h("h2", null, "Reader messages"),
@@ -75,7 +78,8 @@ OWBAdmin.module(function (A) {
     var langs = Object.keys(r.renderings);
     // Each rendering's "Request a fix" opens the record's fix request form
     // with its language and level chosen.
-    var fix = A.ME.admin.indexOf("inbox") >= 0 ? fixForm(r, langs, names, from, d.verse) : null;
+    var editor = A.ME.admin.indexOf("inbox") >= 0;
+    var fix = editor ? fixForm(r, langs, names, from && from.meaning ? null : from, d.verse) : null;
     var rows = langs.map(function (code) {
       return h("tr", null, h("th", { scope: "row" }, names[code] || code), ["L", "B", "R"].map(function (lv) {
         var t = r.renderings[code][lv];
@@ -94,7 +98,11 @@ OWBAdmin.module(function (A) {
         " ", file ? h("a", { href: ghFile(file), rel: "noopener" }, file.split("/").pop()) : null)),
       words, h("p", { class: "admin-gloss" }, "Literal gloss: " + r.literal_gloss),
       table(["Language", "Literal", "Balanced", "Readable"], rows, "admin-renderings"),
-      meaning.length ? [h("h3", { class: "admin-h3" }, "Meaning decisions"), h("div", { class: "admin-decisions" }, meaning.map(decision))] : null,
+      meaning.length ? [h("h3", { class: "admin-h3" }, "Meaning decisions"), h("div", { class: "admin-decisions" }, meaning.map(function (x) {
+        // From a meaning flag: each decision offers the meaning-change
+        // request, which joins the flag; with one decision it is open.
+        return editor && from && from.meaning ? A.meaningChange(r, x, { id: from.id, open: meaning.length === 1 }) : decision(x);
+      }))] : null,
       langs.filter(function (c) { return byLang[c]; }).map(function (c) {
         return [h("h3", { class: "admin-h3" }, (names[c] || c) + " decisions"), h("div", { class: "admin-decisions" }, byLang[c].map(decision))];
       }));
@@ -376,7 +384,7 @@ OWBAdmin.module(function (A) {
       d.layers.forEach(function (l) { names[l.code] = l.name; });
       // Ticking for one request: decisions in one reading language's wording.
       var reading = f.layer && f.layer !== "meaning" && A.ME.admin.indexOf("inbox") >= 0 ? f.layer : "";
-      var batch = reading ? batchPicker(reading) : null;
+      var batch = reading ? batchPicker("decisions:" + reading, reading) : null;
       return [head("Text", "Uncertain decisions", num(d.total) + " decisions the drafts mark uncertain" + (f.layer || f.category || f.book || f.q ? " match" : "") +
         ", in Bible order. Open one in the inspector to read the sentence whole or request a fix." +
         (batch ? " Tick several to ask for one change in all of them." : "")), form, batch ? batch.bar : null,
@@ -397,33 +405,80 @@ OWBAdmin.module(function (A) {
   // (POST /api/admin/fixes/batch/): tick them in Consistency, Checks or
   // Decisions, say the change once. pick(record) is a sentence's box;
   // bar is the form, shown once one is ticked. For editors (the inbox area).
-  function batchPicker(lang, level) {
-    var picked = {}, n = 0;
+  // Ticks and the half-written change are kept per list (key) across
+  // filters and redraws (#31); the bar lists what is ticked, with Untick
+  // all, and on a phone folds to one line until opened (#32). Filing
+  // clears the ticks, so a second change doesn't repeat the first.
+  var TICKS = {};
+  function batchPicker(key, lang, level) {
+    var kept = TICKS[key] = TICKS[key] || { picked: {}, change: "", reason: "", open: false };
+    var picked = kept.picked, boxes = [];
     var count = h("strong");
     var change = h("textarea", { id: "batch-change", rows: 2, maxlength: 2000, placeholder: "The change to make in each sentence ticked" });
     var reason = h("input", { type: "text", id: "batch-reason", maxlength: 4000, placeholder: "Why (optional)" });
+    change.value = kept.change; reason.value = kept.reason;
+    change.addEventListener("input", function () { kept.change = change.value; });
+    reason.addEventListener("input", function () { kept.reason = reason.value; });
     var status = h("p", { class: "admin-note", role: "status" });
     var send = h("button", { type: "button", class: "admin-btn primary" }, "File one request");
-    var bar = h("div", { class: "admin-bulk", hidden: true, role: "region", "aria-label": "Sentences ticked for one fix request" },
-      count, h("label", { class: "admin-bulk-note", for: "batch-change" }, "Change ", change), h("label", { class: "admin-bulk-note", for: "batch-reason" }, "Why ", reason), send, status);
-    function update() { n = Object.keys(picked).length; bar.hidden = !n; count.textContent = plural(n, "sentence") + " ticked"; }
+    var list = h("ul", { class: "admin-bulk-list", id: "batch-list-" + key.replace(/\W/g, "-"), hidden: true });
+    var shown = h("button", { type: "button", class: "admin-link", "aria-expanded": "false", "aria-controls": list.id, "aria-label": "Show the sentences ticked" }, "Show");
+    var untick = h("button", { type: "button", class: "admin-link" }, "Untick all");
+    var fold = h("button", { type: "button", class: "admin-btn admin-bulk-open", "aria-expanded": kept.open ? "true" : "false", "aria-label": "Write the change for the sentences ticked" }, "Write it");
+    var form = h("div", { class: "admin-bulk-form" },
+      h("label", { class: "admin-bulk-note", for: "batch-change" }, "Change ", change), h("label", { class: "admin-bulk-note", for: "batch-reason" }, "Why ", reason), send);
+    var bar = h("div", { class: "admin-bulk admin-bulk-batch" + (kept.open ? " open" : ""), hidden: true, role: "region", "aria-label": "Sentences ticked for one fix request" },
+      h("div", { class: "admin-bulk-head" }, count, shown, untick, fold), list, form, status);
+    function update() {
+      var records = Object.keys(picked);
+      bar.hidden = !records.length;
+      count.textContent = plural(records.length, "sentence") + " ticked";
+      list.textContent = "";
+      records.forEach(function (rec) {
+        var x = h("button", { type: "button", class: "admin-link", "aria-label": "Untick " + picked[rec] }, "\u00d7");
+        x.addEventListener("click", function () { delete picked[rec]; sync(); update(); });
+        list.appendChild(h("li", null, picked[rec], " ", h("span", { class: "admin-sub" }, rec), " ", x));
+      });
+    }
+    function sync() { boxes.forEach(function (b) { b.checked = !!picked[b.value]; }); }
+    shown.addEventListener("click", function () {
+      list.hidden = !list.hidden;
+      shown.setAttribute("aria-expanded", list.hidden ? "false" : "true");
+      shown.textContent = list.hidden ? "Show" : "Hide";
+    });
+    untick.addEventListener("click", function () {
+      Object.keys(picked).forEach(function (rec) { delete picked[rec]; });
+      sync(); update();
+      toast("Unticked every sentence.", null, 4);
+    });
+    fold.addEventListener("click", function () {
+      kept.open = !kept.open;
+      bar.classList.toggle("open", kept.open);
+      fold.setAttribute("aria-expanded", kept.open ? "true" : "false");
+      if (kept.open) change.focus();
+    });
     send.addEventListener("click", function () {
       if (!change.value.trim()) { note(status, "Say the change to make.", true); change.focus(); return; }
       busy(send, true);
       api("/api/admin/fixes/batch/", { method: "POST", body: { language: typeof lang === "function" ? lang() : lang, records: Object.keys(picked),
         levels: level ? [level] : [], change: change.value, reason: reason.value } }).then(function (res) {
         busy(send, false);
-        status.textContent = "";
-        add(status, ["Filed as ", h("a", { href: res.url, rel: "noopener" }, "#" + res.number), "."]);
-        status.className = "admin-note";
-        change.value = reason.value = "";
+        var n = Object.keys(picked).length;
+        Object.keys(picked).forEach(function (rec) { delete picked[rec]; });
+        change.value = reason.value = kept.change = kept.reason = "";
+        kept.open = false;
+        sync(); update();
+        // The bar goes with the ticks, so the result is said where it stays.
+        toast("Filed as #" + res.number + " for " + plural(n, "sentence") + ".", { label: "Open it", run: function (t) { t.close(); window.open(res.url, "_blank", "noopener"); } }, 10);
       }, function (e) { busy(send, false); note(status, e, true); });
     });
+    update();
     return {
       bar: bar,
       pick: function (record, label) {
         var b = h("input", { type: "checkbox", value: record, checked: !!picked[record], "aria-label": "Tick " + (label || record) + " for one fix request" });
-        b.addEventListener("change", function () { if (b.checked) picked[record] = true; else delete picked[record]; update(); });
+        b.addEventListener("change", function () { if (b.checked) picked[record] = label || record; else delete picked[record]; update(); });
+        boxes.push(b);
         return b;
       }
     };
@@ -431,8 +486,9 @@ OWBAdmin.module(function (A) {
   // A proposed change to a key term (POST /api/admin/fixes/term/), for the
   // founder: filed labelled key-term, never worked as a fix request.
   function termProposal(t) {
-    var change = h("textarea", { id: "term-change-" + t.slug, rows: 2, maxlength: 2000, placeholder: "The English it should have, at which levels" });
-    var reason = h("textarea", { id: "term-reason-" + t.slug, rows: 2, maxlength: 4000, placeholder: "Why: the sense, the verses it fails in" });
+    // Kept as a draft while typed, and checked before sending (#40).
+    var change = A.keepDraft(h("textarea", { id: "term-change-" + t.slug, rows: 2, maxlength: 2000, placeholder: "The English it should have, at which levels" }), "term." + t.slug + ".change");
+    var reason = A.keepDraft(h("textarea", { id: "term-reason-" + t.slug, rows: 2, maxlength: 4000, placeholder: "Why: the sense, the verses it fails in" }), "term." + t.slug + ".reason");
     var status = h("p", { class: "admin-note", role: "status" });
     var send = h("button", { type: "submit", class: "admin-btn primary" }, "Propose it");
     var form = h("form", { class: "admin-form stacked" },
@@ -440,15 +496,18 @@ OWBAdmin.module(function (A) {
       h("label", { class: "admin-field", for: "term-reason-" + t.slug }, "Reason", reason), send, status);
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (!change.value.trim()) { note(status, "Say what the term should be: the English, and at which levels.", true); change.focus(); return; }
       busy(send, true);
       api("/api/admin/fixes/term/", { method: "POST", body: { slug: t.slug, change: change.value, reason: reason.value } }).then(function (res) {
         busy(send, false);
+        change.value = reason.value = "";
+        A.dropDraft("term." + t.slug + ".change", "term." + t.slug + ".reason");
         status.textContent = "";
         add(status, ["Proposed as ", h("a", { href: res.url, rel: "noopener" }, "#" + res.number), ", for the founder."]);
         status.className = "admin-note";
       }, function (err) { busy(send, false); note(status, err, true); });
     });
-    return h("details", null, h("summary", { class: "admin-link" }, "Propose a term change"), form);
+    return h("details", { open: !!(change.value || reason.value) }, h("summary", { class: "admin-link" }, "Propose a term change"), form);
   }
   VIEWS.terms = function () {
     return api("/api/admin/terms/").then(function (d) {
@@ -482,7 +541,7 @@ OWBAdmin.module(function (A) {
       langSel.setAttribute("aria-label", "Language");
       langSel.addEventListener("change", function () { f.lang = langSel.value; route(); });
       var fixes = A.ME.admin.indexOf("inbox") >= 0;
-      var batch = batchPicker(f.lang, f.level);
+      var batch = batchPicker("consistency:" + f.lang + ":" + f.level, f.lang, f.level);
       function examples(list) {
         return h("ul", { class: "admin-examples" }, list.map(function (e) {
           return h("li", null, fixes ? [batch.pick(e.record, e.label), " "] : null, h("a", { href: "#verse/" + e.verse }, e.label), " ", h("span", { class: "admin-sub" }, e.record),
@@ -528,20 +587,24 @@ OWBAdmin.module(function (A) {
       }
 
       var editor = A.ME.admin.indexOf("inbox") >= 0;
-      var batch = batchPicker(d.language);
+      var batch = batchPicker("checks:" + d.language, d.language);
       // "This is fine": the hit is left out until the verse text changes.
+      // The list is drawn again so the tiles and filter counts move, focus
+      // goes to the next hit's button, and Undo (or u) brings it back (#33).
+      function fineId(x) { return "fine-" + String(x.signature).replace(/[^\w-]/g, "_"); }
       function fine(x) {
-        var b = h("button", { type: "button", class: "admin-link", "aria-label": "This is fine: " + x.label + " " + levels(x) }, "This is fine");
+        var b = h("button", { type: "button", class: "admin-link", id: fineId(x), "aria-label": "This is fine: " + x.label + " " + levels(x) }, "This is fine");
         b.addEventListener("click", function () {
+          var row = b.closest("tr"), next = row && (row.nextElementSibling || row.previousElementSibling);
+          var nextFine = next && next.querySelector("button[id^=fine-]");
           busy(b, true);
           api("/api/admin/checks/dismiss/", { method: "POST", body: { lang: d.language, signature: x.signature } }).then(function () {
-            var row = b.closest("tr"), at = row && row.parentNode, next = row && row.nextSibling;
-            if (row) row.remove();
             toast("Left out until " + x.label + " changes.", { label: "Undo", run: function (t, u) {
               api("/api/admin/checks/dismiss/?lang=" + encodeURIComponent(d.language) + "&signature=" + encodeURIComponent(x.signature), { method: "DELETE" })
-                .then(function () { t.close(); if (at) at.insertBefore(row, next); busy(b, false); toast("Back in the list.", null, 4); },
+                .then(function () { t.close(); toast("Back in the list.", null, 4); A.redrawThen(null, fineId(x)); },
                   function (e) { busy(u, false); t.close(); toast(e.message, null, 8); });
             } }, 10);
+            A.redrawThen(null, nextFine ? nextFine.id : "h1");
           }, function (e) { busy(b, false); toast(e.message, null, 8); });
         });
         return b;

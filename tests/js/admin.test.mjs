@@ -80,6 +80,9 @@ test("other changes forget what they touch", () => {
   assert.ok(!kept(A + "jobs/bulk/", READS).includes(A + "jobs/"));
   assert.ok(kept(A + "jobs/", READS).includes(A + "review/flags/"));
   assert.ok(!kept(A + "fixes/", READS).includes(A + "verses/JHN.1.1/"));
+  // A fix filed from a flag changes how the flag stands.
+  assert.ok(!kept(A + "fixes/meaning/", READS).includes(A + "review/flags/"));
+  assert.ok(kept(A + "fixes/", READS).includes(A + "review/JHN.1.1.s1/?layer=grc"));
 });
 
 test("a change to anything unknown forgets every kept read", () => {

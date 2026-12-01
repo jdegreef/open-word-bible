@@ -32,7 +32,8 @@ var OWBAdminCore = (function () {
     // A message also shows in the verse inspector (its card), Languages
     // (new messages by language) and the reader's account page.
     [/^inbox\//, ["inbox/", "overview/", "books/", "activity/", "engagement/", "verses/", "languages/", "users/"]],
-    [/^fixes\//, ["fixes/", "overview/", "activity/", "verses/", "inbox/", "work/"]],
+    // A fix or meaning change filed from a flag joins its conversation.
+    [/^fixes\//, ["fixes/", "overview/", "activity/", "verses/", "inbox/", "work/", "review/flags/", "review/workspace/"]],
     [/^articles\//, ["articles/", "overview/", "activity/", "work/"]],
     [/^jobs\//, ["jobs/", "overview/", "activity/", "work/"]],
     [/^emails\//, ["emails/", "activity/"]],

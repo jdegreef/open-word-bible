@@ -147,6 +147,8 @@ form.admin-toolbar, .admin-toolbar.admin-filters { justify-content: flex-start; 
 .admin-checks-row { display: flex; flex-wrap: wrap; gap: 6px 18px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 0; }
 .admin-checks-row legend { font-size: 13px; font-weight: 600; color: var(--muted); padding: 0 4px; }
 .admin-checks-row label { font-size: 14.5px; }
+.admin-share-boxes { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.admin-share .admin-sub { flex-basis: 100%; margin: 0; }
 .admin-off { opacity: .55; }
 
 .admin-btn { font: inherit; font-size: 14px; font-weight: 600; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line-strong);
@@ -155,7 +157,7 @@ form.admin-toolbar, .admin-toolbar.admin-filters { justify-content: flex-start; 
 .admin-btn.primary { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); }
 .admin-btn.primary:hover { filter: brightness(1.08); color: var(--accent-contrast); }
 .admin-btn.danger { border-color: var(--admin-danger); color: var(--admin-danger); }
-.admin-btn:disabled { opacity: .55; cursor: default; }
+.admin-btn:disabled, .admin-btn[aria-disabled="true"] { opacity: .55; cursor: default; }
 .admin-btn:focus-visible, .admin-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .admin-link { font: inherit; font-size: 13px; padding: 0; border: 0; background: none; color: var(--accent); text-decoration: underline; cursor: pointer; }
 .admin-link.danger, .admin-confirm-ask .admin-btn { font-size: 13px; padding: 4px 10px; }
@@ -164,6 +166,7 @@ form.admin-toolbar, .admin-toolbar.admin-filters { justify-content: flex-start; 
 .admin-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 0; }
 .admin-note { min-height: 1.4em; margin: 8px 0 0; font-size: 14px; color: var(--muted); }
 .admin-note.bad { color: var(--admin-danger); }
+.admin-note .admin-ask-yes { margin-inline-start: 6px; padding: 3px 12px; }
 
 .admin-messages { display: grid; gap: 14px; }
 .admin-message { padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
@@ -283,6 +286,22 @@ form.admin-toolbar, .admin-toolbar.admin-filters { justify-content: flex-start; 
   margin: 0 0 12px; padding: 10px 14px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); }
 .admin-bulk-note { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
 .admin-bulk-note input { min-width: 220px; }
+/* The batch fix request's bar (admin-quality.js batchPicker): what is
+   ticked, and the change. On a phone it is one line until opened, so the
+   rows being ticked keep the screen. */
+.admin-bulk-batch { display: grid; gap: 8px; }
+.admin-bulk-head, .admin-bulk-form { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.admin-bulk-list { margin: 0; padding-inline-start: 18px; max-height: 30vh; overflow: auto; font-size: 13px; }
+.admin-bulk-open { display: none; }
+.admin-bulk-batch .admin-note:empty { display: none; }
+@media (max-width: 600px) {
+  .admin-bulk-batch { padding: 6px 10px; gap: 6px; }
+  .admin-bulk-open { display: inline-block; margin-inline-start: auto; padding: 3px 10px; }
+  .admin-bulk-batch:not(.open) .admin-bulk-form { display: none; }
+  .admin-bulk-batch .admin-bulk-note { display: grid; width: 100%; }
+  .admin-bulk-batch .admin-bulk-note input, .admin-bulk-batch .admin-bulk-note textarea { min-width: 0; width: 100%; }
+  .admin-bulk-list { max-height: 25vh; }
+}
 
 /* A note at the foot of the window, with an action such as Undo (admin.js toast). */
 .admin-toast { position: fixed; z-index: 50; inset-inline: 0; bottom: max(16px, env(safe-area-inset-bottom, 0px)); margin: 0 auto; width: max-content; max-width: calc(100vw - 32px);
@@ -320,6 +339,7 @@ form.admin-toolbar, .admin-toolbar.admin-filters { justify-content: flex-start; 
   .admin-review-bar .admin-actions { margin-top: 6px; gap: 8px; }
   .admin-review-bar .admin-actions .admin-btn { padding-inline: 12px; }
   .admin-review-keys .admin-keys { display: none; }
+  .admin-review-bar .admin-note .admin-sub { display: none; }
 }
 .admin-check { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
 /* A box beside each reader message, to act on several at once (admin.js inbox). */

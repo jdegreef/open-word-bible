@@ -83,6 +83,7 @@
   }
   function plural(n, one, many) { return num(n) + " " + (n === 1 ? one : (many || one + "s")); }
   function ghFile(path) { return GITHUB + "/blob/main/" + path; }
+  function ghIssue(n) { return GITHUB + "/issues/" + n; }
 
   // Admin reads are kept, so going back to a section (or to one fetched
   // ahead) draws at once. For a minute a kept read is simply used; after
@@ -248,10 +249,23 @@
     el.textContent = text instanceof Error ? text.message : text;
     el.className = "admin-note" + (bad ? " bad" : "");
   }
+  // A button at work. One that has focus keeps it (aria-disabled, with
+  // clicks and its form's submit held off below), so a keyboard or screen
+  // reader user stays in place and hears the result next to it (#30); a
+  // disabled button would drop focus to the page.
   function busy(button, on) {
-    button.disabled = on;
+    if (on && document.activeElement === button) button.setAttribute("aria-disabled", "true");
+    else button.disabled = on;
+    if (!on) button.removeAttribute("aria-disabled");
     button.setAttribute("aria-busy", on ? "true" : "false");
   }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("button[aria-disabled=\"true\"]");
+    if (b) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+  document.addEventListener("submit", function (e) {
+    if (e.target.querySelector("button[aria-busy=\"true\"]")) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
 
   // A load after the section is drawn (More, Older, a filter): if it fails,
   // the error goes in a line beside button, which is turned back on, rather
@@ -651,7 +665,17 @@
       if (mine !== drawing) return;
       show(nodes);
       var status = main.querySelector(".admin-note");
-      if (FLASH && status) note(status, FLASH);
+      if (FLASH && status) {
+        note(status, FLASH);
+        // The form that was sent has been drawn again, and focus with it
+        // went to the page: put it on the line that says what happened,
+        // so the keyboard carries on from there (#30).
+        if (!AFTER && (document.activeElement === document.body || !document.activeElement || !main.contains(document.activeElement))) {
+          status.setAttribute("tabindex", "-1");
+          status.focus({ preventScroll: true });
+          if (status.getBoundingClientRect().top > window.innerHeight || status.getBoundingClientRect().bottom < 0) status.scrollIntoView({ block: "center" });
+        }
+      }
       FLASH = "";
       if (AFTER) { var after = AFTER; AFTER = null; landed(after.text, after.focus); }
     }).catch(function (e) {
@@ -1499,6 +1523,45 @@
       h("p", null, h("strong", null, x.choice), x.alternatives.length ? h("span", { class: "admin-sub" }, " not: " + x.alternatives.join("; ")) : null),
       h("p", { class: "admin-sub" }, x.reason));
   }
+  // A meaning decision with "Request a meaning change" (staff/fixes.py
+  // meaning): for the layer's scholars and editors. The worker changes the
+  // decision and every language's renderings it moves in one pull request.
+  // On the review page, and in the verse inspector when an editor files a
+  // fix from a meaning flag (from: the flag, which the request joins).
+  function meaningChange(r, x, from) {
+    var node = decision(x);
+    var change = keepDraft(h("textarea", { id: "meaning-change-" + x.id, rows: 2, maxlength: 2000, placeholder: "What the meaning should be" }), "meaning." + r.id + "." + x.id);
+    var reason = keepDraft(h("textarea", { id: "meaning-reason-" + x.id, rows: 2, maxlength: 4000, placeholder: "Why, from the text: the words, their forms, the context" }), "meaning." + r.id + "." + x.id + ".why");
+    var status = h("p", { class: "admin-note", role: "status" });
+    var send = h("button", { type: "submit", class: "admin-btn primary" }, "File the request");
+    var form = h("form", { class: "admin-form stacked", hidden: !(change.value || reason.value || (from && from.open)), id: "meaning-form-" + x.id },
+      h("label", { class: "admin-field", for: "meaning-change-" + x.id }, "Change", change),
+      h("label", { class: "admin-field", for: "meaning-reason-" + x.id }, "Reason", reason),
+      h("p", { class: "admin-sub" }, "A public GitHub issue. A Claude session weighs it against the source and, if it holds, changes this decision and the wording in every language in one pull request; wording approvals then come back for another look."),
+      send, status);
+    var toggle = h("button", { type: "button", class: "admin-link", "aria-expanded": form.hidden ? "false" : "true", "aria-controls": "meaning-form-" + x.id }, "Request a meaning change");
+    toggle.addEventListener("click", function () {
+      form.hidden = !form.hidden;
+      toggle.setAttribute("aria-expanded", form.hidden ? "false" : "true");
+      if (!form.hidden) change.focus();
+    });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!change.value.trim()) { note(status, "Say what the meaning should be.", true); change.focus(); return; }
+      busy(send, true);
+      api("/api/admin/fixes/meaning/", { method: "POST", body: { record: r.id, decision: x.id, change: change.value, reason: reason.value, flag: from ? from.id : null } }).then(function (res) {
+        dropDraft("meaning." + r.id + "." + x.id, "meaning." + r.id + "." + x.id + ".why");
+        change.value = reason.value = "";
+        status.textContent = "";
+        add(status, ["Filed as ", h("a", { href: res.url, rel: "noopener" }, "#" + res.number), "."]);
+        status.className = "admin-note";
+        busy(send, false);
+      }, function (err) { busy(send, false); note(status, err, true); });
+    });
+    node.appendChild(h("p", null, toggle));
+    node.appendChild(form);
+    return node;
+  }
   function saveFile(path) {
     var account = saved();
     return fetch(API + path, { headers: account && account.token ? { Authorization: "Bearer " + account.token } : {} })
@@ -1793,7 +1856,7 @@
   // with the language's terms glossary. Heuristics to look at, not rules.
   var CHECKS = { lang: "en", kind: "all" };
   var CHECK_KINDS = {
-    alternative: "Words the alternative",
+    alternative: "Verse uses the alternative",
     choice_missing: "Choice not worded",
     different_forms: "Two forms",
     ruled_out: "Uses a ruled-out form"
@@ -1966,15 +2029,20 @@
   // Review assignments (staff/assignments.py): an editor or super admin
   // gives a reviewer a book, or some of its chapters, in a layer they
   // review, by a date or not. On their own page and in Team & access.
-  function assignmentsManager(d, status) {
+  function assignmentsManager(d, status, want) {
+    want = want || {};
     var people = d.reviewers || [];
+    // Asked for from Plan (want): that reviewer, or the first who reviews
+    // the layer asked for.
+    var wanted = people.filter(function (p) { return String(p.id) === want.reviewer; })[0] ||
+      (want.layer && people.filter(function (p) { return p.layers === "any" || p.layers.indexOf(want.layer) >= 0; })[0]) || people[0];
     var reviewerSel = select("assign-reviewer", people.map(function (p) {
       return [String(p.id), p.email && p.email !== p.name ? p.name + " (" + p.email + ")" : p.name];
-    }), people.length ? String(people[0].id) : "");
+    }), wanted ? String(wanted.id) : "");
     var layerSel = h("select", { id: "assign-layer" });
     var bookSel = h("select", { id: "assign-book" });
-    var from = h("input", { type: "number", id: "assign-from", min: 1, placeholder: "Whole book" });
-    var to = h("input", { type: "number", id: "assign-to", min: 1, placeholder: "To the end" });
+    var from = h("input", { type: "number", id: "assign-from", min: 1, placeholder: "Whole book", value: want.from || "" });
+    var to = h("input", { type: "number", id: "assign-to", min: 1, placeholder: "To the end", value: want.to || "" });
     var due = h("input", { type: "date", id: "assign-due" });
     var noteBox = h("input", { type: "text", id: "assign-note", maxlength: 2000, placeholder: "Anything the reviewer should know" });
     function person() { return people.filter(function (p) { return String(p.id) === reviewerSel.value; })[0]; }
@@ -1994,20 +2062,34 @@
       books();
     }
     // Split the book: the other reviewers of the layer to share its
-    // drafted chapters with, in runs of about the same size.
-    var share = h("select", { id: "assign-share", multiple: true, size: 3 });
+    // drafted chapters with, in runs of about the same size. A box per
+    // reviewer; while any is ticked the chapter fields are cleared and
+    // off, since a split shares the whole book (#39).
+    var share = h("div", { class: "admin-share-boxes", id: "assign-share" });
+    var shareNote = h("p", { class: "admin-sub", hidden: true }, "Splitting shares the whole book, so the chapters are left out.");
+    function shared() { return Array.prototype.map.call(share.querySelectorAll("input:checked"), function (x) { return x.value; }); }
+    function splitting() {
+      var on = shared().length > 0;
+      [from, to].forEach(function (x) { if (on) x.value = ""; x.disabled = on; });
+      shareNote.hidden = !on;
+    }
     function sharers() {
-      var was = Array.prototype.map.call(share.selectedOptions || [], function (o) { return o.value; });
+      var was = shared();
       share.textContent = "";
       people.filter(function (p) {
         return String(p.id) !== reviewerSel.value && (p.layers === "any" || p.layers.indexOf(layerSel.value) >= 0);
-      }).forEach(function (p) { share.appendChild(h("option", { value: String(p.id), selected: was.indexOf(String(p.id)) >= 0 }, p.name)); });
-      shareField.hidden = !share.options.length;
+      }).forEach(function (p) {
+        share.appendChild(h("label", null, h("input", { type: "checkbox", value: String(p.id), checked: was.indexOf(String(p.id)) >= 0, onchange: splitting }), " " + p.name));
+      });
+      shareField.hidden = !share.children.length;
+      splitting();
     }
-    var shareField = h("label", { class: "admin-field", for: "assign-share" }, "Split the book with (optional)", share);
+    var shareField = h("fieldset", { class: "admin-checks-row admin-share" }, h("legend", null, "Split the book with (optional)"), share, shareNote);
     reviewerSel.addEventListener("change", function () { layers(); sharers(); });
     layerSel.addEventListener("change", function () { books(); sharers(); });
     layers();
+    if (want.layer && Array.prototype.some.call(layerSel.options, function (o) { return o.value === want.layer; })) { layerSel.value = want.layer; books(); }
+    if (want.book && Array.prototype.some.call(bookSel.options, function (o) { return o.value === want.book; })) bookSel.value = want.book;
     sharers();
     var submit = h("button", { type: "submit", class: "admin-btn primary", disabled: !people.length }, "Assign");
     var form = h("form", { class: "admin-form" },
@@ -2021,11 +2103,7 @@
       h("label", { class: "admin-field", for: "assign-note" }, "Note", noteBox), submit);
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var others = Array.prototype.map.call(share.selectedOptions || [], function (o) { return Number(o.value); });
-      if (others.length && (from.value || to.value)) {
-        note(status, "A split shares the whole book: clear the chapters, or assign a range to one reviewer.", true);
-        return;
-      }
+      var others = shared().map(Number);
       busy(submit, true);
       var body = { layer: layerSel.value, book: bookSel.value, due: due.value, note: noteBox.value };
       if (others.length) body.assignees = [Number(reviewerSel.value)].concat(others);
@@ -2034,6 +2112,8 @@
         var made = r.assignments || [r.assignment];
         FLASH = "Assigned " + made.map(function (a) { return a.label + " to " + a.assignee.name; }).join("; ") + " (" + made[0].layer.name + ")." +
           (r.warnings && r.warnings.length ? " " + r.warnings.join(" ") : "");
+        // Done with what Plan asked for: the form starts empty again.
+        if (location.hash.indexOf("?") >= 0) { try { history.replaceState(null, "", location.hash.split("?")[0]); } catch (x) { /* none */ } }
         route();
       }, function (err) { busy(submit, false); note(status, err, true); });
     });
@@ -2237,8 +2317,8 @@
     STATE_LABEL: STATE_LABEL, add: add, api: api, approvalHistory: approvalHistory,
     assignmentsManager: assignmentsManager, bar: bar, busy: busy, clearing: clearing, confirmButton: confirmButton,
     date: date, decision: decision, diffView: diffView, dueText: dueText, empty: empty, filtered: filtered,
-    forget: forget, ghFile: ghFile, h: h, head: head, keepAddress: keepAddress, langName: langName, later: later, keepDraft: keepDraft, dropDraft: dropDraft, moreButton: moreButton, pager: pager,
-    live: live, main: main, messageCard: messageCard, note: note, num: num, pill: pill, plural: plural,
+    forget: forget, ghFile: ghFile, ghIssue: ghIssue, h: h, head: head, keepAddress: keepAddress, langName: langName, landed: landed, later: later, keepDraft: keepDraft, redrawThen: redrawThen, dropDraft: dropDraft, moreButton: moreButton, pager: pager,
+    live: live, main: main, meaningChange: meaningChange, messageCard: messageCard, note: note, num: num, pill: pill, plural: plural,
     progressText: progressText, rememberTab: rememberTab, rendering: rendering, request: request, route: route,
     saveFile: saveFile, seg: seg, select: select, sessionTab: sessionTab, sinceApproval: sinceApproval,
     standingPill: standingPill, stopLive: stopLive, table: table, tile: tile, toast: toast, verseName: verseName,

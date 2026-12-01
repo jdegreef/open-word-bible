@@ -15,7 +15,7 @@ What became fully reviewed counts the sentences drafted in the language
 whose meaning and wording are both approved now, the later approval since
 the last release. Nothing here changes a sentence or its review.
 """
-from django.db.models import Max, OuterRef, Subquery
+from django.db.models import Count, Max, OuterRef, Subquery
 from django.db.models.functions import Greatest
 from django.utils import timezone
 from rest_framework import status
@@ -58,8 +58,12 @@ def readiness(lang):
         refresh(code)
     drafted = _scope(lang).values("id")
     flags = ReviewState.objects.filter(layer=lang, state=RS.FLAGGED).count()
-    meaning_flags = ReviewState.objects.filter(layer__in=ORIGINAL_LAYERS, state=RS.FLAGGED,
-                                               sentence__in=drafted).count()
+    by_layer = dict(ReviewState.objects.filter(layer__in=ORIGINAL_LAYERS, state=RS.FLAGGED, sentence__in=drafted)
+                    .order_by().values("layer").annotate(n=Count("id")).values_list("layer", "n"))
+    meaning_flags = sum(by_layer.values())
+    # The meaning flags' link names their layer when they are all in one
+    # testament, rather than every flag in the admin (#38).
+    meaning_href = f"#flags?layer={next(iter(by_layer))}" if len(by_layer) == 1 else "#flags"
     changed = ReviewState.objects.filter(layer=lang, state=RS.CHANGED).count()
     ci = _ci_status()
     failing = [c["name"] for c in (ci or {}).get("checks", []) if c["conclusion"] not in (None, "success", "skipped",
@@ -70,8 +74,8 @@ def readiness(lang):
         {"key": "flags", "label": f"Open flags on the {name} wording", "count": flags, "ok": not flags,
          "href": f"#flags?layer={lang}"},
         {"key": "meaning_flags", "label": f"Open flags on the meaning of sentences drafted in {name}",
-         "count": meaning_flags, "ok": not meaning_flags, "href": "#flags"},
-        {"key": "changed", "label": "Approvals the wording has changed under", "count": changed, "ok": not changed,
+         "count": meaning_flags, "ok": not meaning_flags, "href": meaning_href},
+        {"key": "changed", "label": "Approvals made before a wording change", "count": changed, "ok": not changed,
          "href": f"#review/{lang}?state=changed"},
         {"key": "ci", "label": "CI on main" + (f" ({ci['sha']})" if ci else ""),
          "count": len(failing), "ok": bool(ci) and not failing, "href": "#health",
