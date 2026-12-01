@@ -4065,8 +4065,8 @@ def name_cards():
 # A page of its own for each person, place, people and glossary word the
 # reader's cards explain (data/names.json, data/glossary.json): its note,
 # the original words it translates, where a place is, and every chapter it
-# is named in. English only: the notes are written in English, and a page
-# per language would be heavy for the build. A name's senses that are one
+# is named in. In English, and in the languages that name it (entity_local:
+# Japanese from its word links, the glossary from its translated cards). A name's senses that are one
 # referent share a page: the same person's note, the same place's point,
 # or the same people, deity or word.
 ENTITY_SECTIONS = {"names": "/names/", "glossary": "/glossary/"}
@@ -4144,19 +4144,110 @@ def entities():
             members = sorted(g["members"], key=lambda m: -m[2])
             out[path] = {"name": g["name"], "kind": g["kind"], "note": members[0][1],
                          "lemmas": list(dict.fromkeys(m[0][:2] for m in members)), "verses": g["verses"],
-                         "where": g["where"], "same_name": len(gs) > 1}
+                         "where": g["where"], "same_name": len(gs) > 1, "cards": [m[0] for m in members]}
             paths.update({m[0]: path for m in members})
     return out, paths
 
 
-def entity_ld(e, path):
+# The people, places, peoples and glossary words have pages in other
+# languages too, wherever we know what that language calls them: from the
+# entity's translated card (data/cards/<lang>/, the glossary in several
+# languages), or else from how a word-linked translation (RENDERING_LANGS)
+# renders its word most often. A card not yet translated keeps its English
+# note, marked as English. No name, no page: an English name on a page in
+# another language would answer nobody's search.
+@functools.lru_cache(maxsize=None)
+def entity_local(path, lang):
+    """{"name", "note", "note_lang"} of an entity's page in lang, or None."""
+    e = entities()[0][path]
+    if lang == "en":
+        return {"name": e["name"], "note": e["note"], "note_lang": "en"}
+    strong, lemma, index = e["cards"][0]
+    tr = sense_translation(strong, lemma, index, lang)
+    if tr.get("name") and tr.get("note"):
+        return {"name": tr["name"], "note": tr["note"], "note_lang": lang}
+    if lang in RENDERING_LANGS:
+        name = entity_rendering(path, lang)
+        if name:
+            return {"name": name, "note": e["note"], "note_lang": "en"}
+    return None
+
+
+# A Japanese link can take in the particle after a name ("キルへ", to Kir).
+_JA_NAME_PARTICLE = re.compile(r"^([\u30a0-\u30ff\u30fc\u30fb]+)(?:へ|に|を|の|は|が|で|と|から|まで|より)$")
+
+# A name's rendering must be how the text renders it in most of the verses
+# that name it, so that a word that is a name only now and then (Jamin,
+# "right hand") is named as the name, and a link that took in more than the
+# name does not name the page.
+ENTITY_RENDERING_SHARE = 0.5
+
+
+@functools.cache
+def name_renderings():
+    """{(strong, lemma): {verse id: {language: {rendering: count}}}} for the
+    words with name or glossary cards, from the Balanced text's word links
+    (RENDERING_LANGS other than English)."""
+    cards = name_cards()
+    langs = [code for code in RENDERING_LANGS if code != "en"]
+    out = {}
+    for book, chapter in chapters():
+        records, words = load_chapter(book, chapter)
+        by_id = {w["id"]: (vid, w) for vid, ws in words.items() for w in ws}
+        for r in records:
+            for a in r.get("alignments", ()):
+                if a.get("level") != "B" or a.get("language") not in langs:
+                    continue
+                key = rendering_key(a.get("target_span", ""), a["language"])
+                if a["language"] == "ja":
+                    key = _JA_NAME_PARTICLE.sub(r"\1", key)
+                if not key:
+                    continue
+                for token in credited_tokens(a["tokens"], by_id):
+                    vid, w = by_id[token]
+                    card = (word_strong(w), w["lemma"])
+                    if card in cards:
+                        counts = out.setdefault(card, {}).setdefault(vid, {}).setdefault(a["language"], {})
+                        counts[key] = counts.get(key, 0) + 1
+    return out
+
+
+def entity_rendering(path, lang):
+    """How lang's text names an entity, or None (ENTITY_RENDERING_SHARE)."""
+    e = entities()[0][path]
+    found = name_renderings()
+    counts, verses = {}, 0
+    for vid in e["verses"]:
+        seen = {}
+        for card in e["lemmas"]:
+            for key, n in found.get(card, {}).get(vid, {}).get(lang, {}).items():
+                seen[key] = seen.get(key, 0) + n
+        if seen:
+            verses += 1
+            for key in seen:
+                counts[key] = counts.get(key, 0) + 1
+    if not counts:
+        return None
+    best = min(counts, key=lambda k: (-counts[k], k))
+    return best if counts[best] >= ENTITY_RENDERING_SHARE * verses and counts[best] >= 2 else None
+
+
+@functools.lru_cache(maxsize=None)
+def entity_languages(path):
+    """The languages an entity has a page in (entity_local)."""
+    return tuple(lang for lang in LANGUAGES if entity_local(path, lang))
+
+
+def entity_ld(e, path, lang="en"):
+    local = entity_local(path, lang)
     kind = {"person": "Person", "place": "Place", "concept": "DefinedTerm"}.get(e["kind"], "Thing")
-    data = {"@context": "https://schema.org", "@type": kind, "name": e["name"], "description": e["note"],
-            "url": SITE_URL + path, "alternateName": [lemma for _, lemma in e["lemmas"]]}
+    data = {"@context": "https://schema.org", "@type": kind, "name": local["name"], "description": local["note"],
+            "url": SITE_URL + url(lang, path), "inLanguage": lang,
+            "alternateName": list(dict.fromkeys(([e["name"]] if lang != "en" else []) + [lemma for _, lemma in e["lemmas"]]))}
     if kind == "DefinedTerm":
         data["termCode"] = e["lemmas"][0][0]
-        data["inDefinedTermSet"] = {"@type": "DefinedTermSet", "name": t("en", "entities.glossary_title"),
-                                    "url": SITE_URL + "/glossary/"}
+        data["inDefinedTermSet"] = {"@type": "DefinedTermSet", "name": t(lang, "entities.glossary_title"),
+                                    "url": SITE_URL + url(lang, "/glossary/")}
     if kind == "Place" and e["where"]:
         lon, lat = e["where"]["at"]
         data["geo"] = {"@type": "GeoCoordinates", "latitude": lat, "longitude": lon}
@@ -4177,8 +4268,9 @@ def entity_mentions(verses, lang="en"):
     return f'<ul class="ent-mentions">{"".join(rows)}</ul>'
 
 
-def entity_page(path, e):
-    lang = "en"
+def entity_page(path, e, lang="en"):
+    if lang != "en":
+        return entity_local_page(path, e, lang)
     ui = catalog(lang)["entities.ui"]
     section = entity_section(e["kind"])
     kind = catalog(lang)["reader.ui"]["card_kind"].get(e["kind"], "")
@@ -4230,13 +4322,68 @@ def entity_page(path, e):
 {entity_ld(e, path)}
 """
     return page(lang, e["name"], body, path=path, current="/read/", description=shorten(e["note"]),
-                translated=("en",))
+                translated=entity_languages(path))
 
 
-def entity_index_page(section):
+def entity_original_html(e):
+    return ", ".join(
+        f'<span lang="{source_language("GEN" if strong.startswith("H") else "MAT")}">{html.escape(lemma)}</span> '
+        f'<span class="ent-strong">{html.escape(strong)}</span>' for strong, lemma in e["lemmas"])
+
+
+def entity_local_page(path, e, lang):
+    """An entity's page in a language other than English (entity_local):
+    its name there, its note (in English until the card is translated),
+    the original words, where a place is, and every chapter naming it, in
+    that language's text."""
+    esc = html.escape
+    local = entity_local(path, lang)
+    ui = catalog(lang)["entities.ui"]
+    section = entity_section(e["kind"])
+    kind = catalog(lang)["reader.ui"]["card_kind"].get(e["kind"], "")
+    where = ""
+    if e["where"]:
+        lon, lat = e["where"]["at"]
+        sure = catalog(lang)["reader.ui"]["map_sure" if e["where"]["sure"] else "map_unsure"]
+        where = (f'<dt>{ui["where"]}</dt><dd>{abs(lat):.3f}\u00b0{"N" if lat >= 0 else "S"}, '
+                 f'{abs(lon):.3f}\u00b0{"E" if lon >= 0 else "W"} ({sure})</dd>')
+    n = len(e["verses"])
+    count = ui["mentions_one"] if n == 1 else ui["mentions"].format(n=n)
+    english = local["note_lang"] != lang
+    note_attrs = ' lang="en"' + (' dir="ltr"' if lang in owb_languages.RTL else "") if english else ""
+    title = t(lang, f"entities.{section}_title")
+    body = f"""
+<header class="page-head ent-head">
+<p class="eyebrow"><a href="{url(lang, ENTITY_SECTIONS[section])}">{title}</a> · {kind}</p>
+<h1>{esc(local["name"])}</h1>
+<p class="dek"{note_attrs}>{esc(local["note"])}</p>
+{f'<p class="fine">{catalog(lang)["reader.ui"]["notes_language"]}</p>' if english and catalog(lang)["reader.ui"].get("notes_language") else ""}
+</header>
+<dl class="ent-facts"><dt>{ui["original"]}</dt><dd>{entity_original_html(e)}</dd>{where}</dl>
+<h2>{count}</h2>
+{entity_mentions(e["verses"], lang)}
+<p class="fine">{t(lang, "entities.draft")}</p>
+{entity_ld(e, path, lang)}
+{breadcrumb_ld(lang, [(SITE_NAME, "/"), (title, ENTITY_SECTIONS[section]), (local["name"], path)])}
+"""
+    lemmas = ", ".join(lemma for _, lemma in e["lemmas"])
+    description = (local["note"] if not english
+                   else " · ".join(x for x in (f"{local['name']} ({lemmas})", kind, count) if x))
+    return page(lang, local["name"], body, path=path, current="/read/", description=shorten(description),
+                translated=entity_languages(path), og=[("og:type", "article")])
+
+
+def entity_index_languages(section):
+    """The languages a section's index is built in: those with a page in it."""
+    return tuple(lang for lang in LANGUAGES
+                 if any(p.startswith(ENTITY_SECTIONS[section]) and lang in entity_languages(p) for p in entities()[0]))
+
+
+def entity_index_page(section, lang="en"):
     """/names/ or /glossary/: every entity in the section, A to Z; a name
     shared by two entities says which is which."""
-    lang = "en"
+    if lang != "en":
+        return entity_local_index_page(section, lang)
     items = sorted(((p, e) for p, e in entities()[0].items() if p.startswith(ENTITY_SECTIONS[section])),
                    key=lambda pe: (slugify(pe[1]["name"]), pe[0]))
     if section == "names":
@@ -4258,7 +4405,36 @@ def entity_index_page(section):
 {lists}
 """
     return page(lang, t(lang, f"entities.{section}_title"), body, path=ENTITY_SECTIONS[section], current="/read/",
-                description=shorten(t(lang, f"entities.{section}_dek")), translated=("en",))
+                description=shorten(t(lang, f"entities.{section}_dek")), translated=entity_index_languages(section))
+
+
+def entity_local_index_page(section, lang):
+    """A section's index in a language other than English: the entities
+    with a page in it, by their names there, A to Z where the names are in
+    the Latin alphabet."""
+    esc = html.escape
+    items = sorted(((p, entity_local(p, lang)) for p in entities()[0]
+                    if p.startswith(ENTITY_SECTIONS[section]) and lang in entity_languages(p)),
+                   key=lambda pl: (pl[1]["name"].casefold(), pl[0]))
+    letters = {}
+    for p, local in items:
+        first = slugify(local["name"])[:1].upper()
+        letters.setdefault(first if first.isascii() and first.isalpha() else "", []).append(
+            f'<li><a href="{url(lang, p)}">{esc(local["name"])}</a></li>')
+    nav = " ".join(f'<a href="#l-{k}">{k}</a>' for k in letters if k)
+    lists = "\n".join((f'<h2 id="l-{k}">{k}</h2>' if k else "") + f'<ul class="ent-list">{"".join(v)}</ul>'
+                      for k, v in letters.items())
+    title = t(lang, f"entities.{section}_title")
+    body = f"""
+<header class="page-head">
+<h1>{title}</h1>
+<p class="dek">{t(lang, f"entities.{section}_dek")}</p>
+</header>
+{f'<nav class="ent-letters">{nav}</nav>' if len(letters) > 1 else ""}
+{lists}
+"""
+    return page(lang, title, body, path=ENTITY_SECTIONS[section], current="/read/",
+                description=shorten(t(lang, f"entities.{section}_dek")), translated=entity_index_languages(section))
 
 
 # Full entries (data/entries/*.json): the people, places, peoples and
@@ -5202,8 +5378,8 @@ def word_cards(records, words, lang="en"):
                             "kind": sense["kind"], "note": tr.get("note", sense["note"]),
                             "lang": lang if tr else "en"}
                     page_path = entities()[1].get((word_strong(w), w["lemma"], senses.index(sense)))
-                    if page_path and lang == "en":
-                        card["href"] = page_path
+                    if page_path and lang in entity_languages(page_path):
+                        card["href"] = url(lang, page_path)
                     # A place OpenBible.info locates: where it is, for the panel's map.
                     where = places().get(f"{word_strong(w)}|{w['lemma']}|{sense['name']}")
                     if sense["kind"] == "place" and where:
@@ -5786,14 +5962,16 @@ def word_url(lang, lemma=None):
     return url(lang, "/word/") + (f"?w={urllib.parse.quote(lemma)}" if lemma else "")
 
 
-# Static word pages, in English: one page per dictionary word at
+# Static word pages: one page per dictionary word at
 # /word/<slug>/ (word_slugs), with what web/word.js shows for /word/?w=, so
 # search engines can find a word by its form, its transliteration or its
 # Strong's number ("agape meaning", "G26"). The page carries the same data
 # as the ?w= page with its lemma, so web/word.js adds the word list to it;
-# the English ?w= page sends the reader on to it. Index pages list every
-# word of a language, most frequent first, WORD_INDEX_PAGE to a page. The
-# glosses and decisions are in English, so the pages are too. A word found
+# the ?w= page sends the reader on to it. Index pages list every word of a
+# language, most frequent first, WORD_INDEX_PAGE to a page. The glosses and
+# decisions are in English, so the pages are in English and in the
+# word-linked languages, which say how they render the word
+# (word_page_languages). A word found
 # fewer than WORD_PAGE_MIN times has no page of its own (the site is over
 # 3 GB already): the lists link it to its ?w= page.
 WORD_LANGUAGES = ("grc", "hbo", "arc")
@@ -5803,6 +5981,15 @@ WORD_PAGE_MIN = 5
 
 def word_has_page(entry):
     return entry["n"] >= WORD_PAGE_MIN
+
+
+# A word's page is in English and in each other language whose text is
+# word-linked (RENDERING_LANGS) and renders the word, so that the page says
+# how that language's translation renders it; elsewhere it would be the
+# English page in other clothes. The glosses and the decisions' choices
+# stay in English (MACULA's glosses, the notes until translated).
+def word_page_languages(entry):
+    return tuple(lang for lang in RENDERING_LANGS if lang == "en" or entry.get("r", {}).get(lang))
 
 
 def entry_strong(entry):
@@ -5854,7 +6041,9 @@ def word_data(lang, lemma=None):
             "wordsUrl": f"/{WORDS_DIR}/", "shards": WORD_SHARDS, "chapterUrl": url(lang, "/"),
             "termUrl": url(lang, "/terms/"), "searchUrl": url(lang, "/search/"), "savedUrl": url(lang, "/saved/"),
             "books": {code: chapter_book(code, lang) for code in refs.BOOK_CODES},
-            "bookNames": {code: BOOK_NAMES[code][lang] for code in refs.BOOK_CODES if code in BOOK_NAMES}}
+            "bookNames": {code: BOOK_NAMES[code][lang] for code in refs.BOOK_CODES if code in BOOK_NAMES},
+            # The languages besides English with word pages (word_page_languages).
+            "pageLangs": [code for code in RENDERING_LANGS if code != "en"]}
     if lemma:
         data["lemma"] = lemma
     return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -5943,7 +6132,10 @@ def word_static_page(lemma, e, lang="en"):
     strong = entry_strong(e)
     language = ui["lang_" + e["lang"]]
     dek = " · ".join(x for x in (tr, language, f'{ui["strong"]} {strong}') if x)
-    glosses = ", ".join(g for g, _ in e["g"][:3])
+    # The description gives how the page's language renders the word, or in
+    # English its commonest glosses.
+    glosses = ", ".join(g for g, _ in e["g"][:3]) if lang == "en" else \
+        ("\u3001" if lang in ("ja", "zh") else ", ").join(r for r, _, _ in e.get("r", {}).get(lang, [])[:3])
     title = t(lang, "word.page_title", tr=tr, lemma=lemma, language=language, strong=strong)
     description = t(lang, "word.page_description", tr=tr, lemma=lemma, language=language, strong=strong,
                     glosses=glosses or "\u2013", n=e["n"])
@@ -5970,7 +6162,7 @@ def word_static_page(lemma, e, lang="en"):
 {crumbs}
 """
     return page(lang, title, body, path=path, current="/read/", description=shorten(description),
-                translated=("en",), og=[("og:type", "article")])
+                translated=word_page_languages(e), og=[("og:type", "article")])
 
 
 def word_index_pages(lang="en"):
@@ -5989,7 +6181,7 @@ def word_index_pages(lang="en"):
         script = "grc" if language == "grc" else "he"
         for n, chunk in enumerate(pages, 1):
             rows = "".join(
-                f'<li><a href="{url(lang, word_path(lm)) if word_has_page(entries[lm]) else word_url(lang, lm)}"><span lang="{script}">{esc(lm)}</span> '
+                f'<li><a href="{word_link(lang, lm)}"><span lang="{script}">{esc(lm)}</span> '
                 f'<span class="ent-hint">{esc(word_translit(lm, entries[lm]))} · {entry_strong(entries[lm])}'
                 + (f" · {esc(entries[lm]['g'][0][0])}" if entries[lm]["g"] else "")
                 + f' · {entries[lm]["n"]}\u00d7</span></a></li>' for lm in chunk)
@@ -6011,16 +6203,24 @@ def word_index_pages(lang="en"):
             path = word_index_path(language, n)
             out[path] = page(lang, title if n == 1 else f"{title} ({n})", body, path=path, current="/read/",
                              description=shorten(t(lang, "word.index_dek", language=name, n=len(words))),
-                             translated=("en",))
+                             translated=RENDERING_LANGS)
     return out
+
+
+def word_link(lang, lemma):
+    """Where a word links in lang: its own page there, or its ?w= page."""
+    e = word_entries()[lemma]
+    return url(lang, word_path(lemma)) if word_has_page(e) and lang in word_page_languages(e) else word_url(lang, lemma)
 
 
 def word_page(lang="en"):
     blob = word_data(lang)
-    # The word lists (English only, as the word pages are) for readers and
-    # crawlers that come without a word.
+    # The word lists (in English and the word-linked languages, as the word
+    # pages are) for readers and crawlers that come without a word.
     ui = catalog(lang)["word.ui"]
-    browse = " · ".join(f'<a href="{url("en", word_index_path(o))}" hreflang="en">'
+    home = lang if lang in RENDERING_LANGS else "en"
+    hreflang = "" if home == lang else ' hreflang="en"'
+    browse = " · ".join(f'<a href="{url(home, word_index_path(o))}"{hreflang}>'
                         f'{t(lang, "word.index_title", language=ui["lang_" + o])}</a>' for o in WORD_LANGUAGES)
     body = f"""
 <header class="page-head word-head">
@@ -10043,11 +10243,11 @@ def build(out):
         add("/search/", search_page(lang), index=False)
         add("/compare/", compare_page(lang))
         add("/word/", word_page(lang))
-        if lang == "en":
+        if lang in RENDERING_LANGS:
             for path, text in word_index_pages(lang).items():
                 add(path, text)
             for lemma, e in word_entries().items():
-                if word_has_page(e):
+                if word_has_page(e) and lang in word_page_languages(e):
                     add(word_path(lemma), word_static_page(lemma, e, lang))
         add("/journeys/", journeys_page(lang))
         for j in journeys():
@@ -10064,11 +10264,13 @@ def build(out):
             add(TOLD_TWICE, told_twice_index())
             for pair in told_twice():
                 add(f'{TOLD_TWICE}{pair["slug"]}/', told_twice_page(pair))
+        for section in ENTITY_SECTIONS:
+            if lang in entity_index_languages(section):
+                add(ENTITY_SECTIONS[section], entity_index_page(section, lang))
+        for path, e in entities()[0].items():
+            if lang in entity_languages(path):
+                add(path, entity_page(path, e, lang), sources=entry_sources(path) if lang == "en" else ())
         if lang == "en":
-            for section in ENTITY_SECTIONS:
-                add(ENTITY_SECTIONS[section], entity_index_page(section))
-            for path, e in entities()[0].items():
-                add(path, entity_page(path, e), sources=entry_sources(path))
             for path, entry in disambiguations().items():
                 add(path, disambiguation_page(path, entry), sources=entry_sources(path))
         for audience in AUDIENCES:

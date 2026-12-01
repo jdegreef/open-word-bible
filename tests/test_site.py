@@ -628,9 +628,18 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(data["lemma"], lemma)
         shard = json.loads((self.out / "words" / f"{build_site.word_shard(lemma)}.json").read_text(encoding="utf-8"))
         self.assertEqual(shard[lemma]["p"], path)
-        self.assertFalse((self.out / "es" / path.strip("/") / "index.html").exists())
         sitemap = sitemap_text(self.out)
         self.assertIn(f"<loc>{build_site.SITE_URL}{path}</loc>", sitemap)
+        # In a word-linked language (Japanese) it has a page saying how that
+        # text renders it; elsewhere, none (build_site.word_page_languages).
+        self.assertFalse((self.out / "es" / path.strip("/") / "index.html").exists())
+        ja = (self.out / "ja" / path.strip("/") / "index.html").read_text(encoding="utf-8")
+        top = entries[lemma]["r"]["ja"][0][0]
+        self.assertIn(f'>{html.escape(top)}</a>', ja)
+        self.assertIn(f'<link rel="alternate" hreflang="ja" href="{build_site.SITE_URL}/ja{path}">', page)
+        self.assertIn(f"<loc>{build_site.SITE_URL}/ja{path}</loc>", sitemap)
+        greek = (self.out / "ja" / "word" / "greek" / "index.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="/ja{path}"', greek)
         # A rare word has no page; its list links its ?w= page.
         rare = next(lm for lm, e in entries.items() if not build_site.word_has_page(e))
         self.assertNotIn("p", json.loads((self.out / "words" / f"{build_site.word_shard(rare)}.json")
@@ -2125,7 +2134,7 @@ class LinkedPagesTest(unittest.TestCase):
 
 class EntityPagesTest(unittest.TestCase):
     """A page for each person, place, people and glossary word the reader's
-    cards explain, in English."""
+    cards explain, in English and wherever another language names it."""
 
     @classmethod
     def setUpClass(cls):
@@ -2160,11 +2169,39 @@ class EntityPagesTest(unittest.TestCase):
         self.assertIn('href="/glossary/sabbath/"', self.page("glossary"))
         self.assertIn('href="/names/david/"', self.page("names"))
 
-    def test_english_only_and_in_the_sitemap(self):
-        self.assertFalse((self.out / "es" / "names" / "david").exists())
+    def test_in_the_sitemap_and_linked_from_the_cards(self):
         self.assertIn("/names/david/", sitemap_text(self.out))
         cards = page_data(self.page("1sa/16"))["cards"]["list"]
         self.assertIn("/names/david/", {c.get("href") for c in cards})
+
+    def test_in_other_languages_where_we_know_the_name(self):
+        """A page in each language that names the entity: Japanese from how
+        its word-linked text renders the name, with the English note marked
+        as English; the glossary also from its translated cards. No name,
+        no page (build_site.entity_local)."""
+        self.assertFalse((self.out / "es" / "names" / "david").exists())
+        name = build_site.entity_local("/names/david/", "ja")["name"]
+        self.assertFalse(name.isascii())
+        page = self.page("ja/names/david")
+        self.assertIn(f"<h1>{html.escape(name)}</h1>", page)
+        self.assertIn('<p class="dek" lang="en">Israel', page)
+        self.assertIn('<a href="/ja/1sa/16/#v13">16</a>', page)
+        self.assertIn('hreflang="ja" href="https://openwordbible.org/ja/names/david/"', self.page("names/david"))
+        self.assertIn('href="/ja/names/david/"', self.page("ja/names"))
+        cards = page_data(self.page("ja/1sa/16"))["cards"]["list"]
+        self.assertIn("/ja/names/david/", {c.get("href") for c in cards})
+        glossary = next(p for p in build_site.entities()[0] if p.startswith("/glossary/")
+                        and "es" in build_site.entity_languages(p))
+        local = build_site.entity_local(glossary, "es")
+        self.assertEqual(local["note_lang"], "es")
+        page = self.page("es" + glossary.rstrip("/"))
+        self.assertIn(f'<p class="dek">{html.escape(local["note"])}</p>', page)
+        self.assertIn(f'href="/es{glossary}"', self.page("es/glossary"))
+
+    def test_a_japanese_name_leaves_its_particle(self):
+        self.assertEqual(build_site._JA_NAME_PARTICLE.sub(r"\1", "キルへ"), "キル")
+        self.assertEqual(build_site._JA_NAME_PARTICLE.sub(r"\1", "エルサレムから"), "エルサレム")
+        self.assertEqual(build_site._JA_NAME_PARTICLE.sub(r"\1", "警吏たち"), "警吏たち")
 
     def test_full_entry(self):
         """A name with a full entry (data/entries/) opens with its answer,
