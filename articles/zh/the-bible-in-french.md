@@ -36,9 +36,9 @@ source: e10960820a3f
 
 十九世纪，日内瓦的牧师**路易·塞贡**（Louis Segond）从希伯来文和希腊文作了一部新的翻译，1880年完成。他去世以后在**1910年**出版的修订本，成了二十世纪使用最广的法文新教圣经。塞贡1910年版属于公有领域，至今仍在印行和阅读，在非洲尤其如此。它的约翰福音3:16是：
 
-> Car Dieu a tant aimé le monde qu'il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu'il ait la vie éternelle.（因为神如此爱世界，以致赐下祂独一的儿子，使凡信祂的人不至灭亡，而得永生。）
+> Car Dieu a tant aimé le monde qu'il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu'il ait la vie éternelle.（因为神如此爱世界，以致赐下他独一的儿子，使凡信他的人不至灭亡，而得永生。）
 
-World English Bible作“For God so loved the world, that he gave his one and only Son”（因为神如此爱世界，以致赐下祂独一的儿子）。塞贡译本后来的修订本受版权保护。
+World English Bible作“For God so loved the world, that he gave his one and only Son”（因为神如此爱世界，以致赐下他独一的儿子）。塞贡译本后来的修订本受版权保护。
 
 ## 耶路撒冷圣经和TOB
 
