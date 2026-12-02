@@ -3,7 +3,7 @@ title: 旧约是怎样写成的
 summary: 在图书馆里有书卷之前，古代以色列已经有诗歌、律法、故事和预言在口头流传，也有人把它们写下来。本文介绍考古发现和经文本身告诉我们的事：希伯来文圣经最初是怎样写成文字的。
 date: 2026-10-11
 order: 21
-nav_title: 旧约是怎样写成的
+nav_title: 旧约怎样写成
 section: history
 part: ot
 source: c83491b7d1f2
