@@ -1123,6 +1123,67 @@ For reviewers:
 - The third-person singular honorific Hindi uses for the Father (24:36) has
   no Persian match; both Son and Father take plain verbs.
 
+### 2 Samuel
+
+- **Address**: as in 1 Samuel. God, Nathan and Gad use تو to David, and
+  prayer to God uses تو (7:18-29, 24:10, 24:17). Subordinates speaking up
+  say تو at L and the polite شما at B and R, each with a decision: the
+  Amalekite, Joab, the woman of Tekoa, Ziba, Mephibosheth, Hushai, Ahimaaz
+  and the Cushite, Barzillai, the wise woman of Abel (20), David's men
+  (21:17) and Araunah. Peers, rivals and Shimei's curses use تو at every
+  level.
+- **Titles**: Lord GOD is خداوند {{divine_name:خدا|یهوه}} (7:18-29); the
+  LORD of hosts خداوند لشکرها (L, B) / "خداوند، فرماندهٔ لشکرهای آسمان"
+  (R); the anointed مسیح (L) / مسح‌شده (B) / "پادشاهی که خداوند مسح کرده"
+  (R), also in 22:51 and 23:1; a seer رایی at every level (24:11). The
+  Most High is حضرت متعال (L) / خدای متعال (B, R) (22:14).
+- **Court words**: recorder وقایع‌نگار (L, B), explained at R; secretary
+  کاتب (L, B) / منشی دربار (R); the Cherethites and Pelethites کریتیان و
+  فلیتیان, explained as the king's guard at R; forced labor باجگیران (L) /
+  بیگاری (B), explained at R (20:24); concubine کنیز, with "(همسری از درجهٔ
+  دوم)" at R.
+- **Worship words**: the ark تابوت (L) / صندوق (B, R); the ram's horn کرنا
+  (L) / شیپور (B, R); burnt offering قربانی سوختنی (L) / قربانی تمام‌سوز
+  (B, R) and peace offering قربانی سلامتی (24:25); threshing floor
+  خرمنگاه, explained at R (24:16). Hesed between people is احسان (L) /
+  وفاداری (B, R) (2:5, 9, 10:2); God's hesed is محبت وفادارانه (L) / محبت
+  پایدار (B) / محبت همیشگی (R) (7:15, 22:51); the blessing "hesed and
+  truth" (2:6, 15:20) is worded as the sentence needs. Sheol is شئول (L) / عالم
+  مردگان (B, R) with a decision (22:6).
+- **People**: "sons of Israel" is بنی‌اسرائیل at L and اسرائیلیان (or
+  مردم اسرائیل) at B and R, with the usual setting_alternative decision;
+  other gender spans whose Persian word has no gender (هر کس, نفر, دلاور)
+  get a setting_alternative decision too (22:26, 23:7, 24:15).
+- **Units**: shekel مثقال (L) / {{units:حدود ...|... شکل}} at B and R
+  (14:26 200 shekels حدود ۲ و نیم کیلوگرم; 18:11 ten shekels حدود ۱۱۵ گرم;
+  21:16 300 shekels حدود ۳/۴ کیلوگرم; 24:24 fifty shekels حدود ۵۷۵ گرم);
+  talent قنطار, حدود ۳۴ کیلوگرم (12:30).
+- **Names and places**: ایشبوشت, محنایم, عسائیل, حلقت هصوریم, ریکاب و
+  بعنه, مفیبوشت, صیبا; متگ‌امه, هددعزر, توعی; حانون, ناحاش, ربه; بتشبع,
+  اوریای حتی, الیعام, ناتان, یدیدیا; امنون, تامار, یوناداب, شمعی (both
+  Shimeah and Shimei), بعل حاصور, تلمای, تقوع; اخیتوفل جیلونی, حوشای ارکی,
+  اتای جتی, صادوق, اخیمعص, عین‌روجل, بحوریم; عماسا, یترای, شوبی, ماکیر,
+  برزلای, روجلیم, کمهام; شبع بن بکری, آبل بیت‌معکه, بیریان, ادورام, شیوا,
+  عیرای یائیری; عوبید ادوم, فارص عزه, بعل فراصیم, رفائیم, جبع, جازر;
+  رصفه, ارمونی, عدرئیل, صیله, یشبی بنوب, رافا, سبکای, الحانان; ارونهٔ
+  یبوسی, جاد نبی. The mighty men (23) follow the Old Version's spellings.
+- **Parallels and poetry**: David's lament (1:19-27), the song of
+  praise (22) and the last words (23:1-7) are set with `\q` where the
+  English has it. 22 is the same psalm as Psalm 18 and should be worded
+  alike when the Psalms are drafted; 5-10 and 23-24 should be read beside 1
+  Chronicles 11-21.
+
+For reviewers:
+
+- "Sons of Israel" again has no gender span (see Exodus to 1 Samuel).
+- The address choices above (تو at L, شما at B and R for subordinates).
+- 22:3 keeps "horn of my salvation" (شاخ نجاتم) at L only; B and R give
+  its sense of strength.
+- 21:6-13 "impale" is بر دار آویختن at L and B and "hang their bodies on
+  poles" at R; check that the wording reads rightly.
+- 24:16 "relented" is پشیمان شد at L and بازگشت at B; check that L is
+  acceptable to readers.
+
 ### Romans
 
 Terms:
