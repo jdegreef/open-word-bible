@@ -250,7 +250,9 @@ export function fillShell({ meta, words, shell, lang, title, description, path, 
     for (const code of missing) {
       const quoted = toRead(code).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       foot = foot.replace(new RegExp(`(<a ${quoted}[^>]*>[\\s\\S]*?)</a>`),
-                          (_, link) => `${link} <span class="lang-where">${words.notTranslated}</span></a>`);
+                          // Not translated here says so instead of how far
+                          // the language has got (build_site language_items).
+                          (_, link) => `${link.replace(/ <span class="lang-where">[^<]*<\/span>$/, "")} <span class="lang-where">${words.notTranslated}</span></a>`);
     }
     text = text.slice(0, at) + foot + text.slice(end);
   }
