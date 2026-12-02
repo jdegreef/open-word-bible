@@ -102,7 +102,7 @@ Open Word Bible翻译的是SBL希腊文新约，它没有印出较长的措辞�
 
 这与约翰小句所说的是不同的一点，而且就它自己来说是更有力的一点。它说的是一个人怎样渐渐相信耶稣就是他自己所说的那一位。第9节得出结论：我们接受人的见证，而神的见证更大。
 
-关于较老和较新的圣经彼此不同的其他经文，见[现代圣经里缺少的经节](/articles/verses-missing-from-modern-bibles/)、[马可福音是怎样结尾的？](/articles/the-ending-of-mark/)和[行淫时被捉的妇人](/articles/the-woman-caught-in-adultery/)。
+关于较老和较新的圣经彼此不同的其他经文，见[现代圣经里缺少的经节](/articles/verses-missing-from-modern-bibles/)、[马可福音是怎样结尾的？](/articles/the-ending-of-mark/)和[犯奸淫时被抓到的妇人](/articles/the-woman-caught-in-adultery/)。
 
 [打开约翰一书第5章](/1jn/5/)，阅读这段经文和背后的推理。
 

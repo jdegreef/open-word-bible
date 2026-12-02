@@ -105,7 +105,7 @@ Open Word Bible在译文里也这样做。短结尾的记录说明了做法：�
 
 而且这个问题问得好。马可最初的读者已经知道故事后来怎样了。他们要决定的，是自己怎样对待空坟墓的信息。一卷停在妇女们沉默而害怕之处的福音书，把这个决定留给了正在读它的人。
 
-关于多数圣经如今单独标出的另一段长经文，见[行淫时被捉的妇人](/articles/the-woman-caught-in-adultery/)；关于从现代圣经里消失的较短经节，见[现代圣经里缺少的经节](/articles/verses-missing-from-modern-bibles/)。
+关于多数圣经如今单独标出的另一段长经文，见[犯奸淫时被抓到的妇人](/articles/the-woman-caught-in-adultery/)；关于从现代圣经里消失的较短经节，见[现代圣经里缺少的经节](/articles/verses-missing-from-modern-bibles/)。
 
 [打开马可福音第16章](/mrk/16/)，阅读这一章和它的几种结尾，以及背后的推理。
 
