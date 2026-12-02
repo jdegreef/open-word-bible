@@ -1111,6 +1111,86 @@ For reviewers:
 - خادمه for Phoebe (16:1): does it read as an office (deacon) or only as
   service? The meaning decision leaves this open.
 
+### 1 Kings
+
+- **Address**: as in Samuel. God and the prophets (Nathan, Ahijah, the man
+  of God from Judah, Elijah, Micaiah and the unnamed prophets of 20) use تو
+  to kings and to the people they address, and kings use تو back to
+  prophets. Prayer to God uses تو (3:6-9, 8:23-53, 17:20-21, 18:36-37,
+  19:4). Kings speak to kings as equals with تو (Hiram and Solomon, the
+  queen of Sheba, Asa and Ben-hadad, Ahab and Jehoshaphat, Ahab and
+  Ben-hadad after Aphek). Subordinates speaking up say تو at L and شما at B
+  and R, each with a decision: Bathsheba and Nathan to David, Adonijah, the
+  two mothers, Hadad to Pharaoh, the people and the young men to Rehoboam,
+  Obadiah and the widow of Zarephath to Elijah, Elisha to Elijah, Naboth to
+  Ahab, Ahab to Ben-hadad while he is a vassal (20:4, 20:9), the officials
+  of Aram, Ben-hadad's envoys, the disguised prophet (20:39) and the court
+  prophets (22:6, 22:12).
+- **Titles**: the LORD of hosts خداوند لشکرها (L, B) / "خداوند، فرماندهٔ
+  لشکرهای آسمان" (R) (18:15, 19:10, 19:14); "the Lord" without a span is
+  خداوند with no span (3:10, 22:6).
+- **Temple words** (6-8): the hall هیکل (L) / تالار اصلی (B) / اتاق اصلی
+  (R); the inner sanctuary محراب (L) / حرم درونی (B) / اتاق درونی (R); the
+  porch رواق (L) / ایوان (B, R); the holy of holies قدس‌الاقداس (L, B) /
+  مقدس‌ترین مکان (R); bronze برنجین (L) / مفرغین, مفرغی (B, R); the Sea
+  دریاچه; the ark تابوت (L) / صندوق (B, R); tent of meeting خیمهٔ اجتماع
+  (L) / خیمهٔ ملاقات (B, R); the Festival of Booths عید خیمه‌ها.
+- **Court and worship words**: forced labor سخره (L) / بیگاری (B) / کار
+  اجباری (R) (5, 9, 11:28, 12:18); governors والی (L) / فرماندار (B, R);
+  the king's runners شاطران (L) / نگهبانان (B, R) (14:27-28); high places
+  مکان‌های بلند (L) / بلندی‌ها (B) / پرستشگاه‌های بالای تپه‌ها (R);
+  "detestable thing" رجس (L) / خدای نفرت‌انگیز (B, R) (11:5-7); Asherah
+  poles تیرک‌های اشیره; male shrine prostitutes مردان روسپی پرستشگاه (L)
+  / مردانی که در پرستشگاه‌ها روسپیگری می‌کردند (B, R); "sons of
+  worthlessness" پسران بلیعال (L) / فرومایه (B) / بدکار (R) (21:10-13);
+  "sons of the prophets" پسران انبیا (L) / گروه انبیا (B, R) (20:35);
+  ships of Tarshish کشتی‌های ترشیشی (L, B) / کشتی‌های بزرگ بازرگانی (R);
+  almug wood چوب المگ. Hesed between people احسان (L) / احسان و وفا (B) /
+  وفاداری و مهربانی (R) (20:31); God's hesed follows the table above (3:6,
+  8:23).
+- **Regnal formulas** from 11:41 on follow "Kings and Chronicles: the
+  regnal formulas" above. "Slept with his fathers" is با پدران خود خوابید
+  (L) / با نیاکان خود آرمید (B) / درگذشت (R) where the English has no
+  gender span. "Every one who urinates against a wall" stays literal at L
+  (هر که بر دیوار بول کند) and is "every male" at B and R, with a decision
+  (14:10, 16:11, 21:21).
+- **Units**: one cubit حدود ۴۵ سانتی‌متر and a handbreadth حدود ۷٫۵
+  سانتی‌متر, with longer measures rounded (6-7); cor
+  حدود ۲۲۰ لیتر, bath حدود ۲۲ لیتر; talent قنطار at L and {{units:...}}
+  at B and R (9:14 and 10:10 حدود ۴۱۰۰ کیلوگرم, 9:28 حدود ۱۴٬۳۰۰ کیلوگرم,
+  10:14 حدود ۲۲٬۶۰۰ کیلوگرم, 16:24 حدود ۶۸ کیلوگرم, 20:39 حدود ۳۴
+  کیلوگرم); 600 shekels حدود ۷ کیلوگرم, 150 shekels and three minas حدود
+  ۱٫۷ کیلوگرم (10:16-29); two seahs حدود ۱۵ لیتر (18:32).
+- **Names and places**: ابیشک شونمی, ادونیا, حجیت, بنایاهو, یهویاداع,
+  ریعی, سنگ زوحلت, جیحون, شمعی بن جیرا, اخیش بن معکه; the governors of 4
+  (بن‌حور, بن‌دقر, بن‌حسد, بن‌ابیناداب, بعنا بن اخیلود, بن‌جابر, اخیناداب
+  بن عدو ...); حیرام, جبیل, یاکین, بوعز, زیو, بول, ایتانیم; ملکهٔ سبا,
+  اوفیر, کابول, ملو, حاصور, مجدو, جازر, بعلت, تامار, عصیون جابر, ایلوت;
+  عشتورت, ملکوم, کموش, مولک; هدد ادومی, تحفنیس, جنوبت, رزون بن الیاداع;
+  یربعام بن نباط, صرده, صروعه, اخیای شیلونی, شیشق; رحبعام, نعمهٔ عمونی,
+  ادورام, شمعیا, فنوئیل, بیت‌ئیل, دان; یوشیا; ابیا, ترصه, ابیام, معکه
+  دختر ابیشالوم, آسا, بن‌هدد بن طبریمون, عیون, آبل بیت‌معکه, کنروت, جبع,
+  مصفه, جبتون; ییهو بن حنانی, ایله, زمری, ارصا, عمری, تبنی بن جینت, سامر
+  and سامره, اخاب, ایزابل, اتبعل, حیئیل, ابیرام, سجوب; ایلیای تشبی,
+  کریت, صرفه, عوبدیا, کرمل, قیشون, یزرعیل, بئرشبع, حوریب, حزائیل, ییهو بن
+  نمشی, الیشع بن شافاط, آبل محوله; افیق; نابوت یزرعیلی; راموت جلعاد,
+  میکایا بن یمله, صدقیا بن کنعنه, عزوبه, اخزیا, یهورام.
+- **Parallels**: 3-11 and 12-22 should be read beside 2 Chronicles 1-9 and
+  10-18 when Chronicles is drafted; 8:12-53 beside 2 Chronicles 6.
+
+For reviewers:
+
+- "Sons of Israel" again has no gender span (see Exodus to 2 Samuel).
+- The address choices above, especially Ahab to Ben-hadad, which moves
+  from شما (B, R) as a vassal in 20:4 and 20:9 to تو as an equal in
+  20:32-34.
+- 14:10, 16:11 and 21:21 keep the blunt Hebrew phrase at L; check that it
+  is acceptable in a Bible read aloud.
+- 19:12 "a sound of thin silence" is صدای سکوتی نازک (L) / صدایی آهسته،
+  نازک چون سکوت (B) / صدایی بسیار آرام، چیزی نزدیک به سکوت (R).
+- 18:27 Elijah's mockery and 22:19-23 Micaiah's vision: check that the tone
+  reads rightly.
+
 ### 1 Corinthians
 
 Terms:
