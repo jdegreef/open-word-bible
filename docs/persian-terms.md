@@ -1290,6 +1290,77 @@ For reviewers:
   Readable; arsenokoitai is مردانی که با مردان همبستر می‌شوند. Is this
   accurate and suitably restrained for public reading?
 
+### 2 Kings
+
+- **Address**: as in 1 Kings. Prophets use تو to kings and kings use تو back
+  (Elijah and Ahaziah's captains, Elisha and the kings of 3, Elisha and the
+  king of Israel in 6-7, Elisha and Hazael, Isaiah and Hezekiah). Prayer to
+  God uses تو (6:17-20, 19:15-19, 20:3). Kings speak to kings as equals with
+  تو (Jehoram and Jehoshaphat, Amaziah and Jehoash), and the Assyrian
+  officials use تو to Hezekiah (18-19). Subordinates and petitioners
+  speaking up say تو at L and شما at B and R, each with a decision: the
+  widow and the Shunammite to Elisha, Naaman and Gehazi, Hazael, the
+  officials and servants, the third captain (1:13-14), Ahaz to
+  Tiglath-pileser as his vassal (16:7), Hezekiah to the king of Assyria
+  (18:14) and Hezekiah's officials to the Assyrian officer (18:26).
+- **Titles**: the LORD of hosts as in 1 Kings (19:31); the Holy One of
+  Israel قدوس اسرائیل (19:22); cherubim کروبیان (19:15).
+- **Court and worship words**: high places, Asherah poles, the king's
+  runners, male shrine prostitutes and "detestable thing" as in 1 Kings;
+  Carites کاریان (11:4-19); commanders of hundreds یوزباشیان (L) /
+  فرماندهان صدنفری (B); "sons of the prophets" پسران انبیا (L) / گروه
+  انبیا (B, R); idolatrous priests کاهنان بت‌پرست (23:5); host of heaven
+  لشکر آسمان (L, B) / خورشید و ماه و ستارگان (R); passing a child through
+  the fire از آتش گذراند (L, B) / در آتش سوزاند و قربانی کرد (R); the
+  bronze snake نحشتان; household gods ترافیم (L) / بت‌های خانگی (B, R)
+  (23:24); Passover پسح; the book of the law کتاب شریعت (L, B) / کتاب
+  تعلیم خداوند (R) (22-23); "lifted up the head" kept at L (25:27), with a
+  decision.
+- **Skin disease**: برص, مبروص (L) / بیماری پوستی سخت (B, R) (5, 7:3-10,
+  15:5).
+- **Assyrian titles** (18:17-19:8): ترتان، رب‌ساریس، ربشاقی (L) / فرماندهٔ
+  کل، رئیس درباریان، افسر ارشد (B) / فرماندهٔ آشوری and similar (R), with a
+  decision. "The Judean language" زبان یهودی (L) / زبان یهودا (B) / عبری،
+  زبان یهودا (R).
+- **Regnal formulas**: as in 1 Kings. "Slept with his fathers" با پدران خود
+  خوابید (L) / با نیاکان خود آرمید (B) / درگذشت (R); "every one who urinates
+  against a wall" as in 1 Kings (9:8).
+- **Units**: talent قنطار at L and {{units:...}} at B and R (5:5 حدود ۳۴۰
+  کیلوگرم, 15:19 حدود ۳۴ تن, 18:14 حدود ۱۰ تن and ۱۰۰۰ کیلوگرم, 23:33 حدود
+  ۳۴۰۰ کیلوگرم and ۳۴ کیلوگرم); shekel مثقال at L, شکل in spans (7:1 one
+  shekel حدود ۱۱ گرم, 15:20 fifty shekels حدود ۵۷۰ گرم); seah سآه (7:1);
+  quarter kab حدود یک پیمانه (6:25); 400 cubits حدود ۱۸۰ متر (14:13);
+  18 and 3 cubits حدود ۸ متر and ۱٫۴ متر (25:17).
+- **Names follow the English spelling of each verse**: یهورام / یورام and
+  یهوآش / یوآش, as the English alternates between Jehoram and Joram, Jehoash
+  and Joash; عزریا / عزیا likewise. Other names: اخزیا, بعل زبوب, عقرون,
+  جیحزی, نعمان, شونم, حزائیل, یاهو پسر یهوشافاط پسر نمشی, ایزابل, یهوناداب
+  پسر ریکاب, متان, عتلیا, یهوشبع, یهویاداع, امصیا, یونس پسر امتای, جت حافر,
+  منحیم, فقحیا, فقح, فول, تغلت فلاسر, یوتام, آحاز, رصین, هوشع, شلمناسر,
+  حزقیا, سنحاریب, الیاقیم پسر حلقیا, شبنا, یوآخ پسر آساف, اشعیا پسر آموص,
+  ترهاقه, نسروک, ادرملک, شرآصر, اسرحدون, برودک بلادان, منسی, آمون, یوشیا,
+  شافان, حلده, فرعون نکو, یهوآحاز, یهویاقیم, نبوکدنصر, یهویاکین, متنیا,
+  صدقیا, نبوزرادان, جدلیا, اسماعیل پسر نتنیا, اویل مرودک. Places: صعیر,
+  لبنه, راموت جلعاد, یزرعیل, بیت عقد, سالع / یقتئیل, بیت شمس, لاکیش, ایلت,
+  لبو حمات, ترصه, تفسح, حلح, خابور, جوزان, کوت, عوا, سفروایم, ارفاد, هینع,
+  حاران, رصف, تلسار, نینوا, آرارات, توفت, وادی بن‌هنوم, قدرون, کوه هلاکت,
+  مجدو, ربله, مصفه.
+- **Parallels**: 18:13-20:19 should be read beside Isaiah 36-39 when it is
+  drafted, and 24:18-25:30 beside Jeremiah 52; 22-23 beside 2 Chronicles
+  34-35.
+
+For reviewers:
+
+- "Sons of Israel" again has no gender span (see Exodus to 1 Kings).
+- Ahaz to Tiglath-pileser (16:7) and the Shunammite and the widow to Elisha
+  use شما at B and R; check that this reads rightly beside the تو that the
+  Assyrian officials use to Hezekiah.
+- 18:27 and 9:8 keep blunt Hebrew wording at L; check that it is acceptable
+  in a Bible read aloud.
+- 19:21-34, the poem against Sennacherib, is laid out as poetry at every
+  level; check that it reads as poetry in Persian.
+- Jehu is یاهو here and in the people table; 1 Kings is aligned with it.
+
 ### 2 Corinthians
 
 Terms:
