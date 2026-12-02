@@ -8653,6 +8653,11 @@ def article_verses(cited, lang):
     return {vid: levels for vid in cited if (levels := verse_levels(vid, lang))}
 
 
+# Word characters other than CJK ideographs, kana and hangul, for use inside a
+# character class: emphasis does not open or close beside one of these.
+_EM_WORD = r"A-Za-z0-9_\u00aa-\u2fff\ua000-\uabff\ud7b0-\uffff"
+
+
 def article_html(text, toc=None, lang="en", text_language="en", cited=None):
     """Markdown for articles: ## and ### headings, paragraphs, - lists,
     > quotes, **bold**, *italic*, [links](url), and placeholders that pull
@@ -8681,7 +8686,10 @@ def article_html(text, toc=None, lang="en", text_language="en", cited=None):
         s = re.sub(r"\]\(([^)\s]+)\)", lambda m: "](" + hold(html.escape(href(m[1]))) + ")", s)
         s = html.escape(smart_quotes(s), quote=False)
         s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
-        s = re.sub(r"(?<![*\w])\*(?!\s)(.+?)(?<!\s)\*(?![*\w])", r"<em>\1</em>", s)
+        # Emphasis may touch a Chinese, Japanese or Korean character, which has
+        # no space beside it; beside any other letter or digit an asterisk is
+        # left alone (2*3*4).
+        s = re.sub(rf"(?<![*{_EM_WORD}])\*(?!\s)(.+?)(?<!\s)\*(?![*{_EM_WORD}])", r"<em>\1</em>", s)
         s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)",
                    lambda m: f'<a href="{m[2]}">{m[1]}</a>', s)
         if cited is not None and refs_too:
