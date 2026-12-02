@@ -44,7 +44,7 @@ source: 1a5721e02bd2
 
 > That men may know that thou, whose name alone is JEHOVAH, art the most high over all the earth. (Psalm 83:18, King James Version)
 
-（使人知道，惟独你名为耶和华的，是全地之上的至高者。诗篇83:18，英王钦定本）
+（好叫人知道，你，唯有你的名是耶和华，是在全地之上的至高者。诗篇83:18，英王钦定本）
 
 十九世纪的直译本，如**Young's Literal Translation**和**达秘**（Darby）的译本，通篇使用它。在主要的委员会译本中，用得最彻底的英文例子是1901年的**美国标准译本**（American Standard Version，ASV）。它的序言解释说，美国的修订者已经确信，“that a Jewish superstition, which regarded the Divine Name as too sacred to be uttered, ought no longer to dominate in the English or any other version of the Old Testament”（犹太人的一种迷信认为神的名字过于神圣，不可出口，这种迷信不应当再支配旧约的英文译本或任何其他译本）。所以，凡希伯来文是这个名字的地方，ASV都作“Jehovah”：
 
