@@ -986,6 +986,69 @@ For reviewers:
 - اوراکیلون and کائودا follow the critical text's names (the Old Version
   has اوروکلیدون and کلودی).
 
+### 1 Samuel
+
+- **Address**: God, prophets and kings use تو to one person and شما to the
+  people. Prayer to God uses تو. Subordinates speaking up say تو at L and
+  the polite شما at B and R, each with a decision: Hannah to Eli, David to
+  Saul and to Achish, officials and servants to kings, Jonathan to his
+  father, Ahimelech and David to each other (21-22), Abigail to David (she
+  calls herself کنیز), the Ziphites, Abishai, the Egyptian slave (30) and
+  the woman of Endor. Peers say تو at every level: David and Jonathan,
+  Eliab to David, Goliath and David.
+- **Titles**: the LORD of hosts is خداوند لشکرها at L and B and "خداوند،
+  فرماندهٔ لشکرهای آسمان" at R, with divine_name spans as in the English.
+  The LORD's anointed is مسیح خداوند (L) / مسح‌شدهٔ خداوند (B) / "پادشاهی
+  که خداوند مسح کرده" (R). A seer is رایی at every level, and 9:9 explains
+  the word itself.
+- **Worship and law words**: ephod ایفود; teraphim ترافیم (L) / بت خانگی
+  (B, R) (15:23, 19:13); the ark تابوت عهد (L) / صندوق عهد (B, R); the
+  bread of the Presence نان تقدمه (L) / نان حضور (B, R) (21:6); the new
+  moon اول ماه (L) / جشن ماه نو (B, R) (20); herem بالکل هلاک (L) / برای
+  نابودی وقف (B) / "به‌کلی نابود کرد، چون وقف خداوند بود" (R) (15);
+  mediums and spiritists صاحبان اجنه و جادوگران (L) / احضارکنندگان ارواح و
+  جن‌گیران (B), explained at R (28). Hesed between people is احسان (L) /
+  وفاداری (B, R), as in Judges. "Uncircumcised" is نامختون at L and B and
+  "بیرون از عهد خدا" at R (14:6, 17:26, 31:4). "Sons of worthlessness" is
+  بنی‌بلیعال at L and worthless men at B and R.
+- **People**: "sons of Israel" with no English span is بنی‌اسرائیل at L
+  and اسرائیلیان at B and R, with the usual setting_alternative decision.
+  "A man / people / someone" with an English gender span is انسان, مردم or
+  کسی with a setting_alternative decision saying the Persian word has no
+  gender. Where the Persian does carry the choice, it is a real span:
+  "children|sons" {{gender:فرزندانش|پسرانش}} (30:22). The lyre is بربط.
+- **Units**: shekel مثقال (L) / {{units:حدود ... کیلوگرم|... شکل}} at B
+  and R (17:5 5,000 shekels حدود ۵۷ کیلوگرم; 17:7 600 shekels حدود ۷
+  کیلوگرم); Goliath's height {{units:حدود سه متر|شش ذراع و یک وجب}} (17:4);
+  five seahs {{units:حدود ۳۵ لیتر|پنج سئه}} (25:18); half a furrow
+  {{units:حدود دو هزار متر مربع|نیم شیار یک جفت گاو زمین}} (14:14).
+- **Land words**: Negev نگب at L and B, as in Judges B; R says جنوب
+  where it reads more easily (27:10).
+- **Names and places**: القانه, حنه, فننه, عیلی, حفنی و فینحاس, سموئیل,
+  شیلوه, رامه; ابن‌عزر, اشدود, داجون, عقرون, بیت‌شمس, قریه‌یعاریم, مصفه;
+  شاؤل, قیس, یوناتان, ابیناداب, ملکیشوع, ابنیر, میکال, میرب; اجاج پادشاه
+  عمالیق; یسا, الیاب, داود, جلیات جتی, دره ایلاه; اخیملک, ابیاتار, دوآغ
+  ادومی, نوب; اخیش پادشاه جت, صقلغ; قعیله, زیف, حورش, تل حخیله, یشیمون,
+  معون, سلع‌هم‌محلقوت, عین‌جدی; نابال, ابیجایل, کرمل; ابیشای پسر صرویه;
+  عین‌دور, جلبوع, یزرعیل, افیق, بیت‌شان, یابیش جلعاد.
+- **Parallels and poetry**: Hannah's song (2:1-10) and the women's song
+  (18:7, 21:11, 29:5) are set with `\q` where the English has it, and the
+  song is worded the same each time. 31 should be read beside 1 Chronicles
+  10 when that book is drafted.
+
+For reviewers:
+
+- "Sons of Israel" again has no gender span (see Exodus to Judges).
+- 13:1 has a gap in Saul's age; each level marks it as the English does
+  ("[...]" at L, "..." at B and R) and the decision says only that the
+  number is uncertain.
+- The address choices above (تو at L, شما at B and R for subordinates):
+  some families would say تو at every level, as in the Old Version.
+- "One who urinates against a wall" (25:22, 25:34) is literal at L, "یک مرد"
+  at B and "یک مرد یا پسر" at R; check that L is acceptable for reading aloud.
+- 30:22 is the one real gender span in the book; check that فرزندانش fits
+  "sons" there, since the men divide spoil with wives and children.
+
 ### Matthew
 
 Terms: ملکوت آسمان‌ها (Literal) / ملکوت آسمان (Balanced) / پادشاهی آسمان
