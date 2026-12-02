@@ -67,11 +67,11 @@ source: 3f3ae1c5422d
 
 诗篇第145篇是一首字母诗：每一节以希伯来字母表的下一个字母开头。但在马所拉文本里，字母*nun*的那一节不见了，位置在第13节和第14节之间。英王钦定本跟从马所拉文本，只作：
 
-> Thy kingdom is an everlasting kingdom, and thy dominion endureth throughout all generations.（你的国是永远的国，你的统治存到万代。）(Psalm 145:13)
+> Thy kingdom is an everlasting kingdom, and thy dominion endureth throughout all generations.（你的王国是永存的王国，你的统治延续到世世代代。）(Psalm 145:13)
 
 七十士译本和叙利亚文译本多出一行，昆兰第11洞出土的大诗篇古卷有这一行的希伯来文，正如所料以*nun*开头。有一份中世纪的希伯来文抄本也有这一行。现在多数现代译本都把它收进去，通常作为第13节的后半，并加注释。World English Bible作：
 
-> Your kingdom is an everlasting kingdom. Your dominion endures throughout all generations. Yahweh is faithful in all his words, and loving in all his deeds.（你的国是永远的国，你的统治存到万代。雅威在他一切的话上都信实，在他一切的作为上都有慈爱。）
+> Your kingdom is an everlasting kingdom. Your dominion endures throughout all generations. Yahweh is faithful in all his words, and loving in all his deeds.（你的王国是永存的王国，你的统治延续到世世代代。雅威在他一切的话上都信实，在他一切的作为上都有慈爱。）
 
 有些学者认为这一行是后来为了补上缺口而加的，因为圣经里另有几首字母诗也不完整。另一些学者认为，马所拉文本没有这一行是抄写中的意外。
 

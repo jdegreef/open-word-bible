@@ -20,7 +20,7 @@ source: 28e8481b5341
 
 **他（he）。**希腊文常说“若有人……”，接下去就用阳性的代词。传统的英文也是这样：
 
-> Behold, I stand at the door, and knock: if any man hear my voice, and open the door, I will come in to him, and will sup with him, and he with me.（看哪，我站在门外敲门：若有人听见我的声音就开门，我要进到他那里去，我要与他一同吃饭，他也要与我一同吃饭。）(Revelation 3:20, King James Version)
+> Behold, I stand at the door, and knock: if any man hear my voice, and open the door, I will come in to him, and will sup with him, and he with me.（看哪，我站在门外敲门：若有人听见我的声音就开门，我就进去到他那里，与他一同吃饭，他也要与我一同吃饭。）(Revelation 3:20, King James Version)
 
 问题在于，现代的英文读者是否仍然把“brethren”“man”和“he”听成包括妇女在内；如果不是，又该怎么办。
 
