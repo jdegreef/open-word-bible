@@ -54,6 +54,10 @@ def headers(site):
 def redirects(site):
     """[(source, destination), ...] of the redirect routes."""
     block = site[site.index("    routes:"):]
+    # The book redirects (scripts/book_redirects.py) have a wildcard each, and
+    # _redirects allows only 100 of those: on Cloudflare the Worker answers
+    # them (cloudflare/worker.js, meta.json "slugs").
+    block = re.sub(r"\n\s*# BEGIN book redirects.*?# END book redirects\n", "\n", block, flags=re.S)
     return [(m[1], m[2]) for m in re.finditer(
         r"- type: redirect\n\s+source: (\S+)\n\s+destination: (\S+)", block)]
 

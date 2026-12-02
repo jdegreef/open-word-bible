@@ -1491,6 +1491,12 @@ body.plain .chapter-book { display: none; }
      the reader draws its buttons are spans, and sit the same. */
   display: inline-block;
 }
+/* On a touch screen a note's letter takes a hit area of about 24 px without
+   moving the text around it (review item 62). */
+@media (pointer: coarse) {
+  .fn-mark { position: relative; }
+  .fn-mark::after { content: ""; position: absolute; inset: -7px -6px; }
+}
 .fn-mark:hover, .fn-mark[aria-expanded="true"] { background: var(--accent); color: var(--accent-contrast); }
 .fn-mark:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .fn-pop {

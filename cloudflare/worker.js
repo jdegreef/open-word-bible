@@ -24,6 +24,8 @@
 // meaning) are files, so they never reach here.
 import { esc, levelPage, pageNotes, plain, render, scriptData, versePage } from "./render.js";
 
+const COMPARE = /^(\/(?:[a-z]{2,3}\/)?)compare\/([0-9a-z]{3})\/(\d+)\/(\d+)\/?$/;
+const BOOK_NAME = /^(\/(?:[a-z]{2,3}\/)?)?\/?([0-9A-Za-z-]+)\/(.*)$/;
 const PAGE = /^\/(?:([a-z]{2,3})\/)?([0-9a-z]{3})\/(\d+)\/(?:(\d+)|(literal|readable))\/$/;
 
 // What is the same for every request of a deploy, kept while this copy of
@@ -184,6 +186,26 @@ export default {
       const to = new URL(request.url);
       to.pathname = `${path}/`;
       return Response.redirect(to.toString(), 301);
+    }
+    // /compare/jhn/3/16/ is the comparison of John 3:16 (/compare/?ref=JHN.3.16).
+    const cmp = COMPARE.exec(path);
+    if (cmp) {
+      const to = new URL(request.url);
+      to.pathname = `${cmp[1] || "/"}compare/`;
+      to.search = `?ref=${cmp[2].toUpperCase()}.${Number(cmp[3])}.${Number(cmp[4])}`;
+      return Response.redirect(to.toString(), 301);
+    }
+    // A readable book address, /john/3/16/ or /es/JHN/3/, goes to the book's
+    // code (meta.json "slugs", scripts/book_redirects.py), as Render's rules do.
+    const named = BOOK_NAME.exec(path);
+    if (named) {
+      const meta = await keep(env, "/_worker/meta.json", "json");
+      const code = meta && meta.slugs && Object.prototype.hasOwnProperty.call(meta.slugs, named[2]) && meta.slugs[named[2]];
+      if (code) {
+        const to = new URL(request.url);
+        to.pathname = `${named[1] || "/"}${code.toLowerCase()}/${named[3]}`;
+        return Response.redirect(to.toString(), 301);
+      }
     }
     const m = PAGE.exec(path);
     if (m && (request.method === "GET" || request.method === "HEAD")) {
