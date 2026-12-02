@@ -1423,6 +1423,72 @@ For reviewers:
 - 13:13: شراکت (Literal) and رفاقت (Balanced, Readable) for koinōnia. Do
   churches use مشارکت in this blessing instead?
 
+### 1 Chronicles
+
+- **Genealogy layout** (1-9): L «پسران X: A و B و C.» and «X Y را آورد.»;
+  B «پسران X: A، B و C.» and «X پدر Y بود.»; R «پسران X A، B و C بودند.».
+  "Father of [a town]" is پدر at L and B and بنیان‌گذار at R (2:24). A
+  concubine is کنیز at L and همسر کم‌پایه at B and R, with a short gloss at R.
+  "Sons of" a tribe (بنی‌یهودا, بنی‌منسی, بنی‌یوسف, بنی‌عمون) carries no
+  gender, with a decision where the English has a gender span.
+- **Levites and worship**: pasturelands چراگاه‌ها; cities of refuge شهرهای
+  پناهگاه (L, B) / شهرهای امن (R) (6:42); temple servants نتینیم (L) /
+  خادمان معبد (B) / خادمان خانهٔ خدا (R) (9:2); tent of meeting خیمهٔ
+  اجتماع (L) / خیمهٔ ملاقات (B, R); tabernacle مسکن (L) / خیمهٔ عبادت (B, R);
+  high place مکان بلند (L, B) / پرستشگاه بالای تپه (R) (16:39, 21:29); the
+  bread set in rows نان صف‌شده (L) / نانی که ردیف چیده می‌شد (B) / نان مقدس
+  (R); mercy seat کرسی رحمت (L, B), described at R (28:11); seer رائی, with
+  a gloss at R; Sabbath سبت (L) / شبات (B, R) (9:32, 23:31).
+- **The ark**: تابوت (L) / صندوق (B, R), as in 1 and 2 Samuel (13-16).
+- **Music** (15-16, 25): lyre بربط, harp چنگ, cymbals سنج, trumpet شیپور,
+  ram's horn کرنا; "on alamoth" بر علاموت and "on the sheminith" بر شمینیت
+  at L and B, described at R; Asaph, Heman and Jeduthun آساف، هیمان،
+  یدوتون.
+- **David's warriors**: the Thirty آن سی تن, the Three آن سه تن (11-12, 27),
+  as in 2 Samuel 23.
+- **Address**: the people say تو to David as kin (11:1-2); Nathan and Gad
+  say تو to the king; Joab and Ornan speak as subjects, with سرورم in the
+  third person or تو at L and شما at B and R (21:3, 23); Hanun's officials
+  say تو at L and شما at B and R (19:3); David says تو to Solomon and شما
+  to the assembly; prayer to God uses تو (17:16-27, 29:10-19).
+- **Hesed**: of God محبت وفادارانه / پایدار / همیشگی (16:34, 41; 17:13);
+  between people محبت (L) / وفاداری (B, R) (19:2).
+- **Units**: talent قنطار at L and spans at B and R (19:6 حدود ۳۴ تن, 20:2
+  حدود ۳۴ کیلوگرم, 22:14 حدود ۳۴۰۰ and ۳۴٬۰۰۰ تن, 29:4 and 29:7); shekel
+  مثقال at L, شکل in spans (21:25 حدود ۶٫۸ کیلوگرم); five cubits حدود ۲٫۳
+  متر (11:23); the daric دریک, the Persian coin, at every level (29:7).
+- **Names follow the English spelling of each verse**, which differs from
+  Samuel in places: 11:26-47 (Shammoth, Sibbecai, Heled, Hurai), 14:4-7
+  (Shammua, Elishua, Elpelet, Beeliada), 18:9-10 (توعو for Tou, 2 Samuel
+  توعی), 20:4-8 (جازر, سفای, یاعیر, لحمی, شمعا). Within the book the English
+  also alternates: Shebuel / Shubael شبوئیل / شوبائیل (23:16, 24:20),
+  Meshelemiah / Shelemiah مشلمیا / شلمیا (26:1, 14), Shelomoth / Shelomith
+  شلوموت / شلومیت (23:9, 23:18, 26:25-28). Other names: ارنان, حیرام, هددعزر,
+  حانون پسر ناحاش, شوبک, عماسای, کننیا, عوبید ادوم جتی, عزه و اخیو, یشبعام
+  پسر حکمونی, بنایاهو پسر یهویاداع. Tiglath-pileser تلغت فلناسر (L) /
+  تغلت فلاسر (B, R) (5:6); Jehu یاهو. Places: صقلغ, فس‌دمیم, قریه‌یعاریم,
+  بعله, کیدون, فارص عزه, بعل فراصیم, ارام نهرین, میدبا, ربه, یعزیر جلعاد,
+  شفیله, اوفیر.
+- **Parallels**: 10 beside 1 Samuel 31; 11:1-9 and 14 beside 2 Samuel 5;
+  11:10-47 and 20:4-8 beside 2 Samuel 23 and 21; 13 and 15-16 beside
+  2 Samuel 6; 17 beside 2 Samuel 7; 18-20:3 beside 2 Samuel 8, 10, 12;
+  21 beside 2 Samuel 24. David's song in 16:8-36 should be read beside
+  Psalms 105:1-15, 96 and 106:1, 47-48 when Persian Psalms is drafted.
+
+For reviewers:
+
+- "Sons of Israel" again has no gender span (see Exodus to 2 Kings).
+- 16:8-36, David's song, is drafted before Persian Psalms; the wording of
+  Psalms 105, 96 and 106 should be matched to it, or it to them.
+- 10:12 has terebinth (درخت بلوط) where 1 Samuel 31:13 has tamarisk
+  (شوره‌گز), following each book's English; check that readers will not
+  take this as a mistake.
+- دریک for the daric (29:7) is the historical Persian name of the coin;
+  check whether readers know it, or whether a footnote would help.
+- The long name lists (1-9, 11-12, 15, 23-27) follow the English spelling
+  of each verse; a reviewer with the Old Persian Version beside it should
+  check the most familiar names.
+
 ### Galatians
 
 - Paul says شما to the Galatians; Readable adds برادران عزیز. 1:1 has
