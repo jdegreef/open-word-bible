@@ -100,6 +100,9 @@ class MorphTest(unittest.TestCase):
         self.assertEqual(morph.describe("V-2AAI-3S", "pa"),
                          "ਕਿਰਿਆ · ਦੂਜਾ ਏਓਰਿਸਟ (ਆਮ ਭੂਤ), ਨਿਸ਼ਚੇਵਾਚਕ, ਕਰਤਰੀ ਵਾਚ · ਅਨਯ ਪੁਰਖ, ਇੱਕ-ਵਚਨ")
         self.assertEqual(morph.describe("N-DSF", "pa"), "ਨਾਂਵ · ਸੰਪ੍ਰਦਾਨ ਕਾਰਕ, ਇੱਕ-ਵਚਨ, ਇਸਤਰੀ ਲਿੰਗ")
+        self.assertEqual(morph.describe("V-2AAI-3S", "ha"),
+                         "Aikatau · aorist na biyu, na faɗa (indicative), mai aikatawa (active) · mutum na uku tilo")
+        self.assertEqual(morph.describe("N-DSF", "ha"), "Suna · halin wanda aka yi wa (dative), tilo, mace")
 
     def test_every_hebrew_code_in_the_extracts_is_described(self):
         words = [w for path in (ROOT / "data" / "hbo").glob("*.json")
@@ -153,6 +156,8 @@ class MorphTest(unittest.TestCase):
                          "فعل · Qal · ماضی روایی (wayyiqtol) · سوم شخص مذکر مفرد")
         self.assertEqual(morph.describe_hebrew("Vqw3ms", "pa"),
                          "ਕਿਰਿਆ · Qal · ਬੀਤੇ ਦਾ ਬਿਰਤਾਂਤ (ਵੱਯਿਕਤੋਲ) · ਅਨਯ ਪੁਰਖ ਪੁਲਿੰਗ ਇੱਕ-ਵਚਨ")
+        self.assertEqual(morph.describe_hebrew("Vqw3ms", "ha"),
+                         "Aikatau · Qal · labarin abin da ya wuce (wayyiqtol) · mutum na uku namiji tilo")
         # Aramaic stems share letters with Hebrew ones but not names.
         self.assertEqual(morph.describe_hebrew("Vai3ms", "en", "A"),
                          "Verb · Aphel · imperfect (yiqtol) · 3rd person masculine singular")

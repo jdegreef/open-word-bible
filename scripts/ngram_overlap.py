@@ -66,9 +66,10 @@ _GURMUKHI = str.maketrans({"\u0a71": None, "\u0a3c": None, "\u0a4d": None, "\u0a
 
 
 def words(text):
-    """The words of text, apostrophes kept inside words, Arabic and Gurmukhi
-    folded."""
-    text = _ARABIC_MARKS.sub("", text.replace("’", "'")).translate(_ARABIC_LETTERS).translate(_GURMUKHI)
+    """The words of text, apostrophes kept inside words (Hausa's letter ʼ
+    read as one), Arabic and Gurmukhi folded."""
+    text = text.replace("’", "'").replace("ʼ", "'")
+    text = _ARABIC_MARKS.sub("", text).translate(_ARABIC_LETTERS).translate(_GURMUKHI)
     return _WORD.findall(text)
 
 

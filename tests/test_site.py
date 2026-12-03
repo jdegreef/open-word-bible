@@ -786,9 +786,11 @@ class SiteTest(unittest.TestCase):
         self.assertIn("noto-sans-cyrillic-wght-normal.woff2", files)
         self.assertIn("noto-naskh-arabic-arabic-400-normal.woff2", files)
         self.assertIn("noto-sans-arabic-arabic-400-normal.woff2", files)
+        self.assertIn("noto-serif-hausa-wght-normal.woff2", files)
+        self.assertIn("noto-sans-hausa-wght-normal.woff2", files)
         for licence in ("OFL-Gentium.txt", "OFL-NotoSerifHebrew.txt", "OFL-NotoEthiopic.txt",
                         "OFL-NotoDevanagari.txt", "OFL-NotoGurmukhi.txt", "OFL-NotoSans.txt",
-                        "OFL-NotoArabic.txt"):
+                        "OFL-NotoArabic.txt", "OFL-NotoSerif.txt"):
             self.assertIn("SIL Open Font License", (ROOT / "web" / "fonts" / licence).read_text(encoding="utf-8"))
         home = (self.out / "index.html").read_text(encoding="utf-8")
         preload = re.search(r'<link rel="preload" href="/fonts/([^"]+)"', home)[1]
@@ -1581,7 +1583,7 @@ class SiteTest(unittest.TestCase):
     def test_reader_has_no_listen_button(self):
         # Listen (browser text-to-speech) was taken out until there is a
         # good long-term audio solution; see the pull request that removed it.
-        for code in build_site.LANGUAGES:
+        for code in filter(build_site.passages_in, build_site.LANGUAGES):
             rel = reader_chapter(code, "JHN", 2)[0].strip("/")
             page = (self.out / rel / "index.html").read_text(encoding="utf-8")
             self.assertNotIn("listen-start", page)
@@ -1600,6 +1602,8 @@ class SiteTest(unittest.TestCase):
             # Each book's chapter address is the reader's, in the page language.
             self.assertEqual(data["chapters"]["JHN"].replace("{c}", "3"), build_site.url(code, "/jhn/3/"))
             self.assertTrue((self.out / build_site.url(code, "/jhn/3/").lstrip("/") / "index.html").is_file())
+            if not build_site.passages_in(code):
+                continue  # only stub chapter pages yet
             chapter = self.chapter_data(reader_chapter(code, "JHN", 2)[0].strip("/"))
             self.assertEqual(chapter["saved"], build_site.url(code, "/saved/"))
             for key in ("bookmark", "bookmarked", "highlight", "hl_yellow", "hl_green", "hl_blue",

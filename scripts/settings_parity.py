@@ -82,6 +82,9 @@ DOCUMENTED = {
     ("fa", "christos"): "docs/persian-style.md section 9: مسیح is both the name and the word Messiah",
     ("fa", "deity_pronoun"): "docs/persian-style.md section 4: Persian has no capitals and one third-person pronoun",
     ("fa", "gender"): "docs/persian-style.md section 5: Persian words for people are already inclusive",
+    ("ha", "christos"): "docs/hausa-style.md section 8: Almasihu is both the name and the word Messiah",
+    ("ha", "deity_pronoun"): "docs/hausa-style.md section 8: Hausa pronouns are fused with the verb's aspect",
+    ("ha", "gender"): "docs/hausa-style.md section 8: Hausa words for people are often already inclusive",
 }
 
 

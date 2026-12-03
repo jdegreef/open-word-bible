@@ -61,6 +61,8 @@ LEANS = {
     "vi": ("vì ", "vậy", "cho nên", "nhưng", "và ", "rồi ", "bởi vậy", "thế nên"),
     "fa": ("زیرا ", "چون ", "پس ", "بنابراین", "از این رو", "اما ", "ولی ", "و ", "آنگاه", "سپس", "همچنین"),
     "pa": ("ਕਿਉਂਕਿ", "ਇਸ ਲਈ", "ਇਸ ਕਰਕੇ", "ਸੋ ", "ਪਰ ", "ਅਤੇ ", "ਤਦ ", "ਫਿਰ ", "ਤਾਂ ਵੀ", "ਇਸੇ ਤਰ੍ਹਾਂ"),
+    "ha": ("gama ", "domin ", "don haka", "saboda haka", "saʼan nan", "amma ", "kuma ", "to ",
+           "haka kuma", "kamar haka"),
 }
 OPENING = "“‘«„「『\"' "
 # Quotation marks that open and close, by language.
