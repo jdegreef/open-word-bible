@@ -192,3 +192,60 @@ by the first drafter of each.
 Each book adds its section here, in the order books are drafted: new
 names, Urdu wording chosen for the book's own terms, address in its scenes,
 its units, and what reviewers should look at.
+
+### John
+
+**Names.** In the Urdu Bible's forms: لعزر, مارتھا, بیت عنیاہ (11:1),
+توما (توام at L, "توام یعنی جڑواں" at B, جڑواں at R), کائفا, حنّا (18:13),
+افرائیم (11:54), سوخار (4:5), سلوام (9:7), بیت حسدا (5:2), قدرون (18:1),
+ملخس (18:10), گبتا (19:13), کلوپاس (19:25), نتن ایل and قانا (21:2), ربونی
+(20:16), ہوشعنا (12:13), صیون کی بیٹی (12:15). Nard is جٹاماسی as in
+Mark. The lake is گلیل کی جھیل or تبریاس کی جھیل.
+
+**Terms.**
+- John's doubled Amen: سچ سچ (L, B), "سچ بتاتا ہوں" (R).
+- The absolute "I am" (egō eimi): میں ہوں; in 18:5-8, میں ہی ہوں at B and R.
+- Sign: نشان at every level, never معجزہ.
+- "مسیح" plain, with no christos span; the transliterated Messiah of 1:41
+  and 4:25 is مسیحا.
+- "The Jews" for the authorities: یہودی (L), یہودی رہنما (B, R); for crowds
+  and mourners, plain یہودی.
+- Officers: پیادے (L), ہیکل کے سپاہی (B), ہیکل کے پہرے دار (R).
+- The cohort of 18:3: پلٹن (L), سپاہیوں کا دستہ (B), رومی سپاہی (R).
+- The praetorium: قلعہ (L), حاکم کا محل (B), رومی حاکم کا محل (R).
+- Council: صدر عدالت (L, B), یہودی عدالتِ عالیہ (R).
+- Feasts: عید خیام (L, B), جھونپڑیوں کی عید (R); عید تجدید.
+- The Preparation: تیاری کا دن.
+- The Advocate: مددگار at every level.
+- Light: نور (L, B), روشنی (R).
+- Peace: اطمینان (L), سلامتی (B, R) for the gift of 14:27 and 16:33; the
+  greeting of 20:19-26 is "تمہاری سلامتی ہو" at every level.
+- Glory: جلال.
+- Hate in 15:18-25: دشمنی رکھنا (L), نفرت کرنا (B, R).
+- Sanctify (17:17-19): مقدس کرنا (L), مخصوص کرنا (B), "مخصوص کر کے پاک
+  بنانا" (R).
+- The two love verbs of 21:15-17 are both محبت.
+- Eternal life at R is glossed once per passage: "آنے والے زمانے کی زندگی،
+  جو ابھی سے شروع ہو جاتی ہے".
+
+**Address.** Disciples and petitioners to Jesus: تو (L), آپ (B, R).
+Opponents to Jesus: تو at every level. Jesus to one person: تو (L), تم
+(B, R); to the Father: تو. Pilate to Jesus: تو (L), تم (B, R); the
+leaders to Pilate: تو (L), آپ (B, R). "Woman" to Mary (2:4, 19:26) and to
+Mary Magdalene (20:13-15): اے عورت (L), اے خاتون (B), اماں or بی بی (R).
+
+**Units.**
+{{units:اسی سے ایک سو بیس لیٹر|دو یا تین پیمانے}} (2:6),
+{{units:تقریباً پانچ کلومیٹر|پچیس یا تیس سٹادیئم}} (6:19),
+{{units:تین کلومیٹر|پندرہ سٹادیئم}} (11:18),
+{{units:آٹھ مہینے کی مزدوری|دو سو دینار}} (6:7; تنخواہ for مزدوری at R),
+{{units:ایک سال کی مزدوری|تین سو دینار}} (12:5, likewise),
+{{units:تقریباً تین سو گرام|ایک رطل}} (12:3),
+{{units:تقریباً بتیس کلو|تقریباً سو رطل}} (19:39),
+{{units:تقریباً نوے میٹر|تقریباً دو سو ہاتھ}} (21:8). L keeps the ancient
+units.
+
+**For reviewers.** 19:10 follows the English, which closes Pilate's quote
+after his first question and leaves the second unquoted; both sentences
+are his words, so the English and Urdu should be fixed together. In 16:27
+L uses عزیز رکھنا for phileō, where B and R keep محبت.
