@@ -209,9 +209,11 @@ address and `{{gender:بھائی بہن|بھائی}}` elsewhere, at every level.
 brother in the faith: `{{gender:بھائی یا بہن|بھائی}}`. Urdu words for people
 are often already inclusive (لوگ, انسان, آدمی in its general sense, کوئی,
 سب), so no span is needed where the English spans "people / men"; note it
-once per passage (setting_alternative). "Sons" meaning children is بچے or
-اولاد where the English Readable says children, with a span where the
-English has one (`{{gender:فرزند|بیٹے}}`).
+once per passage (setting_alternative). "Sons" meaning members or heirs
+(sons of the kingdom, of Gehenna, of the prophets' murderers) is فرزند,
+which serves for a son or a daughter, with a span where the English has one
+(`{{gender:فرزند|بیٹے}}`); اولاد for descendants. بچے reads as young
+children, so it is kept for children in age.
 
 ## 6. Names
 
@@ -239,7 +241,8 @@ English has one (`{{gender:فرزند|بیٹے}}`).
 The names of `data/books.json`, as the Urdu Bible lists them: پیدایش,
 خروج, احبار, گنتی, استثنا … مکاشفہ; Gospels without انجیل in the book list
 (متی, مرقس, لوقا, یوحنا), the letters by their addressees with the oblique
-plural (رومیوں, کرنتھیوں, عبرانیوں), and numbered books as ۱-سموئیل, ۲-کرنتھیوں.
+plural (رومیوں, کرنتھیوں, عبرانیوں), and numbered books as 1 سموئیل, 2 کرنتھیوں
+(ASCII digits in `data/books.json`, which the site shows as Urdu digits).
 A Psalm is زبور (زبور ۲۳), the book زبور.
 
 ## 7. Spelling and typography
@@ -275,9 +278,10 @@ A Psalm is زبور (زبور ۲۳), the book زبور.
   end with a colon. Never type curly “ ” or guillemets in an Urdu record:
   the red letters (`owb/markup.py`) read speech from the straight marks.
 - **Numbers.** In running text, numbers in words, as Urdu Bibles write
-  them (بارہ شاگرد, تیسرے دن, پانچ ہزار آدمی). Digits only where a modern
-  measure from the `units` setting needs them
-  (`{{units:تقریباً ۳ کلومیٹر|پندرہ سٹادیئم}}`), and then Urdu digits.
+  them (بارہ شاگرد, تیسرے دن, پانچ ہزار آدمی), modern measures too where
+  the words read easily (`{{units:تقریباً اٹھارہ کلو|تین پیمانہ}}`). Where a
+  digit is needed, the record keeps ASCII digits, like every record; the
+  site shows them as Urdu digits (`build_site.localize_digits`).
   Chapter and verse references in decisions stay in English form (1:2), and
   verse markers are ASCII. The site shows verse and chapter numbers,
   references and counts in Urdu digits (`"digits"` in
@@ -364,10 +368,15 @@ Settings change wording, never meaning, exactly as in English.
   file where the English spans *Christos* says so once.
 - `gender`: section 5, "Brothers and sisters".
 - `units`: metric by default, the original unit as the alternative:
-  `{{units:تقریباً ۳ کلومیٹر|پندرہ سٹادیئم}}`. Literal keeps the original
+  `{{units:تقریباً تین کلومیٹر|پندرہ سٹادیئم}}`. Literal keeps the original
   unit. Coins have no metric form: a `units` span gives the value in wages
   by default and the coin as the alternative (`{{units:ایک دن کی
   مزدوری|ایک دینار}}`), as the English does. Literal keeps the coin.
+  A verb or adjective outside the span must agree with both wordings:
+  دینار and توڑا are masculine, so where the span is the subject the
+  default is masculine too (`{{units:پورے دن کا معاوضہ|ایک دینار}} ملا`,
+  `{{units:چاندی کا ایک تھیلا|ایک توڑا}}`), or the sentence is turned so
+  nothing agrees with it.
 - `plural_you` is Spanish only, `god_term` Chinese only.
 - A setting span holds no quotation marks (`owb/markup.py` checks), and its
   options have no space at their edges.
