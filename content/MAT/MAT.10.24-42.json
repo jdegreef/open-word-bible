@@ -110,6 +110,11 @@
           "L": "Ang alagad ay hindi nakahihigit sa guro, ni ang alipin sa kaniyang panginoon.",
           "B": "Walang alagad na nakahihigit sa kaniyang guro, at walang lingkod na nakahihigit sa kaniyang panginoon.",
           "R": "Ang mga mag-aaral ay hindi mas mahalaga kaysa sa kanilang guro. Ang mga lingkod ay hindi mas mahalaga kaysa sa kanilang amo."
+        },
+        "bn": {
+          "L": "শিষ্য গুরুর ঊর্ধ্বে নয়, আর দাসও তার মনিবের ঊর্ধ্বে নয়।",
+          "B": "কোনো শিষ্য তার গুরুর চেয়ে বড় নয়, আর কোনো দাস তার মনিবের চেয়ে বড় নয়।",
+          "R": "ছাত্র তার শিক্ষকের চেয়ে বড় নয়। চাকরও তার মনিবের চেয়ে বড় নয়।"
         }
       },
       "decisions": [
@@ -752,6 +757,46 @@
           "reason": "The glossary's forms: lowercase \"panginoon\" for a human master at Literal and Balanced, \"amo\" at Readable. The English Balanced also softens \"slave\" to \"servant\" here.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "n40010024011",
+            "n40010024012"
+          ],
+          "choice": "\"তার মনিব\" with no gender span where the English Literal has {{gender:their|his}}; the same through 10:24-42",
+          "alternatives": [],
+          "reason": "Bengali তার, সে and মানুষ mean he or she alike, so the English pronoun and \"men\" spans have no Bengali counterpart (Style §8).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-2",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40010024006",
+            "n40010024008"
+          ],
+          "choice": "\"গুরু\" (L, B), \"শিক্ষক\" (R) for the teacher; \"দাস\" (L, B), \"চাকর\" (R)",
+          "alternatives": [
+            "\"গুরু\" at Readable"
+          ],
+          "reason": "Readable speaks of students and servants in general, as the English does, so it uses the everyday words; Literal and Balanced keep the glossary's গুরু (Style §15.11) and দাস (Style §7).",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -1015,6 +1060,11 @@
           "L": "Sapat na sa alagad na maging gaya ng kaniyang guro, at sa alipin na maging gaya ng kaniyang panginoon.",
           "B": "Sapat na sa mga alagad na maging gaya ng kanilang guro, at sa mga lingkod na maging gaya ng kanilang panginoon.",
           "R": "Dapat makuntento ang mga mag-aaral na maging gaya ng kanilang guro. Dapat makuntento ang mga lingkod na maging gaya ng kanilang amo."
+        },
+        "bn": {
+          "L": "শিষ্যের পক্ষে তার গুরুর মতো হওয়াই যথেষ্ট, আর দাসের পক্ষে তার মনিবের মতো [হওয়া]।",
+          "B": "শিষ্যেরা যদি তাদের গুরুর মতো হতে পারে, আর দাসেরা তাদের মনিবের মতো, সেটাই তাদের পক্ষে যথেষ্ট।",
+          "R": "ছাত্রেরা তাদের শিক্ষকের মতো হতে পারলেই খুশি থাকুক। চাকরেরাও তাদের মনিবের মতো হতে পারলেই খুশি থাকুক।"
         }
       },
       "decisions": [
@@ -1370,6 +1420,11 @@
           "L": "Kung ang panginoon ng sambahayan ay tinawag nilang Beelzebul, gaano pa kaya ang mga kasambahay niya!",
           "B": "Kung ang puno ng sambahayan ay tinawag nilang Beelzebul, lalo pa nilang lalaitin ang mga kasambahay niya!",
           "R": "Tinawag ng mga tao ang puno ng sambahayan na Beelzebul, ang pinuno ng mga demonyo. Kaya lalo pa nilang lalaitin ang iba pang kasambahay niya."
+        },
+        "bn": {
+          "L": "তারা যদি গৃহকর্তাকে বেলসবূল বলে ডেকে থাকে, তবে তাঁর পরিবারের লোকদের আরও কত বেশি [বলবে]!",
+          "B": "তারা যদি বাড়ির কর্তাকেই বেলসবূল বলে থাকে, তবে তাঁর পরিবারের লোকদের তারা আরও কত বেশি অপমান করবে!",
+          "R": "লোকেরা বাড়ির কর্তাকে বেলসবূল, অর্থাৎ ভূতদের রাজা বলে ডেকেছে। তাহলে তাঁর পরিবারের বাকি সবাইকে তারা আরও সহজেই অপমান করবে।"
         }
       },
       "decisions": [
@@ -1741,6 +1796,28 @@
           "reason": "Inside the proverb the master is a figure, not Jesus named directly.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40010025019",
+            "n40010025020"
+          ],
+          "choice": "\"বেলসবূল\"; honorific \"তাঁর\" for the master of the house",
+          "alternatives": [
+            "\"তার\""
+          ],
+          "reason": "Terms §12.6 for Beelzebul. The master of the house is Jesus himself (meaning decision), so he takes honorific forms (Style §5).",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -1987,6 +2064,11 @@
           "L": "Kaya huwag ninyo silang katakutan; sapagkat walang natatakpan na hindi mahahayag, at [walang] lihim na hindi malalaman.",
           "B": "Kaya huwag kayong matakot sa kanila. Ang lahat ng natatakpan ngayon ay mahahayag, at ang bawat lihim ay malalaman.",
           "R": "Kaya huwag kayong matakot sa mga taong iyon. Ang lahat ng nakatago ngayon ay ipapakita. Ang bawat lihim ay ipapaalam."
+        },
+        "bn": {
+          "L": "অতএব তাদের ভয় কোরো না; কারণ এমন কিছুই ঢাকা নেই যা প্রকাশ পাবে না, আর এমন কিছুই গোপন নেই যা জানা যাবে না।",
+          "B": "তাই তাদের ভয় পেয়ো না। এখন যা ঢাকা আছে, তা খুলে দেওয়া হবে, আর যা কিছু গোপন, সবই আলোয় আসবে।",
+          "R": "তাই ওই লোকদের ভয় পেয়ো না। এখন যা লুকানো আছে, তা সবই দেখানো হবে। সব গোপন কথা জানাজানি হয়ে যাবে।"
         }
       },
       "decisions": [
@@ -2347,6 +2429,11 @@
           "L": "Ang sinasabi ko sa inyo sa dilim, sabihin ninyo sa liwanag; at ang naririnig ninyo sa tainga, ipangaral ninyo sa mga bubungan.",
           "B": "Ang sinasabi ko sa inyo sa dilim ay sabihin ninyo sa liwanag; ang naririnig ninyo nang pabulong ay ipahayag ninyo mula sa mga bubungan.",
           "R": "May mga sinasabi ako sa inyo ngayon nang sarilinan. Sabihin ninyo ang mga iyon nang hayagan sa lahat. Ang naririnig ninyo sa akin nang pabulong ay isigaw ninyo mula sa mga bubungan."
+        },
+        "bn": {
+          "L": "আমি তোমাদের অন্ধকারে যা বলি, তা আলোতে বলো; আর কানে কানে যা শোনো, তা ছাদের উপর থেকে প্রচার করো।",
+          "B": "অন্ধকারে আমি তোমাদের যা বলি, তা তোমরা খোলাখুলি বলবে; ফিসফিস করে যা শোনো, তা ছাদে উঠে ঘোষণা করবে।",
+          "R": "আমি এখন তোমাদের গোপনে অনেক কথা বলছি। সেগুলো তোমরা সবার সামনে খোলাখুলি বলো। আমার কাছ থেকে ফিসফিস করে যা শোনো, তা ছাদের উপর থেকে চেঁচিয়ে বলো।"
         }
       },
       "decisions": [
@@ -2900,6 +2987,11 @@
           "L": "At huwag kayong matakot sa mga pumapatay ng katawan ngunit hindi kayang patayin ang kaluluwa; sa halip, matakot kayo sa {{deity_pronoun:kaniya|Kaniya}} na kayang puksain ang kaluluwa at ang katawan sa Gehenna.",
           "B": "Ang mga pumapatay ng katawan ay walang kapangyarihang patayin ang kaluluwa, kaya huwag kayong matakot sa kanila. Sa halip, matakot kayo sa {{deity_pronoun:kaniya|Kaniya}} na kayang puksain ang kaluluwa at ang katawan sa impiyerno.",
           "R": "Huwag kayong matakot sa mga tao. Kaya nilang patayin ang inyong katawan, ngunit hindi nila kayang patayin ang inyong kaluluwa. Ang Diyos ang dapat ninyong katakutan. Kaya {{deity_pronoun:niyang|Niyang}} puksain ang inyong katawan at ang inyong kaluluwa sa impiyerno."
+        },
+        "bn": {
+          "L": "আর যারা দেহকে মেরে ফেলে কিন্তু প্রাণকে মারতে পারে না, তাদের ভয় কোরো না; বরং যিনি প্রাণ ও দেহ দুটোকেই গেহেন্নায় ধ্বংস করতে পারেন, তাঁকেই ভয় করো।",
+          "B": "যারা দেহকে মারে, তারা প্রাণকে মারতে পারে না; তাই তাদের ভয় পেয়ো না। বরং যিনি প্রাণ আর দেহ দুটোকেই নরকে ধ্বংস করতে পারেন, তাঁকে ভয় করো।",
+          "R": "মানুষকে ভয় পেয়ো না। তারা তোমাদের শরীরকে মেরে ফেলতে পারে, কিন্তু তোমাদের প্রাণকে মারতে পারে না। তোমাদের ভয় করা উচিত ঈশ্বরকে। তিনি নরকে তোমাদের শরীর আর প্রাণ দুটোকেই ধ্বংস করতে পারেন।"
         }
       },
       "decisions": [
@@ -3423,6 +3515,27 @@
           "reason": "Greek geenna, the place of final judgment.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40010028026"
+          ],
+          "choice": "\"গেহেন্না\" (L); \"নরক\" (B, R)",
+          "alternatives": [
+            "\"নরক\" at Literal"
+          ],
+          "reason": "Terms §12.6: Literal keeps the place name, as the English Literal keeps Gehenna, with a decision the first time in a passage; the place of final judgment (meaning decision). The one who can destroy is God (meaning decision), so honorific যিনি, তাঁকে.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -3811,6 +3924,11 @@
           "L": "Hindi ba't ipinagbibili ang dalawang maya sa isang asaryon?",
           "B": "Hindi ba't {{units:isang sentimo|isang asaryon}} lamang ang halaga ng dalawang maya?",
           "R": "Ang dalawang maya ay ipinagbibili sa halagang {{units:isang sentimo|isang asaryon}} lang."
+        },
+        "bn": {
+          "L": "দুটো চড়ুই কি এক আসারিয়নে বিক্রি হয় না?",
+          "B": "দুটো চড়ুই {{units:এক পয়সায়|এক আসারিয়নে}} বিক্রি হয়, তাই না?",
+          "R": "দুটো চড়ুই মাত্র {{units:এক পয়সায়|এক আসারিয়নে}} বিক্রি হয়।"
         }
       },
       "decisions": [
@@ -4199,6 +4317,26 @@
           "reason": "A small Roman copper coin, written in Filipino spelling (not in the glossary). Literal keeps it with no span; the other levels give an everyday equivalent by default, as the English does. \"Maya\" is the common small bird of the Philippines, for the sparrow.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "n40010029004"
+          ],
+          "choice": "{{units:এক পয়সায়|এক আসারিয়নে}} (B, R), with the case ending inside the span; Literal keeps \"আসারিয়ন\" with no span",
+          "alternatives": [
+            "{{units:এক পয়সা|এক আসারিয়ন}} with the ending outside"
+          ],
+          "reason": "Terms §12.4 for the assarion; the default is the small everyday coin, as the English \"a penny\", and the alternative the Roman coin. Bengali writes the case ending onto the noun, so it goes inside the span (Style §4, §8).",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -4396,6 +4534,11 @@
           "L": "At walang isa man sa kanila ang mahuhulog sa lupa nang hiwalay sa inyong Ama.",
           "B": "Gayunman, walang isa man sa kanila ang nahuhulog sa lupa nang hindi nalalaman ng inyong Ama.",
           "R": "Ngunit wala kahit isa sa kanila ang nahuhulog sa lupa at namamatay kung hindi ito pinapayagan ng inyong Ama."
+        },
+        "bn": {
+          "L": "আর তোমাদের পিতা [ছাড়া] তাদের একটিও মাটিতে পড়বে না।",
+          "B": "তবুও তোমাদের পিতার অজান্তে তাদের একটিও মাটিতে পড়ে না।",
+          "R": "কিন্তু তোমাদের পিতা অনুমতি না দিলে তাদের একটিও মাটিতে পড়ে মরে না।"
         }
       },
       "decisions": [
@@ -4828,6 +4971,11 @@
           "L": "Ngunit maging ang mga buhok ng inyong ulo ay bilang na lahat.",
           "B": "Kayo naman, maging ang mga buhok sa inyong ulo ay bilang na lahat.",
           "R": "Alam pa nga ng Diyos kung ilan ang buhok sa inyong ulo."
+        },
+        "bn": {
+          "L": "আর তোমাদের মাথার চুলগুলোও সব গোনা আছে।",
+          "B": "আর তোমাদের বেলায়, মাথার প্রতিটি চুলও গোনা হয়ে আছে।",
+          "R": "তোমাদের মাথায় কয়টা চুল আছে, ঈশ্বর তা-ও জানেন।"
         }
       },
       "decisions": [
@@ -5107,6 +5255,11 @@
           "L": "Kaya huwag kayong matakot; higit kayong mahalaga kaysa sa maraming maya.",
           "B": "Kaya huwag kayong matakot. Higit kayong mahalaga kaysa sa isang buong kawan ng mga maya.",
           "R": "Kaya huwag kayong matakot. Mas mahalaga kayo sa Diyos kaysa sa maraming maya."
+        },
+        "bn": {
+          "L": "অতএব ভয় কোরো না; অনেক চড়ুইয়ের চেয়েও তোমাদের মূল্য বেশি।",
+          "B": "তাই ভয় পেয়ো না। এক ঝাঁক চড়ুইয়ের চেয়েও তোমাদের মূল্য অনেক বেশি।",
+          "R": "তাই ভয় পেয়ো না। অনেক চড়ুইয়ের চেয়ে ঈশ্বরের কাছে তোমাদের দাম অনেক বেশি।"
         }
       },
       "decisions": [
@@ -5376,6 +5529,11 @@
           "L": "Kaya ang bawat kumikilala sa akin sa harap ng mga tao ay kikilalanin ko rin sa harap ng aking Ama na nasa langit;",
           "B": "Kaya ang bawat hayagang kumikilala sa akin sa harap ng mga tao ay kikilalanin ko rin sa harap ng aking Ama na nasa langit.",
           "R": "May mga taong hayagang magsasabi na sila ay mga alagad ko. Sasabihin ko sa aking Ama na nasa langit na sila ay akin."
+        },
+        "bn": {
+          "L": "অতএব যে কেউ মানুষের সামনে আমাকে স্বীকার করবে, আমিও স্বর্গে [থাকা] আমার পিতার সামনে তাকে স্বীকার করব;",
+          "B": "তাই যে কেউ সবার সামনে খোলাখুলি আমাকে স্বীকার করে, আমিও আমার স্বর্গের পিতার সামনে তাকে স্বীকার করব।",
+          "R": "কিছু লোক সবার সামনে বলবে যে তারা আমার শিষ্য। আমিও স্বর্গে থাকা আমার পিতাকে বলব যে তারা আমার লোক।"
         }
       },
       "decisions": [
@@ -6028,6 +6186,11 @@
           "L": "ngunit ang sinumang magkaila sa akin sa harap ng mga tao ay ikakaila ko rin sa harap ng aking Ama na nasa langit.",
           "B": "Ngunit ang sinumang magkaila sa akin sa harap ng mga tao ay ikakaila ko rin sa harap ng aking Ama na nasa langit.",
           "R": "Ngunit may mga taong magsasabi sa harap ng iba na hindi nila ako kilala. Sasabihin ko sa aking Ama na nasa langit na hindi ko sila kilala."
+        },
+        "bn": {
+          "L": "কিন্তু যে কেউ মানুষের সামনে আমাকে অস্বীকার করবে, আমিও স্বর্গে [থাকা] আমার পিতার সামনে তাকে অস্বীকার করব।",
+          "B": "কিন্তু যে কেউ লোকের সামনে আমাকে অস্বীকার করে, আমিও আমার স্বর্গের পিতার সামনে তাকে অস্বীকার করব।",
+          "R": "কিন্তু কিছু লোক অন্যদের সামনে বলবে যে তারা আমাকে চেনে না। আমিও স্বর্গে থাকা আমার পিতাকে বলব যে আমি তাদের চিনি না।"
         }
       },
       "decisions": [
@@ -6578,6 +6741,11 @@
           "L": "Huwag ninyong isiping naparito ako upang magdala ng kapayapaan sa lupa; hindi ako naparito upang magdala ng kapayapaan, kundi ng tabak.",
           "B": "Huwag ninyong akalaing naparito ako upang magdala ng kapayapaan sa lupa. Naparito ako upang magdala ng tabak, hindi ng kapayapaan.",
           "R": "Huwag ninyong isiping pumarito ako para magdala ng kapayapaan sa lahat ng tao sa lupa. Hindi ako pumarito para magdala ng kapayapaan. Pumarito ako para magdala ng espadang naghahati sa mga tao."
+        },
+        "bn": {
+          "L": "মনে কোরো না যে আমি পৃথিবীতে শান্তি দিতে এসেছি; আমি শান্তি দিতে আসিনি, কিন্তু তলোয়ার।",
+          "B": "এমন ভেবো না যে আমি পৃথিবীতে শান্তি আনার জন্য এসেছি। আমি শান্তি নয়, তলোয়ার আনতে এসেছি।",
+          "R": "এমন ভেবো না যে আমি পৃথিবীর সবার জন্য শান্তি নিয়ে এসেছি। আমি শান্তি আনতে আসিনি। আমি এমন এক তলোয়ার আনতে এসেছি, যা মানুষকে আলাদা করে দেয়।"
         }
       },
       "decisions": [
@@ -7067,6 +7235,11 @@
           "L": "Sapagkat naparito ako upang paglabanin ang lalaki at ang kaniyang ama, at ang anak na babae at ang kaniyang ina, at ang manugang na babae at ang kaniyang biyenang babae; \\v 36 at ang mga kaaway ng {{gender:tao|lalaki}} [ay] ang mga kasambahay niya.",
           "B": "Dahil sa aking pagparito ay maglalaban ang anak na lalaki at ang kaniyang ama, ang anak na babae at ang kaniyang ina, at ang manugang na babae at ang kaniyang biyenang babae. \\v 36 Ang magiging kaaway ng tao ay ang sarili niyang mga kasambahay.",
           "R": "Pumarito ako para paglabanin ang mga anak na lalaki at ang kanilang mga ama, at ang mga anak na babae at ang kanilang mga ina. Pumarito ako para paglabanin ang mga manugang na babae at ang kanilang mga biyenang babae. \\v 36 Ang magiging kaaway ng isang tao ay ang mga tao sa sarili niyang pamilya."
+        },
+        "bn": {
+          "L": "কারণ আমি এসেছি মানুষকে তার বাবার বিরুদ্ধে, মেয়েকে তার মায়ের বিরুদ্ধে, আর পুত্রবধূকে তার শাশুড়ির বিরুদ্ধে দাঁড় করাতে; \\v 36 আর মানুষের শত্রু [হবে] তার নিজের ঘরের লোকেরাই।",
+          "B": "আমার আসার ফলে ছেলে বাবার বিরুদ্ধে, মেয়ে মায়ের বিরুদ্ধে, আর বউ শাশুড়ির বিরুদ্ধে দাঁড়াবে। \\v 36 মানুষের শত্রু হবে তার নিজের ঘরের লোকেরাই।",
+          "R": "আমি এসেছি, যাতে ছেলেরা তাদের বাবার বিরুদ্ধে আর মেয়েরা তাদের মায়ের বিরুদ্ধে যায়। আমি এসেছি, যাতে বউমারা তাদের শাশুড়ির বিরুদ্ধে যায়। \\v 36 মানুষের শত্রু হবে তার নিজের পরিবারের লোকেরাই।"
         }
       },
       "decisions": [
@@ -7639,6 +7812,11 @@
           "L": "Ang umiibig sa ama o ina nang higit kaysa sa akin ay hindi karapat-dapat sa akin; at ang umiibig sa anak na lalaki o anak na babae nang higit kaysa sa akin ay hindi karapat-dapat sa akin;",
           "B": "Ang sinumang umiibig sa ama o ina nang higit kaysa sa akin ay hindi karapat-dapat sa akin, at ang sinumang umiibig sa anak na lalaki o babae nang higit kaysa sa akin ay hindi karapat-dapat sa akin.",
           "R": "Ang mga taong mas mahal ang kanilang ama o ina kaysa sa akin ay hindi karapat-dapat na maging mga alagad ko. Ang mga taong mas mahal ang kanilang anak na lalaki o babae kaysa sa akin ay hindi karapat-dapat na maging mga alagad ko."
+        },
+        "bn": {
+          "L": "যে আমার চেয়ে বাবা বা মাকে বেশি ভালোবাসে, সে আমার যোগ্য নয়; আর যে আমার চেয়ে ছেলে বা মেয়েকে বেশি ভালোবাসে, সে আমার যোগ্য নয়;",
+          "B": "যে বাবা বা মায়ের প্রতি ভালোবাসাকে আমার চেয়ে বড় করে দেখে, সে আমার যোগ্য নয়; আর যে ছেলে বা মেয়ের প্রতি ভালোবাসাকে আমার চেয়ে বড় করে দেখে, সে-ও আমার যোগ্য নয়।",
+          "R": "যারা আমার চেয়ে নিজেদের বাবা বা মাকে বেশি ভালোবাসে, তারা আমার শিষ্য হওয়ার যোগ্য নয়। যারা আমার চেয়ে নিজেদের ছেলে বা মেয়েকে বেশি ভালোবাসে, তারাও আমার শিষ্য হওয়ার যোগ্য নয়।"
         }
       },
       "decisions": [
@@ -8203,6 +8381,11 @@
           "L": "at ang sinumang hindi nagpapasan ng kaniyang krus at sumusunod sa akin ay hindi karapat-dapat sa akin.",
           "B": "Ang sinumang ayaw magpasan ng sarili niyang krus at sumunod sa akin ay hindi karapat-dapat sa akin.",
           "R": "Ang mga taong ayaw magpasan ng kanilang krus at sumunod sa akin ay hindi karapat-dapat na maging mga alagad ko."
+        },
+        "bn": {
+          "L": "আর যে তার ক্রুশ তুলে নিয়ে আমার পিছনে না চলে, সে আমার যোগ্য নয়।",
+          "B": "যে নিজের ক্রুশ তুলে নিয়ে আমার পিছনে পিছনে চলতে রাজি নয়, সে আমার যোগ্য নয়।",
+          "R": "যারা নিজেদের ক্রুশ বয়ে নিয়ে আমার পিছনে আসতে চায় না, তারা আমার শিষ্য হওয়ার যোগ্য নয়।"
         }
       },
       "decisions": [
@@ -8347,6 +8530,27 @@
             "\"十字架を負って\""
           ],
           "reason": "Literal keeps the plain verb \"take\". Balanced and Readable picture the condemned man carrying the crossbeam (m1), with the verb Mark's Japanese uses for the same saying (Mark 8:34).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40010038004",
+            "n40010038005",
+            "n40010038006"
+          ],
+          "choice": "\"ক্রুশ তুলে নেওয়া\" (L, B), \"নিজেদের ক্রুশ বয়ে নেওয়া\" (R)",
+          "alternatives": [],
+          "reason": "Terms §12.6 for taking up the cross, its first use in Matthew; a condemned man carried his cross to execution (meaning decision).",
           "uncertain": false,
           "footnote": false
         }
@@ -8623,6 +8827,11 @@
           "L": "Ang nakasumpong ng kaniyang buhay ay mawawalan nito, at ang nawalan ng kaniyang buhay dahil sa akin ay makakasumpong nito.",
           "B": "Ang mga nag-iingat ng sarili nilang buhay ay mawawalan nito, at ang mga nawawalan ng buhay dahil sa akin ay makakasumpong nito.",
           "R": "Ang mga taong nagsisikap na ingatan ang buhay nila para sa sarili ay mawawalan nito. Ngunit ang mga taong nag-aalay ng kanilang buhay para sa akin ay makakasumpong nito."
+        },
+        "bn": {
+          "L": "যে তার প্রাণ খুঁজে পেয়েছে, সে তা হারাবে, আর যে আমার জন্য তার প্রাণ হারিয়েছে, সে তা খুঁজে পাবে।",
+          "B": "যে নিজের প্রাণ রক্ষা করতে চায়, সে তা হারাবে, আর যে আমার জন্য নিজের প্রাণ হারায়, সে তা ফিরে পাবে।",
+          "R": "যারা নিজেদের জীবন নিজেদের জন্য ধরে রাখতে চায়, তারা তা হারাবে। কিন্তু যারা আমার জন্য নিজেদের জীবন দিয়ে দেয়, তারা তা ফিরে পাবে।"
         }
       },
       "decisions": [
@@ -9149,6 +9358,11 @@
           "L": "Ang tumatanggap sa inyo ay tumatanggap sa akin, at ang tumatanggap sa akin ay tumatanggap sa nagsugo sa akin.",
           "B": "Ang pagtanggap sa inyo ay pagtanggap sa akin, at ang pagtanggap sa akin ay pagtanggap sa {{deity_pronoun:kaniya|Kaniya}} na nagsugo sa akin.",
           "R": "Kapag tinatanggap kayo ng mga tao, ako ang tinatanggap nila. At kapag tinatanggap nila ako, ang Diyos na nagsugo sa akin ang tinatanggap nila."
+        },
+        "bn": {
+          "L": "যে তোমাদের গ্রহণ করে, সে আমাকেই গ্রহণ করে, আর যে আমাকে গ্রহণ করে, সে তাঁকেই গ্রহণ করে, যিনি আমাকে পাঠিয়েছেন।",
+          "B": "তোমাদের যে সাদরে গ্রহণ করে, সে আমাকেই গ্রহণ করে; আর আমাকে যে গ্রহণ করে, সে আমার প্রেরণকর্তাকেই গ্রহণ করে।",
+          "R": "লোকে যখন তোমাদের সাদরে গ্রহণ করে, তখন তারা আমাকেই গ্রহণ করে। আর যখন তারা আমাকে গ্রহণ করে, তখন তারা ঈশ্বরকেই গ্রহণ করে, যিনি আমাকে পাঠিয়েছেন।"
         }
       },
       "decisions": [
@@ -9623,6 +9837,11 @@
           "L": "Ang tumatanggap sa isang propeta sa pangalan ng propeta ay tatanggap ng gantimpala ng propeta, at ang tumatanggap sa isang [taong] matuwid sa pangalan ng [taong] matuwid ay tatanggap ng gantimpala ng [taong] matuwid.",
           "B": "Ang sinumang tumatanggap sa isang propeta dahil propeta ito ay bibigyan ng gantimpala ng isang propeta; ang sinumang tumatanggap sa isang taong matuwid dahil matuwid ito ay bibigyan ng gantimpala ng mga matuwid.",
           "R": "Ang sinumang tumatanggap sa isang propeta dahil nagsasalita ito para sa Diyos ay tatanggap ng gantimpalang tinatanggap ng isang propeta. At ang sinumang tumatanggap sa isang taong matuwid dahil namumuhay ito nang matuwid sa harap ng Diyos ay tatanggap ng gantimpalang tinatanggap ng isang taong matuwid."
+        },
+        "bn": {
+          "L": "যে ভাববাদীকে ভাববাদীর নামে গ্রহণ করে, সে ভাববাদীর পুরস্কার পাবে, আর যে ধার্মিক [লোককে] ধার্মিকের নামে গ্রহণ করে, সে ধার্মিকের পুরস্কার পাবে।",
+          "B": "কেউ যদি কোনো ভাববাদীকে ভাববাদী বলেই গ্রহণ করে, তবে সে ভাববাদীর পুরস্কার পাবে; আর কেউ যদি কোনো ধার্মিক লোককে ধার্মিক বলেই গ্রহণ করে, তবে সে ধার্মিকের পুরস্কার পাবে।",
+          "R": "কেউ যদি কোনো ভাববাদীকে এই জন্য সাদরে গ্রহণ করে যে তিনি ঈশ্বরের হয়ে কথা বলেন, তবে একজন ভাববাদী যে পুরস্কার পান, সে-ও সেই পুরস্কার পাবে। আর কেউ যদি কোনো ধার্মিক লোককে এই জন্য গ্রহণ করে যে সে ঈশ্বরের চোখে ঠিক পথে চলে, তবে একজন ধার্মিক লোক যে পুরস্কার পায়, সে-ও সেই পুরস্কার পাবে।"
         }
       },
       "decisions": [
@@ -10302,6 +10521,11 @@
           "L": "At ang sinumang magpainom sa isa sa maliliit na ito ng kahit isang basong malamig [na tubig] lamang sa pangalan ng alagad, amen, sinasabi ko sa inyo, hinding-hindi siya mawawalan ng kaniyang gantimpala.\"",
           "B": "At ang sinumang magbigay sa isa sa maliliit na ito ng kahit isang basong malamig na tubig dahil alagad ito—totoo ang sinasabi ko sa inyo, hinding-hindi mawawalan ng gantimpala ang taong iyon.\"",
           "R": "Maaaring mukhang maliit at hindi mahalaga ang mga alagad kong ito. Ngunit halimbawa, may nagbigay sa isa sa kanila ng kahit isang basong malamig na tubig dahil alagad ko ito. Tandaan ninyo ito: tiyak na gagantimpalaan ang taong iyon.\""
+        },
+        "bn": {
+          "L": "আর যে কেউ শিষ্যের নামে এই ছোটদের একজনকেও কেবল এক পেয়ালা ঠান্ডা [জল] পান করতে দেয়, আমি তোমাদের সত্যি বলছি, সে কোনোমতেই তার পুরস্কার হারাবে না।\"",
+          "B": "আর এই ছোটদের কেউ আমার শিষ্য বলে যে তাকে শুধু এক পেয়ালা ঠান্ডা জলও দেয়, আমি তোমাদের সত্যি বলছি, সে কখনো তার পুরস্কার হারাবে না।\"",
+          "R": "আমার এই শিষ্যদের হয়তো ছোট আর সামান্য মনে হয়। কিন্তু ধরো, কেউ তাদের একজনকে আমার শিষ্য বলে শুধু এক পেয়ালা ঠান্ডা জল দিল। আমি তোমাদের সত্যি বলছি, সে নিশ্চয়ই তার পুরস্কার পাবে।\""
         }
       },
       "decisions": [
@@ -10766,6 +10990,28 @@
           "choice": "\"ਮੈਂ ਤੁਹਾਨੂੰ ਸੱਚ ਆਖਦਾ ਹਾਂ\"",
           "alternatives": [],
           "reason": "Greek amen lego hymin.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40010042009",
+            "n40010042010"
+          ],
+          "choice": "\"জল\" for water",
+          "alternatives": [
+            "\"পানি\""
+          ],
+          "reason": "The default of Style §9 and §15.5, a founder decision.",
           "uncertain": false,
           "footnote": false
         }
