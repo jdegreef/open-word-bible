@@ -224,3 +224,83 @@ singular after a comma.
 | hour | saʼa, awa |
 | the third, sixth, ninth hour | ƙarfe tara na safe, tsakar rana, ƙarfe uku na yamma (R); saʼa ta uku ... (L) |
 | watch of the night | tsaro na dare |
+
+## 10. Added with Matthew
+
+Terms and names the Matthew drafts settled. "?" marks a form drafted as
+uncertain, with a rendering decision where it first appears.
+
+### Names and places
+
+| English | Hausa |
+|---|---|
+| Old Testament names in 1:2-16 | Farisa, Zera, Tamar, Hezron, Ram, Amminadab, Nashon, Salmon, Bowaz, Rahab, Obed, Rut, Yesse, Uriya, Rehobowam, Abiya, Asa, Yehoshafat, Yoram, Uzziya, Yotam, Ahaz, Hezekiya, Manasse, Amon, Yosiya, Yekoniya, Shealtiyel, Zarubabel ? |
+| Babylon | Babila |
+| Immanuel | Immanuwel |
+| Archelaus | Arkelayus |
+| Rachel; Ramah | Rahila; Rama |
+| a Nazarene; a Galilean; a Pharisee | Banazare; Bagalile; Bafarisiye |
+| Zebulun; Naphtali | Zabaluna; Naftali |
+| Gadarenes | Gadarawa ? |
+| Gennesaret; Magadan | Janisarata ?; Magadan ? |
+| a Canaanite woman | Bakanʼaniya |
+| Simon the Cananaean | Siman Bakanʼane (L, B); Siman Zaloti (R) ? |
+| Bar-Jonah | Bar-Yona (L); ɗan Yona (B, R) |
+| Bethphage | Betfaji ? |
+| Zion; daughter of Zion | Sihiyona; ɗiyar Sihiyona |
+| Daniel | Daniyel ? |
+| Cyrene | Kurane ? |
+| Potter's Field; Field of Blood | Filin Maginin Tukwane; Filin Jini |
+| Golgotha, Place of a Skull | Golgota, Wurin Ƙoƙon Kai |
+| the queen of the south | Sarauniyar kudu |
+
+### Terms
+
+| Source | Hausa | Note |
+|---|---|---|
+| magi | masanan taurari | R: masana da suke nazarin taurari ? |
+| worship (bow down) | yi wa ... sujada | |
+| betrothed | an yi wa ... baiko | ? |
+| deportation to Babylon | kwasar mutane zuwa Babila | |
+| generation | tsara, tsararraki | gender of "tsara" to check |
+| altar | bagadi | |
+| alms | sadaka | |
+| pagans (B) | arna | |
+| Hades | Lahira (L, B); wurin matattu (R) | ? |
+| mammon | mamon (L); kuɗi (B, R) | |
+| masters (human) | iyayengiji | plural of ubangiji |
+| adultery; sexual immorality | zina; fasikanci | |
+| you of little faith | masu ƙarancin bangaskiya | |
+| winnowing fork; threshing floor; chaff | matankaɗi; masussuka; ƙaiƙayi | ? |
+| the evil one | Mugun nan | |
+| miracles | ayyukan iko (L); muʼujizai (B, R) | |
+| epileptic | mai farfaɗiya | |
+| parable; mystery | misali, misalai; asiri, asirai | |
+| church | ikilisiya | |
+| the Twelve | Goma Sha Biyun | title, in words |
+| the living God | Allah Rayayye | |
+| ransom | fansa | |
+| covenant; cup | alkawari; ƙoƙo | |
+| deny (Peter) | yi musun sani | |
+| blaspheme; false testimony | yi saɓo; shaidar zur | |
+| hand over; betray | ba da (L); ci amana (B where the English says betray) | |
+| eunuch | babani, babanni | ? |
+| proselyte | mai shiga addininku | |
+| phylacteries; tassels | ʼyan akwatunan nassi; geza | |
+| interest (on money) | riba | ? |
+| flood (Noah); ark | rigyawa ?; jirgi | |
+| the elect | zaɓaɓɓu | |
+| birth pains | naƙuda | |
+| bridegroom; bridesmaids | ango; ʼyanmata, ƙawayen amarya | |
+| Sir (to a ruler) | Ranka ya daɗe | Pilate, and the soldiers' "Hail" |
+| Greetings (28:9) | Salama! | |
+
+### Measures and money (settings)
+
+| English span | Hausa span |
+|---|---|
+| the last penny / quadrans | `{{units:anini na ƙarshe|kodrante na ƙarshe}}` (B) |
+| an assarion | `{{units:kwabo ɗaya|asariyon ɗaya}}` ? |
+| three seahs of flour | `{{units:kimanin kilo 18|mudu uku}}` ? |
+| talents | `{{units:jakunkunan azurfa biyar|talanti biyar}}` |
+| two-drachma tax | `{{units:harajin Haikali|harajin darakma biyu}}` |
