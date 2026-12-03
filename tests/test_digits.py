@@ -1,8 +1,9 @@
 """Digits: a language's own digits in data/languages.json (owb/languages.py
 DIGITS), shown in place of ASCII digits in text in that language
 (build_site.localize_digits; web/site.js OWBDigits does the same for text
-the scripts add, tests/js/digits.test.mjs). Persian is the language with
-digits of its own; the records keep ASCII digits."""
+the scripts add, tests/js/digits.test.mjs). Persian and Bengali have
+digits of their own; the records keep ASCII digits."""
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -60,7 +61,8 @@ class PageTest(unittest.TestCase):
     def test_a_persian_page(self):
         text = build_site.page("fa", "Title", "<p>فصل 3</p>", path="/about/")
         self.assertIn("<p>فصل ۳</p>", text)
-        self.assertIn(f'<meta name="owb-digits" content="fa:{FA} ur:{FA}">', text)
+        self.assertIn(f'fa:{FA}', re.search(r'<meta name="owb-digits" content="([^"]*)">', text)[1].split())
+        self.assertIn(f'ur:{FA}', re.search(r'<meta name="owb-digits" content="([^"]*)">', text)[1].split())
 
     def test_other_pages_keep_ascii(self):
         text = build_site.page("en", "Title", "<p>Chapter 3</p>", path="/about/")
