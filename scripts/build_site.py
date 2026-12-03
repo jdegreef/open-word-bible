@@ -7963,12 +7963,18 @@ def beliefs_page(lang="en"):
     b = catalog(lang)["beliefs"]
     creed = "".join(f"<p>{p}</p>" for p in b["creed"][:-1])
     creed += f'<p>{b["creed"][-1]} <span class="amen">{b["amen"]}</span></p>'
+    # Where the creed's word for the church reads as "Catholic" (English,
+    # Portuguese, Tagalog), an asterisk on it points to a footnote saying it
+    # means the universal church; languages that already say "universal"
+    # leave the footnote empty.
+    footnote = f'<p class="creed-footnote">{b["creed_footnote"]}</p>' if b["creed_footnote"] else ""
     values = "".join(f"<li><strong>{name}:</strong> {text}</li>" for name, text in b["values"])
     body = f"""
 <div class="prose beliefs">
 <p class="kicker">{b["kicker"]}</p>
 <h1>{b["heading"]}</h1>
 <div class="creed">{creed}</div>
+{footnote}
 <p class="creed-note">{b["scripture"]}</p>
 <hr class="ornament">
 <div class="aims">
