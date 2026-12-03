@@ -118,7 +118,7 @@ used at every level unless a level is named.
 | sin offering; guilt offering | পাপের জন্য বলি; দোষের জন্য বলি |
 | atonement; make atonement | প্রায়শ্চিত্ত; প্রায়শ্চিত্ত করা |
 | incense | ধূপ |
-| lampstand | দীপাধার |
+| lampstand | বাতিদান |
 | priest; high priest; Levites | যাজক; মহাযাজক; লেবীয়েরা |
 | temple (Jerusalem) | মন্দির; its courts মন্দির-প্রাঙ্গণ (B, R) |
 | Festival of Unleavened Bread; Weeks; Booths | খামিরবিহীন রুটির পর্ব; সপ্তাহের পর্ব; কুটিরবাস-পর্ব |
@@ -258,7 +258,7 @@ Jesus says তুমি / তোমরা; prayer to the Father তুমি; ho
 | royal official (John 4:46) | রাজকর্মচারী |
 | steward; manager | গৃহ-পরিচালক (L, B), দেওয়ান (Luke 16, every level) |
 | master; slave; servant girl | মনিব; দাস; দাসী |
-| shepherds | মেষপালকেরা (L, B); রাখালেরা (R) |
+| shepherd | মেষপালক (L, B), রাখাল (R) |
 | fishermen; fishers of people | জেলেরা; মানুষ ধরার জেলে |
 | bridegroom; bride; wedding guests | বর; কনে; বরযাত্রীরা (L বাসরঘরের লোকেরা) |
 | virgins (Matthew 25) | কুমারী (L); মেয়ে (B, R), as the English decides |
@@ -346,7 +346,7 @@ table is fixed.
 | cubit (Matthew 6:27, John 21:8) | হাত | `{{units:প্রায় 90 মিটার\|দুশো হাত}}` (John 21:8) |
 | stadia (Luke 24:13, John 6:19, 11:18) | স্টাডিয়া | `{{units:প্রায় 11 কিলোমিটার\|ষাট স্টাডিয়া}}`, `{{units:প্রায় 3 কিলোমিটার\|পনেরো স্টাডিয়া}}` |
 | mile (Matthew 5:41) | মাইল | `{{units:দেড় কিলোমিটার\|এক মাইল}}`, as the English decides |
-| measures of flour (*saton*, Matthew 13:33) | সাতা | `{{units:প্রায় বাইশ কিলো ময়দা\|তিন সাতা ময়দা}}` |
+| measures of flour (*saton*, Matthew 13:33) | সাতা | `{{units:প্রায় 18 কিলো ময়দা\|তিন সাতা ময়দা}}` (a weight of flour, as the English "about 40 pounds"; docs/adding-a-language.md section 10) |
 | baths of oil; kors of wheat (Luke 16:6-7) | বাত; কোর | litres and tonnes, as the English |
 | water jars of two or three measures (John 2:6) | মেত্রেতেস | `{{units:প্রায় 80 থেকে 120 লিটার\|দুই-তিন মেত্রেতেস}}` |
 | a pound of nard (John 12:3); a hundred pounds (19:39) | লিট্রা | `{{units:প্রায় আধা লিটার\|এক লিট্রা}}`; `{{units:প্রায় 33 কিলো\|একশো লিট্রা}}` |
@@ -373,7 +373,7 @@ give them; check each against the English record before drafting.
 | born again / from above (John 3) | নতুন করে জন্ম (with the meaning decision's note on "from above") |
 | Advocate, Helper (*paraklētos*) | সহায় |
 | signs (John); miracles (*dynameis*) | চিহ্ন; পরাক্রমের কাজ (L), আশ্চর্য কাজ (B, R) |
-| the hour (John) | সময়; "my hour" আমার সময় |
+| "my hour" (John) | আমার সময় |
 | abide, remain | থাকা (L স্থির থাকা where the English Literal has "abide") |
 | parable | দৃষ্টান্ত (L, B); গল্প (R, where the English Readable says story) |
 | Scripture, the Scriptures | শাস্ত্র; R পবিত্র শাস্ত্র |
@@ -620,4 +620,33 @@ in Bengali digits.
 Each book adds a section here, in the order drafted, with the names and
 terms it coined or settled, the forms of address it used where the style
 guide left a choice, and the Old Testament quotations whose first Bengali
-wording other books must match. Nothing drafted yet.
+wording other books must match.
+
+### Matthew and Mark
+
+- **Names**: নাসরতীয় (Nazarene, Matthew 2:23); বার-যোনা (L) / যোনার ছেলে
+  (B, R) (Matthew 16:17); অবিয়াথর (Mark 2:26); প্রেতোরিয়াম (Praetorium);
+  কুরীণী (Cyrene); মগ্দলা (Magdala, Mary মগ্দলীনী); উদ্যোগী শিমোন (L, B) /
+  দেশপ্রেমী দলের শিমোন (R) for Simon the Zealot or Cananaean.
+- **Terms**: পাথর for the rock of Matthew 16:18, keeping the pun on পিতর;
+  গাধি (she-donkey); ভাগচাষি (tenant farmers, B); নপুংসক (eunuch);
+  মুক্তিপণ (ransom); দাস for *doulos* at every level, also where the English
+  B and R say "servant"; ভণ্ড (hypocrite); মামোন (L) / ধনসম্পদ (B) /
+  টাকাপয়সা (R); গেহেন্না (L) / নরক (B, R); রাকা (L, B) / অপদার্থ (R);
+  মহাসভা (the Council); নক্ষত্র for the star at L and B (তারা would read
+  as "they"), তারা at R; divorce স্ত্রীকে ত্যাগ করা and the certificate
+  ত্যাগপত্র, never তালাক.
+- **The lake**: the Sea of Galilee is গালীল সাগর by name; "the sea" is সাগর
+  at L and হ্রদ at B and R, where the English says "lake".
+- **Address**: "woman" হে নারী (L) / মা (B, R); "daughter" কন্যা (L) / মা
+  (B, R); "child" বৎস or বাছা. Slaves call a master প্রভু (L) / মনিব (B, R)
+  and say আপনি. Parable figures who stand for God (king, landowner, vineyard
+  owner, master, bridegroom) take honorific forms. The high priest and Pilate
+  say তুমি to Jesus; the leaders say আপনি to him in public; তুই only in the
+  mockery (Matthew 26:68, 27:40; Mark 14:65, 15:29-30).
+- **Hours**: তৃতীয়, ষষ্ঠ, নবম ঘণ্টা at L; সকাল নয়টা, দুপুর বারোটা, বিকেল
+  তিনটা at B and R.
+- **Quotations**: Hosea 6:6 "আমি দয়া চাই, বলি নয়" (Matthew 9:13, 12:7);
+  Psalm 118:26 "ধন্য তিনি, যিনি প্রভুর নামে আসছেন" (L, B), "প্রভুর নামে
+  যিনি আসছেন, ঈশ্বর তাঁকে আশীর্বাদ করুন" (R); Psalm 110:1 with প্রভু for
+  both Lords and no span; the woes "ধিক্ তোমাদের" (L, B).
