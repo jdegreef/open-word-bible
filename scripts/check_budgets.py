@@ -82,10 +82,12 @@ BUDGETS = {
     # 400 MB (build_site WORD_PAGE_MIN and verse_page_ids); 4,944 MB on
     # 2026-11-22 with forty Punjabi books and Tagalog Numbers to Nehemiah;
     # about 1,000 MB less once the header's dropdowns came from one
-    # nav-<lang>.js instead of every page (build_site nav_script)].
+    # nav-<lang>.js instead of every page (build_site nav_script); +180 MB
+    # on 2026-12-03 for Urdu as the nineteenth, its folder about as big as
+    # Persian's before its first books].
     # Grows with each book translated and each language added. Languages
     # added at the same time each add their own increment.
-    "site_total": 5150 * MB,
+    "site_total": 5330 * MB,
     # Everything a first visit to John 3 in English downloads before a verse
     # is tapped: the page, each script and style sheet it names, the reader
     # data and the fonts it preloads (first_visit_gz). Not the fonts that

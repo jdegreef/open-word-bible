@@ -46,6 +46,16 @@ end; and "Persian" left out of the language names a meaning decision may
 not use, since it also names the Persians of Ezra, Esther and Daniel
 (`HISTORICAL_NAMES`, shared with Arabic, with "Farsi" refused instead).
 
+Urdu (`ur`), added in December 2026 before any of its text was drafted
+("Register Urdu (ur) as a reading language"), is the third. Beyond
+Persian's steps it needed: Noto Nastaliq Urdu for its text, with its own
+`:root:lang(ur)` line heights (section 11); the Urdu full stop ۔ as a
+sentence end in the verse-of-the-day and level checks; validation that
+refuses the Arabic ي ى ك ه ة and Arabic-Indic digits in `ur` renderings,
+where Urdu writes ی ے ک ہ ھ ۃ and its own digits; and search folding for
+ہ ھ ے ۃ, so a word typed on an Arabic or Persian keyboard still finds it.
+Its brief is `docs/urdu-style.md`, its glossary `docs/urdu-terms.md`.
+
 ## 0. Before the code: the brief
 
 - `docs/<language>-style.md`: the drafting brief (levels and their names,
@@ -339,8 +349,8 @@ language's registration pull request does on top of sections 1–8:
 - **Search** folds Arabic script already (`search.ARABIC` in
   `backend/translation/search.py`, with the same steps in
   `build_site.fold` and `web/search.js`): the short vowels (harakat) and
-  tatweel go, أ إ آ ٱ are ا, ى and the Persian ی are ي, the Persian ک is
-  ك, and Arabic-Indic and Persian digits are ASCII, so "٣:١٦"
+  tatweel go, أ إ آ ٱ are ا, ى, the Persian ی and the Urdu ے are ي, the
+  Persian ک is ك, the Urdu ہ and ھ are ه and ۃ is ة, and Arabic-Indic and Persian digits are ASCII, so "٣:١٦"
   finds 3:16. Fields in Arabic script are indexed folded the same way
   (`search.indexed`), whatever the language's configuration, since
   Postgres's `unaccent` leaves them as they are. Postgres has an `arabic`

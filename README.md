@@ -3,7 +3,7 @@
 Open Word Bible translates the Bible from Hebrew and Greek into modern
 languages: English first, then Spanish, French, Swahili, Vietnamese, Korean,
 Portuguese, Amharic, Hindi, Russian, Ukrainian, Japanese, Indonesian,
-Chinese (Simplified), Arabic, Tagalog, Persian and Punjabi.
+Chinese (Simplified), Arabic, Tagalog, Persian, Punjabi and Urdu.
 
 Every translated sentence carries a **reasoning record**: the original words,
 a literal gloss, the translation at three levels, and each translation
@@ -60,6 +60,9 @@ Arabic one, growing book by book, and `docs/punjabi-terms.md` the Punjabi one.
 `docs/hindi-review-guide.md` and
 `docs/persian-style.md` and `docs/persian-terms.md` are the brief and
 glossary for Persian, also read right to left.
+`docs/urdu-style.md` and `docs/urdu-terms.md` are the brief and glossary
+for Urdu, read right to left in Nastaliq; the glossary grows book by book
+from the Gospels.
 `docs/russian-review-guide.md` tell native reviewers where to start.
 
 Adding a book needs no shared file edited: `data/books.json` already lists

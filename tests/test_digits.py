@@ -25,6 +25,11 @@ class LanguagesTest(unittest.TestCase):
         self.assertIsNone(languages.digits("ar"))
         self.assertIsNone(languages.digits(""))
 
+    def test_urdu_has_the_same_digits(self):
+        # Urdu shares Persian's code points; its fonts draw 4, 6 and 7 in
+        # Urdu's own shapes.
+        self.assertEqual(languages.digits("ur"), FA)
+
 
 class LocalizeTest(unittest.TestCase):
     def localize(self, text, base="fa"):
@@ -55,7 +60,7 @@ class PageTest(unittest.TestCase):
     def test_a_persian_page(self):
         text = build_site.page("fa", "Title", "<p>فصل 3</p>", path="/about/")
         self.assertIn("<p>فصل ۳</p>", text)
-        self.assertIn(f'<meta name="owb-digits" content="fa:{FA}">', text)
+        self.assertIn(f'<meta name="owb-digits" content="fa:{FA} ur:{FA}">', text)
 
     def test_other_pages_keep_ascii(self):
         text = build_site.page("en", "Title", "<p>Chapter 3</p>", path="/about/")
