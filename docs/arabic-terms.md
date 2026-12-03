@@ -376,3 +376,59 @@ Names and terms a drafter added, in the book where they first appear.
 | John | Teacher (Mary's word); my Lord (Mary) | *رابّوني*; *سيّدي* | John 20:15-16. Thomas: *ربّي وإلهي* (20:28). |
 | John | Annas; Caiaphas; Malchus; Clopas; Didymus | *حنّان*; *قيافا*; *ملخُس*; *كلوبا*; *ديديموس* | |
 | John | Gabbatha; Golgotha; Kidron | *جبّاثا*; *جلجثة*; *قدرون* | *جلجثة* as in Mark. |
+| Matthew | genealogy (1:1-17) | *أبيّا*, *يورام*, *يوثام*, *يكنيا*, *شألتيئيل*, *أبيهود*, *عازور*, *أخيم*, *أليهود*, *متّان* | *آساف* / *عاموس* at Literal, as the Greek spells them; *آسا* / *آمون* at Balanced and Readable. |
+| Matthew | Immanuel; Archelaus; Nazarene; Alphaeus; Simon the Zealot | *عمّانوئيل*; *أرخيلاوس*; *ناصريّ*; *حلفى*; *سمعان الغيور* | *سمعان الغيور* at Readable; also Acts 1:13. |
+| Matthew | Gadarenes; Chorazin; Bethsaida; Magadan; Canaanite woman | *الجدريّين*; *كورزين*; *بيت صيدا*; *مجدان*; *كنعانيّة* | Matthew 8:28; 11:21; 15:22, 39. |
+| Matthew | magi | *مجوس* (L, B); *حكماء يدرسون النجوم* (R) | Matthew 2:1. |
+| Matthew | Raca; mammon; assarion | *راقا*; *مامون* (L); *أسّاريون* | Matthew 5:22; 6:24; 10:29. Luke's Literal writes *مامونا*: align. |
+| Matthew | Sanhedrin, the council | *المجلس* | Also Luke and Acts. |
+| Matthew | hypocrites | *مراؤون* (L, B); *المتظاهرون بالتقوى* (R) | Mark's Balanced has *المنافقون*: align. |
+| Matthew | Hades | *الهاوية* (L); *عالم الأموات* (B); *مكان الأموات* (R) | Matthew 11:23; Luke 16:23; Acts 2:27, 31. |
+| Matthew | mighty works | *أعمال قوّة* (L); *أعمال جبّارة* (B); *معجزات* (R) | Matthew 11:20-23. |
+| Matthew | weeds (*zizania*); yoke; sackcloth | *الزوان* (L, B), *أعشاب ضارّة* (R); *نير*; *مسح*, *الخيش* | Matthew 13:25; 11:29, 21. |
+| Matthew | tetrarch | *حاكم الربع* | Matthew 14:1. Luke and Acts have *رئيس الرُّبع* (L), *أمير* (B), *حاكم* (R): align. |
+| Matthew | watch (of the night); tradition of the elders; end of the age | *الهزيع*; *تقليد الشيوخ*; *نهاية الدهر* (L), *نهاية الزمان* (B), *نهاية العالم* (R) | Matthew 14:25; 15:2; 13:39. Chapters 16-28 also write *منتهى الدهر*. |
+| Matthew | Truly I tell you | *آمين، أقول لكم* (L); *الحقّ أقول لكم* (B); *أقول لكم الحقّ* (R) | Also Luke. |
+| Matthew | Bar-Jonah; Jeremiah; Berechiah | *بار يونا* (L), *بن يونا* (B, R); *إرميا*; *برخيا* | Matthew 16:17; 16:14; 23:35. |
+| Matthew | stater; didrachma (temple tax); talents; thirty pieces of silver | *إستار*; *الدرهمين*, *ضريبة الهيكل*; *وزنات* with a units span; *ثلاثين قطعة من الفضّة* | Matthew 17:24-27; 25:15; 26:15. |
+| Matthew | phylacteries; proselyte; instructor (*kathēgētēs*); lawyer | *عصائب*; *دخيل* (L), *مهتدٍ* (B); *مرشد*; *عالم بالشريعة* | Matthew 23:5, 15, 10; 22:35. Acts: *دخلاء* (L), *مهتدون إلى اليهودية* (B). |
+| Matthew | regeneration (*palingenesia*); coming (*parousia*); abomination of desolation | *التجديد*; *مجيء*; *رجسة الخراب* (L), *الرجس المخرّب* (B, R) | Matthew 19:28; 24:3, 15. |
+| Matthew | tenants; bridesmaids; prostitutes | *الكرّامون* (L), *المستأجرون* (B), *المزارعون* (R); *وصيفات*; *الزواني* (L), *البغايا* (B, R) | Matthew 21:33; 25:1; 21:31. |
+| Matthew | governor; praetorium; cohort; centurion; legion | *الوالي* (L), *الحاكم* (B, R); *دار الولاية* (L), *مقرّ الحاكم* (B), *قصر الحاكم* (R); *الكتيبة*; *قائد المئة* (L, B), *الضابط الرومانيّ* (R); *فيلق* (L, B), *جيش* (R) | Matthew 27; 26:53. Centurion the same in Luke. |
+| Matthew | high priest; elders of the people | *رئيس الكهنة*; *قادة الشعب* (R) | *رئيس الكهنة* at every level, beside *كبار الكهنة* (R) for the chief priests. Mark's Readable has *شيوخ الشعب* for the elders: align. |
+| Matthew | Jesus Barabbas; Mary Magdalene; Eli, Eli, lema sabachthani | *يسوع باراباس*; *مريم المجدليّة*; *إيلي، إيلي، لما شبقتني* | Matthew 27:16-17, 46, 56. Matthew's spelling of the cry, beside Mark's *إلوي*. |
+| Matthew | the temple (Readable) | *الهيكل*, *منطقة الهيكل*; *ساحات الهيكل* (B) | As Arabic Mark, not the *بيت الله* of section 3: a reviewer should settle which. |
+| Luke | Theophilus; Quirinius; Augustus; Tiberius; Pontius Pilate; Lysanias | *ثاوفيلس*; *كيرينيوس*; *القيصر أوغسطس*; *القيصر طيباريوس*; *بيلاطس البنطيّ*; *ليسانيوس* | Luke 1:3; 2:1-2; 3:1. |
+| Luke | Ituraea; Trachonitis; Abilene; Zarephath; Siloam; Emmaus | *إيطورية*; *تراخونيتس*; *أبيلينة*; *صرفة*; *سلوام*; *عمواس* | Luke 3:1; 4:26; 13:4; 24:13. |
+| Luke | Anna daughter of Phanuel; Asher; Joanna; Chuza; Susanna; Martha; Zacchaeus; Cleopas | *حنّة بنت فنوئيل*; *أشير*; *يونّا*; *خوزي*; *سوسنّة*; *مرثا*; *زكّا*; *كليوباس* | Simeon (2:25) is *سمعان*. |
+| Luke | genealogy (3:23-38), names not in the Old Testament | *هالي*, *متثات*, *ملكي*, *ينّاي*, *حسلي*, *نجّاي*, *مآث*, *شمعين*, *يوسخ*, *يودا*, *يوحانان*, *ريسا*, *نيري*, *أدّي*, *قوصم*, *ألمدام*, *عير*, *يوريم*, *يونام*, *مليا*, *منّا*, *متّاثا*, *أدمين*, *أرني* | From the Greek. Old Testament names keep their usual Arabic forms. |
+| Luke | tetrarch | *رئيس رُبع* (L); *أمير* (B); *حاكم* (R) | Luke 3:1; Acts 13:1. |
+| Luke | experts in the law; Master (*epistata*) | *علماء الشريعة*; *يا معلّم* | Luke 5:5; 7:30; 17:13. |
+| Luke | the abyss | *اللجّة* (L); *الهوّة السحيقة* (B, R) | Luke 8:31. *الهاوية* is kept for Hades. |
+| Luke | manger; guest room; bread of the Presence; wineskins; inn | *مذود*, *معلف* (R); *غرفة الضيوف*; *خبز التقدمة*; *زِقاق* (L), *قِرَب*; *خان* (L), *نُزل* | Luke 2:7; 6:4; 5:37; 10:34. |
+| Luke | blessed (beatitudes) | *طوبى* (L, B); *ما أسعد* (R) | Luke 6:20-22. |
+| Luke | Abraham's side; Paradise; the age to come | *حضن إبراهيم* (L), *إلى جانب إبراهيم*; *الفردوس*; *الدهر الآتي* (L), *الزمان الآتي* | Luke 16:22; 23:43; 18:30. |
+| Luke | tax to Caesar (Literal) | *جزية* (L); *الضريبة* (B, R) | Luke 20:22; 23:2. The Mark row above avoids *الجزية*: align. |
+| Luke | was raised; rose | *أُقيم*; *قام* | Luke 24:6, 34. |
+| Luke | crucify (Readable); the Skull | *سمّر على صليب* (R), *صلب* (L, B); *الجمجمة* | Luke 23:33. |
+| Luke | kingship granted | *مُلك* | Luke 19:12; 22:29. Beside *ملكوت*. |
+| Luke | measures and coins | *أسّارين*; *فلس* (lepton); *أكيال* (sata); *بثّ*; *كُرّ*; *دراهم*; *مَنًا*, plural *أَمناء*; *غلوة* (stadion) | Balanced and Readable put them in a units span. |
+| Acts | the Twelve and the Seven | *برسابا*, *يوستس*, *متّياس*; *بروخورس*, *نيكانور*, *تيمون*, *برميناس*, *نيقولاوس* | Acts 1:23; 6:5. |
+| Acts | people, chapters 5-14 | *ثوداس*, *يهوذا الجليليّ*, *كنداكة*, *إينياس*, *طابيثا* / *دوركاس*, *أغابوس*, *كلوديوس*, *رودا*, *بلاستس*, *نيجر*, *لوكيوس*, *مناين*, *عليما*, *سرجيوس بولس* | |
+| Acts | Bar-Jesus | *باريشوع* | Acts 13:6. Not *باريسوع*, so the Lord's name does not sit on a false prophet. |
+| Acts | Joshua; Hamor; Moloch; Rephan; Zeus; Hermes | *يشوع*; *حمور*; *مولوك*; *رمفان*; *زفس*; *هرمس* | Acts 7:16, 43, 45; 14:12. |
+| Acts | people, chapters 15-28 | *ياسون*, *ديونيسيوس*, *دامرس*, *تيطيوس يوستس*, *كريسبس*, *غاليون*, *سوستانيس*, *تيرانّس*, *سكاوا*, *أراستس*, *سوباترس بن برّس*, *سكوندس*, *مناسون*, *ترتلّس*, *دروسلّا*, *بوركيوس* (Festus), *برنيكي*, *يوليوس*, *بوبليوس*, *كلوديوس ليسياس* | |
+| Acts | peoples and regions | *فرثيون*, *ماديون*, *عيلاميون*, *ما بين النهرين*, *كبدوكية*, *بنطس*, *فريجية*, *بمفيلية*, *بيسيدية*, *ليكاونية*, *ليكية*, *ميسية*, *بيثينية*, *فينيقية*, *الحبشة* | Acts 2:9-10. *الحبشة* (8:27) is uncertain: the kingdom meant is Meroe. |
+| Acts | places, chapters 1-14 | *حقل دما*, *حاران*, *شكيم*, *مديان*, *أشدود* (Azotus), *لدّة*, *شارون*, *يافا*, *سلوقية*, *سلاميس*, *بافوس*, *برجة*, *أتّالية* | |
+| Acts | places, chapters 15-28 | *ساموثراكي*, *نيابوليس*, *أمفيبوليس*, *أبولونية*, *أسّوس*, *ميتيليني*, *خيوس*, *ساموس*, *كوس*, *رودس*, *باترا*, *بتولمايس*, *أنتيباتريس*, *أدراميتيوم*, *ميرا*, *كنيدس*, *سلموني*, *لاسية*, *فينكس*, *كودا*, *السرتس*, *أدريا*, *سرقوسة*, *ريغيون*, *بوطيولي* | |
+| Acts | Fair Havens; Forum of Appius; Three Taverns; Areopagus; the northeaster; the Twin Brothers | *الموانئ الحسنة*; *ساحة أبيوس*; *الحوانيت الثلاثة*; *الأريوباغوس*; *أوراكيلون*; *الأخوان التوأمان* | Acts 27:8, 14; 28:11, 15; 17:19. |
+| Acts | captain of the temple; Solomon's Portico; the Beautiful Gate; tent of witness | *قائد الهيكل* (L), *قائد حرس الهيكل*; *رواق سليمان*; *الباب الجميل*; *خيمة الشهادة* | Acts 4:1; 3:2, 11; 7:44. |
+| Acts | Hellenists; Hebrews; Freedmen | *الهلّينيّين*, *العبرانيّين* (L); *المتكلّمون باليونانية*, *بالعبرية* (B, R); *المحرَّرين* | Acts 6:1, 9. |
+| Acts | the Way; Christians; sect | *الطريق*; *مسيحيّين*; *مذهب* | Acts 9:2; 11:26; 24:5. |
+| Acts | trance | *غيبة* (10:10; 11:5); *انخطاف* (22:17) | The two halves differ: align. |
+| Acts | common, unclean | *دنس* (L); *غير مقدّس* (B, R) | Acts 10:14. |
+| Acts | Author of life | *مُبدئ الحياة* (L, B); *واهب الحياة* (R) | Acts 3:15. |
+| Acts | centurion; Italian Cohort; tribune; proconsul | *قائد مئة*; *الكتيبة الإيطالية*; *قائد الألف*; *الوالي* | Acts 10:1; 21:31; 13:7. |
+| Acts | city officials | *حكّام المدينة* (politarchs); *حاملو العصيّ* (lictors, L); *كاتب المدينة*; *رؤساء آسيا* (Asiarchs); *المحفل* (the assembly at Ephesus) | Acts 16-19. |
+| Acts | Sicarii; judgment seat; citizenship; the emperor's title; most excellent | *حملة الخناجر*; *كرسي القضاء*; *المواطنة*; *صاحب الجلالة* (L); *الجليل* (L), *صاحب المقام* (B), *المحترم* (R) | Acts 21:38; 18:12; 22:28; 25:21; 23:26. |
+| Acts | spirit of divination; overseers; bound themselves by an oath | *روح عرافة*; *أساقفة* (L, B), *مسؤولين عنهم كرعاة* (R); *ألزموا أنفسهم بلعنة* | Acts 16:16; 20:28; 23:12. The oath avoids the old verb *حرم* because of *حرام*. |
