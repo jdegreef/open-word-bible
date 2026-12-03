@@ -192,3 +192,41 @@ by the first drafter of each.
 Each book adds its section here, in the order books are drafted: new
 names, Urdu wording chosen for the book's own terms, address in its scenes,
 its units, and what reviewers should look at.
+
+### Mark
+
+**Names.** In the Urdu Bible's forms: بوانرگس (3:17), دلمنوتہ (8:10),
+قیصریہ فلپی (8:27), برتمائی and تمائی (10:46), بیت فگے and بیت عنیاہ
+(11:1), گتسمنی (14:32), یوسیس and سلومی (15:40), ارمتیہ (15:43), کرینی
+and the sons سکندر and روفس (15:21), گلگتا (15:22). Mary Magdalene is مریم
+مگدلینی at L and B, مگدل کی مریم at R. Mark's Aramaic is kept and glossed
+as Mark glosses it: طلیتا قومی (5:41), قربان (7:11), افتح (7:34), ربونی
+(10:51), ہوشعنا (11:9-10), ابا (14:36), الوہی الوہی لما شبقتنی (15:34).
+The legion of 5:9 is لشکر.
+
+**Terms.** As in Matthew for the scribes, chief priests, high priest,
+council, temple and Amen formula. Demons: بدروح (plural بدروحیں);
+unclean spirits: ناپاک روحیں. The synagogue: عبادت خانہ. The centurion:
+صوبہ دار (L, B), رومی فوج کا افسر (R). Parables: تمثیلیں (L, B),
+کہانیاں (R). The gospel: خوشخبری at every level. The Passover: فسح; the
+feast of Unleavened Bread: عید فطیر (L, B), بے خمیری روٹی کی عید (R). The
+widow's coins (12:42): دو دمڑیاں, یعنی ایک دھیلا. Nard (14:3): جٹاماسی.
+"مسیح" is written plain, with no christos span, as in Matthew.
+
+**Address.** As in Matthew. The servant girl and the bystanders speak to
+Peter with تو at L and تم at B and R (14:67-70). Prayer to God uses تو
+at every level (14:36).
+
+**Time.** L keeps Mark's Jewish hours (15:25, 15:33-34: تیسرا گھنٹا,
+چھٹا گھنٹا, نواں گھنٹا); B and R give the clock time (صبح کے نو بجے,
+دوپہر, سہ پہر تین بجے).
+
+**The endings.** The short ending (16:8, after "for they were afraid")
+and the longer ending (16:9-20) are printed in square brackets at every
+level, as in the English, with the meaning notes saying they are later
+additions.
+
+**For reviewers.** Whether L's Jewish hours read clearly without the
+clock time; whether کہانیاں at R loses too much of "parable"; the
+glossed Aramaic forms, which follow the Urdu Bible; and the brackets
+around the endings in right-to-left text.
