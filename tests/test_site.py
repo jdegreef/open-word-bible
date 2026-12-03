@@ -900,10 +900,10 @@ class SiteTest(unittest.TestCase):
                 # with the danda ।, Amharic with ።, Japanese and Chinese with 。？！, Arabic and
                 # Persian may with the Arabic question mark ؟, Urdu with its full
                 # stop ۔;
-                # a closing quotation mark may follow: ” ’, Amharic », French »
+                # a closing quotation mark may follow: ” ’, German “ ‘, Amharic », French »
                 # after a no-break space, or Japanese 」 』; and two where a
                 # quotation inside a quotation ends both, as Chinese writes ’”).
-                self.assertRegex(v["t"], r"[.?!።।。？！؟۔](?:[”’»」』]{1,2}|\u00a0»)?$", vid)
+                self.assertRegex(v["t"], r"[.?!።।。？！؟۔](?:[”’»」』“‘]{1,2}|\u00a0»)?$", vid)
         home = (self.out / "index.html").read_text(encoding="utf-8")
         data = re.search(r'<script type="application/json" class="votd-data">(.*?)</script>', home, re.S)[1]
         self.assertEqual(json.loads(data), build_site.verses_of_the_day("en"))
@@ -1636,6 +1636,21 @@ class SiteTest(unittest.TestCase):
         # Speech that runs on into the next verse is closed, inner first.
         self.assertEqual(build_site.inner_quotes("He said, \u201cTell him, \u2018Go"),
                          "He said, \u2018Tell him, \u201cGo\u201d\u2019")
+
+    def test_german_and_dutch_quotes(self):
+        # German is stored with straight quotes and shown with low-high
+        # ones, one character for one so ranges into the text hold; an
+        # apostrophe stays one.
+        text = 'Er sagte: "Sie werden sagen: \'Nein.\'" Jesus\' Wort, geht\'s.'
+        shown = build_site.curl(text, "de")
+        self.assertEqual(shown, "Er sagte: \u201eSie werden sagen: \u201aNein.\u2018\u201c Jesus\u2019 Wort, geht\u2019s.")
+        self.assertEqual(len(shown), len(text))
+        # Inside a card's \u201e...\u201c the verse's own speech is single.
+        self.assertEqual(build_site.quoted_inner("&bdquo;{}&ldquo;")("Er sagte: \u201eGeh.\u201c"),
+                         "Er sagte: \u201aGeh.\u2018")
+        # Dutch keeps \u2019s and \u2019t as apostrophes, even typed straight.
+        self.assertEqual(build_site.curl("Hij kwam 's avonds: \"'t Is goed.\"", "nl"),
+                         "Hij kwam \u2019s avonds: \u201c\u2019t Is goed.\u201d")
 
     def built(self, path):
         """The built file a site path names ("/es/offline/", "/style.css?v=...")."""

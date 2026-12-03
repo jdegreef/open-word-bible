@@ -632,7 +632,7 @@ def og_card_article(article):
 OG_LOCALES = {"en": "en_US", "es": "es_MX", "fr": "fr_FR", "sw": "sw_TZ", "vi": "vi_VN", "ko": "ko_KR",
               "pt": "pt_BR", "am": "am_ET", "hi": "hi_IN", "ru": "ru_RU", "uk": "uk_UA", "ja": "ja_JP",
               "id": "id_ID", "zh": "zh_CN", "ar": "ar_AR", "tl": "tl_PH", "fa": "fa_IR", "pa": "pa_IN",
-              "ur": "ur_PK", "bn": "bn_IN"}
+              "ur": "ur_PK", "bn": "bn_IN", "de": "de_DE", "nl": "nl_NL"}
 
 
 def og_locale(lang):
@@ -1355,6 +1355,7 @@ _BARE_BEFORE = {
     "fr": r"\b[Vv]ersets?|\bv\.", "sw": r"\b[Mm]stari|\b[Mm]istari|\b[Aa]ya", "vi": r"\b[Cc]âu",
     "am": r"ቁጥር", "hi": r"पद", "ru": r"\b[Сс]тих(?:и|а|е|ов|ам|ах)?", "uk": r"\b[Вв]ірш(?:і|а|у|ів|ах)?",
     "id": r"\b[Aa]yat", "zh": r"第", "bn": r"পদ",
+    "de": r"\b[Vv]ers(?:e|en)?\b", "nl": r"\b[Vv]erzen\b|\b[Vv]ers\b",
 }
 _BARE_AFTER = {"ko": "절", "ja": "節", "zh": "节"}
 
@@ -8600,9 +8601,18 @@ def smart_quotes(s):
 
 def curl(s, lang):
     """smart_quotes, in the marks lang prints: German texts are stored with
-    straight quotes like the others and shown with low-high ones."""
+    straight quotes like the others and shown with low-high ones. Dutch
+    starts words with an apostrophe (\u2019s avonds, \u2019t), which
+    smart_quotes would take for an opening single quote."""
     s = smart_quotes(s)
+    if lang == "nl":
+        return _DUTCH_ELISION.sub("\u2019", s)
     return german_quotes(s) if lang == "de" else s
+
+
+# The Dutch words that start with an apostrophe: 's (des), 't (het), 'k (ik),
+# 'n (een), 'r (er), 'm (hem).
+_DUTCH_ELISION = re.compile("\u2018(?=[stknrm]\\b)")
 
 
 def german_quotes(text):
