@@ -13,6 +13,21 @@ from tests.site_build import built_site, foot_data_in, sitemap_text  # noqa: E40
 from owb import validate  # noqa: E402
 
 
+class EmphasisTest(unittest.TestCase):
+    """Needs no built site."""
+    def test_emphasis_beside_cjk_characters(self):
+        cases = {
+            "see *this* word": "see <em>this</em> word",
+            "\u5723\u7ecf\u91cc\u7684*hesed*\u4e00\u8bcd": "\u5723\u7ecf\u91cc\u7684<em>hesed</em>\u4e00\u8bcd",
+            "\u65e5\u672c\u8a9e\u306e*hesed*\u3068": "\u65e5\u672c\u8a9e\u306e<em>hesed</em>\u3068",
+            "\ud55c\uad6d\uc5b4*hesed*\ub294": "\ud55c\uad6d\uc5b4<em>hesed</em>\ub294",
+            "2*3*4 and a*b*c": "2*3*4 and a*b*c",
+            "\u0441\u043b\u043e\u0432*x*\u0442\u0443\u0442": "\u0441\u043b\u043e\u0432*x*\u0442\u0443\u0442",
+        }
+        for source, want in cases.items():
+            self.assertEqual(build_site.article_html(source), f"<p>{want}</p>")
+
+
 class VerseLinkTest(unittest.TestCase):
     """Needs no built site."""
     def test_verse_references_in_prose_link_with_their_text(self):
