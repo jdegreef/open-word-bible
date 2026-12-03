@@ -302,6 +302,9 @@ The glossary has the full list.
   `{{gender:broeders en zusters|broeders}}`, `{{gender:kinderen|zonen}}`,
   `{{gender:Israëlieten|zonen van Israël}}`, `{{gender:mensen|mannen}}`,
   `{{gender:kinderen van God|zonen van God}}`.
+  Where the English spans *anthrōpos* (`{{gender:people|men}}`), Dutch *mens*,
+  *mensen* already means men and women alike and takes no span (*vissers van
+  mensen*); say so in a decision the first time in a book.
 - **divine_name** and **deity_pronoun**: section 4.
 - **units**: metric by default with the original as the alternative,
   following `docs/adding-a-language.md` and the shared figures

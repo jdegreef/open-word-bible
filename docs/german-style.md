@@ -332,6 +332,10 @@ The glossary has the full list.
   default where the English Literal does), `{{gender:Menschen|Männer}}`,
   `{{gender:Kinder Gottes|Söhne Gottes}}`. When the word's gender changes the
   article or an adjective, the whole phrase goes in the span.
+  Where the English spans *anthrōpos* (`{{gender:people|men}}`, "a person|man"),
+  German *Mensch*, *Menschen* already means men and women alike and takes no
+  span (*Menschenfischer*, *der Mensch lebt nicht nur von Brot*); say so in a
+  decision the first time in a book.
 - **divine_name** and **deity_pronoun**: section 4.
 - **units**: metric by default with the original as the alternative,
   following `docs/adding-a-language.md` and the shared figures
