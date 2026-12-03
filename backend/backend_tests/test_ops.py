@@ -164,6 +164,13 @@ class SentryScrubTests(SimpleTestCase):
         self.assertEqual(sentry.scrub_breadcrumb({"message": "GET /api/search/?q=lamb", "data": {"q": "lamb"}}),
                          {"message": "GET /api/search/", "data": {}})
 
+    def test_span(self):
+        span = {"name": "GET /api/search/?q=lamb", "attributes": {
+            "db.params": ["lamb"], "url.query": "q=lamb", "http.query": "?q=lamb",
+            "url.full": "https://api.openwordbible.org/api/search/?q=lamb", "db.statement": "SELECT 1"}}
+        self.assertEqual(sentry.scrub_span(span), {"name": "GET /api/search/", "attributes": {
+            "url.full": "https://api.openwordbible.org/api/search/", "db.statement": "SELECT 1"}})
+
     def test_django_error_end_to_end(self):
         """A failing request reaches Sentry without its query, cookies or
         headers. Through the WSGI handler, as under gunicorn, since that is
