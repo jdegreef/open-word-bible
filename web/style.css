@@ -169,6 +169,20 @@
 @font-face { font-family: "Noto Sans Gurmukhi"; font-style: normal; font-weight: 700; font-display: swap;
   src: url(/fonts/noto-sans-gurmukhi-gurmukhi-700-normal.woff2) format("woff2"); unicode-range: U+0A01-0A76,U+262C,U+A830-A839; }
 
+/* Bengali script (বাংলা): Noto Serif Bengali beside Gentium and Fraunces,
+   Noto Sans Bengali beside Hanken Grotesk. From
+   @fontsource/noto-serif-bengali@5.3.0 and @fontsource/noto-sans-bengali@5.3.0,
+   limited to the Bengali block (the danda । comes from the Devanagari fonts,
+   as for Punjabi). */
+@font-face { font-family: "Noto Serif Bengali"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(/fonts/noto-serif-bengali-bengali-400-normal.woff2) format("woff2"); unicode-range: U+0980-09FE; }
+@font-face { font-family: "Noto Serif Bengali"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url(/fonts/noto-serif-bengali-bengali-700-normal.woff2) format("woff2"); unicode-range: U+0980-09FE; }
+@font-face { font-family: "Noto Sans Bengali"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(/fonts/noto-sans-bengali-bengali-400-normal.woff2) format("woff2"); unicode-range: U+0980-09FE; }
+@font-face { font-family: "Noto Sans Bengali"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url(/fonts/noto-sans-bengali-bengali-700-normal.woff2) format("woff2"); unicode-range: U+0980-09FE; }
+
 /* Atkinson Hyperlegible, the Readable typeface in the gear menu, made by the
    Braille Institute for low-vision readers. Generated from
    @fontsource/atkinson-hyperlegible@5.2.8. */
@@ -191,11 +205,11 @@
 
 :root {
   --header-h: 64px;
-  --display: "Fraunces", "Gentium Book Plus", "Noto Serif Ethiopic", "Noto Serif Devanagari", "Noto Serif Gurmukhi", "Noto Naskh Arabic", "Iowan Old Style", Georgia, serif;
-  --serif: "Gentium Book Plus", "Noto Serif Hebrew", "Noto Serif Ethiopic", "Noto Serif Devanagari", "Noto Serif Gurmukhi", "Noto Naskh Arabic", Georgia, serif;
+  --display: "Fraunces", "Gentium Book Plus", "Noto Serif Ethiopic", "Noto Serif Devanagari", "Noto Serif Gurmukhi", "Noto Serif Bengali", "Noto Naskh Arabic", "Iowan Old Style", Georgia, serif;
+  --serif: "Gentium Book Plus", "Noto Serif Hebrew", "Noto Serif Ethiopic", "Noto Serif Devanagari", "Noto Serif Gurmukhi", "Noto Serif Bengali", "Noto Naskh Arabic", Georgia, serif;
   --greek: "Gentium Book Plus", "Gentium Plus", serif;
   --hebrew: "Noto Serif Hebrew", serif;
-  --sans: "Hanken Grotesk", "Noto Sans", "Noto Sans Ethiopic", "Noto Sans Devanagari", "Noto Sans Gurmukhi", "Noto Sans Arabic", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sans: "Hanken Grotesk", "Noto Sans", "Noto Sans Ethiopic", "Noto Sans Devanagari", "Noto Sans Gurmukhi", "Noto Sans Bengali", "Noto Sans Arabic", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --radius: 12px;
   --radius-sm: 9px;
   --fast: 150ms;

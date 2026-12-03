@@ -121,8 +121,9 @@ WIDE = {**{c: c - 0xFEE0 for c in range(0xFF01, 0xFF5F)}, 0x3000: 0x20}
 # as alef, the hamza seats waw and yeh as their letters, alef maqsura and the
 # Persian yeh (ی) and the Urdu bari yeh (ے) as yeh (ي), the Persian keheh (ک)
 # as kaf (ك), the Urdu gol heh (ہ) and do-chashmi heh (ھ) as heh (ه) and the
-# Urdu teh marbuta goal (ۃ) as ة; Arabic-Indic and Persian digits as ASCII. A word written either way then finds the
-# other. Teh marbuta (ة) stays: the Arabic stemmer takes it off a word
+# Urdu teh marbuta goal (ۃ) as ة; Arabic-Indic and Persian digits as ASCII
+# (fold also makes Bengali digits ASCII). A word written either way then
+# finds the other. Teh marbuta (ة) stays: the Arabic stemmer takes it off a word
 # (كلمة, الكلمة: كلم) but leaves a heh after the article (الكلمه: كلمه).
 # The site's search.js and build_site.fold do the same.
 ARABIC = {0x0640: None, 0x0670: None, **dict.fromkeys(range(0x064B, 0x0660)),
@@ -130,7 +131,8 @@ ARABIC = {0x0640: None, 0x0670: None, **dict.fromkeys(range(0x064B, 0x0660)),
           0x0626: 0x064A, 0x0649: 0x064A, 0x06CC: 0x064A, 0x06D2: 0x064A, 0x06A9: 0x0643,
           0x06C1: 0x0647, 0x06BE: 0x0647, 0x06C3: 0x0629,
           **{0x0660 + i: 0x30 + i for i in range(10)},
-          **{0x06F0 + i: 0x30 + i for i in range(10)}}
+          **{0x06F0 + i: 0x30 + i for i in range(10)},
+          **{0x09E6 + i: 0x30 + i for i in range(10)}}   # Bengali digits too, for fold
 ARABIC_LETTER = re.compile("[\u0600-\u06ff\u0750-\u077f\u0870-\u08ff]")
 
 
