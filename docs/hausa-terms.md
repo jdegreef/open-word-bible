@@ -304,3 +304,70 @@ uncertain, with a rendering decision where it first appears.
 | three seahs of flour | `{{units:kimanin kilo 18|mudu uku}}` ? |
 | talents | `{{units:jakunkunan azurfa biyar|talanti biyar}}` |
 | two-drachma tax | `{{units:harajin Haikali|harajin darakma biyu}}` |
+
+## 11. Added with Mark
+
+Terms and names the Mark drafts settled, beside those of §10. "?" marks a
+form drafted as uncertain, with a rendering decision where it first appears.
+
+### Names and places
+
+| English | Hausa |
+|---|---|
+| Abiathar | Abiyatar ? |
+| Idumea | Idumiya ? |
+| Boanerges, Sons of Thunder | Buwanarjis, ʼYaʼyan Tsawa ? |
+| Gerasenes | Gerasawa ? |
+| Legion | Legiyon ? |
+| Joses (brother of Jesus); Joses (son of Mary) | Yosi ?; Yoses ? |
+| Talitha koum | Talita kum |
+| a Greek woman, Syrophoenician by birth | Bagirkiya, Basurofinikiya ? |
+| Phoenicia | Finikiya ? |
+| Ephphatha | Effata, "Ka buɗu" ? |
+| Dalmanutha | Dalmanuta ? |
+| Timaeus | Timawus ? |
+| Rabbouni | Rabbuni (L, B); Malamina (R) ? |
+| Alexander; Rufus | Iskandari; Rufus ? |
+| Salome | Salomi ? |
+| Eloi, Eloi, lema sabachthani | Eloi, Eloi, lema sabaktani ? |
+| the Eleven | Goma Sha Ɗayan (L, B); manzannin nan 11 (R) |
+
+### Terms
+
+| Source | Hausa | Note |
+|---|---|---|
+| Corban | Korban | ? |
+| officers, commanders | hafsoshin soja | |
+| guard (executioner) | dogari | |
+| synagogue leader | shugaban majamiʼa | |
+| physicians | masu magani | |
+| mat | tabarma | |
+| hired men | ʼyan kwadago | |
+| hardness of heart | taurin zuciya | |
+| eternal sin | zunubi madawwami | |
+| deaf | kurma, kurame | |
+| mute spirit | ruhun bebantaka | |
+| evil eye / envy | mugun ido, hassada | ? |
+| unbelief | rashin bangaskiya | |
+| fuller | mai wanki | |
+| cloud | gajimare | |
+| bush (Moses) | kurmi | ? |
+| treasury | baitulmali (L); akwatunan sadaka (B, R) | ? |
+| widow | gwauruwa, gwauraye | |
+| burnt offerings | hadayun ƙonawa | |
+| nard | nardi | ? |
+| linen cloth | mayafin lilin (14:51); zanen lilin (15:46) | ? |
+| the Blessed One | Mai Albarka | |
+| purple | shunayya | |
+| forecourt | zaure (L) | |
+| councils (local) | majalisu; Majalisa for the council in Jerusalem | |
+| rebels, uprising | ʼyan tawaye, tawaye, bore | |
+| sponge | soso | |
+| amen (16:8 shorter ending) | Amin | |
+
+### Measures and money (settings)
+
+| Source | Hausa |
+|---|---|
+| 200 denarii | `{{units:albashin wata takwas|dinari 200}}` |
+| two lepta, a quadrans | `{{units:ƙananan kuɗin jan ƙarfe biyu ...|lefta biyu, wato kodrante ɗaya}}` ? |
