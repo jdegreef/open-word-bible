@@ -1,12 +1,13 @@
 """warm_admin: the admin's slow pages opened once after a deploy's import."""
 import io
 import time
+from unittest import mock
 
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
 from django.core.management import call_command
 
-from staff import checks, consistency
+from staff import checks, consistency, progress
 from staff.management.commands import warm_admin
 
 from .test_admin import AdminTestCase, sentence
@@ -20,7 +21,10 @@ class WarmAdminTest(AdminTestCase):
 
     def run_warm(self, **options):
         out = io.StringIO()
-        call_command("warm_admin", stdout=out, **options)
+        # CI on main comes from GitHub: answered here, so the test never
+        # depends on the network or GitHub's unauthenticated rate limit.
+        with mock.patch.object(progress, "_read_ci", return_value={"sha": "abc1234", "checks": []}):
+            call_command("warm_admin", stdout=out, **options)
         return out.getvalue()
 
     def test_opens_every_page_and_leaves_no_account(self):
