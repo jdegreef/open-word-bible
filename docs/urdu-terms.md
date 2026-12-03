@@ -192,3 +192,62 @@ by the first drafter of each.
 Each book adds its section here, in the order books are drafted: new
 names, Urdu wording chosen for the book's own terms, address in its scenes,
 its units, and what reviewers should look at.
+
+### Luke
+
+**Names.** In the Urdu Bible's forms: تھیفلس (1:3), جبرائیل (1:19),
+ابیاہ (1:5), حنّاہ (2:36), کورنیس and تبریس (2:2, 3:1), لسانیاس (3:1),
+نائین (7:11), یوانہ and سوسنّاہ (8:3), بعلزبول (11:15), شیلوخ (the tower,
+13:4, as the Urdu Bible has it there; the pool of John 9 is سلوام), لعزر
+(16:20), زکائی (19:2), بیت فگے and بیت عنیاہ (19:29), برابا (23:18),
+ارمتیہ (23:51), کلوپاس and اماؤس (24:13-18). The seventy-two are
+بہتّر (10:1, 10:17).
+
+**Terms.** As in Matthew and Mark for the chief priests (اعلیٰ کاہن at L
+and B, بڑے کاہن at R), the high priest (سردار کاہن), the scribes (فقیہ
+at L, شریعت کے عالم at B and R), the council, parables (تمثیل at L and
+B, کہانی at R) and "مسیح", written plain. Luke's own terms:
+
+- Experts in the law (nomikoi): شرع کے عالم (L, B), خدا کی شریعت کے عالم
+  (R), kept apart from the scribes.
+- Woe: افسوس (L, B), کتنا برا حال ہوگا (R).
+- Slave: غلام (L), خادم (B, R).
+- Hades: عالم ارواح (L, B), مردوں کی جگہ (R); Gehenna: جہنم.
+- The mina of 19:13: مینا at every level, with no units span, as in the
+  English.
+- "Truly I tell you", for both Luke's Amen and his alēthōs: میں تم سے سچ
+  کہتا ہوں (L, B), میں تمہیں سچ بتاتا ہوں (R).
+- Crucify: مصلوب کرنا (L), صلیب دینا (B), صلیب پر کیلوں سے جڑنا (R), as
+  in Mark 15.
+
+**Gender spans.** Besides those of Matthew and Mark: بھائی یا بہن and
+بھائی بہن (L, B, R) for siblings, تیرا بھائی یا تیری بہن (17:3), فرزند
+and فرزندوں for "sons of" idioms, شخص and اس شخص for "a man" meaning
+anyone. Where Urdu has no gendered word (اس, اپنا, اپنی), a decision says
+"no gender span" instead.
+
+**Units.** دو پیسوں / دو اسارین (12:6); آخری پیسہ / آخری دمڑی (12:59);
+تقریباً اٹھارہ کلو / تین پیمانہ (13:21); تقریباً بائیس سو لیٹر / سو بت
+and تقریباً سولہ ٹن / سو کور (16:6-7); دو پیسے / دو دمڑیاں (21:2);
+تقریباً گیارہ کلومیٹر / ساٹھ سٹادیئم (24:13). L keeps the original.
+
+**Address.** As in Matthew and Mark, with Luke's scenes:
+
+- Disciples, petitioners and the criminal of 23:42 speak to Jesus with تو
+  at L and آپ at B and R. The two on the road to Emmaus, speaking to a
+  stranger, do the same (24:18, 24:29).
+- Pharisees, scribes, the chief priests' spies, Pilate, the guards and the
+  mocking criminal use تو at every level.
+- In parables, a son to his father and a servant to his master: تو (L),
+  آپ (B, R); a master or father to a servant or son: تو (L), تم (B, R).
+- Jesus to Jerusalem (13:34, 19:42): تو at L and B, تم at R.
+- The servant girl and the bystanders to Peter (22:56-60): تو at L, تم at
+  B and R; Peter to the girl: بی بی at B and R for "Woman".
+
+**Time.** As in Mark: L keeps the Jewish hours (23:44), B and R give the
+clock time.
+
+**For reviewers.** Whether شرع کے عالم and شریعت کے عالم are far enough
+apart for readers to tell the experts in the law from the scribes; the B
+woe, افسوس in Luke but کتنی مصیبت ہوگی in Mark 13:17; شیلوخ beside John's
+سلوام; and the Emmaus pair's آپ to a stranger.
