@@ -450,5 +450,6 @@ Hausa stemmer: Hausa uses `owb_simple`.
 Registered 2026-12-03 with the interface catalog, book names, grammar
 words and this brief. Matthew drafted 2026-12-03 (all 1,083 records, with
 headings and chapter summaries); Mark drafted 2026-12-03 (all 16
-chapters, with headings and summaries); Luke and John follow, one book per
-pull request.
+chapters, with headings and summaries); Luke drafted 2026-12-03 (all 24
+chapters, with headings and summaries); John follows, in its own pull
+request.
