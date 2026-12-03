@@ -123,19 +123,20 @@ words.
 ## 4. Units
 
 Metric by default with the original as the alternative (style section 9);
-Literal keeps the original. Digits in Urdu digits.
+Literal keeps the original. Numbers in words; where a digit is needed the
+record keeps ASCII digits, which the site shows as Urdu digits.
 
 | Source | `units` span | Notes |
 |---|---|---|
-| denarius | `{{units:ایک دن کی مزدوری\|ایک دینار}}` | |
-| a hundred denarii | `{{units:تقریباً چار مہینے کی مزدوری\|سو دینار}}` | |
+| denarius | `{{units:ایک دن کی مزدوری\|ایک دینار}}` | Where the span is the subject: `{{units:ایک دن کا معاوضہ\|ایک دینار}} ملا` (Matthew 20:9-10). |
+| a hundred denarii | `{{units:تقریباً سو دن کی مزدوری جتنا\|سو دینار کا}} قرض` | Matthew 18:28, turned so the verb agrees with either wording. |
 | two hundred denarii | `{{units:تقریباً آٹھ مہینے کی مزدوری\|دو سو دینار}}` | Mark 6:37; John 6:7. |
 | three hundred denarii | `{{units:تقریباً ایک سال کی مزدوری\|تین سو دینار}}` | Mark 14:5; John 12:5. |
-| talent | `{{units:بیس سال کی مزدوری\|ایک قنطار}}` (B, R) | Matthew 25; a bag of silver at R with a decision. |
+| talent | `{{units:چاندی کا ایک تھیلا\|ایک توڑا}}` (B, R); توڑا (L) | Matthew 25: توڑا is the Urdu Bible's word, masculine like تھیلا; Readable gives the worth, about twenty years' wages, once. Ten thousand talents (18:24) is worded as a debt no worker could earn in a hundred thousand years. |
 | mina (Luke 19) | `{{units:سو دن کی مزدوری\|ایک مینا}}` | |
-| stadion | `{{units:تقریباً ۳ کلومیٹر\|پندرہ سٹادیئم}}` (John 11:18) | Compute each figure from 185 m. |
+| stadion | `{{units:تقریباً تین کلومیٹر\|پندرہ سٹادیئم}}` (John 11:18) | Compute each figure from 185 m. Matthew 14:24: `{{units:دو کلومیٹر یا اس سے زیادہ\|کئی سٹادیئم}}`. |
 | cubit | `{{units:تقریباً آدھا میٹر\|ایک ہاتھ}}` | |
-| measure of flour (Matthew 13:33; Luke 13:21) | `{{units:تقریباً بیس کلو آٹا\|تین پیمانے آٹا}}` | A weight, as `docs/adding-a-language.md` section 10 says. |
+| measure of flour (Matthew 13:33; Luke 13:21) | `{{units:تقریباً اٹھارہ کلو\|تین پیمانہ}} آٹے` | تین پیمانہ آٹے is the Urdu Bible's phrase. | A weight, as `docs/adding-a-language.md` section 10 says. |
 
 ## 5. Names
 
@@ -193,6 +194,49 @@ Each book adds its section here, in the order books are drafted: new
 names, Urdu wording chosen for the book's own terms, address in its scenes,
 its units, and what reviewers should look at.
 
+### Matthew
+
+**Names.** The genealogy (1:1-17), in the Urdu Bible's forms: تمر, فارص,
+زارح, حصرون, رام, عمینداب, نحسون, سلمون, راحب, بوعز, روت, عوبید, یسی,
+اوریاہ, رحبعام, ابیاہ, آساف, یہوسفط, یورام, عزیاہ, یوتام, آخز, حزقیاہ,
+منسی, عاموس, یوسیاہ, یکونیاہ, سیالتی ایل, زربابل, ابیہود, الیاقیم,
+عازور, صدوق, اخیم, الیہود, الیعزر, متان. Also بعلزبول, بر یوناہ (16:17),
+یسوع برابا (27:16-17, the SBLGNT's reading), کرین and کرینی (27:32), the
+brothers of Jesus یعقوب, یوسف, شمعون, یہوداہ (13:55), صیون کی بیٹی
+(21:5), کمہار کا کھیت and خون کا کھیت (27:7-8).
+
+**Terms.** Hades: عالم ارواح (L), مردوں کا عالم (B), مردوں کی جگہ (R).
+Woe: افسوس (L, B), کتنا برا ہوگا (R). Gehenna: جہنم at every level. The
+scribes: فقیہ (L), شریعت کے عالم (B, R); a lawyer (22:35): شرع کا عالم.
+The chief priests: اعلیٰ کاہن (L, B), بڑے کاہن (R); the high priest:
+سردار کاہن. The council: صدر عدالت. The temple building (23:16-21, 26:61,
+27:5, 27:51): مقدِس at L where the Greek has the sanctuary word, ہیکل
+elsewhere; the temple courts: ہیکل کا صحن (B), ہیکل کا احاطہ (R). The
+elect: برگزیدے (L), چنے ہوئے (B, R). The Passover: عید فسح; Unleavened
+Bread: عید فطیر (L, B). The phylacteries: تعویذ; the tassels: پھندنے.
+Fixed formulas: Amen I say to you, آمین، میں تم سے کہتا ہوں (L), میں تم
+سے سچ کہتا ہوں (B), میں تمہیں سچ بتاتا ہوں (R); answered and said, جواب
+میں کہا (L), جواب دیا (B, R); little faith, اے کم اعتقادو (L), اے کم ایمان
+والو (B), تمہارا ایمان کتنا چھوٹا ہے (R).
+
+**Address.** Disciples and petitioners speak to Jesus with تو at L and
+آپ at B and R; opponents (Pharisees, Sadducees, the high priest, Pilate,
+the mockers at the cross) with تو at every level. Jesus speaks to one
+person with تو at L and تم at B and R, to a group with تم. In the
+parables a master or king speaks to a servant with تو, and a servant to a
+master with تو at L and آپ at B and R; the bridesmaids (25:11) and the
+nations at the judgment (25:37-44) use the disciples' forms. A town or
+Jerusalem is addressed with تو (L, B) and تم (R).
+
+**Units.** See section 4. Numbers are in words throughout Matthew, and
+hours of the day are named (27:45-46: دوپہر, سہ پہر تین بجے at B and R).
+
+**For reviewers.** Whether تو for opponents addressing Jesus reads as
+rude rather than hostile at B and R; whether the Urdu Bible's مقدِس and
+صوبہ دار still read; the units wordings where a verb must agree with both
+settings (20:9-10, 18:28, chapter 25); and آداب and زندہ باد for the
+soldiers' mock greeting (27:29).
+
 ### Mark
 
 **Names.** In the Urdu Bible's forms: بوانرگس (3:17), دلمنوتہ (8:10),
@@ -230,3 +274,119 @@ additions.
 clock time; whether کہانیاں at R loses too much of "parable"; the
 glossed Aramaic forms, which follow the Urdu Bible; and the brackets
 around the endings in right-to-left text.
+
+### Luke
+
+**Names.** In the Urdu Bible's forms: تھیفلس (1:3), جبرائیل (1:19),
+ابیاہ (1:5), حنّاہ (2:36), کورنیس and تبریس (2:2, 3:1), لسانیاس (3:1),
+نائین (7:11), یوانہ and سوسنّاہ (8:3), بعلزبول (11:15), شیلوخ (the tower,
+13:4, as the Urdu Bible has it there; the pool of John 9 is سلوام), لعزر
+(16:20), زکائی (19:2), بیت فگے and بیت عنیاہ (19:29), برابا (23:18),
+ارمتیہ (23:51), کلوپاس and اماؤس (24:13-18). The seventy-two are
+بہتّر (10:1, 10:17).
+
+**Terms.** As in Matthew and Mark for the chief priests (اعلیٰ کاہن at L
+and B, بڑے کاہن at R), the high priest (سردار کاہن), the scribes (فقیہ
+at L, شریعت کے عالم at B and R), the council, parables (تمثیل at L and
+B, کہانی at R) and "مسیح", written plain. Luke's own terms:
+
+- Experts in the law (nomikoi): شرع کے عالم (L, B), خدا کی شریعت کے عالم
+  (R), kept apart from the scribes.
+- Woe: افسوس (L, B), کتنا برا حال ہوگا (R).
+- Slave: غلام (L), خادم (B, R).
+- Hades: عالم ارواح (L, B), مردوں کی جگہ (R); Gehenna: جہنم.
+- The mina of 19:13: مینا at every level, with no units span, as in the
+  English.
+- "Truly I tell you", for both Luke's Amen and his alēthōs: میں تم سے سچ
+  کہتا ہوں (L, B), میں تمہیں سچ بتاتا ہوں (R).
+- Crucify: مصلوب کرنا (L), صلیب دینا (B), صلیب پر کیلوں سے جڑنا (R), as
+  in Mark 15.
+
+**Gender spans.** Besides those of Matthew and Mark: بھائی یا بہن and
+بھائی بہن (L, B, R) for siblings, تیرا بھائی یا تیری بہن (17:3), فرزند
+and فرزندوں for "sons of" idioms, شخص and اس شخص for "a man" meaning
+anyone. Where Urdu has no gendered word (اس, اپنا, اپنی), a decision says
+"no gender span" instead.
+
+**Units.** دو پیسوں / دو اسارین (12:6); آخری پیسہ / آخری دمڑی (12:59);
+تقریباً اٹھارہ کلو / تین پیمانہ (13:21); تقریباً بائیس سو لیٹر / سو بت
+and تقریباً سولہ ٹن / سو کور (16:6-7); دو پیسے / دو دمڑیاں (21:2);
+تقریباً گیارہ کلومیٹر / ساٹھ سٹادیئم (24:13). L keeps the original.
+
+**Address.** As in Matthew and Mark, with Luke's scenes:
+
+- Disciples, petitioners and the criminal of 23:42 speak to Jesus with تو
+  at L and آپ at B and R. The two on the road to Emmaus, speaking to a
+  stranger, do the same (24:18, 24:29).
+- Pharisees, scribes, the chief priests' spies, Pilate, the guards and the
+  mocking criminal use تو at every level.
+- In parables, a son to his father and a servant to his master: تو (L),
+  آپ (B, R); a master or father to a servant or son: تو (L), تم (B, R).
+- Jesus to Jerusalem (13:34, 19:42): تو at L and B, تم at R.
+- The servant girl and the bystanders to Peter (22:56-60): تو at L, تم at
+  B and R; Peter to the girl: بی بی at B and R for "Woman".
+
+**Time.** As in Mark: L keeps the Jewish hours (23:44), B and R give the
+clock time.
+
+**For reviewers.** Whether شرع کے عالم and شریعت کے عالم are far enough
+apart for readers to tell the experts in the law from the scribes; the B
+woe, افسوس in Luke but کتنی مصیبت ہوگی in Mark 13:17; شیلوخ beside John's
+سلوام; and the Emmaus pair's آپ to a stranger.
+
+### John
+
+**Names.** In the Urdu Bible's forms: لعزر, مارتھا, بیت عنیاہ (11:1),
+توما (توام at L, "توام یعنی جڑواں" at B, جڑواں at R), کائفا, حنّا (18:13),
+افرائیم (11:54), سوخار (4:5), سلوام (9:7), بیت حسدا (5:2), قدرون (18:1),
+ملخس (18:10), گبتا (19:13), کلوپاس (19:25), نتن ایل and قانا (21:2), ربونی
+(20:16), ہوشعنا (12:13), صیون کی بیٹی (12:15). Nard is جٹاماسی as in
+Mark. The lake is گلیل کی جھیل or تبریاس کی جھیل.
+
+**Terms.**
+- John's doubled Amen: سچ سچ (L, B), "سچ بتاتا ہوں" (R).
+- The absolute "I am" (egō eimi): میں ہوں; in 18:5-8, میں ہی ہوں at B and R.
+- Sign: نشان at every level, never معجزہ.
+- "مسیح" plain, with no christos span; the transliterated Messiah of 1:41
+  and 4:25 is مسیحا.
+- "The Jews" for the authorities: یہودی (L), یہودی رہنما (B, R); for crowds
+  and mourners, plain یہودی.
+- Officers: پیادے (L), ہیکل کے سپاہی (B), ہیکل کے پہرے دار (R).
+- The cohort of 18:3: پلٹن (L), سپاہیوں کا دستہ (B), رومی سپاہی (R).
+- The praetorium: قلعہ (L), حاکم کا محل (B), رومی حاکم کا محل (R).
+- Council: صدر عدالت (L, B), یہودی عدالتِ عالیہ (R).
+- Feasts: عید خیام (L, B), جھونپڑیوں کی عید (R); عید تجدید.
+- The Preparation: تیاری کا دن.
+- The Advocate: مددگار at every level.
+- Light: نور (L, B), روشنی (R).
+- Peace: اطمینان (L), سلامتی (B, R) for the gift of 14:27 and 16:33; the
+  greeting of 20:19-26 is "تمہاری سلامتی ہو" at every level.
+- Glory: جلال.
+- Hate in 15:18-25: دشمنی رکھنا (L), نفرت کرنا (B, R).
+- Sanctify (17:17-19): مقدس کرنا (L), مخصوص کرنا (B), "مخصوص کر کے پاک
+  بنانا" (R).
+- The two love verbs of 21:15-17 are both محبت.
+- Eternal life at R is glossed once per passage: "آنے والے زمانے کی زندگی،
+  جو ابھی سے شروع ہو جاتی ہے".
+
+**Address.** Disciples and petitioners to Jesus: تو (L), آپ (B, R).
+Opponents to Jesus: تو at every level. Jesus to one person: تو (L), تم
+(B, R); to the Father: تو. Pilate to Jesus: تو (L), تم (B, R); the
+leaders to Pilate: تو (L), آپ (B, R). "Woman" to Mary (2:4, 19:26) and to
+Mary Magdalene (20:13-15): اے عورت (L), اے خاتون (B), اماں or بی بی (R).
+
+**Units.**
+{{units:اسی سے ایک سو بیس لیٹر|دو یا تین پیمانے}} (2:6),
+{{units:تقریباً پانچ کلومیٹر|پچیس یا تیس سٹادیئم}} (6:19),
+{{units:تین کلومیٹر|پندرہ سٹادیئم}} (11:18),
+{{units:آٹھ مہینے کی مزدوری|دو سو دینار}} (6:7; تنخواہ for مزدوری at R),
+{{units:ایک سال کی مزدوری|تین سو دینار}} (12:5, likewise),
+{{units:تقریباً تین سو گرام|ایک رطل}} (12:3),
+{{units:تقریباً بتیس کلو|تقریباً سو رطل}} (19:39),
+{{units:تقریباً نوے میٹر|تقریباً دو سو ہاتھ}} (21:8). L keeps the ancient
+units.
+
+**For reviewers.** 19:10 follows the English, which closes Pilate's quote
+after his first question and leaves the second unquoted; both sentences
+are his words, so the English and Urdu should be fixed together. In 16:27
+L uses عزیز رکھنا for phileō, where B and R keep محبت.
