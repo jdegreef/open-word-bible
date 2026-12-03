@@ -49,13 +49,24 @@ def scrub_event(event, hint=None):
     return _clean(event)
 
 
-def scrub_transaction(event, hint=None):
-    """A timed request (SENTRY_TRACES_SAMPLE_RATE), scrubbed as an error
-    is; its database spans keep their SQL but never its parameters."""
-    for span in event.get("spans") or []:
-        if isinstance(span.get("data"), dict):
-            span["data"].pop("db.params", None)
-    return scrub_event(event, hint)
+# Span attributes that can hold a search's query string or a query's
+# parameters. data_collection already leaves out database parameters; this
+# makes sure, whatever an integration adds.
+SPAN_ATTRIBUTES = ("db.params", "http.query", "url.query", "http.fragment", "url.fragment")
+
+
+def scrub_span(span, hint=None):
+    """A timed request (SENTRY_TRACES_SAMPLE_RATE): sentry-sdk 3 sends each
+    span on its own, so each is scrubbed as an error is. Its database spans
+    keep their SQL but never its parameters. Spans can't be dropped here."""
+    attributes = span.get("attributes")
+    if isinstance(attributes, dict):
+        for key in SPAN_ATTRIBUTES:
+            attributes.pop(key, None)
+        span["attributes"] = _clean(attributes)
+    if isinstance(span.get("name"), str):
+        span["name"] = strip_query(span["name"])
+    return span
 
 
 def init(dsn, environment, **options):
@@ -66,9 +77,10 @@ def init(dsn, environment, **options):
         dsn=dsn,
         environment=environment,
         integrations=[DjangoIntegration()],
-        # Collect nothing about people or requests. This is send_default_pii=
-        # False spelled out (sentry-sdk 2.7x deprecates that option); the
-        # scrubber below still checks every event.
+        # Collect nothing about people, requests or local variables. This is
+        # send_default_pii=False spelled out (sentry-sdk 3 removed it, and
+        # include_local_variables with it); the scrubbers below still check
+        # every event and span.
         data_collection={
             "user_info": False,
             "cookies": {"mode": "off"},
@@ -78,10 +90,9 @@ def init(dsn, environment, **options):
             "database_query_data": False,
             "stack_frame_variables": False,
         },
-        include_local_variables=False,
         max_request_body_size="never",
         before_send=scrub_event,
-        before_send_transaction=scrub_transaction,
+        before_send_span=scrub_span,
         before_breadcrumb=scrub_breadcrumb,
         **options,
     )
