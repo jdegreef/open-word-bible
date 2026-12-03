@@ -1317,9 +1317,9 @@ def curl_record(r):
 def curl_texts(r):
     """curl_record's quotes in a record's renderings and decisions, and the
     decisions' verse references in reader numbering (reader_note_refs)."""
-    for levels in r["renderings"].values():
+    for lang, levels in r["renderings"].items():
         for level, text in levels.items():
-            levels[level] = smart_quotes(text)
+            levels[level] = curl(text, lang)
     for d in r["decisions"]:
         def moved(text, did=d["id"]):
             return note_refs(smart_quotes(text), "en", r["id"], did)
@@ -1751,7 +1751,7 @@ def headings():
     out = {}
     for path in sorted((ROOT / "data" / "headings").glob("*.json")):
         for rid, h in json.loads(path.read_text(encoding="utf-8"))["headings"].items():
-            out[heading_record(rid)] = {lang: smart_quotes(text) for lang, text in h.items()}
+            out[heading_record(rid)] = {lang: curl(text, lang) for lang, text in h.items()}
     return out
 
 
@@ -1783,7 +1783,7 @@ def heading_record(rid):
 def summaries():
     """Chapter summaries by (book, chapter) (data/summaries/, one file per
     book, keyed by the chapter number readers see), each in the languages it has."""
-    return {(path.stem, int(ch)): {lang: smart_quotes(text) for lang, text in s.items()}
+    return {(path.stem, int(ch)): {lang: curl(text, lang) for lang, text in s.items()}
             for path in sorted((ROOT / "data" / "summaries").glob("*.json"))
             for ch, s in json.loads(path.read_text(encoding="utf-8"))["summaries"].items()}
 
@@ -5171,7 +5171,7 @@ def votd_archive_page(lang="en"):
     verses = verses_of_the_day(lang)
     start = (datetime.date.today() - datetime.date(1970, 1, 1)).days % len(verses)
     q = owb_languages.READING[lang]["quotes"]
-    inner = inner_quotes if q.startswith("&ldquo;") else (lambda text: text)
+    inner = quoted_inner(q)
     today = f' <span class="votd-today">{t(lang, "votd.today")}</span>'
     items = "".join(
         f'<li data-votd-n="{n}"><p class="q-text"{lang_attr(v["l"], lang) if "l" in v else ""}>{q.format(html.escape(inner(v["t"])))}</p>'
@@ -6349,6 +6349,23 @@ def inner_quotes(text):
     return "".join(out)
 
 
+def quoted_inner(q):
+    """What a verse's own quotation marks become inside the quotes q
+    (data/languages.json): single ones inside English-style and German
+    double quotes; inside guillemets they stay."""
+    if q.startswith("&ldquo;"):
+        return inner_quotes
+    if q.startswith("&bdquo;"):
+        return german_inner
+    return lambda text: text
+
+
+def german_inner(text):
+    """inner_quotes for German: a verse shown inside \u201e...\u201c takes
+    \u201a...\u2018 for its own speech."""
+    return text.translate({0x201E: 0x201A, 0x201C: 0x2018})
+
+
 def passage_card(book, chapter, lang="en"):
     """A passage as a card in the article-card style: its opening verse at
     the default settings, and how much of it is translated into lang and
@@ -6366,8 +6383,7 @@ def passage_card(book, chapter, lang="en"):
     # Each language's marks around a quoted verse (data/languages.json);
     # inside English-style double quotes, a quote's own marks become single.
     q = owb_languages.READING[lang]["quotes"]
-    if q.startswith("&ldquo;"):
-        quote = inner_quotes(quote)
+    quote = quoted_inner(q)(quote)
     return (f'<li{part_attr(book)}><a class="a-card p-card" href="{url(lang, chapter_url(book, chapter))}">'
             f'<span class="a-section">{BOOK_NAMES[book][lang]} &middot; {languages_label(every)}</span>'
             f'<span class="a-title">{display(chapter_name(records, book, chapter, lang))}</span>'
@@ -8580,6 +8596,40 @@ def smart_quotes(s):
     s = s.replace('"', "\u201d")
     s = re.sub(r"(^|[\s(\[\u2014-])'", "\\1\u2018", s)
     return s.replace("'", "\u2019")
+
+
+def curl(s, lang):
+    """smart_quotes, in the marks lang prints: German texts are stored with
+    straight quotes like the others and shown with low-high ones."""
+    s = smart_quotes(s)
+    return german_quotes(s) if lang == "de" else s
+
+
+def german_quotes(text):
+    """English curly quotes as German ones, one character for one, so ranges
+    into the text (links, red letters) still hold: \u201c...\u201d is
+    \u201e...\u201c and \u2018...\u2019 is \u201a...\u2018. A \u2019 that closes
+    no single quote, or stands between letters, is an apostrophe and stays
+    (geht\u2019s, Jesus\u2019 Wort), as in inner_quotes."""
+    out, open_ = [], []
+    for i, ch in enumerate(text):
+        if ch == "\u201c":
+            open_.append(ch)
+            out.append("\u201e")
+        elif ch == "\u201d":
+            if open_ and open_[-1] == "\u201c":
+                open_.pop()
+            out.append("\u201c")
+        elif ch == "\u2018":
+            open_.append(ch)
+            out.append("\u201a")
+        elif ch == "\u2019" and open_ and open_[-1] == "\u2018" and not (
+                text[i - 1:i].isalpha() and text[i + 1:i + 2].isalpha()):
+            open_.pop()
+            out.append("\u2018")
+        else:
+            out.append(ch)
+    return "".join(out)
 
 
 @functools.lru_cache(maxsize=None)
