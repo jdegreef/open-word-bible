@@ -349,7 +349,7 @@ table is fixed.
 | measures of flour (*saton*, Matthew 13:33) | সাতা | `{{units:প্রায় 18 কিলো ময়দা\|তিন সাতা ময়দা}}` (a weight of flour, as the English "about 40 pounds"; docs/adding-a-language.md section 10) |
 | baths of oil; kors of wheat (Luke 16:6-7) | বাত; কোর | litres and tonnes, as the English |
 | water jars of two or three measures (John 2:6) | মেত্রেতেস | `{{units:প্রায় 80 থেকে 120 লিটার\|দুই-তিন মেত্রেতেস}}` |
-| a pound of nard (John 12:3); a hundred pounds (19:39) | লিট্রা | `{{units:প্রায় আধা লিটার\|এক লিট্রা}}`; `{{units:প্রায় 33 কিলো\|একশো লিট্রা}}` |
+| a pound of nard (John 12:3); a hundred pounds (19:39) | লিট্রা | `{{units:প্রায় 330 গ্রাম\|এক লিট্রা}}` (a weight, as Hindi); `{{units:প্রায় 33 কিলো\|একশো লিট্রা}}` |
 | bushel, basket (*modios*, Matthew 5:15) | ধামা | ধামা (no span) |
 | a Sabbath day's journey (Acts 1:12) | বিশ্রামবারের পথ | `{{units:প্রায় এক কিলোমিটার\|বিশ্রামবারের পথ}}` |
 
@@ -540,8 +540,8 @@ them as the Greek has it: তালিথা কুম (Mark 5:41), এফফা
 ### 12.12 John
 
 - People: বাপ্তিস্মদাতা যোহন (John's Gospel calls him যোহন only: follow the
-  Greek), আন্দ্রিয়, শিমোন পিতর, যোনার ছেলে শিমোন (1:42; John 21:15 যোহনের
-  ছেলে শিমোন, as the source), কৈফা (1:42, "পিতর" = পাথর), ফিলিপ, নথনেল,
+  Greek), আন্দ্রিয়, শিমোন পিতর, যোহনের ছেলে শিমোন (1:42 and 21:15, as the
+  source reads), কৈফা (1:42, "পিতর" = পাথর), ফিলিপ, নথনেল,
   নীকদীম, শমরীয় নারী, রাজকর্মচারী, লাসার, মার্থা, মরিয়ম, কায়াফা, হানন,
   মল্খ (18:10), বারাব্বা, ক্লোপার স্ত্রী মরিয়ম (19:25), মরিয়ম মগ্দলীনী,
   অরিমাথিয়ার যোষেফ, থোমা (যাঁকে দিদুম বলা হত; R "যমজ"), যিহূদা (ইষ্কারিয়োৎ
@@ -650,3 +650,25 @@ wording other books must match.
   Psalm 118:26 "ধন্য তিনি, যিনি প্রভুর নামে আসছেন" (L, B), "প্রভুর নামে
   যিনি আসছেন, ঈশ্বর তাঁকে আশীর্বাদ করুন" (R); Psalm 110:1 with প্রভু for
   both Lords and no span; the woes "ধিক্ তোমাদের" (L, B).
+
+### Luke and John
+
+- **Names**: থিয়ফিল, সিবদিয়, যোহানা, কূষ, শোশন্না, কোরাসীন, নায়িন,
+  ইম্মায়ূ, ক্লিয়পা, অরিমাথিয়া, গিনেষরৎ হ্রদ (Luke's "lake"); the names
+  of Luke's genealogy (3:23-38) as drafted there; শতপতি (centurion).
+- **Luke's *epistata*** ("Master"): মহাশয় at L, গুরু at B and R (5:5, 8:24,
+  8:45, 9:33, 9:49, 17:13).
+- **Terms**: প্রস্থান (exodus, Luke 9:31); পরমদেশ (L, B) / স্বর্গ (R) for
+  paradise; যজ্ঞডুমুর (sycamore-fig); খত (bill of debt); পাদপীঠ
+  (footstool); "ghost" অপচ্ছায়া (L, B) for *phantasma* (Mark 6:49), আত্মা for
+  *pneuma* (Luke 24:37), never ভূত, which is a demon; বাক্য for the Logos,
+  with honorific verbs; চিহ্ন (signs); সময় (John's "hour"); ত্রাণকর্তা
+  (Savior); সহায় (the Paraclete); জীবন্ত জল.
+- **"I am"**: আমিই ... (আমিই জীবনের রুটি, আমিই জগতের আলো, আমিই উত্তম
+  মেষপালক); "Truly, truly" আমি তোমাদের সত্যি সত্যি বলছি.
+- **Address**: in the John 8 and 10 debates "the Jews" say তুমি to Jesus;
+  elsewhere leaders say আপনি in public. Groups that include Jesus take the
+  honorific তাঁরা.
+- **Quotations first worded in Luke and John**: Isaiah 53:12 (Luke 22:37),
+  Hosea 10:8 (23:30), Psalm 31:5 (23:46), Psalm 69:9 (John 2:17), Isaiah
+  53:1 (12:38), Psalm 41:9 (13:18).
