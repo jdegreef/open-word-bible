@@ -631,7 +631,8 @@ def og_card_article(article):
 # in Tanzania.
 OG_LOCALES = {"en": "en_US", "es": "es_MX", "fr": "fr_FR", "sw": "sw_TZ", "vi": "vi_VN", "ko": "ko_KR",
               "pt": "pt_BR", "am": "am_ET", "hi": "hi_IN", "ru": "ru_RU", "uk": "uk_UA", "ja": "ja_JP",
-              "id": "id_ID", "zh": "zh_CN", "ar": "ar_AR", "tl": "tl_PH", "fa": "fa_IR", "pa": "pa_IN"}
+              "id": "id_ID", "zh": "zh_CN", "ar": "ar_AR", "tl": "tl_PH", "fa": "fa_IR", "pa": "pa_IN",
+              "bn": "bn_IN"}
 
 
 def og_locale(lang):
@@ -1354,7 +1355,7 @@ _BARE_BEFORE = {
     "en": r"\b(?:[Vv]erses?|vv?\.)", "es": r"\b[Vv]ers[íi]culos?|\bvv?\.", "pt": r"\b[Vv]ers[íi]culos?|\bvv?\.",
     "fr": r"\b[Vv]ersets?|\bv\.", "sw": r"\b[Mm]stari|\b[Mm]istari|\b[Aa]ya", "vi": r"\b[Cc]âu",
     "am": r"ቁጥር", "hi": r"पद", "ru": r"\b[Сс]тих(?:и|а|е|ов|ам|ах)?", "uk": r"\b[Вв]ірш(?:і|а|у|ів|ах)?",
-    "id": r"\b[Aa]yat", "zh": r"第",
+    "id": r"\b[Aa]yat", "zh": r"第", "bn": r"পদ",
 }
 _BARE_AFTER = {"ko": "절", "ja": "節", "zh": "节"}
 
@@ -9888,7 +9889,8 @@ _WIDE = {**{c: c - 0xFEE0 for c in range(0xFF01, 0xFF5F)}, 0x3000: 0x20}
 _ARABIC = {0x0640: None, 0x0622: 0x0627, 0x0623: 0x0627, 0x0625: 0x0627, 0x0671: 0x0627,
            0x0624: 0x0648, 0x0626: 0x064A, 0x0649: 0x064A, 0x06CC: 0x064A, 0x06A9: 0x0643,
            **{0x0660 + i: 0x30 + i for i in range(10)},
-           **{0x06F0 + i: 0x30 + i for i in range(10)}}
+           **{0x06F0 + i: 0x30 + i for i in range(10)},
+           **{0x09E6 + i: 0x30 + i for i in range(10)}}   # and Bengali digits
 
 
 def fold(text):

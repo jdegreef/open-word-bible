@@ -49,6 +49,12 @@ class NgramOverlapTest(unittest.TestCase):
         self.assertEqual(ngram_overlap.words("ਪੁੱਤ੍ਰਾਂ ਖ਼ੁਸ਼ਖ਼ਬਰੀ ਸੰਸਾਰ"),
                          ngram_overlap.words("ਪੁਤਰਾਂ ਖੁਸਖਬਰੀ ਸਂਸਾਰ"))
 
+    def test_bengali_words_are_compared_without_spelling_marks(self):
+        # Carey-era and modern spellings; য় typed precomposed or with a nukta.
+        self.assertEqual(ngram_overlap.words("যীশু খ্রীষ্ট ঈশ্বরের দয়া"),
+                         ngram_overlap.words("যিশু খ্রিষ্ট ইশ্বরের দয\u09bc\u09be"))
+        self.assertEqual(len(ngram_overlap.words("আমি তোমাকে ভালবাসি।")), 3)
+
     def test_usfm_verses(self):
         usfm = ("\\id RUT Punjabi\n\\h ਰੂਥ\n\\c 1\n\\s ਸਿਰਲੇਖ\n"
                 "\\p \\v 1 ਇੱਕ \\f + \\ft ਨੋਟ\\f* ਦੋ\n\\q ਤਿੰਨ \\v 2 \\wj ਚਾਰ\\wj*\n")
