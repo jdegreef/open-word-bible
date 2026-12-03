@@ -123,19 +123,20 @@ words.
 ## 4. Units
 
 Metric by default with the original as the alternative (style section 9);
-Literal keeps the original. Digits in Urdu digits.
+Literal keeps the original. Numbers in words; where a digit is needed the
+record keeps ASCII digits, which the site shows as Urdu digits.
 
 | Source | `units` span | Notes |
 |---|---|---|
-| denarius | `{{units:ایک دن کی مزدوری\|ایک دینار}}` | |
-| a hundred denarii | `{{units:تقریباً چار مہینے کی مزدوری\|سو دینار}}` | |
+| denarius | `{{units:ایک دن کی مزدوری\|ایک دینار}}` | Where the span is the subject: `{{units:ایک دن کا معاوضہ\|ایک دینار}} ملا` (Matthew 20:9-10). |
+| a hundred denarii | `{{units:تقریباً سو دن کی مزدوری جتنا\|سو دینار کا}} قرض` | Matthew 18:28, turned so the verb agrees with either wording. |
 | two hundred denarii | `{{units:تقریباً آٹھ مہینے کی مزدوری\|دو سو دینار}}` | Mark 6:37; John 6:7. |
 | three hundred denarii | `{{units:تقریباً ایک سال کی مزدوری\|تین سو دینار}}` | Mark 14:5; John 12:5. |
-| talent | `{{units:بیس سال کی مزدوری\|ایک قنطار}}` (B, R) | Matthew 25; a bag of silver at R with a decision. |
+| talent | `{{units:چاندی کا ایک تھیلا\|ایک توڑا}}` (B, R); توڑا (L) | Matthew 25: توڑا is the Urdu Bible's word, masculine like تھیلا; Readable gives the worth, about twenty years' wages, once. Ten thousand talents (18:24) is worded as a debt no worker could earn in a hundred thousand years. |
 | mina (Luke 19) | `{{units:سو دن کی مزدوری\|ایک مینا}}` | |
-| stadion | `{{units:تقریباً ۳ کلومیٹر\|پندرہ سٹادیئم}}` (John 11:18) | Compute each figure from 185 m. |
+| stadion | `{{units:تقریباً تین کلومیٹر\|پندرہ سٹادیئم}}` (John 11:18) | Compute each figure from 185 m. Matthew 14:24: `{{units:دو کلومیٹر یا اس سے زیادہ\|کئی سٹادیئم}}`. |
 | cubit | `{{units:تقریباً آدھا میٹر\|ایک ہاتھ}}` | |
-| measure of flour (Matthew 13:33; Luke 13:21) | `{{units:تقریباً بیس کلو آٹا\|تین پیمانے آٹا}}` | A weight, as `docs/adding-a-language.md` section 10 says. |
+| measure of flour (Matthew 13:33; Luke 13:21) | `{{units:تقریباً اٹھارہ کلو\|تین پیمانہ}} آٹے` | تین پیمانہ آٹے is the Urdu Bible's phrase. | A weight, as `docs/adding-a-language.md` section 10 says. |
 
 ## 5. Names
 
@@ -192,3 +193,46 @@ by the first drafter of each.
 Each book adds its section here, in the order books are drafted: new
 names, Urdu wording chosen for the book's own terms, address in its scenes,
 its units, and what reviewers should look at.
+
+### Matthew
+
+**Names.** The genealogy (1:1-17), in the Urdu Bible's forms: تمر, فارص,
+زارح, حصرون, رام, عمینداب, نحسون, سلمون, راحب, بوعز, روت, عوبید, یسی,
+اوریاہ, رحبعام, ابیاہ, آساف, یہوسفط, یورام, عزیاہ, یوتام, آخز, حزقیاہ,
+منسی, عاموس, یوسیاہ, یکونیاہ, سیالتی ایل, زربابل, ابیہود, الیاقیم,
+عازور, صدوق, اخیم, الیہود, الیعزر, متان. Also بعلزبول, بر یوناہ (16:17),
+یسوع برابا (27:16-17, the SBLGNT's reading), کرین and کرینی (27:32), the
+brothers of Jesus یعقوب, یوسف, شمعون, یہوداہ (13:55), صیون کی بیٹی
+(21:5), کمہار کا کھیت and خون کا کھیت (27:7-8).
+
+**Terms.** Hades: عالم ارواح (L), مردوں کا عالم (B), مردوں کی جگہ (R).
+Woe: افسوس (L, B), کتنا برا ہوگا (R). Gehenna: جہنم at every level. The
+scribes: فقیہ (L), شریعت کے عالم (B, R); a lawyer (22:35): شرع کا عالم.
+The chief priests: اعلیٰ کاہن (L, B), بڑے کاہن (R); the high priest:
+سردار کاہن. The council: صدر عدالت. The temple building (23:16-21, 26:61,
+27:5, 27:51): مقدِس at L where the Greek has the sanctuary word, ہیکل
+elsewhere; the temple courts: ہیکل کا صحن (B), ہیکل کا احاطہ (R). The
+elect: برگزیدے (L), چنے ہوئے (B, R). The Passover: عید فسح; Unleavened
+Bread: عید فطیر (L, B). The phylacteries: تعویذ; the tassels: پھندنے.
+Fixed formulas: Amen I say to you, آمین، میں تم سے کہتا ہوں (L), میں تم
+سے سچ کہتا ہوں (B), میں تمہیں سچ بتاتا ہوں (R); answered and said, جواب
+میں کہا (L), جواب دیا (B, R); little faith, اے کم اعتقادو (L), اے کم ایمان
+والو (B), تمہارا ایمان کتنا چھوٹا ہے (R).
+
+**Address.** Disciples and petitioners speak to Jesus with تو at L and
+آپ at B and R; opponents (Pharisees, Sadducees, the high priest, Pilate,
+the mockers at the cross) with تو at every level. Jesus speaks to one
+person with تو at L and تم at B and R, to a group with تم. In the
+parables a master or king speaks to a servant with تو, and a servant to a
+master with تو at L and آپ at B and R; the bridesmaids (25:11) and the
+nations at the judgment (25:37-44) use the disciples' forms. A town or
+Jerusalem is addressed with تو (L, B) and تم (R).
+
+**Units.** See section 4. Numbers are in words throughout Matthew, and
+hours of the day are named (27:45-46: دوپہر, سہ پہر تین بجے at B and R).
+
+**For reviewers.** Whether تو for opponents addressing Jesus reads as
+rude rather than hostile at B and R; whether the Urdu Bible's مقدِس and
+صوبہ دار still read; the units wordings where a verb must agree with both
+settings (20:9-10, 18:28, chapter 25); and آداب and زندہ باد for the
+soldiers' mock greeting (27:29).
