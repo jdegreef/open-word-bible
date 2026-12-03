@@ -1643,7 +1643,8 @@ class SiteTest(unittest.TestCase):
         # apostrophe stays one.
         text = 'Er sagte: "Sie werden sagen: \'Nein.\'" Jesus\' Wort, geht\'s.'
         shown = build_site.curl(text, "de")
-        self.assertEqual(shown, "Er sagte: \u201eSie werden sagen: \u201aNein.\u2018\u201c Jesus\u2019 Wort, geht\u2019s.")
+        self.assertEqual(shown, "Er sagte: \u201eSie werden sagen: \u201aNein.\u2018\u201c"
+                                " Jesus\u2019 Wort, geht\u2019s.")
         self.assertEqual(len(shown), len(text))
         # Inside a card's \u201e...\u201c the verse's own speech is single.
         self.assertEqual(build_site.quoted_inner("&bdquo;{}&ldquo;")("Er sagte: \u201eGeh.\u201c"),
