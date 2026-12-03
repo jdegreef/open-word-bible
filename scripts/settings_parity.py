@@ -79,7 +79,7 @@ DOCUMENTED = {
     ("pa", "deity_pronoun"): "docs/punjabi-style.md section 8: Gurmukhi has no capitals",
     ("pa", "gender"): "docs/punjabi-style.md section 8: Punjabi nouns for people are often already inclusive",
     ("bn", "gender"): "docs/bengali-style.md section 8: Bengali nouns and pronouns for people carry no gender",
-    ("bn", "deity_pronoun"): "docs/bengali-style.md section 8: Bengali has no capitals; তিনি is used for God everywhere",
+    ("bn", "deity_pronoun"): "docs/bengali-style.md section 8: Bengali script has no capitals",
     ("ar", "christos"): "docs/arabic-style.md section 8: المسيح is both the title Christ and the word Messiah",
     ("fa", "christos"): "docs/persian-style.md section 9: مسیح is both the name and the word Messiah",
     ("fa", "deity_pronoun"): "docs/persian-style.md section 4: Persian has no capitals and one third-person pronoun",
