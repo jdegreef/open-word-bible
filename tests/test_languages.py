@@ -1,6 +1,6 @@
 """The site in each interface language: English at the root, the others
 under their codes (/es/, /fr/, /sw/, /vi/, /ko/, /pt/, /am/, /hi/, /ru/, /uk/, /ja/, /id/, /zh/,
-/ar/, /tl/, /fa/, /pa/), the footer's language switch, and the message catalogs in i18n/."""
+/ar/, /tl/, /fa/, /pa/, /bn/), the footer's language switch, and the message catalogs in i18n/."""
 import html
 import json
 import re
@@ -209,6 +209,8 @@ class LanguagesTest(unittest.TestCase):
             return page_data(self.read(rel))
 
         for lang in build_site.LANGUAGES:
+            if not build_site.passages_in(lang):
+                continue  # no reader page yet (test_a_language_with_no_text_yet_has_every_page)
             rel, book = reader_chapter(lang)
             d = data(rel.lstrip("/") + "index.html")
             self.assertEqual(d["lang"], lang)
@@ -259,8 +261,9 @@ class LanguagesTest(unittest.TestCase):
 
     def test_a_language_with_no_text_yet_has_every_page(self):
         # A language is added before its first book is drafted (Japanese,
-        # Ukrainian, Indonesian): its pages show the English, in grey with
-        # a notice, its Read page lists no books and it offers no plan.
+        # Ukrainian, Indonesian, Urdu): its chapter pages are short stubs
+        # that lead to the English (build_site.chapter_stub), its Read page
+        # lists no books and it offers no plan.
         undrafted = [lang for lang in OTHERS if not build_site.passages_in(lang)]
         if not undrafted:
             self.skipTest("every language has text")
@@ -271,13 +274,9 @@ class LanguagesTest(unittest.TestCase):
             self.assertNotIn('class="book-tile"', read)
             chapter = self.read(f"{lang}/jhn/1/index.html")
             self.assertIn(html_tag(lang), chapter)
-            self.assertIn(html.escape(cat["reader.ui"]["partial"]), chapter)
-            text = re.search(r'<div class="text" id="text">.*?</div>', chapter, re.S)[0]
-            self.assertIn('lang="en"', text)
-            data = page_data(chapter)
-            self.assertEqual(data["lang"], lang)
-            self.assertTrue(data["records"])
-            self.assertNotIn(lang, data["texts"])
+            self.assertIn('class="prose chapter-stub"', chapter)
+            self.assertIn(html.escape(cat["reader.ui"]["not_in_language"]), chapter)
+            self.assertIn(f'href="{build_site.chapter_url("JHN", 1)}" hreflang="en"', chapter)
             plans = self.read(f"{lang}/plans/index.html")
             self.assertIn(cat["plans.none_link"], plans)
             self.assertFalse(build_site.available_plans(lang))

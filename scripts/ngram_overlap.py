@@ -24,7 +24,9 @@ alef, alef maqsura and teh marbuta forms folded, so that a voweled draft
 matches an unvoweled or differently voweled Bible. Gurmukhi words keep
 their vowel signs, and are compared without the addak (ੱ), the nukta and
 the halant, with tippi read as bindi: the 1945 Punjabi Bible's ਪੁੱਤ੍ਰ and a
-modern ਪੁੱਤਰ, or ਸ਼ and ਸ, are one word.
+modern ਪੁੱਤਰ, or ਸ਼ and ਸ, are one word. Bengali words are compared without
+the hasanta, nukta or chandrabindu, with ী ূ read as ি ু, so the Carey
+Bible's spelling and a modern one (খ্রীষ্ট, খ্রিস্ট) come closer.
 
 Our Old Testament verses are numbered as the Hebrew text is (a psalm's title
 is verse 1); the comparison Bibles, --extra files included, are taken to use
@@ -45,6 +47,7 @@ import argparse
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,7 +58,7 @@ from owb import markup, refs, versification  # noqa: E402
 # Our language codes and the open-bibles language codes.
 OPEN_BIBLE_LANGUAGE = {"en": "eng", "es": "spa"}
 
-_WORD = re.compile(r"(?:[^\W_]|[\u0a01-\u0a75])+(?:'[^\W_]+)*")
+_WORD = re.compile(r"(?:[^\W_]|[\u0981-\u09fe\u0a01-\u0a75])+(?:'[^\W_]+)*")
 _ARABIC_MARKS = re.compile("[\u0640\u064b-\u065f\u0670]")
 _ARABIC_LETTERS = str.maketrans({"ٱ": "ا", "أ": "ا", "إ": "ا", "آ": "ا", "ى": "ي", "ة": "ه"})
 # Gurmukhi: drop addak, nukta and halant, read tippi as bindi, and the
@@ -64,11 +67,20 @@ _GURMUKHI = str.maketrans({"\u0a71": None, "\u0a3c": None, "\u0a4d": None, "\u0a
                            "\u0a36": "\u0a38", "\u0a59": "\u0a16", "\u0a5a": "\u0a17",
                            "\u0a5b": "\u0a1c", "\u0a5e": "\u0a2b", "\u0a33": "\u0a32"})
 
+# Bengali: drop the hasanta, nukta and chandrabindu, read the long vowels ী ূ
+# as the short ones and khanda ta as ta, and ড় ঢ় য় as one letter whether
+# typed precomposed or with a nukta, so the Carey Bible's older spelling and
+# a modern one meet.
+_BENGALI = str.maketrans({"\u09cd": None, "\u09bc": None, "\u0981": None, "\u09c0": "\u09bf",
+                          "\u09c2": "\u09c1", "\u0988": "\u0987", "\u098a": "\u0989", "\u09ce": "\u09a4",
+                          "\u09dc": "\u09a1", "\u09dd": "\u09a2", "\u09df": "\u09af"})
+
 
 def words(text):
-    """The words of text, apostrophes kept inside words, Arabic and Gurmukhi
-    folded."""
+    """The words of text, apostrophes kept inside words, Arabic, Gurmukhi
+    and Bengali folded."""
     text = _ARABIC_MARKS.sub("", text.replace("’", "'")).translate(_ARABIC_LETTERS).translate(_GURMUKHI)
+    text = unicodedata.normalize("NFC", text).translate(_BENGALI)
     return _WORD.findall(text)
 
 
