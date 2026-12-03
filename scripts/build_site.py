@@ -632,7 +632,7 @@ def og_card_article(article):
 OG_LOCALES = {"en": "en_US", "es": "es_MX", "fr": "fr_FR", "sw": "sw_TZ", "vi": "vi_VN", "ko": "ko_KR",
               "pt": "pt_BR", "am": "am_ET", "hi": "hi_IN", "ru": "ru_RU", "uk": "uk_UA", "ja": "ja_JP",
               "id": "id_ID", "zh": "zh_CN", "ar": "ar_AR", "tl": "tl_PH", "fa": "fa_IR", "pa": "pa_IN",
-              "bn": "bn_IN"}
+              "ur": "ur_PK", "bn": "bn_IN"}
 
 
 def og_locale(lang):
@@ -9822,7 +9822,8 @@ _WIDE = {**{c: c - 0xFEE0 for c in range(0xFF01, 0xFF5F)}, 0x3000: 0x20}
 # Arabic-script letters written more than one way, as the backend's
 # search.ARABIC folds them (the marks go with the other combining marks).
 _ARABIC = {0x0640: None, 0x0622: 0x0627, 0x0623: 0x0627, 0x0625: 0x0627, 0x0671: 0x0627,
-           0x0624: 0x0648, 0x0626: 0x064A, 0x0649: 0x064A, 0x06CC: 0x064A, 0x06A9: 0x0643,
+           0x0624: 0x0648, 0x0626: 0x064A, 0x0649: 0x064A, 0x06CC: 0x064A, 0x06D2: 0x064A,
+           0x06A9: 0x0643, 0x06C1: 0x0647, 0x06BE: 0x0647, 0x06C3: 0x0629,
            **{0x0660 + i: 0x30 + i for i in range(10)},
            **{0x06F0 + i: 0x30 + i for i in range(10)},
            **{0x09E6 + i: 0x30 + i for i in range(10)}}   # and Bengali digits

@@ -64,9 +64,15 @@ DEITY_PRONOUN_PAIRS = {"zh": {("他", "祂"), ("你", "祢")}}
 # Persian has its own yeh, kaf and digits (ی ک ۰-۹); the Arabic ones look
 # the same in many fonts but are other letters to search, sorting and a
 # screen reader (docs/persian-style.md section 7).
+# Urdu likewise has its own yeh, kaf, heh and teh marbuta (\u06cc \u06d2 \u06a9
+# \u06c1 \u06be \u06c3) and shares Persian's digits (docs/urdu-style.md
+# section 7).
 FOREIGN_CHARACTERS = {"fa": (re.compile("[\u064a\u0643\u0660-\u0669]"),
                              "the Arabic \u064a, \u0643 or Arabic-Indic digits; Persian writes "
-                             "\u06cc, \u06a9 and \u06f0-\u06f9")}
+                             "\u06cc, \u06a9 and \u06f0-\u06f9"),
+                      "ur": (re.compile("[\u064a\u0649\u0643\u0647\u0629\u0660-\u0669]"),
+                             "the Arabic \u064a, \u0649, \u0643, \u0647, \u0629 or Arabic-Indic digits; "
+                             "Urdu writes \u06cc, \u06d2, \u06a9, \u06c1, \u06be, \u06c3 and \u06f0-\u06f9")}
 # Text is stored in logical order in every language and the site sets its
 # direction, so a rendering holds no direction marks or embeddings.
 DIRECTION_MARKS = re.compile("[\u200e\u200f\u202a-\u202e\u2066-\u2069]")

@@ -2,7 +2,7 @@
 (owb/languages.py), <html dir="rtl"> for a page in such a language, and a dir
 on text whose language reads the other way from what surrounds it
 (build_site.isolate_directions; web/site.js does the same for text the
-scripts add, tests/js/bidi.test.mjs). Arabic and Persian are the reading
+scripts add, tests/js/bidi.test.mjs). Arabic, Persian and Urdu are the reading
 languages written right to left; these tests also flag one for a while
 (Spanish, for the length of a test), and take the real flags away to check
 that with none, pages are as they were before."""
@@ -53,7 +53,7 @@ class DirectionTest(unittest.TestCase):
     def test_each_reading_language_reads_as_data_says(self):
         data = json.loads((ROOT / "data" / "languages.json").read_text(encoding="utf-8"))["reading"]
         self.assertEqual(languages.RTL_READING, tuple(lang["code"] for lang in data if lang.get("dir") == "rtl"))
-        self.assertEqual(set(languages.RTL_READING), {"ar", "fa"})
+        self.assertEqual(set(languages.RTL_READING), {"ar", "fa", "ur"})
         for code in languages.CODES:
             self.assertEqual(languages.direction(code), "rtl" if code in languages.RTL_READING else "ltr", code)
 

@@ -152,7 +152,7 @@ class SearchTest(unittest.TestCase):
 
 
 class ArabicFoldTest(unittest.TestCase):
-    """Arabic and Persian are typed with and without the short vowels, with
+    """Arabic, Persian and Urdu are typed with and without the short vowels, with
     hamza or without, and with either form of yeh and kaf: each way finds
     the others. The site's search.js folds as build_site.fold (and the API's
     search.fold) do."""
@@ -164,6 +164,11 @@ class ArabicFoldTest(unittest.TestCase):
         "\u0645\u0648\u0633\u0649": "\u0645\u0648\u0633\u064a",  # موسى: alef maqsura as yeh
         "\u06a9\u062a\u0627\u0628 \u0639\u06cc\u0633\u06cc":  # Persian ک and ی
             "\u0643\u062a\u0627\u0628 \u0639\u064a\u0633\u064a",
+        # Urdu ہ ھ ے ۃ and ۂ (ہ with hamza): بھائی کہا گئے رحمۃ کلمۂ
+        "\u0628\u06be\u0627\u0626\u06cc \u06a9\u06c1\u0627 \u06af\u0626\u06d2 "
+        "\u0631\u062d\u0645\u06c3 \u06a9\u0644\u0645\u06c2":
+            "\u0628\u0647\u0627\u064a\u064a \u0643\u0647\u0627 \u06af\u064a\u064a "
+            "\u0631\u062d\u0645\u0629 \u0643\u0644\u0645\u0647",
         "\u0627\u0644\u0644\u0640\u0640\u0647": "\u0627\u0644\u0644\u0647",  # tatweel
         "\u064a\u0648\u062d\u0646\u0627 \u0663:\u0661\u0666 \u06f3:\u06f1\u06f6":
             "\u064a\u0648\u062d\u0646\u0627 3:16 3:16",

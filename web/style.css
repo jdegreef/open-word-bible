@@ -131,6 +131,17 @@
 @font-face { font-family: "Noto Sans Arabic"; font-style: normal; font-weight: 700; font-display: swap;
   src: url(/fonts/noto-sans-arabic-arabic-700-normal.woff2) format("woff2"); unicode-range: U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF; }
 
+/* Urdu is read in Nastaliq (نستعلیق), the hanging script of Urdu print:
+   Noto Nastaliq Urdu, from @fontsource/noto-nastaliq-urdu@5.3.0, limited to
+   the same Arabic blocks. It is named only in the Urdu stacks below
+   (:root:lang(ur)), so Arabic and Persian pages, and pages in other
+   scripts, never download it; an Urdu verse quoted on another page is set
+   in Noto Naskh Arabic. Its digits take Urdu's own shapes. */
+@font-face { font-family: "Noto Nastaliq Urdu"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url(/fonts/noto-nastaliq-urdu-arabic-400-normal.woff2) format("woff2"); unicode-range: U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF; }
+@font-face { font-family: "Noto Nastaliq Urdu"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url(/fonts/noto-nastaliq-urdu-arabic-700-normal.woff2) format("woff2"); unicode-range: U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF; }
+
 /* Hindi's Devanagari script (देवनागरी): Noto Serif Devanagari beside Gentium
    and Fraunces, Noto Sans Devanagari beside Hanken Grotesk. From
    @fontsource/noto-serif-devanagari@5.3.0 and
@@ -424,6 +435,24 @@ body {
 }
 :lang(zh) { line-break: strict; overflow-wrap: break-word; }
 :lang(zh) em, :lang(zh) i, :lang(zh) cite { font-style: normal; }
+/* Urdu: Nastaliq for the reading text and headings, before Gentium and
+   Fraunces would take the Latin letters; the interface stays in Noto Sans
+   Arabic, which reads better at small sizes. Nastaliq's letters rise and
+   fall along a sloping line and need far taller lines than Naskh: the
+   reading text's leading is raised by a fifth (1.8 becomes about 2.2), with
+   the reader's compact and spacious choices kept relative to it, and the
+   other Nastaliq text and headings get room of their own. */
+:root:lang(ur) {
+  --display: "Fraunces", "Gentium Book Plus", "Noto Nastaliq Urdu", "Noto Naskh Arabic", Georgia, serif;
+  --serif: "Gentium Book Plus", "Noto Serif Hebrew", "Noto Nastaliq Urdu", "Noto Naskh Arabic", Georgia, serif;
+  --read-leading: 1.22;
+}
+:root:lang(ur)[data-leading="compact"] { --read-leading: 1.08; }
+:root:lang(ur)[data-leading="spacious"] { --read-leading: 1.44; }
+:root:lang(ur) :is(.votd-text, .lvl p, .lvl-text, .dek, .p-opening, .xref-text, .xr-pop-text, .cmp-text,
+  .ref-text, .creed, .guides, .vl-row dd, .a-summary, .hit-snippet, .iw-t) { line-height: 2.2; }
+:root:lang(ur) :is(h1, h2, h3, .a-title, .s-title, .book-name, .book-tile-name, .turn-name, .choice,
+  .brand-name) { line-height: 1.8; }
 /* The Arabic script (Arabic, Persian, Urdu) joins its letters, so tracking
    breaks words apart: the eyebrows, labels and small capitals that set
    letter-spacing set none in it, whatever their own rule says. It has no
