@@ -40,6 +40,7 @@ from owb import furigana, modules, notes as owb_notes, renumber, speakers, subse
 from owb.export import record_verses  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "scripts"))
+import book_redirects  # noqa: E402  (scripts/book_redirects.py)
 import indexnow  # noqa: E402  (scripts/indexnow.py)
 import minify  # noqa: E402  (scripts/minify.py)
 import more_pages  # noqa: E402  (scripts/more_pages.py)
@@ -1164,8 +1165,16 @@ def language_items(lang, path, translated=LANGUAGES, mark="", complete=None):
 
     def where(code):
         if complete is None or path is None or (code in complete and target(code) == path):
-            return ""
+            return share(code)
         return f' <span class="lang-where">{t(lang, "footer.not_translated")}</span>'
+
+    def share(code):
+        # A language still under way says how far it has got (review item
+        # 34): Arabic with 6% of its sentences reads as a whole Bible otherwise.
+        drafted, total = language_coverage()[code]
+        if not 0 < drafted < total:
+            return ""
+        return f' <span class="lang-where">{t(lang, "footer.partial", pct=min(99, round(100 * drafted / total)))}</span>'
 
     return "".join(
         f'<li><span class="lang-native" lang="{code}" aria-current="true">{owb_languages.native(code)}{mark}</span></li>' if code == lang
@@ -5710,6 +5719,9 @@ def worker_meta():
             "languages": list(LANGUAGES), "rtl": sorted(owb_languages.RTL), "rtlReading": bool(owb_languages.RTL_READING),
             "digits": owb_languages.DIGITS, "ot": list(refs.OT_CODES), "hebrewNumbers": hebrew_numbering(),
             "levelPaths": LEVEL_PATHS, "slots": WORKER_SLOTS,
+            # Readable book addresses (/john/3/ -> /jhn/3/), as render.yaml
+            # has them (scripts/book_redirects.py).
+            "slugs": book_redirects.sources(),
             # The comparison Bibles, whose verses are in editions/ (EDITIONS_DIR).
             "editions": [list(e) for e in EDITIONS],
             # {verse id: how many Logia commentators say something on it} (logia_verse_html).
@@ -6369,7 +6381,7 @@ def resume_link(lang, cls="button"):
     carries (footer_data), once for every page in the language."""
     return (f'<a class="{cls}" data-resume hidden data-label="{html.escape(t(lang, "resume.link"))}" '
             f'data-prefix="{url(lang, "")}" href="{url(lang, "/read/")}">'
-            f'{icon(ICONS["book"])}<span></span></a>')
+            f'{icon(ICONS["book"])}<span>{t(lang, "nav.read")}</span></a>')
 
 
 def save_button(book, chaps, lang):
@@ -7051,6 +7063,7 @@ def example_html(lang="en"):
 """
 
 
+@functools.lru_cache(maxsize=None)
 @functools.lru_cache(maxsize=None)
 def language_coverage():
     """Each reading language's share of the Bible's sentence records, as

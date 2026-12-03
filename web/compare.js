@@ -262,6 +262,12 @@
 
   function start() {
     var q = new URLSearchParams(location.search);
+    // /compare/jhn/3/16/ (render.yaml rewrites it to this page) is John 3:16.
+    var path = location.pathname.match(/\/compare\/([0-9a-z]{3})\/(\d+)\/(\d+)\/?$/i);
+    if (path && !q.get("v")) {
+      q.set("ref", path[1].toUpperCase() + "." + path[2] + "." + path[3]);
+      try { history.replaceState(null, "", location.pathname.slice(0, path.index) + "/compare/?ref=" + q.get("ref")); } catch (e) { /* file: */ }
+    }
     var vid = parse(q.get("v") || q.get("ref") || "") || DATA.start;
     if (q.get("ref") && !q.get("v")) {
       try { history.replaceState(null, "", "?v=" + vid); } catch (e) { /* file: */ }

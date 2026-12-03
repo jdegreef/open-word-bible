@@ -26,8 +26,20 @@ class CloudflareConfigTest(unittest.TestCase):
 
     def test_every_redirect(self):
         text = (ROOT / "render.yaml").read_text(encoding="utf-8")
-        self.assertEqual(len(self.routes), text.count("- type: redirect"))
+        import book_redirects
+        # Every redirect but the book names, which the Worker answers there.
+        self.assertEqual(len(self.routes), text.count("- type: redirect") - len(book_redirects.sources()))
         self.assertIn(("/about/status/", "/about/"), self.routes)
+        self.assertFalse([s for s, _d in self.routes if s.endswith("/*")])
+
+    def test_book_redirects_are_current(self):
+        import book_redirects
+        text = (ROOT / "render.yaml").read_text(encoding="utf-8")
+        self.assertIn(book_redirects.block(), text)
+        self.assertEqual(book_redirects.sources()["john"], "JHN")
+        self.assertEqual(book_redirects.sources()["1-corinthians"], "1CO")
+        self.assertEqual(book_redirects.sources()["psalm"], "PSA")
+        self.assertNotIn("jhn", book_redirects.sources())
 
     def test_within_cloudflare_limits(self):
         self.assertEqual(cloudflare_config.check(self.rules, self.routes), [])
@@ -48,3 +60,28 @@ class CloudflareConfigTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipUnless(__import__("shutil").which("node"), "needs Node")
+class WorkerAddressTest(unittest.TestCase):
+    """cloudflare/worker.js sends readable addresses where render.yaml does."""
+
+    def test_book_names_and_compare(self):
+        import subprocess
+
+        import book_redirects
+        with tempfile.TemporaryDirectory() as site:
+            (Path(site) / "_worker").mkdir()
+            meta = json.dumps({"slugs": book_redirects.sources()})
+            (Path(site) / "_worker" / "meta.json").write_text(meta, encoding="utf-8")
+            (Path(site) / "404.html").write_text("not found", encoding="utf-8")
+            paths = ["/john/3/16/", "/es/1-corinthians/13/", "/JHN/3/", "/psalm/23/", "/compare/jhn/3/16/", "/about/"]
+            out = subprocess.run(["node", str(ROOT / "tests" / "worker_harness.mjs"), site, *paths],
+                                 capture_output=True, text=True, check=True, cwd=ROOT)
+        got = {p: (r["status"], r["location"]) for p, r in json.loads(out.stdout).items()}
+        self.assertEqual(got["/john/3/16/"], (301, "https://openwordbible.org/jhn/3/16/"))
+        self.assertEqual(got["/es/1-corinthians/13/"], (301, "https://openwordbible.org/es/1co/13/"))
+        self.assertEqual(got["/JHN/3/"], (301, "https://openwordbible.org/jhn/3/"))
+        self.assertEqual(got["/psalm/23/"], (301, "https://openwordbible.org/psa/23/"))
+        self.assertEqual(got["/compare/jhn/3/16/"], (301, "https://openwordbible.org/compare/?ref=JHN.3.16"))
+        self.assertEqual(got["/about/"][0], 404)
