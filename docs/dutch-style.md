@@ -200,7 +200,11 @@ English:
   `{{deity_pronoun:zijn|Zijn}}`;
 - God or Jesus spoken to: `{{deity_pronoun:u|U}}`, `{{deity_pronoun:uw|Uw}}`
   (people speak to God with *u*, section 5);
-- the first person *ik*, *mij*, *me*, *mijn* takes **no span**;
+- God or Jesus speaking: `{{deity_pronoun:mijn|Mijn}}`, `{{deity_pronoun:mij|Mij}}`
+  wherever the English has a span on "my" or "me"; *ik* takes **no span**,
+  as English "I" takes none;
+- the child Jesus as *het kind* takes `{{deity_pronoun:het|Het}}` where the
+  English spans "him" (Matthew 2:8);
 - the unstressed forms *ie*, *'m* and *z'n* are never used for God.
 - A pronoun at the start of a sentence is written plainly with its capital
   and no span, as in English.
