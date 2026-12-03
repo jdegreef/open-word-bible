@@ -184,8 +184,10 @@ def _quotations(text, depth, level=1):
         # that closes nothing ("the disciples' feet"), unless it ends a
         # quotation open since before the sentence ('...'"). A curly one
         # (French and Spanish apostrophes) only ever closes a \u2018 it follows,
-        # except in Chinese, which has no apostrophes.
-        if want in "'\u2018" and not curly and ((after.isalnum() and after < "\u0250") or after == "{"
+        # except in Chinese, which has no apostrophes. Latin letters run to
+        # U+024F, with Hausa's hooked \u0253 and \u0257 beyond them.
+        if want in "'\u2018" and not curly and ((after.isalnum() and (after < "\u0250" or after in "\u0253\u0257"))
+                                                 or after == "{"
                                                  or (want not in stack and (after.isspace() or ch == "\u2019"))):
             continue
         if want not in stack and stack and want != stack[0]:

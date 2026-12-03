@@ -66,7 +66,15 @@ DEITY_PRONOUN_PAIRS = {"zh": {("他", "祂"), ("你", "祢")}}
 # screen reader (docs/persian-style.md section 7).
 FOREIGN_CHARACTERS = {"fa": (re.compile("[\u064a\u0643\u0660-\u0669]"),
                              "the Arabic \u064a, \u0643 or Arabic-Indic digits; Persian writes "
-                             "\u06cc, \u06a9 and \u06f0-\u06f9")}
+                             "\u06cc, \u06a9 and \u06f0-\u06f9"),
+                      # Hausa's hooked letters have look-alikes (\u0111, \u0183, \u0137), and
+                      # its glottal stop is the letter \u02bc, never a quotation mark
+                      # (Isra\u02bcila, \u02bcya\u02bcya); Niger's \u01b4 is written \u02bcy
+                      # in Nigeria (docs/hausa-style.md section 10).
+                      "ha": (re.compile("[\u0111\u0110\u0183\u0182\u018c\u018b\u0137\u0136\u01b4\u01b3]"
+                                        "|(?<=[^\\W\\d_])['\u2019](?=[^\\W\\d_])"),
+                             "a look-alike of \u0253, \u0257 or \u0199, \u01b4, or ' or \u2019 inside a word; "
+                             "Hausa writes \u0253 \u0257 \u0199 and the apostrophe \u02bc")}
 # Text is stored in logical order in every language and the site sets its
 # direction, so a rendering holds no direction marks or embeddings.
 DIRECTION_MARKS = re.compile("[\u200e\u200f\u202a-\u202e\u2066-\u2069]")

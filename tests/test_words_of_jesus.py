@@ -99,6 +99,14 @@ class QuotationsTest(unittest.TestCase):
         self.assertEqual(quoted("그는 '왕좌 회랑'을 만들었다. 그곳은 '재판 회랑'이라고도 불렸다."),
                          ["왕좌 회랑", "재판 회랑"])
 
+    def test_hausa_apostrophes(self):
+        # Hausa writes its glottal stop with the letter ʼ, which is no mark at
+        # all; a straight one inside a word before its hooked ɓ or ɗ is an
+        # apostrophe too, as before any other Latin letter.
+        self.assertEqual(quoted('Yesu ya ce, "Ku tafi wurin ʼyanʼuwana, ka faɗa wa Israʼila."'),
+                         ["Ku tafi wurin ʼyanʼuwana, ka faɗa wa Israʼila."])
+        self.assertEqual(quoted("Ya ce, 'Ka'ɓata shi, ka'ɗauka.'"), ["Ka'ɓata shi, ka'ɗauka."])
+
     def test_a_closing_quote_after_a_dash(self):
         self.assertEqual(quoted('God said, "and now, lest he live forever —"'), ["and now, lest he live forever —"])
 
