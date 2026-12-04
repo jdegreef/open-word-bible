@@ -65,6 +65,9 @@ file settles only the Arabic wording.
 | Alpha and Omega | *الألف والياء* | The first and last letters of the Arabic alphabet, as Arabic Bibles have it; a footnote gives the Greek letters. |
 | Ancient of Days | *القديم الأيام* | |
 | I AM WHO I AM (Exodus 3:14) | *أنا هو الذي هو* (L); *أنا الكائن* (B, R) | A footnote gives *أكون الذي أكون*. |
+| *Eloah* (God, in Job) | *الإله* (L); *الله* (B, R) | Job keeps *El* (*الله*), *Eloah* and *Shaddai* (*القدير*) apart at Literal, the same in both halves of the book. |
+| sons of God (*bene elohim*, Job) | *بنو الله* (L, B); *الكائنات السماوية* (R) | Job 1:6; 2:1; 38:7. Psalms 29:1 and 89:7 (*bene elim*): *بنو الآلهة* (L), *الكائنات السماوية*, *القوى السماوية* (B). The holy ones of God's council are *القدّيسون* (L, B); at Readable Job has *الكائنات السماوية* and Psalm 89 *الملائكة*: align. |
+| the accuser (*ha-satan*, Job 1–2) | *الشيطان* (L); *المشتكي* (B, R) | A title in Job, as the English levels have it. The human accuser of Psalm 109:6 is *متّهِم*. |
 
 ## 2. Key theological terms
 
@@ -120,6 +123,15 @@ rest.
 | miracle (*dynamis*) | *معجزة*, *أعمال قوّة* (L) | |
 | sign | *آية* | Key term. |
 | wonders (*terata*) | *العجائب* | *آيات وعجائب*. |
+| instruction (*torah* as teaching) | *التعليم* | Psalms (1; 19; 37; 40; 78; 89; 94; 105; 119) at every level, and a parent's teaching in Proverbs. The Law of Moses stays *الشريعة* (style §7); Proverbs 28–29 has *الشريعة* at Literal. |
+| precepts; statutes; testimonies; commandments; rulings (*mishpatim*, Psalms 19 and 119) | *أوامر* (L, B), *توجيهات* (R); *فرائض* (L, B), *قوانين* (R); *شهادات* (L, B), *ما أعلنته* (R); *وصايا*; *أحكام* | One Arabic word for each Hebrew word in all 176 verses of Psalm 119. The English has "judgments" for *mishpatim*. *كلمة* (R *كلام*) is for *dabar*, and *قول* for *imrah* (B, R *وعد* where the English says "promise"). |
+| the faithful (*hasid*, *hasidim*) | *الوفيّ*, *أوفياؤه* (L); *الأوفياء له*, *شعبه الوفيّ* (B) | The word of *hesed*. Readable differs: *من يخلص له*, *المخلصون له* (Psalms 1–41), *شعبه الأمين*, *الأمناء له*, *الأوفياء له* (Psalms 42–150, Proverbs 2:8): align. |
+| Abaddon; the pit (*bor*, *shahat*); the shades (*rephaim*) | *أبدّون* (L, B), *موضع الهلاك* (R); *الجبّ*, *الحفرة* (L), *الحفرة* (B), *القبر* (R); *الأخيلة* (L), *الموتى*, *أرواح الموتى* (B, R) | With Sheol as the Genesis row in section 13 (*الهاوية* at Literal, *عالم الأموات* at Balanced and Readable) in Job, Psalms, Proverbs, Ecclesiastes and the Song. Proverbs 15:11 and 27:20 have *موضع الهلاك* at Balanced, where the English says "Destruction". Psalm 88:5, 7 keeps *الجبّ* at Balanced: align. |
+| fool (*nabal*); fool (*ewil*); fool (*kesil*); fool (*sakal*); stupid (*ba'ar*) | *السفيه*; *الأحمق*; *الغبيّ*; *أحمق*; *بليد* | One word for each Hebrew word in Job, Psalms, Proverbs and Ecclesiastes. Folly: *الحماقة* (*iwwelet*, *siklut*), *الغباوة* (the woman Folly, Proverbs 9:13), *السفاهة* (*nebalah*, Job 42:8). Van Dyck's *الجاهل* means only the uneducated. |
+| the simple (*peti*); scorner (*lets*); sluggard | *البسطاء* (L), *السذّج* (B), *من يسهل خداعهم* (R); *المستهزئ* (L, B), *الساخر* (R); *الكسلان* | Proverbs; Psalm 1:1 has *المستهزئون* (L, B), *الساخرون* (R). |
+| wisdom; understanding; knowledge; discipline (*musar*); rebuke | *الحكمة*; *الفهم*; *المعرفة*; *التأديب*; *التوبيخ* | Proverbs, Job and Ecclesiastes. Where two words for understanding stand together: *التمييز*, *البصيرة*. Prudence, the prudent: *الفطنة*, *الفطِن*; discretion: *التدبير*; sound wisdom: *رأي سديد*; insight: *التعقّل*. |
+| fear of the LORD; those who fear him | `مخافة {{divine_name:الرب\|يهوه}}` (L, B), *إكرام … بمهابة* (R); *خائفوه* (L), *من يخافونه* (B), *الذين يهابونه* (R) | Job 28:28, Psalms, Proverbs. Ecclesiastes' "fear God": *خاف الله* (L, B), *أكرم الله بمهابة* (R). |
+| breath, vapor (*hevel*) | *نفخة* (L, B); *نفخة هواء* (R) | Ecclesiastes (with *لا شيء يدوم* at 1:2 and 12:8 Readable), Job 7:16, Psalms 39; 62; 78:33; 94:11; 144:4, Proverbs 21:6; 31:30 at Literal. Van Dyck's word is *باطل*, which the drafts keep for empty talk and "in vain" (Job 9:29; 21:34; 35:16). Proverbs 21:6 Balanced has *بخار*. |
 
 ## 3. Worship and the sanctuary
 
@@ -172,8 +184,19 @@ rest.
 | *miktam* | *مِكتام* | Transliterated, with the English decision's note. |
 | Selah | *سلاه* | |
 | to the choirmaster | *لقائد المرنّمين* | |
-| Song of Ascents | *ترنيمة المصاعد* | |
+| Song of Ascents | *ترنيمة المصاعد* (L, B); *ترنيمة للصعود إلى أورشليم* (R) | Psalms 120–134. |
 | lyre; harp; cymbals; trumpet | *العود*; *الرباب*; *الصنوج*; *البوق* | |
+| A psalm of David; Of David; A prayer of David | *مزمور لداود*; *لداود*; *صلاة لداود* (L, B); *مزمور كتبه داود*; *كتبه داود*; *صلاة كتبها داود* (R) | Readable names the author (style §11). Literal writes *لقائد المرنّمين:* with a colon where the English Literal has one. |
+| of the sons of Korah; of Asaph | *لبني قورح*; *لآساف* (L, B); *لعائلة قورح*; *كتبه آساف* (R) | |
+| with stringed instruments; for the flutes | *بآلات وترية* (L), *مع آلات وترية* (B), *يُرنَّم مع آلات وترية* (R); *على النايات* (L, B), *يُرنَّم مع النايات* (R) | Psalms 4; 5; 6; 54; 55; 61; 67; 76. |
+| *sheminith*; *gittith*; *shiggaion*; *higgaion* | *على الشمينيت* (L, B), *على لحن «الثامنة»* (R); *على الجتّية* (L, B), *على لحن «الجتّية»* (R); *شجّايون* (L, B), *ترنيمة* (R); *هجّايون* | Psalms 6; 12; 8; 81; 84; 7; 9:17. |
+| tune names in the titles | *موت لبّين*; *أيّيلت هشّاحر*; *شوشنّيم*; *شوشن عيدوت*; *شوشنّيم عيدوت*; *علاموت*; *محلة*; *محلة لعنّوت*; *يونة إيلم رحوقيم*; *«لا تُهلك»* | Transliterated at Literal and Balanced after *على*. Readable has *على لحن «…»* with the name translated: *«غزالة الفجر»* (22), *«السوسن»* (45; 69), *«سوسنة العهد»* (60), *«سوسن العهد»* (80), *«حمامة صامتة في البعيد»* (56), *للأصوات العالية* (46), *على لحن لأوقات الألم* (88). |
+| for Jeduthun; on Jeduthun | *ليدوثون*; *على يدوثون* (L), *على طريقة يدوثون* (B), *على أسلوب يدوثون* (R) | Psalms 39; 62. Psalm 77 has *على يدوثون* at Balanced and *ليدوثون* at Readable, as its English: align. |
+| to bring to remembrance | *للتذكير* (L, B); *للتذكير أمام الله* (R) | Psalms 38; 70. |
+| Hallelujah; Praise the LORD (*hallelu-Yah*) | *هللويا*; `سبّحوا {{divine_name:الرب\|ياه}}` | Whichever the English level has. |
+| how blessed (*ashre*) | *طوبى لـ* (L, B); *ما أسعد* (R) | Psalms, Proverbs, Job 5:17. |
+| for his steadfast love endures forever | *لأن إلى الأبد محبته الثابتة* (L); *لأن محبته الثابتة تدوم إلى الأبد* (B); *لأن محبته التي لا تتغيّر تبقى إلى الأبد* (R) | Psalms 100; 106; 107; 118; 136 and 1 Chronicles 16:34, after `احمدوا {{divine_name:الرب\|يهوه}} لأنه صالح` (L, B), *اشكروا* (R). |
+| a new song; Amen and amen | *نشيد جديد*; *آمين وآمين* (L, B), *آمين! آمين!* (R) | Psalms 33; 40; 96; 98; 144; 149. The doxologies of 41:14; 72:19; 89:53. |
 
 ## 5. Officials, family and society
 
@@ -641,3 +664,40 @@ Names and terms a drafter added, in the book where they first appear.
 | 2 Kings | the runners; the Carites; the bronze serpent | *السعاة* (L), *الحرس* (B, R); *الكاريّون*; *نحشتان* | 1 Kings 14:27; 2 Kings 10:25; 11:4; 18:4. |
 | 2 Kings | Chaldeans | *الكلدانيون* (L, B); *البابليون* (R) | 2 Kings 24–25, as the English Readable. |
 | 2 Kings | skin disease (Naaman, Azariah) | *برص*, *أبرص* (L); *مرض جلدي خطير* (B, R) | 2 Kings 5; 7; 15:5. As the Leviticus row. |
+| Job | Job's friends and family | *أليفاز التيماني*, *بلدد الشوحي*, *صوفر النعماتي*, *أليهو بن برخئيل البوزي*, *عشيرة رام*; *يميمة*, *قصيعة*, *قرن هفّوك* | Job 2:11; 32:2; 42:14. |
+| Job | places and peoples | *عوص*; *الكلدانيون*; *تيماء*; *أوفير*; *كوش* | Job 1:1, 17; 6:19; 22:24; 28:19. *تيماء* (Tema) is the oasis, not Teman. |
+| Job | Sheba, the Sabeans | *سبأ* (L); *السبئيون* (B, R) | Job 1:15; 6:19, the living Arabic name. Genesis 10, 1 Kings 10 and Psalm 72 have *شبا*: align. |
+| Job | Leviathan; Rahab; Behemoth | *لوياثان*; *رهب*; *بهيموث* | Job 3:8; 9:13; 26:12; 40:15, 25; Psalms 74:14; 89:11; 104:26. Readable adds *وحش البحر* where the English explains the name; Rahab as a name for Egypt (Psalm 87:4) is *مصر* at Readable. |
+| Job | the Bear; Orion; the Pleiades; Mazzaroth | *الدبّ*; *الجبّار*; *الثريّا*; *مزّاروت* | Job 9:9; 38:31–32. |
+| Job | the godless (*hanef*); integrity; arbiter; mediator | *الفاجر*; *كمال* (L), *استقامة* (B); *حَكَم*; *وسيط* | Job 9:33; 31:6; 33:23; 34:30. The ransom of 33:24 is *فدية* (section 2). |
+| Job | "bless" written for curse; deep darkness (*tsalmaveth*) | *جدّف على* (L, B), *أهان* (R); *ظلام دامس* (L), *عتمة حالكة* (B) | Job 1:5, 11; 2:5, 9. Psalm 23:4 has the same pair for the darkness. |
+| Job | animals of chapters 38–41 | *الوعول*, *الأيائل*, *الفرا*, *حمار الوحش*, *الثور الوحشي*, *النعام*, *اللقلق*, *الباز*, *الصقر* | *الثور الوحشي* (*re'em*) also in Psalm 29:6. |
+| Job | precious stones of chapter 28 | *الياقوت الأزرق*; *الجزع*; *الزبرجد* | Job 28:6, 16, 19. |
+| Psalms | people in the titles | *يدوثون*; *هيمان الأزراحي*; *إيثان الأزراحي*; *كوش البنياميني*; *أبيمالك* | Psalms 7; 34; 39; 62; 77; 88; 89. |
+| Psalms | places | *مصعر*; *صافون*; *صلمون*; *وادي الملح*; *أرام النهرين*; *أرام صوبة*; *سريون*; *وادي باكا*; *يعار*; *أفراتة*; *مريبة*; *مسّة*; *بعل فغور*; *فلسطيّة* | Psalms 42:7; 48:3; 68:15; 60:2; 29:6; 84:7; 132:6; 95:8; 106:28; 60:10. Readable has *جبل حرمون* for Sirion. |
+| Psalms | peoples and lands | *جبال*; *الهاجريون*; *ماشك*; *قيدار*; *ترشيش*; *شبا* and *سبا* | Psalms 83:7–8; 120:5; 72:10. *جبال* is Gebal. Oreb and Zeeb (83:12) are translated, as the Judges row. |
+| Psalms | Most High at Readable; his anointed | *الإله الذي فوق الجميع* (R); *مسيحه* (L), *ملكه الممسوح* (B), *الملك الذي مسحه* (R) | Literal and Balanced have *العلي* (section 1). Psalm 2:2. |
+| Psalms | courts of the LORD's house; sanctuary | *ديار* (L, B), *ساحات* (R); *مَقدِس* | Psalms 65; 84; 92; 96; 100; 116; 135. The plural of *الدار* (section 3). |
+| Psalms | be gracious to me; Arise, LORD | *تحنّن عليّ* (L, B), *تلطّف بي* (R); *انهض يا* (L), *قم يا* (B, R) | As Psalms 1–41 settled them. |
+| Psalms | give thanks (*yadah*) | *حمد* (L), *شكر* (B, R) in Psalms 1–41; *شكر* at every level in Psalms 42–89; *حمد* (L, B), *شكر* (R) in Psalms 90–150 | Section 2 has *حمد* at Literal and Balanced. The refrain psalms and 1 Chronicles 16 agree (*احمدوا* at Literal and Balanced); the rest is left as drafted: align. |
+| Psalms | sing praise (*zamar*); sing (*shir*); praise (*hillel*) | *رنّم*; *أنشد*, *غنّى*; *سبّح* | Psalms 57 and 60 with 108 keep *أنشد* and *أرتّل*; Psalms 90–150 have *غنّى* for *shir*. |
+| Psalms | take refuge (*hasah*) | *احتمى بـ* (L), *اتّخذ … ملجأ* (B), *لجأ إلى* (R) | Psalms 1–41, 90–150. Psalms 42–72 have *لجأ* at Literal, to keep the root of *ملجأ*, and 118:8–9 *الالتجاء*: align. |
+| Psalms | trust (*batah*) | *وثق بـ* (L, R), *اتّكل على* (B) | Psalms 1–41. Psalms 42–150 mostly have *اتّكل على* at Literal: align. |
+| Psalms | needy (*evyon*); afflicted (*ani*); poor, weak (*dal*) | *المحتاج*; *البائس*; *المسكين* | Proverbs the same, with *الفقير* for *rash*. |
+| Psalms | workers of iniquity; forever and ever | *فاعلو الإثم* (L), *من يمارسون الشرّ* (B), *من يعملون الشرّ* (R); *إلى الدهر والأبد* (L), *إلى أبد الآبدين* (B), *إلى الأبد* (R) | As Psalms 1–41 settled them. |
+| Psalms | ram's horn (*shofar*) | *البوق* | Psalms 81:4; 150:3; Job 39:24. Psalm 47:6 has *بوق القرن* and 98:6 *قرن الكبش*: align. |
+| Psalms | rock badger (*shafan*) | *الوبر* | Psalm 104:18. Proverbs 30:26 has *الوبار*: align. |
+| Psalms | Lord (*Adonai*) in address | *يا ربّ* with no span; *يا إلهي وربّي* | Psalms 35:23; 38; 86. |
+| Proverbs | people of chapters 30–31 | *آجور بن ياقة*; *إيثيئيل*; *أكّال*; *لموئيل* | Proverbs 30:1; 31:1. The oracle (*massa*) is *النبوءة*. |
+| Proverbs | stand surety; neighbor; strong drink | *ضمن* (L), *كفل* (B); *قريبك*; *المسكر* | Proverbs 6:1; 20:16; 27:13; 31:4. Readable has *الشراب المُسكر* where the English says "beer". |
+| Proverbs | an abomination to the LORD | `رجس عند {{divine_name:الرب\|يهوه}}` (L); *مكروه عند* (B, R) | *عند*, since the span cannot follow *لـ*. |
+| Proverbs | a future (*aharit*) | *مستقبل* | Proverbs 23:18; 24:14, 20. The cognate *آخرة* names the afterlife in Islamic usage. |
+| Ecclesiastes | Qoheleth | *قوهلت* (L); *المعلّم* (B, R) | As the English levels. *الجامعة* is the familiar name of the book. |
+| Ecclesiastes | under the sun; a chasing of wind | *تحت الشمس* (L, B), *على هذه الأرض*, *في هذا العالم* (R); *سعي وراء ريح* (L), *مطاردة للريح* (B), *كمن يحاول أن يمسك الريح* (R) | Van Dyck has *قبض الريح*. |
+| Ecclesiastes | gain; toil; portion; task; fate | *ربح*; *كدّ* (L), *تعب*, *العمل الشاقّ* (B, R); *نصيب*; *شغل* (L), *مهمّة* (B, R); *مصير* | *yitron*, *'amal*, *heleq*, *'inyan*, *miqreh*. |
+| Ecclesiastes | life-breath (*ruach*); vexation; the messenger; judgment | *روح*, *نسمة* (11:5); *الكدر*; *المبعوث*; *الدينونة* | Ecclesiastes 3:19–21; 5:5; 11:9; 12:7, 14. The word for *hevel* (section 2) is kept for that word alone. |
+| Song of Songs | my beloved (*dodi*); my love (*ra'yati*); love, caresses (*dodim*) | *حبيبي*; *رفيقتي* (L), *حبيبتي* (B, R); *مداعبات* (L), *حبّ* (B, R) | Love is *الحبّ* in this book. The kasra is written on the feminine *ـكِ* to show who is addressed. |
+| Song of Songs | daughters of Jerusalem | *بنات أورشليم* (L); *نساء أورشليم* (B, R) | Addressed in the feminine plural. |
+| Song of Songs | the Shulammite and other names | *الشولمّية*; *عمّيناديب*; *باتر*; *أمانة*; *سنير*; *بث ربّيم*; *بعل هامون*; *قيدار* | Song 1:5; 2:17; 4:8; 6:12; 7:1, 5; 8:11. Van Dyck has *شولميث*. |
+| Song of Songs | plants and spices | *سوسن*; *زعفران*; *الناردين*; *الحنّاء*; *اللفّاح*; *قصب الطيب*; *عود* | Lily, crocus and saffron, nard, henna, mandrakes, calamus, aloes. |
+| Song of Songs | the woman's veil; garden; orchard; litter; carriage | *خمار*; *حديقة*; *بستان*; *سرير* (L), *محفّة* (B, R); *هودج* | Song 3:7, 9; 4:1, 12–13. *حديقة* and *بستان* keep *الجنّة* and *فردوس* out of the poem. |
