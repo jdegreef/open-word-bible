@@ -114,6 +114,16 @@
           "L": "Huwag maging mga guro ang marami [sa inyo], mga kapatid ko, yamang nalalaman ninyo na tatanggap kami ng mas mabigat na hatol.",
           "B": "Huwag maging guro ang marami sa inyo, mga kapatid ko, sapagkat alam ninyong kaming mga nagtuturo ay hahatulan nang mas mahigpit.",
           "R": "Mga kapatid ko, hindi dapat maging guro ang marami sa inyo. Alam ninyo na kaming mga guro ay hahatulan nang mas mahigpit kaysa sa iba."
+        },
+        "de": {
+          "L": "Werdet nicht viele Lehrer, meine {{gender:Brüder und Schwestern|Brüder}}, da ihr wisst, dass wir ein schwereres Urteil empfangen werden.",
+          "B": "Nicht viele von euch sollten Lehrer werden, meine {{gender:Brüder und Schwestern|Brüder}}, denn ihr wisst, dass wir, die lehren, strenger beurteilt werden.",
+          "R": "Meine {{gender:Brüder und Schwestern|Brüder}}, nicht viele von euch sollten Lehrer werden. Ihr wisst, dass wir Lehrer strenger beurteilt werden als andere."
+        },
+        "nl": {
+          "L": "Laten niet velen [van jullie] leraar worden, mijn {{gender:broeders en zusters|broeders}}, want jullie weten dat wij een zwaarder oordeel zullen ontvangen.",
+          "B": "Niet velen van jullie moeten leraar worden, mijn {{gender:broeders en zusters|broeders}}, want jullie weten dat wij die onderwijzen strenger beoordeeld zullen worden.",
+          "R": "Mijn {{gender:broeders en zusters|broeders}}, niet veel van jullie moeten leraar worden. Jullie weten dat wij leraren strenger beoordeeld zullen worden dan anderen."
         }
       },
       "decisions": [
@@ -916,6 +926,16 @@
           "L": "Sapagkat tayong lahat ay natitisod sa maraming [paraan].",
           "B": "Sapagkat tayong lahat ay natitisod sa maraming paraan.",
           "R": "Tayong lahat ay natitisod at nagkakamali sa maraming paraan."
+        },
+        "de": {
+          "L": "Denn wir alle straucheln oft.",
+          "B": "Denn wir alle straucheln auf vielerlei Weise.",
+          "R": "Wir alle stolpern und tun auf viele Arten Unrecht."
+        },
+        "nl": {
+          "L": "Want wij struikelen allen in veel [opzichten].",
+          "B": "Want wij allemaal struikelen op veel manieren.",
+          "R": "Wij allemaal struikelen en doen op veel manieren verkeerd."
         }
       },
       "decisions": [
@@ -1157,6 +1177,16 @@
           "L": "Kung ang sinuman ay hindi natitisod sa salita, ito ay {{gender:taong|lalaking}} ganap, na may kakayahang rendahan din ang buong katawan.",
           "B": "Ang sinumang hindi natitisod sa kaniyang sinasabi ay taong ganap, na kayang rendahan pati ang buong katawan.",
           "R": "Halimbawa, may taong hindi kailanman natitisod sa kaniyang sinasabi. Ganap at may sapat na gulang ang taong iyon. Kaya rin niyang pigilan ang buo niyang katawan, gaya ng pagpigil ng mangangabayo sa kabayo sa pamamagitan ng renda."
+        },
+        "de": {
+          "L": "Wenn jemand im Wort nicht strauchelt, der [ist] ein vollkommener Mensch, fähig, auch den ganzen Leib zu zügeln.",
+          "B": "Wer in dem, was er sagt, nicht strauchelt, ist ein vollkommener Mensch, fähig, auch den ganzen Körper im Zaum zu halten.",
+          "R": "Angenommen, jemand stolpert nie in dem, was er sagt. Dieser Mensch ist vollständig und reif. Er kann auch seinen ganzen Körper lenken, so wie ein Reiter ein Pferd mit dem Zaum lenkt."
+        },
+        "nl": {
+          "L": "Als iemand in woord niet struikelt, die [is] een volmaakt mens, in staat ook het hele lichaam te beteugelen.",
+          "B": "Wie niet struikelt in wat hij zegt, is een volmaakt mens, in staat ook het hele lichaam in toom te houden.",
+          "R": "Stel dat iemand nooit struikelt in wat hij zegt. Die mens is compleet en volwassen. Hij kan ook zijn hele lichaam besturen, zoals een ruiter een paard bestuurt met een teugel."
         }
       },
       "decisions": [
@@ -1610,6 +1640,86 @@
           "reason": "Anēr here means any person.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59003002013"
+          ],
+          "choice": "Mensch or Menschen, which includes women and men",
+          "alternatives": [
+            "Mann or Männer, with a gender span"
+          ],
+          "reason": "German Mensch already covers anyone, so the English gender span is not needed.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-2",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59003002006"
+          ],
+          "choice": "generic wer, jemand or jeder with er and sein, without a gender span",
+          "alternatives": [
+            "a gender span naming both women and men"
+          ],
+          "reason": "German generic wer, jemand and jeder take er and sein for anyone; naming both sexes here would be heavy and add nothing to the sense.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59003002013"
+          ],
+          "choice": "mens or mensen, which includes women and men",
+          "alternatives": [
+            "man or mannen, with a gender span"
+          ],
+          "reason": "Dutch mens already covers anyone, so the English gender span is not needed.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-2",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59003002006"
+          ],
+          "choice": "generic wie, iemand or ieder with hij and zijn, without a gender span",
+          "alternatives": [
+            "a gender span naming both women and men"
+          ],
+          "reason": "Dutch generic wie, iemand and ieder take hij and zijn for anyone; naming both sexes here would be heavy and add nothing to the sense.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -1911,6 +2021,16 @@
           "L": "Ngayon, kung inilalagay natin ang mga bokado sa bibig ng mga kabayo upang sumunod sila sa atin, ibinabaling din natin ang buo nilang katawan.",
           "B": "Kapag nilalagyan natin ng bokado ang bibig ng mga kabayo upang sumunod sila sa atin, naibabaling din natin ang buo nilang katawan.",
           "R": "Naglalagay tayo ng maliit na bokado sa bibig ng kabayo upang sumunod ito sa atin. Sa gayon ay naibabaling natin ang buo nitong katawan."
+        },
+        "de": {
+          "L": "Wenn wir aber den Pferden die Zäume in die Mäuler legen, damit sie uns gehorchen, lenken wir auch ihren ganzen Leib.",
+          "B": "Wenn wir den Pferden Zaumzeug ins Maul legen, damit sie uns gehorchen, lenken wir damit ihren ganzen Körper.",
+          "R": "Wir legen einem Pferd ein kleines Gebiss ins Maul, damit es uns gehorcht. Dann können wir seinen ganzen Körper lenken."
+        },
+        "nl": {
+          "L": "Als wij nu de paarden het bit in de mond leggen opdat zij ons gehoorzamen, sturen wij ook hun hele lichaam.",
+          "B": "Wanneer we paarden een bit in de bek leggen om ze ons te laten gehoorzamen, sturen we daarmee hun hele lichaam.",
+          "R": "We leggen een paard een klein bit in de bek om het ons te laten gehoorzamen. Dan kunnen we zijn hele lichaam laten draaien."
         }
       },
       "decisions": [
@@ -2385,6 +2505,16 @@
           "L": "Narito, ang mga barko rin: bagaman napakalaki ng mga ito at itinataboy ng malalakas na hangin, ibinabaling ang mga ito ng napakaliit na timon saanman naisin ng udyok ng umuugit.",
           "B": "Tingnan din ninyo ang mga barko. Napakalaki ng mga ito at itinataboy ng malalakas na hangin, ngunit ibinabaling ng napakaliit na timon saanman naisin ng timonel.",
           "R": "O isipin ninyo ang mga barko. Napakalaki ng mga ito, at itinutulak ng malalakas na hangin. Ngunit isang napakaliit na timon ang nagbabaling sa mga ito saanman gustong pumunta ng timonel."
+        },
+        "de": {
+          "L": "Siehe, auch die Schiffe, so gewaltig sie sind und so harte Winde sie treiben, werden mit einem winzigen Ruder gesteuert, wohin der Drang des Steuernden will.",
+          "B": "Oder seht die Schiffe an. Sie sind so groß, und heftige Winde treiben sie, und doch lenkt ein ganz kleines Ruder sie dorthin, wohin der Steuermann will.",
+          "R": "Oder denkt an Schiffe. Sie sind sehr groß, und starke Winde treiben sie voran. Aber ein ganz kleines Ruder lenkt sie, wohin der Steuermann will."
+        },
+        "nl": {
+          "L": "Zie ook de schepen: hoewel ze zo groot zijn en door harde winden voortgedreven worden, worden ze door een heel klein roer gestuurd waarheen de wil van de stuurman wil.",
+          "B": "Of kijk naar schepen. Ze zijn zo groot, en woeste winden drijven ze voort, en toch stuurt een heel klein roer ze waarheen de stuurman wil.",
+          "R": "Of denk aan schepen. Ze zijn heel groot, en sterke winden duwen ze voort. Maar een heel klein roer stuurt ze waarheen de stuurman wil."
         }
       },
       "decisions": [
@@ -2936,6 +3066,16 @@
           "L": "Gayundin naman ang dila ay isang maliit na bahagi [ng katawan], at nagmamalaki ito ng malalaking bagay.",
           "B": "Ganoon din ang dila: maliit na bahagi ito ng katawan, ngunit malalaking bagay ang ipinagmamalaki nito.",
           "R": "Ganoon din ang dila. Maliit na bahagi ito ng katawan, ngunit malalaking bagay ang ipinagyayabang nito."
+        },
+        "de": {
+          "L": "Ebenso ist die Zunge ein kleines Glied und prahlt mit Großem.",
+          "B": "Genauso ist die Zunge ein kleiner Teil des Körpers, und doch prahlt sie mit großen Dingen.",
+          "R": "So ist es mit der Zunge. Sie ist ein kleiner Teil des Körpers, aber sie prahlt mit großen Dingen."
+        },
+        "nl": {
+          "L": "Evenzo is de tong een klein lid en zij pocht op grote dingen.",
+          "B": "Zo is ook de tong een klein deel van het lichaam, en toch pocht ze op grote dingen.",
+          "R": "Zo is het met de tong. Ze is een klein deel van het lichaam, maar ze schept op over grote dingen."
         }
       },
       "decisions": [
@@ -3319,6 +3459,16 @@
           "L": "Narito, kay liit na apoy ang nagpapaliyab sa kay laking gubat!",
           "B": "Tingnan ninyo kung gaano kaliit ang apoy na nakasusunog ng napakalaking gubat!",
           "R": "Isipin ninyo ito. Ang isang maliit na ningas ay kayang sumunog ng isang buong malaking gubat."
+        },
+        "de": {
+          "L": "Siehe, wie klein ein Feuer, wie großen Wald es anzündet!",
+          "B": "Seht, wie eine kleine Flamme einen so großen Wald in Brand setzen kann!",
+          "R": "Denkt nur einmal nach. Eine winzige Flamme kann einen ganzen großen Wald in Brand setzen."
+        },
+        "nl": {
+          "L": "Zie, hoe klein een vuur, hoe groot een bos het in brand zet!",
+          "B": "Kijk hoe een klein vlammetje zo’n groot bos in brand kan zetten!",
+          "R": "Denk er eens over na. Een piepklein vlammetje kan een heel groot bos in brand zetten."
         }
       },
       "decisions": [
@@ -3694,6 +3844,16 @@
           "L": "At ang dila [ay] apoy. Bilang sanlibutan ng kawalang-katuwiran, ang dila ay nakalagay sa gitna ng ating mga bahagi, na dinudungisan ang buong katawan at pinagliliyab ang gulong ng pag-iral, at pinagliliyab naman ng Gehenna.",
           "B": "At ang dila ay apoy. Nakalagay ito sa gitna ng mga bahagi ng ating katawan bilang isang sanlibutan ng kasamaan: dinudungisan nito ang buong katawan, sinisilaban ang buong takbo ng buhay, at ito mismo ay sinisilaban ng impiyerno.",
           "R": "Ang dila ay apoy rin. Isa itong buong sanlibutan ng kasamaan, doon sa gitna ng mga bahagi ng ating katawan. Dinudungisan nito ang buong katawan. Sinisilaban nito ang buong buhay ng tao, at ang apoy nito ay galing sa impiyerno."
+        },
+        "de": {
+          "L": "Auch die Zunge [ist] ein Feuer. Als die Welt der Ungerechtigkeit steht die Zunge unter unseren Gliedern, die den ganzen Leib befleckt und das Rad des Daseins in Brand setzt und von der Gehenna in Brand gesetzt wird.",
+          "B": "Und die Zunge ist ein Feuer. Sie nimmt unter den Teilen unseres Körpers ihren Platz ein als eine Welt des Unrechts: Sie befleckt den ganzen Körper, sie setzt den ganzen Lauf des Lebens in Brand, und sie selbst wird von der Hölle in Brand gesetzt.",
+          "R": "Auch die Zunge ist ein Feuer. Sie ist eine ganze Welt des Bösen, mitten unter den Teilen unseres Körpers. Sie beschmutzt den ganzen Körper. Sie setzt das ganze Leben in Brand, und ihr Feuer kommt aus der Hölle."
+        },
+        "nl": {
+          "L": "Ook de tong [is] een vuur. Als de wereld van de ongerechtigheid staat de tong onder onze leden, die het hele lichaam bevlekt en het rad van het bestaan in vlam zet, en door de Gehenna in vlam gezet wordt.",
+          "B": "En de tong is een vuur. Ze neemt haar plaats in onder de delen van ons lichaam als een wereld van onrecht: ze bevlekt het hele lichaam, ze zet de hele loop van het leven in brand, en ze wordt zelf door de hel in brand gezet.",
+          "R": "Ook de tong is een vuur. Ze is een hele wereld van kwaad, daar tussen de delen van ons lichaam. Ze bevuilt het hele lichaam. Ze zet het hele leven in brand, en haar vuur komt uit de hel."
         }
       },
       "decisions": [
@@ -4720,6 +4880,16 @@
           "L": "Sapagkat ang bawat uri ng mababangis na hayop at mga ibon, ng mga gumagapang at mga nilalang sa dagat, ay napaaamo at napaamo na ng uri ng tao.",
           "B": "Ang bawat uri ng mabangis na hayop at ibon, ng hayop na gumagapang at nilalang sa dagat, ay napaaamo at napaamo na ng sangkatauhan.",
           "R": "Kayang paamuin ng tao ang lahat ng uri ng hayop: mababangis na hayop, mga ibon, mga hayop na gumagapang, at mga nilalang sa dagat. Napaamo na ng tao ang lahat ng ito."
+        },
+        "de": {
+          "L": "Denn jede Art von wilden Tieren und Vögeln, von Kriechtieren und Meerestieren wird gezähmt und ist gezähmt worden durch die menschliche Art.",
+          "B": "Jede Art von wilden Tieren und Vögeln, von Kriechtieren und Meerestieren wird von der Menschheit gezähmt und ist gezähmt worden.",
+          "R": "Menschen können jede Art von Tieren zähmen: wilde Tiere, Vögel, Kriechtiere und Tiere im Meer. Menschen haben sie alle gezähmt."
+        },
+        "nl": {
+          "L": "Want elke soort van wilde dieren en vogels, van kruipende dieren en zeedieren wordt getemd en is getemd door de menselijke soort.",
+          "B": "Elke soort wild dier en vogel, kruipend dier en zeedier wordt door de mensheid getemd en is getemd.",
+          "R": "Mensen kunnen elke soort dier temmen: wilde dieren, vogels, kruipende dieren en dieren in de zee. Mensen hebben ze allemaal getemd."
         }
       },
       "decisions": [
@@ -5312,6 +5482,16 @@
           "L": "Ngunit ang dila ay walang sinuman sa mga tao ang makapagpapaamo: isang kasamaang hindi mapakali, puno ng lasong nakamamatay.",
           "B": "Ngunit walang taong makapagpapaamo sa dila. Ito ay kasamaang hindi mapakali, puno ng lasong nakamamatay.",
           "R": "Ngunit walang sinumang makapagpapaamo sa dila. Masama ito at hindi kailanman tumitigil. Puno ito ng lasong pumapatay."
+        },
+        "de": {
+          "L": "Die Zunge aber kann keiner der Menschen zähmen: ein ruheloses Übel, voll tödlichen Giftes.",
+          "B": "Aber kein Mensch kann die Zunge zähmen. Sie ist ein ruheloses Übel, voll tödlichen Giftes.",
+          "R": "Aber niemand kann die Zunge zähmen. Sie ist böse, und sie kommt nie zur Ruhe. Sie ist voll Gift, das tötet."
+        },
+        "nl": {
+          "L": "Maar de tong kan niemand van de mensen temmen: een onrustig kwaad, vol dodelijk gif.",
+          "B": "Maar geen mens kan de tong temmen. Ze is een onrustig kwaad, vol dodelijk gif.",
+          "R": "Maar niemand kan de tong temmen. Ze is slecht, en ze komt nooit tot rust. Ze zit vol gif dat doodt."
         }
       },
       "decisions": [
@@ -5526,6 +5706,44 @@
           "choice": "\"آدمیان\" with no gender span",
           "alternatives": [],
           "reason": "Persian آدمیان covers men and women.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59003008007"
+          ],
+          "choice": "Mensch or Menschen, which includes women and men",
+          "alternatives": [
+            "Mann or Männer, with a gender span"
+          ],
+          "reason": "German Mensch already covers anyone, so the English gender span is not needed.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59003008007"
+          ],
+          "choice": "mens or mensen, which includes women and men",
+          "alternatives": [
+            "man or mannen, with a gender span"
+          ],
+          "reason": "Dutch mens already covers anyone, so the English gender span is not needed.",
           "uncertain": false,
           "footnote": false
         }
@@ -5826,6 +6044,16 @@
           "L": "Sa pamamagitan nito ay pinupuri natin ang Panginoon at Ama, at sa pamamagitan nito ay isinusumpa natin ang mga tao, na ginawa ayon sa wangis ng Diyos.",
           "B": "Sa pamamagitan ng dila ay pinupuri natin ang Panginoon at Ama, at sa pamamagitan din nito ay isinusumpa natin ang mga tao, na ginawa ayon sa wangis ng Diyos.",
           "R": "Ginagamit natin ang ating dila upang purihin ang Diyos, ang ating Panginoon at Ama. Pagkatapos ay ginagamit din natin ito upang sumpain ang mga tao, na ginawa ng Diyos na kawangis {{deity_pronoun:niya|Niya}}."
+        },
+        "de": {
+          "L": "Durch sie loben wir den Herrn und Vater, und durch sie verfluchen wir die Menschen, die nach dem Bild Gottes geworden sind.",
+          "B": "Mit der Zunge loben wir den Herrn und Vater, und mit derselben Zunge verfluchen wir Menschen, die als Ebenbild Gottes geschaffen sind.",
+          "R": "Wir benutzen unsere Zunge, um Gott, unseren Herrn und Vater, zu loben. Dann benutzen wir sie, um Menschen zu verfluchen, und Gott hat diese Menschen so gemacht, dass sie {{deity_pronoun:ihm|Ihm}} ähnlich sind."
+        },
+        "nl": {
+          "L": "Met haar zegenen wij de Heer en Vader, en met haar vervloeken wij de mensen, die gemaakt zijn naar Gods gelijkenis.",
+          "B": "Met de tong prijzen we de Heer en Vader, en met haar vervloeken we mensen, die naar Gods gelijkenis gemaakt zijn.",
+          "R": "We gebruiken onze tong om God, onze Heer en Vader, te prijzen. Daarna gebruiken we haar om mensen te vervloeken, en God heeft die mensen gemaakt om op {{deity_pronoun:hem|Hem}} te lijken."
         }
       },
       "decisions": [
@@ -6317,6 +6545,44 @@
           "reason": "The glossary's \"pagpalain\" is what God does to people; in Tagalog a person who \"blesses\" God praises him. The pair \"papuri at sumpa\" keeps the contrast with cursing.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59003009013"
+          ],
+          "choice": "Mensch or Menschen, which includes women and men",
+          "alternatives": [
+            "Mann or Männer, with a gender span"
+          ],
+          "reason": "German Mensch already covers anyone, so the English gender span is not needed.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59003009013"
+          ],
+          "choice": "mens or mensen, which includes women and men",
+          "alternatives": [
+            "man or mannen, with a gender span"
+          ],
+          "reason": "Dutch mens already covers anyone, so the English gender span is not needed.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -6645,6 +6911,16 @@
           "L": "Mula sa iisang bibig ay lumalabas ang papuri at sumpa.",
           "B": "Sa iisang bibig nanggagaling ang papuri at ang sumpa.",
           "R": "Papuri at sumpa ang lumalabas sa iisang bibig."
+        },
+        "de": {
+          "L": "Aus demselben Mund geht Segen und Fluch hervor.",
+          "B": "Segen und Fluch kommen aus demselben Mund.",
+          "R": "Lob und Flüche kommen aus demselben Mund."
+        },
+        "nl": {
+          "L": "Uit dezelfde mond komen zegen en vloek voort.",
+          "B": "Zegen en vloek komen uit dezelfde mond.",
+          "R": "Lof en vloeken komen uit dezelfde mond."
         }
       },
       "decisions": [
@@ -6904,6 +7180,16 @@
           "L": "Hindi dapat, mga kapatid ko, na maging ganito ang mga bagay na ito.",
           "B": "Mga kapatid ko, hindi ito dapat maging ganito.",
           "R": "Mga kapatid ko, mali ito. Hindi ito dapat mangyari."
+        },
+        "de": {
+          "L": "Es soll nicht, meine {{gender:Brüder und Schwestern|Brüder}}, so sein.",
+          "B": "Meine {{gender:Brüder und Schwestern|Brüder}}, so darf es nicht sein.",
+          "R": "Meine {{gender:Brüder und Schwestern|Brüder}}, das ist falsch. Es sollte nicht geschehen."
+        },
+        "nl": {
+          "L": "Het hoort niet, mijn {{gender:broeders en zusters|broeders}}, dat deze dingen zo gaan.",
+          "B": "Mijn {{gender:broeders en zusters|broeders}}, zo mag het niet zijn.",
+          "R": "Mijn {{gender:broeders en zusters|broeders}}, dit is verkeerd. Het zou niet moeten gebeuren."
         }
       },
       "decisions": [
@@ -7141,6 +7427,16 @@
           "L": "Ang bukal ay hindi nagbubulwak mula sa iisang butas ng matamis at ng mapait, hindi ba?",
           "B": "Bumubulwak ba mula sa iisang butas ng bukal ang tubig-tabang at ang tubig na mapait?",
           "R": "Hindi umaagos mula sa iisang bukal ang tubig na maiinom at ang tubig na mapait, hindi ba?"
+        },
+        "de": {
+          "L": "Lässt etwa die Quelle aus derselben Öffnung das Süße und das Bittere sprudeln?",
+          "B": "Lässt eine Quelle aus derselben Öffnung frisches und bitteres Wasser fließen?",
+          "R": "Frisches Wasser und bitteres Wasser fließen nicht aus derselben Quelle, oder?"
+        },
+        "nl": {
+          "L": "Laat een bron soms uit dezelfde opening het zoete en het bittere opwellen?",
+          "B": "Laat een bron uit dezelfde opening zoet en bitter water stromen?",
+          "R": "Zoet water en bitter water stromen toch niet uit dezelfde bron?"
         }
       },
       "decisions": [
@@ -7539,6 +7835,16 @@
           "L": "Hindi magagawa, mga kapatid ko, ng puno ng igos na mamunga ng mga olibo, o ng puno ng ubas ng mga igos, hindi ba?",
           "B": "Mga kapatid ko, makapamumunga ba ng olibo ang puno ng igos, o ng igos ang puno ng ubas?",
           "R": "Mga kapatid ko, hindi namumunga ng olibo ang puno ng igos, at hindi namumunga ng igos ang puno ng ubas."
+        },
+        "de": {
+          "L": "Kann etwa, meine {{gender:Brüder und Schwestern|Brüder}}, ein Feigenbaum Oliven hervorbringen oder ein Weinstock Feigen?",
+          "B": "Meine {{gender:Brüder und Schwestern|Brüder}}, kann ein Feigenbaum Oliven tragen oder ein Weinstock Feigen?",
+          "R": "Meine {{gender:Brüder und Schwestern|Brüder}}, an einem Feigenbaum können keine Oliven wachsen, und an einem Weinstock keine Feigen."
+        },
+        "nl": {
+          "L": "Kan soms, mijn {{gender:broeders en zusters|broeders}}, een vijgenboom olijven voortbrengen, of een wijnstok vijgen?",
+          "B": "Mijn {{gender:broeders en zusters|broeders}}, kan een vijgenboom olijven dragen, of een wijnstok vijgen?",
+          "R": "Mijn {{gender:broeders en zusters|broeders}}, aan een vijgenboom kunnen geen olijven groeien, en aan een wijnstok geen vijgen."
         }
       },
       "decisions": [
@@ -7965,6 +8271,16 @@
           "L": "Ni ang maalat [na tubig] ay [makapagbibigay] ng matamis na tubig.",
           "B": "Hindi rin makapagbibigay ng tubig-tabang ang bukal na maalat.",
           "R": "At ang maalat na bukal ay hindi makapagbibigay ng tubig na maiinom."
+        },
+        "de": {
+          "L": "Auch [kann] Salziges kein süßes Wasser hervorbringen.",
+          "B": "Auch eine Salzquelle kann kein frisches Wasser geben.",
+          "R": "Und eine salzige Quelle kann kein frisches Wasser geben."
+        },
+        "nl": {
+          "L": "Evenmin [kan] zout [water] zoet water voortbrengen.",
+          "B": "Evenmin kan een zoutbron zoet water geven.",
+          "R": "En een zoute bron kan geen zoet water geven."
         }
       },
       "decisions": [
@@ -8216,6 +8532,16 @@
           "L": "Sino [ang] marunong at maunawain sa inyo?",
           "B": "Sino sa inyo ang marunong at maunawain?",
           "R": "Sino sa inyo ang marunong at malalim ang pagkaunawa?"
+        },
+        "de": {
+          "L": "Wer [ist] weise und verständig unter euch?",
+          "B": "Wer unter euch ist weise und verständig?",
+          "R": "Wer unter euch ist weise und versteht die Dinge gut?"
+        },
+        "nl": {
+          "L": "Wie [is] wijs en verstandig onder jullie?",
+          "B": "Wie van jullie is wijs en verstandig?",
+          "R": "Wie van jullie is wijs en begrijpt de dingen goed?"
         }
       },
       "decisions": [
@@ -8443,6 +8769,16 @@
           "L": "Ipakita niya mula sa mabuting pamumuhay ang kaniyang mga gawa sa kaamuan ng karunungan.",
           "B": "Ipakita niya ito sa mabuting pamumuhay, sa mga gawang ginagawa nang may kaamuang bunga ng karunungan.",
           "R": "Dapat niya itong ipakita sa pamamagitan ng mabuting pamumuhay. Dapat niyang gawin ang kaniyang mga gawa nang may kaamuang nagmumula sa karunungan."
+        },
+        "de": {
+          "L": "Aus seinem guten Lebenswandel zeige er seine Werke in der Sanftmut der Weisheit.",
+          "B": "Er soll es zeigen durch ein gutes Leben, durch Werke, die in der Sanftmut getan sind, die die Weisheit gibt.",
+          "R": "Dann soll er es zeigen, indem er ein gutes Leben führt. Was er tut, soll er mit der Sanftmut tun, die aus der Weisheit kommt."
+        },
+        "nl": {
+          "L": "Laat hij uit de goede levenswandel zijn werken tonen in zachtmoedigheid van wijsheid.",
+          "B": "Laat hij het tonen door een goed leven, door werken die gedaan worden in de zachtmoedigheid die wijsheid geeft.",
+          "R": "Dan moet hij dat laten zien door een goed leven te leiden. Wat hij doet, moet hij doen met de zachtmoedigheid die uit wijsheid voortkomt."
         }
       },
       "decisions": [
@@ -8783,6 +9119,48 @@
           "reason": "Persian has no gendered pronouns.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59003013014"
+          ],
+          "choice": "generic wer, jemand or jeder with er and sein, without a gender span",
+          "alternatives": [
+            "a gender span naming both women and men"
+          ],
+          "reason": "German generic wer, jemand and jeder take er and sein for anyone; naming both sexes here would be heavy and add nothing to the sense.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59003013014"
+          ],
+          "choice": "generic wie, iemand or ieder with hij and zijn, without a gender span",
+          "alternatives": [
+            "a gender span naming both women and men"
+          ],
+          "reason": "Dutch generic wie, iemand and ieder take hij and zijn for anyone; naming both sexes here would be heavy and add nothing to the sense.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -9037,6 +9415,16 @@
           "L": "Ngunit kung mayroon kayong mapait na inggit at makasariling hangarin sa inyong puso, huwag kayong magmalaki at magsinungaling laban sa katotohanan.",
           "B": "Ngunit kung puno ang inyong puso ng mapait na inggit at makasariling hangarin, huwag kayong magmalaki, at huwag kayong magsinungaling laban sa katotohanan.",
           "R": "Ngunit baka puno ang inyong puso ng mapait na inggit, at ang gusto lang ninyo ay malamangan ang iba. Kung gayon, huwag ninyong ipagyabang na marunong kayo, at huwag kayong magsinungaling laban sa katotohanan."
+        },
+        "de": {
+          "L": "Wenn ihr aber bitteren Eifer und Selbstsucht in eurem Herzen habt, so rühmt euch nicht und lügt nicht gegen die Wahrheit.",
+          "B": "Wenn aber bittere Eifersucht und Selbstsucht eure Herzen erfüllen, dann prahlt nicht und lügt nicht gegen die Wahrheit.",
+          "R": "Aber vielleicht ist euer Herz voll von bitterer Eifersucht, und ihr wollt nur besser dastehen als andere. Dann prahlt nicht damit, wie weise ihr seid, und lügt nicht gegen die Wahrheit."
+        },
+        "nl": {
+          "L": "Maar als jullie bittere afgunst en eigenbelang in jullie hart hebben, roem dan niet en lieg niet tegen de waarheid in.",
+          "B": "Maar als bittere jaloezie en eerzucht jullie hart vervullen, schep dan niet op en lieg niet tegen de waarheid in.",
+          "R": "Maar misschien zit jullie hart vol bittere jaloezie, en willen jullie alleen beter zijn dan anderen. Schep dan niet op over hoe wijs jullie zijn, en lieg niet tegen de waarheid in."
         }
       },
       "decisions": [
@@ -9683,6 +10071,16 @@
           "L": "Ang karunungang ito ay hindi bumababa mula sa itaas, kundi makalupa, pantao lamang, makademonyo.",
           "B": "Hindi ito ang karunungang bumababa mula sa itaas; ito ay makalupa, mula sa likas na pagkatao lamang, at mula sa mga demonyo.",
           "R": "Ang ganoong karunungan ay hindi bumababa mula sa Diyos sa itaas. Galing ito sa sanlibutang ito. Galing ito sa mga taong wala sa kanila ang Espiritu ng Diyos, at galing ito sa mga demonyo."
+        },
+        "de": {
+          "L": "Diese Weisheit ist nicht die von oben herabkommende, sondern [sie ist] irdisch, seelisch, dämonisch.",
+          "B": "Das ist nicht die Art von Weisheit, die von oben herabkommt; sie gehört zur Erde, zur bloßen menschlichen Natur und zu den Dämonen.",
+          "R": "Diese Art von Weisheit kommt nicht von Gott oben herab. Sie kommt aus dieser Welt. Sie kommt von Menschen, die Gottes Geist nicht haben, und sie kommt von Dämonen."
+        },
+        "nl": {
+          "L": "Deze wijsheid is niet die van boven neerdaalt, maar [ze is] aards, zinnelijk, demonisch.",
+          "B": "Dit is niet het soort wijsheid dat van boven neerdaalt; ze hoort bij de aarde, bij de louter menselijke natuur en bij de demonen.",
+          "R": "Dat soort wijsheid komt niet van God boven. Ze komt uit deze wereld. Ze komt van mensen die Gods Geest niet hebben, en ze komt van demonen."
         }
       },
       "decisions": [
@@ -10298,6 +10696,16 @@
           "L": "Sapagkat kung saan [may] inggit at makasariling hangarin, doon [may] kaguluhan at bawat masamang gawa.",
           "B": "Saanman may inggit at makasariling hangarin, kasunod nito ang kaguluhan at ang lahat ng uri ng masamang gawa.",
           "R": "Kapag naiinggit at makasarili ang mga tao, nagkakagulo, at nangyayari ang lahat ng uri ng kasamaan."
+        },
+        "de": {
+          "L": "Denn wo Eifersucht und Selbstsucht [sind], da [ist] Unordnung und jede schlechte Tat.",
+          "B": "Wo immer Eifersucht und Selbstsucht zu finden sind, folgt Unordnung und jede Art böser Tat.",
+          "R": "Wenn Menschen eifersüchtig und selbstsüchtig sind, fällt alles auseinander, und es geschehen alle möglichen bösen Dinge."
+        },
+        "nl": {
+          "L": "Want waar afgunst en eigenbelang [zijn], daar [is] wanorde en elke slechte daad.",
+          "B": "Waar jaloezie en eerzucht te vinden zijn, volgen wanorde en allerlei kwade daden.",
+          "R": "Als mensen jaloers en zelfzuchtig zijn, valt alles uit elkaar, en gebeuren er allerlei slechte dingen."
         }
       },
       "decisions": [
@@ -10691,6 +11099,16 @@
           "L": "Ngunit ang karunungang mula sa itaas ay una sa lahat dalisay, saka mapayapa, mahinahon, madaling pakiusapan, puno ng awa at ng mabubuting bunga, walang pagtatangi, walang pagkukunwari.",
           "B": "Ngunit ang karunungang mula sa itaas ay, una sa lahat, dalisay. Mapagpayapa rin ito; mahinahon at handang magparaya; puno ng awa at ng mabubuting bunga; wala itong kinikilingan at walang pagkukunwari.",
           "R": "Ngunit ang karunungang mula sa itaas ay dalisay, una sa lahat. Mahal din nito ang kapayapaan. Mahinahon ito, at handang makinig sa iba. Puno ito ng awa, at marami itong mabuting ginagawa. Pantay ang pagtrato nito sa lahat, at tapat ito, hindi mapagkunwari."
+        },
+        "de": {
+          "L": "Die Weisheit von oben aber ist erstens rein, dann friedfertig, milde, nachgiebig, voll Barmherzigkeit und guter Früchte, unparteiisch, ungeheuchelt.",
+          "B": "Die Weisheit von oben aber ist vor allem rein. Sie stiftet auch Frieden; sie ist sanft und bereit nachzugeben; sie ist voll Erbarmen und guter Früchte; sie bevorzugt niemanden, und sie ist frei von Verstellung.",
+          "R": "Aber die Weisheit von oben ist vor allem rein. Sie liebt auch den Frieden. Sie ist sanft, und sie ist bereit, auf andere zu hören. Sie ist voll Erbarmen, und sie tut viel Gutes. Sie behandelt alle gerecht, und sie ist ehrlich, nicht gespielt."
+        },
+        "nl": {
+          "L": "Maar de wijsheid van boven is ten eerste zuiver, vervolgens vreedzaam, mild, gezeglijk, vol barmhartigheid en goede vruchten, onpartijdig, ongeveinsd.",
+          "B": "Maar de wijsheid van boven is allereerst zuiver. Ze brengt ook vrede; ze is zacht en bereid toe te geven; ze is vol barmhartigheid en goede vruchten; ze trekt niemand voor en ze is vrij van schijn.",
+          "R": "Maar de wijsheid van boven is allereerst zuiver. Ze houdt ook van vrede. Ze is zacht, en ze is bereid naar anderen te luisteren. Ze is vol barmhartigheid, en ze doet veel goeds. Ze behandelt iedereen eerlijk, en ze is oprecht, niet gespeeld."
         }
       },
       "decisions": [
@@ -11278,6 +11696,16 @@
           "L": "At [ang] bunga ng katuwiran ay inihahasik sa kapayapaan ng mga gumagawa ng kapayapaan.",
           "B": "Ang mga gumagawa ng kapayapaan ay naghahasik ng binhi sa kapayapaan, at katuwiran ang bungang inaani mula rito.",
           "R": "Ang mga taong gumagawa ng kapayapaan ay nagtatanim ng binhi sa kapayapaan, at katuwiran ang tumutubo mula rito."
+        },
+        "de": {
+          "L": "Die Frucht der Gerechtigkeit aber wird in Frieden gesät für die, die Frieden stiften.",
+          "B": "Wer Frieden stiftet, sät seine Saat in Frieden, und die Frucht, die sie bringt, ist Gerechtigkeit.",
+          "R": "Menschen, die Frieden stiften, säen ihre Samen in Frieden, und was daraus wächst, ist Gerechtigkeit."
+        },
+        "nl": {
+          "L": "En [de] vrucht van gerechtigheid wordt in vrede gezaaid voor hen die vrede maken.",
+          "B": "Wie vrede stichten, zaaien hun zaad in vrede, en de vrucht die het geeft, is gerechtigheid.",
+          "R": "Mensen die vrede brengen, zaaien hun zaad in vrede, en wat eruit groeit, is gerechtigheid."
         }
       },
       "decisions": [
