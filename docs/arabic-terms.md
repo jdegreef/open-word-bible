@@ -159,7 +159,7 @@ rest.
 | circumcise; circumcision | *ختن*; *الختان* | |
 | idol, idols | *الصنم*, *الأصنام*; *الأوثان* | Singular and plural: both plurals are in use; for idolaters see the style guide (the words that draw a line between religions). |
 | high places | *المرتفعات* | |
-| Asherah | *عشتاروت* for the goddess, *أعمدة عشيرة* for the poles | By meaning decision. |
+| Asherah | *عشيرة* for the goddess; *عمود عشيرة*, *أعمدة عشيرة* for the poles | By meaning decision. Ashtoreth (*عشتورث*) and the Ashtaroth (*العشتاروت*) are other names: see the Judges rows in section 13. |
 | Baal | *البعل* | |
 
 ## 4. Psalm titles, music and poetry
@@ -556,3 +556,88 @@ Names and terms a drafter added, in the book where they first appear.
 | Deuteronomy | Levitical priests; treasured possession; frontlets; Asherah poles | *الكهنة اللاويون*; *شعبًا خاصًّا* (L), *مِلكه الثمين* (B), *كنزه الخاصّ* (R); *عصائب*; *أعمدة عشيرة* | Deuteronomy 6:8; 7:5–6; 18:1. Exodus 19:5 has *مِلكًا خاصًّا*, *كنزي الخاصّ*. |
 | Deuteronomy | Jeshurun; husband's brother; certificate of divorce | *يشورون*; *السِّلف*; *وثيقة طلاق* | Deuteronomy 24:1; 25:5; 32:15. |
 | Deuteronomy | spelling across the five books | *كل* and *كلّ*; *جلدي* and *جلديّ* | The units differ in writing the shadda on *كلّ* and on the nisba ending; nothing was changed: align. |
+| Joshua | people of the conquest | *راحاب*, *عخان بن كرمي*, *زبدي*, *أدوني صادق*, *يابين*, *كالب بن يفنّة*, *عكسة*, *عثنيئيل بن قناز*, *ألعازار*, *فينحاس* | Joshua 2; 7; 10–11; 15; Judges 1 the same. |
+| Joshua | towns of the conquest | *أريحا*, *عاي*, *جبعون*, *مقّيدة*, *لبنة*, *لخيش*, *عجلون*, *دبير*, *جازر*, *حاصور*, *وادي عخور* | Joshua 6–11. *عجلون* is also Eglon king of Moab (Judges 3). |
+| Joshua | towns shared with Judges, Samuel and Kings | *شكيم*, *شيلوه*, *حبرون*, *قرية أربع*, *قرية يعاريم*, *بيت شمس*, *بيت حورون*, *بيت شان*, *بيت آون*, *مجدّو*, *تعنك*, *أيّلون*, *جبعة*, *جبع*, *الرامة*, *المصفاة*, *يزرعيل*, *ترصة*, *محنايم*, *صقلغ*, *عدلّام*, *زيف*, *قعيلة*, *عين جدي*, *عين روجل*, *بئر سبع* | One spelling in the ten units. *جبعة* is Gibeah and *جبع* Geba. |
+| Joshua | Philistine cities | *غزّة*, *أشدود*, *أشقلون*, *جتّ*, *عقرون* | Joshua 13:3; 1 Samuel 5–6. |
+| Joshua | regions | *باشان*, *جلعاد*, *العربة*, *النقب*, *حرمون*, *لبنان*, *لبو حماة*, *كنّروت*, *كنّارة*, *أرنون*, *عروعير* | As the Numbers and Deuteronomy rows. |
+| Joshua | Shephelah; hill country | *السفح* (L), *التلال المنخفضة* (B, R); *الجبل* (L), *الجبال* (B, R) | Joshua 10:40; 11:16; 15:33. |
+| Joshua | border; a city's villages; clans of Israel | *حدّ*; *بناتها* (L), *بلداتها*, *قراها* (B, R); *ألوف إسرائيل* (L), *عشائر إسرائيل* (B, R) | Joshua 13–22. |
+| Joshua | Goshen (in Judah) | *جاسان* | Joshua 10:41; 11:16; 15:51. The spelling of Goshen in Egypt (section 9), as in the Hebrew. |
+| Joshua | devote to destruction (*herem*) | *حرّم*, *المحرَّم* (L); *كرّس للهلاك*, *ما كُرّس للهلاك* (B) | Joshua 6–11; Judges 1:17; 21:11; 1 Samuel 15; 1 Kings 20:42, brought to one form at Literal and Balanced. Readable differs (*أهلكهم تمامًا* with *قُدّموا إلى الرب* in Joshua, *دمّروها تدميرًا كاملًا* in Judges, *إبادة تامّة* in 1 Samuel), and 1 Kings 9:21 has *يبيدوهم إبادة تامّة* at Balanced as Deuteronomy does: align. See the Leviticus row. |
+| Joshua | cities of refuge; avenger of blood | *مدن الملجأ* (L, B), *بلدات الأمان* (R); *وليّ الدم* (L, B) | Joshua 20–21; 2 Samuel 14:11. As the Numbers row. |
+| Joshua | rulers of the Philistines (*seranim*) | *أقطاب الفلسطينيين* (L), *حكّام الفلسطينيين* (B, R) | Joshua 13:3; Judges 3:3; 16. 1 Samuel 5–7 and 29 have *حكّام* at Literal too, with a recorded decision on each side: align. |
+| Joshua | high priest; foremen (*shoterim*); forced labor | *الكاهن العظيم* (L), *رئيس الكهنة* (B, R); *العرفاء*; *السخرة* | Joshua 1:10; 17:13; 20:6. 2 Samuel 20:24 has *التسخير* at Literal. |
+| Joshua | the nisba ending of peoples | *الأموريين*, *الحثّيين*, *الفلسطينيين*, *العمّونيين* | Joshua, 1 Samuel, 2 Samuel 1–12, 1 Kings 12–22 and 2 Kings write one shadda; Judges, 2 Samuel 13–24 and 1 Kings 1–11 write the second (*الأموريّين*, *الفلسطينيّين*, *الكريتيّون*). Nothing was changed, as in the Genesis and Deuteronomy rows: align. |
+| Judges | the deliverers by name | *عثنيئيل*, *إهود بن جيرا*, *شمجر بن عناة*, *دبورة*, *باراق بن أبينوعم*, *جدعون*, *يربعل*, *تولع بن فوأة*, *يائير*, *يفتاح*, *إبصان*, *إيلون*, *عبدون بن هلّيل*, *شمشون* | |
+| Judges | people, chapters 3–9 | *كوشان رشعتايم*, *عجلون*, *يابين*, *سيسرا*, *ياعيل*, *حابر القينيّ*, *يوآش الأبيعزريّ*, *زبح وصلمنّاع*, *أبيمالك*, *يوثام*, *جعل بن عابد*, *زبول* | Oreb and Zeeb are translated (*غراب*, *ذئب*), as the English does. |
+| Judges | people, chapters 13–21 | *منوح*, *دليلة*, *ميخا*, *يوناثان بن جرشوم* | |
+| Judges | places in Judges | *بازق*, *بوكيم*, *حروشة الأمم*, *عفرة*, *سكّوت*, *فنوئيل*, *تاباص*, *صرعة*, *وادي سورق*, *لايش*, *يابيش جلعاد*, *تابور*, *قيشون* | *يابيش جلعاد* also in 1 Samuel 11; 31 and 2 Samuel 2; 21. |
+| Judges | places, chapters 2–18 | *تمنة حارس*, *عين حرود*, *محنة دان*, *بيت ملّو* | Joshua 19:50; 24:30 has *تمنة سارح*, as the Hebrew differs. |
+| Judges | lords (of a town) | *أرباب* (L), *وجهاء* (B, R) | Judges 9; 20:5. |
+| Judges | the Baals; the Ashtaroth and the Asheroth (plurals) | *البعليم* (L), *آلهة البعل* (B, R); *العشتاروت*; *العشيرات* | Judges 2:11; 3:7; 10:6; 1 Samuel 7:4; 12:10; 1 Kings 18:18, brought to one form at Literal and Balanced. Readable in 1 Samuel has *أصنام البعل* (7:4) and *البعليم* (12:10): align. |
+| Judges | Asherah and her poles; Ashtoreth; the town of Ashtaroth | *عشيرة*, *عمود عشيرة*, *أعمدة عشيرة*, *الإلهة عشيرة* (R); *عشتورث*; *عشتاروت* | One form in Exodus, Deuteronomy, Judges and Kings; section 3 now says the same. Ashtoreth of the Sidonians (1 Kings 11:5, 33; 2 Kings 23:13) is a different goddess. The name is written like *عشيرة* "clan" (section 5): a reviewer may prefer a spelling that keeps them apart. |
+| Judges | other gods | *بعل بريث*, *داجون*, *كموش*, *ملكوم*, *مولك*, *بعل زبوب*, *رمّون* | Judges 8:33; 16:23; 1 Kings 11; 2 Kings 1; 5:18. |
+| Judges | household gods (*teraphim*); carved image | *ترافيم* (L), *أصنام البيت* (B, R); *تمثال منحوت* | Judges 17–18; 1 Samuel 15:23; 19:13. 2 Kings 23:24 has *أصنام البيوت*. As the Genesis row at Literal. |
+| Judges | Nazirite; concubine | *نذير*; *سُرّيّة*, *سراري* | Judges 13; 19; 2 Samuel 3:7; 15:16. Readable adds *زوجة ثانوية* in places. |
+| Judges | the uncircumcised | *الغُلف* (L), *غير المختونين* (B, R) | Judges 14:3; 15:18; 2 Samuel 1:20. 1 Samuel 14; 17; 31 have *الغلف* at Balanced too: align. |
+| Judges | worthless men (*beliyyaal*) | *بنو بليعال*, *رجل بليعال* (L); *لا خير فيهم* (B); *أشرار* (R) | Judges 19:22; 20:13; 1 Samuel 2:12; 10:27; 25; 2 Samuel 16:7; 20:1; 1 Kings 21, one spelling at Literal, that of 2 Corinthians 6:15. Balanced has *رجل لئيم* in 1 Samuel 25 and 30:22: align. |
+| Judges | to judge Israel; did what was right in his own eyes | *قضى لإسرائيل* (L), *قاد إسرائيل* (R); *المستقيم في عينيه* (L) | Judges 10:2; 17:6; 21:25; 1 Samuel 4:18. Balanced has *تولّى القضاء في إسرائيل* in Judges and *قضى لإسرائيل* in 1 Samuel: align. |
+| Judges | the Spirit of the LORD rushed on him | *اندفع عليه* | Judges 14:6; 1 Samuel 10:10. 1 Samuel has *هبّ عليه* at Literal: align. |
+| 1 Samuel | Samuel's and Eli's houses | *صموئيل*, *ألقانة*, *حنّة*, *فننّة*, *عالي*, *حفني*, *فينحاس*, *إيخابود*, *يوئيل*, *أبيّا* | |
+| 1 Samuel | Saul's house | *شاول*, *قيس*, *يوناثان*, *يشوي*, *ملكيشوع*, *ميرب*, *ميكال*, *أخينوعم*, *أبنير بن نير*, *إيشبوشث*, *مفيبوشث*, *رصفة بنت أيّة*, *صيبا* | 1 Samuel 14:49–51; 2 Samuel 2–4; 9; 21. |
+| 1 Samuel | David's house | *يسّى*, *أليآب*, *أبيناداب*, *شمّة*, *داود*, *أبيجايل*, *أخينوعم اليزرعيلية*, *أمنون*, *أبشالوم*, *ثامار*, *أدونيا بن حجّيث*, *بثشبع*, *سليمان*, *يديديا* | 1 Samuel 16–17; 2 Samuel 3; 11–13; 1 Kings 1. |
+| 1 Samuel | David's commanders and counselors | *يوآب*, *أبيشاي*, *عسائيل*, *صروية*, *عماسا*, *بنايا بن يهوياداع*, *يهوشافاط بن أخيلود*, *حوشاي الأركي*, *أخيتوفل الجيلوني*, *إتّاي الجتّي*, *أوريا الحثّي* | One spelling in 1 Samuel 26, 2 Samuel and 1 Kings 1–4. Adoram is *أدورام* (2 Samuel 20:24; 1 Kings 12:18) and Adoniram *أدونيرام* (1 Kings 4:6; 5:28), as the Hebrew has two forms. |
+| 1 Samuel | priests and prophets of David's time | *أخيمالك*, *أبياثار*, *صادوق*, *أخيمعص*, *أخيّا*, *ناثان*, *جاد* | |
+| 1 Samuel | other people in Samuel | *ناحاش*, *أجاج*, *جليات*, *دواغ الأدومي*, *أخيش*, *نابال*, *شمعي بن جيرا*, *برزلاي الجلعادي*, *شبع بن بكري*, *حانون*, *هدد عزر*, *توعي* | Achish is son of *معوك* in 1 Samuel 27:2 and of *معكة* in 1 Kings 2:39, as the Hebrew differs. |
+| 1 Samuel | places in 1 Samuel | *رامتايم صوفيم*, *أبن عزر*, *أفيق*, *مخماس*, *نوب*, *عين دور*, *جلبوع*, *سوكوه*, *عزيقة*, *الكرمل*, *معون* | The Valley of Elah is translated: *وادي البطم* (1 Samuel 17:2). |
+| 1 Samuel | places of David's flight | *تلّ حخيلة*, *يشيمون*, *صخور الوعول*, *فاران*, *وادي البسور* | 1 Samuel 23–30. |
+| 1 Samuel | neighbouring peoples | *الفلسطينيون*; *العمّونيون*; *عماليق* (L, B), *العمالقة* (R), *عمالقي*, *العمالقيّ*; *القينيون*; *الموآبيون*; *الأدوميون* | As the Genesis row. One Amalekite is *عمالقي* in Judges 12:15, 1 Samuel 30:13 and 2 Samuel 1. |
+| 1 Samuel | Cherethites and Pelethites | *الكريتيّون والفليتيّون* | 2 Samuel 8:18; 15:18; 20:7, 23; 1 Kings 1:38, 44. 1 Samuel 30:14 writes *الكريتيين*. |
+| 1 Samuel | ruler (*nagid*) | *رئيس* (L, B); *قائد* (R) | 1 Samuel 9:16; 10:1; 13:14; 25:30; 2 Samuel 5:2; 6:21; 7:8; 1 Kings 1:35; 14:7; 16:2, brought to one form. 2 Kings 20:5 keeps *قائد* at Balanced, where *رئيس* would repeat a run of Van Dyck: align. |
+| 1 Samuel | the LORD's anointed | *مسيح الرب* (L, B); *الملك الذي مسحه الرب* (R) | 1 Samuel 24:7; 26:9; 2 Samuel 1:14. |
+| 1 Samuel | LORD of hosts; God of hosts | `{{divine_name:رب\|يهوه}} الجنود`; *إله الجنود* | 1 Samuel 1:3; 2 Samuel 5:10; 1 Kings 19:10. As section 1. |
+| 1 Samuel | armor-bearer; commander of the army | *حامل سلاحه*; *رئيس الجيش* (L), *قائد الجيش* (B, R) | 1 Samuel 14; 31; 2 Samuel 24:2; 1 Kings 1:19. |
+| 1 Samuel | seer; man of God; sons of the prophets | *الرائي*; *رجل الله*; *بنو الأنبياء* (L, B), *جماعة الأنبياء* (R) | 1 Samuel 9; 1 Kings 13; 20:35; 2 Kings 2–6. |
+| 1 Samuel | as the LORD lives | *حيّ هو الرب* (L, B); *أُقسم بالرب الحيّ* (R) | Every unit from Judges 8:19 to 2 Kings 5. 2 Samuel 22:47 turns it for the shout of praise at Balanced and Readable. |
+| 1 Samuel | mediums and spiritists | *مستحضرو الأرواح والعرّافون* | As the Leviticus row; 2 Kings 21:6; 23:24. 1 Samuel 28 has *أصحاب الجانّ* at Literal: align. |
+| 1 Samuel | Sheol | *الهاوية* (L); *عالم الأموات* (B); *القبر* (R) | 1 Samuel 2:6; 1 Kings 2:6, 9. The Genesis row has *عالم الأموات* at Readable too: align. |
+| 1 Samuel | a single hilltop shrine (*bamah*) | *المرتفعة* (L, B) | 1 Samuel 9–10. Readable says *مكان العبادة على التلّة*. |
+| 1 Samuel | evil spirit; lot; tumors | *روح شرّير*; *القرعة*; *الأورام* | 1 Samuel 5–6; 14:41; 16:14. The bread of the Presence is *خبز الوجوه* in 1 Samuel 21:7 and 1 Kings 7:48, as section 3 and Exodus; the Luke row has *خبز التقدمة*: align. |
+| 1 Samuel | the Philistines' guilt gift; the custom of the king; lyre | *قربان إثم*; *عُرف الملك*; *العود* | 1 Samuel 6:3; 8:9, 11; 16:16. The Leviticus offering is *ذبيحة الإثم* (section 3). |
+| 2 Samuel | David's mighty men | *الجبابرة* (L), *المحاربون الأبطال* (B); *الثلاثة*; *الثلاثون* | 2 Samuel 23. "Mighty man of valor" is *جبّار بأس* at Literal (Judges 11:1; 1 Samuel 16:18; 2 Kings 5:1). |
+| 2 Samuel | recorder; secretary | *المسجّل*; *الكاتب* | 2 Samuel 8:16–17; 20:24–25; 1 Kings 4:3; 2 Kings 18:18, 37 at Literal. 2 Kings 18 keeps *أمين السجلّات* at Balanced, where *المسجّل* would repeat a run of Van Dyck: align. |
+| 2 Samuel | counselor; epidemic | *مشير* (L), *مستشار* (B, R); *وبأ* (L), *وباء* (B, R) | 2 Samuel 15:12; 24:13, 15. |
+| 2 Samuel | other people in 2 Samuel | *بعنة*, *ركاب*, *عوبيد أدوم الجتّي*, *عزّة*, *أخيو*, *ماكير بن عمّيئيل*, *يوناداب*, *تلماي*, *سرايا*, *شيوا*, *أرونة اليبوسي* | 2 Samuel 4; 6; 8:17; 9; 13; 20:25; 24. |
+| 2 Samuel | places in 2 Samuel | *بحوريم*, *وادي الرفائيين*, *بعل فراصيم*, *ربّة*, *صوبة*, *جشور*, *تقوع*, *لودبار*, *آبل بيت معكة*, *الملّو*, *صهيون*, *مدينة داود*, *قدرون* | |
+| 1 Kings | Solomon's reign | *أبيشج الشونميّة*, *حيرام*, *ملكة شبا*, *هدد الأدومي*, *رزون بن ألياداع*, *يربعام بن نباط*, *أخيّا الشيلوني*, *شيشق*, *رحبعام* | Eliada is *ألياداع* for David's son (2 Samuel 5:16) and for Rezon's father (1 Kings 11:23). Genesis 36:35 writes Hadad *هداد*: align. |
+| 1 Kings | the temple and palace | *بيت غابة لبنان*, *ياكين*, *بوعز*, *الحوامل*, *البحر*; months *زيو*, *بول*, *أيثانيم* | 1 Kings 6–8. |
+| 1 Kings | Solomon's officials | *أليحورف*, *شيشا*, *أدونيرام بن عبدا*, *أخيشار*, *زابود* | 1 Kings 4:1–6. |
+| 1 Kings | almug wood; minas; large and small shield; dedicate; detestable thing | *خشب الألموج*; *أمناء*; *ترس*, *مجنّ*; *دشّن*; *رجس* | 1 Kings 8:63; 10:11–17; 11:5–7. |
+| 1 Kings | kings of Israel | *يربعام*, *ناداب*, *بعشا*, *أيلة*, *زمري*, *تبني*, *عمري*, *أخآب*, *أخزيا*, *يهورام*, *يورام*, *ياهو*, *يهوآحاز*, *يهوآش*, *يوآش*, *زكريا*, *شلّوم*, *منحيم*, *فقحيا*, *فقح بن رمليا*, *هوشع بن أيلة* | Long and short forms (*يهورام* and *يورام*, *يهوآش* and *يوآش*) follow the Hebrew of each verse, as the English does; 2 Kings 14:1 has *يوآحاز* where the Hebrew has the short form. |
+| 1 Kings | kings of Judah | *رحبعام*, *أبيام*, *آسا*, *يهوشافاط*, *يهورام*, *يورام*, *أخزيا*, *عثليا*, *يهوآش*, *يوآش*, *أمصيا*, *عزريا*, *عزّيا*, *يوثام*, *أحاز*, *حزقيا*, *منسّى*, *آمون*, *يوشيا*, *يهوآحاز*, *يهوياقيم*, *يهوياكين*, *صدقيا* | Matthew 1:7–11 has *أبيّا* for Abijam, *يورام*, *عزّيا* and *يكنيا* for Jehoiachin, from the Greek; nothing was changed there: align. |
+| 1 Kings | prophets | *إيليا التشبي*, *أليشع بن شافاط*, *ميخا بن يملة*, *ياهو بن حناني*, *عوبديا*, *جيحزي*, *إشعياء*, *خلدة* | Micaiah is spelled as Micah (section 8). |
+| 1 Kings | Ahab's house and Aram | *إيزابل*, *أثبعل*, *نابوت اليزرعيلي*, *بنهدد*, *حزائيل*, *نعمان*, *رصين* | 1 Kings 16–22; 2 Kings 5–16. |
+| 1 Kings | places in Kings | *السامرة*, *ترصة*, *يزرعيل*, *بيت إيل*, *دان*, *صرفة*, *حوريب*, *كريث*, *راموت جلعاد*, *شونم*, *دوثان*, *عصيون جابر*, *أوفير*, *ترشيش*, *دمشق*, *أيلة* | *أيلة* is both Elath (1 Kings 9:26; 2 Kings 14:22) and King Elah. Sidon is *صيدون* here and *صيدا* in Matthew and Luke: align. |
+| 1 Kings | accession formula | *في سنة ثلاث لآسا ملك يهوذا ملك بعشا* (L); *في السنة الثالثة من حكم آسا ملك يهوذا، صار بعشا ... ملكًا* (B, R) | 1 Kings 15–2 Kings 18. 2 Kings 13–25 has *تولّى المُلك* at Literal, where plain *ملك* would repeat Van Dyck in five verses: align. |
+| 1 Kings | age at accession | *ابن خمس وعشرين سنة كان حين ملك* (L); *كان في الخامسة والعشرين من عمره حين صار ملكًا* (B); *كان عمره خمسًا وعشرين سنة حين صار ملكًا* (R) | 1 Kings 22:42; 2 Kings 8:17; 14:2. |
+| 1 Kings | did evil in the eyes of the LORD | *وعمل الشرّ في عيني الرب* (L); *وفعل الشرّ في نظر الرب* (B); *وفعل ما هو شرّ في نظر الرب* (R) | With the divine-name span. Judges has *فعلوا الشرّ في نظر* at Balanced. |
+| 1 Kings | did what was right in the eyes of the LORD | *وعمل المستقيم في عيني الرب* (L); *وفعل ما هو مستقيم في نظر الرب* (B); *وفعل ما هو صواب في نظر الرب* (R) | 1 Kings 15:11; 2 Kings 12:3; 14:3; 18:3; 22:2, brought to one form. *صالح* is kept for "good". |
+| 1 Kings | walked in the way of | *ومشى في طريق* (L); *وسلك طريق* (B); *عاش كما عاش* (R) | The verdict on a king, 1 Kings 15:26–2 Kings 22:2, brought to one verb at Literal. "Walk in his ways" and "walk before me" have *سار* at Literal in Deuteronomy and 1 Kings 2–11, and *سلك* in 2 Kings 17: align. |
+| 1 Kings | which he made Israel sin | *التي جعل بها إسرائيل يخطئ* (L); *التي جرّ إسرائيل إليها* (B); *جرّ إسرائيل إلى الخطيئة* (R) | The refrain on Jeroboam, 1 Kings 14:16–2 Kings 23:15, brought to one form. |
+| 1 Kings | the high places were not removed | *إلّا أنّ المرتفعات لم تُزَل* (L); *لكنّ المرتفعات لم تُزَل* (B); *لكنّ معابد المرتفعات لم تُهدم* (R) | 1 Kings 15:14; 22:44; 2 Kings 12:4; 14:4; 15:4, 35. The high places are *المرتفعات* (L, B) and *معابد المرتفعات* (R); 1 Kings 3 has *المعابد التي على المرتفعات* at Readable. |
+| 1 Kings | the rest of the acts of | *وبقية أمور ... أليست هي مكتوبة في سفر أخبار الأيام لملوك يهوذا؟* (L); *أمّا بقية أعمال ... فهي مكتوبة في كتاب تاريخ ملوك يهوذا* (B); *وكل ما فعله ... غير ذلك مكتوب في تاريخ ملوك يهوذا* (R) | 1 Kings 11:41–2 Kings 24:5, brought to one form at Readable. |
+| 1 Kings | slept with his fathers | *واضطجع ... مع آبائه وقُبر ... وملك ... ابنه مكانه* (L); *ورقد ... مع آبائه ودُفن ... وملك ابنه ... خلفًا له* (B); *ومات ... ودُفن ... وصار ابنه ... ملكًا بعده* (R) | Brought to one form. Readable says *مع أجداده* for "with his fathers". |
+| 1 Kings | male shrine prostitutes; him who urinates against a wall | *بغايا المعابد من الذكور*; *كل بائل على حائط* (L), *كل ذكر* (B) | 1 Kings 14:10, 24; 15:12; 2 Kings 9:8; 23:7. 1 Samuel 25:22 has *بائلًا بحائط* at Literal: align. |
+| 2 Kings | people, chapters 1–12 | *ميشع*, *يهوناداب بن ركاب*, *يهوشبع*, *يهوياداع*, *متّان*, *ظبية* | *ظبية* is Zibiah (12:2), the Arabic cognate of the name. |
+| 2 Kings | places, chapters 1–12 | *قير حارسة*, *بعل شليشة*, *أبانة*, *فرفر*, *بيت هجّان*, *جور*, *يبلعام*, *بيت عقد الرعاة* | 2 Kings 3:25; 4:42; 5:12; 9:27; 10:12. |
+| 2 Kings | standing stone of Baal; the king's adjutant (*shalish*); kab | *نصب البعل* (L), *النصب الحجري* (B), *العمود الحجري* (R); *الضابط*; *القاب* | 2 Kings 3:2; 6:25; 7:2; 10:27. As the Genesis row for the pillar. |
+| 2 Kings | kings of Assyria, Babylon and Egypt | *فول*, *تغلث فلاسر*, *شلمنأسر*, *سوا*, *سنحاريب*, *ترهاقة*, *أسرحدّون*, *برودخ بلادان*, *نبوخذنصّر*, *نبوزرادان*, *أويل مرودخ*, *فرعون نخو* | 2 Kings 15–25. |
+| 2 Kings | Assyrian officers | *ترتان*, *ربساريس*, *ربشاقى* (L); *القائد العامّ*, *رئيس رجال البلاط*, *كبير القادة* (B) | 2 Kings 18:17. |
+| 2 Kings | Hezekiah's and Josiah's officials | *ألياقيم بن حلقيا*, *شبنة*, *يوآخ بن آساف*, *حلقيا*, *شافان*, *جدليا* | 2 Kings 18:37 writes *شبنا*, as the Hebrew does. |
+| 2 Kings | places in 2 Kings 17–25 | *لبنة*, *ربلة*, *توفة*, *وادي ابن هنّوم*, *حماة*, *أشور*, *بابل* | 2 Kings 17–25. |
+| 2 Kings | host of heaven; people of the land; captain of the guard | *جند السماء*; *شعب الأرض* (L), *شعب البلاد* (B, R); *رئيس الحرس* | 2 Kings 11:14; 17:16; 25:8. |
+| 2 Kings | idolatrous priests; Mount of Destruction; the Second Quarter | *كهنة الأصنام*; *جبل الهلاك*; *الحيّ الثاني* | 2 Kings 22:14; 23:5, 13. |
+| 2 Kings | the runners; the Carites; the bronze serpent | *السعاة* (L), *الحرس* (B, R); *الكاريّون*; *نحشتان* | 1 Kings 14:27; 2 Kings 10:25; 11:4; 18:4. |
+| 2 Kings | Chaldeans | *الكلدانيون* (L, B); *البابليون* (R) | 2 Kings 24–25, as the English Readable. |
+| 2 Kings | skin disease (Naaman, Azariah) | *برص*, *أبرص* (L); *مرض جلدي خطير* (B, R) | 2 Kings 5; 7; 15:5. As the Leviticus row. |
