@@ -101,6 +101,11 @@
           "L": "{{divine_name:上主|雅威}}的话临到我，说：",
           "B": "{{divine_name:上主|雅威}}的话临到我：",
           "R": "{{divine_name:上主|雅威}}对我说："
+        },
+        "ar": {
+          "L": "وكانت كلمة {{divine_name:الرب|يهوه}} إليّ قائلًا:",
+          "B": "وجاءت إليّ كلمة {{divine_name:الرب|يهوه}}:",
+          "R": "وأعطاني {{divine_name:الرب|يهوه}} هذه الرسالة:"
         }
       },
       "decisions": [
@@ -427,6 +432,11 @@
           "L": "你去，向耶路撒冷的耳中宣告说：{{divine_name:上主|雅威}}如此说： \\q 我为你记得你幼年时的慈爱、 \\q 你新婚时的爱情， \\q 你在旷野跟随我， \\q 行在未曾撒种之地。",
           "B": "你去大声呼喊，让耶路撒冷听见：{{divine_name:上主|雅威}}这样说： \\q 我记得你年轻时忠诚的爱， \\q 记得你像新娘一样爱我， \\q 记得你跟随我走过旷野， \\q 走过不曾撒种的土地。",
           "R": "你去向耶路撒冷的人宣告这些话。{{divine_name:上主|雅威}}说： \\q 我记得你年轻时对我的忠心。 \\q 你像新娘一样爱我。 \\q 你跟随我走过荒野， \\q 走过不长庄稼的土地。"
+        },
+        "ar": {
+          "L": "اذهب ونادِ في أذني أورشليم قائلًا: هكذا قال {{divine_name:الرب|يهوه}}: \\q قد ذكرتُ لكِ وفاء صباكِ، \\q محبة أيام عرسكِ، \\q سيركِ ورائي في البرّيّة، \\q في أرض غير مزروعة.",
+          "B": "اذهب ونادِ على مسامع أورشليم: هكذا قال {{divine_name:الرب|يهوه}}: \\q أذكر وفاءكِ في صباكِ، \\q وكيف أحببتِني وأنتِ عروس، \\q وكيف سرتِ ورائي في البرّيّة، \\q في أرض لا زرع فيها.",
+          "R": "اذهب وأعلن هذا لأهل أورشليم. هذا ما يقوله {{divine_name:الرب|يهوه}}: \\q أذكر كم كنتِ وفيّة لي في صباكِ. \\q أحببتِني كما تحبّ العروس. \\q وتبعتِني في الصحراء، \\q في أرض لا يُزرع فيها شيء."
         }
       },
       "decisions": [
@@ -1180,6 +1190,74 @@
           "reason": "Hesed here is Israel's loyalty to God, not God's love to Israel (m1), so the glossary's forms for that use are taken (as Hosea): Literal keeps the key term, Balanced and Readable say loyalty.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-ar-1",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o240020020061",
+            "o240020020071",
+            "o240020020081"
+          ],
+          "choice": "\"Thus says the LORD\", fixed for Jeremiah: \"هكذا قال\" + the divine-name span (Literal, Balanced), \"هذا ما يقوله\" + the span (Readable)",
+          "alternatives": [
+            "\"هكذا يقول الرب\""
+          ],
+          "reason": "Style guide section 12. With \"the LORD of hosts, the God of Israel\" the formula is \"هكذا قال {{divine_name:رب|يهوه}} الجنود إله إسرائيل\" (7:3), and Readable \"هذا ما يقوله ...\".",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ar-2",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o240020020111"
+          ],
+          "choice": "\"وفاء\" for Israel's loyal love toward God",
+          "alternatives": [
+            "\"المحبة الثابتة\"",
+            "\"غيرة صباكِ\""
+          ],
+          "reason": "The glossary keeps \"المحبة الثابتة\" for God's own loyal love and uses \"الوفاء\" where a human party keeps faith (Ruth); here the love is Israel's. The next line has \"محبة\" for the Hebrew's second word.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ar-3",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "register",
+          "tokens": [
+            "o240020020121",
+            "o240020020122",
+            "o240020020131",
+            "o240020020141",
+            "o240020020142"
+          ],
+          "choice": "Jerusalem is addressed as a woman (feminine singular)",
+          "alternatives": [],
+          "reason": "The Hebrew verbs and suffixes are feminine singular; Arabic marks this in every word, as the style guide (section 5) asks for a city addressed as a woman.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -1583,6 +1661,11 @@
           "L": "以色列是归{{divine_name:上主|雅威}}为圣的， \\q 是{{deity_pronoun:他|祂}}收成中初熟的果子； \\q 凡吞吃它的都被定为有罪， \\q 灾祸临到他们。这是{{divine_name:上主|雅威}}的宣告。",
           "B": "以色列被分别出来，归{{divine_name:上主|雅威}}为圣， \\q 是{{deity_pronoun:他|祂}}收成中最先的一份。 \\q 吃它的人都被定罪， \\q 灾祸就临到他们。这是{{divine_name:上主|雅威}}的话。",
           "R": "以色列人只属于{{divine_name:上主|雅威}}。 \\q 他们好像{{deity_pronoun:他|祂}}收成中最先收割的那一部分。 \\q 谁想伤害他们，谁就有罪， \\q 灾祸就会临到他们，{{divine_name:上主|雅威}}说。"
+        },
+        "ar": {
+          "L": "قدسٌ إسرائيل [كان] عند {{divine_name:الرب|يهوه}}، \\q باكورة غلّته؛ \\q كل آكليه يأثمون، \\q شرّ يأتي عليهم، يقول {{divine_name:الرب|يهوه}}.",
+          "B": "كان إسرائيل مقدّسًا، مخصّصًا من أجل {{divine_name:الرب|يهوه}}، \\q أوّل حصاده. \\q كل من أكل منه حُسب مذنبًا، \\q وحلّت به المصيبة، يقول {{divine_name:الرب|يهوه}}.",
+          "R": "كان شعب إسرائيل مِلكًا خاصًّا عند {{divine_name:الرب|يهوه}} وحده. \\q كانوا مثل أوّل ما يُجمع من حصاده. \\q كل من حاول أن يؤذيهم كان مذنبًا، \\q وكانت المصيبة تحلّ به، يقول {{divine_name:الرب|يهوه}}."
         }
       },
       "decisions": [
@@ -1727,6 +1810,28 @@
           "choice": "\"unang bunga ng {{deity_pronoun:kaniyang|Kaniyang}} ani\"",
           "alternatives": [],
           "reason": "Firstfruits of his harvest: Israel belonged to God and was protected (m1).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ar-1",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_order",
+          "tokens": [
+            "o240020030031",
+            "o240020030032"
+          ],
+          "choice": "\"عند\" / \"من أجل\" before the divine-name span, where the Hebrew has \"to the LORD\"",
+          "alternatives": [
+            "\"قدس للرب\""
+          ],
+          "reason": "The preposition \"لـ\" would fuse with the article of the span's default (style guide section 4), so another preposition carries the sense.",
           "uncertain": false,
           "footnote": false
         }
@@ -2040,6 +2145,11 @@
           "L": "雅各家啊，你们要听{{divine_name:上主|雅威}}的话； \\q 以色列家的一切宗族啊，[你们也要听]。",
           "B": "雅各家啊，要听{{divine_name:上主|雅威}}的话； \\q 以色列家的各宗族啊，你们都要听。",
           "R": "雅各的后代啊，要听{{divine_name:上主|雅威}}的信息； \\q 以色列人的各个家族啊，你们都要听。"
+        },
+        "ar": {
+          "L": "اسمعوا كلمة {{divine_name:الرب|يهوه}} يا بيت يعقوب، \\q ويا كل عشائر بيت إسرائيل.",
+          "B": "اسمعوا كلمة {{divine_name:الرب|يهوه}} يا بيت يعقوب، \\q يا جميع عشائر بيت إسرائيل.",
+          "R": "اسمعوا رسالة {{divine_name:الرب|يهوه}} يا نسل يعقوب، \\q يا كل عائلات شعب إسرائيل."
         }
       },
       "decisions": [
@@ -2518,6 +2628,11 @@
           "L": "{{divine_name:上主|雅威}}如此说：你们的列祖在我身上找到了什么不义， \\q 竟远离我， \\q 随从虚无的偶像，自己也变为虚无呢？",
           "B": "{{divine_name:上主|雅威}}这样说：你们的祖先在我身上发现了什么错处， \\q 竟然离我这么远， \\q 追随虚妄的偶像，自己也变得虚妄呢？",
           "R": "{{divine_name:上主|雅威}}说：你们的祖先一定以为我亏待了他们。 \\q 不然，他们为什么离我那么远呢？ \\q 他们跟随无用的偶像，自己也变得无用。"
+        },
+        "ar": {
+          "L": "هكذا قال {{divine_name:الرب|يهوه}}: أيّ ظلم وجد فيّ آباؤكم \\q حتى ابتعدوا عنّي، \\q وساروا وراء الباطل وصاروا باطلًا؟",
+          "B": "هكذا قال {{divine_name:الرب|يهوه}}: أيّ عيب وجده فيّ آباؤكم \\q حتى ابتعدوا عنّي كل هذا البعد، \\q وتبعوا أصنامًا باطلة فصاروا هم أنفسهم باطلين؟",
+          "R": "هذا ما يقوله {{divine_name:الرب|يهوه}}: لا بدّ أنّ آباءكم ظنّوا أنّي ظلمتهم. \\q وإلّا فلماذا ابتعدوا عنّي كل هذا البعد؟ \\q تبعوا أصنامًا لا نفع فيها، فصاروا هم أيضًا بلا نفع."
         }
       },
       "decisions": [
@@ -2939,6 +3054,29 @@
           "reason": "The same Hebrew phrase as 2 Kings 17:15, so each level keeps that verse's Chinese, repeating one word for the idols and the people (m2).",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-ar-1",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o240020050131",
+            "o240020050141",
+            "o240020050142"
+          ],
+          "choice": "\"الباطل ... صاروا باطلًا\" (Literal); \"أصنامًا باطلة ... باطلين\" (Balanced); \"لا نفع فيها ... بلا نفع\" (Readable)",
+          "alternatives": [
+            "\"العدم\""
+          ],
+          "reason": "The Hebrew uses one root for the idols and for what their worshippers become; each level repeats one Arabic word so the wordplay stays.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -3332,6 +3470,11 @@
           "L": "他们并不说：“{{divine_name:上主|雅威}}在哪里？ \\q 就是那领我们从埃及地上来的， \\q 那在旷野引导我们的， \\q 在沙漠和深坑之地， \\q 在干旱和幽暗之地， \\q 在无人经过、也无人居住之地[引导我们的]那一位在哪里？”",
           "B": "他们不问：“{{divine_name:上主|雅威}}在哪里？ \\q 就是那位领我们从埃及地上来的， \\q 那位在旷野引导我们的， \\q 领我们穿过荒漠和坑穴之地， \\q 穿过干旱幽暗之地， \\q 穿过无人经过、无人居住之地的那一位在哪里？”",
           "R": "他们从来不问：“{{divine_name:上主|雅威}}在哪里？ \\q 当初是这一位领我们从埃及上来， \\q 又领我们走过沙漠， \\q 走过满是坑穴的干旱之地， \\q 走过又干又暗的地方， \\q 那里没有人经过，也没有人居住。”"
+        },
+        "ar": {
+          "L": "ولم يقولوا: «أين {{divine_name:الرب|يهوه}}، \\q المُصعِد إيّانا من أرض مصر، \\q السائر بنا في البرّيّة، \\q في أرض قفر وحُفر، \\q في أرض يُبس وظلام دامس، \\q في أرض لم يعبر فيها رجل ولم يسكن هناك إنسان؟»",
+          "B": "لم يسألوا: «أين {{divine_name:الرب|يهوه}}، \\q الذي أخرجنا صاعدين من أرض مصر، \\q وقادنا في البرّيّة، \\q في أرض سهول قاحلة وحُفر، \\q أرض جفاف وظلام دامس، \\q أرض لا يجتازها أحد ولا يسكنها إنسان؟»",
+          "R": "لم يسألوا يومًا: «أين {{divine_name:الرب|يهوه}}؟ \\q هو الذي أخرجنا من مصر. \\q وقادنا في الصحراء، \\q في أرض جافّة مليئة بالحُفر، \\q أرض بلا ماء يغطّيها الظلام، \\q لا يسافر فيها أحد ولا يسكنها أحد»."
         }
       },
       "decisions": [
@@ -3567,6 +3710,28 @@
           "choice": "\"当初是这一位领我们……又领我们……\"",
           "alternatives": [],
           "reason": "The English Readable begins these sentences with a plain \"He\", which carries no setting span; Chinese says \"这一位\" instead of a pronoun, so no span is needed and none is added.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ar-1",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o240020060171",
+            "o240020060172"
+          ],
+          "choice": "\"ظلام دامس\" for the Hebrew word read as deep darkness",
+          "alternatives": [
+            "\"ظلّ الموت\""
+          ],
+          "reason": "The shared meaning decision takes the word as thick gloom, not \"shadow of death\", which is the familiar wording of the older Arabic Bible.",
           "uncertain": false,
           "footnote": false
         }
@@ -4049,6 +4214,11 @@
           "L": "我领你们进入果园之地， \\q 使你们吃它的果子和它的美物； \\q 但你们进来，就玷污了我的地， \\q 使我的产业成为可憎的。",
           "B": "我领你们进入满是果园的土地， \\q 吃那里的果子和美好的出产。 \\q 你们进来以后，却玷污了我的地， \\q 使我的产业成了令人厌恶的东西。",
           "R": "我领你们进入一片到处是果园的土地， \\q 让你们吃那里的果子和一切好东西。 \\q 但你们进去以后，却使我的土地变得不洁净。 \\q 你们把属于我的土地变成了我所厌恶的东西。"
+        },
+        "ar": {
+          "L": "وأتيتُ بكم إلى أرض البساتين، \\q لتأكلوا ثمرها وخيرها؛ \\q فأتيتم ونجّستم أرضي، \\q وميراثي جعلتموه رجسًا.",
+          "B": "وأدخلتكم أرضًا كلها بساتين، \\q لتأكلوا من ثمرها وخيراتها. \\q لكنكم دخلتم فنجّستم أرضي، \\q وجعلتم ميراثي شيئًا مكروهًا.",
+          "R": "أدخلتكم أرضًا مليئة بالبساتين \\q لتأكلوا من ثمرها ومن كل طعامها الطيّب. \\q لكنكم حين دخلتم جعلتم أرضي غير طاهرة. \\q وجعلتم الأرض التي هي لي شيئًا أكرهه."
         }
       },
       "decisions": [
@@ -4307,6 +4477,28 @@
           "choice": "\"我的地\", \"我的产业\" with no deity_pronoun span where God speaks",
           "alternatives": [],
           "reason": "God speaking says plain \"我\" (style guide section 4), where the English spans \"My\"; so through this chapter.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ar-1",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o240020070051",
+            "o240020070052"
+          ],
+          "choice": "\"أرض البساتين\" for the Hebrew \"land of the karmel\"",
+          "alternatives": [
+            "\"أرض الكرمل\""
+          ],
+          "reason": "The meaning decision takes the word as fruitful garden land, not the mountain; \"الكرمل\" in Arabic would be read as the place name.",
           "uncertain": false,
           "footnote": false
         }
@@ -4680,6 +4872,11 @@
           "L": "祭司们不说：“{{divine_name:上主|雅威}}在哪里？” \\q 掌管教导的人不认识我； \\q 牧人们背叛我； \\q 先知们靠着巴力说预言， \\q 随从无益的东西。",
           "B": "祭司们不问：“{{divine_name:上主|雅威}}在哪里？” \\q 掌管教导的人不认识我； \\q 牧人背叛我； \\q 先知们奉巴力的名说预言， \\q 追随毫无益处的东西。",
           "R": "祭司们从来不问：“{{divine_name:上主|雅威}}在哪里？” \\q 负责我教导的人不认识我。 \\q 领袖们起来反对我。 \\q 先知们奉巴力的名说话， \\q 跟随那些帮不了任何人的神明。"
+        },
+        "ar": {
+          "L": "الكهنة لم يقولوا: «أين {{divine_name:الرب|يهوه}}؟» \\q وممسكو الشريعة لم يعرفوني؛ \\q والرعاة عصوا عليّ؛ \\q والأنبياء تنبّأوا بالبعل \\q وساروا وراء ما لا ينفع.",
+          "B": "الكهنة لم يسألوا: «أين {{divine_name:الرب|يهوه}}؟» \\q والقائمون على الشريعة لم يعرفوني؛ \\q والرعاة تمرّدوا عليّ؛ \\q والأنبياء تنبّأوا باسم البعل \\q وتبعوا ما لا فائدة منه.",
+          "R": "الكهنة لم يسألوا يومًا: «أين {{divine_name:الرب|يهوه}}؟» \\q والمسؤولون عن تعليمي لم يعرفوني. \\q والقادة تمرّدوا عليّ. \\q والأنبياء تكلّموا باسم الإله بعل \\q وتبعوا آلهة لا تقدر أن تساعد أحدًا."
         }
       },
       "decisions": [
@@ -5047,6 +5244,49 @@
           "choice": "\"牧人\" (L, B); \"领袖\" (R)",
           "alternatives": [],
           "reason": "The shepherds are the kings and rulers (m2); Literal and Balanced keep the picture, Readable names them, as the English does.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ar-1",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o240020080071",
+            "o240020080072"
+          ],
+          "choice": "\"الشريعة\" (Literal, Balanced) and \"تعليمي\" (Readable) for torah",
+          "alternatives": [
+            "\"التوراة\"",
+            "\"الناموس\""
+          ],
+          "reason": "The style guide's word for torah at Literal and Balanced; Readable follows the English Readable (\"my teaching\"), since the priests' task here is teaching.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ar-2",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o240020080101",
+            "o240020080102",
+            "o240020080103"
+          ],
+          "choice": "\"الرعاة\" kept for the rulers; \"القادة\" at Readable",
+          "alternatives": [],
+          "reason": "\"Shepherds\" is Jeremiah's standing image for kings and rulers (3:15; 23:1-4); Readable names them, as the English Readable does.",
           "uncertain": false,
           "footnote": false
         }
@@ -5436,6 +5676,11 @@
           "L": "因此，我还要与你们争讼，这是{{divine_name:上主|雅威}}的宣告； \\q 我也要与你们子孙的子孙争讼。",
           "B": "所以我要继续控告你们，这是{{divine_name:上主|雅威}}的话； \\q 我也要控告你们子孙的子孙。",
           "R": "所以，我要继续把你们告上法庭，{{divine_name:上主|雅威}}说。 \\q 我也要把你们的子孙告上法庭。"
+        },
+        "ar": {
+          "L": "لذلك أخاصمكم بعدُ، يقول {{divine_name:الرب|يهوه}}، \\q وبني بنيكم أخاصم.",
+          "B": "لذلك سأظلّ أرفع دعواي عليكم، يقول {{divine_name:الرب|يهوه}}، \\q وسأرفعها على أبناء أبنائكم.",
+          "R": "لذلك سأظلّ أحاكمكم، يقول {{divine_name:الرب|يهوه}}. \\q وسأحاكم أحفادكم أيضًا."
         }
       },
       "decisions": [
@@ -5761,6 +6006,27 @@
           "reason": "Rib is a lawsuit word (m1). Each level keeps the courtroom picture and uses the same word again in verse 29, as the English does.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-ar-1",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o240020090031"
+          ],
+          "choice": "\"خاصم\" (Literal), \"رفع دعواه على\" (Balanced), \"حاكم\" (Readable) for the lawsuit verb",
+          "alternatives": [
+            "\"جادل\""
+          ],
+          "reason": "The meaning decision takes the verb as bringing a case in court; the same three wordings return at 2:29 and 12:1.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -6025,6 +6291,11 @@
           "L": "你们要过到基提的众海岛去观看， \\q 差人往基达去，仔细思量， \\q 看看曾有[任何事]像这样的没有。",
           "B": "你们去到基提的众海岛看看； \\q 差人到基达去，细心想一想； \\q 看看可曾发生过这样的事。",
           "R": "你们向西航行到塞浦路斯的海岸去看看。 \\q 也差人向东到基达去，仔细查考。 \\q 看看有没有发生过这样的事。"
+        },
+        "ar": {
+          "L": "فاعبروا إلى جزائر كتّيم وانظروا، \\q وأرسلوا إلى قيدار وتأمّلوا جدًّا، \\q وانظروا هل كان مثل هذا.",
+          "B": "اعبروا إلى سواحل كتّيم وانظروا؛ \\q أرسلوا إلى قيدار وتمعّنوا في الأمر؛ \\q انظروا هل حدث مثل هذا قطّ.",
+          "R": "أبحروا غربًا إلى سواحل قبرص وانظروا. \\q أرسلوا أحدًا شرقًا إلى قيدار وادرسوا الأمر جيّدًا. \\q انظروا هل حدث مثل هذا من قبل."
         }
       },
       "decisions": [
@@ -6345,6 +6616,29 @@
           "reason": "Kittim as the Chinese of Numbers 24:24 and Isaiah 23; Readable names it Cyprus with the modern standard form, as the English Readable does. Kedar as Isaiah 21:16.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-ar-1",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o240020100041",
+            "o240020100061",
+            "o240020100062"
+          ],
+          "choice": "\"كتّيم\" (Literal, Balanced), \"قبرص\" (Readable); \"قيدار\"",
+          "alternatives": [
+            "\"كتّيم\" at Readable"
+          ],
+          "reason": "\"كتّيم\" is the glossary's Genesis form; Readable names the island, as the English Readable does. \"قيدار\" is the established Arabic form for Kedar.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -6661,6 +6955,11 @@
           "L": "可有一国换了神明， \\q 虽然它们并不是神明？ \\q 我的子民却把他们的荣耀换了无益之物。",
           "B": "可曾有哪一国换过自己的神明， \\q 虽然那些根本就不是神明？ \\q 我的子民却把他们的荣耀换成了毫无帮助的东西。",
           "R": "从来没有一个国家把自己的神明换成新的， \\q 而且他们的神明根本不是真正的神明。 \\q 但我的子民却拿我——他们的荣耀——换了帮不了他们的神明。"
+        },
+        "ar": {
+          "L": "هل بدّلت أمّة آلهة، \\q وهي ليست آلهة؟ \\q أمّا شعبي فبدّل مجده بما لا ينفع.",
+          "B": "هل بدّلت أمّة آلهتها يومًا، \\q مع أنها ليست آلهة أصلًا؟ \\q أمّا شعبي فقد استبدل بمجده ما لا نفع منه.",
+          "R": "لم تغيّر أمّة آلهتها بآلهة جديدة قطّ، \\q مع أنّ آلهتها ليست آلهة حقيقية. \\q أمّا شعبي فقد تركوني أنا مجدهم، وأخذوا بدلًا منّي آلهة لا تقدر أن تساعدهم."
         }
       },
       "decisions": [
@@ -7113,6 +7412,11 @@
           "L": "诸天哪，要因此惊骇， \\q 要战抖，要极其荒凉，这是{{divine_name:上主|雅威}}的宣告。",
           "B": "诸天哪，你们要因此惊恐； \\q 要战栗，要惊呆不已，这是{{divine_name:上主|雅威}}的话。",
           "R": "天空啊，要为这事震惊！ \\q 要恐惧战抖，要完全惊呆，{{divine_name:上主|雅威}}说。"
+        },
+        "ar": {
+          "L": "اندهشي أيتها السماوات من هذا، \\q واقشعرّي، اخربي جدًّا، يقول {{divine_name:الرب|يهوه}}.",
+          "B": "ارتاعي من هذا أيتها السماوات، \\q اقشعرّي وانذهلي كل الذهول، يقول {{divine_name:الرب|يهوه}}.",
+          "R": "أيتها السماء، اندهشي من هذا! \\q ارتجفي من الرعب وانذهلي تمامًا، يقول {{divine_name:الرب|يهوه}}."
         }
       },
       "decisions": [
@@ -7480,6 +7784,11 @@
           "L": "因为我的子民做了两件恶事： \\q 他们离弃了我——活水之泉， \\q 去为自己凿掘蓄水池， \\q 那些蓄水池是破裂的，不能盛水。",
           "B": "因为我的子民犯了两样恶： \\q 他们抛弃了我——活水的源头， \\q 又为自己开凿蓄水池， \\q 是一些有裂缝、蓄不住水的池子。",
           "R": "我的子民做了两件坏事。 \\q 他们离开了我，而我是清新流动的泉水。 \\q 后来他们自己挖坑来储水， \\q 可是那些坑都裂了，一点水也存不住。"
+        },
+        "ar": {
+          "L": "لأنّ شرّين اثنين صنع شعبي: \\q إيّاي تركوا، نبع المياه الحيّة، \\q ليحفروا لهم صهاريج، \\q صهاريج مكسورة لا تمسك الماء.",
+          "B": "فقد ارتكب شعبي شرّين: \\q تخلّوا عنّي أنا نبع الماء الحيّ، \\q ونحتوا لأنفسهم صهاريج، \\q صهاريج متشقّقة لا تحفظ ماء.",
+          "R": "فعل شعبي أمرين شرّيرين. \\q تركوني أنا نبع الماء العذب الجاري. \\q ثم حفروا لأنفسهم خزّانات ماء، \\q لكنها خزّانات متشقّقة لا يبقى فيها ماء."
         }
       },
       "decisions": [
@@ -7760,6 +8069,30 @@
             "池子"
           ],
           "reason": "Cisterns were pits cut in rock to store rainwater, set against a spring of running water (m1). The verse is drafted afresh from the Hebrew and kept apart from the familiar Chinese wording of this well-known line.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ar-1",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o240020130081",
+            "o240020130121",
+            "o240020130122"
+          ],
+          "choice": "\"نبع\" for the spring and \"صهاريج\" (Literal, Balanced) or \"خزّانات ماء\" (Readable) for the cisterns",
+          "alternatives": [
+            "\"ينبوع\"",
+            "\"آبار\""
+          ],
+          "reason": "A cistern stores rainwater and is not a well (\"بئر\"), which is the point of the contrast with a flowing spring. The wording also keeps this well-known verse in Open Word Bible's own words.",
           "uncertain": false,
           "footnote": false
         }
@@ -8094,6 +8427,11 @@
           "L": "以色列是奴隶吗？ \\q 是家中生的[奴隶]吗？ \\q 他为何成了掠物？",
           "B": "以色列是奴隶吗？ \\q 他是生在主人家中的奴隶吗？ \\q 那他为什么成了掠物呢？",
           "R": "以色列是奴隶吗？ \\q 他生来就是奴隶吗？ \\q 那为什么敌人把他当作战利品抢走了呢？"
+        },
+        "ar": {
+          "L": "أعبدٌ إسرائيل؟ \\q أم وليد البيت هو؟ \\q لماذا صار غنيمة؟",
+          "B": "هل إسرائيل عبد؟ \\q هل وُلد عبدًا في بيت سيّده؟ \\q فلماذا صار غنيمة؟",
+          "R": "هل إسرائيل عبد؟ \\q هل وُلد في العبودية؟ \\q فلماذا حمله الأعداء كما تُحمل الغنائم؟"
         }
       },
       "decisions": [
@@ -8583,6 +8921,11 @@
           "L": "少壮狮子向他咆哮， \\q 发出它们的声音； \\q 它们使他的地成为荒场； \\q 他的城镇被焚烧，无人居住。",
           "B": "少壮的狮子向他吼叫， \\q 放声咆哮。 \\q 它们使他的地成了废墟； \\q 他的城镇被烧毁，无人居住。",
           "R": "敌人像少壮的狮子一样向他吼叫。 \\q 他们使他的土地成了荒地。 \\q 他的城镇被烧毁了，没有人住在那里。"
+        },
+        "ar": {
+          "L": "عليه زأرت الأشبال، \\q أطلقت صوتها؛ \\q وجعلت أرضه خرابًا؛ \\q مدنه أُحرقت فلا ساكن.",
+          "B": "زأرت عليه الأشبال، \\q ورفعت أصواتها. \\q جعلت أرضه خرابًا؛ \\q وأُحرقت بلداته فلا يسكنها أحد.",
+          "R": "زأر عليه الأعداء كالأسود الفتيّة. \\q وجعلوا أرضه خرابًا. \\q أُحرقت بلداته، ولم يبقَ أحد يسكن فيها."
         }
       },
       "decisions": [
@@ -8976,6 +9319,11 @@
           "L": "连孟菲斯和答比匿的子孙 \\q 也啃光你的头顶。",
           "B": "连孟菲斯和答比匿的人 \\q 也正在使你的头顶光秃。",
           "R": "连从孟菲斯和答比匿来的埃及人 \\q 也正在让你的头顶光秃秃的。"
+        },
+        "ar": {
+          "L": "حتى بنو ممفيس وتحفنحيس \\q يرعون هامتكِ.",
+          "B": "حتى أهل ممفيس وتحفنحيس \\q يجرّدون هامتكِ.",
+          "R": "حتى المصريّون من ممفيس وتحفنحيس \\q يتركون رأسكِ مجرّدًا."
         }
       },
       "decisions": [
@@ -9372,6 +9720,52 @@
           "reason": "Memphis as the Chinese of Isaiah 19:13. Tahpanhes has no form in the glossary; \"答比匿\" is the conventional Chinese Bible spelling, used through Jeremiah (43-44).",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-ar-1",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o240020160061",
+            "o240020160062"
+          ],
+          "choice": "\"يرعون\" (Literal), \"يجرّدون\" (Balanced, Readable)",
+          "alternatives": [
+            "\"يكسرون هامتكِ\""
+          ],
+          "reason": "The Hebrew verb is uncertain; the wording follows the shared meaning decision (stripping bare, as cattle strip a field).",
+          "uncertain": true,
+          "footnote": false
+        },
+        {
+          "id": "r-ar-2",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o240020160031",
+            "o240020160051",
+            "o240020160052"
+          ],
+          "choice": "\"ممفيس\" and \"تحفنحيس\"",
+          "alternatives": [
+            "\"نوف\"",
+            "\"تحفنيس\""
+          ],
+          "reason": "The Hebrew has Noph, which the English gives as Memphis; the Arabic takes the city's known name too. \"تحفنحيس\" follows the Hebrew consonants (style guide section 6, rule 4).",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -9589,6 +9983,11 @@
           "L": "这不是你自己招致的吗？ \\q 因为你离弃了{{divine_name:上主|雅威}}你的{{god_term:神|上帝}}， \\q 就在{{deity_pronoun:他|祂}}领你走路的时候。",
           "B": "这不正是你自己造成的吗？ \\q 你离弃了{{divine_name:上主|雅威}}你的{{god_term:神|上帝}}， \\q 而那时{{deity_pronoun:他|祂}}正在路上引领你。",
           "R": "这灾祸是你自己招来的！ \\q 你离开了{{divine_name:上主|雅威}}你的{{god_term:神|上帝}}， \\q 而那时{{deity_pronoun:他|祂}}正领你走在正确的路上。"
+        },
+        "ar": {
+          "L": "أما صنعتِ هذا بنفسكِ \\q بترككِ {{divine_name:الرب|يهوه}} إلهكِ \\q في وقت كان يسير بكِ في الطريق؟",
+          "B": "أليس هذا ما جلبتِه على نفسكِ \\q حين تركتِ {{divine_name:الرب|يهوه}} إلهكِ \\q وهو يقودكِ في الطريق؟",
+          "R": "أنتِ جلبتِ هذه المصيبة على نفسكِ! \\q تركتِ {{divine_name:الرب|يهوه}} إلهكِ \\q وهو يقودكِ في الطريق الصحيح."
         }
       },
       "decisions": [
@@ -10028,6 +10427,11 @@
           "L": "现在，你在往埃及的路上做什么呢？ \\q 是要喝西曷的水吗？ \\q 你在往亚述的路上做什么呢？ \\q 是要喝大河的水吗？",
           "B": "现在你走上往埃及的路，有什么益处？ \\q 是要喝西曷河的水吗？ \\q 你走上往亚述的路，有什么益处？ \\q 是要喝幼发拉底河的水吗？",
           "R": "那么，为什么要走下埃及的路， \\q 去喝尼罗河的水呢？ \\q 为什么要走上亚述的路， \\q 去喝幼发拉底河的水呢？"
+        },
+        "ar": {
+          "L": "والآن ما لكِ وطريق مصر، \\q لتشربي مياه شيحور؟ \\q وما لكِ وطريق أشور، \\q لتشربي مياه النهر؟",
+          "B": "والآن ماذا تجنين من سلوك طريق مصر \\q لتشربي من مياه شيحور؟ \\q وماذا تجنين من سلوك طريق أشور \\q لتشربي من مياه نهر الفرات؟",
+          "R": "فلماذا تسلكين الطريق إلى مصر \\q لتشربي من ماء النيل؟ \\q ولماذا تسلكين الطريق إلى أشور \\q لتشربي من ماء نهر الفرات؟"
         }
       },
       "decisions": [
@@ -10367,6 +10771,26 @@
           "reason": "Shihor as Isaiah 23:3, and \"the River\" as Isaiah has it (大河 at Literal); Balanced and Readable name the rivers as the English does (m1).",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-ar-1",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o240020180081",
+            "o240020180151"
+          ],
+          "choice": "\"شيحور\" (Literal, Balanced), \"النيل\" (Readable); \"النهر\" (Literal), \"نهر الفرات\" (Balanced, Readable)",
+          "alternatives": [],
+          "reason": "The glossary's forms for the River; Shihor is transliterated where the English keeps the name and named as the Nile where the English Readable does. Literal's \"ما لكِ و...\" is the Arabic idiom that matches the Hebrew \"what is it to you\" word for word, so no supplied verb is needed.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -10700,6 +11124,11 @@
           "L": "你的恶必管教你，你的背道必责备你。 \\q 你要知道，要看明，这是又恶又苦的事： \\q 你离弃了{{divine_name:上主|雅威}}你的{{god_term:神|上帝}}， \\q 对我的畏惧也不在你心中。 \\q 这是主宰万军之{{divine_name:上主|雅威}}的宣告。",
           "B": "你自己的邪恶必惩罚你，你的背道必定你的罪。 \\q 你要知道，要看清，这是何等邪恶、何等苦涩的事： \\q 你离弃了{{divine_name:上主|雅威}}你的{{god_term:神|上帝}}， \\q 心中毫不畏惧我。 \\q 这是主宰万军之{{divine_name:上主|雅威}}的话。",
           "R": "你自己的恶要惩罚你。你的背道要证明你错了。 \\q 你要明白，要看清楚： \\q 离开{{divine_name:上主|雅威}}你的{{god_term:神|上帝}}， \\q 不敬畏我，这是邪恶又痛苦的事， \\q 统领万军的主宰{{divine_name:上主|雅威}}说。"
+        },
+        "ar": {
+          "L": "يؤدّبكِ شرّكِ، وارتداداتكِ توبّخكِ. \\q فاعلمي وانظري أنه شرّ ومرّ \\q ترككِ {{divine_name:الرب|يهوه}} إلهكِ، \\q وأنّ خشيتي ليست فيكِ، \\q يقول السيّد {{divine_name:رب|يهوه}} الجنود.",
+          "B": "شرّكِ نفسه سيعاقبكِ، وارتدادكِ سيدينكِ. \\q فاعلمي إذًا وانظري كم هو شرّ ومرّ \\q أن تتركي {{divine_name:الرب|يهوه}} إلهكِ، \\q وألّا تكون فيكِ خشية منّي، \\q يقول السيّد {{divine_name:رب|يهوه}} الجنود.",
+          "R": "شرّكِ نفسه سيعاقبكِ. وابتعادكِ عنّي سيُظهر خطأكِ. \\q افهمي هذا وانظريه بوضوح: \\q شرّ ومرّ أن تتركي {{divine_name:الرب|يهوه}} إلهكِ \\q وألّا تخافيني، \\q يقول السيّد {{divine_name:رب|يهوه}} الجنود."
         }
       },
       "decisions": [
@@ -11132,6 +11561,54 @@
           "reason": "The settled forms for \"the Lord GOD of hosts\", as Isaiah 1:24 and 10:16 have them: 主宰 for Adonai before the name, and the glossary's 万军之 / 统领万军的 for \"of hosts\".",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-ar-1",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o240020190181",
+            "o240020190182",
+            "o240020190191",
+            "o240020190201"
+          ],
+          "choice": "\"السيّد {{divine_name:رب|يهوه}} الجنود\" for \"the Lord GOD of hosts\"",
+          "alternatives": [
+            "\"السيّد الرب القدير\""
+          ],
+          "reason": "\"السيّد\" stands outside the span for Adonai, and the span takes the construct form of \"رب الجنود\" (style guide section 4), so the reader who chooses the name sees \"السيّد يهوه الجنود\". The title stays \"رب الجنود\" at Readable too, where the English says \"of Armies\", which translates the title and does not explain it.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ar-2",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o240020190031",
+            "o240020190032",
+            "o240020190033"
+          ],
+          "choice": "\"ارتداد\" for the people's \"turnings away\"",
+          "alternatives": [
+            "\"عصيان\"",
+            "\"زيغان\""
+          ],
+          "reason": "A recurring word in Jeremiah 2-8 (3:6, 11, 12, 22; 5:6; 8:5); \"ارتدّ\" keeps its link with \"return\" (\"ارجع\") in chapter 3. Readable says \"ابتعادكِ عنّي\".",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -11559,6 +12036,11 @@
           "L": "因为我很久以前就折断了你的轭，扯断了你的绳索， \\q 你说：“我必不违背。” \\q 然而在每一座高山冈上、在每一棵青绿的树下， \\q 你躺卧，作了妓女。",
           "B": "很久以前我折断了你的轭，扯断了你的锁链， \\q 你说：“我不再违背了。” \\q 然而在每一座高山冈上、每一棵茂盛的树下， \\q 你都像妓女一样躺卧。",
           "R": "很久以前，我打断了套在你身上的轭，扯断了你的锁链。 \\q 你说：“我绝不违命。” \\q 但在每一座高山上、在每一棵绿树下， \\q 你都像妓女一样躺下，去敬拜别的神明。"
+        },
+        "ar": {
+          "L": "لأنّي منذ القديم كسرتُ نيركِ [و]قطعتُ قيودكِ، \\q وقلتِ: «لا أتعدّى». \\q لكن على كل تلّ مرتفع وتحت كل شجرة خضراء \\q أنتِ مضطجعة زانيةً.",
+          "B": "منذ زمن بعيد كسرتُ نيركِ وقطعتُ قيودكِ، \\q فقلتِ: «لن أتعدّى». \\q لكنكِ على كل تلّة عالية وتحت كل شجرة مورقة \\q انبطحتِ كالبغيّ.",
+          "R": "منذ زمن بعيد كسرتُ النير الذي كان عليكِ وقطعتُ سلاسلكِ. \\q فقلتِ: «لن أعصي أبدًا». \\q لكنكِ على كل تلّة عالية وتحت كل شجرة خضراء \\q اضطجعتِ كالبغيّ لتعبدي آلهة أخرى."
         }
       },
       "decisions": [
@@ -11798,6 +12280,50 @@
           "choice": "\"sa ilalim ng bawat luntiang punongkahoy\"",
           "alternatives": [],
           "reason": "Under every green tree: sites of pagan worship, pictured as prostitution (m3).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ar-1",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o240020200031",
+            "o240020200051",
+            "o240020200101"
+          ],
+          "choice": "\"كسرتُ ... قطعتُ\" with God as the one who freed, and \"لا أتعدّى\"",
+          "alternatives": [
+            "\"كسرتِ نيركِ ... لا أتعبّد\""
+          ],
+          "reason": "The Hebrew can be read with Israel as the subject (\"you broke\") and with \"I will not serve\"; the wording follows the shared meaning decisions, which mark both points uncertain.",
+          "uncertain": true,
+          "footnote": false
+        },
+        {
+          "id": "r-ar-2",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o240020200221"
+          ],
+          "choice": "\"زانية\" (Literal), \"البغيّ\" (Balanced, Readable)",
+          "alternatives": [
+            "\"عاهرة\""
+          ],
+          "reason": "The Literal and Balanced/Readable pair of the Arabic Revelation and Matthew drafts for the same image, kept through Jeremiah 2-5 and 13.",
           "uncertain": false,
           "footnote": false
         }
@@ -12163,6 +12689,11 @@
           "L": "然而我栽种你作上等的葡萄树， \\q 全是纯正的种子。 \\q 你怎么在我面前转变， \\q 成了外邦葡萄树的劣枝呢？",
           "B": "我栽种你如同精选的葡萄树， \\q 出自完全纯正的种子。 \\q 那么，你怎么在我面前变了样， \\q 成了陌生葡萄树的野枝呢？",
           "R": "我栽种你，像栽种最好的葡萄树， \\q 是从优良纯正的种子长出来的。 \\q 你怎么会变成 \\q 一棵对我毫无用处的野葡萄树呢？"
+        },
+        "ar": {
+          "L": "وأنا غرستكِ كرمة مختارة، \\q كلها زرع حقّ. \\q فكيف تحوّلتِ لي \\q إلى أغصان فاسدة لكرمة غريبة؟",
+          "B": "وأنا قد غرستكِ كرمة من أجود الأصناف، \\q من بذار أصيل كله. \\q فكيف تحوّلتِ أمامي \\q إلى فروع برّيّة لكرمة غريبة؟",
+          "R": "أنا غرستكِ مثل أفضل أنواع الكروم، \\q من بذور جيّدة نقيّة. \\q فكيف صرتِ \\q كرمة برّيّة لا تنفعني؟"
         }
       },
       "decisions": [
@@ -12282,6 +12813,26 @@
           "choice": "\"piling punong ubas\"",
           "alternatives": [],
           "reason": "A choice vine: Israel planted by God, now degenerate (m1).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ar-1",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o240020210031"
+          ],
+          "choice": "\"كرمة مختارة\" (Literal), \"من أجود الأصناف\" (Balanced) for the vine called soreq",
+          "alternatives": [
+            "\"كرمة سورق\""
+          ],
+          "reason": "The Hebrew names a choice red-grape vine; the name means nothing to an Arabic reader, so its quality is said, as the English does.",
           "uncertain": false,
           "footnote": false
         }
@@ -12593,6 +13144,11 @@
           "L": "你虽用碱洗涤， \\q 多用肥皂， \\q 你的罪孽在我面前仍是污渍。 \\q 这是主宰{{divine_name:上主|雅威}}的宣告。",
           "B": "即使你用碱水擦洗， \\q 用大量的肥皂， \\q 你的罪过在我面前仍是一块污渍。 \\q 这是主宰{{divine_name:上主|雅威}}的话。",
           "R": "你可以用强力的肥皂擦洗自己， \\q 想用多少就用多少， \\q 我还是看得见你罪的污渍， \\q 主宰{{divine_name:上主|雅威}}说。"
+        },
+        "ar": {
+          "L": "فإنكِ وإن اغتسلتِ بالنطرون \\q وأكثرتِ لنفسكِ الأُشنان، \\q فإثمكِ بقعة أمامي، \\q يقول السيّد {{divine_name:الرب|يهوه}}.",
+          "B": "حتى لو فركتِ نفسكِ بالنطرون \\q وأكثرتِ من الصابون، \\q يبقى ذنبكِ بقعة أمامي، \\q يقول السيّد {{divine_name:الرب|يهوه}}.",
+          "R": "قد تفركين نفسكِ بصابون قويّ \\q وتستعملين منه ما تشائين، \\q لكنّي ما زلتُ أرى بقعة خطيئتكِ، \\q يقول السيّد {{divine_name:الرب|يهوه}}."
         }
       },
       "decisions": [
@@ -12784,6 +13340,25 @@
           "choice": "\"罪孽\" (L); \"罪过\" (B); \"罪\" (R)",
           "alternatives": [],
           "reason": "The glossary's words for 'awon (iniquity / guilt / sin), kept through Jeremiah.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ar-1",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o240020220071"
+          ],
+          "choice": "\"الأُشنان\" for the plant-ash cleanser",
+          "alternatives": [
+            "\"الصابون\""
+          ],
+          "reason": "Literal keeps the ancient alkali made from plants, which is what the Hebrew word names; Balanced and Readable say \"الصابون\" as the English says \"soap\".",
           "uncertain": false,
           "footnote": false
         }
@@ -13087,6 +13662,11 @@
           "L": "你怎能说：“我没有被玷污，我没有随从众巴力”？ \\q 看看你在山谷中的道路， \\q 要知道你所做的， \\q 你这快腿的小母骆驼，在路上来回乱跑！",
           "B": "你怎能说：“我没有使自己不洁，我没有追随众巴力”？ \\q 看看你在山谷里走过的路， \\q 承认你所做的吧， \\q 你这躁动不安的小母骆驼，东奔西跑！",
           "R": "你怎么能说：“我没有不洁净。我没有跟随众巴力，就是那些叫作巴力的假神”？ \\q 看看你在山谷里做了什么，承认吧！ \\q 你就像一头年轻的母骆驼， \\q 疯狂地四处乱跑。"
+        },
+        "ar": {
+          "L": "كيف تقولين: «لم أتنجّس، وراء البعليم لم أسِر»؟ \\q انظري طريقكِ في الوادي؛ \\q اعلمي ما صنعتِ، \\q يا ناقة فتيّة خفيفة تشبّك طرقها!",
+          "B": "كيف تقولين: «لم أنجّس نفسي، ولم أتبع آلهة البعل»؟ \\q انظري إلى مسلككِ في الوادي؛ \\q واعترفي بما فعلتِ، \\q أيتها الناقة الفتيّة القلقة، الراكضة في كل اتّجاه!",
+          "R": "كيف تقولين: «لستُ غير طاهرة. لم أتبع آلهة البعل، تلك الآلهة الكاذبة المسمّاة بعلًا»؟ \\q انظري إلى ما فعلتِه في الوادي واعترفي به. \\q أنتِ مثل ناقة فتيّة \\q تركض بلا ضابط في كل اتّجاه."
         }
       },
       "decisions": [
@@ -13446,6 +14026,28 @@
           "reason": "The glossary's form for the Baals (ba'alim); Readable explains who they are, as the English Readable does (m1).",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-ar-1",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o240020230061",
+            "o240020230062"
+          ],
+          "choice": "\"البعليم\" (Literal), \"آلهة البعل\" (Balanced, Readable) for the Baals",
+          "alternatives": [
+            "\"البعول\""
+          ],
+          "reason": "The forms of the Arabic Judges and Kings drafts (Judges 2:11), kept through Jeremiah.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -13788,6 +14390,11 @@
           "L": "一头惯于旷野的母野驴，在欲望中嗅着风； \\q 它发情的时候，谁能使它转回？ \\q 凡寻找它的都不必劳累， \\q 在它的月份就会找到它。",
           "B": "一头生活在旷野的母野驴，在渴求中嗅着风。 \\q 它发情的时候，谁能拦住它？ \\q 寻找它的公驴不必劳累， \\q 到了交配的季节就会找到它。",
           "R": "你就像一头住在沙漠里的母野驴。它想要配偶的时候，就嗅着风。 \\q 它发情的时候，没有人能拦住它。 \\q 寻找它的公驴不必累坏自己。 \\q 到了季节，它们很容易就会找到它。"
+        },
+        "ar": {
+          "L": "أتان وحشيّة معتادة البرّيّة، بشهوة نفسها تستنشق الريح؛ \\q في هياجها من يردّها؟ \\q كل طالبيها لا يتعبون؛ \\q في شهرها يجدونها.",
+          "B": "أتان وحشيّة ألِفت البرّيّة، تتنشّق الريح في شوقها. \\q في موسم هياجها من يقدر أن يردّها؟ \\q الذكور التي تطلبها لا تحتاج أن تُتعب نفسها؛ \\q ففي أوان التزاوج تجدها.",
+          "R": "أنتِ مثل أتان وحشيّة تعيش في الصحراء. حين تريد ذكرًا تشمّ الريح. \\q وحين يأتي وقت هياجها لا يقدر أحد أن يمنعها. \\q والذكور التي تبحث عنها لا تحتاج أن تتعب. \\q حين يأتي موسمها تجدها بسهولة."
         }
       },
       "decisions": [
@@ -13919,6 +14526,28 @@
             "她"
           ],
           "reason": "English says \"her\" for the female animal; Chinese writes 它 for an animal and shows that it is female with \"母野驴\".",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ar-1",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o240020240011"
+          ],
+          "choice": "\"أتان وحشيّة\" for the wild donkey, a female",
+          "alternatives": [
+            "\"حمار وحشيّ\"",
+            "\"فرا\""
+          ],
+          "reason": "The meaning decision takes the animal as the female; \"أتان\" is the Arabic word for a she-donkey, so the feminine forms that follow need no explanation.",
           "uncertain": false,
           "footnote": false
         }
@@ -14271,6 +14900,11 @@
           "L": "不要让你的脚赤露， \\q 不要让你的喉咙干渴。 \\q 你却说：“没有指望了！ \\q 不，因为我爱外人， \\q 我要随从他们。”",
           "B": "不要奔跑到双脚赤裸， \\q 喉咙干渴。 \\q 你却说：“没有用的！ \\q 不，我爱外人， \\q 我要跟随他们。”",
           "R": "不要再追赶他们，直到鞋都磨破了， \\q 喉咙也渴得发干！ \\q 你却说：“没有用的！ \\q 不！我爱那些外族的神明， \\q 我要继续跟随它们。”"
+        },
+        "ar": {
+          "L": "امنعي رجلكِ من الحفاء \\q وحلقكِ من العطش. \\q فقلتِ: «لا رجاء! \\q لا، لأنّي أحببتُ غرباء، \\q ووراءهم أذهب».",
+          "B": "لا تركضي حتى تحفى قدماكِ \\q ويجفّ حلقكِ من العطش. \\q لكنكِ قلتِ: «لا فائدة! \\q لا، فأنا أحبّ الغرباء، \\q ووراءهم سأذهب».",
+          "R": "كفّي عن الركض وراءهم حتى يبلى حذاؤكِ \\q ويجفّ حلقكِ من العطش! \\q لكنكِ قلتِ: «لا فائدة! \\q لا! أنا أحبّ تلك الآلهة الغريبة، \\q وسأظلّ أتبعها»."
         }
       },
       "decisions": [
@@ -14731,6 +15365,11 @@
           "L": "贼被捉住怎样羞愧， \\q 以色列家也照样羞愧： \\q 他们和他们的君王、他们的首领， \\q 他们的祭司和他们的先知，",
           "B": "贼被人发现怎样蒙羞， \\q 以色列家也照样蒙羞： \\q 他们和他们的君王、官员， \\q 他们的祭司和先知，",
           "R": "小偷被抓住的时候会觉得羞愧。 \\q 同样，以色列人也感到羞愧， \\q 他们的君王和领袖也是这样， \\q 他们的祭司和先知也是这样。"
+        },
+        "ar": {
+          "L": "كخزي السارق حين يُمسَك، \\q هكذا خزي بيت إسرائيل: \\q هم وملوكهم ورؤساؤهم \\q وكهنتهم وأنبياؤهم،",
+          "B": "كما يخزى اللصّ حين يُكشف أمره، \\q هكذا يخزى بيت إسرائيل: \\q هم أنفسهم وملوكهم ورؤساؤهم \\q وكهنتهم وأنبياؤهم،",
+          "R": "اللصّ يخجل حين يُمسَك. \\q وهكذا يخجل شعب إسرائيل، \\q هم وملوكهم وقادتهم \\q وكهنتهم وأنبياؤهم."
         }
       },
       "decisions": [
@@ -15201,6 +15840,11 @@
           "L": "他们对木头说：“你是我的父亲。”又对石头说：“你生了我们。” \\q 因为他们以背向我，不以面向我； \\q 但在他们遭难的时候却说： \\q “起来拯救我们！”",
           "B": "他们称树木为“我的父亲”，对石头说：“你生了我们。” \\q 他们用背对着我，不用脸对着我； \\q 可是灾难来临时，他们却说： \\q “起来救我们吧！”",
           "R": "他们对木头偶像说：“你是我的父亲。”他们对石头偶像说：“你是生我们的母亲。” \\q 他们转身背向我，不肯面对我。 \\q 但他们遇到困难的时候，却向我呼求： \\q “来救救我们吧！”"
+        },
+        "ar": {
+          "L": "القائلون للخشبة: «أبي أنتِ»، وللحجر: «أنتَ ولدتنا». \\q لأنهم أداروا إليّ القفا لا الوجه؛ \\q وفي وقت ضيقهم يقولون: \\q «قم وخلّصنا!»",
+          "B": "الذين يدعون الخشبة «أبي» ويقولون للحجر: «أنتَ ولدتنا». \\q أداروا لي ظهورهم لا وجوههم؛ \\q لكنهم حين تأتي الضيقة يقولون: \\q «قم وخلّصنا!»",
+          "R": "يقولون لصنم من خشب: «أنت أبي». ويقولون لصنم من حجر: «أنت الأمّ التي ولدتنا». \\q أداروا لي ظهورهم ولا يريدون أن يواجهوني. \\q لكنهم حين يقعون في ضيق يصرخون إليّ: \\q «تعال وخلّصنا!»"
         }
       },
       "decisions": [
@@ -15442,6 +16086,27 @@
           "choice": "ਤੂੰ to the idols and in the cry to God",
           "alternatives": [],
           "reason": "Direct address in prayer and to idols uses the intimate singular.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ar-1",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o240020270021",
+            "o240020270022"
+          ],
+          "choice": "\"للخشبة\" for \"to a tree\"",
+          "alternatives": [
+            "\"للعود\"",
+            "\"للشجرة\""
+          ],
+          "reason": "The meaning decision takes the tree and the stone as idols of wood and stone; \"خشبة\" names the material, and its feminine gender gives the mismatch with \"my father\" that the Hebrew also has.",
           "uncertain": false,
           "footnote": false
         }
@@ -15846,6 +16511,11 @@
           "L": "但你为自己所造的神明在哪里呢？ \\q 它们若能救你，就让它们起来吧， \\q 在你遭难的时候； \\q 因为你城的数目 \\q 就是你神明的数目，犹大啊。",
           "B": "那么，你为自己造的神明在哪里呢？ \\q 它们若能救你，就让它们起来吧， \\q 在灾难临到你的时候。 \\q 因为犹大啊，你的城有多少， \\q 你的神明就有多少。",
           "R": "你为自己造的神明在哪里呢？ \\q 当你遭难的时候， \\q 让它们来救你吧！ \\q 犹大啊，你有多少城镇， \\q 就有多少神明。"
+        },
+        "ar": {
+          "L": "فأين آلهتك التي صنعتَ لنفسك؟ \\q لتقم إن كانت تخلّصك \\q في وقت ضيقك؛ \\q لأنه بعدد مدنك \\q صارت آلهتك يا يهوذا.",
+          "B": "فأين هي الآلهة التي صنعتها لنفسك؟ \\q لتنهض إن كانت تقدر أن تخلّصك \\q حين تأتيك الضيقة. \\q فآلهتك يا يهوذا \\q بعدد بلداتك.",
+          "R": "أين الآلهة التي صنعتها لنفسك؟ \\q لتأتِ وتخلّصك \\q حين تقع في ضيق! \\q يا يهوذا، عندك من الآلهة \\q بقدر ما عندك من بلدات."
         }
       },
       "decisions": [
@@ -16308,6 +16978,11 @@
           "L": "你们为何与我争讼呢？ \\q 你们都背叛了我，这是{{divine_name:上主|雅威}}的宣告。",
           "B": "你们为什么控告我呢？ \\q 你们都背叛了我，这是{{divine_name:上主|雅威}}的话。",
           "R": "你们为什么把我告上法庭呢？ \\q 你们全都起来反对我，{{divine_name:上主|雅威}}说。"
+        },
+        "ar": {
+          "L": "لماذا تخاصمونني؟ \\q كلكم عصيتم عليّ، يقول {{divine_name:الرب|يهوه}}.",
+          "B": "لماذا ترفعون دعواكم عليّ؟ \\q كلكم تمرّدتم عليّ، يقول {{divine_name:الرب|يهوه}}.",
+          "R": "لماذا تحاكمونني؟ \\q كلكم تمرّدتم عليّ، يقول {{divine_name:الرب|يهوه}}."
         }
       },
       "decisions": [
@@ -16628,6 +17303,11 @@
           "L": "我击打你们的儿女是徒然的， \\q 他们不受管教。 \\q 你们的刀吞灭了你们的先知，好像毁灭的狮子。",
           "B": "我击打你们的儿女，毫无用处； \\q 他们不肯接受管教。 \\q 你们自己的刀吞噬了你们的先知，像凶猛的狮子一样。",
           "R": "我惩罚你们的百姓，却没有用处。 \\q 他们不肯接受教训。 \\q 你们用刀杀了你们的先知，像狮子撕裂猎物一样。"
+        },
+        "ar": {
+          "L": "باطلًا ضربتُ بنيكم؛ \\q تأديبًا لم يقبلوا. \\q أكل سيفكم أنبياءكم كأسد مُهلك.",
+          "B": "عبثًا ضربتُ أبناءكم؛ \\q فهم لم يقبلوا التأديب. \\q سيفكم أنتم افترس أنبياءكم كأسد مفترس.",
+          "R": "عاقبتُ شعبكم، لكن بلا فائدة. \\q لم يريدوا أن يتعلّموا الدرس. \\q قتلتم أنبياءكم بسيوفكم، كما يمزّق الأسد فريسته."
         }
       },
       "decisions": [
@@ -17019,6 +17699,11 @@
           "L": "你们这世代的人哪，要看{{divine_name:上主|雅威}}的话： \\q 我向以色列曾是旷野吗？ \\q 或是幽暗之地吗？ \\q 我的子民为什么说：“我们自由漫游， \\q 不再到{{deity_pronoun:你|祢}}那里去了”？",
           "B": "你们这一代的人哪，要留意{{divine_name:上主|雅威}}的话： \\q 难道我对以色列是一片荒漠， \\q 或是一片幽暗之地吗？ \\q 那么我的子民为什么说：“我们想去哪里就去哪里， \\q 我们不再回到{{deity_pronoun:你|祢}}那里”？",
           "R": "今天的人们哪，要注意{{divine_name:上主|雅威}}的信息： \\q 我对以色列来说像一片沙漠吗？ \\q 我是一片黑暗危险的土地吗？ \\q 那么，我的子民为什么说：“我们自由了，想去哪里就去哪里。 \\q 我们永远不再回到{{deity_pronoun:你|祢}}那里”？"
+        },
+        "ar": {
+          "L": "أنتم أيها الجيل، انظروا كلمة {{divine_name:الرب|يهوه}}: \\q هل كنتُ برّيّة لإسرائيل، \\q أم أرض ظلام دامس؟ \\q لماذا قال شعبي: «قد سرحنا؛ \\q لا نأتي إليك بعد»؟",
+          "B": "وأنتم يا أبناء هذا الجيل، تنبّهوا لكلمة {{divine_name:الرب|يهوه}}: \\q هل كنتُ لإسرائيل صحراء، \\q أو أرض ظلمة كثيفة؟ \\q فلماذا يقول شعبي: «نحن نجول حيث نشاء؛ \\q لن نرجع إليك»؟",
+          "R": "يا أهل هذا الزمان، انتبهوا لرسالة {{divine_name:الرب|يهوه}}: \\q هل كنتُ لإسرائيل مثل صحراء؟ \\q هل كنتُ أرضًا مظلمة خطرة؟ \\q فلماذا يقول شعبي: «نحن أحرار، نذهب حيث نريد. \\q لن نرجع إليك أبدًا»؟"
         }
       },
       "decisions": [
@@ -17144,6 +17829,27 @@
           "alternatives": [],
           "reason": "We roam free: the people's claim of independence from God (m2).",
           "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ar-1",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o240020310151"
+          ],
+          "choice": "\"قد سرحنا\" (Literal), \"نجول حيث نشاء\" (Balanced), \"نحن أحرار، نذهب حيث نريد\" (Readable)",
+          "alternatives": [
+            "\"قد تسلّطنا\""
+          ],
+          "reason": "The Hebrew verb is uncertain; the wording follows the shared meaning decision (roaming free).",
+          "uncertain": true,
           "footnote": false
         }
       ],
@@ -17539,6 +18245,11 @@
           "L": "处女会忘记她的饰物吗？ \\q 新娘会忘记她的腰带吗？ \\q 然而我的子民忘记了我， \\q 已有无数的日子。",
           "B": "年轻女子会忘记她的珠宝吗？ \\q 新娘会忘记她系的彩带吗？ \\q 可是我的子民忘记我， \\q 日子多得数不清。",
           "R": "年轻女子不会忘记她的首饰。 \\q 新娘不会忘记她的婚服。 \\q 但我的子民忘记了我， \\q 时间久得没有人能数算。"
+        },
+        "ar": {
+          "L": "هل تنسى عذراء زينتها، \\q أو عروس أحزمتها؟ \\q أمّا شعبي فقد نسوني \\q أيامًا بلا عدد.",
+          "B": "هل تنسى فتاة حليّها، \\q أو عروس زنّارها؟ \\q لكنّ شعبي نسيني \\q أيامًا لا تُحصى.",
+          "R": "الفتاة لا تنسى حليّها. \\q والعروس لا تنسى ثياب عرسها. \\q أمّا شعبي فقد نسيني \\q منذ زمن لا يقدر أحد أن يحسبه."
         }
       },
       "decisions": [
@@ -17925,6 +18636,11 @@
           "L": "你多么会安排你的道路去寻求爱情！ \\q 因此，连那些邪恶的女人， \\q 你也把你的行径教给了她们。",
           "B": "你多么巧妙地找路去寻求爱情！ \\q 所以你甚至把你的行径 \\q 教给了邪恶的女人。",
           "R": "你真懂得怎样去追求情人！ \\q 你甚至教导邪恶的女人 \\q 照你的方式生活。"
+        },
+        "ar": {
+          "L": "ما أحسن ما تُصلحين طريقكِ لطلب المحبة! \\q لذلك حتى الشرّيرات \\q علّمتِهنّ طرقكِ.",
+          "B": "ما أمهركِ في إيجاد طريقكِ بحثًا عن الحبّ! \\q حتى إنكِ علّمتِ طرقكِ \\q للنساء الشرّيرات.",
+          "R": "أنتِ تعرفين جيّدًا كيف تركضين وراء العشّاق! \\q حتى النساء الشرّيرات \\q علّمتِهنّ أن يعشن كما تعيشين."
         }
       },
       "decisions": [
@@ -18030,6 +18746,28 @@
           "alternatives": [],
           "reason": "Seeking love: chasing after foreign gods and alliances (m1).",
           "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ar-1",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o240020330091",
+            "o240020330092"
+          ],
+          "choice": "\"الشرّيرات\" (wicked women) as the ones taught",
+          "alternatives": [
+            "\"علّمتِ طرقكِ الشرور\""
+          ],
+          "reason": "The Hebrew can also mean wicked deeds; the wording follows the shared meaning decision, which marks it uncertain.",
+          "uncertain": true,
           "footnote": false
         }
       ],
@@ -18308,6 +19046,11 @@
           "L": "连在你的衣襟上也发现了 \\q 无辜穷人生命的血； \\q 你并不是在他们破门而入时发现他们的。然而尽管有这一切，",
           "B": "连在你的衣襟上也发现了 \\q 无辜穷人的生命之血。 \\q 你并不是撞见他们破门行窃。然而尽管如此，",
           "R": "你的衣服上有血， \\q 是那些没有做错事的穷人的血。 \\q 你并没有撞见他们破门进来偷东西。然而尽管如此，"
+        },
+        "ar": {
+          "L": "حتى في أذيالكِ وُجد \\q دم نفوس المساكين الأبرياء؛ \\q لم تجديهم ينقبون. ولكن مع كل هذه،",
+          "B": "حتى على أطراف ثيابكِ يوجد \\q دم المساكين الأبرياء. \\q وأنتِ لم تضبطيهم ينقبون بيتًا. ومع هذا كله،",
+          "R": "على ثيابكِ دم، \\q دم فقراء لم يفعلوا شيئًا خاطئًا. \\q لم تضبطيهم يقتحمون بيتًا ليسرقوا. ومع هذا كله،"
         }
       },
       "decisions": [
@@ -18421,6 +19164,30 @@
           "alternatives": [],
           "reason": "Lifeblood: the killing of innocent people.",
           "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ar-1",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_order",
+          "tokens": [
+            "o240020340111",
+            "o240020340121",
+            "o240020340131",
+            "o240020340141"
+          ],
+          "choice": "The last clause (\"yet in spite of all these things\") is left open and runs into verse 35",
+          "alternatives": [
+            "\"بل على كل هؤلاء\" as a closed clause"
+          ],
+          "reason": "The Hebrew of the clause is uncertain; the shared meaning decision joins it to the next verse, and the Arabic ends with a comma as the English does.",
+          "uncertain": true,
           "footnote": false
         }
       ],
@@ -18745,6 +19512,11 @@
           "L": "你却说：“我是无辜的， \\q {{deity_pronoun:他|祂}}的怒气必定已经转离我了。” \\q 看哪，我要与你进入审判， \\q 因为你说：“我没有犯罪。”",
           "B": "你却说：“我是清白的， \\q {{deity_pronoun:他|祂}}的怒气必定已经离开我了。” \\q 现在我要审判你， \\q 因为你说：“我没有犯罪。”",
           "R": "你却说：“我没有做错事。 \\q {{god_term:神|上帝}}一定不再生我的气了。” \\q 但现在我要把你带上法庭受审， \\q 因为你说：“我没有犯罪。”"
+        },
+        "ar": {
+          "L": "قلتِ: «إنّي بريئة؛ \\q حقًّا ارتدّ غضبه عنّي». \\q هأنذا أحاكمكِ \\q على قولكِ: «لم أخطئ».",
+          "B": "قلتِ: «أنا بلا ذنب؛ \\q لا شكّ أنّ غضبه قد زال عنّي». \\q ها أنا آتي بكِ إلى المحاكمة \\q لأنكِ تقولين: «لم أخطئ».",
+          "R": "قلتِ: «لم أفعل شيئًا خاطئًا. \\q لا شكّ أنّ الله لم يعد غاضبًا عليّ». \\q لكنّي الآن سأحاكمكِ \\q لأنكِ تقولين: «لم أخطئ»."
         }
       },
       "decisions": [
@@ -19184,6 +19956,11 @@
           "L": "你多么轻率地到处奔走，改变你的道路！ \\q 你也必因埃及蒙羞， \\q 正如你曾因亚述蒙羞一样。",
           "B": "你多么轻率地改变你的方向！ \\q 你也要因埃及而蒙羞， \\q 正如你曾因亚述而蒙羞。",
           "R": "你一直在改变主意，不知道该信靠谁！ \\q 埃及要让你失望，使你蒙羞， \\q 就像亚述以前那样。"
+        },
+        "ar": {
+          "L": "ما أشدّ استخفافكِ بتبديل طريقكِ! \\q من مصر أيضًا تخزين \\q كما خزيتِ من أشور.",
+          "B": "ما أخفّ ما تبدّلين وجهتكِ! \\q ستخزين من مصر أيضًا \\q كما خزيتِ من أشور.",
+          "R": "أنتِ تغيّرين رأيكِ دائمًا في من تثقين به! \\q ستخذلكِ مصر وتُخجلكِ \\q كما فعلت أشور."
         }
       },
       "decisions": [
@@ -19550,6 +20327,11 @@
           "L": "你也必从这[国]那里出来， \\q 双手抱头； \\q 因为{{divine_name:上主|雅威}}已弃绝了你所倚靠的， \\q 你必不能靠着他们得顺利。",
           "B": "你也要从埃及那里离开， \\q 双手抱着头， \\q 因为{{divine_name:上主|雅威}}已经弃绝了你所倚靠的， \\q 你靠着他们必不能成功。",
           "R": "你也要羞愧地离开埃及， \\q 双手抱着头。 \\q {{divine_name:上主|雅威}}已经拒绝了你所信任的那些国家。 \\q 它们不会帮助你成功。"
+        },
+        "ar": {
+          "L": "من عند هذه أيضًا تخرجين \\q ويداكِ على رأسكِ؛ \\q لأنّ {{divine_name:الرب|يهوه}} رفض الذين تتّكلين عليهم، \\q فلا تنجحين بهم.",
+          "B": "ومن مصر أيضًا ستخرجين \\q ويداكِ على رأسكِ، \\q لأنّ {{divine_name:الرب|يهوه}} رفض الذين تعتمدين عليهم، \\q ولن تنجحي بمعونتهم.",
+          "R": "ستتركين مصر أيضًا وأنتِ خجلة، \\q ويداكِ على رأسكِ. \\q لقد رفض {{divine_name:الرب|يهوه}} الأمم التي تثقين بها. \\q ولن تساعدكِ على النجاح."
         }
       },
       "decisions": [
