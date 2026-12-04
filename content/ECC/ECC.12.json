@@ -120,6 +120,11 @@
           "L": "在你年轻的日子，要记得你的创造者， \\q 趁着困苦的日子还没有来到， \\q 那些年岁也还没有临近，[到那时]你会说： \\q “我在其中没有快乐”，",
           "B": "在你年轻的时候，要记得你的创造者， \\q 趁着艰难的日子还没有来到， \\q 那些年岁还没有临近，那时你会说： \\q “我从中找不到任何乐趣”，",
           "R": "趁你还年轻，要记得那位造你的{{god_term:神|上帝}}， \\q 要在艰难的日子来到以前， \\q 要在那些年岁来到以前；到那时你会说： \\q “我再也不享受人生了。”"
+        },
+        "ar": {
+          "L": "واذكر خالقك في أيام شبابك، \\q ما دامت أيام الشرّ لم تأتِ [بعد] \\q ولم تبلغ السنون التي تقول عنها: \\q «ليس لي فيها مسرّة»،",
+          "B": "تذكّر خالقك وأنت في أيام الشباب، \\q ما دامت أيام الضيق لم تأتِ بعد \\q ولم تقترب السنون التي تقول فيها: \\q «لا أجد فيها متعة»،",
+          "R": "تذكّر الله الذي خلقك ما دمت شابًّا، \\q قبل أن تأتي الأيام الصعبة، \\q وقبل أن تصل السنون التي تقول فيها: \\q «لم أعد أستمتع بالحياة»."
         }
       },
       "decisions": [
@@ -621,6 +626,48 @@
           "reason": "The Chinese god_term setting: every word naming the one God is written as a span, 神 by default and 上帝 as the reader's alternative.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-ar-1",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o210120010012"
+          ],
+          "choice": "\"خالقك\" (Literal, Balanced); \"الله الذي خلقك\" (Readable)",
+          "alternatives": [
+            "\"بئرك\"",
+            "\"قبرك\""
+          ],
+          "reason": "The Hebrew word is uncertain (m1: your Creator; \"your well\" and \"your grave\" are the other readings); the Arabic follows the reading chosen. The Hebrew form is plural, which Arabic cannot show and does not need to.",
+          "uncertain": true,
+          "footnote": false
+        },
+        {
+          "id": "r-ar-2",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "R"
+          ],
+          "category": "word_order",
+          "tokens": [
+            "o210120010091",
+            "o210120010112"
+          ],
+          "choice": "the sentence closed with a full stop after the quotation",
+          "alternatives": [
+            "a comma, as at Literal and Balanced"
+          ],
+          "reason": "Verses 1-7 are one long Hebrew sentence (m3). Literal and Balanced keep it open with commas; Readable makes shorter sentences and repeats \"تذكّره\" in verses 2 and 6, as the English Readable does.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -981,6 +1028,11 @@
           "L": "趁着太阳、光、 \\q 月亮和星星还没有变黑， \\q 云还没有在雨后又回来，",
           "B": "趁着太阳和亮光， \\q 月亮和星星还没有昏暗， \\q 雨过之后乌云还没有再来，",
           "R": "要记得{{god_term:神|上帝}}，趁太阳和阳光、 \\q 月亮和星星还没有变暗， \\q 云还没有在雨后又回来。"
+        },
+        "ar": {
+          "L": "قبل أن تُعتم الشمس والضوء، \\q والقمر والكواكب، \\q وتعود الغيوم بعد المطر،",
+          "B": "قبل أن تُظلم الشمس والنور، \\q والقمر والنجوم، \\q وتعود الغيوم بعد المطر،",
+          "R": "تذكّره قبل أن تُظلم الشمس ونورها \\q والقمر والنجوم، \\q وتعود الغيوم بعد المطر."
         }
       },
       "decisions": [
@@ -1547,6 +1599,11 @@
           "L": "在那日，家里的看守者颤抖， \\q 强壮的男人弯曲， \\q 磨面的女子因为人少而停工， \\q 透过窗户观望的[女子]变得昏暗，",
           "B": "到那天，守护房屋的人发抖， \\q 强壮的男人佝偻， \\q 推磨的女子因为人少而停下， \\q 从窗口往外看的女子也只能模糊地看见，",
           "R": "那时，看守房子的人会发抖， \\q 强壮的男人会弯腰驼背。 \\q 磨麦子的女人会停下来，因为她们只剩下几个人。 \\q 从窗口往外看的女人几乎看不见了。"
+        },
+        "ar": {
+          "L": "في اليوم الذي يرتعد فيه حرّاس البيت، \\q وينحني رجال القوّة، \\q وتتوقّف الطاحنات لأنهنّ قليلات، \\q وتُظلم الناظرات من النوافذ،",
+          "B": "يوم يرتجف حرّاس البيت \\q وينحني الرجال الأشدّاء، \\q وتكفّ الطاحنات عن الطحن لأنهنّ صرن قليلات، \\q ولا ترى الناظرات من النوافذ إلا رؤية باهتة،",
+          "R": "حينئذٍ يرتجف حرّاس البيت \\q وتنحني ظهور الرجال الأقوياء. \\q وتتوقّف النساء اللواتي يطحنّ الحبوب، لأنه لم يبقَ منهنّ إلا قليلات، \\q والنساء اللواتي ينظرن من النوافذ لا يكدن يبصرن."
         }
       },
       "decisions": [
@@ -1760,6 +1817,29 @@
           "alternatives": [],
           "reason": "The household images picture the failing body: hands, legs, teeth, eyes (m1).",
           "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ar-1",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o210120030052",
+            "o210120030081"
+          ],
+          "choice": "the feminine plurals \"الطاحنات\" and \"الناظرات\" (Literal, Balanced); \"النساء اللواتي يطحنّ ... ينظرن\" (Readable)",
+          "alternatives": [
+            "\"الطواحن\"",
+            "\"النواظر\""
+          ],
+          "reason": "The images of the poem are uncertain (m1-m4); the meaning decisions read them as a great house falling silent, with women who grind and women at the windows, and note teeth and eyes as the other reading. The Hebrew forms are feminine, and the Arabic feminine plural of persons says women. Van Dyck's \"الطواحن\" and \"النواظر\" are the Arabic words for molar teeth and eyes, which would decide for the other reading.",
+          "uncertain": true,
           "footnote": false
         }
       ],
@@ -2117,6 +2197,11 @@
           "L": "临街的门被关上， \\q 磨面的声音低下去， \\q 人随着鸟的声音起身， \\q 一切歌的女儿都低沉下来，",
           "B": "临街的门关起来， \\q 磨面的声音渐渐消失， \\q 人一听见鸟叫就醒来， \\q 一切歌声都变得微弱，",
           "R": "通往街上的门会关起来， \\q 磨坊的声音会变小。 \\q 人会在鸟一叫的时候就醒来， \\q 所有的歌声都会消失。"
+        },
+        "ar": {
+          "L": "وتُوصَد المصاريع على الشارع، \\q عند انخفاض صوت الطحن، \\q ويقوم [المرء] عند صوت العصفور، \\q وتنخفض كل بنات الغناء،",
+          "B": "حين تُغلق الأبواب المطلّة على الشارع \\q ويخفت ضجيج الطحن، \\q حين يستيقظ الناس على صوت طائر، \\q وتخفت كل الأغاني،",
+          "R": "تُغلق الأبواب المؤدّية إلى الشارع، \\q ويهدأ صوت الطاحونة. \\q يستيقظ الناس حين يغرّد طائر، \\q وتتلاشى كل الأغاني."
         }
       },
       "decisions": [
@@ -2332,6 +2417,29 @@
           "alternatives": [],
           "reason": "Daughters of song: songs, or singing voices (m3).",
           "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ar-1",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "supplied_words",
+          "tokens": [
+            "o210120040042",
+            "o210120040051",
+            "o210120040061"
+          ],
+          "choice": "\"ويقوم [المرء] عند صوت العصفور\" (Literal); \"يستيقظ الناس على صوت طائر\" (Balanced, Readable)",
+          "alternatives": [
+            "\"ويرتفع صوت العصفور\""
+          ],
+          "reason": "The line is uncertain (m2: the old wake at the first birdsong), and so are the \"daughters of song\" (m3: songs, or singing women). Literal supplies a subject in brackets and keeps \"بنات الغناء\"; Balanced and Readable say \"الأغاني\", as the English does.",
+          "uncertain": true,
           "footnote": false
         }
       ],
@@ -2670,6 +2778,11 @@
           "L": "他们也惧怕高处，路上[满是]恐怖， \\q 杏树开花，蚱蜢拖行， \\q 刺山柑也失效； \\q 因为人正走向他永久的居所， \\q 送丧的人在街上走来走去，",
           "B": "那时人们害怕高处，也害怕路上的危险， \\q 杏树开花，蚱蜢拖着身子爬行， \\q 刺山柑再也激不起欲望， \\q 因为人人都要去他们永久的家， \\q 送丧的人在街上走来走去，",
           "R": "人们会害怕高处，也害怕街上的危险。 \\q 杏树会开花，蚱蜢只能拖着身子爬。 \\q 欲望也都没有了。 \\q 这一切发生，是因为人正在走向他们永远的家， \\q 送丧的人在街上走来走去。"
+        },
+        "ar": {
+          "L": "وأيضًا من العلوّ يخافون، وأهوال في الطريق، \\q ويُزهر اللوز، ويجرّ الجندب نفسه، \\q وتبطل ثمرة الكَبَر؛ \\q لأنّ الإنسان ذاهب إلى بيت أبده، \\q والنادبون يطوفون في السوق،",
+          "B": "حين يخاف الناس من المرتفعات ومن أخطار الطريق، \\q حين يُزهر اللوز ويجرّ الجندب نفسه جرًّا، \\q ولا تعود ثمرة الكَبَر تثير الشهوة، \\q لأنّ كل إنسان ماضٍ إلى بيته الأبدي، \\q والنادبون يجولون في الشوارع،",
+          "R": "يخاف الناس من الأماكن العالية ومن أخطار الشارع. \\q تُزهر شجرة اللوز، ويجرّ الجندب نفسه جرًّا، \\q وتزول الرغبة. \\q يحدث هذا كله لأنّ الناس ذاهبون إلى بيتهم الأبدي، \\q والنادبون يتجوّلون في الشوارع."
         }
       },
       "decisions": [
@@ -3213,6 +3326,31 @@
           "reason": "Chinese \"人\" and the generic \"他\" already include everyone, so the inclusive default the English spans needs no Chinese span (style guide section 8); likewise at verse 13.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-ar-1",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o210120050052",
+            "o210120050061",
+            "o210120050062",
+            "o210120050071"
+          ],
+          "choice": "\"يجرّ الجندب نفسه\" and \"ثمرة الكَبَر\" (Literal, Balanced); \"تزول الرغبة\" (Readable)",
+          "alternatives": [
+            "\"الجندب يُستثقل\"",
+            "\"الشهوة تبطل\""
+          ],
+          "reason": "The three images are uncertain (m1-m3); the Arabic follows the senses chosen: the grasshopper that can only crawl, and the caper-berry, a fruit eaten to stir appetite, which Readable gives as plain \"desire\" as the English Readable does. \"الكَبَر\" is the Arabic name of the caper plant, vowelled so that it is not read as \"كِبَر\" (old age), which would fit the verse only by accident.",
+          "uncertain": true,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -3677,6 +3815,11 @@
           "L": "趁着银的绳索还没有断开， \\q 金的碗还没有被压碎， \\q 罐子还没有在泉边摔碎， \\q 轮子还没有在蓄水池旁被压坏，",
           "B": "趁着银绳还没有断裂， \\q 金碗还没有破损， \\q 水罐还没有在泉边碎裂， \\q 吊水的轮子还没有在井边毁坏，",
           "R": "要记得{{god_term:神|上帝}}，趁银绳还没有断， \\q 金碗还没有破， \\q 水罐还没有在泉边打碎， \\q 井边的轮子还没有坏掉。"
+        },
+        "ar": {
+          "L": "قبل أن ينقطع حبل الفضة، \\q وتنسحق طاسة الذهب، \\q وتنكسر الجرّة عند العين، \\q وتنسحق البكرة عند الجبّ،",
+          "B": "قبل أن ينقطع الحبل الفضّي \\q وينكسر الوعاء الذهبي، \\q قبل أن تتحطّم الجرّة عند النبع \\q وتنكسر البكرة عند البئر،",
+          "R": "تذكّره قبل أن ينقطع الحبل الفضّي \\q وينكسر الوعاء الذهبي، \\q قبل أن تتحطّم الجرّة عند النبع \\q وتنكسر بكرة البئر."
         }
       },
       "decisions": [
@@ -3935,6 +4078,30 @@
           "alternatives": [],
           "reason": "Cord, bowl, jar and wheel: pictures of life ending (m1).",
           "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ar-1",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o210120060051",
+            "o210120060072",
+            "o210120060091",
+            "o210120060111"
+          ],
+          "choice": "the four objects named plainly: \"حبل\", \"طاسة\" / \"وعاء\", \"جرّة\", \"بكرة\"",
+          "alternatives": [
+            "\"كوز الذهب\""
+          ],
+          "reason": "What the cord, bowl, jar and wheel stand for is uncertain (m1, m2: a lamp that falls, water that can no longer be drawn; parts of the body are the other reading). The Arabic names the objects and explains none of them.",
+          "uncertain": true,
           "footnote": false
         }
       ],
@@ -4281,6 +4448,11 @@
           "L": "尘土就照它原来的样子回到地上， \\q 灵也回到那赐下它的{{god_term:神|上帝}}那里。",
           "B": "尘土回到它所出的地里， \\q 灵回到{{god_term:神|上帝}}那里，因为灵是{{god_term:神|上帝}}所赐的。",
           "R": "那时身体会回到它所出的尘土里， \\q 灵会回到{{god_term:神|上帝}}那里，因为是{{god_term:神|上帝}}把灵给人的。"
+        },
+        "ar": {
+          "L": "ويعود التراب على الأرض كما كان، \\q والروح تعود إلى الله الذي وهبها.",
+          "B": "ويعود التراب إلى الأرض التي جاء منها، \\q وتعود الروح إلى الله الذي منحها.",
+          "R": "عندئذٍ يعود الجسد إلى التراب الذي جاء منه، \\q وتعود الروح إلى الله الذي أعطاها."
         }
       },
       "decisions": [
@@ -4576,6 +4748,28 @@
           "reason": "The breath of life that God gives is \"灵\" at every level, following the English \"spirit\", so that it is not confused with hevel in the next verse.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-ar-1",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o210120070031"
+          ],
+          "choice": "\"الروح\"",
+          "alternatives": [
+            "\"النسمة\"",
+            "\"النفس\""
+          ],
+          "reason": "The Hebrew word is the breath of life that God gives (m2, uncertain against \"the immortal soul\"), rendered \"spirit\" in English as in 3:19-21, and \"روح\" in Arabic there and here. An Arabic reader will hear \"الروح\" as the soul more readily than an English reader hears \"spirit\" so; the footnote to m2 says what is meant.",
+          "uncertain": true,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -4856,6 +5050,11 @@
           "L": "气息中的气息，柯希列说；一切都是气息。",
           "B": "一口气，又一口气，传道者这样说。一切都不过是一口气。",
           "R": "没有什么能长久！传道者这样说。一切都像一口气，转眼就散了。"
+        },
+        "ar": {
+          "L": "نفخة النفخات، قال قوهلت؛ الكل نفخة.",
+          "B": "نفخة فوق نفخة، يقول المعلّم. كل شيء نفخة.",
+          "R": "لا شيء يدوم! يقول المعلّم. كل شيء يمرّ كنفخة هواء."
         }
       },
       "decisions": [
@@ -5504,6 +5703,11 @@
           "L": "再者，柯希列除了有智慧以外，还将知识教导百姓；他又衡量、查考，编排了许多箴言。",
           "B": "传道者除了有智慧，还把知识教给百姓。他衡量、研究并整理了许多箴言。",
           "R": "传道者很有智慧，他也把自己所知道的教给百姓。他听了许多智慧的话，研究它们，又把它们整理好。"
+        },
+        "ar": {
+          "L": "وفوق ذلك، إلى كون قوهلت حكيمًا، علّم الشعب أيضًا معرفة؛ ووزن وبحث [و]رتّب أمثالًا كثيرة.",
+          "B": "وفوق كون المعلّم حكيمًا، علّم الشعب المعرفة أيضًا. وزن أمثالًا كثيرة ودرسها ورتّبها.",
+          "R": "كان المعلّم حكيمًا، وكان أيضًا يعلّم الشعب ما يعرفه. استمع إلى أقوال حكيمة كثيرة ودرسها ورتّبها."
         }
       },
       "decisions": [
@@ -5824,6 +6028,27 @@
           "reason": "Weighed: pondered, tested (m3).",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-ar-1",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o210120090061"
+          ],
+          "choice": "\"وزن\" (Literal, Balanced); \"استمع إلى\" (Readable)",
+          "alternatives": [
+            "\"أصغى\""
+          ],
+          "reason": "The Hebrew verb is uncertain (m3: weighed, tested and judged; it can also be read as \"listened\"). Literal and Balanced follow the sense chosen; Readable follows the English Readable, which says \"listened to\". \"أمثال\" is the Arabic word for proverbs and the name of the book of Proverbs.",
+          "uncertain": true,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -6137,6 +6362,11 @@
           "L": "柯希列寻求找到令人喜悦的言语，就是正直写下的，真理的言语。",
           "B": "传道者设法找到动听的言语，又诚实地写下真理的话。",
           "R": "传道者努力去找最恰当的话。他所写的都是诚实、真实的。"
+        },
+        "ar": {
+          "L": "طلب قوهلت أن يجد كلمات مسرّة، و[ما] كُتب باستقامة، كلمات حقّ.",
+          "B": "سعى المعلّم إلى أن يجد كلمات عذبة، وأن يكتب بأمانة كلمات الحقّ.",
+          "R": "حاول المعلّم أن يجد الكلمات المناسبة تمامًا. وما كتبه كان مستقيمًا وصادقًا."
         }
       },
       "decisions": [
@@ -6487,6 +6717,11 @@
           "L": "[那些]智慧人的话像刺棒，汇集[话语]的主人们像钉得牢牢的钉子；它们是从一位牧人那里赐下的。",
           "B": "智慧人的话好像刺棒，收集起来的格言好像钉得牢固的钉子；它们都是从一位牧人那里来的。",
           "R": "有智慧的人说的话，就像赶牛用的尖棍子。他们收集起来的格言，就像钉得很牢的钉子。这些话都是一位牧人所给的。"
+        },
+        "ar": {
+          "L": "كلمات الحكماء كالمناخس، وكمسامير مغروزة أصحابُ المجموعات؛ أُعطيت من راعٍ واحد.",
+          "B": "كلمات الحكماء كالمناخس، والأقوال المجموعة كمسامير دُقّت بإحكام؛ وهي عطيّة من راعٍ واحد.",
+          "R": "كلمات الحكماء كالعصيّ الحادّة التي تُساق بها الماشية. وأقوالهم المجموعة كمسامير دُقّت بإحكام. وهي معطاة من راعٍ واحد."
         }
       },
       "decisions": [
@@ -6817,6 +7052,31 @@
           "reason": "One shepherd: likely God, the giver of wisdom (m4).",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-ar-1",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o210120110042",
+            "o210120110043",
+            "o210120110061",
+            "o210120110071"
+          ],
+          "choice": "\"أصحاب المجموعات\" (Literal); \"الأقوال المجموعة\" (Balanced, Readable); \"راعٍ واحد\" with no further mark",
+          "alternatives": [
+            "\"أرباب الجماعات\"",
+            "\"الراعي الواحد\""
+          ],
+          "reason": "Both phrases are uncertain (m3: collected sayings, or those who collect them; m4: God as the source of wisdom, or one teacher). Literal keeps the Hebrew construct, and the shepherd is left indefinite at every level, as the English leaves him lowercase, so that the Arabic does not decide who he is.",
+          "uncertain": true,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -7080,6 +7340,11 @@
           "L": "还有，我儿，在这些之外，你要受警告：多多地造书，没有尽头；大量地钻研，使肉体疲乏。",
           "B": "我儿，在这些话以外，你要谨慎：书是写不完的，过度钻研只会叫人筋疲力尽。",
           "R": "孩子，对这些话以外的东西，你要小心。人们写书永远写不完。读书太多会让你很累。"
+        },
+        "ar": {
+          "L": "وفوق ذلك، من هذه، يا ابني، تحذّر: صنع كتب كثيرة لا نهاية [له]، والدرس الكثير إعياء للجسد.",
+          "B": "وأبعد من هذه، يا ابني، خذ حذرك: تأليف الكتب الكثيرة لا ينتهي، وكثرة الدرس تُنهك الجسد.",
+          "R": "يا ابني، احذر من كل ما يزيد على هذه الكلمات. لن يتوقّف الناس أبدًا عن تأليف الكتب، وكثرة الدرس تُتعبك."
         }
       },
       "decisions": [
@@ -7647,6 +7912,11 @@
           "L": "事情的结论，一切都已经听过了：要敬畏{{god_term:神|上帝}}，持守{{deity_pronoun:他|祂}}的诫命，因为这是人的全部。",
           "B": "这就是事情的结论，一切都已经听过了：要敬畏{{god_term:神|上帝}}，遵行{{deity_pronoun:他|祂}}的诫命，因为这就是做人的全部意义。",
           "R": "现在一切都说完了，结论是这样：要尊敬并畏惧{{god_term:神|上帝}}，遵守{{deity_pronoun:他|祂}}的诫命。这就是每个人一生的意义所在。"
+        },
+        "ar": {
+          "L": "نهاية الأمر، وقد سُمع الكل: اللهَ خَفْ، ووصاياه احفظ، لأنّ هذا كل الإنسان.",
+          "B": "هذه خاتمة الأمر، بعد أن سُمع كل شيء: خَفِ الله واحفظ وصاياه، فهذا هو كل ما يكون به الإنسان إنسانًا.",
+          "R": "الآن قيل كل شيء، وهذه هي الخلاصة: أكرم الله بمهابة واحفظ وصاياه. فهذا هو معنى الحياة لكل إنسان."
         }
       },
       "decisions": [
@@ -8071,6 +8341,51 @@
           "reason": "The book's last word keeps the book's form for \"fear God\" at each level; the rest is drafted from the Hebrew so that the line does not follow its familiar Chinese wording.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-ar-1",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o210120130071",
+            "o210120130081"
+          ],
+          "choice": "\"هذا كل الإنسان\" (Literal); \"كل ما يكون به الإنسان إنسانًا\" (Balanced); \"معنى الحياة لكل إنسان\" (Readable)",
+          "alternatives": [
+            "\"هذا واجب الإنسان كله\"",
+            "\"هذا هو الإنسان كله\""
+          ],
+          "reason": "The last clause is uncertain (m4: this is what a human being is for; \"the whole duty of everyone\" is another reading). Literal keeps the Hebrew's three words; Balanced and Readable say the reading chosen and do not add \"duty\".",
+          "uncertain": true,
+          "footnote": false
+        },
+        {
+          "id": "r-ar-2",
+          "layer": "rendering",
+          "language": "ar",
+          "levels": [
+            "L"
+          ],
+          "category": "word_order",
+          "tokens": [
+            "o210120130041",
+            "o210120130051",
+            "o210120130061",
+            "o210120130062"
+          ],
+          "choice": "\"اللهَ خَفْ، ووصاياه احفظ\", objects first",
+          "alternatives": [
+            "\"اتّقِ الله واحفظ وصاياه\""
+          ],
+          "reason": "The Hebrew puts God and his commandments before the verbs, and Literal keeps that order, which also keeps it clear of the well-known Van Dyck sentence. The vowels mark \"الله\" as the object and the imperative of \"خاف\". \"خاف\" is the book's verb for fearing God (3:14); \"اتّقِ\" is Van Dyck's.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -8374,6 +8689,11 @@
           "L": "因为每一件作为，{{god_term:神|上帝}}都要带进审判里，连同每一件隐藏的事，不管是好的还是恶的。",
           "B": "因为{{god_term:神|上帝}}要审判每一件行为，包括一切隐秘的事，无论它是好是坏。",
           "R": "{{god_term:神|上帝}}会审判人所做的一切，连暗中所做的也包括在内，不管是好事还是坏事。"
+        },
+        "ar": {
+          "L": "لأنّ كل عمل يأتي به الله إلى الدينونة، مع كل خفيّ، خيرًا كان أم شرًّا.",
+          "B": "فالله سيُحضر كل عمل إلى الدينونة، ومعه كل أمر خفيّ، سواء كان خيرًا أم شرًّا.",
+          "R": "سيدين الله كل ما يفعله الناس، حتى ما يُفعل في السرّ، سواء كان خيرًا أم شرًّا."
         }
       },
       "decisions": [
