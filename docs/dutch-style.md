@@ -200,7 +200,11 @@ English:
   `{{deity_pronoun:zijn|Zijn}}`;
 - God or Jesus spoken to: `{{deity_pronoun:u|U}}`, `{{deity_pronoun:uw|Uw}}`
   (people speak to God with *u*, section 5);
-- the first person *ik*, *mij*, *me*, *mijn* takes **no span**;
+- God or Jesus speaking: `{{deity_pronoun:mijn|Mijn}}`, `{{deity_pronoun:mij|Mij}}`
+  wherever the English has a span on "my" or "me"; *ik* takes **no span**,
+  as English "I" takes none;
+- the child Jesus as *het kind* takes `{{deity_pronoun:het|Het}}` where the
+  English spans "him" (Matthew 2:8);
 - the unstressed forms *ie*, *'m* and *z'n* are never used for God.
 - A pronoun at the start of a sentence is written plainly with its capital
   and no span, as in English.
@@ -298,6 +302,9 @@ The glossary has the full list.
   `{{gender:broeders en zusters|broeders}}`, `{{gender:kinderen|zonen}}`,
   `{{gender:Israëlieten|zonen van Israël}}`, `{{gender:mensen|mannen}}`,
   `{{gender:kinderen van God|zonen van God}}`.
+  Where the English spans *anthrōpos* (`{{gender:people|men}}`), Dutch *mens*,
+  *mensen* already means men and women alike and takes no span (*vissers van
+  mensen*); say so in a decision the first time in a book.
 - **divine_name** and **deity_pronoun**: section 4.
 - **units**: metric by default with the original as the alternative,
   following `docs/adding-a-language.md` and the shared figures
