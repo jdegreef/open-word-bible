@@ -1608,6 +1608,93 @@ For reviewers:
 - 5:12 اخته at Balanced and Readable: too blunt for public reading?
 - 4:3, 9 stoicheia: عناصر جهان or نیروهای بنیادین, which do churches expect?
 
+### 2 Chronicles
+
+- **The temple**: house of the LORD خانهٔ خداوند (L, B) / معبد خداوند (R);
+  the temple hall هیکل (L) / معبد (B, R); most holy place قدس‌الاقداس, with
+  مقدس‌ترین مکان where R explains it; sanctuary قدس (L) / مکان مقدس (B, R);
+  porch رواق (L) / ایوان (B, R); court صحن (L, B) / حیاط (R); the sea دریاچه;
+  basins حوض‌ها; lampstand چراغدان; bronze برنجین (L) / مفرغین (B, R); the
+  table of the bread میز نان صف‌شده (L) / میز ردیف‌های نان (B), described at
+  R; tent of the testimony خیمهٔ شهادت (24:6).
+- **The ark and the chest**: the ark is تابوت (L) / صندوق (B, R); Joash's
+  collection chest is صندوق at every level, with a decision at 24:8.
+- **Offerings and festivals**: burnt offering قربانی تمام‌سوز; peace
+  offerings ذبایح سلامتی (L) / قربانی‌های سلامتی (B, R); sin offering قربانی
+  گناه; thank offerings قربانی‌های تشکر (L) / قربانی‌های شکرگزاری (B, R);
+  drink offerings هدایای ریختنی; tithe عشر (L) / ده‌یک (B, R); Passover پسح,
+  عید پسح at R; "slaughter the Passover" پسح را ذبح کردن (L) / برهٔ پسح را
+  سر بریدن (B, R); Unleavened Bread عید فطیر; Sabbath سبت (L) / شبات (B, R),
+  also for the land's rest in 36:21.
+- **False worship**: high place مکان بلند (L, B) / پرستشگاه بالای تپه (R);
+  standing stones ستون‌ها (L) / ستون‌های سنگی (B, R); Asherah poles تیرک‌های
+  اشیره, spelled out at R as تیرک‌هایی که برای پرستش اشیره به کار می‌رفت;
+  carved and cast images تمثال‌های تراشیده / ریخته‌شده (L) / بت‌های تراشیده
+  / ریخته‌شده (B), merged at R (34:3-4).
+- **Music**: trumpet شیپور, ram's horn کرنا (L, B) / شاخ قوچ (R), harp چنگ,
+  lyre بربط, cymbals سنج; singers سرایندگان.
+- **People and offices**: seer رائی, glossed at R as a prophet who receives
+  messages from God; commanders of hundreds یوزباشیان (L) / فرماندهان
+  صدنفری (B) / فرماندهان (R); princes سروران (L) / صاحب‌منصبان (B) / رهبران
+  (R); the king's servants بندگان (L) / درباریان or مأموران (B, R); runners
+  شاطران (L) / نگهبانان (B, R), and پیک‌ها where they carry letters (30:6,
+  with a decision); elders مشایخ; recorder وقایع‌نگار; secretary کاتب; lay
+  people ("sons of the people") پسران قوم (L) / مردم عادی (B) / مردم (R)
+  (35:5-13); Huldah is نبیه at every level.
+- **Scale disease** (26:19-23): برص / مبروص (L) / بیماری پوستی سخت (B, R).
+- **The land**: Shephelah شفیله (L, B) / دامنه‌های غربی (R); Negev نگب.
+- **Death formula**: با پدران خود خوابید (L) / با نیاکان خود آرمید (B) /
+  درگذشت (R), as in Kings. Fathers پدران (L) / نیاکان (B, R).
+- **Hesed**: of God محبت وفادارانه / پایدار / همیشگی, with the refrain
+  in the forms of 1 Chronicles 16 (5:13, 7:3, 6, 20:21); kindness between
+  people احسان (L) / محبت وفادارانه (B, R) (24:22); a king's faithful deeds
+  کارهای وفادارانه (32:32, 35:26).
+- **Address**: prophets say تو to kings; Jehoshaphat and Ahab say تو to
+  each other; the court prophets say شما to the king at R; Micaiah's reply
+  in 18:14 is plural, with a decision; Neco says تو to Josiah (35:21);
+  prayer to God uses تو.
+- **Units**: talent قنطار and cubit ذراع are spelled out at L and are spans
+  at B and R (100 talents of silver حدود ۳۴۰۰ کیلوگرم, a talent of gold حدود
+  ۳۴ کیلوگرم, 400 cubits حدود ۱۸۰ متر, 10,000 cors حدود ۲٫۲ میلیون لیتر).
+- **"Sons of Israel"**: from this book on, Literal keeps بنی‌اسرائیل with no
+  span, and Balanced and Readable have
+  `{{gender:اسرائیلیان|بنی‌اسرائیل}}` wherever the English has a gender
+  span there (the founder's choice of 2026-12-04). Other gender spans:
+  `{{gender:هم‌قومان|برادران}}` for fellow Israelites,
+  `{{gender:خویشان|برادران}}` for relatives, `{{gender:فرزندان|پسران}}`,
+  `{{gender:والدین|پدران}}`, `{{gender:کسانی|مردانی}}`. Where the English
+  span is only a pronoun (their / his), Persian needs no span and a
+  decision says so.
+- **Names follow the English spelling of each verse**, which differs from
+  Kings in places: Huram حورام (Kings حیرام), algum الگوم (Kings المگ),
+  Hadoram هدورام (10:18), Abijah ابیا (Kings ابیام), Jehoshabeath یهوشبعت
+  (Kings یهوشبع), Joash یوآش for both kings (Kings also یهوآش), Jerushah
+  یروشه (Kings یروشا), Uzziah عزیا (Kings عزریا), Tilgath-pilneser تلغت
+  فلناسر (L) / تغلت فلاسر (B, R) (28:20). Jehoram and Joram یهورام / یورام
+  alternate as the English does. Jehu is یاهو. Other names: یهوشافاط, اخزیا,
+  عتلیا, یهویاداع, امصیا, یوتام, آحاز, حزقیا, منسی, آمون, یوشیا, یهوآحاز,
+  یهویاقیم, یهویاکین, صدقیا, نبوکدنصر, نکو, کورش, سنحاریب, شیشق, زارح کوشی,
+  حنانی, عودید, حلقیا, شافان, حلده, ارمیا. Places: جبعون, موریا, صمارایم,
+  مریشه, جرار, راموت جلعاد, بیت‌شمس, لاکیش, مجدو, کرکمیش, درهٔ بن‌هنوم.
+- **Parallels**: 1-9 beside 1 Kings 3-10; 10-12 beside 1 Kings 12 and 14;
+  18 beside 1 Kings 22; 21-28 beside 2 Kings 8-16; 32 beside 2 Kings 18-20;
+  33-36 beside 2 Kings 21-25. Shared sentences keep the Kings wording
+  where the English is the same. 36:22-23 should be matched to Ezra 1:1-3
+  when Persian Ezra is drafted.
+
+For reviewers:
+
+- The new "sons of Israel" span at Balanced and Readable: do اسرائیلیان and
+  بنی‌اسرائیل both read naturally in each place?
+- 22:2 says Ahaziah was forty-two (2 Kings 8:26 twenty-two) and 36:9 says
+  Jehoiachin was eight (2 Kings 24:8 eighteen), following the English of
+  this book; Persian readers who compare with Kings will notice.
+- 35:25 «مرثیه‌ها» for the Laments: should this match the Persian name of
+  the book of Lamentations, or stay distinct, since it may be another
+  collection?
+- پسران قوم for lay people at Literal (35:5-13) is a Hebrew idiom; is it
+  understandable?
+
 ### Ephesians
 
 - Paul says شما to the Ephesians. Hagioi: مقدسان (Literal) / قوم مقدس خدا
