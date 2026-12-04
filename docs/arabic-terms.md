@@ -679,7 +679,7 @@ Names and terms a drafter added, in the book where they first appear.
 | Psalms | Most High at Readable; his anointed | *الإله الذي فوق الجميع* (R); *مسيحه* (L), *ملكه الممسوح* (B), *الملك الذي مسحه* (R) | Literal and Balanced have *العلي* (section 1). Psalm 2:2. |
 | Psalms | courts of the LORD's house; sanctuary | *ديار* (L, B), *ساحات* (R); *مَقدِس* | Psalms 65; 84; 92; 96; 100; 116; 135. The plural of *الدار* (section 3). |
 | Psalms | be gracious to me; Arise, LORD | *تحنّن عليّ* (L, B), *تلطّف بي* (R); *انهض يا* (L), *قم يا* (B, R) | As Psalms 1–41 settled them. |
-| Psalms | give thanks (*yadah*) | *حمد* (L), *شكر* (B, R) in Psalms 1–41; *شكر* at every level in Psalms 42–89; *حمد* (L, B), *شكر* (R) in Psalms 90–150 | Section 2 has *حمد* at Literal and Balanced. The refrain psalms and 1 Chronicles 16 agree (*احمدوا* at Literal and Balanced); the rest is left as drafted: align. |
+| Psalms | give thanks (*yadah*) | *حمد* (L), *شكر* (B, R) in Psalms 1–41; mostly *شكر* at Literal too in Psalms 42–89; *حمد* (L, B), *شكر* (R) in Psalms 90–150 | Section 2 has *حمد* at Literal and Balanced. The refrain psalms and 1 Chronicles 16 agree (*احمدوا* at Literal and Balanced); the rest is left as drafted: align. |
 | Psalms | sing praise (*zamar*); sing (*shir*); praise (*hillel*) | *رنّم*; *أنشد*, *غنّى*; *سبّح* | Psalms 57 and 60 with 108 keep *أنشد* and *أرتّل*; Psalms 90–150 have *غنّى* for *shir*. |
 | Psalms | take refuge (*hasah*) | *احتمى بـ* (L), *اتّخذ … ملجأ* (B), *لجأ إلى* (R) | Psalms 1–41, 90–150. Psalms 42–72 have *لجأ* at Literal, to keep the root of *ملجأ*, and 118:8–9 *الالتجاء*: align. |
 | Psalms | trust (*batah*) | *وثق بـ* (L, R), *اتّكل على* (B) | Psalms 1–41. Psalms 42–150 mostly have *اتّكل على* at Literal: align. |
@@ -687,7 +687,7 @@ Names and terms a drafter added, in the book where they first appear.
 | Psalms | workers of iniquity; forever and ever | *فاعلو الإثم* (L), *من يمارسون الشرّ* (B), *من يعملون الشرّ* (R); *إلى الدهر والأبد* (L), *إلى أبد الآبدين* (B), *إلى الأبد* (R) | As Psalms 1–41 settled them. |
 | Psalms | ram's horn (*shofar*) | *البوق* | Psalms 81:4; 150:3; Job 39:24. Psalm 47:6 has *بوق القرن* and 98:6 *قرن الكبش*: align. |
 | Psalms | rock badger (*shafan*) | *الوبر* | Psalm 104:18. Proverbs 30:26 has *الوبار*: align. |
-| Psalms | Lord (*Adonai*) in address | *يا ربّ* with no span; *يا إلهي وربّي* | Psalms 35:23; 38; 86. |
+| Psalms | Lord (*Adonai*) in address | *يا ربّ* with no span; *يا إلهي وربّي* | As Psalms 1–41 settled it. |
 | Proverbs | people of chapters 30–31 | *آجور بن ياقة*; *إيثيئيل*; *أكّال*; *لموئيل* | Proverbs 30:1; 31:1. The oracle (*massa*) is *النبوءة*. |
 | Proverbs | stand surety; neighbor; strong drink | *ضمن* (L), *كفل* (B); *قريبك*; *المسكر* | Proverbs 6:1; 20:16; 27:13; 31:4. Readable has *الشراب المُسكر* where the English says "beer". |
 | Proverbs | an abomination to the LORD | `رجس عند {{divine_name:الرب\|يهوه}}` (L); *مكروه عند* (B, R) | *عند*, since the span cannot follow *لـ*. |
@@ -695,7 +695,7 @@ Names and terms a drafter added, in the book where they first appear.
 | Ecclesiastes | Qoheleth | *قوهلت* (L); *المعلّم* (B, R) | As the English levels. *الجامعة* is the familiar name of the book. |
 | Ecclesiastes | under the sun; a chasing of wind | *تحت الشمس* (L, B), *على هذه الأرض*, *في هذا العالم* (R); *سعي وراء ريح* (L), *مطاردة للريح* (B), *كمن يحاول أن يمسك الريح* (R) | Van Dyck has *قبض الريح*. |
 | Ecclesiastes | gain; toil; portion; task; fate | *ربح*; *كدّ* (L), *تعب*, *العمل الشاقّ* (B, R); *نصيب*; *شغل* (L), *مهمّة* (B, R); *مصير* | *yitron*, *'amal*, *heleq*, *'inyan*, *miqreh*. |
-| Ecclesiastes | life-breath (*ruach*); vexation; the messenger; judgment | *روح*, *نسمة* (11:5); *الكدر*; *المبعوث*; *الدينونة* | Ecclesiastes 3:19–21; 5:5; 11:9; 12:7, 14. The word for *hevel* (section 2) is kept for that word alone. |
+| Ecclesiastes | life-breath (*ruach*); vexation; the messenger; judgment | *روح*, *نسمة* (11:5); *الكدر*; *المبعوث*; *الدينونة* | Ecclesiastes 3:19–21; 5:6; 11:9; 12:7, 14. The word for *hevel* (section 2) is kept for that word alone. |
 | Song of Songs | my beloved (*dodi*); my love (*ra'yati*); love, caresses (*dodim*) | *حبيبي*; *رفيقتي* (L), *حبيبتي* (B, R); *مداعبات* (L), *حبّ* (B, R) | Love is *الحبّ* in this book. The kasra is written on the feminine *ـكِ* to show who is addressed. |
 | Song of Songs | daughters of Jerusalem | *بنات أورشليم* (L); *نساء أورشليم* (B, R) | Addressed in the feminine plural. |
 | Song of Songs | the Shulammite and other names | *الشولمّية*; *عمّيناديب*; *باتر*; *أمانة*; *سنير*; *بث ربّيم*; *بعل هامون*; *قيدار* | Song 1:5; 2:17; 4:8; 6:12; 7:1, 5; 8:11. Van Dyck has *شولميث*. |
