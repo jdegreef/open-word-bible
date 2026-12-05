@@ -2096,9 +2096,10 @@ For reviewers:
   the English with «کسانی که هر چیزی را باور می‌کنند». Fool: نادان for all
   the Hebrew words for fool. "Lacking heart": بی‌دل (Literal) / بی‌عقل.
   Mocker: تمسخرگر. Sluggard: تنبل. Diligent: کوشا. Gossip: سخن‌چین.
-- Righteous: عادل(ان) (Literal, Balanced) / نیکان or «کسانی که کار درست
+- Righteous: پارسا / پارسایان (Literal, Balanced) / نیکان or «کسانی که کار درست
   می‌کنند» (Readable). Wicked: شریر(ان) (Literal, Balanced) / بدکاران
-  (Readable). Upright: راستان. Blameless: بی‌عیب / درستکاران. Treacherous:
+  (Readable). Upright: راستکاران. Righteousness is عدالت beside انصاف for justice; the
+  Righteous One of 21:12 is آن عادل. Blameless: بی‌عیب / درستکاران. Treacherous:
   خیانتکاران.
 - Abomination: مکروه (Literal); Balanced and Readable say بیزار است or
   نفرت‌انگیز. Hesed: محبت وفادارانه / محبت پایدار / محبت وفادار.
