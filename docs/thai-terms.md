@@ -1446,3 +1446,66 @@ Reviewer questions for 1 Timothy:
 9. 5:17 "double honor" is เกียรติสองเท่า at Literal and Balanced;
    Readable says "respected and paid well". Please check against the
    meaning decision.
+
+### 2 Timothy
+
+| English | Thai | Note |
+|---|---|---|
+| gift of God | ของประทาน | 1:6 |
+| fan into flame | กระพือ…ให้ลุกเป็นเปลว (L) / กระตุ้น…ให้ลุกเป็นเปลว (B) | 1:6 |
+| spirit of cowardice | วิญญาณแห่งความขลาดกลัว (L) / ความกลัว (B) | 1:7; reviewer question 1 |
+| appearing | การปรากฏ | 1:10; 4:1, 8, as in 1 Timothy 6:14 |
+| immortality | ความเป็นอมตะ (L, B) | 1:10 |
+| my deposit, the good deposit | สิ่งที่ข้าพเจ้าฝากไว้, สิ่งดีที่ฝากไว้ (L) / ทรัพย์อันดีที่ทรงมอบหมายไว้ (B) | 1:12, 14; reviewer question 2 |
+| sound words, sound teaching | ถ้อยคำอันถูกหลัก, คำสอนอันถูกหลัก (L, B) / คำสอนแท้ (R) | 1:13; 4:3, as in 1 Timothy |
+| the saying is trustworthy | คำกล่าวนี้เชื่อถือได้ (L) / คำกล่าวที่วางใจได้ (B) | 2:11, as in 1 Timothy |
+| the chosen | ผู้ที่ทรงเลือกไว้ (L) / ประชากรที่พระเจ้าทรงเลือกไว้ (B) | 2:10 |
+| gangrene | เนื้อตาย (L, B) / โรคที่กัดกินร่างกาย (R) | 2:17 |
+| vessels | ภาชนะ | 2:20-21 |
+| the Lord's slave | ทาสขององค์พระผู้เป็นเจ้า (L) / ผู้รับใช้ขององค์พระผู้เป็นเจ้า (B, R) | 2:24 |
+| snare of the devil | บ่วงแร้วของมาร (L) / กับดักของมาร (B, R) | 2:26, as in 1 Timothy 3:7 |
+| last days | วาระสุดท้าย | 3:1 |
+| godliness | ความยำเกรงพระเจ้า | 3:5, 12, as in 1 Timothy |
+| sacred writings | ข้อเขียนอันศักดิ์สิทธิ์ (L, B) / พระคัมภีร์อันบริสุทธิ์ (R) | 3:15 |
+| breathed out by God | พระเจ้าทรงหายใจออกมา (L, B) / มาจากลมหายใจของพระเจ้า (R) | 3:16; reviewer question 3 |
+| evangelist | ผู้ประกาศข่าวประเสริฐ | 4:5 |
+| drink offering | เครื่องดื่มบูชา | 4:6, as in Philippians 2:17 |
+| crown of righteousness | มงกุฎแห่งความชอบธรรม | 4:8 |
+| righteous judge | ตุลาการที่ชอบธรรม (L, B) / ผู้พิพากษาที่ชอบธรรม (R) | 4:8 |
+| parchments | แผ่นหนัง | 4:13 |
+| first defense | การแก้คดีครั้งแรก (L, B) | 4:16 |
+
+Names: โลอิส, ยูนีส, ฟีเจลัส, เฮอร์โมเกเนส, โอเนสิโฟรัส, ฮีเมเนอัส,
+ฟีเลทัส, ยันเนส, ยัมเบรส, อันทิโอก, อิโคนียูม, ลิสตรา, เดมาส,
+เครสเซนส์, กาลาเทีย, ทิตัส, ดาลมาเทีย, ลูกา, มาระโก, ทีคิกัส, คารปัส,
+โตรอัส, อเล็กซานเดอร์, ปริสคา, อาควิลลา, เอรัสทัส, โตรฟีมัส, มิเลทัส,
+ยูบูลัส, ปูเดนส์, ลีนัส, คลาวเดีย.
+
+Register in 2 Timothy:
+
+- As in 1 Timothy, Paul is ข้าพเจ้า and Timothy is ท่าน.
+- The hymn of 2:11-13 keeps the English line markers; the Literal
+  brackets around "him" are kept.
+- The devil (2:26) is มัน, as an enemy; God and the Lord take ทรง.
+
+Reviewer questions for 2 Timothy:
+
+1. 1:7 "spirit" is วิญญาณ (lower case in the English Literal and
+   Balanced), while Readable speaks of the Spirit God gave us
+   (พระวิญญาณ). Please check each level against the meaning decision.
+2. 1:12 "my deposit" is read as what Paul has entrusted to God
+   (สิ่งที่ข้าพเจ้าฝากไว้). Please check that against the meaning
+   decision, since it can also be what God entrusted to Paul.
+3. 3:16 "breathed out by God" is พระเจ้าทรงหายใจออกมา. Thai Bibles
+   usually say ได้รับการดลใจจากพระเจ้า ("inspired"). Is the literal
+   image natural, or should Balanced use the familiar phrase?
+4. 3:16 "All Scripture" is พระคัมภีร์ทุกตอน ("every passage") at
+   Literal and Balanced and พระคัมภีร์ทั้งหมด at Readable. Please
+   check which the meaning decision supports.
+5. 2:15 "rightly handling" is ใช้…อย่างถูกต้อง. The Greek image is
+   of cutting straight; is a closer picture wanted at Literal?
+6. 4:8 "judge" is ตุลาการ at Literal and Balanced, chosen to keep
+   the wording apart from the Thai Bibles in print. Is ผู้พิพากษา
+   so much more natural that it should be used anyway?
+7. 4:13 "the books, especially the parchments" is หนังสือ and
+   แผ่นหนัง. Is ม้วนหนังสือ (Balanced) better at Literal too?
