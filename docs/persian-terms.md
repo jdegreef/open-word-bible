@@ -2283,6 +2283,46 @@ For reviewers:
 - 12:3-6, the poem of old age: the images are kept as images at every
   level; does the Readable need more help?
 
+### Zephaniah
+
+- Zephaniah: صفنیا. 1:1 names: کوشی, جدلیا, امریا, حزقیا, یوشیا, آمون, as
+  in Kings.
+- The day of the LORD: روز {{divine_name:خداوند|یهوه}}; the Readable's
+  "the day when the LORD shows his anger" is «روزی که … خشم خود را نشان
+  می‌دهد». Sweep away (1:2-3): روفتن (Literal, Balanced) / جارو کردن
+  (Readable). Punish (paqad): مجازات کردن.
+- 1:4 idol-priests: کاهنان بت‌پرست, as in 2 Kings 23:5. 1:5 host of heaven:
+  لشکر آسمان. 1:10 Fish Gate: دروازهٔ ماهی (Nehemiah 3:3); Second Quarter:
+  محلهٔ دوم (2 Kings 22:14). 1:11 the Mortar: هاون.
+- 1:12 «بر درد خود غلیظ شده‌اند» (Literal) keeps the wine-dregs image; the
+  English gender span is kept there as {{gender:کسانی|مردانی}}. 2:8-9
+  "sons of Ammon": بنی‌عمون at Literal with no span, عمونیان at Balanced.
+- 1:18; 3:8 fire of his jealousy: آتش غیرت او; Readable خشم غیورانه.
+- Nations (goyim): قوم‌ها; peoples (ammim, 3:9, 20): ملت‌ها. At 2:9 "my
+  people … my nation" is «قوم من … ملت من», since قوم من is fixed for "my
+  people". Coastlands (2:11): جزیره‌ها (Literal) / کرانه‌های دوردست
+  (Balanced).
+- Restore fortunes (2:7; 3:20): بخت … را بازگرداندن; Readable «دوباره
+  روزهای خوش دادن». Remnant: باقی‌مانده (Literal) / بازماندگان (Balanced).
+- 2:15 «منم، و جز من دیگر کسی نیست» matches Isaiah 47:8. Daughter of
+  Zion: دختر صهیون (Literal, Balanced) / مردم صهیون (Readable).
+- "Declares the LORD": می‌فرماید, moved to the head of the sentence in
+  Balanced and Readable (می‌گوید in the Readable); 3:20 "says": می‌گوید.
+
+Names: صفنیا, کوشی, جدلیا, امریا, حزقیا, یوشیا, آمون, بعل, غزه, اشقلون,
+اشدود, عقرون, کریتیان, کنعان, فلسطینیان, موآب, عمون, سدوم, عموره, کوشیان,
+آشور, نینوا, صهیون.
+
+For reviewers:
+
+- 1:5 «به پادشاه خود سوگند می‌خورند»: the Hebrew can also be read as the
+  god Milcom; the Persian follows the English "their king". Add a note?
+- 2:14 خارپشت and جغد بیابان for two uncertain animal names: acceptable?
+- 3:9 «به یک دوش» (Literal) for "with one shoulder": clear beside the
+  Balanced «دوش به دوش»?
+- 3:17 «در محبت خود خاموش خواهد بود»: does the Literal read naturally?
+- 3:18 is very difficult in Hebrew; please check all three levels.
+
 ### 2 Timothy
 
 - Follows 1 Timothy: Paul says تو to Timothy; فرزند / پسر for teknon; سخنان
