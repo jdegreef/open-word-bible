@@ -565,7 +565,7 @@ Reviewer questions from Luke:
 | In the beginning | ในกาลเริ่มแรก (L, B) / ตั้งแต่เริ่มแรก (R) | 1:1-2; reviewer question 1 |
 | the Word | พระวาทะ | 1:1, 14 |
 | the Lamb of God | ลูกแกะของพระเจ้า | 1:29, 36; reviewer question 2 |
-| Truly, truly, I say to you | เราบอกความจริงแท้แก่ท่านทั้งหลายว่า (L, B) / เราบอกพวกท่านตามจริงว่า (R) | 25 times; singular …แก่ท่านว่า; reviewer question 3 |
+| Truly, truly, I say to you | เราบอกความจริงแท้แก่ท่านทั้งหลายว่า (L, B) / เราบอกพวกท่านตามจริงว่า (R) | throughout; singular …แก่ท่านว่า; reviewer question 3 |
 | sign | หมายสำคัญ | 2:11 and throughout |
 | Woman (address) | หญิงเอ๋ย (L, B) / แม่ to his mother, แม่หญิง to Mary Magdalene (R) | 2:4; 19:26; 20:13, 15; reviewer question 4 |
 | born from above | เกิดจากเบื้องบน (L, B) / การเกิดใหม่จากเบื้องบน (R) | 3:3, 7; reviewer question 5 |
