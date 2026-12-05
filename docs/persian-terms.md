@@ -2608,6 +2608,50 @@ For reviewers:
 - 9:5 «کرسی رحمت» for the mercy seat: familiar, or would «تخت رحمت» or
   «کفاره‌گاه» read better?
 
+### Lamentations
+
+- The Lord (Adonai) without the divine-name span is خداوند;
+  {{divine_name:خداوند|یهوه}} only where the English has the span. The
+  Most High: آن متعال (Readable خدای متعال).
+- The city as a woman: دختر صهیون, دختر یهودا, دختر اورشلیم, دختر ادوم
+  (Literal, Balanced) / مردم … (Readable). Virgin daughter: «باکره، دختر
+  …» (Literal) / «دوشیزه، دختر …» (Balanced). "Daughter of my people": دختر
+  قوم من (Literal) / قوم عزیزم (Balanced) / قومم (Readable). Where the
+  Readable addresses the people of Zion it uses the plural شما.
+- Comforter: تسلی‌دهنده (Literal, Balanced «کسی نیست که او را تسلی دهد») /
+  دلداری دادن (Readable). Foe: خصم; enemy: دشمن. Lovers: دلدادگان.
+- Transgressions: سرکشی‌ها. Iniquity: تقصیر (Literal) / گناه or مجازات
+  where the Balanced and Readable read it as punishment (4:6, 4:22).
+  Affliction: مصیبت.
+- 3:22 to 23: محبت وفادارانه (Literal) / محبت پایدار (Balanced) / محبت
+  همیشگی (Readable); رحمت‌ها; وفاداری. 3:24 نصیب من. Wormwood: افسنطین.
+- Appointed feast: عید مقرر (Literal) / عید. Sabbath: شبات. Sanctuary:
+  مقدس (Literal) / مکان مقدس (Balanced) / معبد (Readable). Footstool:
+  پای‌انداز. Sackcloth: پلاس. Elders: مشایخ (Literal) / ریش‌سفیدان.
+  Princes: سروران / بزرگان / رهبران; the nobles of 4:7 are بزرگ‌زادگان.
+- 4:20: مسیح {{divine_name:خداوند|یهوه}} (Literal) / مسح‌شدهٔ … (Balanced);
+  the Readable says «پادشاه ما، که … او را مسح کرده بود».
+- Gender spans follow the English: {{gender:فرزندان|پسران}} (4:2) and
+  {{gender:فرزندان آدمی|پسران انسان}} / {{gender:آدمیان|پسران انسان}} /
+  {{gender:مردم|مردان}} (3:33).
+- Each line break of the acrostic poems is kept as in the English; the
+  acrostic itself is not imitated.
+
+Names: صهیون, یهودا, یعقوب, سدوم, ادوم, عوص, مصر, آشور.
+
+For reviewers:
+
+- The poems use a formal, elevated diction at Literal and Balanced. Is the
+  Readable level plain enough, and does the plural شما for Zion at
+  Readable read naturally beside the singular تو of the other levels?
+- 1:1 «خراج‌گزار بیگاری» (Literal) for forced labor: is بیگاری alone
+  better?
+- 3:13 Literal keeps «پسران ترکش خود» (the sons of his quiver); is it
+  understood as arrows?
+- 3:65 «پوششی بر دل» (Literal) / «دلی پوشیده و سخت» (Balanced): clear?
+- 5:22 is read as "unless you have utterly rejected us"; please check the
+  tone of «مگر آن‌که».
+
 ### James
 
 - James says شما to the readers; {{gender:برادران و خواهران|برادران}}.
