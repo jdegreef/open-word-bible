@@ -1135,3 +1135,63 @@ Reviewer questions for Ephesians:
    permission, as the Greek allows, or as a command to be angry?
 8. 5:32 Readable explains "mystery" inside the verse, as the English
    does. Is the added clause clear?
+
+### Philippians
+
+| English | Thai | Note |
+|---|---|---|
+| overseers and deacons | ผู้ดูแลและมัคนายก (L, B) | 1:1; Readable describes them; reviewer question 1 |
+| slaves / servants of Christ Jesus | ทาส (L) / ผู้รับใช้ (B, R) | 1:1 |
+| partnership, sharing | การมีส่วนร่วม (L) / หุ้นส่วน (B, R) | 1:5, 7; 4:15 |
+| chains | โซ่ตรวน (L) / ถูกล่ามโซ่ (B) / เป็นนักโทษ (R) | 1:7, 13-17 |
+| praetorian guard | กองทหารรักษาพระองค์ (L, B) / กองรักษาพระองค์ของจักรพรรดิ (R) | 1:13 |
+| rejoice | ชื่นชมยินดี (L, and B in 1:18; 3:1; 4:4) / ยินดี (B) / เต็มด้วยความยินดี, ดีใจ (R) | throughout |
+| live as citizens / citizenship | ดำเนินชีวิตอย่างพลเมือง / ความเป็นพลเมือง | 1:27; 3:20 |
+| form of God / form of a slave | สภาพของพระเจ้า / สภาพทาส (L), สภาพผู้รับใช้ (B, R) | 2:6-7 |
+| a thing to exploit | สิ่งที่จะฉวยประโยชน์ | 2:6; reviewer question 2 |
+| emptied himself | ทรงทำพระองค์เองให้ว่างเปล่า | 2:7; reviewer question 3 |
+| work out your salvation | ทำให้ความรอดของท่านเองเกิดผล | 2:12; reviewer question 4 |
+| drink offering | เครื่องดื่มบูชา (L, B) | 2:17 |
+| the mutilation | พวกเชือดเนื้อ (L) / พวกที่เชือดเนื้อเถือหนัง (B) | 3:2 |
+| confidence in the flesh | วางใจในเนื้อหนัง (L) / วางใจในคุณสมบัติของมนุษย์ (B) | 3:3-4 |
+| gain / loss | กำไร / การขาดทุน | 1:21; 3:7-8 |
+| dung | มูลสัตว์ | 3:8 |
+| boast | โอ้อวด (L) / ภูมิใจ (B) / อวด, สรรเสริญ (R) | 1:26; 2:16; 3:3 |
+| goal | หลักชัย (L, B) / เส้นชัย (R) | 3:14 |
+| perfect, mature | สมบูรณ์ (3:12) / ผู้ใหญ่ (3:15) | |
+| book of life | หนังสือแห่งชีวิต | 4:3 |
+| gentleness (4:5) | ความอ่อนสุภาพ (L, B) | |
+| Caesar's household | ราชสำนักของซีซาร์ (L) / ราชสำนักของจักรพรรดิ (B, R) | 4:22 |
+
+Names: ฟีลิปปี, ทิโมธี, เอปาโฟรดิทัส, ยูโอเดีย, สินทิเค, เคลเมนต์,
+มาซิโดเนีย, เธสะโลนิกา, เบนยามิน, ซีซาร์.
+
+Register in Philippians:
+
+- The hymn of 2:6-11 keeps the English line markers and uses ทรง with
+  each verb of Christ; "the name of Jesus" is พระนามของพระเยซู.
+- 3:2 Readable keeps the three exclamation marks of the English.
+- Paul's affection (1:8; 4:1) uses ท่านที่รัก and เพื่อนที่รัก; no
+  particles are added.
+- "Once and twice" (4:16) is written in words, as in English.
+
+Reviewer questions for Philippians:
+
+1. 1:1 has ผู้ดูแล for overseers and the church word มัคนายก for
+   deacons. Should overseers be ผู้ปกครองดูแล, as Thai Bibles often
+   say, or deacons the plainer ผู้ช่วย?
+2. 2:6 "a thing to exploit" is สิ่งที่จะฉวยประโยชน์. Please check it
+   against the meaning decision; Thai Bibles say สิ่งที่จะต้องยึดถือ.
+3. 2:7 "emptied himself" is ทรงทำพระองค์เองให้ว่างเปล่า. Thai Bibles
+   say ทรงสละ. Is the literal image clear?
+4. 2:12 "work out your own salvation" is ทำให้ความรอดของท่านเองเกิดผล,
+   chosen so that it does not read as earning salvation. Is it
+   natural?
+5. 3:2 "dogs" is สุนัข. Would หมา carry Paul's insult better at
+   Readable, or is it too coarse for public reading?
+6. 3:8 "dung" is มูลสัตว์. Thai Bibles say หยากเยื่อ (rubbish). Which
+   fits the meaning decision?
+7. 3:19 "their god is the belly" is ท้องเป็นพระของเขา at Balanced.
+   Does พระ read as "god" here without confusion?
+8. 4:13 keeps "the one who strengthens me" without naming Christ, as
+   the English does. Is พระองค์ผู้ทรงเสริมกำลังข้าพเจ้า clear enough?
