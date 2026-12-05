@@ -2124,7 +2124,7 @@ For reviewers:
 - Numerical sayings (6:16, 30:15-31): Literal and Balanced keep «سه چیز …
   چهار چیز»; Readable says «سه چیز، بلکه چهار چیز».
 
-Names: سلیمان, داوود, حزقیا, آگور پسر یاقه, ایتیئیل, اوکال, لموئیل.
+Names: سلیمان, داود, حزقیا, آگور پسر یاقه, ایتیئیل, اوکال, لموئیل.
 
 For reviewers:
 
