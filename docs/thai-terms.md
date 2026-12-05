@@ -851,3 +851,88 @@ Reviewer questions for Romans:
    เหมือนสวมเสื้อผ้า. Is the bare Literal form understandable?
 8. 11:26 "the Deliverer" is พระผู้ช่วยกู้ (R องค์ผู้ทรงช่วยกู้). Please
    check against the usual Thai title in Isaiah 59:20.
+
+### 1 Corinthians
+
+| English | Thai | Note |
+|---|---|---|
+| holy ones, saints | ธรรมิกชน (L) / ประชากรบริสุทธิ์ของพระเจ้า (B) / ประชากรของพระเจ้า (R) | as in Romans |
+| wisdom / foolishness | ปัญญา (God's: พระปัญญา) / ความโง่เขลา | chapters 1-3 |
+| cross, crucified | กางเขน, ถูกตรึงกางเขน | 1:17-2:8 |
+| mystery | ข้อล้ำลึก (L, B) / ความลับ or ข้อล้ำลึก with a gloss (R) | 2:7; 4:1; 13:2; 14:2; 15:51 |
+| natural person (2:14) | มนุษย์ธรรมดา (L) / คนที่มีแต่ชีวิตตามธรรมชาติ (B) / คนที่ไม่มีพระวิญญาณของพระเจ้า (R) | reviewer question 1 |
+| natural / spiritual body | กายธรรมชาติ / กายฝ่ายวิญญาณ (L, B) | Readable paraphrases as ordinary human life and life from the Spirit; reviewer question 1 |
+| puffed up | ผยอง (L, B) / หยิ่ง (R) | 4:6, 18, 19; 5:2; 8:1; 13:4 |
+| steward | ผู้อารักขา (L) / ผู้จัดการบ้าน (B) | 4:1-2; 9:17 |
+| wage, reward | ค่าจ้าง (L) / บำเหน็จ (B, R) | 3:8, 14; 9:17-18 |
+| sexual immorality | การผิดศีลธรรมทางเพศ (L, B) / บาปทางเพศ (R) | chapters 5-7; 10:8 |
+| idol, idolater | รูปเคารพ, คนไหว้รูปเคารพ (Readable uses the verb ไหว้รูปเคารพ) | an idol's temple is วิหาร, God's is พระวิหาร |
+| demons | ผีมาร | 10:20-21 |
+| conscience | มโนธรรม (L, B) / ใจสำนึก (R) | chapters 8 and 10 |
+| virgin (chapter 7) | หญิงพรหมจารี (L) / หญิงสาวที่ยังไม่เคยแต่งงาน, หญิงที่ตนหมั้นไว้ (B, R) | reviewer question 2 |
+| slave / free | ทาส / ไท | 7:21-23; 9:19; 12:13 |
+| authority on her head (11:10) | สิทธิอำนาจบนศีรษะ (L) / สิทธิอำนาจเหนือศีรษะของตน (B, R) | reviewer question 3 |
+| Lord's Supper | พระกระยาหารขององค์พระผู้เป็นเจ้า | 11:20 |
+| body of Christ, members | พระกาย, อวัยวะ | the human body in the comparison is ร่างกาย |
+| spiritual gifts | ของประทานฝ่ายวิญญาณ, ของประทาน | chapters 12-14 |
+| tongues | ภาษาแปลกๆ | reviewer question 4 |
+| prophesy / interpret | เผยพระวจนะ / แปล | chapters 12-14 |
+| build up | เสริมสร้าง (L, B) / ทำให้…เข้มแข็ง (R) | chapters 8, 10, 14 |
+| accursed (12:3; 16:22) | ถูกสาปแช่ง | Readable 16:22 has คำสาปแช่งของพระเจ้า |
+| fallen asleep | ล่วงหลับไป (L) / ตาย (B, R) | 7:39; 11:30; chapter 15 |
+| raised | ถูกทำให้เป็นขึ้น, ทรงทำให้…เป็นขึ้น; resurrection การเป็นขึ้นของคนตาย (L) / การเป็นขึ้นจากความตาย (B, R) | chapter 15 |
+| firstfruits | ผลแรก | 15:20, 23; 16:15 (Readable 16:15 says the first believers) |
+| sting | เหล็กใน | 15:55-56 |
+| collection | การเรี่ยไร (L, B); Readable says money being gathered | 16:1-2 |
+| Marana tha (16:22) | มารานาธา! (L) / องค์พระผู้เป็นเจ้าของเรา เชิญเสด็จมาเถิด! (B) | follows the English levels |
+| holy kiss | การจุบอันบริสุทธิ์ | 16:20, as in Romans 16:16 |
+
+Names: โครินธ์, โสสเธเนส, โคลเอ, อปอลโล, เคฟาส (Readable เปโตร),
+คริสปัส, กายอัส, สเทฟานัส, ฟอร์ทูนาทัส, อาคายคัส, ทิโมธี, บารนาบัส,
+ยากอบ, อาควิลลา, ปริสคา, กาลาเทีย, มาซิโดเนีย, อาคายา, เอเชีย, เอเฟซัส.
+Chloe is โคลเอ and not คะโลเอ.
+
+Register in 1 Corinthians:
+
+- Paul is ข้าพเจ้า; the church is ท่านทั้งหลาย at Literal and พวกท่าน at
+  Balanced and Readable, as in Romans.
+- The Corinthian slogans Paul quotes ("I belong to Paul", "All things
+  are permitted for me") keep ข้าพเจ้า at Literal and Balanced and use
+  ฉัน at Readable. The body parts that speak in chapter 12 follow the
+  same pattern.
+- Jesus' words at the Supper (11:24-25) use เรา and plain forms
+  (กายของเรา, โลหิตของเรา), as in the Gospels.
+- Christ's death, burial, rising and appearances in chapter 15 take
+  royal forms: ทรงสิ้นพระชนม์, ทรงถูกฝัง, ทรงถูกทำให้เป็นขึ้น, ทรงปรากฏ.
+- Readable names Christ at 15:45-49 without a christos span, because
+  the English Readable has plain "Christ" there.
+
+Reviewer questions for 1 Corinthians:
+
+1. The "natural" person and body (2:14; 15:44-46) are ธรรมดา and
+   ธรรมชาติ. The traditional Thai Bibles say มนุษย์ธรรมดา and
+   กายธรรมดา or ร่างกายฝ่ายเนื้อหนัง. Is กายธรรมชาติ understood, or
+   does it suggest "the body of nature"?
+2. Chapter 7 "virgin" is หญิงพรหมจารี at Literal and "the woman he is
+   engaged to" at Balanced and Readable in 7:36-38. Please check that
+   the Thai follows the meaning decision there and does not read as a
+   father and his daughter.
+3. 11:10 is สิทธิอำนาจบนศีรษะ, a bare literal form. Does a Thai reader
+   take it as the woman's own authority over her head, as the English
+   Balanced does, or as a sign of someone else's authority?
+4. "Tongues" is ภาษาแปลกๆ, the Thai Standard Version word. Some
+   churches say ภาษาแปลกๆ only of ecstatic speech and ภาษาต่างๆ of
+   human languages. Is one word right for chapters 12 to 14 and also
+   for the Isaiah quotation at 14:21, which has ภาษาอื่น?
+5. The vice lists at 5:11 and 6:9-10 use short everyday nouns. Please
+   check each item at 6:9 against the meaning decisions, since Thai
+   words for sexual conduct carry strong tone.
+6. 14:34-35 has พวกผู้หญิง and นิ่งเสีย (Readable เงียบ). Is the tone
+   too harsh compared with the Greek?
+7. 15:29 "baptized on behalf of the dead" is รับบัพติศมาเพื่อคนตาย
+   (Balanced แทนคนตาย). Should the levels agree on one preposition?
+8. 13:12 "through a mirror, in a riddle" is ผ่านกระจก เป็นปริศนา at
+   Literal. Thai Bibles usually say มัวๆ เหมือนดูในกระจก. Is the
+   literal form clear?
+9. 16:22 Literal keeps มารานาธา untranslated. Should it carry a short
+   gloss, or is the Balanced line enough?
