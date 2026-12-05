@@ -286,7 +286,7 @@ The style guide's section 11 table holds. The rest:
 | Hebrew (English) | Persian |
 |---|---|
 | *lamnatseach* (For the director) | برای رهبر سرایندگان |
-| *mizmor* (a psalm) | مزمور (مزمور داوود) |
+| *mizmor* (a psalm) | مزمور (مزمور داود) |
 | *shir* (a song) | سرود |
 | *maskil*, *miktam*, *shiggayon* | where the English transliterates: مَسکیل, مِکتام, شِگایون; where it translates, translated as the English level |
 | *tefillah* (a prayer) | دعا |
@@ -2057,6 +2057,71 @@ For reviewers:
 - The poetry keeps formal diction (ایشان, آن‌گاه, می‌رهانیدم); is the
   Readable level plain enough for new readers?
 - 38:32: is مزاروت acceptable at Literal, or should it be glossed?
+
+### Psalms
+
+- Titles: «برای رهبر سرایندگان»; «مزمور داود» (Literal, Balanced) / «سرودی
+  از داود» (Readable); «از داود»; مسکیل and مکتام are kept at Literal and
+  Balanced, and the Readable says «سرودی برای آموختن». Songs of Ascents:
+  «سرود درجات» / «سرودی برای سفر رو به بالا به اورشلیم» (Readable). Tune
+  names are transliterated at Literal (یونت‌ایلم‌رحوقیم) and translated at
+  Readable. سلاه is kept.
+- The divine name is always {{divine_name:خداوند|یهوه}}, vocative «ای
+  {{divine_name:خداوند|یهوه}}»; the short form is {{divine_name:خداوند|یاه}}.
+  Hallelujah is fixed as «{{divine_name:خداوند|یاه}} را ستایش کنید». Adonai
+  is خداوندگار so that it stays distinct from the name ("my Lord" خداوندگار
+  من); Adonai Yahweh is «خداوندگار {{divine_name:خدا|یهوه}}». "My lord" for
+  the king (110:1) is سرور من.
+- Most High: متعال (Literal) / خدای متعال (Balanced) / «خدایی که بالاتر از
+  همه است» (Readable). Yahweh of Armies: «{{divine_name:خداوند|یهوه}} لشکرها».
+  Mighty One of Jacob: قدیر یعقوب / خدای توانای یعقوب (Readable).
+- Hesed: محبت وفادارانه (Literal) / محبت پایدار (Balanced) / محبت همیشگی
+  (Readable). The thanks refrain (106:1, 107:1, 118, 136) is worded the
+  same way each time at each level.
+- Blessed (ashre): خوشا به حال (Literal) / چه خوشبخت (Balanced) / «زندگی
+  به‌راستی نیکوست برای» (Readable). "Bless the LORD, my soul": «ای جان من،
+  … را متبارک بخوان» (Literal, Balanced) / «با همهٔ وجودم … را می‌ستایم»
+  (Readable).
+- Psalm 119, the eight words: شریعت (Literal, Balanced) / تعلیم (Readable)
+  for instruction; شهادت‌ها / احکام / «آنچه اعلام کرده‌ای» for testimonies;
+  دستورها precepts; فریضه‌ها (Literal, Balanced) / قانون‌ها (Readable)
+  statutes; فرمان‌ها commands; داوری‌ها (Literal, Readable) / حکم‌ها
+  (Balanced) judgments; کلام word; گفته (Literal) / وعده saying. "Give me
+  life": «مرا زنده ساز» (Literal) / «به من زندگی ببخش».
+- Sheol: شئول (Literal) / عالم مردگان (Balanced) / جایگاه مردگان
+  (Readable). The pit: چاه / گودال مرگ / گور. Sea of Reeds: دریای نی
+  (Literal) / دریای سرخ.
+- Nations قوم‌ها, peoples ملت‌ها. The arrogant: متکبران (Literal) / مغروران.
+  Anointed: مسیح او (Literal) / مسح‌شدهٔ او. Melchizedek (110:4): «به رتبهٔ
+  ملکیصدق» / «کاهنی همانند ملکیصدق» (Readable).
+- Instruments: بربط (lyre), چنگ (harp), دف, سنج, نی, «شیپور شاخ قوچ».
+  Cedar: سرو آزاد. لویاتان, رهب.
+- Generic "man" takes a gender span where the English has one:
+  {{gender:کسی|مردی}}, {{gender:انسان|مرد}}, {{gender:آدمیزاد|پسر انسان}},
+  {{gender:آدمیزادگان|پسران انسان}}, {{gender:برادران و خواهران|برادران}},
+  {{gender:فرزندان|پسران}}. Where Persian او or خود already carries no
+  gender, a rendering decision says so instead of a span.
+- Poetry: each level keeps the same number of `\q` line breaks as the
+  English at that level.
+
+Names: داود, آساف, پسران قورح, حیمان ازراحی, ایتان ازراحی, یدوتون, ابشالوم,
+شائول, دوآغ ادومی, زیفیان, صهیون, حوریب, بعل فغور, فینحاس, مریبه, داتان,
+ابیرام, سیحون, عوج, اموریان, باشان, حرمون, افراته, یعار, ماشک, قیدار, نگب.
+
+For reviewers:
+
+- Is خداوندگار a natural way to keep Adonai apart from the divine name, or
+  does it sound too courtly beside خداوند?
+- Readable ashre «زندگی به‌راستی نیکوست برای …» avoids خوشا به حال; does it
+  read as Persian or as a calque?
+- «محبت وفادارانه» is long for a refrain sung 26 times in Psalm 136; would
+  «محبت او» with a note serve the Literal level better?
+- Psalm 119: are فریضه‌ها, دستورها, فرمان‌ها and احکام distinct enough to
+  the ear for the eight-word pattern to be heard?
+- The Readable titles for the Songs of Ascents are long; is «سرود زائران»
+  an acceptable shorter form?
+- Poetic register: the Literal keeps omitted copulas in brackets; check
+  that the Balanced lines scan when read aloud.
 
 ### 2 Thessalonians
 
