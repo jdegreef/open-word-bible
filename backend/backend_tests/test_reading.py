@@ -110,7 +110,7 @@ class ReadingSyncTest(TestCase):
             self.assertEqual(r.status_code, 400, body)
         self.assertFalse(Mark.objects.exists())
         # Overlong words are cut, and an unknown language is dropped.
-        out = self.sync(marks={"JHN.3.16": {"b": True, "text": "x" * 5000, "lang": "de", "at": 1}})
+        out = self.sync(marks={"JHN.3.16": {"b": True, "text": "x" * 5000, "lang": "xx", "at": 1}})
         self.assertEqual(len(out["marks"]["JHN.3.16"]["text"]), 2000)
         self.assertEqual(out["marks"]["JHN.3.16"]["lang"], "")
 

@@ -43,9 +43,9 @@ from owb import refs, versification  # noqa: E402
 
 NBSP = " "
 # A sentence's end, as tests/test_site.py checks a verse of the day's.
-ENDS = re.compile("[.?!።।。？！؟۔](?:[”’»」』]{1,2}|" + NBSP + "»)?$")
+ENDS = re.compile("[.?!።।。？！؟۔](?:[”’»」』“‘]{1,2}|" + NBSP + "»)?$")
 # The sentence before may also close a bracketed passage (John 8:11).
-ENDED = re.compile("[.?!።।。？！؟۔](?:[”’»」』]{1,2}|" + NBSP + r"»)?[\])]?$")
+ENDED = re.compile("[.?!።।。？！؟۔](?:[”’»」』“‘]{1,2}|" + NBSP + r"»)?[\])]?$")
 # Words that tie a sentence to the one before it, by language (lower case,
 # matched at the start after any opening quotation mark).
 LEANS = {
@@ -62,11 +62,15 @@ LEANS = {
     "fa": ("زیرا ", "چون ", "پس ", "بنابراین", "از این رو", "اما ", "ولی ", "و ", "آنگاه", "سپس", "همچنین"),
     "ur": ("کیونکہ", "اس لیے", "اس لئے", "چنانچہ", "پس ", "لیکن ", "مگر ", "اور ", "تب ", "پھر ", "اسی طرح"),
     "pa": ("ਕਿਉਂਕਿ", "ਇਸ ਲਈ", "ਇਸ ਕਰਕੇ", "ਸੋ ", "ਪਰ ", "ਅਤੇ ", "ਤਦ ", "ਫਿਰ ", "ਤਾਂ ਵੀ", "ਇਸੇ ਤਰ੍ਹਾਂ"),
+    "de": ("denn ", "darum", "deshalb", "deswegen", "daher", "also ", "so ", "aber ", "doch ", "und ", "da ",
+           "dann ", "auch ", "ebenso", "genauso", "nun "),
+    "nl": ("want ", "daarom", "dus ", "zo ", "maar ", "en ", "toen ", "dan ", "ook ", "evenzo", "op dezelfde manier",
+           "nu "),
     "bn": ("কারণ ", "কেননা", "তাই ", "সুতরাং", "এইজন্য", "এজন্য", "কিন্তু ", "আর ", "এবং ", "তখন ", "তারপর", "তবুও", "একইভাবে"),
 }
 OPENING = "“‘«„「『\"' "
 # Quotation marks that open and close, by language.
-QUOTES = {"ru": ("«»",), "uk": ("«»",), "ja": ("「」", "『』"), "zh": ("“”", "‘’")}
+QUOTES = {"ru": ("«»",), "uk": ("«»",), "ja": ("「」", "『』"), "zh": ("“”", "‘’"), "de": ("„“", "‚‘")}
 DEFAULT_QUOTES = ("“”", "«»")
 
 
