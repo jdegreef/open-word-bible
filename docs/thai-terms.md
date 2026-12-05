@@ -1319,3 +1319,56 @@ Reviewer questions for 1 Thessalonians:
    จิตใจ right for "soul" here, or should it be จิตวิญญาณ?
 7. 5:26 "kiss" is การจุบ. Thai readers do not greet this way. Is the
    Readable explanation ("as God's family does") enough?
+
+### 2 Thessalonians
+
+| English | Thai | Note |
+|---|---|---|
+| the rebellion | การกบฏ | 2:3; Balanced and Readable add ครั้งใหญ่ |
+| man of lawlessness, the lawless one | คนแห่งการไร้ธรรมบัญญัติ, คนไร้ธรรมบัญญัติ | 2:3, 8-9; reviewer question 1 |
+| son of destruction | บุตรแห่งความพินาศ (L) / ผู้ที่ถูกกำหนดให้พินาศ (B) | 2:3 |
+| what restrains, the one who restrains | ยับยั้ง (L) / หน่วงเหนี่ยว (B) / กั้น (R) | 2:6-7; reviewer question 2 |
+| mystery of lawlessness | ข้อล้ำลึกแห่งการไร้ธรรมบัญญัติ | 2:7; ข้อล้ำลึก as in Ephesians |
+| breath of his mouth | ลมจากพระโอษฐ์ | 2:8 |
+| appearance of his coming | การปรากฏแห่งการเสด็จมา (L) / ความเจิดจ้าแห่งการเสด็จมา (B, R) | 2:8 |
+| working of delusion | การทำงานแห่งความหลงผิด (L) / อำนาจที่ทำให้หลงผิด (B) | 2:11 |
+| firstfruits | ผลแรก (L, B) | 2:13; Readable follows the English paraphrase |
+| traditions | คำสอนที่สืบทอดมา (L, B) / คำสอน (R) | 2:15; 3:6 |
+| disorderly, undisciplined | ไม่อยู่ในระเบียบ (L) / ไร้วินัย (B) | 3:6, 11, as in 1 Thessalonians 5:14; 3:7 Balanced is เกียจคร้าน after the English "idly" |
+| the evil one | มารร้าย | 3:3; reviewer question 4 |
+| endurance | ความทรหด (L, B) | 1:4; 3:5, as in 1 Thessalonians |
+| relief, rest | การหยุดพัก (L) / การพักสงบ (B, R) | 1:7 |
+| his holy ones | ธรรมิกชน (L) / ประชากรบริสุทธิ์ (B, R) | 1:10 |
+| revelation of the Lord Jesus | การสำแดง (L) / ทรงปรากฏ (B) | 1:7 |
+
+Names: as in 1 Thessalonians (เปาโล, สิลวานัส, ทิโมธี, เธสะโลนิกา).
+
+Register in 2 Thessalonians:
+
+- The writers are เรา; ข้าพเจ้า appears only at 2:5 and 3:17, where
+  Paul speaks alone.
+- The man of lawlessness takes plain verbs and เขา at every level.
+- The Lord Jesus at his coming takes ทรง and เสด็จ at every level.
+
+Reviewer questions for 2 Thessalonians:
+
+1. 2:3 "man of lawlessness" is คนแห่งการไร้ธรรมบัญญัติ, which ties
+   "lawlessness" to ธรรมบัญญัติ (the Law). Would คนนอกกฎหมาย or
+   คนอธรรม be closer to the meaning decision?
+2. 2:6-7 "what restrains" (a thing) and "the one who restrains" (a
+   person) are kept apart as อะไร and ผู้ที่. Please check that each
+   level keeps the difference the meaning decision makes.
+3. 2:13 "firstfruits" is ผลแรก. Please check the Thai against the
+   meaning decision for this verse.
+4. 3:3 "the evil one" is มารร้าย, read as a person. Please check
+   that against the meaning decision ("evil" in general is the other
+   reading).
+5. 3:6, 11 "disorderly" is ไม่อยู่ในระเบียบ at Literal and ไร้วินัย
+   at Balanced, while Readable says "refuses to work" after the
+   English. Is the link to idleness clear enough at Literal and
+   Balanced?
+6. 1:10 the parenthesis at Literal ("because our testimony to you
+   was believed") is kept in place before "on that day", as in the
+   English. Is the Thai sentence still readable?
+7. 3:14 "take note of that person" is หมายตัวผู้นั้นไว้. Is that
+   natural, or does it sound like a police term?
