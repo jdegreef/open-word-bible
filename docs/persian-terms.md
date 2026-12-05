@@ -2309,6 +2309,55 @@ For reviewers:
 - 2:24: does «بردهٔ خداوند» at Literal sound harsh next to the common
   «بندهٔ خداوند»?
 
+### Song of Songs
+
+- Title: غزل غزل‌ها. No speaker labels are added; the Persian second person
+  does not show gender, so who is speaking rests on the headings and on
+  words such as عروس, محبوب and یار.
+- Dodi, "my beloved" (her word for him): محبوب من (Literal, Balanced) /
+  دلدار من (Readable, where the English says "my love"). Rayati, "my
+  companion" (his word for her): یار من (Literal) / نازنین من (Balanced,
+  Readable, "my darling").
+- Dodim, "lovemaking": عشق‌ورزی (Literal) / عشق (Balanced, Readable).
+  Ahavah, "love": عشق. Sick with love (2:5, 5:8): بیمار عشق (Literal) / از
+  عشق بی‌تابم (Balanced) / از عشق ناتوان شده‌ام (Readable).
+- "Whom my soul loves": «آن که جانم دوستش می‌دارد»; Readable says «آن که
+  با همهٔ دل دوستش دارم».
+- Daughters of Jerusalem: دختران اورشلیم (Literal) / زنان اورشلیم. Young
+  women: دوشیزگان. My sister, bride: «ای خواهر من، ای عروس» (Literal) /
+  «خواهر من، عروس من» (Balanced); Readable says «عروس من، که چون خواهر
+  برایم عزیزی».
+- The oath refrain (2:7, 3:5, 8:4) is worded the same each time: «عشق را
+  برمینگیزید و بیدار مکنید تا خود بخواهد» (Literal). So is «تا روز دم بزند
+  و سایه‌ها بگریزند» (2:17, 4:6).
+- Animals: غزال (gazelle), گوزن (stag), ماده‌آهوان دشت (does of the field),
+  بچه‌آهو (fawn), قمری (turtledove), کبوتر (dove).
+- Plants and spices: سوسن (lily), گل زعفران شارون (crocus of Sharon), حنا,
+  سنبل (nard), مر, کندر, زعفران, نی خوش‌بو (calamus), دارچین, عود (aloes),
+  مهرگیاه (mandrake), انار, سرو آزاد (cedar), صنوبر (cypress).
+- 3:7 litter: تخت روان; 3:9 carriage: کجاوه. Veil: روبند. 6:8 concubines:
+  متعه‌ها. 5:14: یاقوت کبود (Literal) / لاجورد (Balanced).
+- 8:6: the Literal keeps the divine name, «شعلهٔ {{divine_name:خداوند|یاه}}»;
+  Balanced and Readable follow the English "a mighty flame". Sheol there is
+  شئول / عالم مردگان / گور. Jealousy: غیرت (Literal) / شور.
+
+Names: سلیمان, قیدار, عین‌جدی, شارون, بتر, جلعاد, لبنان, امانه, سنیر, حرمون,
+صهیون, ترصه, عمی‌ناداب, شولمیت, محنایم, حشبون, بت‌ربیم, کرمل, دمشق,
+بعل‌هامون, ترشیش.
+
+For reviewers:
+
+- محبوب / دلدار for him and یار / نازنین for her: are these the right pairs,
+  and is it clear enough who speaks without labels?
+- عشق‌ورزی at Literal for dodim: acceptable in a Bible read aloud, or should
+  Literal also say عشق?
+- 2:1 گل زعفران شارون for "crocus of Sharon": would readers expect the
+  traditional نرگس شارون?
+- 1:5 «سیاه [هستم] من و دلربا»: is سیاه right at Literal, with سیه‌چرده at
+  Balanced?
+- The body imagery (4:5, 7:2-9) is kept as plainly as the English at every
+  level; is any wording too blunt for public reading?
+
 ### Titus
 
 - Follows 1-2 Timothy: Paul says تو to Titus; مشایخ (1:5) and ناظر (1:7)
