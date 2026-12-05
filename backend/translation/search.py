@@ -20,9 +20,9 @@ query word matches an entry in its stemmed forms, in the entry's own
 language only, or word for word as the start of a word (tsquery explains
 why). A "quoted phrase" matches word for word, in order.
 
-Japanese and Chinese are written without spaces, and Postgres's parser
-takes a run of kanji and kana (or Chinese characters) as one word, so a
-word could only be found at the start of a clause. Japanese and Chinese
+Japanese, Chinese and Thai are written without spaces, and Postgres's parser
+takes a run of kanji and kana (or Chinese or Thai characters) as one word, so a
+word could only be found at the start of a clause. Japanese, Chinese and Thai
 entries (owb_cjk, migration 0011) are indexed by character bigrams instead
 (ngrams): each run becomes its overlapping pairs and its last character,
 and a query term in those scripts becomes the phrase of its pairs, so it
@@ -56,15 +56,17 @@ KINDS = {"passage": "c", "verse": "v", "note": "n", "article": "a"}
 NAMES = {code: name for name, code in KINDS.items()}
 CONFIGS = {"en": "owb_english", "es": "owb_spanish", "fr": "owb_french", "pt": "owb_portuguese",
            "ru": "owb_russian", "ja": "owb_cjk", "id": "owb_indonesian", "zh": "owb_cjk",
-           "ar": "owb_arabic"}
+           "ar": "owb_arabic", "th": "owb_cjk"}
 SIMPLE = "owb_simple"
 # Entries in languages written without spaces between words: indexed and
 # queried by character bigrams (ngrams).
 CJK = "owb_cjk"
 # A run of kanji, hiragana or katakana (with the long-vowel mark and the
 # iteration marks), the characters Japanese writes words in. The middle dot
-# (・) between the parts of a name is punctuation, so it ends a run.
-CJK_RUN = re.compile("[\u3005-\u3007\u3041-\u3096\u309d\u309e\u30a1-\u30fa\u30fc-\u30ff\u31f0-\u31ff"
+# (・) between the parts of a name is punctuation, so it ends a run. Thai,
+# also written without spaces between words, is indexed the same way: its
+# letters, vowels and tone marks (not its digits) make a run.
+CJK_RUN = re.compile("[\u0e01-\u0e4e\u3005-\u3007\u3041-\u3096\u309d\u309e\u30a1-\u30fa\u30fc-\u30ff\u31f0-\u31ff"
                      "\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff66-\uff9f\U00020000-\U0003134f]+")
 # The shortest query searched: two characters, or one kanji or kana (a word
 # in Japanese, where one Latin letter is not).

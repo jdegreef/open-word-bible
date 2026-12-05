@@ -56,6 +56,21 @@ where Urdu writes ی ے ک ہ ھ ۃ and its own digits; and search folding for
 ہ ھ ے ۃ, so a word typed on an Arabic or Persian keyboard still finds it.
 Its brief is `docs/urdu-style.md`, its glossary `docs/urdu-terms.md`.
 
+Thai (`th`), added in December 2026 before any of its text was drafted
+("Add Thai as a reading language"), is the third language written without
+spaces between words, after Japanese and Chinese, and the first in an
+alphabet. Beyond the usual steps it needed: Thai in the scripts that treat a
+language as unspaced (`owb/markup.py` `_unspaced`, so a setting span may sit
+beside a Thai letter; `scripts/settings_parity.py` `NO_WORD_BOUNDARY`;
+`scripts/level_checks.py` `CHARACTER_LANGS`; `build_site.READ_CPM`); search
+by character pairs (`owb_cjk`, with the Thai block in `search.CJK_RUN` and
+`web/search.js`); Thai vowel signs and tone marks as parts of a word in
+`owb/content_checks.py` and `scripts/ngram_overlap.py`, which also cuts Thai
+into words with PyThaiNLP where it is installed; and a Thai letter accepted
+as the end of a verse of the day, since Thai ends a sentence with a space,
+not a stop. Its brief is `docs/thai-style.md`, its glossary
+`docs/thai-terms.md`.
+
 ## 0. Before the code: the brief
 
 - `docs/<language>-style.md`: the drafting brief (levels and their names,
