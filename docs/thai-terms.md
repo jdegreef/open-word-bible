@@ -1609,3 +1609,83 @@ Reviewer questions for Philemon:
 5. Verse 16 "in the flesh" is ในเนื้อหนัง at Literal. Does that
    sound like "sinful nature" to Thai readers here, where it means
    ordinary human relations?
+
+### Hebrews
+
+| English | Thai | Where |
+| --- | --- | --- |
+| high priest / priest | มหาปุโรหิต / ปุโรหิต | throughout |
+| according to the order of Melchizedek | ตามแบบของเมลคีเซเดค (L, B) / ปุโรหิตแบบเดียวกับเมลคีเซเดค (R) | 5:6, 10; 6:20; 7:11, 17 |
+| covenant / mediator / guarantee | พันธสัญญา / คนกลาง / ผู้ค้ำประกัน | 7:22; 8:6-13; 9:15; 12:24 |
+| will (9:16-17) | พินัยกรรม | reviewer question 1 |
+| make perfect | ทำให้สมบูรณ์ (L, B) / ทำให้ครบถ้วน (R) | 2:10; 5:9; 7:19, 28; 10:1, 14; 11:40; 12:23 |
+| rest / Sabbath rest | การหยุดพัก / การหยุดพักแบบสะบาโต | 3:11-4:11 |
+| house (of God) | นิเวศ | 3:1-6; 10:21 |
+| confession | คำยืนยันความเชื่อ, คำยืนยันแห่งความหวัง | 3:1; 4:14; 10:23 |
+| pioneer | ผู้บุกเบิก | 2:10; 12:2 |
+| tent / tabernacle | เต็นท์ (L) / พลับพลา (B) / เต็นท์ศักดิ์สิทธิ์ (R) | 8:2-9:21; 13:10; reviewer question 2 |
+| holy place, sanctuary | สถานบริสุทธิ์ | 8:2; 9:8-25; 10:19; 13:11 |
+| Holy Place / Most Holy Place | วิสุทธิสถาน / อภิสุทธิสถาน | 9:2-3 |
+| mercy seat | พระที่นั่งกรุณา | 9:5 |
+| Day of Atonement (Readable) | วันลบมลทินบาป | 9:7; 13:11 |
+| blood | โลหิต (L, B), เลือด (R); of Jesus พระโลหิต | reviewer question 3 |
+| once for all | ครั้งเดียวเป็นพอ; Readable also ครั้งเดียวสำหรับตลอดกาล | 7:27; 9:12; 10:10 |
+| redemption | การไถ่ | 9:12, 15 |
+| conscience | มโนธรรม (L, B) / จิตสำนึก (R) | 9:9, 14; 10:2, 22; 13:18 |
+| oath | คำปฏิญาณ | 6:13-17; 7:20-28 |
+| by faith | โดยความเชื่อ (L, B) / เพราะ…มีความเชื่อ (R) | chapter 11 |
+| attested | ได้รับการรับรอง | 11:2, 4, 5, 39 |
+| discipline | การตีสอน, ตีสอน | 12:5-11 |
+| leaders | ผู้นำ | 13:7, 17, 24 |
+
+Names: เมลคีเซเดค, ซาเลม, เลวี, อาโรน, ยูดาห์, อาแบล, คาอิน, เอโนค,
+โนอาห์, อับราฮัม, ซาราห์, อิสอัค, ยาโคบ, เอซาว, โยเซฟ, โมเสส, ฟาโรห์,
+เยรีโค, ราหับ, กิเดโอน, บาราค, แซมสัน, เยฟธาห์, ดาวิด, ซามูเอล,
+ศิโยน, ซีนาย (Readable only, 12:18, 26), ทิโมธี, อิตาลี.
+
+Register in Hebrews:
+
+- The writer is ข้าพเจ้า and "we" is เรา. Plural "you" is ท่านทั้งหลาย
+  at Literal and พวกท่าน at Balanced and Readable.
+- God speaking in quotations is เรา and addresses people, and the Son
+  in 1:5 and 5:5-6, as เจ้า. Where the Son is addressed as God or
+  Lord (1:8, 10) the pronoun is พระองค์.
+- The Son speaking to God (2:12; 10:5-9) is ข้าพระองค์, with
+  พระองค์ for God. At 2:13, where he speaks about God, he is
+  ข้าพเจ้า.
+- "Lord" in Old Testament quotations is องค์พระผู้เป็นเจ้า with no
+  divine-name span, as in the English.
+- "Brothers" as an address is พี่น้องทั้งหลาย, with no gender span.
+- Poetry line markers and verse markers are kept in the same number
+  as the English at each level.
+
+Reviewer questions for Hebrews:
+
+1. 9:16-17 uses พินัยกรรม ("will") while 9:15 and 9:18 keep
+   พันธสัญญา, following the English. The Greek has one word. Does
+   the step from one Thai word to the other read as an argument, or
+   does it need a note?
+2. The tabernacle is เต็นท์ at Literal, พลับพลา at Balanced and
+   เต็นท์ศักดิ์สิทธิ์ at Readable. Thai church usage is พลับพลา. Is
+   เต็นท์ too plain, or is one word wanted at all levels?
+3. Animal blood is โลหิต at Literal and Balanced and เลือด at
+   Readable; the blood of Jesus is พระโลหิต everywhere. At 9:20 and
+   10:29 "the blood of the covenant" is โลหิต at Literal and
+   Balanced, and 10:29 Readable has พระโลหิต. Please check these two
+   verses.
+4. "According to the order of Melchizedek" is ตามแบบของ. The
+   church Bibles differ here. Is ตามอย่าง or ตามลำดับชั้น closer to
+   what Thai readers expect?
+5. "Make perfect" is ทำให้สมบูรณ์ (Readable ทำให้ครบถ้วน), also of
+   Jesus at 2:10, 5:9 and 7:28. Does this suggest he was once
+   flawed? Would ทำให้ถึงความสำเร็จ be safer?
+6. "Rest" is การหยุดพัก in chapters 3 and 4. Does it carry the
+   sense of God's own rest, or is การพักสงบ better?
+7. God's house is นิเวศ, a high word. Is ครอบครัว or พระนิเวศ better
+   at 3:1-6 and 10:21?
+8. 12:5-11 "discipline" is การตีสอน, and 12:6 keeps the whip (เฆี่ยน,
+   แส้). Please check the tone for readers today.
+9. 13:8 at Literal has no verb in the first half, like the Greek.
+   Is that clear enough in Thai?
+10. 1:8-12 and 5:5-6: the Son is addressed as พระองค์ in one place
+    and เจ้า in the other. Please check that the shift is acceptable.
