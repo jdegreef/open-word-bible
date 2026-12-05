@@ -670,3 +670,107 @@ Reviewer questions from John:
 14. In chapter 21 the two Greek verbs for love and the two for tending
     the flock are not told apart in Thai (รัก; เลี้ยง and ดูแล), as the
     English does not press them. Should Literal show the change of verb?
+
+### Acts
+
+| English | Thai | Note |
+|---|---|---|
+| apostle | อัครทูต | throughout |
+| disciple | สาวก (L, B) / ผู้ติดตามพระเยซู or ผู้เชื่อ (R) | throughout |
+| brothers (believers) | พี่น้อง, พี่น้องทั้งหลาย | no gender span; "Men, brothers" is ท่านทั้งหลาย พี่น้องเอ๋ย at L |
+| the church | คริสตจักร | 5:11 and throughout |
+| the saints | ธรรมิกชน (L, B) / ประชากรของพระเจ้า (R) | 9:13, 32, 41; 26:10 |
+| elders (of the church) | พวกผู้อาวุโส (R sometimes ผู้นำของคริสตจักร) | 11:30; 14:23; chapter 15; 20:17 |
+| overseers | ผู้ดูแล | 20:28 |
+| the Way | ทางนั้น ("this Way" ทางนี้) | 9:2; 19:9, 23; 22:4; 24:14, 22; reviewer question 1 |
+| Christian | คริสเตียน | 11:26; 26:28 |
+| the Lord Jesus | พระเยซูองค์พระผู้เป็นเจ้า | throughout |
+| the Lord Jesus Christ | พระเยซู{{christos:คริสต์\|เมสสิยาห์}}องค์พระผู้เป็นเจ้า | 11:17; 15:26; 28:31 |
+| Pentecost | เพ็นเทคอสต์ | 2:1; 20:16 |
+| speak in tongues / other languages | พูดภาษาต่าง ๆ | 2:4; 10:46; 19:6 |
+| prophesy | เผยพระวจนะ | 2:17-18; 19:6; 21:9 |
+| repent | กลับใจ (R often หันจากบาป) | 2:38; 3:19; 17:30; 26:20 |
+| raised from the dead | เป็นขึ้นจาก[บรรดา]คนตาย (L) / เป็นขึ้นจากตาย, จากความตาย (B, R) | throughout |
+| decay | ความเปื่อยเน่า | 2:27, 31; 13:34-37 |
+| the tree (the cross) | ต้นไม้ (R กางเขน) | 5:30; 10:39; 13:29 |
+| the council | สภา | chapters 4-6; 22:30-23:28 |
+| Gentiles | คนต่างชาติ (R often คนที่ไม่ใช่ยิว) | throughout |
+| Greeks; Hellenists | ชาวกรีก; พวกยิวที่พูดภาษากรีก | 6:1; 9:29; 11:20 |
+| circumcise | เข้าสุหนัต | chapters 10-11; 15; 16:3; 21:21 |
+| common; unclean | ของสามัญ (L) / ไม่บริสุทธิ์; เป็นมลทิน | 10:14-15, 28; 11:8-9 |
+| sexual immorality | การผิดศีลธรรมทางเพศ (R บาปทางเพศ) | 15:20, 29; 21:25 |
+| what has been strangled | สัตว์ที่ถูกรัดคอตาย | 15:20, 29; 21:25 |
+| idols | รูปเคารพ | 15:20; 17:16 |
+| vision; trance | นิมิต; ภวังค์ (L) / เคลิ้มไป (B, R) | 10:10; 11:5; 16:9; 22:17 |
+| voice (from heaven) | พระสุรเสียง (L, B) / เสียง (R) | 9:4; 10:13; 22:7; 26:14 |
+| magician; magic | นักเวทมนตร์, หมอผี; เวทมนตร์ | 8:9-11; 13:6-8; 19:19 |
+| a spirit of Python | วิญญาณทำนาย | 16:16 |
+| Artemis; shrines | เทพีอารเทมิส; ศาลจำลอง | 19:24-35 |
+| Zeus; Hermes; the Twin Brothers; Justice | ซุส; เฮอร์เมส; เทพฝาแฝด; เทพียุติธรรม | 14:12; 28:4, 11 |
+| centurion; tribune | นายร้อย; นายพัน | 10:1; 21:31-23:30; 27:1 |
+| barracks | กองทหาร (R ป้อม in chapter 21) | 21:34; 22:24; 23:10 |
+| proconsul | ผู้สำเร็จราชการ (R ผู้ว่าราชการ) | 13:7; 18:12; 19:38 |
+| governor (Felix, Festus) | ผู้ว่าราชการ | chapters 23-26 |
+| magistrates; lictors | พวกเจ้าเมือง; เจ้าพนักงาน, ผู้ถือไม้เรียว | 16:20-38 |
+| jailer | นายคุก (R ผู้คุม) | 16:23-36 |
+| town clerk | เลขานุการเมือง | 19:35 |
+| judgment seat | บัลลังก์พิพากษา (R ศาล, ที่นั่งของผู้พิพากษา) | 18:12-17; 25:6-17 |
+| Roman citizen | พลเมืองโรมัน | 16:37-38; 22:25-29 |
+| Caesar; His Majesty; the emperor | ซีซาร์; องค์จักรพรรดิ (L); จักรพรรดิ | 25:8-26:32 |
+| appeal to Caesar | อุทธรณ์ถึงซีซาร์ | 25:11-12, 21; 26:32; 28:19 |
+| sect | นิกาย (R กลุ่ม) | 24:5, 14; 26:5; 28:22 |
+| the Fast | วันถืออดอาหาร (R names the Day of Atonement as วันลบมลทินบาป) | 27:9 |
+| fathoms | ฟาทอม; `{{units:ประมาณ 37 เมตร\|20 ฟาทอม}}` | 27:28; reviewer question 6 |
+| Euraquilo; the Syrtis; Adria | ยูราควิโล; เสอร์ทิส; ทะเลอาเดรีย | chapter 27 |
+| Fair Havens; Forum of Appius; Three Taverns | ท่างาม; ตลาดอัปปีอัส; สามโรงแรม | 27:8; 28:15 |
+| Stephen; Philip; Cornelius; Tabitha (Dorcas) | สเทเฟน; ฟีลิป; โครเนลิอัส; ทาบิธา (โดรคัส) | chapters 6-10 |
+| Saul; Paul; Barnabas; Silas; Timothy | เซาโล; เปาโล; บารนาบัส; สิลาส; ทิโมธี | from 7:58 |
+| Aquila; Priscilla; Apollos | อาควิลลา; ปริสสิลลา; อปอลโล | chapter 18 |
+| Felix; Festus; Agrippa; Bernice | เฟลิกส์; เฟสทัส; อากริปปา; เบอร์นิส | chapters 23-26 |
+| Damascus; Antioch; Caesarea; Joppa | ดามัสกัส; อันทิโอก; ซีซารียา; ยัฟฟา | throughout |
+| Philippi; Thessalonica; Berea; Athens; Corinth; Ephesus | ฟีลิปปี; เธสะโลนิกา; เบโรอา; เอเธนส์; โครินธ์; เอเฟซัส | chapters 16-20 |
+| Malta; Syracuse; Rhegium; Puteoli; Rome | มอลตา; ไซราคิวส์; เรยีอูม; โปทิโอลี; กรุงโรม | chapter 28 |
+
+Register in Acts:
+
+- Speeches to a crowd or a court use ท่านทั้งหลาย at Literal and พวกท่าน
+  at Balanced and Readable; the speaker is ข้าพเจ้า at every level. In
+  private talk Readable has ผม.
+- The risen Jesus, the Spirit and the voice from heaven say เรา and เจ้า.
+  People answer องค์พระผู้เป็นเจ้า (Readable พระองค์เจ้าข้า) and call
+  themselves ข้าพระองค์.
+- Roman officials (Gallio, the tribune, Felix, Festus) say เรา and เจ้า
+  to Paul; Paul says ท่าน and ข้าพเจ้า to them.
+- The narrator uses royal vocabulary for God, Jesus and the Spirit at
+  every level, and for Herod and Agrippa at Literal and Balanced only.
+- Hours are counted at Literal (โมงที่เก้า) and given by the clock at
+  Balanced and Readable (บ่ายสามโมง).
+
+Reviewer questions for Acts:
+
+1. "The Way" is ทางนั้น, a bare demonstrative phrase. Would ทางขององค์
+   พระผู้เป็นเจ้า or a marked form such as "ทางนั้น" in quotation marks
+   read more clearly as a name for the movement?
+2. Paul speaks to King Agrippa with ท่าน and ข้าพเจ้า and the address
+   ข้าแต่กษัตริย์ (Readable ท่านกษัตริย์), not full royal speech
+   (ฝ่าพระบาท, ข้าพระบาท). Festus does the same. Is that too plain for
+   a king in chapters 25-26?
+3. Agrippa and Bernice get royal verbs from the narrator at Literal and
+   Balanced (เสด็จ, ตรัส, ประทับ) and plain verbs at Readable, as Herod
+   does. Bernice is พระนางเบอร์นิส once (25:13) and bare after that.
+4. "Saints" is ธรรมิกชน at Literal and Balanced. Is it understood by
+   readers outside the church, or should Balanced move to ประชากรของ
+   พระเจ้า as Readable does?
+5. "Proconsul" is ผู้สำเร็จราชการ and "governor" ผู้ว่าราชการ, and
+   Readable uses ผู้ว่าราชการ for both. Please check that the two ranks
+   are not confused.
+6. The soundings at 27:28 are 20 and 15 ฟาทอม at Literal and under the
+   original-units setting, with ประมาณ 37 เมตร and ประมาณ 27 เมตร as the
+   default. The traditional Thai Bibles use วา. Is ฟาทอม known well
+   enough, or should it be วา?
+7. "A spirit of Python" (16:16) is วิญญาณทำนาย at every level; the name
+   Python is given only in the decision note.
+8. "Justice" at 28:4 is เทพียุติธรรม (Readable เทพีแห่งความยุติธรรม),
+   making the goddess explicit. Literal could keep bare ความยุติธรรม.
+9. 28:26-27 has three levels of quotation; Thai uses “ ‘ “ ” ’ ” as the
+   English does. Please check that the nesting reads clearly.
