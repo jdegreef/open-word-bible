@@ -318,3 +318,55 @@ three and six in the morning, B and R ตอนใกล้รุ่ง).
 
 Terms and names settled while drafting, book by book, go here in the
 pull request that drafts the book.
+
+### Mark
+
+| English | Thai | Note |
+|---|---|---|
+| Abiathar | อาบียาธาร | 2:26 |
+| Boanerges | โบอาเนอเย | 3:17, glossed in the text |
+| the Cananaean | คานาเนียน | 3:18 |
+| mystery (of the kingdom) | ข้อล้ำลึก | 4:11 |
+| Gerasenes; Decapolis | เกราซา; ทศบุรี | 5:1, 5:20 |
+| Legion | กองพล | 5:9, translated since the name is the point |
+| Jairus; synagogue leader | ไยรัส; หัวหน้าธรรมศาลา | 5:22 |
+| Talitha koum; Ephphatha | ทาลิธาคูม; เอฟฟาธา | 5:41, 7:34, each glossed in the text |
+| Joses | โยเสส | 6:3, 15:40 |
+| Syrophoenician | ซีเรียฟีนิเซีย | 7:26 |
+| Dalmanutha | ดาลมานูธา | 8:10 |
+| Bartimaeus son of Timaeus | บารทิเมอัสบุตรทิเมอัส | 10:46 |
+| ransom | ค่าไถ่ | 10:45 |
+| colt | ลูกลา | 11:2 |
+| house of God; house of prayer | พระนิเวศของพระเจ้า; นิเวศแห่งการอธิษฐาน | 2:26, 11:17 |
+| poll tax | ภาษีรายหัว (L) | 12:14 |
+| the treasury (offering chests) | ตู้รับเงินถวาย | 12:41 |
+| lepton; quadrans | เลปตอน; ควอดรันส์ | 12:42, Literal; the other levels give the value |
+| abomination of desolation | สิ่งน่ารังเกียจแห่งการร้างเปล่า (L) / สิ่งน่ารังเกียจที่นำความย่อยยับมา (B) / สิ่งน่าขยะแขยงที่ทำลายล้าง (R) | 13:14 |
+| the elect | ผู้ถูกเลือกสรร (L) / ผู้ที่ถูกเลือก (B) / คนที่พระเจ้าทรงเลือกไว้ (R) | 13:20 |
+| this generation | คนยุคนี้ | 8:12, 13:30 |
+| alabaster flask; nard | ขวดหินอะลาบาสเตอร์; นารดา | 14:3 |
+| hand over; betray | มอบ (L everywhere) / ทรยศ (B, R of Judas) | 14:10 |
+| the Blessed One; the Power | พระองค์ผู้ทรงควรแก่การสรรเสริญ; ผู้ทรงฤทธานุภาพ | 14:61-62 |
+| praetorium | ปรีโทเรียม (L) / กองบัญชาการของผู้ว่าราชการ (B) | 15:16 |
+| Alexander; Rufus | อเล็กซานเดอร์; รูฟัส | 15:21 |
+| Eloi, Eloi, lema sabachthani | เอโลอี เอโลอี เลมา สะบักธานี | 15:34 |
+| curtain of the sanctuary | ม่านของสถานบริสุทธิ์ | 15:38 |
+| James the younger | ยากอบผู้น้อย | 15:40 |
+| day of Preparation | วันเตรียม | 15:42 |
+| the Lord Jesus | พระเยซูองค์พระผู้เป็นเจ้า | 16:19 |
+
+Reviewer questions from Mark:
+
+1. Hostile and accusing speakers (the scribes, Pilate, the high priest, the
+   servant girl, the mockers at the cross) use ท่าน, เจ้า or เขา of Jesus and
+   the bare name เยซู, with plain verbs. Is that too harsh for a Thai reader
+   at Readable?
+2. Jesus speaks of himself, the Son of Man and "the Son" with plain verbs
+   and ท่าน, and of his body and blood as กาย and โลหิต (ร่างกาย and เลือด at
+   Readable), not พระกาย and พระโลหิต.
+3. Jesus prays ข้าพระองค์ to the Father at every level (14:36, 15:34).
+4. Where Balanced English breaks a quotation with "he said", Thai puts the
+   speech verb first and joins the two parts with และ, so that the count of
+   quotations matches for red letters.
+5. The text-critical brackets at 16:8-20 are kept at every level, as in
+   English.
