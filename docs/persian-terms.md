@@ -2587,6 +2587,67 @@ For reviewers:
 - 3:10 «آشکار خواهند شد» for heurethēsetai: right, or should a footnote give
   the readings «سوخته خواهند شد» found in some manuscripts?
 
+### Hosea
+
+- Names of the children: the Literal keeps the Hebrew names, لوروحامه,
+  لوعمی, عمی, روحامه; Balanced and Readable give the meaning, رحمت‌نیافته,
+  قوم‌من‌نیست, «قوم من», «رحمت‌یافته». یزرعیل is kept at every level. The
+  verb for compassion is رحمت کردن.
+- Prostitution (zanah, zenunim): روسپیگری (Literal, Balanced; Balanced also
+  uses هرزگی) / بی‌وفایی (Readable). Spirit of prostitution: روح روسپیگری
+  (Readable: میل به بی‌وفایی). Prostitute's fee (9:1): مزد روسپی. Lovers:
+  عاشقان.
+- Baal: بعل, بعل‌ها, «بعل من»; 9:10 بعل‌فغور. Betroth (2:21-22): نامزد خود
+  ساختن (Readable: عروس خود کردن).
+- Hesed: محبت وفادارانه (Literal) / محبت پایدار (Balanced) / محبت همیشگی
+  (Readable), as in the other prophets. 6:6 «محبت وفادارانه می‌خواهم، و نه
+  قربانی».
+- Iniquity: تقصیر (Literal) / گناه. Righteousness in 10:12: پارسایی.
+  Sacred pillars: ستون‌های مقدس (Readable: ستون‌های سنگی). High places:
+  مکان‌های بلند. Idol-priests (10:5): کاهنان بت‌پرست. The calf: گوسالهٔ
+  سامره, گوسالهٔ بیت‌آون.
+- New wine: شراب تازه. Ephod: ایفود. Teraphim: ترافیم (Balanced, Readable:
+  بت‌های خانگی). Threshing floor: خرمنگاه. Winepress: چرخشت.
+- 3:2 has units spans: {{units:حدود ۱۷۰ گرم نقره|پانزده شکل نقره}} and
+  {{units:حدود ۳۳۰ لیتر جو|یک حومر و یک لتک جو}} at Balanced and Readable.
+- "Declares the LORD": «…، {{divine_name:خداوند|یهوه}} می‌فرماید» (Literal,
+  Balanced) / «این را {{divine_name:خداوند|یهوه}} می‌گوید» (Readable). God of
+  hosts (12:6): خدای لشکرها. The Holy One: آن قدوس.
+- Sheol (13:14): شئول (Literal, Balanced) / گور (Readable). The verse is
+  worded with 1 Corinthians 15:55 in view: «ای مرگ، … تو کجاست؟ … نیش تو
+  کجاست؟».
+- New Testament quotations kept close: 10:8 «ما را بپوشانید» / «بر ما
+  بیفتید» (Luke 23:30); 11:1 «پسر خود را از مصر فراخواندم» (Matthew 2:15).
+- 8:7: «باد می‌کارند و گردباد درو خواهند کرد». 6:7: «مانند آدم».
+- The gender spans follow the English: {{gender:نیاکان شما|پدران شما}}
+  (9:10), {{gender:انسان|مرد}} (11:9), {{gender:فرزندان|پسران}} (11:10). The
+  English span on "they/he" in 14:10 has no Persian counterpart, since او
+  does not show gender.
+- Trees: بلوط, سپیدار, بنه (4:13); سرو (cypress, 14:9); سروهای آزاد لبنان
+  (cedars of Lebanon, Balanced and Readable in 14:6-7); سوسن (lily).
+
+Names: هوشع, بئیری, جومر, دبلایم, یزرعیل, یاهو, افرایم, آشور, سامره, جلجال,
+بیت‌آون, بیت‌ئیل, مصفه, تابور, جبعه, رامه, شکیم, جلعاد, درهٔ عخور, ممفیس,
+بعل‌فغور, صور, شلمان, بیت‌اربیل, ادمه, صبوئیم, ارام, لبنان.
+
+For reviewers:
+
+- The children's names: is it right to translate them at Balanced and
+  Readable (رحمت‌نیافته, قوم‌من‌نیست) and keep the Hebrew only at Literal?
+- روسپیگری for Israel's unfaithfulness at Literal and Balanced: suitable for
+  public reading, or should Balanced say زناکاری or بی‌وفایی?
+- 6:6 says محبت وفادارانه / محبت پایدار, but Matthew 9:13 and 12:7 quote it
+  with رحمت. Should Hosea, Matthew or neither change?
+- 9:7 «مرد روح» for "the man of the Spirit": clear, or should Balanced
+  explain it as the Readable does?
+- 11:4 «ریسمان‌های انسانی»: does it read as "cords fit for people", or does
+  it need the Readable's fuller wording?
+- 13:14 is drafted as questions with a refusal of pity, following the
+  English; the Literal «هلاکت» and Balanced «نیش» differ on purpose. Is the
+  link with 1 Corinthians 15:55 clear enough?
+- 14:3 «لب‌های خود را [چون] گاوان نر ادا خواهیم کرد» is very literal; is
+  it understandable at the Literal level?
+
 ### 1 John
 
 - John says شما to the readers. Teknia: «ای فرزندان کوچک» (Literal) /
