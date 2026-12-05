@@ -1509,3 +1509,57 @@ Reviewer questions for 2 Timothy:
    so much more natural that it should be used anyway?
 7. 4:13 "the books, especially the parchments" is หนังสือ and
    แผ่นหนัง. Is ม้วนหนังสือ (Balanced) better at Literal too?
+
+### Titus
+
+| English | Thai | Note |
+|---|---|---|
+| slave of God | ทาสของพระเจ้า (L) / ผู้รับใช้ของพระเจ้า (B, R) | 1:1 |
+| God, who does not lie | พระเจ้าผู้ไม่ตรัสมุสา | 1:2 |
+| elders | ผู้ปกครอง (L, B) / ผู้นำสำหรับคริสตจักร (R) | 1:5, as in 1 Timothy |
+| overseer | ผู้ดูแล (L, B) / ผู้นำคริสตจักร (R) | 1:7, as in 1 Timothy 3 |
+| God's steward | ผู้อารักขาทรัพย์ของพระเจ้า (L) / ผู้จัดการครัวเรือนของพระเจ้า (B) | 1:7; reviewer question 1 |
+| sound teaching, sound in the faith | คำสอนอันถูกหลัก, ความเชื่ออันถูกหลัก (L, B) | 1:9, 13; 2:1-2, 8, as in 1 Timothy |
+| the circumcision party | [ฝ่าย]เข้าสุหนัต | 1:10 |
+| Jewish myths | นิยายของพวกยิว (L, B) / เรื่องของชาวยิวที่คนแต่งขึ้น (R) | 1:14 |
+| submit, be subject | ยอมอยู่ใต้ | 2:5, 9; 3:1, as in Ephesians |
+| rulers and authorities | ผู้ปกครองบ้านเมือง, ผู้มีอำนาจ | 3:1; kept apart from ผู้ปกครอง (elders) |
+| blessed hope | ความหวังอันเป็นสุข | 2:13 |
+| our great God and Savior Jesus Christ | พระเจ้ายิ่งใหญ่และพระผู้ช่วยให้รอดของเรา คือพระเยซูคริสต์ | 2:13; reviewer question 2 |
+| a people for his own possession | ชนชาติหนึ่ง…เป็นกรรมสิทธิ์ของพระองค์เอง (L) | 2:14 |
+| lawlessness | การไร้ธรรมบัญญัติ (L, B) | 2:14, as in 2 Thessalonians |
+| kindness and love for mankind | พระกรุณาและความรักต่อมนุษย์ | 3:4 |
+| washing of regeneration | การชำระล้างแห่งการบังเกิดใหม่ | 3:5; reviewer question 3 |
+| renewal | การสร้างขึ้นใหม่ (L, B) | 3:5 |
+| justified | ได้รับการนับว่าชอบธรรม | 3:7, as in Romans |
+| heirs | ทายาท (L, B) | 3:7 |
+| divisive person | คนที่ก่อการแตกแยก | 3:10 |
+
+Names: ทิตัส, ครีต, อารเทมาส, ทีคิกัส, นิโคโปลิส, เศนาส, อปอลโล.
+
+Register in Titus:
+
+- Paul is ข้าพเจ้า and Titus is ท่าน, as in the letters to Timothy.
+- Older women (2:3-5) are พวกนาง.
+- The Cretan saying at 1:12 keeps its outer quotation marks at every
+  level.
+
+Reviewer questions for Titus:
+
+1. 1:7 "God's steward" is ผู้อารักขาทรัพย์ของพระเจ้า at Literal. Is
+   that understood, or is ผู้จัดการครัวเรือน (Balanced) or คนต้นเรือน
+   better?
+2. 2:13 is worded so that "our great God and Savior" is one person,
+   Jesus Christ, as the English has it. Please check that the Thai
+   cannot be read as two persons, and that this agrees with the
+   meaning decision.
+3. 3:5 "washing of regeneration" is การชำระล้างแห่งการบังเกิดใหม่.
+   Thai Bibles also say การชำระให้บังเกิดใหม่. Which is clearer?
+4. 1:12 the saying about Cretans is harsh. Is the wording
+   (คนตะกละที่เกียจคร้าน, สัตว์ร้าย) natural Thai for an insult of
+   this kind?
+5. 2:5 "working at home" is ทำงานที่บ้าน at Literal and Balanced and
+   "take care of their homes" at Readable. Please check against the
+   meaning decision.
+6. 2:10 "adorn the teaching" is ประดับคำสอน at Literal. Is the image
+   clear, or should Literal say ทำให้…งดงาม?
