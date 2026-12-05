@@ -2148,7 +2148,7 @@ For reviewers:
 - 2:8 concubines: متعه‌ها (Literal, Balanced), as in Esther; Readable says
   حرم‌سرا. 12:5 caper-berry: میوهٔ کبر. 12:11 goads: سیخک.
 
-Names: جامعه, داوود, اورشلیم, اسرائیل.
+Names: جامعه, داود, اورشلیم, اسرائیل.
 
 For reviewers:
 
