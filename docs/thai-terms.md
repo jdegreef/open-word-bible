@@ -1689,3 +1689,61 @@ Reviewer questions for Hebrews:
    Is that clear enough in Thai?
 10. 1:8-12 and 5:5-6: the Son is addressed as พระองค์ in one place
     and เจ้า in the other. Please check that the shift is acceptable.
+
+### James
+
+| English | Thai | Where |
+| --- | --- | --- |
+| James | ยากอบ | 1:1 |
+| trial / tempt | การทดลอง / ล่อลวง | 1:2, 12 / 1:13-14; reviewer question 1 |
+| endurance, patience | ความอดทน, อดทน | 1:3-4; 5:7-11 |
+| wisdom | สติปัญญา (1:5), ปัญญา (3:13-17) | reviewer question 2 |
+| double-minded | สองใจ | 1:8; 4:8 |
+| word | พระวจนะ (L, B) / ข่าวสาร (R) | 1:21-23 |
+| law of freedom / royal law | กฎแห่งเสรีภาพ / พระราชบัญญัติ | 1:25; 2:8, 12 |
+| religion | ศาสนา | 1:26-27 |
+| favoritism | ลำเอียง, การลำเอียง | 2:1, 9 |
+| works | การประพฤติ (L, B) / การกระทำ (R) | 2:14-26; 3:13 |
+| justified | ถูกนับว่าชอบธรรม | 2:21, 24, 25; reviewer question 3 |
+| demons | ผีร้าย | 2:19; 3:15 |
+| Gehenna / hell | เกเฮนนา (L) / นรก (B, R) | 3:6 |
+| devil | มาร | 4:7 |
+| Lord of Sabaoth | องค์พระผู้เป็นเจ้าจอมโยธา (L, B) / องค์พระผู้เป็นเจ้าผู้ทรงบัญชากองทัพแห่งสวรรค์ (R) | 5:4, as Romans 9:29 |
+| coming of the Lord | การเสด็จมา; Readable เสด็จกลับมา | 5:7-8 |
+| elders of the church | ผู้ปกครองของคริสตจักร (L, B) / ผู้นำคริสตจักร (R) | 5:14 |
+| anoint with oil | เจิมด้วยน้ำมัน (L, B) / ทาน้ำมันมะกอก (R) | 5:14 |
+
+Names: ยากอบ, อับราฮัม, อิสอัค, ราหับ, โยบ, เอลียาห์.
+
+Register in James:
+
+- James is ข้าพเจ้า. Plural "you" is ท่านทั้งหลาย at Literal and
+  พวกท่าน at Balanced and Readable; the singular "you" of the
+  imagined speaker (2:11, 18-22; 4:11-12) is ท่าน.
+- "My brothers" is พี่น้องทั้งหลายของข้าพเจ้า, with no gender span;
+  "brother or sister" at 2:15 is พี่น้องชายหรือหญิง.
+- In 2:3 the rich man is addressed politely (เชิญ) and the poor man
+  with เจ้า and ข้า at Literal, to show the favoritism.
+- Number words stay words (สิบสองเผ่า, สามปีกับหกเดือน).
+
+Reviewer questions for James:
+
+1. One Greek word stands behind "trial" (การทดลอง, 1:2, 12) and
+   "tempt" (ล่อลวง, 1:13-14), and the English splits them. Does the
+   Thai lose the link between 1:12 and 1:13? Would ทดลอง in both
+   places work?
+2. Wisdom is สติปัญญา at 1:5 Balanced and Readable and ปัญญา at 1:5
+   Literal and in chapter 3. Should it be one word throughout?
+3. "Justified by works" (2:21-25) is ถูกนับว่าชอบธรรมโดยการประพฤติ,
+   with the same verb as Romans 3:28 Literal. Please check that the
+   two letters read fairly side by side.
+4. 1:1 "greetings" is ขอคำนับมา at Literal and Balanced and สวัสดี
+   at Readable. Is ขอคำนับมา still natural?
+5. 3:6 "the wheel of existence" is วงล้อแห่งการดำรงอยู่ at Literal.
+   Does it suggest the Buddhist wheel of rebirth to Thai readers?
+6. 4:4 Literal keeps "adulteresses" (หญิงเล่นชู้ทั้งหลาย); Balanced
+   has คนนอกใจทั้งหลาย and Readable explains the picture. Please
+   check the tone.
+7. 5:14 Readable "put olive oil on" is ทาน้ำมันมะกอก, while Literal
+   and Balanced keep เจิม. Is the plain verb acceptable, or should
+   Readable keep เจิม too?
