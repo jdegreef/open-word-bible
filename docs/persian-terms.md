@@ -2084,6 +2084,62 @@ For reviewers:
 - 2:7: does «آن که باز می‌دارد» read naturally for the restrainer?
 - 3:10: is «نخورد نیز» natural at Literal, or should it say «نباید بخورد»?
 
+### Proverbs
+
+- Wisdom: حکمت. Discipline (musar): تأدیب, with اصلاح often at Readable.
+  Understanding: فهم. Insight: بصیرت. Knowledge: معرفت (Literal) / دانش.
+  Prudence: زیرکی. Discretion: تدبیر or دوراندیشی. Counsel: مشورت.
+- The fear of the LORD: «ترس {{divine_name:خداوند|یهوه}}» (Literal,
+  Balanced); Readable says «{{divine_name:خداوند|یهوه}} را با هیبت حرمت
+  نهادن».
+- The simple: ساده‌دلان (Literal) / ساده‌لوحان (Balanced); Readable follows
+  the English with «کسانی که هر چیزی را باور می‌کنند». Fool: نادان for all
+  the Hebrew words for fool. "Lacking heart": بی‌دل (Literal) / بی‌عقل.
+  Mocker: تمسخرگر. Sluggard: تنبل. Diligent: کوشا. Gossip: سخن‌چین.
+- Righteous: عادل(ان) (Literal, Balanced) / نیکان or «کسانی که کار درست
+  می‌کنند» (Readable). Wicked: شریر(ان) (Literal, Balanced) / بدکاران
+  (Readable). Upright: راستان. Blameless: بی‌عیب / درستکاران. Treacherous:
+  خیانتکاران.
+- Abomination: مکروه (Literal); Balanced and Readable say بیزار است or
+  نفرت‌انگیز. Hesed: محبت وفادارانه / محبت پایدار / محبت وفادار.
+- Sheol: شئول (Literal) / عالم مردگان (Balanced) / گور (Readable). Abaddon:
+  ابدون (Literal) / جای هلاکت. The pit: چاه / گودال مرگ.
+- The strange woman: زن بیگانه; the foreign woman: زن غریبه; Balanced often
+  says «زنی که از آن تو نیست». A capable wife (12:4, 31:10): زن توانا
+  (Literal) / زن شایسته.
+- "My son": «ای پسرم» (Literal) / «پسرم». Blessed (ashre): خوشا به حال
+  (Literal) / چه خوشبخت (Balanced) / به‌راستی شادند (Readable).
+- Surety: ضامن شدن, with دست دادن for striking hands. Tree of life: درخت
+  حیات. Proverbs: مثل‌ها, with «سخنان حکیمانه» at Readable. Torah in
+  chapters 28 and 29: شریعت (Literal) / تعلیم خدا.
+- Generic "a man" takes a gender span where the English Literal has one on
+  a noun: {{gender:کسی|مردی}}, {{gender:آدمی|مرد}}, {{gender:شخص|مرد}},
+  {{gender:مردمان|مردان}}, {{gender:فرزندان|پسران}}. Where the English
+  span is only a pronoun, Persian او, خود and the verb carry no gender, and
+  a rendering decision on the record says so.
+- Strong drink: مسکر (Literal, Balanced) / آبجو (Readable). Coral: مرجان.
+  Wormwood: افسنتین. Rock badger (30:26): گورکن کوهی. Leech: زالو. Lizard
+  (30:28): مارمولک.
+- Numerical sayings (6:16, 30:15-31): Literal and Balanced keep «سه چیز …
+  چهار چیز»; Readable says «سه چیز، بلکه چهار چیز».
+
+Names: سلیمان, داوود, حزقیا, آگور پسر یاقه, ایتیئیل, اوکال, لموئیل.
+
+For reviewers:
+
+- Is نادان strong enough for the fool of Proverbs, who is morally stubborn
+  and not only ignorant, or would احمق or ابله be better in some places?
+- تأدیب for musar: is it natural to a modern reader, or should Balanced
+  also use اصلاح or تربیت?
+- The fear of the LORD at Readable, «با هیبت حرمت نهادن»: clear, or too
+  heavy for the plain level?
+- 30:26: is گورکن کوهی understood, or is there a better common name for the
+  rock hyrax?
+- 31:10: زن توانا (Literal) and زن شایسته (Balanced, Readable) for the
+  "wife of strength"; is there a better pair?
+- The two-line sayings keep the Hebrew order at Literal; do any read as
+  awkward Persian that should be marked for smoothing?
+
 ### 1 Timothy
 
 - Paul addresses Timothy as تو; teknon is فرزند (Literal) / پسر (Balanced)
