@@ -206,7 +206,7 @@ The temple furnishings in Ezekiel 40-48 follow 1 Kings 6-7.
 
 | Hebrew (English) | Persian |
 |---|---|
-| the sons of Israel | `{{gender:فرزندان اسرائیل\|پسران اسرائیل}}` (L); بنی‌اسرائیل (B, R), no span |
+| the sons of Israel | `{{gender:فرزندان اسرائیل\|پسران اسرائیل}}` (L); `{{gender:اسرائیلیان\|بنی‌اسرائیل}}` (B, R) where the English has the span |
 | Israel, Israelite(s) | اسرائیل, اسرائیلی / بنی‌اسرائیل |
 | Egypt, Egyptians; Pharaoh; Hebrew(s) | مصر, مصریان; فرعون; عبرانی / عبرانیان |
 | the congregation (*ʿedah*); the assembly (*qahal*) | جماعت; جماعت (L: انجمن) |
@@ -410,9 +410,10 @@ section for the book, here.
 
 For reviewers:
 
-- "Sons of Israel" is بنی‌اسرائیل (L, B) / اسرائیلیان (R) with no gender
-  span, since the Persian names the whole people; the Persian NT puts a
-  gender span on the same phrase. Should one policy be chosen for both?
+- "Sons of Israel" is بنی‌اسرائیل at L with no span; B and R have
+  `{{gender:اسرائیلیان|بنی‌اسرائیل}}` wherever the English has the span (the
+  founder's choice of 2026-12-04, applied to Exodus through 1 Chronicles
+  afterwards). Do both words read naturally in each place?
 - nacham (32:14): is «پشیمان شد» at L acceptable to readers when God is the
   subject, or should L also use «منصرف شد»?
 - The stone names in 28:17-20 and 39:10-13 follow the English list, and
@@ -477,8 +478,9 @@ For reviewers:
 
 For reviewers:
 
-- "Sons of Israel" again has no gender span (see Exodus). The same applies
-  to هر کس / کسی / یکدیگر / فرزندان where the English has a gender span.
+- "Sons of Israel" has the B and R gender span described under Exodus. No
+  span is needed for هر کس / کسی / یکدیگر / فرزندان where the English has a
+  gender span.
 - برص at L for tsara'at: some readers will take it as leprosy in the modern
   sense. Is the B and R wording «بیماری پوستی سخت» enough of a guide?
 
@@ -516,8 +518,8 @@ For reviewers:
 - **Census and camp (1-4, 10, 26)**: lift up the head شمارهٔ ... را بگیرید
   (L); tsava لشکر (L) / دسته (B); alafim هزاره‌ها (L) / طایفه‌ها (B, R);
   mishmeret ودیعت / شعائر (L) / پاسداری (B, R); toledot پیدایش (L).
-- **Gendered tribe names**: "sons of Israel" is بنی‌اسرائیل (L, B) /
-  اسرائیلیان (R) with no span, as in Exodus and Leviticus. "Sons of
+- **Gendered tribe names**: "sons of Israel" is بنی‌اسرائیل (L) /
+  `{{gender:اسرائیلیان|بنی‌اسرائیل}}` (B, R), as in Exodus and Leviticus. "Sons of
   Reuben" and the other tribes are بنی‌روبین or پسران روبین (L) and
   روبینیان / قبیلهٔ روبین (B, R), each with a decision.
 - **Worship**: the Leviticus offering words; terumah هدیهٔ افراشتنی (L) /
@@ -546,7 +548,7 @@ For reviewers:
 
 For reviewers:
 
-- "Sons of Israel" again has no gender span (see Exodus and Leviticus).
+- "Sons of Israel" has the B and R gender span described under Exodus.
   Numbers has the phrase in almost every chapter, so a decision here
   settles hundreds of verses.
 - The oracles of Balaam are drafted fresh at every level, not from the
@@ -617,7 +619,7 @@ the wage of a year (14:5), a denarius as a day's wage (12:15), and دو لپتا
   هم‌قوم اسرائیلی (B, R); ger غریب and nokhri بیگانه at every level; the
   avenger of blood ولی خون (L) / انتقام‌گیرندهٔ خون (B) / خویشاوندی که
   انتقام خون را می‌گیرد (R); cities of refuge شهر ملجأ. "Sons of Israel"
-  is بنی‌اسرائیل (L, B) / اسرائیلیان (R) with no span, as in Exodus to
+  is بنی‌اسرائیل (L) / `{{gender:اسرائیلیان|بنی‌اسرائیل}}` (B, R), as in Exodus to
   Numbers; Jeshurun یشورون (L, B) / اسرائیل (R).
 - **Names and places**: بلعام پسر بعور; Amalek عمالیق (R عمالیقیان);
   Belial بلیعال; Gerizim جرزیم, Ebal عیبال, Moreh موره, Pisgah فسجه,
@@ -640,7 +642,7 @@ the wage of a year (14:5), a denarius as a day's wage (12:15), and دو لپتا
 
 For reviewers:
 
-- "Sons of Israel" again has no gender span (see Exodus to Numbers).
+- "Sons of Israel" has the B and R gender span described under Exodus.
 - Is R's mix of شما and تو clear enough for readers, or should R use one
   form throughout?
 - The Song of Moses and the blessing of Moses are drafted fresh at every
@@ -777,7 +779,7 @@ For reviewers:
 
 For reviewers:
 
-- "Sons of Israel" again has no gender span (see Exodus to Deuteronomy).
+- "Sons of Israel" has the B and R gender span described under Exodus.
 - R adds "as given over to the LORD" to every cherem verb, as the English
   R does, so R has more divine_name spans than L and B in 6, 8, 10 and 11.
 - The town lists were drafted from the Old Version's spellings where we
@@ -916,7 +918,7 @@ For reviewers:
 
 For reviewers:
 
-- "Sons of Israel" again has no gender span (see Exodus to Joshua).
+- "Sons of Israel" has the B and R gender span described under Exodus.
 - Jephthah's vow (11:31) is هر چه at L and هر کس یا هر چه at B and R,
   following the English; check that this keeps the Hebrew's openness.
 - 19 calls the Levite's partner کنیز; a reviewer may prefer همسر صیغه‌ای or
@@ -1011,8 +1013,8 @@ For reviewers:
   وفاداری (B, R), as in Judges. "Uncircumcised" is نامختون at L and B and
   "بیرون از عهد خدا" at R (14:6, 17:26, 31:4). "Sons of worthlessness" is
   بنی‌بلیعال at L and worthless men at B and R.
-- **People**: "sons of Israel" with no English span is بنی‌اسرائیل at L
-  and اسرائیلیان at B and R, with the usual setting_alternative decision.
+- **People**: "sons of Israel" is بنی‌اسرائیل at L and
+  `{{gender:اسرائیلیان|بنی‌اسرائیل}}` at B and R where the English has the span.
   "A man / people / someone" with an English gender span is انسان, مردم or
   کسی with a setting_alternative decision saying the Persian word has no
   gender. Where the Persian does carry the choice, it is a real span:
@@ -1038,7 +1040,7 @@ For reviewers:
 
 For reviewers:
 
-- "Sons of Israel" again has no gender span (see Exodus to Judges).
+- "Sons of Israel" has the B and R gender span described under Exodus.
 - 13:1 has a gap in Saul's age; each level marks it as the English does
   ("[...]" at L, "..." at B and R) and the decision says only that the
   number is uncertain.
@@ -1150,8 +1152,8 @@ For reviewers:
   پایدار (B) / محبت همیشگی (R) (7:15, 22:51); the blessing "hesed and
   truth" (2:6, 15:20) is worded as the sentence needs. Sheol is شئول (L) / عالم
   مردگان (B, R) with a decision (22:6).
-- **People**: "sons of Israel" is بنی‌اسرائیل at L and اسرائیلیان (or
-  مردم اسرائیل) at B and R, with the usual setting_alternative decision;
+- **People**: "sons of Israel" is بنی‌اسرائیل at L and
+  `{{gender:اسرائیلیان|بنی‌اسرائیل}}` (or مردم اسرائیل, no span) at B and R;
   other gender spans whose Persian word has no gender (هر کس, نفر, دلاور)
   get a setting_alternative decision too (22:26, 23:7, 24:15).
 - **Units**: shekel مثقال (L) / {{units:حدود ...|... شکل}} at B and R
@@ -1175,7 +1177,7 @@ For reviewers:
 
 For reviewers:
 
-- "Sons of Israel" again has no gender span (see Exodus to 1 Samuel).
+- "Sons of Israel" has the B and R gender span described under Exodus.
 - The address choices above (تو at L, شما at B and R for subordinates).
 - 22:3 keeps "horn of my salvation" (شاخ نجاتم) at L only; B and R give
   its sense of strength.
@@ -1304,7 +1306,7 @@ For reviewers:
 
 For reviewers:
 
-- "Sons of Israel" again has no gender span (see Exodus to 2 Samuel).
+- "Sons of Israel" has the B and R gender span described under Exodus.
 - The address choices above, especially Ahab to Ben-hadad, which moves
   from شما (B, R) as a vassal in 20:4 and 20:9 to تو as an equal in
   20:32-34.
@@ -1431,7 +1433,7 @@ For reviewers:
 
 For reviewers:
 
-- "Sons of Israel" again has no gender span (see Exodus to 1 Kings).
+- "Sons of Israel" has the B and R gender span described under Exodus.
 - Ahaz to Tiglath-pileser (16:7) and the Shunammite and the widow to Elisha
   use شما at B and R; check that this reads rightly beside the تو that the
   Assyrian officials use to Hezekiah.
@@ -1557,7 +1559,7 @@ For reviewers:
 
 For reviewers:
 
-- "Sons of Israel" again has no gender span (see Exodus to 2 Kings).
+- "Sons of Israel" has the B and R gender span described under Exodus.
 - 16:8-36, David's song, is drafted before Persian Psalms; the wording of
   Psalms 105, 96 and 106 should be matched to it, or it to them.
 - 10:12 has terebinth (درخت بلوط) where 1 Samuel 31:13 has tamarisk
