@@ -1722,8 +1722,9 @@ Register in James:
   imagined speaker (2:11, 18-22; 4:11-12) is ท่าน.
 - "My brothers" is พี่น้องทั้งหลายของข้าพเจ้า, with no gender span;
   "brother or sister" at 2:15 is พี่น้องชายหรือหญิง.
-- In 2:3 the rich man is addressed politely (เชิญ) and the poor man
-  with เจ้า and ข้า at Literal, to show the favoritism.
+- In 2:3 the rich man is addressed politely (เชิญ); to the poor man
+  the speaker calls himself ข้า at every level and says เจ้า at
+  Literal, to show the favoritism.
 - Number words stay words (สิบสองเผ่า, สามปีกับหกเดือน).
 
 Reviewer questions for James:
