@@ -206,7 +206,7 @@ The temple furnishings in Ezekiel 40-48 follow 1 Kings 6-7.
 
 | Hebrew (English) | Persian |
 |---|---|
-| the sons of Israel | `{{gender:فرزندان اسرائیل\|پسران اسرائیل}}` (L); بنی‌اسرائیل (B, R), no span |
+| the sons of Israel | `{{gender:فرزندان اسرائیل\|پسران اسرائیل}}` (L); `{{gender:اسرائیلیان\|بنی‌اسرائیل}}` (B, R) where the English has the span |
 | Israel, Israelite(s) | اسرائیل, اسرائیلی / بنی‌اسرائیل |
 | Egypt, Egyptians; Pharaoh; Hebrew(s) | مصر, مصریان; فرعون; عبرانی / عبرانیان |
 | the congregation (*ʿedah*); the assembly (*qahal*) | جماعت; جماعت (L: انجمن) |
@@ -410,9 +410,10 @@ section for the book, here.
 
 For reviewers:
 
-- "Sons of Israel" is بنی‌اسرائیل (L, B) / اسرائیلیان (R) with no gender
-  span, since the Persian names the whole people; the Persian NT puts a
-  gender span on the same phrase. Should one policy be chosen for both?
+- "Sons of Israel" is بنی‌اسرائیل at L with no span; B and R have
+  `{{gender:اسرائیلیان|بنی‌اسرائیل}}` wherever the English has the span (the
+  founder's choice of 2026-12-04, applied to Exodus through 1 Chronicles
+  afterwards). Do both words read naturally in each place?
 - nacham (32:14): is «پشیمان شد» at L acceptable to readers when God is the
   subject, or should L also use «منصرف شد»?
 - The stone names in 28:17-20 and 39:10-13 follow the English list, and
@@ -477,8 +478,9 @@ For reviewers:
 
 For reviewers:
 
-- "Sons of Israel" again has no gender span (see Exodus). The same applies
-  to هر کس / کسی / یکدیگر / فرزندان where the English has a gender span.
+- "Sons of Israel" has the B and R gender span described under Exodus. No
+  span is needed for هر کس / کسی / یکدیگر / فرزندان where the English has a
+  gender span.
 - برص at L for tsara'at: some readers will take it as leprosy in the modern
   sense. Is the B and R wording «بیماری پوستی سخت» enough of a guide?
 
@@ -516,8 +518,8 @@ For reviewers:
 - **Census and camp (1-4, 10, 26)**: lift up the head شمارهٔ ... را بگیرید
   (L); tsava لشکر (L) / دسته (B); alafim هزاره‌ها (L) / طایفه‌ها (B, R);
   mishmeret ودیعت / شعائر (L) / پاسداری (B, R); toledot پیدایش (L).
-- **Gendered tribe names**: "sons of Israel" is بنی‌اسرائیل (L, B) /
-  اسرائیلیان (R) with no span, as in Exodus and Leviticus. "Sons of
+- **Gendered tribe names**: "sons of Israel" is بنی‌اسرائیل (L) /
+  `{{gender:اسرائیلیان|بنی‌اسرائیل}}` (B, R), as in Exodus and Leviticus. "Sons of
   Reuben" and the other tribes are بنی‌روبین or پسران روبین (L) and
   روبینیان / قبیلهٔ روبین (B, R), each with a decision.
 - **Worship**: the Leviticus offering words; terumah هدیهٔ افراشتنی (L) /
@@ -546,7 +548,7 @@ For reviewers:
 
 For reviewers:
 
-- "Sons of Israel" again has no gender span (see Exodus and Leviticus).
+- "Sons of Israel" has the B and R gender span described under Exodus.
   Numbers has the phrase in almost every chapter, so a decision here
   settles hundreds of verses.
 - The oracles of Balaam are drafted fresh at every level, not from the
@@ -617,7 +619,7 @@ the wage of a year (14:5), a denarius as a day's wage (12:15), and دو لپتا
   هم‌قوم اسرائیلی (B, R); ger غریب and nokhri بیگانه at every level; the
   avenger of blood ولی خون (L) / انتقام‌گیرندهٔ خون (B) / خویشاوندی که
   انتقام خون را می‌گیرد (R); cities of refuge شهر ملجأ. "Sons of Israel"
-  is بنی‌اسرائیل (L, B) / اسرائیلیان (R) with no span, as in Exodus to
+  is بنی‌اسرائیل (L) / `{{gender:اسرائیلیان|بنی‌اسرائیل}}` (B, R), as in Exodus to
   Numbers; Jeshurun یشورون (L, B) / اسرائیل (R).
 - **Names and places**: بلعام پسر بعور; Amalek عمالیق (R عمالیقیان);
   Belial بلیعال; Gerizim جرزیم, Ebal عیبال, Moreh موره, Pisgah فسجه,
@@ -640,7 +642,7 @@ the wage of a year (14:5), a denarius as a day's wage (12:15), and دو لپتا
 
 For reviewers:
 
-- "Sons of Israel" again has no gender span (see Exodus to Numbers).
+- "Sons of Israel" has the B and R gender span described under Exodus.
 - Is R's mix of شما and تو clear enough for readers, or should R use one
   form throughout?
 - The Song of Moses and the blessing of Moses are drafted fresh at every
@@ -777,7 +779,7 @@ For reviewers:
 
 For reviewers:
 
-- "Sons of Israel" again has no gender span (see Exodus to Deuteronomy).
+- "Sons of Israel" has the B and R gender span described under Exodus.
 - R adds "as given over to the LORD" to every cherem verb, as the English
   R does, so R has more divine_name spans than L and B in 6, 8, 10 and 11.
 - The town lists were drafted from the Old Version's spellings where we
@@ -916,7 +918,7 @@ For reviewers:
 
 For reviewers:
 
-- "Sons of Israel" again has no gender span (see Exodus to Joshua).
+- "Sons of Israel" has the B and R gender span described under Exodus.
 - Jephthah's vow (11:31) is هر چه at L and هر کس یا هر چه at B and R,
   following the English; check that this keeps the Hebrew's openness.
 - 19 calls the Levite's partner کنیز; a reviewer may prefer همسر صیغه‌ای or
@@ -1011,8 +1013,8 @@ For reviewers:
   وفاداری (B, R), as in Judges. "Uncircumcised" is نامختون at L and B and
   "بیرون از عهد خدا" at R (14:6, 17:26, 31:4). "Sons of worthlessness" is
   بنی‌بلیعال at L and worthless men at B and R.
-- **People**: "sons of Israel" with no English span is بنی‌اسرائیل at L
-  and اسرائیلیان at B and R, with the usual setting_alternative decision.
+- **People**: "sons of Israel" is بنی‌اسرائیل at L and
+  `{{gender:اسرائیلیان|بنی‌اسرائیل}}` at B and R where the English has the span.
   "A man / people / someone" with an English gender span is انسان, مردم or
   کسی with a setting_alternative decision saying the Persian word has no
   gender. Where the Persian does carry the choice, it is a real span:
@@ -1038,7 +1040,7 @@ For reviewers:
 
 For reviewers:
 
-- "Sons of Israel" again has no gender span (see Exodus to Judges).
+- "Sons of Israel" has the B and R gender span described under Exodus.
 - 13:1 has a gap in Saul's age; each level marks it as the English does
   ("[...]" at L, "..." at B and R) and the decision says only that the
   number is uncertain.
@@ -1150,8 +1152,8 @@ For reviewers:
   پایدار (B) / محبت همیشگی (R) (7:15, 22:51); the blessing "hesed and
   truth" (2:6, 15:20) is worded as the sentence needs. Sheol is شئول (L) / عالم
   مردگان (B, R) with a decision (22:6).
-- **People**: "sons of Israel" is بنی‌اسرائیل at L and اسرائیلیان (or
-  مردم اسرائیل) at B and R, with the usual setting_alternative decision;
+- **People**: "sons of Israel" is بنی‌اسرائیل at L and
+  `{{gender:اسرائیلیان|بنی‌اسرائیل}}` (or مردم اسرائیل, no span) at B and R;
   other gender spans whose Persian word has no gender (هر کس, نفر, دلاور)
   get a setting_alternative decision too (22:26, 23:7, 24:15).
 - **Units**: shekel مثقال (L) / {{units:حدود ...|... شکل}} at B and R
@@ -1175,7 +1177,7 @@ For reviewers:
 
 For reviewers:
 
-- "Sons of Israel" again has no gender span (see Exodus to 1 Samuel).
+- "Sons of Israel" has the B and R gender span described under Exodus.
 - The address choices above (تو at L, شما at B and R for subordinates).
 - 22:3 keeps "horn of my salvation" (شاخ نجاتم) at L only; B and R give
   its sense of strength.
@@ -1304,7 +1306,7 @@ For reviewers:
 
 For reviewers:
 
-- "Sons of Israel" again has no gender span (see Exodus to 2 Samuel).
+- "Sons of Israel" has the B and R gender span described under Exodus.
 - The address choices above, especially Ahab to Ben-hadad, which moves
   from شما (B, R) as a vassal in 20:4 and 20:9 to تو as an equal in
   20:32-34.
@@ -1431,7 +1433,7 @@ For reviewers:
 
 For reviewers:
 
-- "Sons of Israel" again has no gender span (see Exodus to 1 Kings).
+- "Sons of Israel" has the B and R gender span described under Exodus.
 - Ahaz to Tiglath-pileser (16:7) and the Shunammite and the widow to Elisha
   use شما at B and R; check that this reads rightly beside the تو that the
   Assyrian officials use to Hezekiah.
@@ -1557,7 +1559,7 @@ For reviewers:
 
 For reviewers:
 
-- "Sons of Israel" again has no gender span (see Exodus to 2 Kings).
+- "Sons of Israel" has the B and R gender span described under Exodus.
 - 16:8-36, David's song, is drafted before Persian Psalms; the wording of
   Psalms 105, 96 and 106 should be matched to it, or it to them.
 - 10:12 has terebinth (درخت بلوط) where 1 Samuel 31:13 has tamarisk
@@ -1608,6 +1610,93 @@ For reviewers:
 - 5:12 اخته at Balanced and Readable: too blunt for public reading?
 - 4:3, 9 stoicheia: عناصر جهان or نیروهای بنیادین, which do churches expect?
 
+### 2 Chronicles
+
+- **The temple**: house of the LORD خانهٔ خداوند (L, B) / معبد خداوند (R);
+  the temple hall هیکل (L) / معبد (B, R); most holy place قدس‌الاقداس, with
+  مقدس‌ترین مکان where R explains it; sanctuary قدس (L) / مکان مقدس (B, R);
+  porch رواق (L) / ایوان (B, R); court صحن (L, B) / حیاط (R); the sea دریاچه;
+  basins حوض‌ها; lampstand چراغدان; bronze برنجین (L) / مفرغین (B, R); the
+  table of the bread میز نان صف‌شده (L) / میز ردیف‌های نان (B), described at
+  R; tent of the testimony خیمهٔ شهادت (24:6).
+- **The ark and the chest**: the ark is تابوت (L) / صندوق (B, R); Joash's
+  collection chest is صندوق at every level, with a decision at 24:8.
+- **Offerings and festivals**: burnt offering قربانی تمام‌سوز; peace
+  offerings ذبایح سلامتی (L) / قربانی‌های سلامتی (B, R); sin offering قربانی
+  گناه; thank offerings قربانی‌های تشکر (L) / قربانی‌های شکرگزاری (B, R);
+  drink offerings هدایای ریختنی; tithe عشر (L) / ده‌یک (B, R); Passover پسح,
+  عید پسح at R; "slaughter the Passover" پسح را ذبح کردن (L) / برهٔ پسح را
+  سر بریدن (B, R); Unleavened Bread عید فطیر; Sabbath سبت (L) / شبات (B, R),
+  also for the land's rest in 36:21.
+- **False worship**: high place مکان بلند (L, B) / پرستشگاه بالای تپه (R);
+  standing stones ستون‌ها (L) / ستون‌های سنگی (B, R); Asherah poles تیرک‌های
+  اشیره, spelled out at R as تیرک‌هایی که برای پرستش اشیره به کار می‌رفت;
+  carved and cast images تمثال‌های تراشیده / ریخته‌شده (L) / بت‌های تراشیده
+  / ریخته‌شده (B), merged at R (34:3-4).
+- **Music**: trumpet شیپور, ram's horn کرنا (L, B) / شاخ قوچ (R), harp چنگ,
+  lyre بربط, cymbals سنج; singers سرایندگان.
+- **People and offices**: seer رائی, glossed at R as a prophet who receives
+  messages from God; commanders of hundreds یوزباشیان (L) / فرماندهان
+  صدنفری (B) / فرماندهان (R); princes سروران (L) / صاحب‌منصبان (B) / رهبران
+  (R); the king's servants بندگان (L) / درباریان or مأموران (B, R); runners
+  شاطران (L) / نگهبانان (B, R), and پیک‌ها where they carry letters (30:6,
+  with a decision); elders مشایخ; recorder وقایع‌نگار; secretary کاتب; lay
+  people ("sons of the people") پسران قوم (L) / مردم عادی (B) / مردم (R)
+  (35:5-13); Huldah is نبیه at every level.
+- **Scale disease** (26:19-23): برص / مبروص (L) / بیماری پوستی سخت (B, R).
+- **The land**: Shephelah شفیله (L, B) / دامنه‌های غربی (R); Negev نگب.
+- **Death formula**: با پدران خود خوابید (L) / با نیاکان خود آرمید (B) /
+  درگذشت (R), as in Kings. Fathers پدران (L) / نیاکان (B, R).
+- **Hesed**: of God محبت وفادارانه / پایدار / همیشگی, with the refrain
+  in the forms of 1 Chronicles 16 (5:13, 7:3, 6, 20:21); kindness between
+  people احسان (L) / محبت وفادارانه (B, R) (24:22); a king's faithful deeds
+  کارهای وفادارانه (32:32, 35:26).
+- **Address**: prophets say تو to kings; Jehoshaphat and Ahab say تو to
+  each other; the court prophets say شما to the king at R; Micaiah's reply
+  in 18:14 is plural, with a decision; Neco says تو to Josiah (35:21);
+  prayer to God uses تو.
+- **Units**: talent قنطار and cubit ذراع are spelled out at L and are spans
+  at B and R (100 talents of silver حدود ۳۴۰۰ کیلوگرم, a talent of gold حدود
+  ۳۴ کیلوگرم, 400 cubits حدود ۱۸۰ متر, 10,000 cors حدود ۲٫۲ میلیون لیتر).
+- **"Sons of Israel"**: from this book on, Literal keeps بنی‌اسرائیل with no
+  span, and Balanced and Readable have
+  `{{gender:اسرائیلیان|بنی‌اسرائیل}}` wherever the English has a gender
+  span there (the founder's choice of 2026-12-04). Other gender spans:
+  `{{gender:هم‌قومان|برادران}}` for fellow Israelites,
+  `{{gender:خویشان|برادران}}` for relatives, `{{gender:فرزندان|پسران}}`,
+  `{{gender:والدین|پدران}}`, `{{gender:کسانی|مردانی}}`. Where the English
+  span is only a pronoun (their / his), Persian needs no span and a
+  decision says so.
+- **Names follow the English spelling of each verse**, which differs from
+  Kings in places: Huram حورام (Kings حیرام), algum الگوم (Kings المگ),
+  Hadoram هدورام (10:18), Abijah ابیا (Kings ابیام), Jehoshabeath یهوشبعت
+  (Kings یهوشبع), Joash یوآش for both kings (Kings also یهوآش), Jerushah
+  یروشه (Kings یروشا), Uzziah عزیا (Kings عزریا), Tilgath-pilneser تلغت
+  فلناسر (L) / تغلت فلاسر (B, R) (28:20). Jehoram and Joram یهورام / یورام
+  alternate as the English does. Jehu is یاهو. Other names: یهوشافاط, اخزیا,
+  عتلیا, یهویاداع, امصیا, یوتام, آحاز, حزقیا, منسی, آمون, یوشیا, یهوآحاز,
+  یهویاقیم, یهویاکین, صدقیا, نبوکدنصر, نکو, کورش, سنحاریب, شیشق, زارح کوشی,
+  حنانی, عودید, حلقیا, شافان, حلده, ارمیا. Places: جبعون, موریا, صمارایم,
+  مریشه, جرار, راموت جلعاد, بیت‌شمس, لاکیش, مجدو, کرکمیش, درهٔ بن‌هنوم.
+- **Parallels**: 1-9 beside 1 Kings 3-10; 10-12 beside 1 Kings 12 and 14;
+  18 beside 1 Kings 22; 21-28 beside 2 Kings 8-16; 32 beside 2 Kings 18-20;
+  33-36 beside 2 Kings 21-25. Shared sentences keep the Kings wording
+  where the English is the same. 36:22-23 should be matched to Ezra 1:1-3
+  when Persian Ezra is drafted.
+
+For reviewers:
+
+- The new "sons of Israel" span at Balanced and Readable: do اسرائیلیان and
+  بنی‌اسرائیل both read naturally in each place?
+- 22:2 says Ahaziah was forty-two (2 Kings 8:26 twenty-two) and 36:9 says
+  Jehoiachin was eight (2 Kings 24:8 eighteen), following the English of
+  this book; Persian readers who compare with Kings will notice.
+- 35:25 «مرثیه‌ها» for the Laments: should this match the Persian name of
+  the book of Lamentations, or stay distinct, since it may be another
+  collection?
+- پسران قوم for lay people at Literal (35:5-13) is a Hebrew idiom; is it
+  understandable?
+
 ### Ephesians
 
 - Paul says شما to the Ephesians. Hagioi: مقدسان (Literal) / قوم مقدس خدا
@@ -1644,6 +1733,71 @@ For reviewers:
   say نبرد?
 - 4:8 «اسیری را به اسیری برد» at Literal: is the phrase still understood?
 
+### Ezra
+
+- **The temple**: house of God / house of the LORD خانهٔ خدا / خانهٔ خداوند
+  (L, B) / معبد (R); the temple (hekal, and the Aramaic word in 5-6) هیکل
+  (L) / معبد (B, R); storerooms حجره‌ها (L) / انبارها (B, R).
+- **The returned exiles**: "sons of the exile" پسران تبعید (L) / تبعیدیان
+  بازگشته (B) / مردمی که از تبعید بازگشته بودند (R); where the English
+  Literal has a gender span it is `{{gender:فرزندان|پسران}} تبعید` (6:16,
+  19, 20). "Sons of Israel" follows the rule set in 2 Chronicles: plain
+  بنی‌اسرائیل at L and `{{gender:اسرائیلیان|بنی‌اسرائیل}}` at B and R. Heads
+  of the fathers' houses رؤسای آبا (L) / سران خاندان‌ها (B) / رهبران
+  خانواده‌ها (R); elders مشایخ (L, B), رهبران where R says leaders.
+- **The lists** (2, 8, 10): "sons of X" is پسران X at L and نوادگان X at B
+  and R (خاندان X at R in 8 and 10); people of a town مردم, men of a town
+  مردان. Numbers are written in words. Chapter 2 was generated from one
+  name table so that Nehemiah 7 can reuse the same spellings.
+- **Temple staff**: Nethinim نتینیم (L) / خادمان معبد (B) / خادمان خانهٔ خدا
+  (R), as in 1 Chronicles 9:2; singers سرایندگان; gatekeepers دربانان;
+  Solomon's servants بندگان سلیمان (L) / خادمان سلیمان (B, R); the governor
+  (Tirshatha) ترشاتا (L) / فرماندار (B, R) (2:63); Urim and Thummim اوریم و
+  تمیم.
+- **Persian administration**: Beyond the River ماورای نهر (L) / استان
+  ماورای نهر (B) / استان غرب فرات (R); governor (pehah) والی; Rehum's title
+  فرمانده (L) / فرماندار (B, R); scribe کاتب, and معلم شریعت for Ezra at R;
+  satraps ساتراپ‌ها (L, B) / فرمانداران ناحیه‌ها (R); counselors مشیران (L) /
+  مشاوران (B, R); tribute, tax and toll خراج و باج و عوارض (L, B), مالیات at
+  R; archives خانهٔ طومارها (L) / بایگانی (B); "king of kings" شاه شاهان.
+- **Kings**: Cyrus کورش, Darius داریوش, Ahasuerus اخشورش, Artaxerxes
+  ارتحشستا, Esarhaddon اسرحدون, Osnappar اسنفر. Ecbatana اکباتان, Media ماد,
+  Susa شوش.
+- **Address**: officials write to the king with تو at L and B and شما at R;
+  the king writes تو to Ezra and شما to officials; prayer to God uses تو.
+- **Letters**: the Aramaic "and now" is و اکنون at L and B and is dropped
+  or reworded at R, as in the English. Quotation marks follow the English,
+  with “ ” for a quotation inside a letter.
+- **Hesed**: 3:11 keeps the refrain forms of 2 Chronicles 5:13 with «بر
+  اسرائیل»; 7:28 and 9:9 محبت وفادارانه.
+- **Ezra's prayer** (9): unfaithfulness خیانت (L) / بی‌وفایی (B, R); guilt
+  تقصیر; escaped remnant بازماندهٔ رهایی‌یافته; tent peg میخ (L), a جای پای
+  استوار at B, and the picture spelled out at R (9:8); abominations کارهای
+  مکروه (L) / کارهای نفرت‌انگیز (B, R).
+- **Offerings**: guilt offering قربانی تقصیر (10:19); grain offerings هدایای
+  آردی; evening offering هدیهٔ شامگاهی; freewill offering هدیهٔ داوطلبانه;
+  the other offering and festival words as in 2 Chronicles.
+- **Units**: talent قنطار, kor کر, bath بت, mina منا and cubit ذراع are
+  spelled out at L and are spans at B and R (2:69 حدود ۳ تن, 6:3 حدود ۲۷
+  متر, 7:22, 8:26); the daric دریک stays at every level.
+- **Names**: زروبابل پسر شئلتیئیل, یشوع پسر یوصاداق (Jeshua, not یوشع),
+  شیشبصر, میتردات, حجی, زکریا پسر عدو, تتنای, شتربوزنای, رحوم, شمشای, عزرا,
+  شکنیا, شربیا, حشبیا, مریموت. 1:1-3 matches 2 Chronicles 36:22-23 where
+  the English is the same.
+
+For reviewers:
+
+- اخشورش and ارتحشستا are the traditional Bible forms. Persian readers know
+  these kings as خشایارشا and اردشیر. Should the familiar Persian names be
+  used, at least at Readable? The same choice will matter in Nehemiah and
+  Esther.
+- اکباتان (6:2): or همدان, or the traditional احمتا?
+- ترشاتا at Literal (2:63): is the title clear, or should Literal also say
+  فرماندار?
+- The name spellings in the lists of chapters 2, 8 and 10 are the
+  translator's transliterations and need a check against the forms Persian
+  churches know.
+
 ### Philippians
 
 - Paul says شما to the Philippians, and تو to the one co-worker in 4:3.
@@ -1679,6 +1833,69 @@ For reviewers:
 - قانع for autarkēs (4:11): does it carry contentment that does not depend
   on circumstances?
 
+### Nehemiah
+
+- **Carried over from Ezra**: house of God خانهٔ خدا (L, B) / معبد خدا (R);
+  the temple (hekal) هیکل (L) / معبد (B, R) (6:10-11); Nethinim نتینیم (L) /
+  خادمان معبد (B) / خادمان خانهٔ خدا (R); heads of the fathers' houses رؤسای
+  آبا (L) / سران خاندان‌ها (B) / رهبران خانواده‌ها (R); Beyond the River
+  ماورای نهر; governor (pehah) والی; Tirshatha ترشاتا (L) / فرماندار (B, R);
+  scribe کاتب, and معلم شریعت for Ezra at R. "Sons of Israel" is plain
+  بنی‌اسرائیل at L and `{{gender:اسرائیلیان|بنی‌اسرائیل}}` at B and R; other
+  "sons" with an English gender span are `{{gender:فرزندان|پسران}}` at L
+  (9:23-24, 13:16) and `{{gender:مردم|پسران}} یهودا` at B in 13:16.
+- **People around Nehemiah**: nobles نجیبان (L, B) / بزرگان (R); officials
+  صاحب‌منصبان; princes سروران (L) / صاحب‌منصبان (B) / رهبران (R); Nehemiah's
+  "young men" جوانان (L) / مردان or خادم (B, R); "brothers" برادران (L) and
+  خویشان, هم‌کیشان یهودی or همکاران لاوی at B and R, following the English.
+- **The wall** (3, 12): repaired تعمیر کرد; "at his side" در کنار او; a
+  second section قسمت دوم (L) / بخشی دیگر (B, R); "prince of (half) the
+  district" رئیس (نصف) ناحیهٔ (L) / سرپرست (B) / رهبر (R); the Angle زاویه
+  (L, B) / پیچ دیوار (R). Gates: دروازهٔ گوسفند، ماهی، یشانه، دره، خاکروبه،
+  چشمه، آب، اسب، شرقی، افرایم، نگهبانی, and Miphkad مفقاد (L) / بازرسی (B, R).
+  Towers and landmarks: برج صد، برج حننئیل، برج تنورها، دیوار پهن، چشمهٔ
+  اژدها، استخر پادشاه، استخر شلح، عوفل. Breaches رخنه‌ها (L, B) / شکاف‌ها (R).
+- **Arms and signals** (4): ram's horn کرنا (L, B) / شاخ قوچ (R); trumpets
+  شیپورها (12); spears, shields, bows and armor نیزه‌ها، سپرها، کمان‌ها و
+  زره‌ها.
+- **Debt** (5): interest ربا (L, B) / سود (R); mortgaging گرو گذاشتن; the
+  king's tax خراج پادشاه; the governor's food allowance نان والی (L) /
+  سهمیهٔ خوراک والی (B) / خوراکی که والی حق داشت بگیرد (R). Forty shekels
+  is `{{units:حدود ۴۶۰ گرم نقره|چهل شکل نقره}}` at B and R; a third of a
+  shekel `{{units:حدود ۴ گرم نقره|یک‌سوم شکل}}` (10:33); the minas of 7:70-71
+  حدود ۱۲۵۰ and حدود ۱۱۵۰ کیلوگرم نقره; darics دریک at every level.
+- **Chapter 7** reuses the Ezra 2 name table, so shared names are spelled
+  the same; names that differ in the Hebrew differ here too (عزریا، رعمیا،
+  نحمانی، مسفارت، نحوم; بنوی، حاریف، جبعون، سیعا، سوفرت، فریدا، ادون). The
+  English writes the numbers in figures; Persian writes them in words, with
+  تن at R.
+- **The law and worship** (8-10, 13): booths سایبان‌ها; solemn assembly محفل
+  مقدس (L) / گردهمایی رسمی (B) / گردهمایی ویژهٔ پایانی (R); Sabbath سبت (L) /
+  شبات (B, R); sackcloth پلاس; tithe ده‌یک (L, B) / یک‌دهم (R); firstfruits
+  نوبرها (L, B) / نخستین بخش محصول (R); wood offering هدیهٔ هیزم; bread of
+  the row نان چیده‌شده (L); grain offering هدیهٔ آردی; frankincense کندر
+  (L, B) / بخور (R); purify طاهر ساختن (L) / تطهیر کردن (B) / از نظر آیینی
+  پاک کردن (R); dedication of the wall تقدیس (L) / وقف (B, R); the two
+  thanksgiving choirs دو گروه شکرگزار (L) / دو گروه سرایندگان شکرگزار (B).
+- **The prayer of chapter 9**: Sea of Reeds دریای نی (L) / دریای سرخ (B, R),
+  manna من, pillar of cloud and fire ستون ابر، ستون آتش, stiff-necked
+  گردن‌کشی, as in Exodus; "gracious and compassionate" رئوف و رحیم (L) /
+  فیاض و رحیم (B) / مهربان و پر از رحمت (R); slow to anger دیرغضب (L) /
+  دیرخشم (B); hesed محبت وفادارانه (1:5, 9:17, 9:32, 13:14, 13:22);
+  blasphemies کفرها (L, B); deliverers نجات‌دهندگان (L) / رهانندگان (B).
+- **"Remember me, my God"**: «ای خدای من، … به یاد آور» at every level, with
+  «به نیکویی» (L), «به نیکی» (B) and «به من نیکی کن» (R) for "for good"
+  (5:19, 13:31).
+- **Address**: Nehemiah speaks to the king with تو at L and B and شما at R;
+  the king says تو; prayer to God uses تو; the people answer Nehemiah with
+  تو at L and B and شما at R (5:12).
+- **Names**: نحمیا پسر حکلیا, حنانی, سنبلط حورونی, طوبیا (عمونی), جشم عرب
+  (جشمو at L in 6:6), الیاشیب, شمعیا پسر دلایا, نوعدیه, یویاداع, یدوع; months
+  کسلو، نیسان، ایلول; Susa شوش; Kephirim کفیریم; Ono اونو; Ge-harashim
+  جی‌حراشیم (L, B) / درهٔ صنعتگران (R).
+- **Verse numbers** follow the Hebrew in this file (3:33-38 and 4:1-17 are
+  4:1-23 in English Bibles; 10:1 is 9:38).
+
 ### Colossians
 
 - Paul says شما to the Colossians, and تو in his word to Archippus (4:17).
@@ -1712,6 +1929,49 @@ For reviewers:
 - 2:21 «دست مزن، مچش، لمس مکن» at Literal and Balanced: do the old
   imperatives read well, or should Balanced say «دست نزن، نچش، لمس نکن»?
 
+### Esther
+
+- **The court**: Susa the citadel ارگ شوش (L, B) / دژ سلطنتی شوش (R);
+  provinces ولایت‌ها (L) / استان‌ها (B, R); princes سروران (L) / صاحب‌منصبان
+  (B) / رهبران (R); the king's servants بندگان (L) / خادمان (B) /
+  صاحب‌منصبان or خادمان (R); eunuchs خواجه‌سرایان (L, B) / مأموران کاخ (R);
+  satraps ساتراپ‌ها (L, B) / فرمانداران ناحیه‌ها (R); governors والیان;
+  scribes کاتبان (L, B) / منشیان (R); couriers پیک‌ها; the king's gate
+  دروازهٔ پادشاه, and دروازهٔ کاخ at R where the English says palace gate.
+- **Places for the women**: house of the women خانهٔ زنان (L) / حرمسرا (B) /
+  اقامتگاه زنان (R); concubines متعه‌ها, glossed at R; maids کنیزان (L) /
+  ندیمه‌ها (B) / خدمتکاران (R).
+- **Feasts**: ضیافت at L and B; R says جشن for the king's feasts in 1-2 and
+  ضیافت for Esther's banquets; "a good day" روز خوش (L) / روز جشن (B, R).
+- **Law and decree**: law (dat) قانون; the king's word فرمان; "cannot be
+  revoked" تغییر نپذیرد / باطل نمی‌گردد (L), لغوشدنی نیست (B); signet ring
+  انگشتر مهر; the golden scepter عصای طلا (L) / عصای زرین (B, R).
+- **The gallows**: دار at every level, with بر دار آویختن; R says تیر once
+  where the English says pole (2:23).
+- **Records**: book of the chronicles کتاب تواریخ ایام (L) / کتاب وقایع or
+  وقایع‌نامه (B) / دفتر رسمی رویدادها (R).
+- **Favor**: "found favor" التفات یافتن (L, B); "if it pleases the king" اگر
+  پادشاه را پسند آید. Hesed in 2:9 and 2:17 is التفات / محبت, since the
+  sense there is the king's and Hegai's kindness.
+- **Destroy, kill, annihilate** (3:13, 7:4, 8:11): هلاک کنند و بکشند و نابود
+  سازند, kept as three verbs.
+- **Purim**: Pur پور, the lot قرعه, Purim پوریم; "sending portions" فرستادن
+  سهم‌ها (L) / خوراک هدیه فرستادن (B, R). In 9:19 and 9:22 the English
+  Literal has a gender span on "each man to his neighbor"; Persian هر کس
+  برای همسایهٔ خود needs none (decision recorded). 10:3 has
+  `{{gender:خویشان|برادران}}` at L.
+- **Address**: subjects and Esther speak to the king in the third person
+  ("پادشاه") or with تو at L and B, and with شما at R; the king says تو.
+- **Units and numbers**: ten thousand talents
+  `{{units:حدود ۳۴۰ تن نقره|ده هزار قنطار نقره}}`; fifty cubits
+  `{{units:حدود ۲۳ متر|پنجاه ذراع}}` (B, R); numbers in words.
+- **Names**: اخشورش, وشتی, استر, هدسه, مردخای پسر یائیر پسر شمعی پسر قیس,
+  ابیحایل, هامان پسر همداتای اجاجی, زرش, هیجای, شعشغاز, هتاک, حربونا,
+  مموکان, بغتان / بغتانا and تارش; Jeconiah یکنیا (L, B) / یهویاکین (R);
+  months طیبت، نیسان، سیوان، ادار; India هند, Cush کوش, Persia and Media
+  پارس و ماد. Haman's sons: فرشنداتا، دلفون، اسفاتا، فوراتا، ادلیا،
+  اریداتا، فرمشتا، اریسای، اریدای، ویزاتا.
+
 ### 1 Thessalonians
 
 - Paul, Silvanus and Timothy say ما and address the church as شما.
@@ -1743,6 +2003,60 @@ For reviewers:
 - 4:4: ظرف at Literal is close to the Greek but opaque; is همسر (wife) a
   reading that should be footnoted rather than chosen?
 - 5:3: does «همه چیز آرام و امن است» read as a slogan people repeat?
+
+### Job
+
+- Speech formulas: «و X جواب داده، گفت:» (Literal) / «آن‌گاه X پاسخ داد:»
+  (Balanced) / «آن‌گاه X گفت:» (Readable). "Took up his discourse" (27:1,
+  29:1): «باز مثل خود را آورد و گفت» (Literal).
+- The satan (1:6 to 2:7): شیطان (Literal) / مدعی (Balanced, Readable), with
+  a rendering decision at 1:6. Sons of God (1:6, 2:1, 38:7): پسران خدا
+  (Literal, Balanced) / موجودات آسمانی (Readable). Holy ones: مقدسان /
+  موجودات آسمانی (Readable).
+- Blameless and upright: بی‌عیب و راستکار. Fears God: از خدا می‌ترسد
+  (Literal, Balanced) / خدا را حرمت می‌نهد (Readable). Integrity: کاملیت
+  (Literal) / درستی (Balanced, Readable). My servant Job: غلام من (Literal)
+  / خادم من.
+- Shaddai: قادر مطلق; the Readable "God All-Powerful" is خدای قادر مطلق.
+  The divine name appears only in the frame, 12:9 and chapters 38 to 42,
+  always as {{divine_name:خداوند|یهوه}}; Adonai in 28:28 is خداوند without
+  a span.
+- Sheol: شئول (Literal) / عالم مردگان (Balanced) / گور (Readable), decision
+  at 7:9. The pit: چاه or گودال (Literal) / گودال مرگ (Balanced) / گور
+  (Readable). Abaddon: ابدون (Literal, Balanced) / جای هلاکت (Readable).
+  Deep darkness: سایهٔ مرگ (Literal) / تاریکی or سایهٔ ژرف.
+- Redeemer (19:25): رهانندهٔ من; the Readable keeps both senses with «آن که
+  از من دفاع خواهد کرد (رهانندهٔ من)».
+- Mortal: انسان فانی. Generic "man" takes a gender span at the levels where
+  the English has one: {{gender:انسان|مرد}}, {{gender:آدمی|مرد}},
+  {{gender:مردم|مردان}}, {{gender:فرزندان|پسران}} (42:16).
+- Iniquity: تقصیر (Literal) / گناه. Transgression: سرپیچی. Godless: بی‌خدا.
+  To argue a case: محاجه (Literal) / دعوی.
+- Creatures: لویاتان, بهیموت, رهب (the sea monster, not راحاب), گاو وحشی
+  (wild ox), خر وحشی and گورخر (39:5), شترمرغ, لک‌لک, باز, عقاب.
+- Stars: دب اکبر, جبار, ثریا; Mazzaroth (38:32) is مزاروت at Literal and
+  صورت‌های فلکی elsewhere.
+- Storm words in the Elihu and divine speeches: رعد (thunder), آذرخش
+  (lightning; Literal keeps نور where the Hebrew says "light"), توفان.
+- Hesed in 37:13: محبت وفادارانه / محبت پایدار / محبت همیشگی.
+- 36:14: روسپیان بتکده (Literal, Balanced) / رسوایی (Readable). 42:11:
+  قسیطه, with {{units:یک سکه|یک قسیطه}} at Balanced and Readable. 42:10
+  Literal: اسیری ایوب را بازگرداند.
+
+Names: ایوب, عوص, الیفاز تیمانی, بلدد شوحی, صوفر نعماتی, الیهو ابن (پسر)
+برکئیل بوزی از طایفهٔ رام, سبائیان, کلدانیان, تیما, سبا, اوفیر, کوش, اردن,
+یمیمه, قصیعه, قرن‌هفوک.
+
+For reviewers:
+
+- 1:6: is مدعی at Balanced and Readable clear as a title for the accuser in
+  the heavenly court, or would readers expect شیطان throughout?
+- 19:25: does the Readable double rendering of the Redeemer read naturally?
+- 29:4 Literal «روزهای خزان» follows the Hebrew "autumn"; does it suggest
+  decline rather than ripeness to a Persian reader?
+- The poetry keeps formal diction (ایشان, آن‌گاه, می‌رهانیدم); is the
+  Readable level plain enough for new readers?
+- 38:32: is مزاروت acceptable at Literal, or should it be glossed?
 
 ### 2 Thessalonians
 
