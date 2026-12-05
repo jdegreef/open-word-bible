@@ -1563,3 +1563,49 @@ Reviewer questions for Titus:
    meaning decision.
 6. 2:10 "adorn the teaching" is ประดับคำสอน at Literal. Is the image
    clear, or should Literal say ทำให้…งดงาม?
+
+### Philemon
+
+| English | Thai | Note |
+|---|---|---|
+| prisoner of Christ Jesus | นักโทษของพระคริสต์เยซู (L) / นักโทษเพราะเห็นแก่ (B) / ผู้ติดคุกเพราะ (R) | 1, 9 |
+| fellow worker, fellow soldier, fellow prisoner | เพื่อนร่วมงาน, เพื่อนทหาร, เพื่อนนักโทษ | 1-2, 23-24 |
+| holy ones | ธรรมิกชน (L) / ประชากรบริสุทธิ์ของพระเจ้า (B) / ประชากรของพระเจ้า (R) | 5, 7 |
+| sharing of your faith | การมีส่วนร่วมแห่งความเชื่อ (L) | 6; reviewer question 1 |
+| hearts refreshed | ใจ…ได้รับความชื่นบาน | 7, 20 |
+| appeal | ขอร้อง | 9-10 |
+| old man | ชายชรา | 9; reviewer question 2 |
+| my child, whom I fathered | ลูกของข้าพเจ้า ซึ่งข้าพเจ้าได้ให้กำเนิด (L) | 10 |
+| useless / useful | ไร้ประโยชน์ / เป็นประโยชน์ | 11; Readable explains the name as “มีประโยชน์” |
+| my very heart | ดวงใจของข้าพเจ้าเอง | 12 |
+| slave / beloved brother | ทาส / พี่น้องที่รัก | 16 |
+| in the flesh and in the Lord | ในเนื้อหนังและในองค์พระผู้เป็นเจ้า (L) / ในชีวิตประจำวัน (B) | 16 |
+| partner | หุ้นส่วน | 17; reviewer question 3 |
+| charge this to me | ลงบัญชีไว้ที่ข้าพเจ้า | 18 |
+| guest room | ห้องรับแขก (L) / ห้อง (B, R) | 22 |
+
+Names: ฟีเลโมน, อัปเฟีย, อารคิปปัส, โอเนสิมัส, เอปาฟรัส, มาระโก,
+อาริสทารคัส, เดมาส, ลูกา.
+
+Register in Philemon:
+
+- Paul is ข้าพเจ้า and Philemon is ท่าน; plural "you" (3, 22, 25)
+  is ท่านทั้งหลาย at Literal and พวกท่าน at Balanced and Readable.
+- "Brother" as an address (7, 20) is พี่น้อง, with เอ๋ย at verse 7.
+
+Reviewer questions for Philemon:
+
+1. Verse 6 is hard in Greek. Literal keeps
+   การมีส่วนร่วมแห่งความเชื่อ; Balanced and Readable follow the
+   English ("generosity that flows from your faith"). Please check
+   each against the meaning decision.
+2. Verse 9 "an old man" is ชายชรา. Please check against the meaning
+   decision, since some read the word as "ambassador".
+3. Verse 17 "partner" is หุ้นส่วน, a business word in Thai. Is
+   เพื่อนร่วมงาน or ผู้ร่วมสามัคคีธรรม closer to what is meant?
+4. Verse 11: Thai cannot show the play on the name Onesimus. Is the
+   Readable explanation enough, or is a note wanted at the other
+   levels?
+5. Verse 16 "in the flesh" is ในเนื้อหนัง at Literal. Does that
+   sound like "sinful nature" to Thai readers here, where it means
+   ordinary human relations?
