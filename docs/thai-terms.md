@@ -1195,3 +1195,62 @@ Reviewer questions for Philippians:
    Does พระ read as "god" here without confusion?
 8. 4:13 keeps "the one who strengthens me" without naming Christ, as
    the English does. Is พระองค์ผู้ทรงเสริมกำลังข้าพเจ้า clear enough?
+
+### Colossians
+
+| English | Thai | Note |
+|---|---|---|
+| image of God | พระฉายาของพระเจ้า (L, B) | 1:15; 3:10; Readable explains |
+| firstborn | บุตรหัวปี | 1:15, 18; reviewer question 1 |
+| all creation | สิ่งทรงสร้างทั้งปวง | 1:15, 23 |
+| thrones, lordships, rulers, authorities | บัลลังก์, ความเป็นเจ้านาย (L) / อำนาจครอบครอง (B), ผู้ปกครอง, สิทธิอำนาจ | 1:16; 2:10, 15 |
+| first place | ทรงเป็นเอก (L, B) / มีที่หนึ่ง (R) | 1:18 |
+| fullness | ความบริบูรณ์ | 1:19; 2:9-10 |
+| fullness of deity | ความบริบูรณ์ทั้งสิ้นของความเป็นพระเจ้า (L) / แห่งสภาพพระเจ้า (B) | 2:9; reviewer question 2 |
+| reconcile | คืนดี (L, B) / นำ…กลับมาหา (R) | 1:20, 22 |
+| mystery | ข้อล้ำลึก | 1:26-27; 2:2; 4:3, as in Ephesians |
+| elements of the world | หลักเบื้องต้น (L) / อำนาจเบื้องต้น (B) / อำนาจและกฎเกณฑ์ (R) | 2:8, 20, as in Galatians 4 |
+| philosophy | ปรัชญา (L, B) | 2:8 |
+| handwritten bond | หนังสือสัญญาที่เขียนด้วยมือ (L) / หนังสือสัญญาหนี้ (B) | 2:14 |
+| lead in triumph | นำ…ในขบวนแห่งชัยชนะ | 2:15, as in 2 Corinthians 2:14 |
+| festival, new moon, sabbath | เทศกาล, วันขึ้นหนึ่งค่ำ, วันสะบาโต | 2:16 |
+| shadow / body (substance) | เงา / ตัวจริง | 2:17 |
+| old self / new self | ตัวเก่า / ตัวใหม่ (L, B) / ชีวิตเก่า, ชีวิตใหม่ (R) | 3:9-10, as in Ephesians |
+| barbarian, Scythian | คนป่าเถื่อน, คนสิเธีย (L, B) | 3:11; Readable follows the English paraphrase |
+| submit | ยอมอยู่ใต้ | 3:18, as in Ephesians |
+| reward | บำเหน็จ | 3:24 |
+| fellow slave | เพื่อนทาส (L; B at 4:7) / เพื่อนผู้รับใช้ (B at 1:7, R) | 1:7; 4:7 |
+| the Lord Christ | องค์พระผู้เป็นเจ้าพระคริสต์ | 3:24 |
+
+Names: โคโลสี, ทิโมธี, เอปาฟรัส, เลาดีเซีย, ฮิเอราโปลิส, ทีคิกัส,
+โอเนสิมัส, อาริสทารคัส, มาระโก, บารนาบัส, ยุสทัส, ลูกา, เดมาส,
+นิมฟา, อารคิปปัส. The man "Jesus who is called Justus" (4:11) is
+เยซูที่เรียกว่ายุสทัส, without พระ.
+
+Register in Colossians:
+
+- The hymn of 1:15-20 keeps the English line markers; the Son takes
+  ทรง throughout.
+- The household section (3:18-4:1) matches Ephesians 5-6 in address
+  and in ยอมอยู่ใต้.
+- Greetings at Readable use ฝากสวัสดี for "says hello"; Literal and
+  Balanced use ฝากคำทักทาย and ส่งคำทักทาย.
+
+Reviewer questions for Colossians:
+
+1. 1:15 "firstborn of all creation" is บุตรหัวปีเหนือสิ่งทรงสร้างทั้งปวง
+   at Literal ("over", so that the Son is not read as a creature).
+   Please check that against the meaning decision.
+2. 2:9 "deity" is ความเป็นพระเจ้า at Literal and สภาพพระเจ้า at
+   Balanced. Which is clearer?
+3. 1:24 "what is lacking of the afflictions of Christ" is kept
+   literally at Literal and Balanced. Does the Thai risk saying that
+   Christ's saving work was incomplete?
+4. 2:16 "new moon" is วันขึ้นหนึ่งค่ำ. Thai Bibles also say
+   วันต้นเดือน. Which is understood?
+5. 2:18 is hard in Greek. Please check each level against the meaning
+   decision, especially ยืนกรานในสิ่งที่ตนได้เห็น.
+6. 3:11 "Scythian" is คนสิเธีย. Is a note needed, or does the Readable
+   paraphrase suffice?
+7. 4:6 "seasoned with salt" is ปรุงด้วยเกลือ. Is the image clear in
+   Thai, or should Balanced explain it as Readable does?
