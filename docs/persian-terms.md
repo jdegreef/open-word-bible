@@ -2002,6 +2002,60 @@ For reviewers:
   reading that should be footnoted rather than chosen?
 - 5:3: does «همه چیز آرام و امن است» read as a slogan people repeat?
 
+### Job
+
+- Speech formulas: «و X جواب داده، گفت:» (Literal) / «آن‌گاه X پاسخ داد:»
+  (Balanced) / «آن‌گاه X گفت:» (Readable). "Took up his discourse" (27:1,
+  29:1): «باز مثل خود را آورد و گفت» (Literal).
+- The satan (1:6 to 2:7): شیطان (Literal) / مدعی (Balanced, Readable), with
+  a rendering decision at 1:6. Sons of God (1:6, 2:1, 38:7): پسران خدا
+  (Literal, Balanced) / موجودات آسمانی (Readable). Holy ones: مقدسان /
+  موجودات آسمانی (Readable).
+- Blameless and upright: بی‌عیب و راستکار. Fears God: از خدا می‌ترسد
+  (Literal, Balanced) / خدا را حرمت می‌نهد (Readable). Integrity: کاملیت
+  (Literal) / درستی (Balanced, Readable). My servant Job: غلام من (Literal)
+  / خادم من.
+- Shaddai: قادر مطلق; the Readable "God All-Powerful" is خدای قادر مطلق.
+  The divine name appears only in the frame, 12:9 and chapters 38 to 42,
+  always as {{divine_name:خداوند|یهوه}}; Adonai in 28:28 is خداوند without
+  a span.
+- Sheol: شئول (Literal) / عالم مردگان (Balanced) / گور (Readable), decision
+  at 7:9. The pit: چاه or گودال (Literal) / گودال مرگ (Balanced) / گور
+  (Readable). Abaddon: ابدون (Literal, Balanced) / جای هلاکت (Readable).
+  Deep darkness: سایهٔ مرگ (Literal) / تاریکی or سایهٔ ژرف.
+- Redeemer (19:25): رهانندهٔ من; the Readable keeps both senses with «آن که
+  از من دفاع خواهد کرد (رهانندهٔ من)».
+- Mortal: انسان فانی. Generic "man" takes a gender span at the levels where
+  the English has one: {{gender:انسان|مرد}}, {{gender:آدمی|مرد}},
+  {{gender:مردم|مردان}}, {{gender:فرزندان|پسران}} (42:16).
+- Iniquity: تقصیر (Literal) / گناه. Transgression: سرپیچی. Godless: بی‌خدا.
+  To argue a case: محاجه (Literal) / دعوی.
+- Creatures: لویاتان, بهیموت, رهب (the sea monster, not راحاب), گاو وحشی
+  (wild ox), خر وحشی and گورخر (39:5), شترمرغ, لک‌لک, باز, عقاب.
+- Stars: دب اکبر, جبار, ثریا; Mazzaroth (38:32) is مزاروت at Literal and
+  صورت‌های فلکی elsewhere.
+- Storm words in the Elihu and divine speeches: رعد (thunder), آذرخش
+  (lightning; Literal keeps نور where the Hebrew says "light"), توفان.
+- Hesed in 37:13: محبت وفادارانه / محبت پایدار / محبت همیشگی.
+- 36:14: روسپیان بتکده (Literal, Balanced) / رسوایی (Readable). 42:11:
+  قسیطه, with {{units:یک سکه|یک قسیطه}} at Balanced and Readable. 42:10
+  Literal: اسیری ایوب را بازگرداند.
+
+Names: ایوب, عوص, الیفاز تیمانی, بلدد شوحی, صوفر نعماتی, الیهو ابن (پسر)
+برکئیل بوزی از طایفهٔ رام, سبائیان, کلدانیان, تیما, سبا, اوفیر, کوش, اردن,
+یمیمه, قصیعه, قرن‌هفوک.
+
+For reviewers:
+
+- 1:6: is مدعی at Balanced and Readable clear as a title for the accuser in
+  the heavenly court, or would readers expect شیطان throughout?
+- 19:25: does the Readable double rendering of the Redeemer read naturally?
+- 29:4 Literal «روزهای خزان» follows the Hebrew "autumn"; does it suggest
+  decline rather than ripeness to a Persian reader?
+- The poetry keeps formal diction (ایشان, آن‌گاه, می‌رهانیدم); is the
+  Readable level plain enough for new readers?
+- 38:32: is مزاروت acceptable at Literal, or should it be glossed?
+
 ### 2 Thessalonians
 
 - Follows 1 Thessalonians: شما for the church,
