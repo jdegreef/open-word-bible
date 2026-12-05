@@ -2609,6 +2609,59 @@ For reviewers:
 - 5:16 «گناهی نه به سوی مرگ» (Literal): understandable, or should Literal
   also say «که به مرگ نمی‌انجامد»?
 
+### Joel
+
+- Chapters follow the Hebrew numbering used in `content/JOL` (four
+  chapters: English 2:28-32 is chapter 3, English 3 is chapter 4). The
+  summaries file has three entries, as in English.
+- The four locusts (1:4, 2:25): ملخ جونده (cutting), ملخ انبوه (swarming),
+  ملخ جهنده (hopping), ملخ ویرانگر (stripping). The Readable says «دسته‌های
+  ملخ یکی پس از دیگری».
+- The day of the LORD: روز {{divine_name:خداوند|یهوه}}. The Almighty
+  (1:15): قادر مطلق, worded as Isaiah 13:6.
+- Grain offering and drink offering: هدیهٔ آردی, هدیهٔ ریختنی (Readable:
+  غله و شراب). Sackcloth: پلاس. Fast: روزه. Solemn assembly: جماعت مقدس
+  (Literal) / گردهمایی مقدس (Balanced) / گردهمایی ویژه (Readable).
+- Trumpet (2:1, 2:15): شیپور (Literal, Readable) / شاخ قوچ (Balanced).
+- 2:13 follows Jonah 4:2: «پرفیض و رحیم، دیرخشم و سرشار از محبت وفادارانه»
+  (Literal); Balanced «پرفیض و بسیار دلسوز … سرشار از محبت پایدار»;
+  Readable محبت همیشگی. Relent: پشیمان شدن (Literal) / منصرف شدن.
+- Early and late rain (2:23): باران نخستین و باران آخرین (Literal) /
+  باران پاییزی و باران بهاری. "For righteousness" there is «برای پارسایی»
+  at Literal and «در وفاداری خود» at Balanced, following the English.
+- 3:1-5 is worded with Acts 2:17-21 and Romans 10:13 on main in view:
+  «روح خود را بر همهٔ بشر فرو خواهم ریخت», نبوت خواهند کرد, خواب‌ها,
+  رؤیاها, غلامان و کنیزان, شگفتی‌ها, «هر که نام
+  {{divine_name:خداوند|یهوه}} را بخواند». The Literal of 3:5 says رهایی
+  خواهد یافت ("will escape"); Balanced and Readable say نجات خواهد یافت.
+- Restore the fortunes (4:1): بخت … را بازگرداندن, as in the Psalms.
+- 4:10 reverses Isaiah 2:4 with the same nouns: گاوآهن, شمشیر, داس
+  تاک‌بری / داس هرس, نیزه.
+- Valley of Jehoshaphat: درهٔ یهوشافاط. Valley of decision: درهٔ تصمیم.
+  Winepress: چرخشت; vats: خمره‌ها. Eastern and western sea (2:20): دریای
+  شرقی, دریای غربی (Readable: دریای مرده, دریای مدیترانه).
+- "Children of Israel / Judah" (4:16, 4:19): بنی‌اسرائیل, بنی‌یهودا at
+  Literal; مردم اسرائیل, مردم یهودا at Balanced and Readable. The English
+  has no gender span there, so the Persian has none.
+
+Names: یوئیل, فتوئیل, صهیون, اورشلیم, یهودا, عدن, یهوشافاط, صور, صیدون,
+فلسطیه, یونانیان, سبائیان, شطیم, مصر, ادوم.
+
+For reviewers:
+
+- The four locust names are descriptive coinages (جونده, انبوه, جهنده,
+  ویرانگر). Would Persian readers prefer the older names (سن, کرم, etc.)
+  or a single ملخ with adjectives as here?
+- 2:20 «آن شمالی» at Literal for "the northerner": clear, or should it
+  say لشکر شمالی as Balanced does?
+- 2:23 «باران نخستین را برای پارسایی»: the Hebrew can also be read as
+  "the teacher for righteousness". Is the Literal wording acceptable?
+- 4:14 درهٔ تصمیم for "valley of decision" (God's verdict): would درهٔ
+  داوری or درهٔ حکم be better?
+- 4:21 Literal «خون ایشان را … بی‌گناه خواهم شمرد» follows a difficult
+  Hebrew line; Balanced says «حق خون آنها را خواهم گرفت». Is the Literal
+  understandable?
+
 ### 2 John
 
 - Ho presbyteros: «شیخ» (Literal, Balanced), «شیخ کلیسا» (Readable),
