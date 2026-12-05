@@ -1004,3 +1004,64 @@ Reviewer questions for 2 Corinthians:
 7. 2:14 "leads us in triumph" is ทรงนำเราในขบวนแห่งชัยชนะ; Readable
    adds that Paul is among the conquered. Please check that the Thai
    does not read as Paul sharing the victor's honor.
+
+### Galatians
+
+| English | Thai | Note |
+|---|---|---|
+| justify | ถูกนับว่าชอบธรรม (L) / ได้รับการประกาศว่าชอบธรรม (B) / ถูกทำให้ถูกต้องกับพระเจ้า (R) | as in Romans; 2:16-17; 3:8, 11, 24; 5:4 |
+| works of the law | การประพฤติตามธรรมบัญญัติ (L, B) / การทำตามสิ่งที่ธรรมบัญญัติสั่ง (R) | 2:16; 3:2, 5, 10 |
+| flesh | เนื้อหนัง (L, B) / ตัวตนที่บาป (R, chapters 5-6) | reviewer question 1 |
+| free, freedom | ไท, เสรีภาพ | 4:22-5:13 |
+| slave woman / free woman | หญิงทาส / หญิงที่เป็นไท | 4:22-31 |
+| allegory | อุปมานิทัศน์ (L, B) | 4:24; Readable says ภาพของอีกสิ่งหนึ่ง; reviewer question 2 |
+| circumcision, be circumcised | การเข้าสุหนัต, เข้าสุหนัต, รับสุหนัต | throughout |
+| seed (3:16-29) | พงศ์พันธุ์ (L) / เชื้อสาย (B) / ลูกหลาน (R) | reviewer question 3 |
+| covenant / will (3:15-17) | พันธสัญญา; a human "will" is พินัยกรรม (B, R) | |
+| guardian | ผู้ควบคุมดูแล | 3:24-25 |
+| elements (4:3, 9) | หลักเบื้องต้น (L) / อำนาจเบื้องต้น (B) / อำนาจและกฎเกณฑ์ (R) | reviewer question 4 |
+| adoption | การรับเป็นบุตร (L, B) | 4:5 |
+| mediator | คนกลาง | 3:19-20 |
+| pillars | เสาหลัก | 2:9 |
+| accursed | ถูกสาปแช่ง (L) | 1:8-9; the curse of the law in chapter 3 is คำสาปแช่ง |
+| Cephas / Peter | เคฟาส (L, B) / เปโตร (R, and wherever English says Peter) | 1:18; 2:7-14 |
+| castrate themselves | ตัดตัวเองทิ้ง (L) / ตอนตัวเอง (B, R) | 5:12; reviewer question 5 |
+| fruit of the Spirit | ผลของพระวิญญาณ | 5:22-23 |
+| new creation | การทรงสร้างใหม่ (L, B) / สิ่งสร้างใหม่ (R) | 6:15, as in 2 Corinthians 5:17 |
+| marks of Jesus | รอยตราของพระเยซู (L, B) / รอยแผลเป็น (R) | 6:17 |
+| Israel of God | อิสราเอลของพระเจ้า | 6:16 |
+
+Names: กาลาเทีย, เคฟาส, เปโตร, ยากอบ, ยอห์น, บารนาบัส, ทิตัส,
+อันทิโอก, อาระเบีย, ดามัสกัส, ซีเรีย, ซิลีเซีย, ยูเดีย, อับราฮัม,
+ฮาการ์, อิสอัค, ซีนาย. Sarah is named only in the heading and summary
+(ซาราห์).
+
+Register in Galatians:
+
+- Paul is ข้าพเจ้า; the churches are ท่านทั้งหลาย (L) and พวกท่าน
+  (B, R). His sharp words (1:6-9; 3:1; 5:12) keep the English
+  exclamation and question marks and add no softening particles.
+- Scripture quotations with God speaking use เรา and เจ้า.
+- "Brothers and sisters" is พี่น้อง with no gender span.
+
+Reviewer questions for Galatians:
+
+1. Flesh is เนื้อหนัง at Literal and Balanced throughout. Readable in
+   chapters 5 and 6 says ตัวตนที่บาป ("sinful self"). Thai Bibles also
+   use วิสัยบาป or ธรรมชาติบาป. Which is clearest for a new reader?
+2. 4:24 "allegory" is อุปมานิทัศน์, a literary word. Would
+   เป็นเรื่องเปรียบเทียบ be understood better at Balanced?
+3. The "seed" argument in 3:16 depends on a singular noun. Thai nouns
+   have no number, so Literal says พงศ์พันธุ์ and adds "many" and "one"
+   as the Greek does. Please check that the argument still works.
+4. 4:3 and 4:9 "elements of the world" is หลักเบื้องต้น at Literal and
+   อำนาจเบื้องต้น at Balanced. Please check both against the meaning
+   decision.
+5. 5:12 is blunt in Greek. Balanced and Readable say ตอนตัวเอง. Is
+   that acceptable for public reading, or is ตัดตัวเองทิ้ง better at
+   every level?
+6. 2:16 and 3:22 "faith in Jesus Christ" follows the English choice at
+   each level. Please check that the Thai does not blur the
+   alternative recorded in the footnote.
+7. 6:11 Readable ends with "!" as the English does (ดูสิว่าตัวอักษร
+   ใหญ่ขนาดไหน!). Does that tone suit Paul here?
