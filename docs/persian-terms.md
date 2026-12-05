@@ -2164,6 +2164,84 @@ For reviewers:
 - 2:5 «کدبانو» at Literal: natural, or too old-fashioned?
 - 1:12: is «شکم‌پرستان تنبل» right for the Cretan proverb?
 
+### Isaiah
+
+- LORD of hosts: {{divine_name:خداوند|یهوه}} لشکرها (Literal, Balanced) /
+  «{{divine_name:خداوند|یهوه}}، فرماندهٔ لشکرهای آسمان،» (Readable). Lord
+  GOD: خداوند {{divine_name:خدا|یهوه}}. Adonai alone is خداوند without a
+  span; Yah is یاه.
+- Titles of God: قدوس اسرائیل (Holy One of Israel), قادر یعقوب / قادر
+  اسرائیل (Mighty One), فدیه‌دهنده (Redeemer; the Readable sometimes unfolds
+  it as «همان که … را می‌رهاند»), نجات‌دهنده (Savior), صخره (Rock). To
+  redeem: فدیه دادن (Literal, Balanced) / بازخریدن or رهانیدن (Readable).
+  The ransomed: بازخریدگان.
+- The servant is خادم throughout (خادم من, خادمم داود, خادم خود یعقوب; the
+  servants of God in 54:17 and 65:8 to 15 are خادمان), matching the
+  quotation in Matthew 12:18. Officials speaking of themselves in chapters
+  36 and 37 say بندگانت. Cyrus as God's anointed (45:1): مسیح خود (Literal)
+  / مسح‌شدهٔ خود.
+- Righteousness: God's own or saving righteousness is عدالت (خدای عادل;
+  the Readable often says «آنچه درست است»); human righteousness is پارسایی
+  and the righteous are پارسایان. Where justice and righteousness stand
+  as a pair, justice is عدالت and righteousness پارسایی. The servant in
+  53:11 is «آن عادل» who makes many عادل.
+- Hesed: محبت وفادارانه (Literal) / محبت پایدار (Balanced) / محبت همیشگی
+  (Readable). Peace: سلامتی (Literal) / صلح.
+- Iniquity: تقصیر (Literal) / گناه. Transgression: سرکشی. Sheol: شئول
+  (Literal, Balanced) / گور (Readable). Remnant: باقیمانده, باقیماندگان.
+  Instruction (torah): تعلیم. Oracle: وحی (Literal) / پیام.
+- Formulas: «{{divine_name:خداوند|یهوه}} چنین می‌گوید:» (thus says);
+  «… می‌فرماید» after the saying for "declares the LORD" at Literal and
+  Balanced, and «… می‌گوید:» before it at Readable; در آن روز (Readable در
+  آن زمان); the woe cry is «وای،» (Literal) / «وای بر» (Balanced) / «چه
+  هولناک خواهد بود برای» (Readable); "Look" is اینک (Literal) / بنگرید
+  (Balanced) / نگاه کنید (Readable).
+- Quotation marks: the oracles as a whole take none. Speech quoted inside
+  them takes « », and a quotation inside « » takes “ ”, as in the other
+  Persian books. Chapters 36 to 39 reuse the Persian wording of 2 Kings 18
+  to 20 where the Hebrew is the same.
+- Daughter Zion: دختر صهیون (Literal, Balanced) / مردم صهیون (Readable).
+  Nations: قوم‌ها; peoples: ملت‌ها. Coastlands: کرانه‌ها (Readable
+  سرزمین‌های دوردست). Chaldeans: کلدانیان (Readable بابلیان). Signal flag:
+  پرچم نشانه.
+- 7:14: زن جوان at every level; عمانوئیل. 9:5 Literal: مشاور شگفت، خدای
+  قدیر، پدر جاودان، سرور صلح. 14:12: ای درخشنده، پسر سپیده‌دم. 62:4
+  Literal keeps حفصیبه and بعوله; the other levels translate the names.
+  65:16: خدای آمین (Readable «خدایی که امین و راست است»).
+- Gender spans follow the English: {{gender:فرزندان|پسران}},
+  {{gender:مردم|مردان}}, {{gender:برادران و خواهرانتان|برادرانتان}}, and
+  {{gender:اسرائیلیان|بنی‌اسرائیل}} at Balanced and Readable; the Literal
+  says بنی‌اسرائیل without a span.
+- Trees and plants: سرو آزاد (cedar), صنوبر (juniper), سرو (cypress), آس
+  (myrtle), نارون (elm), شمشاد (box tree), بلوط (oak). Strong drink: مسکرات
+  (Literal) / آبجو. Winepress: چرخشت.
+- Creatures: سرافین, لویاتان, رهب (the sea monster and the nickname of
+  Egypt, not راحاب), جاندار شب (34:14), تیرمار, زغن.
+- David is spelled داود, as in the other Old Testament books.
+
+Names: اشعیا پسر آموص, عزیا, یوتام, آحاز, حزقیا, رصین, فقح پسر رملیا,
+عمانوئیل, مهیر شلال حاش بز, یسا, اریئیل, صوعن, حانیس, توفت, سنحاریب,
+لاکیش, ربشاقی (Literal) / افسر ارشد (Balanced) / فرماندهٔ آشوری (Readable),
+الیاقیم پسر حلقیا, شبنای کاتب, یوآخ پسر آساف وقایع‌نگار, ترهاقه, نسروک,
+ادرملک, شرآصر, اسرحدون, مرودک بلادان, کوروش, بل, نبو, یشورون, سبا, سینیم,
+قیدار, نبایوت, مدیان, عیفه, ترشیش, ادوم, بصره, شارون, درهٔ عخور, جاد, منی,
+فول, لود, توبال, یاوان.
+
+For reviewers:
+
+- Is the split between عدالت (God's saving righteousness) and پارسایی
+  (human righteousness) clear, or should one word serve for both?
+- خادم for the servant of the LORD: is it the word readers expect, or
+  would بنده read more naturally in the servant songs?
+- 53:5 Literal «به زخم‌های او برای ما شفا هست» and 53:10 «قربانی جرم»:
+  are these clear?
+- 34:14 جاندار شب for the night creature, and 27:1 لویاتان: acceptable, or
+  should they be glossed?
+- 62:4 and 62:12: the symbolic names are given without quotation marks;
+  do they read clearly as names?
+- The poetry keeps formal diction (ایشان, آن‌گاه); is the Readable level
+  plain enough for new readers?
+
 ### Philemon
 
 - Paul says تو to Philemon and شما where the Greek is plural (verses 3, 22,
