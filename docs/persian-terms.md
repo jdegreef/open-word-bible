@@ -2567,6 +2567,82 @@ For reviewers:
 - 5:13 «آن [زن] که در بابل است» (Literal), «آن که در بابل است» (Balanced),
   «کلیسا» only at Readable: should Balanced name the church?
 
+### Daniel
+
+- God: خدای متعال (Most High God), «آن متعال» for the Most High alone
+  (Readable خدای متعال), خدای آسمان, پادشاه آسمان, خداوند آسمان. Adonai
+  is خداوند without a span; the divine name appears only in chapter 9 as
+  {{divine_name:خداوند|یهوه}}. Ancient of Days: قدیم‌الایام (Literal,
+  Balanced) / «آن ازلی» (Readable).
+- 7:13: «[کسی] مانند پسر انسان» (Literal, Balanced), matching the Gospels'
+  پسر انسان; the Readable says «کسی که شبیه انسان بود». Gabriel's address
+  in 8:17 is «ای پسر انسان».
+- Holy ones: the heavenly watcher of chapter 4 is «نگاهبانی، قدوسی»
+  (Literal) / «نگاهبانی، یکی از مقدسان» (Balanced) / «پیام‌آوری آسمانی»
+  (Readable). The holy ones of the Most High in chapter 7 are مقدسان آن
+  متعال (Readable قوم مقدس خدا).
+- Court words: رئیس خواجه‌سرایان (Literal) / رئیس درباریان (Balanced) /
+  رئیس خادمان کاخ (Readable); حکیمان, جادوگران, افسونگران, ساحران,
+  فالگیران; the Chaldeans as a class are کلدانیان (Readable ستاره‌شناسان)
+  and as a people کلدانیان (Readable بابلیان); ساتراپ‌ها (Readable
+  فرمانداران مناطق), سرپرستان, والیان, مشاوران, خزانه‌داران, داوران,
+  قاضیان. Province: ولایت (Literal) / استان.
+- Dream words: خواب, رؤیا, راز (mystery), تعبیر (Literal) / معنا
+  (interpretation). The statue is تمثال (Literal) / مجسمه. Furnace: کورهٔ
+  آتش سوزان (Literal) / کورهٔ آتشین (Balanced) / کورهٔ بسیار داغ
+  (Readable). Lions' den: چاه شیران.
+- Instruments in chapter 3: شیپور, نی, چنگ, چنگ سه‌گوش, بربط, نی‌انبان
+  (Readable سنتور for the trigon).
+- "Peoples, nations and languages": ملت‌ها، قوم‌ها و زبان‌ها (Readable
+  مردم هر قوم و زبان).
+- Speech to kings: تو at Literal and Balanced, شما at Readable, as in
+  Esther and Nehemiah. "O king, live forever": «ای پادشاه، تا ابد زنده
+  باش!» (Balanced باشی, Readable باشید).
+- 5:25 to 28: منا، منا، ثقیل و فرسین; فرس. Medes and Persians: مادها و
+  پارس‌ها; Darius the Mede: داریوش مادی.
+- Beasts of chapters 7 and 8: وحش (Literal, Balanced, as in Revelation)
+  / جانور (Readable); قوچ, بز نر; dominion سلطنت (Literal) / اقتدار.
+  "A time, times and half a time": «زمانی و زمان‌ها و نیم زمانی»
+  (Literal, as in Revelation 12:14) / «یک زمان و دو زمان و نیم زمان»
+  (Balanced) / «سه دوره و نیم» (Readable).
+- Chapter 9: محبت وفادارانه / محبت پایدار / محبت همیشگی for hesed; عدالت
+  for God's righteousness; شریعت موسی. The seventy sevens are هفتاد هفته
+  (Literal, Balanced) / هفتاد دورهٔ هفت‌تایی (Readable). The anointed
+  one is مسیح (Literal) / مسح‌شده (Balanced) / «کسی که مسح شده است»
+  (Readable).
+- The regular offering: [قربانی] دائمی (Literal) / قربانی دائمی (Balanced)
+  / قربانی‌های روزانه (Readable). The abomination that makes desolate:
+  مکروه ویرانگر (Literal) / «آن پلیدی ویرانگر» (Balanced, as in Matthew
+  24:15) / «آن چیز نفرت‌انگیز که ویرانی می‌آورد» (Readable).
+- Princes of chapter 10: سرور پارس, سرور یونان, «میکائیل، سرور شما»
+  (Literal, Balanced) / فرشتهٔ فرمانروا (Readable). The wise of chapters
+  11 and 12: اهل بصیرت (Literal) / حکیمان (Balanced) / رهبران دانا
+  (Readable). The beautiful land: سرزمین زیبا.
+- 12:2: حیات جاودان (Literal, Balanced) / زندگی جاودان (Readable), as in
+  the New Testament.
+- Units: 3:1 keeps شصت ذراع and شش ذراع at Literal and carries
+  {{units:حدود ۲۷ متر|شصت ذراع}} at the other levels. Numbers are written
+  in words (صد و بیست ساتراپ, دو هزار و سیصد شام و بامداد).
+
+Names: دانیال (بلطشصر), حننیا (شدرک), میشائیل (میشک), عزریا (عبدنغو),
+نبوکدنصر, یهویاقیم, اشفناز, اریوک, بلشصر, داریوش مادی, کورش, اخشورش,
+جبرئیل, میکائیل, شنعار, دشت دورا, شوش, عیلام, آبراههٔ اولای, دجله,
+اوفاز, کتیم, لیبیاییان, کوشیان.
+
+For reviewers:
+
+1. Cyrus is کورش here and in Ezra and 2 Chronicles, but کوروش in Isaiah
+   44 and 45. Which spelling should all books use?
+2. Is قدیم‌الایام still understood, or should the Balanced also use a
+   plainer phrase such as «آن ازلی»?
+3. Is هفتاد هفته the right word for the seventy "sevens", or does هفته
+   say "weeks of days" too firmly?
+4. Is «نگاهبان» a good word for the heavenly watcher of chapter 4?
+5. Is وحش right for the beasts of chapter 7 at Balanced, or would جانور
+   be better at every level?
+6. The Readable has ستاره‌شناسان for the Chaldeans as a class of wise
+   men. Is that fair, or should it keep کلدانیان?
+
 ### 2 Peter
 
 - شمعون پطرس (1:1) as Acts 15:14; the greeting (1:2) as 1 Peter 1:2; the
