@@ -2227,7 +2227,8 @@ For reviewers:
 - 2:6 matches Hebrews 12:26: «یک بار دیگر … خواهم لرزاند». 2:7 treasures of
   all the nations: گنجینه‌های همهٔ قوم‌ها. 2:9 peace (shalom): سلامتی
   (Literal) / صلح و سلامتی (Balanced) / صلح و آرامش (Readable).
-- 2:17 blight and mildew: باد سموم و زنگار, as in Amos 4:9. 2:23 signet
+- 2:17 blight and mildew: باد سموم و یرقان (Literal) / باد سموم و زنگ
+  گیاه (Balanced), as in Deuteronomy 28:22 and 1 Kings 8:37. 2:23 signet
   ring: انگشتر مهر (Jeremiah 22:24); my servant: خادم من.
 - No gender spans: the English spans at 1:9 and 2:12 sit on "their/his",
   which Persian خود does not mark.
