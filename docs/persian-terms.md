@@ -2238,6 +2238,51 @@ For reviewers:
   خادم?
 - 1:10: is the wording for arsenokoitai clear without being crude?
 
+### Ecclesiastes
+
+- Qoheleth: جامعه (Literal), the traditional Persian name of the speaker
+  and the book; the Teacher: معلم (Balanced, Readable).
+- Hebel, "breath": دم at every level, so the refrain stays one word:
+  «دم دم‌ها … همه چیز دم [است]» (Literal) / «دم بر دم … همه چیز دمی است»
+  (Balanced); Readable follows the English with «هیچ چیز نمی‌پاید … چون
+  دمی می‌گذرد». The traditional بطالت ("futility") is not used, because
+  the English keeps the image and leaves the sense open.
+- Chasing of wind: «در پی باد دویدن» (Literal) / «دویدن در پی باد»
+  (Balanced) / «مانند تلاش برای گرفتن باد» (Readable).
+- Under the sun: زیر آفتاب; Readable says «اینجا بر زمین» or «در این
+  جهان». Under the heavens: زیر آسمان‌ها.
+- Toil: زحمت, زحمت کشیدن (Literal) / کار سخت (Balanced, Readable). Gain:
+  سود. Portion: نصیب (Literal) / سهم (Balanced); Readable says «چیزی که
+  زندگی به آنان می‌دهد». Task: مشغله (Literal) / کار. Vexation: آزردگی.
+- Fate (miqreh): سرنوشت. Time and chance (9:11): وقت و پیشامد. Eternity
+  (3:11): ابدیت.
+- "I said in my heart": «در دل خود گفتم» (Literal) / «با خود گفتم». Heart
+  as the seat of thought is دل at Literal and ذهن at Balanced.
+- Fool: نادان; folly: حماقت, with نادانی at Readable. Madness: دیوانگی.
+- Fear God: از خدا ترسیدن (Literal, Balanced) / «خدا را با هیبت حرمت
+  نهادن» (Readable). There is no divine name in the book.
+- Sheol (9:10): شئول / عالم مردگان / گور.
+- Generic "man": {{gender:آدمی|مرد}}, {{gender:کسی|مردی}},
+  {{gender:آدمیزادگان|پسران انسان}} for "sons of men", and
+  {{gender:آدمیان|بنی‌آدم}} at Balanced in 7:29, wherever the English has a
+  span on a noun. Pronoun-only spans need none in Persian and carry a
+  rendering decision.
+- 2:8 concubines: متعه‌ها (Literal, Balanced), as in Esther; Readable says
+  حرم‌سرا. 12:5 caper-berry: میوهٔ کبر. 12:11 goads: سیخک.
+
+Names: جامعه, داود, اورشلیم, اسرائیل.
+
+For reviewers:
+
+- Is دم clear for hebel without vowel marks, especially «دم دم‌ها» in 1:2
+  and 12:8, or would نفس or بخار read more surely?
+- جامعه at Literal and معلم at Balanced and Readable: is the switch between
+  levels confusing?
+- «در پی باد دویدن»: natural, or is «به دنبال باد دویدن» better?
+- 3:11 ابدیت for olam: is «حس ابدیت» at Balanced the right gloss?
+- 12:3-6, the poem of old age: the images are kept as images at every
+  level; does the Readable need more help?
+
 ### 2 Timothy
 
 - Follows 1 Timothy: Paul says تو to Timothy; فرزند / پسر for teknon; سخنان
