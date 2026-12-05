@@ -286,7 +286,7 @@ The style guide's section 11 table holds. The rest:
 | Hebrew (English) | Persian |
 |---|---|
 | *lamnatseach* (For the director) | برای رهبر سرایندگان |
-| *mizmor* (a psalm) | مزمور (مزمور داوود) |
+| *mizmor* (a psalm) | مزمور (مزمور داود) |
 | *shir* (a song) | سرود |
 | *maskil*, *miktam*, *shiggayon* | where the English transliterates: مَسکیل, مِکتام, شِگایون; where it translates, translated as the English level |
 | *tefillah* (a prayer) | دعا |
@@ -2060,8 +2060,8 @@ For reviewers:
 
 ### Psalms
 
-- Titles: «برای رهبر سرایندگان»; «مزمور داوود» (Literal, Balanced) / «سرودی
-  از داوود» (Readable); «از داوود»; مسکیل and مکتام are kept at Literal and
+- Titles: «برای رهبر سرایندگان»; «مزمور داود» (Literal, Balanced) / «سرودی
+  از داود» (Readable); «از داود»; مسکیل and مکتام are kept at Literal and
   Balanced, and the Readable says «سرودی برای آموختن». Songs of Ascents:
   «سرود درجات» / «سرودی برای سفر رو به بالا به اورشلیم» (Readable). Tune
   names are transliterated at Literal (یونت‌ایلم‌رحوقیم) and translated at
@@ -2104,7 +2104,7 @@ For reviewers:
 - Poetry: each level keeps the same number of `\q` line breaks as the
   English at that level.
 
-Names: داوود, آساف, پسران قورح, حیمان ازراحی, ایتان ازراحی, یدوتون, ابشالوم,
+Names: داود, آساف, پسران قورح, حیمان ازراحی, ایتان ازراحی, یدوتون, ابشالوم,
 شائول, دوآغ ادومی, زیفیان, صهیون, حوریب, بعل فغور, فینحاس, مریبه, داتان,
 ابیرام, سیحون, عوج, اموریان, باشان, حرمون, افراته, یعار, ماشک, قیدار, نگب.
 
