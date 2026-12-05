@@ -1927,6 +1927,49 @@ For reviewers:
 - 2:21 «دست مزن، مچش، لمس مکن» at Literal and Balanced: do the old
   imperatives read well, or should Balanced say «دست نزن، نچش، لمس نکن»?
 
+### Esther
+
+- **The court**: Susa the citadel ارگ شوش (L, B) / دژ سلطنتی شوش (R);
+  provinces ولایت‌ها (L) / استان‌ها (B, R); princes سروران (L) / صاحب‌منصبان
+  (B) / رهبران (R); the king's servants بندگان (L) / خادمان (B) /
+  صاحب‌منصبان or خادمان (R); eunuchs خواجه‌سرایان (L, B) / مأموران کاخ (R);
+  satraps ساتراپ‌ها (L, B) / فرمانداران ناحیه‌ها (R); governors والیان;
+  scribes کاتبان (L, B) / منشیان (R); couriers پیک‌ها; the king's gate
+  دروازهٔ پادشاه, and دروازهٔ کاخ at R where the English says palace gate.
+- **Places for the women**: house of the women خانهٔ زنان (L) / حرمسرا (B) /
+  اقامتگاه زنان (R); concubines متعه‌ها, glossed at R; maids کنیزان (L) /
+  ندیمه‌ها (B) / خدمتکاران (R).
+- **Feasts**: ضیافت at L and B; R says جشن for the king's feasts in 1-2 and
+  ضیافت for Esther's banquets; "a good day" روز خوش (L) / روز جشن (B, R).
+- **Law and decree**: law (dat) قانون; the king's word فرمان; "cannot be
+  revoked" تغییر نپذیرد / باطل نمی‌گردد (L), لغوشدنی نیست (B); signet ring
+  انگشتر مهر; the golden scepter عصای طلا (L) / عصای زرین (B, R).
+- **The gallows**: دار at every level, with بر دار آویختن; R says تیر once
+  where the English says pole (2:23).
+- **Records**: book of the chronicles کتاب تواریخ ایام (L) / کتاب وقایع or
+  وقایع‌نامه (B) / دفتر رسمی رویدادها (R).
+- **Favor**: "found favor" التفات یافتن (L, B); "if it pleases the king" اگر
+  پادشاه را پسند آید. Hesed in 2:9 and 2:17 is التفات / محبت, since the
+  sense there is the king's and Hegai's kindness.
+- **Destroy, kill, annihilate** (3:13, 7:4, 8:11): هلاک کنند و بکشند و نابود
+  سازند, kept as three verbs.
+- **Purim**: Pur پور, the lot قرعه, Purim پوریم; "sending portions" فرستادن
+  سهم‌ها (L) / خوراک هدیه فرستادن (B, R). In 9:19 and 9:22 the English
+  Literal has a gender span on "each man to his neighbor"; Persian هر کس
+  برای همسایهٔ خود needs none (decision recorded). 10:3 has
+  `{{gender:خویشان|برادران}}` at L.
+- **Address**: subjects and Esther speak to the king in the third person
+  ("پادشاه") or with تو at L and B, and with شما at R; the king says تو.
+- **Units and numbers**: ten thousand talents
+  `{{units:حدود ۳۴۰ تن نقره|ده هزار قنطار نقره}}`; fifty cubits
+  `{{units:حدود ۲۳ متر|پنجاه ذراع}}` (B, R); numbers in words.
+- **Names**: اخشورش, وشتی, استر, هدسه, مردخای پسر یائیر پسر شمعی پسر قیس,
+  ابیحایل, هامان پسر همداتای اجاجی, زرش, هیجای, شعشغاز, هتاک, حربونا,
+  مموکان, بغتان / بغتانا and تارش; Jeconiah یکنیا (L, B) / یهویاکین (R);
+  months طیبت، نیسان، سیوان، ادار; India هند, Cush کوش, Persia and Media
+  پارس و ماد. Haman's sons: فرشنداتا، دلفون، اسفاتا، فوراتا، ادلیا،
+  اریداتا، فرمشتا، اریسای، اریدای، ویزاتا.
+
 ### 1 Thessalonians
 
 - Paul, Silvanus and Timothy say ما and address the church as شما.
