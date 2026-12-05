@@ -1254,3 +1254,68 @@ Reviewer questions for Colossians:
    paraphrase suffice?
 7. 4:6 "seasoned with salt" is ปรุงด้วยเกลือ. Is the image clear in
    Thai, or should Balanced explain it as Readable does?
+
+### 1 Thessalonians
+
+| English | Thai | Note |
+|---|---|---|
+| coming (of the Lord) | การเสด็จมา, เสด็จมา (L, B) / เสด็จกลับมา (R) | 2:19; 3:13; 4:15; 5:23; Readable also has เสด็จมา at 4:15 and 5:10 |
+| fallen asleep | ล่วงหลับ (L, B) / ตายไปแล้ว (R) | 4:13-15; reviewer question 1 |
+| wrath | พระพิโรธ | 1:10; 2:16; 5:9 |
+| affliction | ความทุกข์ยาก (L) / ความลำบาก (B, R) | 1:6; 3:3-4, 7 |
+| encourage | หนุนใจ | 2:12; 3:2; 4:18; 5:11, 14 |
+| comfort | ปลอบโยน (L, B) / ปลอบใจ (R) | 3:7; 4:18 |
+| his holy ones | ธรรมิกชน (L) / ผู้บริสุทธิ์ทั้งปวงของพระองค์ (B, R) | 3:13; reviewer question 2 |
+| holiness, sanctification | ความบริสุทธิ์ | 3:13; 4:3-4, 7 |
+| sexual immorality | การผิดศีลธรรมทางเพศ (L, B) / บาปทางเพศ (R) | 4:3 |
+| vessel | ภาชนะ (L) / ร่างกาย (B, R) | 4:4; reviewer question 3 |
+| archangel | อัครทูตสวรรค์ (L, B) / หัวหน้าทูตสวรรค์ (R) | 4:16 |
+| caught up | ถูกรับขึ้นไป | 4:17 |
+| the tempter | ผู้ทดลอง | 3:5 |
+| Satan | ซาตาน | 2:18 |
+| crown of boasting | มงกุฎ | 2:19 |
+| glory (Paul's, of the Thessalonians) | ศักดิ์ศรี | 2:20; God's glory at 2:12 stays พระสิริ |
+| day of the Lord | วันขององค์พระผู้เป็นเจ้า | 5:2 |
+| children of light | บุตรของความสว่าง (L) / ลูกของความสว่าง (B) | 5:5 |
+| sober | มีสติ (L) / มีสติแจ่มใส (B) / รักษาจิตใจให้แจ่มใส (R) | 5:6, 8 |
+| breastplate, helmet | เกราะป้องกันอก, หมวกเกราะ | 5:8, as in Ephesians 6 |
+| the disorderly | คนที่ไม่อยู่ในระเบียบ (L) / คนที่ออกนอกลู่นอกทาง (B) | 5:14; reviewer question 5 |
+| prophecies | คำเผยพระวจนะ (L) / การเผยพระวจนะ (B) | 5:20 |
+| spirit, soul, body | วิญญาณ, จิตใจ, ร่างกาย | 5:23; reviewer question 6 |
+| holy kiss | การจุบอันบริสุทธิ์ (L, B) | 5:26 |
+
+Names: เปาโล, สิลวานัส, ทิโมธี, เธสะโลนิกา, มาซิโดเนีย, อาคายา,
+ฟีลิปปี, เอเธนส์, ยูเดีย.
+
+Register in 1 Thessalonians:
+
+- The writers speak as เรา throughout; ข้าพเจ้า appears only where
+  Paul speaks alone (2:18; 3:5; 5:27).
+- "You" is ท่านทั้งหลาย at Literal and พวกท่าน at Balanced and
+  Readable, as in the earlier letters.
+- "The Jews" at 2:14 is พวกยิว at Literal and Balanced and
+  ชาวยิวในยูเดียซึ่งต่อต้านผู้เชื่อ at Readable, following the English
+  Readable wording.
+
+Reviewer questions for 1 Thessalonians:
+
+1. 4:13-15 "fallen asleep" is ล่วงหลับ at Literal and Balanced. Is
+   that understood as "died" by readers outside the church, or should
+   Balanced say ตายไปแล้ว as Readable does?
+2. 3:13 "all his holy ones" is ธรรมิกชนทั้งปวง at Literal, the word
+   used for believers elsewhere, and ผู้บริสุทธิ์ทั้งปวงของพระองค์ at
+   Balanced and Readable, which leaves open whether they are angels
+   or believers. Please check each against the meaning decision.
+3. 4:4 "vessel" is ภาชนะ at Literal and ร่างกาย ("body") at Balanced
+   and Readable. Please check that against the meaning decision,
+   since "vessel" can also be read as "wife".
+4. 2:16 "wrath has come on them to the end" is จนถึงที่สุด at Literal
+   and ในที่สุด ("at last") at Balanced and Readable. Do the two say
+   what the meaning decision intends?
+5. 5:14 "the disorderly" is คนที่ไม่อยู่ในระเบียบ at Literal and
+   คนที่ออกนอกลู่นอกทาง at Balanced. Would คนเกียจคร้าน ("the idle")
+   be closer to how the meaning decision reads the word?
+6. 5:23 "spirit and soul and body" uses วิญญาณ, จิตใจ, ร่างกาย. Is
+   จิตใจ right for "soul" here, or should it be จิตวิญญาณ?
+7. 5:26 "kiss" is การจุบ. Thai readers do not greet this way. Is the
+   Readable explanation ("as God's family does") enough?
