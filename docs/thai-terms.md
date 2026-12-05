@@ -949,10 +949,10 @@ Reviewer questions for 1 Corinthians:
 | new / old covenant | พันธสัญญาใหม่ / พันธสัญญาเดิม | 3:6, 14 |
 | veil | ผ้าคลุม | 3:13-16 |
 | image of God (4:4) | พระฉายาของพระเจ้า (L, B) | Readable explains instead |
-| clay pots | ภาชนะดิน (L) / หม้อดิน (B, R) | 4:7 |
+| clay pots | ภาชนะดิน (L) / หม้อที่ทำจากดิน (B) / หม้อดิน (R) | 4:7 |
 | tent (5:1-4) | เต็นท์ | reviewer question 2 |
 | down payment | มัดจำ (L, B) / เงินงวดแรก (R) | 1:22; 5:5 |
-| judgment seat | บัลลังก์พิพากษา | 5:10 |
+| judgment seat | บัลลังก์พิพากษา (L, B) | 5:10; Readable says Christ the judge |
 | new creation | การทรงสร้างใหม่ | 5:17 |
 | reconcile, reconciliation | คืนดี, การคืนดี (L, B) / นำ…กลับมาหาพระองค์ (R) | 5:18-20 |
 | ambassadors | ทูต | 5:20 |
