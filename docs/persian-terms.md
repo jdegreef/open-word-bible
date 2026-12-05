@@ -2476,6 +2476,99 @@ For reviewers:
   know Greek, without the Readable note?
 - 19: is «جان خود را به من مدیونی» natural for "you owe me your very self"?
 
+### Jeremiah
+
+- LORD of hosts: {{divine_name:خداوند|یهوه}} لشکرها (Literal, Balanced) /
+  «{{divine_name:خداوند|یهوه}}، فرماندهٔ لشکرهای آسمان،» (Readable); with
+  "the God of Israel" the Readable says «فرماندهٔ لشکرهای آسمان و خدای
+  اسرائیل». Lord GOD: خداوند {{divine_name:خدا|یهوه}}. "The King, whose
+  name is the LORD of hosts": «پادشاه می‌فرماید، که نامش … لشکرها است».
+- Formulas: «{{divine_name:خداوند|یهوه}} چنین می‌گوید:» (thus says);
+  "declares the LORD" is «… می‌فرماید» in place at Literal and Balanced and
+  «… می‌گوید:» moved to the front at Readable; "says the LORD" is می‌گوید.
+  The word-event formula: «کلام … بر ارمیا نازل شد و گفت:» (Literal) /
+  «کلام … به ارمیا رسید:» (Balanced) / «… این پیام را به ارمیا داد:»
+  (Readable). "Rising early and sending": «سحرخیزی کرده و فرستاده»
+  (Literal) / «بارها و بارها». "Look": اینک (Literal) / بنگرید or به‌زودی
+  (Balanced) / نگاه کنید or می‌خواهم (Readable).
+- Oaths: «[به] حیات {{divine_name:خداوند|یهوه}}» (Literal) / «به حیات …
+  سوگند» (Balanced) / «به حیات … قسم» (Readable); "As I live" is «به حیات
+  خودم».
+- Restore the fortunes: «بخت … را بازخواهم گرداند» (Literal) / «روزگار
+  خوش … را بازخواهم گرداند» (Balanced) / «اوضاع را برای … دوباره خوب
+  می‌کنم» (Readable). Life as a prize of war: «جانش برای او غنیمت خواهد
+  بود» (Literal) / «جان خود را به در خواهد برد».
+- Sword, famine and pestilence: شمشیر و قحطی و وبا (Readable جنگ و قحطی و
+  بیماری). The curse list: مایهٔ لعنت و وحشت و نفرین و ننگ. Disaster: بلا.
+  "Terror on every side": «هراس از هر سو». Devote to destruction: وقف
+  نابودی کردن.
+- Hesed: محبت وفادارانه / محبت پایدار / محبت همیشگی. God's righteousness
+  is عدالت («{{divine_name:خداوند|یهوه}} عدالت ماست», the righteous Branch
+  شاخه‌ای عادل); "justice and righteousness" is عدالت و پارسایی. Iniquity:
+  تقصیر (Literal) / گناه. Peace: سلامتی (Literal) / صلح. Instruction:
+  تعلیم. Correction: تأدیب (Readable اصلاح). The new covenant: عهدی تازه.
+- People and offices: princes سروران (Literal) / بزرگان (Balanced) /
+  رهبران (Readable); elders مشایخ / ریش‌سفیدان; eunuchs خواجه‌سرایان /
+  درباریان / مقام‌های دربار; scribe کاتب (Literal; Baruch at every level)
+  / دبیر; Nebuzaradan رئیس نگهبانان (Literal) / فرماندهٔ نگهبانان;
+  commanders of the forces سرداران لشکر. Chaldeans: کلدانیان (Readable
+  بابلیان); Chaldea کلده (Readable سرزمین بابل). Judeans: یهودیان
+  (Readable مردم یهودا). Remnant: باقیمانده.
+- Places of worship and offerings: خانهٔ {{divine_name:خداوند|یهوه}}
+  (Literal, Balanced) / معبد (Readable); مکان‌های بلند (Readable
+  پرستشگاه‌ها); قربانی سوختنی, هدیهٔ آردی, هدایای ریختنی (Literal) /
+  هدایای نوشیدنی (Balanced) / شراب (Readable); ملکهٔ آسمان. Cistern:
+  آب‌انبار. Courtyard of the guard: حیاط نگهبانان.
+- Virgin or Daughter with a nation: باکرهٔ اسرائیل, دختر صهیون, دختر مصر,
+  دختر بابل (Literal, Balanced; Balanced has دوشیزه for "virgin") / مردم …
+  (Readable).
+- Gender spans follow the English: {{gender:فرزندان|پسران}},
+  {{gender:مردم|مردان}}, {{gender:انسانی|پسر انسانی}},
+  {{gender:پدران و مادران|پدران}}. "Sons of Israel" is بنی‌اسرائیل without
+  a span at Literal and {{gender:اسرائیلیان|بنی‌اسرائیل}} at Balanced and
+  Readable; "sons of Judah" is {{gender:فرزندان|پسران}} یهودا at Literal
+  and {{gender:مردم|پسران}} یهودا at Balanced and Readable; "sons of
+  Ammon" is عمونیان at Balanced and Readable.
+- Repeated passages reuse their own wording: 10:12 to 16 and 51:15 to
+  19; 30:10 to 11 and 46:27 to 28; 49:18 to 21 and 50:40 to 46. Chapter 52
+  follows the Persian of 2 Kings 24:18 to 25:30 where the Hebrew is the
+  same. Other doublets (6:12 to 15 with 8:10 to 12, 23:5 to 6 with 33:15
+  to 16, chapter 39 with chapter 52) were drafted separately and still
+  need a harmonizing pass.
+- Cipher names stay as written and the Readable explains them: شیشک (Babylon,
+  25:26 and 51:41), لب‌قامای (the Chaldeans, 51:1), مراتایم and فقود
+  (50:21).
+- Numbers are written in words, also the exile counts in 52:28 to 30;
+  digits appear only inside units spans.
+
+Names: ارمیا پسر حلقیا, عناتوت, باروک پسر نیریا, سرایا پسر نیریا, یوشیا,
+یهویاقیم, یهویاکین (Jehoiachin; یکنیا and کنیا where the Hebrew has those
+forms), شلوم, صدقیا, نبوکدنصر (for both Nebuchadnezzar and Nebuchadrezzar),
+نبوزرادان, اویل مرودک, فشحور, حننیا پسر عزور, شمعیای نحلامی, اوریا پسر
+شمعیا, اخیقام پسر شافان, جدلیا, اسماعیل پسر نتنیا, یوحانان پسر قاریح,
+عبدملک کوشی, رکابیان, یوناداب پسر رکاب, حنمئیل, فرعون نکو, فرعون حفرع,
+بنهدد, بل, مرودک (Literal) / مردوک, کموش, ملکوم, مولک, توفت, درهٔ بن‌هنوم,
+شیلوه, مصفه, ربله, حمات, تحفنحیس, مجدل, ممفیس, فتروس, کرکمیش, کفتور, نبو,
+حشبون, دیبون, قیرحارس, ربه, تیمان, ددان, بصره, قیدار, حاصور, عیلام, آرارات,
+منی, اشکناز, مادها.
+
+For reviewers:
+
+- "Declares the LORD" stands in place as «… می‌فرماید» at Literal and
+  Balanced and moves to the front as «… می‌گوید:» at Readable. Does the
+  fronted form read naturally where the saying is short?
+- «بخت … را بازخواهم گرداند» (Literal) and «روزگار خوش … را بازخواهم
+  گرداند» (Balanced) for "restore the fortunes": are these clear, or would
+  «اسیران … را بازخواهم آورد» be expected?
+- 20:7 «مرا فریفتی و فریفته شدم»: is فریفتن the right strength for the
+  Hebrew verb here?
+- 31:22 (a woman encompasses a man) and 31:31 to 34 (the new covenant):
+  please check the wording against Hebrews 8 on main.
+- The woe cry at Readable is «چه هولناک خواهد بود برای …»; is it too
+  heavy for the many short woes in chapters 48 to 51?
+- 51:3 Readable follows the English, which has "the LORD" without the
+  divine-name span; the Persian has خداوند without a span there too.
+
 ### Hebrews
 
 - The author says شما to the hearers and ما for the author with them.
