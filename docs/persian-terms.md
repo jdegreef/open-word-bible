@@ -2791,6 +2791,63 @@ For reviewers:
 - 12 «صخره‌های [پنهان]» for spilades: clear, or would «لکه‌ها» (another
   sense of the word) be better at Literal?
 
+### Micah
+
+- Micah of Moresheth: میکای مورشتی (Literal) / میکای اهل مورشت, as in
+  Jeremiah 26:18.
+- Nations and peoples: in this book goyim is ملت‌ها and ammim is قوم‌ها,
+  so that 4:1-3 matches Isaiah 2:2-4 on main word for word where the
+  Hebrew is the same (کوه خانهٔ {{divine_name:خداوند|یهوه}}, «از صهیون
+  تعلیم بیرون خواهد آمد», گاوآهن, داس تاک‌بری / داس هرس, «ملتی بر ملتی
+  شمشیر نخواهد کشید»). 3:12 matches Jeremiah 26:18 («صهیون [چون] کشتزار
+  شخم زده خواهد شد … کوه این خانه بلندی‌های جنگل»).
+- Transgression (pesha): عصیان (Literal) / سرکشی (Balanced). Iniquity:
+  تقصیر (Literal) / خطا, گناه.
+- The wordplays on town names in 1:10-15 are explained only at Readable,
+  as in English (خانهٔ خاک, شهر زیبا, شهر تلخ, شهر دروغ, «فاتح»).
+- Daughter of Zion / Jerusalem: دختر صهیون, دختر اورشلیم (Readable: مردم
+  صهیون). Remnant: باقی‌مانده. The lame (4:6-7): لنگان.
+- 5:1: بیت‌لحم افراته; "thousands of Judah" is هزاره‌های یهودا (Literal) /
+  طایفه‌های یهودا; ruler: فرمانروا; «خاستگاهش از قدیم است، از روزهای کهن».
+  Matthew 2:6 on main follows the Greek and says پیشوا.
+- 6:8: «عدالت را به جا آوری و محبت وفادارانه را دوست بداری، و فروتنانه
+  با خدای خود گام برداری» (Literal); Balanced says وفاداری for the
+  English "loyalty". The address is {{gender:ای انسان|ای مرد}}.
+- 7:6 follows Matthew 10:35-36 on main: «دشمنان
+  {{gender:آدمی|مرد}} {{gender:اهل|مردان}} خانهٔ خود او».
+- Hesed in 7:18, 7:20: محبت وفادارانه / محبت پایدار / محبت همیشگی. God's
+  righteousness (7:9): عدالت. Righteous acts (6:5): کارهای عادلانه
+  (Balanced: کارهای نجات‌بخش).
+- Idols (5:12-13): تمثال‌های تراشیده / بت‌های تراشیده; standing stones:
+  ستون‌های سنگی (Balanced: ستون‌های مقدس); Asherah poles: تیرک‌های اشیره,
+  as in Isaiah. Diviners: فالگیران; seers: رؤیابینان.
+- The LORD of hosts (4:4): {{divine_name:خداوند|یهوه}} لشکرها. The Lord of
+  the whole earth (4:13): خداوند تمام زمین. The River (7:12): نهر (Literal)
+  / فرات.
+- 4:4 has one gender span, هر {{gender:کس|مرد}}; the English spans on
+  "their/his" have no Persian counterpart (خود).
+
+Names: میکا, مورشت, یوتام, آحاز, حزقیا, سامره, جت, بیت‌لعفره, شافیر, صانان,
+بیت‌ایصل, ماروت, لاکیش, مورشت‌جت, اکزیب, مریشه, عدلام, بابل, بیت‌لحم افراته,
+آشور, نمرود, موسی, هارون, مریم, بالاق, بلعام, بعور, شطیم, جلجال, عمری, اخاب,
+کرمل, باشان, جلعاد, ابراهیم.
+
+For reviewers:
+
+- Nations and peoples: Micah and Isaiah say ملت‌ها for goyim and قوم‌ها for
+  ammim, while Hosea, Joel, Amos and Obadiah say قوم‌ها for goyim. Which
+  mapping should the whole Old Testament follow?
+- 1:10-15: should the Balanced level also hint at the wordplays, or is it
+  right to keep them for the Readable?
+- 5:1 هزاره‌های یهودا (Literal) for "thousands of Judah": understandable,
+  or should it say هزاران?
+- 5:4 «و این [شخص] صلح خواهد بود»: is صلح or سلامتی the better word here
+  (Ephesians 2:14 on main)?
+- 6:8 at Balanced: وفاداری for hesed here, but محبت پایدار elsewhere. Should
+  it be محبت پایدار here too?
+- 7:3 is difficult in Hebrew; the Persian follows the English closely. Is
+  «آن را با هم می‌بافند» (Literal) understandable?
+
 ### Revelation
 
 - Kept the same through the book: وحش (thērion), اژدها, برّه, طومار,
