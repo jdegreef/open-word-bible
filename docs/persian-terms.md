@@ -2475,7 +2475,7 @@ For reviewers:
 - Nations (goyim, 3:4-5): قوم‌ها; clans / peoples: طایفه‌ها; kingdoms:
   مملکت‌ها. Prostitute: فاحشه (Literal) / روسپی (Balanced, Readable).
 - Locusts (3:15-17) follow Joel: yeleq ملخ جهنده, arbeh ملخ انبوه; the
-  Readable has ملخ‌ها and once مورملخ for "grasshoppers".
+  Readable has ملخ‌ها and once مور و ملخ for "grasshoppers".
 - No-amon (3:8): نوآمون at Literal and Balanced; the Readable has «شهر تبس در
   مصر» as the English has Thebes. Fortresses: دژها (Readable قلعه‌ها).
   Bars: پشت‌بندها. Officials (3:17): صاحب‌منصبان.
@@ -2495,7 +2495,7 @@ For reviewers:
   and Balanced; the Readable gives only the sense. Acceptable?
 - 3:8 تبس: is this the form Persian readers know for Thebes (also طیوه or
   تب in some works)?
-- 3:15 مورملخ in the Readable: natural, or better just ملخ‌های بسیار?
+- 3:15 مور و ملخ in the Readable: natural, or better just ملخ‌های بسیار?
 
 ### Philemon
 
