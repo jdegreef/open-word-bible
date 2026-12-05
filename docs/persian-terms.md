@@ -1731,6 +1731,71 @@ For reviewers:
   say نبرد?
 - 4:8 «اسیری را به اسیری برد» at Literal: is the phrase still understood?
 
+### Ezra
+
+- **The temple**: house of God / house of the LORD خانهٔ خدا / خانهٔ خداوند
+  (L, B) / معبد (R); the temple (hekal, and the Aramaic word in 5-6) هیکل
+  (L) / معبد (B, R); storerooms حجره‌ها (L) / انبارها (B, R).
+- **The returned exiles**: "sons of the exile" پسران تبعید (L) / تبعیدیان
+  بازگشته (B) / مردمی که از تبعید بازگشته بودند (R); where the English
+  Literal has a gender span it is `{{gender:فرزندان|پسران}} تبعید` (6:16,
+  19, 20). "Sons of Israel" follows the rule set in 2 Chronicles: plain
+  بنی‌اسرائیل at L and `{{gender:اسرائیلیان|بنی‌اسرائیل}}` at B and R. Heads
+  of the fathers' houses رؤسای آبا (L) / سران خاندان‌ها (B) / رهبران
+  خانواده‌ها (R); elders مشایخ (L, B), رهبران where R says leaders.
+- **The lists** (2, 8, 10): "sons of X" is پسران X at L and نوادگان X at B
+  and R (خاندان X at R in 8 and 10); people of a town مردم, men of a town
+  مردان. Numbers are written in words. Chapter 2 was generated from one
+  name table so that Nehemiah 7 can reuse the same spellings.
+- **Temple staff**: Nethinim نتینیم (L) / خادمان معبد (B) / خادمان خانهٔ خدا
+  (R), as in 1 Chronicles 9:2; singers سرایندگان; gatekeepers دربانان;
+  Solomon's servants بندگان سلیمان (L) / خادمان سلیمان (B, R); the governor
+  (Tirshatha) ترشاتا (L) / فرماندار (B, R) (2:63); Urim and Thummim اوریم و
+  تمیم.
+- **Persian administration**: Beyond the River ماورای نهر (L) / استان
+  ماورای نهر (B) / استان غرب فرات (R); governor (pehah) والی; Rehum's title
+  فرمانده (L) / فرماندار (B, R); scribe کاتب, and معلم شریعت for Ezra at R;
+  satraps ساتراپ‌ها (L, B) / فرمانداران ناحیه‌ها (R); counselors مشیران (L) /
+  مشاوران (B, R); tribute, tax and toll خراج و باج و عوارض (L, B), مالیات at
+  R; archives خانهٔ طومارها (L) / بایگانی (B); "king of kings" شاه شاهان.
+- **Kings**: Cyrus کورش, Darius داریوش, Ahasuerus اخشورش, Artaxerxes
+  ارتحشستا, Esarhaddon اسرحدون, Osnappar اسنفر. Ecbatana اکباتان, Media ماد,
+  Susa شوش.
+- **Address**: officials write to the king with تو at L and B and شما at R;
+  the king writes تو to Ezra and شما to officials; prayer to God uses تو.
+- **Letters**: the Aramaic "and now" is و اکنون at L and B and is dropped
+  or reworded at R, as in the English. Quotation marks follow the English,
+  with “ ” for a quotation inside a letter.
+- **Hesed**: 3:11 keeps the refrain forms of 2 Chronicles 5:13 with «بر
+  اسرائیل»; 7:28 and 9:9 محبت وفادارانه.
+- **Ezra's prayer** (9): unfaithfulness خیانت (L) / بی‌وفایی (B, R); guilt
+  تقصیر; escaped remnant بازماندهٔ رهایی‌یافته; tent peg میخ (L), a جای پای
+  استوار at B, and the picture spelled out at R (9:8); abominations کارهای
+  مکروه (L) / کارهای نفرت‌انگیز (B, R).
+- **Offerings**: guilt offering قربانی تقصیر (10:19); grain offerings هدایای
+  آردی; evening offering هدیهٔ شامگاهی; freewill offering هدیهٔ داوطلبانه;
+  the other offering and festival words as in 2 Chronicles.
+- **Units**: talent قنطار, kor کر, bath بت, mina منا and cubit ذراع are
+  spelled out at L and are spans at B and R (2:69 حدود ۳ تن, 6:3 حدود ۲۷
+  متر, 7:22, 8:26); the daric دریک stays at every level.
+- **Names**: زروبابل پسر شئلتیئیل, یشوع پسر یوصاداق (Jeshua, not یوشع),
+  شیشبصر, میتردات, حجی, زکریا پسر عدو, تتنای, شتربوزنای, رحوم, شمشای, عزرا,
+  شکنیا, شربیا, حشبیا, مریموت. 1:1-3 matches 2 Chronicles 36:22-23 where
+  the English is the same.
+
+For reviewers:
+
+- اخشورش and ارتحشستا are the traditional Bible forms. Persian readers know
+  these kings as خشایارشا and اردشیر. Should the familiar Persian names be
+  used, at least at Readable? The same choice will matter in Nehemiah and
+  Esther.
+- اکباتان (6:2): or همدان, or the traditional احمتا?
+- ترشاتا at Literal (2:63): is the title clear, or should Literal also say
+  فرماندار?
+- The name spellings in the lists of chapters 2, 8 and 10 are the
+  translator's transliterations and need a check against the forms Persian
+  churches know.
+
 ### Philippians
 
 - Paul says شما to the Philippians, and تو to the one co-worker in 4:3.
