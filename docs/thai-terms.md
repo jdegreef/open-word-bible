@@ -1064,3 +1064,74 @@ Reviewer questions for Galatians:
    each level. Please check each place against the meaning decision.
 7. 6:11 Readable ends with "!" as the English does (ดูสิว่าตัวอักษร
    ใหญ่ขนาดไหน!). Does that tone suit Paul here?
+
+### Ephesians
+
+| English | Thai | Note |
+|---|---|---|
+| heavenly places | สวรรคสถาน (L, B) / โลกสวรรค์, สวรรค์ (R) | 1:3, 20; 2:6; 3:10; 6:12; reviewer question 1 |
+| mystery | ข้อล้ำลึก | 1:9; 3:3-9; 5:32; 6:19; Readable explains it as a once-hidden plan |
+| predestine | กำหนดไว้ล่วงหน้า (L, B) / ตัดสินพระทัย…ไว้นานมาแล้ว (R) | 1:5, 11 |
+| adoption | การรับเป็นบุตร (L, B) | 1:5, as in Galatians 4:5 |
+| redemption | การไถ่ (L, B) / ปลดปล่อยให้เป็นอิสระ (R) | 1:7, 14; 4:30 |
+| seal | ประทับตรา | 1:13; 4:30 |
+| down payment | มัดจำ (L, B) / เงินงวดแรก (R) | 1:14, as in 2 Corinthians |
+| in Christ (Readable "joined to") | เป็นหนึ่งเดียวกับ (R) | L and B keep ใน; reviewer question 2 |
+| power | ฤทธานุภาพ | 1:19; 3:7, 16, 20 |
+| rulers and authorities | ผู้ปกครองและสิทธิอำนาจ | 1:21; 3:10; 6:12 |
+| head / body | ศีรษะ / พระกาย, กาย | 1:22-23; 4:15-16; 5:23-30 |
+| ruler of the realm of the air | เจ้าผู้ครองอำนาจแห่งย่านอากาศ (L) / เจ้าผู้ครองอาณาเขตแห่งย่านอากาศ (B) | 2:2; Readable names มาร |
+| flesh | เนื้อหนัง (L, B) / ธรรมชาติบาป (R, 2:3) | Galatians Readable has ตัวตนที่บาป for "sinful self" |
+| handiwork | ฝีพระหัตถ์ (L) / ผลงาน (B) | 2:10 |
+| the uncircumcised / the circumcised | พวกไม่เข้าสุหนัต / พวกเข้าสุหนัต | 2:11 |
+| dividing wall | กำแพงกั้นที่แบ่งแยก (L) / กำแพงที่กั้นแบ่ง (B) | 2:14 |
+| one new human being | มนุษย์ใหม่คนเดียว (L) / มนุษยชาติใหม่หนึ่งเดียว (B) / ประชากรใหม่หนึ่งเดียว (R) | 2:15 |
+| cornerstone | ศิลามุมเอก | 2:20 |
+| glory (3:13; 5:27) | สง่าราศี | glory of God is พระสิริ, as in 2 Corinthians |
+| shepherds | ผู้เลี้ยง | 4:11; reviewer question 3 |
+| old self / new self | ตัวเก่า / ตัวใหม่ | 4:22-24 |
+| submit | ยอมอยู่ใต้ | 5:21-24; reviewer question 4 |
+| full armor | ยุทธภัณฑ์ทั้งชุด (L) / ยุทธภัณฑ์ครบชุด (B) / ยุทธภัณฑ์ทั้งหมด (R) | 6:11, 13 |
+| breastplate, shield, helmet, sword | ทับทรวง, โล่, หมวกเหล็ก, ดาบ | 6:14-17 |
+| devil | มาร | 4:27; 6:11 |
+| ambassador in a chain | ทูตที่ติดโซ่ตรวน | 6:20 |
+
+Names: เอเฟซัส, ทีคิกัส, อิสราเอล.
+
+Register in Ephesians:
+
+- The long Greek sentences (1:3-14; 1:15-23; 3:1-12; 3:14-19; 4:11-16)
+  stay one record each, as in English. Literal keeps the chain of
+  clauses; Balanced and Readable break them with spaces where the
+  English has sentence ends.
+- God, Christ and the Spirit take ทรง and royal nouns at all levels
+  (พระโลหิต, พระบาท, พระหัตถ์, เสียพระทัย).
+- In the household section, wives, husbands, children, fathers,
+  slaves and masters are addressed with ทั้งหลาย, and the singular
+  "you" is ท่าน.
+- Quotations where God or Scripture speaks to a person use เจ้า
+  (5:14; 6:2-3).
+
+Reviewer questions for Ephesians:
+
+1. "Heavenly places" is สวรรคสถาน at Literal and Balanced, the word
+   in Thai church use, and โลกสวรรค์ or สวรรค์ at Readable. Is
+   สวรรคสถาน understood by readers outside the church?
+2. Readable says เป็นหนึ่งเดียวกับพระคริสต์ where English Readable says
+   "joined to Christ". Is that natural, or would อยู่ในพระคริสต์ with
+   no paraphrase read better?
+3. 4:11 "shepherds" is ผู้เลี้ยง. Thai churches say ศิษยาภิบาล. Should
+   Balanced use the church word?
+4. 5:21-24 "submit" is ยอมอยู่ใต้ at every level, for the mutual
+   submission of 5:21 and for wives alike. Please check the tone
+   against ยอมฟัง or ยอมเชื่อฟัง.
+5. 1:23 "the fullness of him who fills all things in all" follows the
+   English at each level. Please check each against the meaning
+   decision.
+6. 2:15 has three different renderings of "one new human being".
+   Please check that Balanced มนุษยชาติใหม่ and Readable ประชากรใหม่
+   do not narrow the sense.
+7. 4:26 Literal is จงโกรธเถิดแต่อย่าทำบาป. Does the imperative read as
+   permission, as the Greek allows, or as a command to be angry?
+8. 5:32 Readable explains "mystery" inside the verse, as the English
+   does. Is the added clause clear?
