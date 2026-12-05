@@ -774,3 +774,80 @@ Reviewer questions for Acts:
    making the goddess explicit. Literal could keep bare ความยุติธรรม.
 9. 28:26-27 has three levels of quotation; Thai uses “ ‘ “ ” ’ ” as the
    English does. Please check that the nesting reads clearly.
+
+### Romans
+
+| English | Thai | Note |
+|---|---|---|
+| gospel, good news | ข่าวประเสริฐ | every level; ข่าวดี only inside the Isaiah quotation at 10:15 |
+| slave of Christ (1:1) | ทาส (L) / ผู้รับใช้ (B, R) | slaves of sin and of righteousness in chapter 6 are ทาส at every level |
+| righteousness | ความชอบธรรม | throughout; Readable explains it at 1:17 |
+| justify | ถูกนับว่าชอบธรรม, ทรงนับว่า…ชอบธรรม (L) / ได้รับการประกาศว่าชอบธรรม (B) / ทรงทำให้…ถูกต้องกับพระองค์ (R) | reviewer question 1 |
+| count, reckon (chapter 4) | นับว่า | every level |
+| faith | ความเชื่อ | throughout |
+| grace | พระคุณ | throughout |
+| law | ธรรมบัญญัติ; "law" as a principle is กฎ | commandment is พระบัญญัติ |
+| flesh | เนื้อหนัง (L, B) / ตัวตนที่เป็นบาป (R) | 11:14 "my flesh" is kinship: พี่น้องร่วมสายเลือด (B), ชนชาติของข้าพเจ้าเอง (R) |
+| wrath | พระพิโรธ | throughout |
+| atoning sacrifice (3:25) | เครื่องลบมลทินบาป (L, B) / เครื่องบูชาที่ลบล้างบาป (R) | reviewer question 2 |
+| reconcile | คืนดี (R at 5:10 เป็นมิตรกับพระองค์) | 5:10-11; 11:15 |
+| holy ones, saints | ธรรมิกชน (L) / ประชากรบริสุทธิ์ของพระเจ้า (B) / ประชากรของพระเจ้า (R) | reviewer question 3 |
+| Gentiles | คนต่างชาติ (L, B) / คนที่ไม่ใช่ยิว (R) | "nations" in Old Testament quotations is ประชาชาติ |
+| circumcision | การเข้าสุหนัต | throughout |
+| adoption | การรับเป็นบุตร | 8:15, 23; 9:4 |
+| Abba | อับบา | 8:15 |
+| creation | สรรพสิ่งที่ทรงสร้าง | 8:19-22 |
+| foreknew | ทรงรู้จักล่วงหน้า | 8:29; 11:2 |
+| predestined | ทรงกำหนดไว้ล่วงหน้า (L) / ทรงหมายไว้ล่วงหน้า (B) | 8:29-30; Readable says God decided long ago |
+| remnant | คนที่เหลืออยู่ | 9:27; 11:5 |
+| Lord Sabaoth | องค์พระผู้เป็นเจ้าจอมโยธา (L, B) / องค์พระผู้เป็นเจ้าผู้ทรงบัญชากองทัพแห่งสวรรค์ (R) | 9:29 |
+| "May it not be!" | ขออย่าให้เป็นเช่นนั้นเลย! (L) / ไม่ใช่อย่างแน่นอน! (B) / ไม่ใช่แน่นอน! (R) | ten times |
+| "as it is written" | ตามที่มีเขียนไว้ว่า (L, B) / พระคัมภีร์กล่าวว่า (R) | throughout |
+| conscience | มโนธรรม (L, B) / ใจสำนึก (R) | 2:15; 9:1; 13:5 |
+| deacon (Phoebe) | ผู้ช่วยศาสนกิจ | 16:1; reviewer question 5 |
+| patron | ผู้อุปถัมภ์ | 16:2 |
+| wild / cultivated olive | มะกอกป่า / ต้นมะกอกสวน | 11:17-24 |
+| mystery | ข้อล้ำลึก (R at 11:25 ความลับที่พระเจ้าทรงเปิดเผยแล้ว) | 11:25; 16:25 |
+
+Names follow the Thai Standard Version forms: อับราฮัม, ซาราห์, อิสอัค,
+เรเบคาห์, ยาโคบ, เอซาว, ฟาโรห์, โมเสส, ดาวิด, อาดัม, เอลียาห์, อิสยาห์,
+โฮเชยา, เจสซี, ศิโยน, เฟบี, ปริสคา, อาควิลลา, ยูเนีย, ทิโมธี, เทอร์ทิอัส.
+
+Register in Romans:
+
+- Paul is ข้าพเจ้า at every level. The readers are ท่านทั้งหลาย at
+  Literal and พวกท่าน at Balanced and Readable. The single imagined
+  opponent of the diatribe (chapters 2, 9, 11 and 14) is singular ท่าน,
+  and "O man" is มนุษย์เอ๋ย at Literal only.
+- Prayer and Old Testament speech to God use ข้าพระองค์ and พระองค์.
+  God's own speech in quotations uses เรา.
+- "Lord" in Old Testament quotations is องค์พระผู้เป็นเจ้า with no
+  divine-name span, as the English has none.
+- Greetings in chapter 16 are ขอฝากคำทักทายถึง at Literal and Balanced
+  and ขอฝากความคิดถึงไปยัง at Readable.
+
+Reviewer questions for Romans:
+
+1. "Justify" has three wordings: ถูกนับว่าชอบธรรม at Literal,
+   ได้รับการประกาศว่าชอบธรรม at Balanced and ทรงทำให้…ถูกต้องกับพระองค์
+   at Readable. The Literal form shares นับว่า with "counted" in
+   chapter 4, which the Greek keeps apart. Should Literal use
+   ทรงให้เป็นผู้ชอบธรรม or another form instead?
+2. 3:25 is เครื่องลบมลทินบาป at Literal and Balanced. The traditional
+   Thai Bibles use เครื่องบูชาไถ่บาป or พระที่นั่งกรุณา. Which is best
+   understood?
+3. "Saints" at Balanced is ประชากรบริสุทธิ์ของพระเจ้า in Romans but
+   ธรรมิกชน in Acts. One of the two books should change once a reviewer
+   chooses.
+4. "Flesh" at Readable is ตัวตนที่เป็นบาป. Is that natural, or would
+   ธรรมชาติบาป or สันดานบาป be clearer?
+5. Phoebe is ผู้ช่วยศาสนกิจ (deacon) at every level, and Junia is
+   เป็นที่นับถือในหมู่อัครทูต (L), เป็นคนเด่นในหมู่อัครทูต (B). Please
+   check that both follow the meaning decisions and read naturally.
+6. The readers are พวกท่าน at Balanced and Readable. Is that too
+   casual for a letter, compared with ท่านทั้งหลาย?
+7. 13:14 "put on the Lord Jesus Christ" is จงสวมองค์พระผู้เป็นเจ้า
+   พระเยซูคริสต์, a literal clothing image; Balanced adds
+   เหมือนสวมเสื้อผ้า. Is the bare Literal form understandable?
+8. 11:26 "the Deliverer" is พระผู้ช่วยกู้ (R องค์ผู้ทรงช่วยกู้). Please
+   check against the usual Thai title in Isaiah 59:20.
