@@ -1372,3 +1372,77 @@ Reviewer questions for 2 Thessalonians:
    English. Is the Thai sentence still readable?
 7. 3:14 "take note of that person" is หมายตัวผู้นั้นไว้. Is that
    natural, or does it sound like a police term?
+
+### 1 Timothy
+
+| English | Thai | Note |
+|---|---|---|
+| godliness | ความยำเกรงพระเจ้า (L, B) | 2:2; 3:16; 4:7-8; 6:3-11; Readable follows the English paraphrases; reviewer question 1 |
+| Savior | พระผู้ช่วยให้รอด | 1:1; 2:3; 4:10 |
+| mercy | พระเมตตา | 1:2, 13, 16 |
+| conscience | มโนธรรม (L, B) / จิตสำนึก (R) | 1:5, 19; 3:9; 4:2 |
+| sound teaching, sound words | คำสอนอันถูกหลัก, ถ้อยคำอันถูกหลัก (L, B) / คำสอนแท้ (R) | 1:10; 6:3; reviewer question 2 |
+| different doctrine | หลักคำสอนที่ต่างออกไป | 1:3; 6:3 |
+| myths | นิยาย (L, B) / เรื่องที่แต่งขึ้น, เรื่องเหลวไหล (R) | 1:4; 4:7 |
+| the saying is trustworthy | คำกล่าวนี้เชื่อถือได้ (L) / คำกล่าวที่วางใจได้ (B) | 1:15; 3:1; 4:9 |
+| blaspheme | หมิ่นประมาท | 1:13, 20; 6:1 |
+| mediator | คนกลาง | 2:5 |
+| ransom | ค่าไถ่ | 2:6 |
+| submission | การยอมอยู่ใต้ | 2:11, as in Ephesians |
+| overseer | ผู้ดูแล (L, B) / ผู้นำที่ดูแลคริสตจักร, ผู้นำคริสตจักร (R) | 3:1-2, as in Philippians 1:1 |
+| deacon | มัคนายก | 3:8, 12 |
+| elders, council of elders | ผู้ปกครอง, คณะผู้ปกครอง | 4:14; 5:17, 19 |
+| husband of one wife | สามีของภรรยาคนเดียว (L) / ซื่อสัตย์ต่อภรรยาคนเดียวของตน (B) | 3:2, 12; reviewer question 3 |
+| the devil | มาร | 3:6-7 |
+| demons | พวกผี | 4:1 |
+| mystery of the faith, of godliness | ข้อล้ำลึก | 3:9, 16 |
+| widow truly a widow | หญิงม่ายที่เป็นม่ายจริง ๆ (L) / ที่ขัดสนจริง ๆ (B) | 5:3, 5, 16 |
+| enroll | ขึ้นทะเบียน (L) / ใส่ชื่อในทะเบียน (B, R) | 5:9, 11 |
+| holy ones | ธรรมิกชน (L) / ประชากรของพระเจ้า (B, R) | 5:10 |
+| good confession | คำยืนยันอันดี | 6:12-13 |
+| the deposit | สิ่งที่ฝากไว้ (L) / สิ่งที่ทรงมอบหมายไว้ (B) | 6:20 |
+| King of kings, Lord of lords | จอมกษัตริย์เหนือกษัตริย์ทั้งหลาย, จอมเจ้านายเหนือเจ้านายทั้งหลาย | 6:15 |
+
+Names: ทิโมธี, เอเฟซัส, มาซิโดเนีย, ฮีเมเนอัส, อเล็กซานเดอร์, อาดัม,
+เอวา, ปอนทิอัสปีลาต.
+
+Register in 1 Timothy:
+
+- Paul is ข้าพเจ้า and addresses Timothy as ท่าน at every level, as
+  the Thai Bibles in print do; reviewer question 4.
+- Plural "you" appears only at 2:1 and 2:8 Readable and in the
+  closing blessing (6:21), as พวกท่าน or ท่านทั้งหลาย.
+- The hymn of 3:16 keeps the English line markers; each line takes
+  ทรง.
+- Women in chapter 2 and widows in chapter 5 are เธอ and พวกเธอ;
+  the widows a believing woman supports (5:16) are พวกนาง to keep
+  the two groups apart.
+
+Reviewer questions for 1 Timothy:
+
+1. "Godliness" is ความยำเกรงพระเจ้า throughout Literal and Balanced.
+   Thai Bibles also use ทางของพระเจ้า and ธรรม. Which is clearest
+   for today's readers?
+2. 1:10; 6:3 "sound" (healthy) teaching is อันถูกหลัก. Would
+   อันมีหลัก or ที่ถูกต้อง read better?
+3. 3:2, 12 "husband of one wife" is kept literally at Literal and
+   is "faithful to his one wife" at Balanced, after the English.
+   Please check both against the meaning decision.
+4. Paul calls Timothy "my child" and yet says ท่าน to him. Is ท่าน
+   right here, or would เจ้า sound more like a father to a son?
+5. 2:12 "to have authority over" is มีอำนาจเหนือ at Literal and
+   ใช้อำนาจเหนือ at Balanced. The Greek verb is rare; please check
+   both against the meaning decision.
+6. 2:15 "she will be saved through childbearing" is kept literally
+   at every level (โดยการคลอดบุตร), with the change from "she" to
+   "they" as in the English. Please check it against the meaning
+   decision.
+7. 3:11 "women" is ผู้หญิง, which leaves open whether they are
+   deacons' wives or women deacons, as the English does. Is that
+   clear in Thai?
+8. 4:7 "profane myths fit only for old women" is kept at Literal
+   (ซึ่งเหมาะกับหญิงชราเท่านั้น). Is that offensive in Thai in a way
+   that needs a note?
+9. 5:17 "double honor" is เกียรติสองเท่า at Literal and Balanced;
+   Readable says "respected and paid well". Please check against the
+   meaning decision.
