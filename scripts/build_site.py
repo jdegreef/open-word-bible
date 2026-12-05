@@ -632,7 +632,7 @@ def og_card_article(article):
 OG_LOCALES = {"en": "en_US", "es": "es_MX", "fr": "fr_FR", "sw": "sw_TZ", "vi": "vi_VN", "ko": "ko_KR",
               "pt": "pt_BR", "am": "am_ET", "hi": "hi_IN", "ru": "ru_RU", "uk": "uk_UA", "ja": "ja_JP",
               "id": "id_ID", "zh": "zh_CN", "ar": "ar_AR", "tl": "tl_PH", "fa": "fa_IR", "pa": "pa_IN",
-              "ur": "ur_PK", "bn": "bn_IN"}
+              "ur": "ur_PK", "bn": "bn_IN", "th": "th_TH"}
 
 
 def og_locale(lang):
@@ -1354,7 +1354,7 @@ _BARE_BEFORE = {
     "en": r"\b(?:[Vv]erses?|vv?\.)", "es": r"\b[Vv]ers[íi]culos?|\bvv?\.", "pt": r"\b[Vv]ers[íi]culos?|\bvv?\.",
     "fr": r"\b[Vv]ersets?|\bv\.", "sw": r"\b[Mm]stari|\b[Mm]istari|\b[Aa]ya", "vi": r"\b[Cc]âu",
     "am": r"ቁጥር", "hi": r"पद", "ru": r"\b[Сс]тих(?:и|а|е|ов|ам|ах)?", "uk": r"\b[Вв]ірш(?:і|а|у|ів|ах)?",
-    "id": r"\b[Aa]yat", "zh": r"第", "bn": r"পদ",
+    "id": r"\b[Aa]yat", "zh": r"第", "bn": r"পদ", "th": r"ข้อ",
 }
 _BARE_AFTER = {"ko": "절", "ja": "節", "zh": "节"}
 
@@ -3057,7 +3057,7 @@ def book_words_html(book, lang):
 # Reading speed for a book's reading time: words a minute, or characters a
 # minute for languages written without spaces between words.
 READ_WPM = 200
-READ_CPM = {"zh": 400, "ja": 450}
+READ_CPM = {"zh": 400, "ja": 450, "th": 900}
 
 
 def reading_minutes(records, lang):

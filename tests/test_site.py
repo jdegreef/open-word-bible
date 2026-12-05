@@ -784,13 +784,16 @@ class SiteTest(unittest.TestCase):
         self.assertIn("noto-sans-gurmukhi-gurmukhi-400-normal.woff2", files)
         self.assertIn("noto-serif-bengali-bengali-400-normal.woff2", files)
         self.assertIn("noto-sans-bengali-bengali-400-normal.woff2", files)
+        self.assertIn("noto-serif-thai-thai-400-normal.woff2", files)
+        self.assertIn("noto-sans-thai-thai-400-normal.woff2", files)
         self.assertIn("gentium-book-plus-cyrillic-400-normal.woff2", files)
         self.assertIn("noto-sans-cyrillic-wght-normal.woff2", files)
         self.assertIn("noto-naskh-arabic-arabic-400-normal.woff2", files)
         self.assertIn("noto-sans-arabic-arabic-400-normal.woff2", files)
         self.assertIn("noto-nastaliq-urdu-arabic-400-normal.woff2", files)
         for licence in ("OFL-Gentium.txt", "OFL-NotoSerifHebrew.txt", "OFL-NotoEthiopic.txt",
-                        "OFL-NotoDevanagari.txt", "OFL-NotoGurmukhi.txt", "OFL-NotoBengali.txt", "OFL-NotoSans.txt",
+                        "OFL-NotoDevanagari.txt", "OFL-NotoGurmukhi.txt", "OFL-NotoBengali.txt",
+                        "OFL-NotoThai.txt", "OFL-NotoSans.txt",
                         "OFL-NotoArabic.txt", "OFL-NotoNastaliqUrdu.txt"):
             self.assertIn("SIL Open Font License", (ROOT / "web" / "fonts" / licence).read_text(encoding="utf-8"))
         home = (self.out / "index.html").read_text(encoding="utf-8")
@@ -903,7 +906,9 @@ class SiteTest(unittest.TestCase):
                 # a closing quotation mark may follow: ” ’, Amharic », French »
                 # after a no-break space, or Japanese 」 』; and two where a
                 # quotation inside a quotation ends both, as Chinese writes ’”).
-                self.assertRegex(v["t"], r"[.?!።।。？！؟۔](?:[”’»」』]{1,2}|\u00a0»)?$", vid)
+                # Thai marks a sentence's end with a space, not a stop, so a
+                # Thai verse may end in a Thai letter or vowel.
+                self.assertRegex(v["t"], r"(?:[.?!።।。？！؟۔]|[\u0e01-\u0e4e])(?:[”’»」』]{1,2}|\u00a0»)?$", vid)
         home = (self.out / "index.html").read_text(encoding="utf-8")
         data = re.search(r'<script type="application/json" class="votd-data">(.*?)</script>', home, re.S)[1]
         self.assertEqual(json.loads(data), build_site.verses_of_the_day("en"))

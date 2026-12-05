@@ -279,10 +279,10 @@ def render(text, settings=None):
 
 def _unspaced(ch):
     """True for a character of a script written without spaces between
-    words (Chinese characters, hiragana, katakana): Japanese 「言は」 holds
-    the word 言, so a span may begin or end beside such a character."""
+    words (Chinese characters, hiragana, katakana, Thai): Japanese 「言は」
+    holds the word 言, so a span may begin or end beside such a character."""
     o = ord(ch)
-    return (0x3040 <= o <= 0x30FF or 0x3400 <= o <= 0x4DBF or 0x4E00 <= o <= 0x9FFF
+    return (0x0E01 <= o <= 0x0E5B or 0x3040 <= o <= 0x30FF or 0x3400 <= o <= 0x4DBF or 0x4E00 <= o <= 0x9FFF
             or 0xF900 <= o <= 0xFAFF or 0xFF66 <= o <= 0xFF9F or o == 0x3005)
 
 
