@@ -2762,6 +2762,71 @@ For reviewers:
 - 1 «بانوی برگزیده»: clear that this may be a church, or should Readable
   say so, as 1 Peter 5:13 does?
 
+### Amos
+
+- The refrain of chapters 1-2 is the same each time: Literal «به سبب سه
+  عصیان …، و به سبب چهار، آن را برنخواهم گرداند»; Balanced «به سبب سه جرم
+  …، بلکه چهار، مجازات را باز نخواهم داشت»; Readable «مردم … بارها و بارها
+  گناه کرده‌اند، پس مجازاتشان را باز نخواهم داشت». The fire line: «آتشی بر
+  … خواهم فرستاد، و دژهای … را خواهد خورد» (Balanced بلعید, Readable
+  سوزاند). Fortresses: دژها.
+- Transgression (pesha): عصیان (Literal) / جرم (Balanced) / گناه
+  (Readable).
+- "Thus says the LORD": «{{divine_name:خداوند|یهوه}} چنین می‌گوید:»
+  (Literal, Balanced) / «این است آنچه {{divine_name:خداوند|یهوه}}
+  می‌گوید:» (Readable). "Says the LORD" at the end of a line is می‌گوید;
+  "declares" is می‌فرماید; the Readable ends with «این را … می‌گوید».
+- The Lord GOD: خداوند {{divine_name:خدا|یهوه}}. The LORD God of hosts:
+  {{divine_name:خداوند|یهوه}} خدای لشکرها. "The Lord GOD of hosts" (9:5) is
+  «خداوند، {{divine_name:خداوند|یهوه}} لشکرها», as in Isaiah. The Lord
+  (Adonai) alone, 7:7-8 and 9:1: خداوند.
+- Sons of Israel: بنی‌اسرائیل at Literal with no span; Balanced has
+  {{gender:اسرائیلیان|بنی‌اسرائیل}} where the English Balanced has the span
+  (2:11, 3:1, 3:12, 4:5); otherwise مردم اسرائیل. 6:9 has
+  {{gender:نفر|مرد}}.
+- Justice and righteousness (5:7, 5:24, 6:12): عدالت and پارسایی.
+  Wormwood: افسنتین. "In the gate": در دروازه (Literal) / در دادگاه.
+- The poor: بینوا / بینوایان (dal), نیازمند (evyon), فروتنان (anavim);
+  the Readable says فقیران.
+- Offerings (5:22): قربانی‌های سوختنی, هدیه‌های آردی, قربانی‌های سلامتی.
+  Solemn assemblies (5:21): جماعت‌های مقدس / گردهمایی‌های مقدس, as in Joel.
+  Thank offering: قربانی سپاس. Tithes: ده‌یک‌ها. Nazirites: نذیره‌ها.
+- Plumb line (7:7-8): شاقول. Summer fruit (8:1-2): میوهٔ تابستانی; the
+  Hebrew wordplay with "end" is explained only at Readable, as in English.
+- Seer (7:12): رایی (Readable: نبی). "Son of a prophet" (7:14): پسر نبی
+  (Literal) / عضو گروهی از نبیان (Balanced). Sycamore figs: انجیرهای چنار.
+- Stars (5:8): ثریا (Pleiades), جبار (Orion). Sheol (9:2): شئول / گور.
+- Units in 8:5 are kept as ایفه and شکل without a span (the English has
+  none).
+- 9:11 «سایبان فروافتادهٔ داود»; Acts 15:16 on main says «خیمهٔ فروافتادهٔ
+  داوود» because it follows the Greek. 5:25-27 is worded with Acts 7:42-43
+  in view (ذبیحه‌ها, ای خاندان اسرائیل), but keeps the Hebrew names سکوت and
+  کیون and «آن سوی دمشق».
+- Restore the fortunes (9:14): بخت … را بازگرداندن.
+
+Names: عاموس, تقوع, عزیا, یربعام, یوآش, کرمل, دمشق, جلعاد, حزائیل, بنهدد,
+درهٔ آون, بیت‌عدن, ارام, قیر, غزه, ادوم, اشدود, اشقلون, عقرون, صور, تیمان,
+بصره, عمون, ربه, موآب, قریوت, اموری, باشان, سامره, هرمون (Harmon, 4:3),
+بیت‌ئیل, جلجال, بئرشبع, سدوم, عموره, یوسف, سکوت, کیون, کلنه, حمات, جت,
+لودبار, قرنایم, لبوحمات, وادی عربه, امصیا, اسحاق, دان, کوش, کفتور.
+
+For reviewers:
+
+- عصیان / جرم / گناه for pesha across the three levels: is the spread
+  right, or should one word serve all three?
+- 4:3 "Harmon" is written هرمون, which differs from Mount Hermon (حرمون)
+  only by its first letter. Should it be spelled another way, such as
+  هارمون?
+- 4:6 «پاکی دندان» (Literal) and «دندان‌های پاک» (Balanced) for the idiom
+  of hunger: understandable, or should Balanced say گرسنگی?
+- 5:26 سکوت and کیون follow the English and the Hebrew; Acts 7:43 on main
+  has مولک and رمفان from the Greek. Is a note needed to connect them?
+- 7:14 انجیرهای چنار for sycamore figs: would انجیر مصری or توت‌انجیر be
+  the better name?
+- 9:11 سایبان (booth) here but خیمه in Acts 15:16: should the two agree?
+- David is داود here, as in the rest of the Old Testament, while Acts
+  15:16 on main has داوود.
+
 ### 3 John
 
 - شیخ as 2 John. Gaius is تو throughout (one reader, a friend).
