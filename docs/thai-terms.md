@@ -1061,7 +1061,6 @@ Reviewer questions for Galatians:
    that acceptable for public reading, or is ตัดตัวเองทิ้ง better at
    every level?
 6. 2:16 and 3:22 "faith in Jesus Christ" follows the English choice at
-   each level. Please check that the Thai does not blur the
-   alternative recorded in the footnote.
+   each level. Please check each place against the meaning decision.
 7. 6:11 Readable ends with "!" as the English does (ดูสิว่าตัวอักษร
    ใหญ่ขนาดไหน!). Does that tone suit Paul here?
