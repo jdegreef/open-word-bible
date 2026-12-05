@@ -2458,6 +2458,45 @@ For reviewers:
 - The poetry keeps formal diction (ایشان, آن‌گاه); is the Readable level
   plain enough for new readers?
 
+### Nahum
+
+- Nahum: ناحوم; the Elkoshite: القوشی (Balanced and Readable اهل القوش).
+  Oracle (1:1): وحی, as in Isaiah 13-23.
+- 1:2-3 echoes Exodus 34:6-7: دیرخشم (Literal) / دیر به خشم می‌آید
+  (Balanced), and «هرگز بی‌سزا نخواهد گذاشت» as in Exodus. Jealous: غیور.
+  Avenging: انتقام‌گیرنده; Readable follows the English "punishes" with
+  مجازات می‌کند.
+- 2:1 shares Isaiah 52:7's wording: «بر کوه‌ها پاهای مژده‌رسان … که صلح را
+  اعلام می‌کند» (Balanced «پاهای کسی که مژده می‌آورد … صلح را ندا می‌دهد»).
+  The worthless one (beliyaal, 1:11; 2:1): فرومایه.
+- Nineveh is "she" in Hebrew; Persian has no gender, so the Literal adds
+  [شهر] at 1:8 and 2:6. Nineveh and the king of Assyria are addressed as تو;
+  Judah is تو at Literal and Balanced, شما in the Readable.
+- Nations (goyim, 3:4-5): قوم‌ها; clans / peoples: طایفه‌ها; kingdoms:
+  مملکت‌ها. Prostitute: فاحشه (Literal) / روسپی (Balanced, Readable).
+- Locusts (3:15-17) follow Joel: yeleq ملخ جهنده, arbeh ملخ انبوه; the
+  Readable has ملخ‌ها and once مورملخ for "grasshoppers".
+- No-amon (3:8): نوآمون at Literal and Balanced; the Readable has «شهر تبس در
+  مصر» as the English has Thebes. Fortresses: دژها (Readable قلعه‌ها).
+  Bars: پشت‌بندها. Officials (3:17): صاحب‌منصبان.
+- "Declares the LORD of hosts" (2:14; 3:5): «{{divine_name:خداوند|یهوه}}
+  لشکرها می‌فرماید»; Readable می‌گوید.
+
+Names: ناحوم, القوش, نینوا, باشان, کرمل, لبنان, یهودا, یعقوب, اسرائیل,
+نوآمون, تبس, نیل, کوش, مصر, فوط, لیبیایی‌ها, آشور.
+
+For reviewers:
+
+- 1:5 Literal «زمین از حضور او برمی‌خیزد» for "the earth heaves before
+  him": is it clear, or should it read «به لرزه می‌افتد»?
+- 2:8 «مقرر شده است» follows the English "it is decided" for a disputed
+  Hebrew word (huzzab). Should the Literal keep a note of the uncertainty?
+- 3:13 «لشکریان تو در میانت زنان هستند» keeps the Hebrew image at Literal
+  and Balanced; the Readable gives only the sense. Acceptable?
+- 3:8 تبس: is this the form Persian readers know for Thebes (also طیوه or
+  تب in some works)?
+- 3:15 مورملخ in the Readable: natural, or better just ملخ‌های بسیار?
+
 ### Philemon
 
 - Paul says تو to Philemon and شما where the Greek is plural (verses 3, 22,
