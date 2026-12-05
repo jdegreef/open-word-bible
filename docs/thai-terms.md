@@ -936,3 +936,71 @@ Reviewer questions for 1 Corinthians:
    literal form clear?
 9. 16:22 Literal keeps มารานาธา untranslated. Should it carry a short
    gloss, or is the Balanced line enough?
+
+### 2 Corinthians
+
+| English | Thai | Note |
+|---|---|---|
+| comfort | การปลอบโยน, ปลอบโยน (L, B) / การปลอบใจ, ปลอบใจ (R) | 1:3-7; chapter 7 |
+| affliction | ความทุกข์ยาก (L) / ความยากลำบาก (B) / ความทุกข์ (R) | throughout |
+| grief, grieve (chapters 2 and 7) | ความโศกเศร้า, โศกเศร้า (L, B) / เศร้า (R) | "grief according to God" is ตามพระประสงค์ของพระเจ้า (L), ตามทางของพระเจ้า (B) |
+| ministry | พันธกิจ (L, B) / งาน (R) | 3:7-9; 4:1; 5:18; 6:3 |
+| glory (chapter 3-4) | สง่าราศี | "to the glory of God" stays พระสิริ, as in Romans; reviewer question 1 |
+| new / old covenant | พันธสัญญาใหม่ / พันธสัญญาเดิม | 3:6, 14 |
+| veil | ผ้าคลุม | 3:13-16 |
+| image of God (4:4) | พระฉายาของพระเจ้า (L, B) | Readable explains instead |
+| clay pots | ภาชนะดิน (L) / หม้อดิน (B, R) | 4:7 |
+| tent (5:1-4) | เต็นท์ | reviewer question 2 |
+| down payment | มัดจำ (L, B) / เงินงวดแรก (R) | 1:22; 5:5 |
+| judgment seat | บัลลังก์พิพากษา | 5:10 |
+| new creation | การทรงสร้างใหม่ | 5:17 |
+| reconcile, reconciliation | คืนดี, การคืนดี (L, B) / นำ…กลับมาหาพระองค์ (R) | 5:18-20 |
+| ambassadors | ทูต | 5:20 |
+| Beliar | เบลีอาร์ | 6:15; Readable adds ซึ่งคือมาร |
+| according to the flesh | ตามเนื้อหนัง (L) / ตามมาตรฐานของมนุษย์เท่านั้น (B) / แบบที่คนเห็นแก่ตัวทำ (R) | 1:17; 5:16; 10:2-3; 11:18 |
+| boast | โอ้อวด (L, B) / อวด (R); good sense ภูมิใจ | chapters 10-12; reviewer question 3 |
+| commend oneself | ยกย่องตนเอง (L) / แนะนำตนเอง (B, R) | 3:1; 5:12; 10:12, 18 |
+| super-apostles | อัครทูตชั้นยอด | 11:5; 12:11 |
+| generosity | ใจกว้างขวาง | chapters 8-9 |
+| grace (the collection) | พระคุณ (L) / ของถวายแห่งพระคุณ (B) / ของถวาย (R) | 8:6-7, 19 |
+| paradise | เมืองบรมสุขเกษม | 12:4, as in Luke 23:43 |
+| thorn in the flesh | หนามในเนื้อหนัง | 12:7 |
+| signs, wonders, powerful deeds | หมายสำคัญ การอัศจรรย์ การอิทธิฤทธิ์ | 12:12 |
+| fellowship of the Holy Spirit (13:13) | การมีส่วนร่วมในพระวิญญาณบริสุทธิ์ (L) / สามัคคีธรรมของพระวิญญาณบริสุทธิ์ (B) | reviewer question 5 |
+
+Names: ทิโมธี, สิลวานัส, ทิตัส, โตรอัส, มาซิโดเนีย, อาคายา, ยูเดีย,
+เอวา, ดามัสกัส, อาเรทัส, โมเสส, อับราฮัม.
+
+Register in 2 Corinthians:
+
+- Paul's "we" is เรา and his "I" is ข้าพเจ้า, following the English
+  number at each place. The church is ท่านทั้งหลาย (L) and พวกท่าน
+  (B, R).
+- God's speech in quotations (6:2, 6:16-18, 12:9) uses เรา and เจ้า.
+- The irony of chapters 11 and 12 keeps the English exclamation marks,
+  and Thai adds no softening particles.
+- Numbers written as words in English are words in Thai (สิบสี่ปี,
+  สี่สิบทีขาดหนึ่ง, สวรรค์ชั้นที่สาม).
+
+Reviewer questions for 2 Corinthians:
+
+1. Glory in chapters 3 and 4 is สง่าราศี (the shining of Moses' face),
+   while glory given to God is พระสิริ. Is the split natural, or should
+   one word serve?
+2. 5:1-4 keeps เต็นท์ for the body as a tent. Thai Bibles often say
+   เรือนดิน or พลับพลา. Which reads best?
+3. Paul's boasting is โอ้อวด at Literal and Balanced and อวด at
+   Readable, both negative in Thai, and ภูมิใจ where the sense is
+   plainly good (1:12-14; 7:4, 14; 8:24; 9:2-3). Please check each
+   place where the choice changes the tone.
+4. 5:21 is ทรงทำให้เป็นบาป at Literal and Balanced; Readable has
+   ทรงปฏิบัติต่อพระองค์ราวกับพระองค์เป็นบาปเอง. Please check against
+   the meaning decision.
+5. 13:13 has การมีส่วนร่วมในพระวิญญาณบริสุทธิ์ at Literal and
+   สามัคคีธรรมของพระวิญญาณบริสุทธิ์ at Balanced. Which do Thai churches
+   use in the benediction?
+6. 6:14 "unevenly yoked" is เข้าเทียมแอกอย่างไม่เสมอกัน. Is it clear
+   without the Readable explanation?
+7. 2:14 "leads us in triumph" is ทรงนำเราในขบวนแห่งชัยชนะ; Readable
+   adds that Paul is among the conquered. Please check that the Thai
+   does not read as Paul sharing the victor's honor.
