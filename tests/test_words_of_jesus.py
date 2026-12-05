@@ -52,6 +52,15 @@ class QuotationsTest(unittest.TestCase):
         # A sentence can end inside a speech a later one closes.
         self.assertEqual(quoted("他说：“你们要悔改，"), ["你们要悔改，"])
 
+    def test_thai_curly_quotes(self):
+        # Thai quotes like Chinese, “ ” outside and ‘ ’ inside, with no apostrophes.
+        self.assertEqual(quoted("พระเยซูตรัสว่า “จงตามเรามา”"), ["จงตามเรามา"])
+        text = "เขาทูลว่า “มีเขียนไว้ว่า ‘จงเตรียมทาง’”"
+        self.assertEqual(quoted(text), [text[text.index("“") + 1:-1]])
+        self.assertEqual([text[s:e] for s, e in markup.quotations(text, inner=True)], ["จงเตรียมทาง"])
+        self.assertEqual(quoted("จงทำวิถีของพระองค์ให้ตรง’” แล้วยอห์นก็มา", inside=True),
+                         ["จงทำวิถีของพระองค์ให้ตรง’"])
+
     def test_a_sentence_can_begin_or_end_inside_a_quotation(self):
         self.assertEqual(quoted('of the Spirit." Then he left.'), ["of the Spirit."])
         self.assertEqual(quoted('Jesus replied, "Truly, truly.'), ["Truly, truly."])
