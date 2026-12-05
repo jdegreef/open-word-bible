@@ -1831,6 +1831,69 @@ For reviewers:
 - قانع for autarkēs (4:11): does it carry contentment that does not depend
   on circumstances?
 
+### Nehemiah
+
+- **Carried over from Ezra**: house of God خانهٔ خدا (L, B) / معبد خدا (R);
+  the temple (hekal) هیکل (L) / معبد (B, R) (6:10-11); Nethinim نتینیم (L) /
+  خادمان معبد (B) / خادمان خانهٔ خدا (R); heads of the fathers' houses رؤسای
+  آبا (L) / سران خاندان‌ها (B) / رهبران خانواده‌ها (R); Beyond the River
+  ماورای نهر; governor (pehah) والی; Tirshatha ترشاتا (L) / فرماندار (B, R);
+  scribe کاتب, and معلم شریعت for Ezra at R. "Sons of Israel" is plain
+  بنی‌اسرائیل at L and `{{gender:اسرائیلیان|بنی‌اسرائیل}}` at B and R; other
+  "sons" with an English gender span are `{{gender:فرزندان|پسران}}` at L
+  (9:23-24, 13:16) and `{{gender:مردم|پسران}} یهودا` at B in 13:16.
+- **People around Nehemiah**: nobles نجیبان (L, B) / بزرگان (R); officials
+  صاحب‌منصبان; princes سروران (L) / صاحب‌منصبان (B) / رهبران (R); Nehemiah's
+  "young men" جوانان (L) / مردان or خادم (B, R); "brothers" برادران (L) and
+  خویشان, هم‌کیشان یهودی or همکاران لاوی at B and R, following the English.
+- **The wall** (3, 12): repaired تعمیر کرد; "at his side" در کنار او; a
+  second section قسمت دوم (L) / بخشی دیگر (B, R); "prince of (half) the
+  district" رئیس (نصف) ناحیهٔ (L) / سرپرست (B) / رهبر (R); the Angle زاویه
+  (L, B) / پیچ دیوار (R). Gates: دروازهٔ گوسفند، ماهی، یشانه، دره، خاکروبه،
+  چشمه، آب، اسب، شرقی، افرایم، نگهبانی, and Miphkad مفقاد (L) / بازرسی (B, R).
+  Towers and landmarks: برج صد، برج حننئیل، برج تنورها، دیوار پهن، چشمهٔ
+  اژدها، استخر پادشاه، استخر شلح، عوفل. Breaches رخنه‌ها (L, B) / شکاف‌ها (R).
+- **Arms and signals** (4): ram's horn کرنا (L, B) / شاخ قوچ (R); trumpets
+  شیپورها (12); spears, shields, bows and armor نیزه‌ها، سپرها، کمان‌ها و
+  زره‌ها.
+- **Debt** (5): interest ربا (L, B) / سود (R); mortgaging گرو گذاشتن; the
+  king's tax خراج پادشاه; the governor's food allowance نان والی (L) /
+  سهمیهٔ خوراک والی (B) / خوراکی که والی حق داشت بگیرد (R). Forty shekels
+  is `{{units:حدود ۴۶۰ گرم نقره|چهل شکل نقره}}` at B and R; a third of a
+  shekel `{{units:حدود ۴ گرم نقره|یک‌سوم شکل}}` (10:33); the minas of 7:70-71
+  حدود ۱۲۵۰ and حدود ۱۱۵۰ کیلوگرم نقره; darics دریک at every level.
+- **Chapter 7** reuses the Ezra 2 name table, so shared names are spelled
+  the same; names that differ in the Hebrew differ here too (عزریا، رعمیا،
+  نحمانی، مسفارت، نحوم; بنوی، حاریف، جبعون، سیعا، سوفرت، فریدا، ادون). The
+  English writes the numbers in figures; Persian writes them in words, with
+  تن at R.
+- **The law and worship** (8-10, 13): booths سایبان‌ها; solemn assembly محفل
+  مقدس (L) / گردهمایی رسمی (B) / گردهمایی ویژهٔ پایانی (R); Sabbath سبت (L) /
+  شبات (B, R); sackcloth پلاس; tithe ده‌یک (L, B) / یک‌دهم (R); firstfruits
+  نوبرها (L, B) / نخستین بخش محصول (R); wood offering هدیهٔ هیزم; bread of
+  the row نان چیده‌شده (L); grain offering هدیهٔ آردی; frankincense کندر
+  (L, B) / بخور (R); purify طاهر ساختن (L) / تطهیر کردن (B) / از نظر آیینی
+  پاک کردن (R); dedication of the wall تقدیس (L) / وقف (B, R); the two
+  thanksgiving choirs دو گروه شکرگزار (L) / دو گروه سرایندگان شکرگزار (B).
+- **The prayer of chapter 9**: Sea of Reeds دریای نی (L) / دریای سرخ (B, R),
+  manna من, pillar of cloud and fire ستون ابر، ستون آتش, stiff-necked
+  گردن‌کشی, as in Exodus; "gracious and compassionate" رئوف و رحیم (L) /
+  فیاض و رحیم (B) / مهربان و پر از رحمت (R); slow to anger دیرغضب (L) /
+  دیرخشم (B); hesed محبت وفادارانه (1:5, 9:17, 9:32, 13:14, 13:22);
+  blasphemies کفرها (L, B); deliverers نجات‌دهندگان (L) / رهانندگان (B).
+- **"Remember me, my God"**: «ای خدای من، … به یاد آور» at every level, with
+  «به نیکویی» (L), «به نیکی» (B) and «به من نیکی کن» (R) for "for good"
+  (5:19, 13:31).
+- **Address**: Nehemiah speaks to the king with تو at L and B and شما at R;
+  the king says تو; prayer to God uses تو; the people answer Nehemiah with
+  تو at L and B and شما at R (5:12).
+- **Names**: نحمیا پسر حکلیا, حنانی, سنبلط حورونی, طوبیا (عمونی), جشم عرب
+  (جشمو at L in 6:6), الیاشیب, شمعیا پسر دلایا, نوعدیه, یویاداع, یدوع; months
+  کسلو، نیسان، ایلول; Susa شوش; Kephirim کفیریم; Ono اونو; Ge-harashim
+  جی‌حراشیم (L, B) / درهٔ صنعتگران (R).
+- **Verse numbers** follow the Hebrew in this file (3:33-38 and 4:1-17 are
+  4:1-23 in English Bibles; 10:1 is 9:38).
+
 ### Colossians
 
 - Paul says شما to the Colossians, and تو in his word to Archippus (4:17).
