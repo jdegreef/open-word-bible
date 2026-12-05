@@ -583,7 +583,7 @@ Reviewer questions from Luke:
 | the Jews | พวกยิว (L) / พวกผู้นำชาวยิว or ชาวยิว (B, R), as the English level has it | throughout; reviewer question 8 |
 | his brothers | พวกน้องชายของพระองค์ | 7:3-10; reviewer question 11 |
 | Festival of Tabernacles; Festival of Dedication | เทศกาลอยู่เพิง; เทศกาลฉลองการถวายพระวิหาร | 7:2; 10:22 |
-| Solomon's Colonnade | เฉลียงของโซโลมอน | 10:23 |
+| Solomon's Colonnade | เฉลียงของซาโลมอน | 10:23 |
 | put out of the synagogue | ถูกขับออกจากธรรมศาลา (L, B) / ถูกไล่ออกจากธรรมศาลา (R) | 9:22; 12:42; 16:2 |
 | the good shepherd | ผู้เลี้ยงแกะที่ดี | 10:11, 14 |
 | lay down one's life | วางชีวิตลง (L) / สละชีวิต (B) / ยอมสละชีวิต (R) | 10:11-18; 13:37; 15:13 |
