@@ -1,3 +1,36 @@
+// The scripts a page wants once its text is on screen: those in its
+// <template id="owb-after-paint"> (the chapter reader, build_site.chapter_page),
+// run in order once the first paint has reached the screen, so the
+// stylesheet and fonts that paint waits for have the connection to
+// themselves, and the reader's first drawing of the text replaces text
+// already shown. A prerendered or hidden page runs them at once, so the
+// reader is ready when the page is shown.
+(function () {
+  "use strict";
+  var later = document.getElementById("owb-after-paint");
+  if (!later || !later.content) return;
+  var done = false;
+  function load() {
+    if (done) return;
+    done = true;
+    Array.prototype.forEach.call(later.content.querySelectorAll("script[src]"), function (old) {
+      var s = document.createElement("script");
+      s.src = old.getAttribute("src");
+      s.async = false;
+      document.body.appendChild(s);
+    });
+  }
+  if (document.prerendering || document.visibilityState !== "visible" || !window.PerformanceObserver) return load();
+  // "paint" entries come once the first paint is on screen; a second at most.
+  try {
+    new PerformanceObserver(function (entries, observer) {
+      observer.disconnect();
+      setTimeout(load, 0);
+    }).observe({ type: "paint", buffered: true });
+  } catch (e) { return load(); }
+  setTimeout(load, 1000);
+})();
+
 // Right to left (owb/languages.py; docs/adding-a-language.md). A page in a
 // language written right to left is <html dir="rtl">; while any reading
 // language is, each page names the codes written right to left in its
@@ -1483,7 +1516,7 @@ window.OWBRenumber = (function () {
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem("owb.settings") || "{}") || {}; } catch (e) { /* defaults */ }
   buttons.forEach(function (b) { b.addEventListener("click", function () { set(b.getAttribute("data-lvl")); }); });
-  sw.hidden = false;
+  // The page draws it at Balanced with the switch shown (build_site.hero_demo).
   set(/^[LBR]$/.test(saved.level) ? saved.level : "B");
 })();
 
