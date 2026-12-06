@@ -2358,6 +2358,45 @@ For reviewers:
 - The body imagery (4:5, 7:2-9) is kept as plainly as the English at every
   level; is any wording too blunt for public reading?
 
+### Habakkuk
+
+- Habakkuk: حبقوق. Oracle (1:1): وحی. Chaldeans: کلدانیان (Literal,
+  Balanced); the Readable has بابلیان as the English has Babylonians. The
+  Chaldean nation is singular او in the Literal, as in Hebrew, and plural
+  آنها in Balanced and Readable.
+- 2:4: «پارسا به وفاداری خود زیست خواهد کرد». The verb matches the New
+  Testament quotations (Romans 1:17, Galatians 3:11, Hebrews 10:38), which
+  have به ایمان after the Greek; here the Hebrew emunah is وفاداری. No
+  gender span: خود carries none.
+- 1:5 is quoted in Acts 13:41 from the Greek; the Persian keeps «در شگفت
+  شوید» and «در روزگار شما کاری می‌کنم» in common.
+- 2:14 follows Isaiah 11:9: «چنان که آب‌ها دریا را می‌پوشاند» (Literal),
+  «که دریا از آب پر است» (Balanced).
+- Nations (goyim): قوم‌ها; peoples (ammim): ملت‌ها; leummim (2:13):
+  طایفه‌ها. Instruction (torah, 1:4): تعلیم. Violence (hamas): خشونت.
+- Woe (2:6-19): «وای بر» / Readable «چه هولناک خواهد بود برای». Sheol:
+  شئول (Literal, Balanced) / گور (Readable). Carved image بت تراشیده, cast
+  image بت ریخته‌شده (Balanced تمثال فلزی).
+- 3:1 shigionoth: شگیونوت, after شگایون in Psalm 7. Selah: سلاه. 3:19 «برای
+  رهبر سرایندگان: با سازهای زهی» as in Psalm 4.
+- 3:13 your anointed: مسیح خود (Literal) / مسح‌شدهٔ خود (Balanced) /
+  پادشاه برگزیدهٔ خود (Readable). 3:19 "GOD my Lord": «{{divine_name:خدا|یهوه}}،
+  خداوند من» (Literal), «خداوند {{divine_name:خدا|یهوه}}» (Balanced,
+  Readable).
+
+Names: حبقوق, کلدانیان, لبنان, تیمان, فاران, کوشان, مدیان.
+
+For reviewers:
+
+- 2:4 وفاداری beside the New Testament's ایمان: is the link to Romans 1:17
+  still plain to a Persian reader, or should a note be added?
+- 1:11 and 2:5 are difficult in Hebrew; the Persian follows the English
+  renderings. Please check they read sensibly.
+- 2:16 «نامختونی‌ات آشکار شود» for "be exposed as uncircumcised": clear?
+- 3:1 شگیونوت: transliterate, or follow the Readable's «مانند سرود»?
+- 3:9 «تیرها به کلامی سوگند داده شدند» (Literal): too obscure even for the
+  Literal?
+
 ### Titus
 
 - Follows 1-2 Timothy: Paul says تو to Titus; مشایخ (1:5) and ناظر (1:7)
