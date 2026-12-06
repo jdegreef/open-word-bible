@@ -1818,3 +1818,76 @@ Reviewer questions for 1 Peter:
 8. The kiss of greeting is spelled จุบ here (5:14) and both จุบ and
    จูบ appear in earlier books. Which spelling should the whole
    translation use?
+
+### 2 Peter
+
+| English | Thai | Where |
+| --- | --- | --- |
+| Simeon Peter | ซีเมโอน เปโตร | 1:1 |
+| slave / servant | ทาส (L) / ผู้รับใช้ (B, R) | 1:1 |
+| our God and Savior Jesus Christ | พระเยซูคริสต์ พระเจ้าและพระผู้ช่วยให้รอดของเรา | 1:1; reviewer question 1 |
+| godliness | ความยำเกรงพระเจ้า; Readable ชีวิตที่ยำเกรงพระเจ้า | 1:3, 6-7; 3:11 |
+| excellence / goodness | คุณธรรม (L) / ความดี (B, R) | 1:3, 5 |
+| divine nature | พระลักษณะของพระเจ้า | 1:4; reviewer question 2 |
+| decay, corruption | ความเสื่อมสลาย | 1:4; 2:19 |
+| tent (the body) | เต็นท์ | 1:13-14 |
+| coming | การเสด็จมา; Readable เสด็จกลับมา | 1:16; 3:4 |
+| majesty, Majestic Glory | ความโอฬาร (L), พระสิริอันโอฬาร | 1:16-17 |
+| morning star | ดาวประจำรุ่ง | 1:19 |
+| prophecy | คำเผยพระวจนะ | 1:19-21 |
+| false teachers | ผู้สอนเท็จ | 2:1 |
+| Master | องค์เจ้านาย | 2:1 |
+| Tartarus | ทาร์ทารัส | 2:4; reviewer question 3 |
+| ungodly | คนอธรรม (L, B) / คนที่ไม่ให้เกียรติพระองค์ (R) | 2:5-6; 3:7 |
+| godly | ผู้ยำเกรงพระเจ้า (L, B) / คนที่ให้เกียรติพระองค์ (R) | 2:9 |
+| glorious ones | ผู้ทรงสง่าราศีทั้งหลาย | 2:10; reviewer question 4 |
+| blaspheme, slander | กล่าวหมิ่นประมาท (L) / ใส่ร้าย (B) / ดูหมิ่น (R) | 2:2, 10-12 |
+| lawless | คนไร้ธรรมบัญญัติ | 2:7; 3:17 |
+| word of God (creation) | พระดำรัสของพระเจ้า | 3:5, 7 |
+| elements | ธาตุ | 3:10, 12; reviewer question 5 |
+| day of the Lord / day of God | วันขององค์พระผู้เป็นเจ้า / วันแห่งพระเจ้า | 3:10, 12 |
+
+Names: ซีเมโอน เปโตร, โนอาห์, โลท, โสโดม, โกโมราห์, บาลาอัม,
+โบโสร์, เปาโล.
+
+Register and style in 2 Peter:
+
+- Peter writes as ข้าพเจ้า, and as เรา where he speaks for the
+  apostles (1:16-18). The readers are ท่านทั้งหลาย at Literal and
+  พวกท่าน at Balanced and Readable. "Beloved" is ท่านที่รักทั้งหลาย
+  at Literal and เพื่อนที่รักทั้งหลาย at Balanced and Readable.
+- The Father's words at 1:17 use เรา for God and ท่าน for the Son,
+  as at Matthew 17:5.
+- "Lord" in chapter 3 is องค์พระผู้เป็นเจ้า, with no divine-name span,
+  as in the English.
+- The scoffers' question (3:4) opens in one sentence and closes in
+  the next, as in the English.
+- The proverbs at 2:22 have quotation marks at Balanced and Readable
+  only, as in the English. Literal has สุนัข and สุกร, Readable หมา
+  and หมู.
+
+Reviewer questions for 2 Peter:
+
+1. 1:1 "our God and Savior Jesus Christ" puts the name first in Thai
+   (พระเยซูคริสต์ พระเจ้าและพระผู้ช่วยให้รอดของเรา), so both titles
+   belong to Jesus, as in the English. Please check that it cannot be
+   read as two persons.
+2. 1:4 "sharers of the divine nature" is ผู้มีส่วนในพระลักษณะของพระเจ้า.
+   Is พระลักษณะ (character, attributes) the right word, or would
+   สภาพของพระเจ้า or ธรรมชาติของพระเจ้า be closer?
+3. 2:4 keeps the name Tartarus (ทาร์ทารัส) at every level, as the
+   English does; Readable adds "the deepest prison". Would Thai
+   readers be better served by นรก or ขุมลึก at Balanced?
+4. 2:10 "glorious ones" is ผู้ทรงสง่าราศีทั้งหลาย, with ทรง. Is the
+   royal prefix right for beings who may be fallen angels?
+5. 3:10, 12 "the elements" is ธาตุ. Does that suggest the four
+   elements of Thai traditional thought (ดิน น้ำ ลม ไฟ) too
+   strongly?
+6. 3:10 "the earth and the works in it will be found" is จะถูกพบ at
+   Literal and จะถูกเปิดโปง at Balanced. Is เปิดโปง (exposed) too
+   negative for the Balanced "found out"?
+7. 2:15 Balaam's father is โบโสร์, following the Greek spelling the
+   English keeps (Bosor). Thai Bibles have เบโอร์ here. Which should
+   stand?
+8. 2:17 "the gloom of darkness" is ความมืดมนแห่งความมืด at Literal.
+   Jude 13 should use the same words; please compare the two.
