@@ -2105,3 +2105,124 @@ Reviewer questions for Jude:
 7. Verse 19 Literal "natural people" is คนฝ่ายธรรมชาติ. 1 Corinthians
    2:14 has the same Greek word as มนุษย์ธรรมดา. Should the two
    agree?
+
+### Revelation
+
+| English | Thai | Where |
+| --- | --- | --- |
+| revelation | วิวรณ์ | 1:1 |
+| slaves / servants (of God) | ทาส (L) / ผู้รับใช้ (B, R) | 1:1 and throughout |
+| who is, who was, who is coming | ผู้ทรงเป็นอยู่ ผู้ทรงเคยเป็นอยู่ และผู้กำลังจะเสด็จมา | 1:4, 8; 4:8 |
+| the Almighty | ผู้ทรงฤทธานุภาพสูงสุด | 9 times |
+| Lord God | องค์พระผู้เป็นเจ้าพระเจ้า | throughout |
+| Alpha and Omega; first and last; beginning and end | อัลฟาและโอเมกา; เบื้องต้นและเบื้องปลาย; ปฐมและอวสาน (L, B) / จุดเริ่มต้นและจุดจบ (R) | 1:8, 17; 21:6; 22:13 |
+| throne | พระที่นั่ง (God, the Lamb) / บัลลังก์ (elders, Satan, the beast, the judges of 20:4) | throughout |
+| Lamb | พระเมษโปดก (L, B) / ลูกแกะ (R), with royal verbs | 5:6 onward; reviewer question 2 |
+| elders | ผู้อาวุโส | 4:4 onward; reviewer question 3 |
+| living creatures | สิ่งมีชีวิต (counted with ตน) | 4:6 onward |
+| scroll; seal; sealed | หนังสือม้วน; ตรา; ประทับตรา | 5-8; 7:3; 10:4; 22:10 |
+| trumpet; bowl; censer | แตร; ขัน; กระถางไฟ | 8-11; 15-16; 8:3 |
+| lampstand | คันประทีป | 1:12; 2:1, 5; 11:4 |
+| saints | ธรรมิกชน (L) / ประชากรบริสุทธิ์ของพระเจ้า (B) / ประชากรของพระเจ้า (R) | throughout |
+| endurance | ความทรหด (L, B) / อดทนต่อไป, ยืนหยัดต่อไป (R) | 1:9; 2:2, 19; 13:10; 14:12 |
+| the one who overcomes | ผู้ที่ชนะ (L) / ทุกคนที่ชนะ (B) / ทุกคนที่ได้ชัยชนะ (R) | 2-3; 21:7 |
+| repent | กลับใจ (L, B) / หันจากบาป, เปลี่ยนทาง (R) | 2-3; 9:20-21; 16:9, 11 |
+| paradise | เมืองบรมสุขเกษม (L) / อุทยานสวรรค์ (B, R) | 2:7; reviewer question 4 |
+| Nicolaitans | พวกนิโคเลาส์ | 2:6, 15; reviewer question 5 |
+| Hades | ฮาเดส (L) / แดนคนตาย (B, R) | 1:18; 6:8; 20:13-14 |
+| abyss | เหวลึก (L, B) / เหวไร้ก้น (R) | 9:1-2, 11; 11:7; 17:8; 20:1, 3 |
+| woe | วิบัติ (L, B) / น่ากลัวยิ่งนัก, เรื่องน่ากลัว (R) | 8:13; 9:12; 11:14; 12:12; 18 |
+| plague | ภัยพิบัติ | 9:18 onward |
+| dragon; serpent | มังกร; งู (งูดึกดำบรรพ์ L, B / งูโบราณ R) | 12-13; 16:13; 20:2; reviewer question 6 |
+| beast | สัตว์ร้าย | 11:7; 13 onward |
+| mark (of the beast) | เครื่องหมาย | 13:16 onward |
+| image (of the beast) | รูปจำลอง (L, B) / รูปปั้น (R) | 13:14 onward |
+| worship | นมัสการ; Readable has กราบไหว้ for the beast, the dragon and idols | throughout |
+| false prophet | ผู้เผยพระวจนะเท็จ | 16:13; 19:20; 20:10 |
+| unclean spirit | วิญญาณชั่ว, as in the Gospels | 16:13; 18:2 |
+| fury; wrath (of God) | ความเดือดดาล; พระพิโรธ (R พระพิโรธ for both) | 14:10; 15-16; 19:15 |
+| great prostitute | หญิงโสเภณีคนสำคัญ | 17:1; 19:2 |
+| Babylon the great | บาบิโลนมหานคร | 14:8; 16:19; 17:5; 18 |
+| abominations | สิ่งน่าสะอิดสะเอียน (L, B) / สิ่งน่ารังเกียจ (R) | 17:4-5; 21:27 |
+| King of kings and Lord of lords | จอมกษัตริย์เหนือกษัตริย์ทั้งหลายและจอมเจ้านายเหนือเจ้านายทั้งหลาย, as 1 Timothy 6:15 | 17:14; 19:16 |
+| Word of God (the rider's name) | พระวาทะของพระเจ้า | 19:13 |
+| wedding of the Lamb | งานอภิเษกสมรสของพระเมษโปดก (L, B) / งานแต่งงานของลูกแกะ (R) | 19:7, 9 |
+| lake of fire | บึงไฟ | 19:20; 20:10, 14-15; 21:8 |
+| first resurrection; second death | การเป็นขึ้นจากตายครั้งแรก; ความตายครั้งที่สอง | 20:5-6, 14; 21:8 |
+| book of life | หนังสือแห่งชีวิต | 3:5; 13:8; 17:8; 20:12, 15; 21:27 |
+| new Jerusalem; holy city | เยรูซาเล็มใหม่; นครบริสุทธิ์ | 3:12; 21:2, 10 |
+| tree of life; water of life | ต้นไม้แห่งชีวิต; น้ำแห่งชีวิต | 2:7; 21:6; 22:1-2, 14, 17, 19 |
+| Come! (to Christ) | เชิญเสด็จมาเถิด | 22:17, 20 |
+| Come! (the living creatures, the angel) | มาเถิด | 6:1-7; 17:1; 21:9 |
+| choinix; denarius | {{units:ประมาณหนึ่งลิตร\|หนึ่งคอยนิกซ์}}; {{units:ค่าจ้างหนึ่งวัน\|หนึ่งเดนาริอัน}} | 6:6; reviewer question 7 |
+| stadia; cubits; talent | สทาดิออน; ศอก; ตะลันต์, metric by default at Balanced and Readable | 14:20; 21:16-17; 16:21 |
+
+Names: ยอห์น, ปัทมอส, เอเฟซัส, สเมอร์นา, เปอร์กามัม, ธิยาทิรา, ซาร์ดิส,
+ฟีลาเดลเฟีย, เลาดีเซีย, อันทิพาส, บาลาอัม, บาลาค, เยเซเบล, ดาวิด,
+ยูดาห์, รูเบน, กาด, อาเชอร์, นัฟทาลี, มนัสเสห์, สิเมโอน, เลวี,
+อิสสาคาร์, เศบูลุน, โยเซฟ, เบนยามิน, อาบัดโดน, อปอลลิโยน, ยูเฟรติส,
+มีคาเอล, ศิโยน, บาบิโลน, อารมาเกดโดน, โมเสส, โสโดม, อียิปต์, โกก,
+มาโกก. The stones of 21:19-20 are แจสเปอร์, ไพลิน, คาลเซโดนี, มรกต,
+ซาร์โดนิกซ์, คาร์เนเลียน, คริโซไลต์, เบริล, บุษราคัม, คริโซเพรส,
+ไฮยาซินธ์, อเมทิสต์.
+
+Register and style in Revelation:
+
+- John writes as ข้าพเจ้า. The risen Christ and God say เรา and call
+  John and the churches เจ้า (plural พวกเจ้า, เจ้าทั้งหลาย), with plain
+  verbs of themselves; the narrator gives them royal verbs and royal
+  body words (พระเศียร, พระเนตร, พระหัตถ์, พระโอษฐ์, พระพักตร์).
+- Angels and elders are ท่าน in the narration and say ท่าน to John;
+  John answers นายเจ้าข้า (L) or ท่านเจ้าข้า (7:14). Prayer and praise
+  to God use ข้าพระองค์ทั้งหลาย and พระองค์.
+- The dragon, the beasts and the locusts are มัน; the prostitute and
+  Babylon are นาง, and Babylon is เจ้า when addressed (18:10, 14,
+  22-23).
+- Numbers written as digits in the English stay digits (144,000,
+  12,000, 1,260, 7,000, 666, 200,000,000); number words stay words
+  (สี่สิบสองเดือน, พันปี). Literal 9:16 keeps the Greek's "two myriads
+  of myriads" as สองหมื่นคูณด้วยหมื่น.
+- Where the English Balanced breaks a quotation with "he said", the
+  Thai has กล่าวว่า “…” และ “…” (10:8, 9; 11:17; 14:13; 17:1; 18:21;
+  19:10; 21:9; 22:9).
+- The refrain of the seven letters is the same each time at each
+  level (ผู้ใดมีหู ก็ให้ผู้นั้นฟังสิ่งที่พระวิญญาณตรัสแก่คริสตจักรทั้งหลาย
+  at Literal).
+- Square brackets at Literal are written with no space on either
+  side, as in the Gospels. This PR also removes the spaces that the
+  Hebrews to Jude drafts had around them.
+
+Reviewer questions for Revelation:
+
+1. The risen Christ says เจ้า to John and to the churches, where the
+   Gospels have Jesus say ท่าน, พวกท่าน to the disciples. Is เจ้า
+   right for the exalted Lord speaking from heaven, or does the
+   change from the Gospels jar?
+2. "Lamb" is พระเมษโปดก at Literal and Balanced and ลูกแกะ (with
+   royal verbs) at Readable. Is ลูกแกะทรง... natural, or should
+   Readable say พระเมษโปดก too and explain it once?
+3. The twenty-four "elders" are ผู้อาวุโส, while church elders in
+   the letters are ผู้ปกครอง. Is the difference helpful, or should
+   the same word be used?
+4. "Paradise" (2:7) is เมืองบรมสุขเกษม at Literal and อุทยานสวรรค์ at
+   Balanced and Readable. Luke 23:43 and 2 Corinthians 12:4 should
+   agree with whichever the reviewer prefers.
+5. "Nicolaitans" is พวกนิโคเลาส์. Is that form recognised, or would
+   พวกนิโคเลาส์นิยม be clearer?
+6. "Dragon" is มังกร. Older Thai Bibles have พญานาค; is มังกร the
+   better word for today's readers, given what each creature means
+   in Thai culture?
+7. 6:6 gives the grain measure as ประมาณหนึ่งลิตร with คอยนิกซ์ as
+   the original unit. Is คอยนิกซ์ a usable transliteration?
+8. "Woe" is วิบัติ at Literal and Balanced, and Readable has
+   น่ากลัวยิ่งนัก for the cry and เรื่องน่ากลัว for the three woes. Does
+   the Readable wording carry enough weight?
+9. 12:5 gives the woman's son a royal verb for his rule (จะทรงเลี้ยงดู,
+   จะทรงปกครอง) but plain words for his birth and being caught up.
+   Should the whole verse be royal?
+10. 22:17 "Come!" is เชิญเสด็จมาเถิด, a prayer to Christ, following
+    the meaning decision; the other reading (an invitation to the
+    hearers) would be มาเถิด. Is the royal form right here?
+11. 13:18 "the number of a human" is เลขของมนุษย์; Readable has
+    "it stands for a person" (เลขนั้นหมายถึงคนคนหนึ่ง). Is the
+    difference between the levels clear in Thai?
