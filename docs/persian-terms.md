@@ -2180,6 +2180,63 @@ For reviewers:
 - Poetic register: the Literal keeps omitted copulas in brackets; check
   that the Balanced lines scan when read aloud.
 
+### Zechariah
+
+- Zechariah son of Berechiah, son of Iddo: زکریا پسر برکیا، پسر عدو. Joshua,
+  Zerubbabel, Darius, والی and کاهن اعظم as in Haggai. Months: شباط, کسلو.
+- The angel who talked with me: «فرشته‌ای که با من سخن می‌گفت» (Readable
+  «حرف می‌زد»). The angel of the LORD: فرشتهٔ {{divine_name:خداوند|یهوه}}.
+  "My lord" to the angel: ای سرورم. The Lord of all the earth (4:14; 6:5):
+  خداوند تمامی زمین.
+- 3:1-2 the satan: شیطان (Literal) / مدعی (Balanced, Readable), as in Job
+  1-2. «تو را توبیخ کند» matches Jude 9.
+- The Branch (3:8; 6:12): شاخه, as in Jeremiah 23:5. My servant: خادم من.
+- Vision vocabulary: myrtles درختان مورد; horns شاخ‌ها; craftsmen صنعتگران
+  (Readable استادکاران); measuring line ریسمان اندازه‌گیری; lampstand
+  چراغدان; flying scroll طومار پران; ephah ایفه (Literal) / سبد ایفه
+  (Balanced) / «سبد بزرگی برای پیمانه کردن غله» (Readable); Wickedness
+  شرارت; Shinar شنعار (Readable سرزمین بابل).
+- 5:2 units: Balanced and Readable have {{units:حدود ۹ متر|بیست ذراع}} and
+  {{units:حدود ۴٫۵ متر|ده ذراع}}; the Literal has the cubits in words.
+- 4:6 «نه به قدرت و نه به قوت، بلکه به روح من». 4:7 the shout is a third
+  level of quotation and takes «» again inside “ ”.
+- House / temple as in Haggai: خانه (bayit), هیکل at Literal for hekal,
+  معبد elsewhere.
+- Loyal love (hesed, 7:9): محبت وفادارانه / محبت پایدار / محبت همیشگی.
+  Former prophets: انبیای پیشین. Jealous for Zion: «برای صهیون غیرت دارم».
+- Nations (goyim): قوم‌ها; peoples (ammim): ملت‌ها; clans (mishpachot,
+  12:12-14): طایفه‌ها (Readable خاندان‌ها).
+- Quoted in the New Testament: 9:9 keeps «پادشاهت نزد تو می‌آید … فروتن و
+  سوار بر الاغ، بر کرّه‌ای» with Matthew 21:5; 11:12-13 «سی پارهٔ نقره» and
+  کوزه‌گر with Matthew 26:15; 27:9-10; 12:10 «بر آن که نیزه زدند» with John
+  19:37; 13:7 «شبان را بزن، و گوسفندان پراکنده شوند» with Matthew 26:31.
+- 11:7 the two staffs: لطف (Favor) and پیوند (Union). 14:16-19 Festival of
+  Booths: عید خیمه‌ها. 14:11 ban of destruction: «حرام شدن برای نابودی»
+  (Literal) / «برای نابودی وقف شدن» (Balanced), as in Joshua.
+- Gender spans kept where Persian has a real choice: 4:1, 7:9-10 and 8:17
+  at Literal, and {{gender:ده نفر|ده مرد}} at 8:23 on all levels. The
+  "their/his" spans are dropped (خود).
+
+Names: زکریا, برکیا, عدو, داریوش, یشوع, یوصاداق, زروبابل, شنعار, حلدای,
+طوبیا, یدعیا, یوشیا, صفنیا, حالم, حین, بیت‌ئیل, شرآصر, رجم‌ملک, حدراخ, دمشق,
+حمات, صور, صیدون, اشقلون, غزه, عقرون, اشدود, یبوسی, افرایم, یونان, جلعاد,
+لبنان, باشان, اردن, هددرمون, مجدو, ناتان, لاوی, شمعی, عزیا, آصل, عربه, جبع,
+رمون, بنیامین, حننئیل.
+
+For reviewers:
+
+- 3:1 شیطان at Literal against مدعی at Balanced: the Hebrew has the
+  article. Is the split acceptable, as in Job?
+- 6:11, 14 the Literal keeps the plural تاج‌ها of the Hebrew; Balanced and
+  Readable have one crown. Clear enough?
+- 11:13 «آن بهای گران» is ironic in Hebrew; does the irony come through, or
+  does it need the Readable's plain statement at every level?
+- 12:10 «بر من خواهند نگریست، بر آن که نیزه زدند؛ و برای او …» keeps the
+  Hebrew shift from "me" to "him". Please check it reads as intended.
+- 13:6 «در میان دست‌های تو» (Literal) against «بر سینهٔ تو» (Balanced).
+- 14:5 آصل and 12:11 هددرمون: are these the forms Persian readers know?
+- 14:6 is uncertain in Hebrew; the Persian follows the English.
+
 ### 2 Thessalonians
 
 - Follows 1 Thessalonians: شما for the church,
