@@ -67,6 +67,8 @@ LEANS = {
            "dann ", "auch ", "ebenso", "genauso", "nun "),
     "nl": ("want ", "daarom", "dus ", "zo ", "maar ", "en ", "toen ", "dan ", "ook ", "evenzo", "op dezelfde manier",
            "nu "),
+    "ha": ("gama ", "domin ", "don haka", "saboda haka", "saʼan nan", "amma ", "kuma ", "to ",
+           "haka kuma", "kamar haka"),
     "th": ("เพราะ", "เพราะว่า", "ดังนั้น", "เพราะฉะนั้น", "แต่", "และ", "แล้ว", "จากนั้น", "ถึงกระนั้น", "ในทำนองเดียวกัน", "ฉะนั้น"),
     "bn": ("কারণ ", "কেননা", "তাই ", "সুতরাং", "এইজন্য", "এজন্য", "কিন্তু ", "আর ", "এবং ", "তখন ", "তারপর", "তবুও", "একইভাবে"),
 }

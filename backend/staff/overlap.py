@@ -39,8 +39,8 @@ _spec.loader.exec_module(ngram)
 # Every reading language needs one (backend_tests/test_admin.py checks).
 EDITION_LANGUAGE = {"en": "eng", "es": "spa", "fr": "fra", "sw": "swh", "vi": "vie", "ko": "kor", "pt": "por",
                     "am": "amh", "hi": "hin", "ru": "rus", "uk": "ukr", "ja": "jpn",
-                    "id": "ind", "zh": "zho", "ar": "arb", "tl": "tgl", "fa": "pes", "pa": "pan", "ur": "urd",
-                    "bn": "ben", "th": "tha", "de": "deu", "nl": "nld"}
+                    "id": "ind", "zh": "zho", "ar": "arb", "tl": "tgl", "fa": "pes", "pa": "pan",
+                    "ha": "hau", "ur": "urd", "bn": "ben", "th": "tha", "de": "deu", "nl": "nld"}
 LEVELS = ("L", "B", "R")
 TOP = 25
 
