@@ -672,3 +672,126 @@ wording other books must match.
 - **Quotations first worded in Luke and John**: Isaiah 53:12 (Luke 22:37),
   Hosea 10:8 (23:30), Psalm 31:5 (23:46), Psalm 69:9 (John 2:17), Isaiah
   53:1 (12:38), Psalm 41:9 (13:18).
+
+### Acts
+
+- **Address**: the apostles take honorific forms from Acts on. Saul is
+  plain while he persecutes and honorific from his baptism (9:18).
+  Speakers say আপনারা to crowds and councils; Stephen turns to তোমরা for
+  his accusation (7:51-53); Paul says আপনি to Felix, Festus and Agrippa,
+  who say তুমি to him. Centurions (Cornelius, Julius) are plain, as in the
+  Gospels; rulers in office (Gallio, Felix, Festus, Agrippa, Lysias) are
+  honorific.
+- **Names**: থিয়ফিল, বর্শব্বা, যুষ্ট, মত্থিয়, হকলদামা; পার্থীয়, মাদীয়,
+  এলমীয়, কাপ্পাদকিয়া, লিবিয়া, ক্রীতীয়, আরবীয়; শলোমনের বারান্দা, সুন্দর
+  দরজা; হনানিয়, সাফীরা, গমলীয়েল, থুদা; প্রখর, নীকানোর, তীমোন, পার্মিনা,
+  নিকলায়; হারণ, কল্দীয়, শিখিম, হমোর, মিদিয়ন, মোলক, রিফন; গাজা, কান্দাকি,
+  অসদোদ, অননিয়, লুদ্দা, ঐনিয়, শারোণ, যাফো, টাবিথা, দর্কা; ফৈনীকিয়া,
+  সাইপ্রাস (not কুপ্র), আগাব, ক্লৌদিয়, রোদা, ব্লাস্ত, লূকিয়, মনহেম, সিলুকিয়া,
+  সালামী, পাফ, বর-যীশু, সের্গিয় পৌল, ইলুমা, পর্গা, পাম্ফুলিয়া, পিষিদিয়ার
+  আন্তিয়খিয়া, ইকনিয়; লুস্ত্রা, দর্বী, লুকায়নিয়া, আত্তালিয়া, জিউস, হার্মিস,
+  বার্শব্বা, মুশিয়া, বিথুনিয়া, ত্রোয়া, সামোথ্রাকি, নিয়াপলি, লুদিয়া, আম্ফিপলি,
+  আপল্লোনিয়া, বিরয়া, আরেয়পাগ, দিয়োনুষিয়, দামারি, ইপিকুরীয়, স্তোয়িকীয়;
+  গাল্লিয়ো, সোস্থিনি, কিংক্রিয়া, তুরান্ন, স্কিবা, দীমীত্রিয়, আর্তেমিস, ইরাস্ত,
+  গায়ো, আরিষ্টার্খ, সোপাত্র, সিকুন্দ, তুখিক, ত্রফিম, উতুখ, মিলেত, পাতারা,
+  তলেমায়ি; ক্লৌদিয় লুষিয়, ফীলিক্স, তর্তুল্ল, দ্রুষিল্লা, পর্কিয় ফীষ্ট, আগ্রিপ্প,
+  বর্ণীকী, যুলিয়, আন্তিপাত্রি, আদ্রামুত্তিয়, মুরা, লুকিয়া, কনীদ, সুন্দর
+  পোতাশ্রয়, কৌদা, আদ্রিয়া সাগর, মাল্টা, পুব্লিয়, সুরাকুসা, রীগিয়, পুতিয়লী,
+  আপ্পিয়ের বাজার, তিন সরাইখানা.
+- **Terms**: পথ (the Way); খ্রীষ্টিয়ান (Christian, no span); মন্দিরের
+  রক্ষীদের প্রধান; পাতাল (L, B) / মৃতদের জগৎ (R) for Hades; সেবক for *pais*
+  of Jesus; চিহ্ন ও অদ্ভুত লক্ষণ (L) for signs and wonders; যিহূদী ধর্মে
+  দীক্ষিত (proselyte); ঈশ্বরভক্ত (God-fearer); গ্রীকভাষী যিহূদী
+  (Hellenists); কুলপতি (patriarchs); ভাবাবেশ (trance); রাজ্যপাল (L, B) /
+  রোমীয় শাসনকর্তা (R) for proconsul; সহস্রপতি (tribune); শতপতি; সেনানিবাস
+  (barracks); বিচারাসন; নগরাধ্যক্ষ (magistrates); নগরের লিপিকার; ওঝা
+  (exorcists); মানত (vow); সুসমাচার-প্রচারক; মহামান্য; বাঁও (fathom, with a
+  units span).
+- **Quotations first worded in Acts**: Psalm 69:25 and 109:8 (1:20); Joel
+  2:28-32 (2:17-21; 2:21 as Romans 10:13); Psalm 16:8-11 (2:25-28); Deut
+  18:15 (3:22, 7:37); Genesis 22:18 (3:25); Psalm 2:1-2 (4:25-26); the
+  Genesis and Exodus quotations of Stephen's speech, Amos 5:25-27 and
+  Isaiah 66:1-2 (chapter 7); Isaiah 53:7-8 (8:32-33); Isaiah 55:3, Habakkuk
+  1:5, Isaiah 49:6 (13:34-47); Amos 9:11-12 (15:16-18); Exodus 22:28 (23:5).
+
+### The letters
+
+- **Address**: the writer says তোমরা to a church and তুমি to one person
+  (Timothy, Titus, Philemon, Gaius, the elect lady), never আপনারা. Paul's
+  imagined debater (Romans 2:1, 9:20) is তুমি. Co-workers (Timothy, Titus,
+  Apollos, Epaphroditus, Tychicus) are honorific; deserters and false
+  teachers plain.
+- **Recurring wording**: *mē genoito* এমন যেন না হয়! (L), কখনোই না! (B),
+  একেবারেই না! (R); wrath ক্রোধ (L, B), রাগ (R); image (*eikōn*) প্রতিমূর্তি,
+  never প্রতিমা; *sarx* মাংস (L), মানবীয় স্বভাব (B), পাপপূর্ণ স্বভাব (R) where
+  the sinful nature is meant; *hilastērion* প্রায়শ্চিত্ত (L),
+  প্রায়শ্চিত্তের বলি (B); condemnation দণ্ডাজ্ঞা; sanctification
+  পবিত্রীকরণ (L), পবিত্রতা (B, R); reconcile পুনর্মিলিত করা; *charisma*
+  বরদান (R দান), অনুগ্রহ-দান where it means God's gift of grace (Romans
+  5:15-16, 11:29); tongues ভাষা (L), বিশেষ ভাষা (B, R); *oikodomē* গঠন (L),
+  গড়ে তোলা (B); *sophia* প্রজ্ঞা (L, B), জ্ঞান (R), kept apart from *gnōsis*
+  জ্ঞান; *porneia* যৌন অনৈতিকতা (L, B), যৌন পাপ (R); comfort সান্ত্বনা;
+  affliction ক্লেশ (L), কষ্ট (B), বিপদ (R); *arrabōn* বায়না; *diakonia*
+  সেবাকাজ; boasting গর্ব (R বড়াই for the rivals); greet অভিবাদন জানাও (L),
+  শুভেচ্ছা জানাও (B, R); *eusebeia* ভক্তি (L), ঈশ্বরভক্তি (B); sound
+  teaching সুস্থ শিক্ষা (L), খাঁটি শিক্ষা (B); overseer অধ্যক্ষ (L, B),
+  মণ্ডলীর তত্ত্বাবধায়ক (R); deacon পরিচারক (Phoebe পরিচারিকা); antichrist
+  খ্রীষ্টারি (L, B), খ্রীষ্টবিরোধী (R), no span; "God is love" ঈশ্বর প্রেম;
+  Paraclete সহায় (as John); stephanos as a prize জয়মাল্য (L, B).
+- **Hebrews**: tabernacle আবাস (L), সমাগম-তাঁবু (B, R); পবিত্র স্থান;
+  মহাপবিত্র স্থান; mercy seat পাপাবরণ; *teleioō* সিদ্ধ করা (L, B), সম্পূর্ণ
+  করা (R); *archēgos* অগ্রনায়ক; forerunner অগ্রগামী; mediator মধ্যস্থ;
+  guarantor জামিনদার; copy / shadow / pattern প্রতিরূপ / ছায়া / নমুনা;
+  *ephapax* একবারেই চিরকালের জন্য; tithe দশমাংশ; the will (9:16-17)
+  ইচ্ছাপত্র (L, B), উইল (R); "let us" এসো, আমরা ... করি. The Levitical
+  priests are plain, to set them apart from Christ.
+- **Names**: ইল্লুরিকা, স্পেন, যিশয়, ফৈবী, প্রিষ্কা / প্রিষ্কিল্লা, যুনিয়া and
+  the others of Romans 16 as drafted; ক্লোয়ী, কৈফা (L, B; পিতর at R),
+  স্তেফান (Stephanas, apart from স্তিফান), ফর্তুনাত, আখায়িক, গালাতিয়া,
+  মাকিদনিয়া, আখায়া, এশিয়া (R এশিয়া প্রদেশ); সিল্বান (Silvanus, apart from সীল),
+  বেলিয়ার, আরেতা, হবা; হাগার, সীনয় পর্বত, আরব দেশ; ইপাফ্রদীত, ইবদিয়া,
+  সুন্তুখী, ক্লীমেন্ত; কলসী, লায়োদিকেয়া, হিয়রাপলি, ইপাফ্রা, ওনীষিম, দীমা,
+  নুম্ফা, আর্খিপ্প, স্কুথীয়; লোয়ী, উনীকী, হুমিনায়, ফিলীত, যান্নি, যাম্ব্রি,
+  অনীষিফর, ক্রীষ্কেন্ত, কার্প, আর্তিমা, নীকপলি, সীনা, ফিলীমন, আপ্পিয়া;
+  শালেম, যিহোশূয় (Joshua, Hebrews 4:8), করূব, বারক, যিপ্তহ; রাহব, কোরহ,
+  বিলিয়ম; দিয়ত্রিফি; টার্টারাস.
+- **Quotations first worded in the letters** (later books reuse them):
+  Habakkuk 2:4, Genesis 15:6, Leviticus 19:18 and Psalm 2:7 as fixed
+  before drafting (Romans 1:17, 4:3; Galatians 3:6, 3:11; James 2:8, 2:23;
+  Hebrews 1:5, 10:38); Romans 3:10-18; Romans 9 (Hosea 2:23 and 1:10,
+  Isaiah 28:16 with 8:14, reused at 1 Peter 2:6-10); Leviticus 18:5
+  (Romans 10:5, Galatians 3:12); Deuteronomy 32:35 (Romans 12:19, Hebrews
+  10:30); Isaiah 45:23 (Romans 14:11, Philippians 2:10-11); Isaiah 40:13
+  (1 Corinthians 2:16); Deuteronomy 25:4 (1 Corinthians 9:9, 1 Timothy
+  5:18); Isaiah 25:8 and Hosea 13:14 (1 Corinthians 15:54-55); Genesis
+  2:24 as Matthew 19:5 (1 Corinthians 6:16, Ephesians 5:31); Psalm 95:7-11
+  (Hebrews 3-4); Psalm 110:4 (Hebrews 5-7); Jeremiah 31:31-34 (Hebrews
+  8:8-12, 10:16-17); Proverbs 3:34 (James 4:6, 1 Peter 5:5); Proverbs
+  10:12 (1 Peter 4:8, James 5:20); Leviticus 11:44 (1 Peter 1:16).
+
+### Revelation
+
+Section 13 above holds. Settled while drafting:
+
+- **Formulas**: "who is and who was and who is coming" যিনি আছেন ও যিনি
+  ছিলেন ও যিনি আসছেন (তুমি, যে আছ ও যে ছিলে when God is addressed); "He
+  who has an ear" যার কান আছে, সে শুনুক; "the one who conquers" যে জয় করে
+  (L), যে জয়ী হয় (B); "ages of the ages" যুগ যুগান্ত ধরে (L), চিরকাল ধরে
+  (B), চিরকাল (R); "Fallen, fallen" পড়েছে, পড়েছে মহান বাবিল (L); "It is
+  done" সম্পন্ন হল!; "I am coming soon" আমি শীঘ্রই আসছি; "Come, Lord Jesus"
+  এসো, প্রভু যীশু! (as মারানা থা at 1 Corinthians 16:22); Hallelujah
+  হাল্লিলুয়া; woe ধিক্ (8:13), হায় in the laments (12:12, chapter 18).
+- **Terms**: beast পশু (L, B), জন্তু (R), plain; image of the beast
+  প্রতিমূর্তি; mark চিহ্ন (L, B), ছাপ (R); signs চিহ্নকাজ (L), আশ্চর্য
+  চিহ্ন (B); plagues আঘাত (L), বিপর্যয় (B, R); *thymos* রোষ, *orgē* ক্রোধ;
+  tribe, people, language, nation বংশ, লোকগোষ্ঠী, ভাষা, জাতি; winepress
+  আঙুর-মাড়াইয়ের কুণ্ড; prostitute বেশ্যা, the great prostitute মহাবেশ্যা;
+  saints ঈশ্বরের পবিত্র জন (L), ঈশ্বরের পবিত্র লোকেরা (B), ঈশ্বরের লোকেরা
+  (R); Nicolaitans নীকলায়তীয়; Antipas আন্তিপা; Abaddon আবাদ্দোন, Apollyon
+  আপল্লুয়োন; Wormwood নাগদানা; censer ধূপদানি; locusts পঙ্গপাল; first
+  resurrection প্রথম পুনরুত্থান; second death দ্বিতীয় মৃত্যু; tree of life
+  জীবন-বৃক্ষ; water of life জীবনের জল; diadems রাজমুকুট; the twelve stones
+  (21:19-20) সূর্যকান্ত মণি, নীলকান্তমণি, দুধসাদা অকীক, পান্না, গোমেদ,
+  রক্তমণি, পীতমণি, বৈদূর্য, পোখরাজ, সবুজ অকীক, জারকন, কটেলা.
+- **Units**: metric spans with the Hindi figures (6:6, 14:20, 16:21,
+  21:16-17); Literal keeps stadia and cubits with no span.

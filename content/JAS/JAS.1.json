@@ -119,10 +119,25 @@
           "B": "Mula kay Santiago, lingkod ng Diyos at ng Panginoong Jesus {{christos:Cristo|na Mesiyas}}. Para sa labindalawang liping nakakalat sa iba't ibang bansa: kinukumusta ko kayo.",
           "R": "Ang sulat na ito ay mula kay Santiago, lingkod ng Diyos at ng Panginoong Jesus {{christos:Cristo|na Mesiyas}}. Sumusulat ako sa labindalawang lipi ng bayan ng Diyos, na nakakalat sa maraming bansa. Kinukumusta ko kayong lahat!"
         },
+        "de": {
+          "L": "Jakobus, Sklave Gottes und [des] Herrn Jesus {{christos:Christus|Messias}}, an die zwölf Stämme in der Zerstreuung: Seid gegrüßt.",
+          "B": "Jakobus, Knecht Gottes und des Herrn Jesus {{christos:Christus|des Messias}}, an die zwölf Stämme, die unter die Völker zerstreut sind: Seid gegrüßt.",
+          "R": "Dieser Brief ist von Jakobus, einem Diener Gottes und des Herrn Jesus {{christos:Christus|des Messias}}. Ich schreibe an die zwölf Stämme von Gottes Volk, die in vielen Ländern verstreut leben. Seid gegrüßt!"
+        },
+        "nl": {
+          "L": "Jakobus, slaaf van God en van [de] Heer Jezus {{christos:Christus|Messias}}, aan de twaalf stammen in de verstrooiing: gegroet.",
+          "B": "Van Jakobus, dienaar van God en van de Heer Jezus {{christos:Christus|de Messias}}. Aan de twaalf stammen die onder de volken verstrooid zijn: gegroet.",
+          "R": "Deze brief is van Jakobus, een dienaar van God en van de Heer Jezus {{christos:Christus|de Messias}}. Ik schrijf aan de twaalf stammen van Gods volk, die verspreid wonen in veel landen. Gegroet!"
+        },
         "th": {
           "L": "ยากอบ ทาสของพระเจ้าและของพระเยซู{{christos:คริสต์|เมสสิยาห์}}องค์พระผู้เป็นเจ้า ถึงสิบสองเผ่าที่กระจัดกระจายอยู่ ขอคำนับมา",
           "B": "จากยากอบ ผู้รับใช้ของพระเจ้าและของพระเยซู{{christos:คริสต์|เมสสิยาห์}}องค์พระผู้เป็นเจ้า ถึงสิบสองเผ่าที่กระจัดกระจายอยู่ท่ามกลางประชาชาติ ขอคำนับมา",
           "R": "จดหมายฉบับนี้จากยากอบ ผู้รับใช้ของพระเจ้าและของพระเยซู{{christos:คริสต์|เมสสิยาห์}}องค์พระผู้เป็นเจ้า ข้าพเจ้าเขียนถึงประชากรของพระเจ้าทั้งสิบสองเผ่า ซึ่งกระจัดกระจายอยู่ในหลายดินแดน สวัสดี!"
+        },
+        "bn": {
+          "L": "যাকোব, ঈশ্বরের ও প্রভু যীশু {{christos:খ্রীষ্টের|মশীহের}} দাস, প্রবাসে [ছড়িয়ে থাকা] বারো বংশের কাছে: শুভেচ্ছা।",
+          "B": "যাকোবের কাছ থেকে, যিনি ঈশ্বরের ও প্রভু যীশু {{christos:খ্রীষ্টের|মশীহের}} দাস। নানা জাতির মধ্যে ছড়িয়ে থাকা বারো বংশের কাছে: শুভেচ্ছা।",
+          "R": "এই চিঠি যাকোবের কাছ থেকে। আমি ঈশ্বরের ও প্রভু যীশু {{christos:খ্রীষ্টের|মশীহের}} দাস। ঈশ্বরের লোকদের যে বারো বংশ নানা দেশে ছড়িয়ে আছে, তাদের কাছে আমি লিখছি। তোমাদের শুভেচ্ছা জানাই!"
         }
       },
       "decisions": [
@@ -1080,6 +1095,73 @@
           "reason": "The ordinary opening word of a Greek letter (m4), so an ordinary Filipino greeting. The echo of \"joy\" in verse 2 cannot be kept in Tagalog.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "n59001001006"
+          ],
+          "choice": "{{christos:খ্রীষ্ট|মশীহ}} spans with the case ending inside, as English has christos spans; no deity_pronoun spans in the letter, honorific তিনি/তাঁর for God and Christ instead",
+          "alternatives": [
+            "plain খ্রীষ্ট without a span"
+          ],
+          "reason": "Style §4 and §8: Bengali keeps both খ্রীষ্ট and মশীহ; the script has no capitals, so honorific pronouns carry respect",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-2",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "register",
+          "tokens": [
+            "n59001001001",
+            "n59001001015"
+          ],
+          "choice": "James is \"যাকোব\" and takes the honorific যিনি in the B opening; he addresses his readers as তোমরা / তোমাদের throughout the letter",
+          "alternatives": [
+            "আপনারা"
+          ],
+          "reason": "Terms §14 (book name যাকোব); conventions for the letters: the writer says তোমরা to the recipients, never আপনারা",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-3",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001001007",
+            "n59001001014",
+            "n59001001015"
+          ],
+          "choice": "\"দাস\" at every level for doulos; the dispersion \"প্রবাসে\" (L), \"নানা জাতির মধ্যে ছড়িয়ে থাকা\" (B); the greeting \"শুভেচ্ছা\"",
+          "alternatives": [
+            "\"সেবক\" (B, R)",
+            "\"নমস্কার\""
+          ],
+          "reason": "Terms §15 (Matthew and Mark): দাস at every level; conventions: greetings are শুভেচ্ছা, never সালাম or নমস্কার",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -1400,10 +1482,25 @@
           "B": "Mga kapatid ko, kapag napapaharap kayo sa iba't ibang uri ng pagsubok, ituring ninyo itong dahilan ng lubos na kagalakan, \\v 3 sapagkat alam ninyong ang pagsubok na pinagdaraanan ng inyong pananampalataya ay nagbubunga ng pagtitiyaga.",
           "R": "Mga kapatid ko, darating sa inyo ang sari-saring hirap. Kapag dumating ang mga ito, magalak kayo nang lubos. \\v 3 Alam ninyo na kapag sinusubok ang inyong pananampalataya, natututo kayong magtiyaga."
         },
+        "de": {
+          "L": "Haltet es für lauter Freude, meine {{gender:Brüder und Schwestern|Brüder}}, wenn ihr in mancherlei Prüfungen geratet, \\v 3 da ihr erkennt, dass die Bewährung eures Glaubens Ausdauer bewirkt;",
+          "B": "Meine {{gender:Brüder und Schwestern|Brüder}}, wenn ihr in Prüfungen aller Art geratet, dann seht das als Grund zu großer Freude an, \\v 3 denn ihr wisst, dass die Prüfung, durch die euer Glaube geht, Ausdauer hervorbringt.",
+          "R": "Meine {{gender:Brüder und Schwestern|Brüder}}, ihr werdet alle möglichen schweren Zeiten erleben. Wenn das geschieht, dann freut euch von ganzem Herzen. \\v 3 Ihr wisst ja: Wenn euer Glaube geprüft wird, dann wächst durch die Prüfung eure Ausdauer."
+        },
+        "nl": {
+          "L": "Beschouw het als enkel vreugde, mijn {{gender:broeders en zusters|broeders}}, wanneer jullie in allerlei beproevingen terechtkomen, \\v 3 omdat jullie weten dat de beproeving van jullie geloof volharding teweegbrengt;",
+          "B": "Mijn {{gender:broeders en zusters|broeders}}, wanneer jullie in allerlei beproevingen belanden, zie dat dan als een reden tot grote vreugde, \\v 3 want jullie weten dat de beproeving die jullie geloof doormaakt, volharding voortbrengt.",
+          "R": "Mijn {{gender:broeders en zusters|broeders}}, jullie zullen allerlei moeilijke tijden meemaken. Als dat gebeurt, wees dan heel blij. \\v 3 Jullie weten immers: als jullie geloof op de proef gesteld wordt, groeit door die proef jullie volharding."
+        },
         "th": {
           "L": "พี่น้องทั้งหลายของข้าพเจ้า จงถือว่า[เป็น]ความยินดีทั้งสิ้น เมื่อใดก็ตามที่ท่านทั้งหลายตกอยู่ในการทดลองต่างๆ \\v 3 โดยรู้ว่าการทดสอบความเชื่อของท่านก่อให้เกิดความอดทน",
           "B": "พี่น้องทั้งหลายของข้าพเจ้า เมื่อใดที่พวกท่านพบตนเองอยู่ในการทดลองทุกรูปแบบ จงถือว่าเป็นเหตุให้ยินดีอย่างยิ่ง \\v 3 เพราะพวกท่านรู้ว่าการทดสอบที่ความเชื่อของพวกท่านต้องผ่านนั้นก่อให้เกิดความอดทน",
           "R": "พี่น้องทั้งหลายของข้าพเจ้า ความยากลำบากสารพัดอย่างจะมาถึงพวกท่าน เมื่อเป็นเช่นนั้นจงเต็มไปด้วยความยินดี \\v 3 พวกท่านรู้ว่าเมื่อความเชื่อของพวกท่านถูกทดสอบ การทดสอบนั้นจะสร้างความอดทนในตัวพวกท่าน"
+        },
+        "bn": {
+          "L": "আমার {{gender:ভাই ও বোনেরা|ভাইয়েরা}}, যখন তোমরা নানা রকম পরীক্ষার মধ্যে পড়ো, তখন তা সম্পূর্ণ আনন্দের বিষয় বলে মনে করো, \\v 3 জেনে যে তোমাদের বিশ্বাসের যাচাই ধৈর্য উৎপন্ন করে;",
+          "B": "আমার {{gender:ভাই ও বোনেরা|ভাইয়েরা}}, যখনই তোমরা নানা ধরনের পরীক্ষার সম্মুখীন হও, তখন তাকে গভীর আনন্দের কারণ বলে ধরে নিয়ো, \\v 3 কারণ তোমরা জানো, তোমাদের বিশ্বাস যে যাচাইয়ের মধ্য দিয়ে যায়, তা ধৈর্য গড়ে তোলে।",
+          "R": "আমার {{gender:ভাই ও বোনেরা|ভাইয়েরা}}, তোমাদের জীবনে নানা রকম কষ্টের সময় আসবে। যখন আসবে, তখন খুব আনন্দ কোরো। \\v 3 তোমরা তো জানো, যখন তোমাদের বিশ্বাস পরীক্ষা করা হয়, তখন সেই পরীক্ষা তোমাদের মধ্যে ধৈর্য গড়ে তোলে।"
         }
       },
       "decisions": [
@@ -2174,6 +2271,49 @@
           "reason": "The glossary pairs \"pagtitiyaga\" with endurance and \"pagtitiis\" with patience. James uses both word families (5:7-11), so they are kept apart.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "n59001002004"
+          ],
+          "choice": "{{gender:ভাই ও বোনেরা|ভাইয়েরা}} for adelphoi, as English has a gender span",
+          "alternatives": [
+            "ভাইয়েরা without a span"
+          ],
+          "reason": "Style §5 and §8; conventions for the letters",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-2",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001002007",
+            "n59001003009"
+          ],
+          "choice": "trials (peirasmos) \"পরীক্ষা\" (R \"কষ্টের সময়\" as English R); endurance (hupomone) \"ধৈর্য\" through James, also for makrothumia in 5:7-10",
+          "alternatives": [
+            "\"সহিষ্ণুতা\" for hupomone"
+          ],
+          "reason": "ধৈর্য is the everyday word for holding firm under pressure (meaning m4); one word keeps James's chain trial-endurance-maturity visible",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -2551,10 +2691,25 @@
           "B": "Hayaan ninyong tapusin ng pagtitiyaga ang gawain nito, upang kayo'y maging ganap at buo, na walang anumang kulang.",
           "R": "Patuloy kayong magtiyaga hanggang matapos ng pagtitiyaga ang gawain nito sa inyo. Sa gayon, magiging ganap at buo kayo, at walang anumang kulang sa inyo."
         },
+        "de": {
+          "L": "Die Ausdauer aber soll [ihr] vollkommenes Werk haben, damit ihr vollkommen und unversehrt seid und es euch an nichts mangelt.",
+          "B": "Lasst die Ausdauer ihr Werk bis zum Ende tun, damit ihr reif und ganz seid und euch nichts fehlt.",
+          "R": "Haltet weiter durch, bis die Ausdauer ihr Werk in euch vollendet hat. Dann werdet ihr erwachsen und ganz sein, und euch wird nichts fehlen."
+        },
+        "nl": {
+          "L": "En laat de volharding [haar] volmaakt werk hebben, opdat jullie volmaakt en ongeschonden zijn en in niets tekortschieten.",
+          "B": "Laat de volharding haar werk tot het einde doen, zodat jullie rijp en heel zijn en er niets ontbreekt.",
+          "R": "Blijf volhouden tot de volharding haar werk in jullie heeft afgemaakt. Dan zullen jullie volwassen en heel zijn, en zal er niets ontbreken."
+        },
         "th": {
           "L": "และจงให้ความอดทนทำงาน[ของมัน]จนสมบูรณ์ เพื่อท่านทั้งหลายจะสมบูรณ์และครบบริบูรณ์ ไม่ขาดสิ่งใดเลย",
           "B": "จงให้ความอดทนทำงานของมันจนถึงที่สุด เพื่อพวกท่านจะเป็นผู้ใหญ่และครบบริบูรณ์ ไม่มีสิ่งใดขาดไป",
           "R": "จงอดทนต่อไปจนกว่าความอดทนจะทำงานในตัวพวกท่านจนเสร็จ แล้วพวกท่านจะเติบโตเต็มที่และครบบริบูรณ์ ไม่มีสิ่งใดขาดไป"
+        },
+        "bn": {
+          "L": "আর ধৈর্যকে [তার] সম্পূর্ণ কাজ করতে দাও, যেন তোমরা সম্পূর্ণ ও অটুট হও, কোনো কিছুতে ঘাটতি না থাকে।",
+          "B": "ধৈর্যকে তার কাজ শেষ পর্যন্ত সম্পন্ন করতে দাও, যেন তোমরা পরিপক্ব ও অখণ্ড হও, কোনো কিছুর অভাব না থাকে।",
+          "R": "ধৈর্য ধরে টিকে থাকো, যতক্ষণ না ধৈর্য তোমাদের মধ্যে তার কাজ শেষ করে। তখন তোমরা পুরোপুরি পরিণত ও অটুট হবে, তোমাদের কোনো কিছুর অভাব থাকবে না।"
         }
       },
       "decisions": [
@@ -2831,6 +2986,26 @@
             "\"may sapat na gulang\""
           ],
           "reason": "\"Ganap\" means complete, having reached its goal (m1), and one word lets James's repetition be heard.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001004005",
+            "n59001004009"
+          ],
+          "choice": "\"সম্পূর্ণ\" twice at L for teleios, keeping the echo (perfect work / perfect people); \"পরিপক্ব\" at B",
+          "alternatives": [
+            "\"সিদ্ধ\""
+          ],
+          "reason": "meaning m1: complete, fully grown; conventions: mature (teleios) পরিপক্ব",
           "uncertain": false,
           "footnote": false
         }
@@ -3142,10 +3317,25 @@
           "B": "Kung ang sinuman sa inyo ay kulang sa karunungan, humingi siya sa Diyos, na nagbibigay sa lahat nang bukas-palad at hindi nanunumbat, at ibibigay ito sa kaniya.",
           "R": "May nangangailangan ba ng karunungan sa inyo? Humingi kayo sa Diyos. Bukas-palad na nagbibigay ang Diyos sa lahat, at hindi {{deity_pronoun:niya|Niya}} sinusumbatan ang humihingi. Bibigyan {{deity_pronoun:niya|Niya}} kayo ng karunungan."
         },
+        "de": {
+          "L": "Wenn aber jemand von euch Weisheit fehlt, so bitte er Gott, der allen bereitwillig und ohne Vorwurf gibt, und sie wird ihm gegeben werden;",
+          "B": "Wenn es einem von euch an Weisheit fehlt, dann bittet Gott darum, der allen mit offener Hand gibt und niemanden schilt, und sie wird euch gegeben werden.",
+          "R": "Braucht jemand von euch Weisheit? Dann bittet Gott darum. Gott gibt allen gern, und {{deity_pronoun:er|Er}} schimpft nicht, wenn jemand bittet. Er wird euch Weisheit geben."
+        },
+        "nl": {
+          "L": "Maar als iemand van jullie wijsheid ontbreekt, laat hij die vragen aan God, die aan allen royaal en zonder verwijt geeft, en zij zal hem gegeven worden;",
+          "B": "Als het iemand van jullie aan wijsheid ontbreekt, vraag het dan aan God, die aan iedereen met open hand geeft en niemand verwijten maakt, en ze zal jullie gegeven worden.",
+          "R": "Heeft iemand van jullie wijsheid nodig? Vraag God er dan om. God geeft graag aan iedereen, en {{deity_pronoun:hij|Hij}} moppert niet als mensen vragen. Hij zal jullie wijsheid geven."
+        },
         "th": {
           "L": "และถ้ามีใครในท่านทั้งหลายขาดปัญญา ให้คนนั้นทูลขอต่อพระเจ้าผู้ประทานแก่ทุกคนด้วยพระทัยกว้างขวางและไม่ทรงตำหนิ และจะทรงประทานแก่เขา",
           "B": "ถ้าใครในพวกท่านขาดสติปัญญา จงทูลขอพระเจ้า ผู้ประทานแก่ทุกคนอย่างเต็มพระหัตถ์และไม่ทรงดุว่า แล้วพวกท่านจะได้รับ",
           "R": "มีใครในพวกท่านต้องการสติปัญญาไหม? ถ้าเช่นนั้นจงทูลขอจากพระเจ้า พระเจ้าประทานแก่ทุกคนอย่างเต็มพระทัย และไม่ทรงดุว่าคนที่ขอ พระองค์จะประทานสติปัญญาแก่พวกท่าน"
+        },
+        "bn": {
+          "L": "আর তোমাদের মধ্যে যদি কারও প্রজ্ঞার অভাব থাকে, তবে সে সেই ঈশ্বরের কাছে চাক, যিনি সবাইকে উদারভাবে ও তিরস্কার না করে দেন, আর তাকে তা দেওয়া হবে;",
+          "B": "তোমাদের কারও যদি প্রজ্ঞার ঘাটতি থাকে, তবে সে ঈশ্বরের কাছে চেয়ে নিক। ঈশ্বর সবাইকে মুক্ত হাতে দেন, কাউকে বকুনি দেন না; তাকেও তা দেওয়া হবে।",
+          "R": "তোমাদের কারও কি জ্ঞানের দরকার? তাহলে ঈশ্বরের কাছে চাও। ঈশ্বর সবাইকে খোলা মনে দেন, আর চাইলে কাউকে বকাবকি করেন না। তিনি তোমাদের জ্ঞান দেবেন।"
         }
       },
       "decisions": [
@@ -3689,6 +3879,67 @@
           "reason": "The English sentence starts with a plain \"He\"; the Tagalog pronoun falls after the verb and takes the span there (style guide, section 4).",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001005003",
+            "n59001005019"
+          ],
+          "choice": "generic wer, jemand or jeder with er and sein, without a gender span",
+          "alternatives": [
+            "a gender span naming both women and men"
+          ],
+          "reason": "German generic wer, jemand and jeder take er and sein for anyone; naming both sexes here would be heavy and add nothing to the sense.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001005003",
+            "n59001005019"
+          ],
+          "choice": "generic wie, iemand or ieder with hij and zijn, without a gender span",
+          "alternatives": [
+            "a gender span naming both women and men"
+          ],
+          "reason": "Dutch generic wie, iemand and ieder take hij and zijn for anyone; naming both sexes here would be heavy and add nothing to the sense.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001005006"
+          ],
+          "choice": "wisdom \"প্রজ্ঞা\" (L, B), \"জ্ঞান\" (R); God takes honorific verbs (দেন, করেন, দেবেন) and no deity_pronoun span; \"সে\" with no gender span",
+          "alternatives": [
+            "\"বুদ্ধি\""
+          ],
+          "reason": "Terms §2 (wisdom); Style §4 and §8",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -4045,10 +4296,25 @@
           "B": "Ngunit dapat siyang humingi nang may pananampalataya at walang pag-aalinlangan. Sapagkat ang nag-aalinlangan ay gaya ng alon sa dagat, na itinataboy ng hangin at ipinapadpad kung saan-saan.",
           "R": "Ngunit kapag humingi kayo, humingi kayo nang may pananampalataya at huwag kayong mag-alinlangan. Ang taong nag-aalinlangan ay parang alon sa dagat. Hinihipan ito ng hangin at itinutulak kung saan-saan."
         },
+        "de": {
+          "L": "Er bitte aber im Glauben und zweifle in nichts; denn wer zweifelt, gleicht einer Meereswoge, die vom Wind getrieben und hin und her geworfen wird;",
+          "B": "Ihr müsst aber im Glauben bitten, ohne zu schwanken. Wer schwankt, ist wie eine Welle draußen auf dem Meer, die vom Wind getrieben und hierhin und dorthin geworfen wird.",
+          "R": "Aber wenn ihr bittet, dann bittet im Glauben und zweifelt nicht. Wer zweifelt, ist wie eine Welle auf dem Meer. Der Wind bläst sie an und treibt sie herum."
+        },
+        "nl": {
+          "L": "Maar laat hij in geloof vragen, zonder enige twijfel; want wie twijfelt, lijkt op een golf van de zee, die door de wind gedreven en heen en weer geslingerd wordt;",
+          "B": "Maar jullie moeten in geloof vragen, zonder te aarzelen. Wie aarzelt, is als een golf op open zee, voortgedreven door de wind en heen en weer geworpen.",
+          "R": "Maar als jullie vragen, vraag dan met geloof, en twijfel niet. Wie twijfelt, is als een golf op de zee. De wind blaast ertegen en duwt hem alle kanten op."
+        },
         "th": {
           "L": "แต่ให้เขาทูลขอด้วยความเชื่อ โดยไม่สงสัยสิ่งใดเลย เพราะผู้ที่สงสัยก็เป็นเหมือนคลื่นใน[ทะเล]ซึ่งถูกลมพัดและซัดไปมา",
           "B": "แต่พวกท่านต้องทูลขอด้วยความเชื่อ โดยไม่ลังเล ใครที่ลังเลก็เป็นเหมือนคลื่นกลางทะเล ซึ่งถูกลมพัดและซัดไปทางนั้นทีทางนี้ที",
           "R": "แต่เมื่อพวกท่านทูลขอ จงขอด้วยความเชื่อ และอย่าสงสัย คนที่สงสัยเป็นเหมือนคลื่นในทะเล ลมพัดมันและผลักมันไปมา"
+        },
+        "bn": {
+          "L": "কিন্তু সে বিশ্বাসে চাক, কিছুমাত্র সন্দেহ না করে, কারণ যে সন্দেহ করে সে সাগরের ঢেউয়ের মতো, যা বাতাসে চালিত হয় ও এদিক-ওদিক আছড়ে পড়ে;",
+          "B": "কিন্তু বিশ্বাস নিয়েই চাইতে হবে, দোটানায় না থেকে। যে দোটানায় থাকে, সে মাঝসাগরের ঢেউয়ের মতো, বাতাস যাকে ঠেলে নিয়ে যায় আর এদিক-ওদিক আছড়ায়।",
+          "R": "কিন্তু যখন চাইবে, বিশ্বাস নিয়ে চেয়ো, সন্দেহ কোরো না। যে সন্দেহ করে, সে সাগরের ঢেউয়ের মতো। বাতাস তাকে উড়িয়ে নিয়ে যায়, এদিক-ওদিক ঠেলে দেয়।"
         }
       },
       "decisions": [
@@ -4222,6 +4488,44 @@
             "\"يرتاب\""
           ],
           "reason": "The person is divided between trusting God and not (m1): \"تردّد\" is wavering between two ways, and leads into the double-minded man of verse 8. Readable says \"يشكّ\" (doubt), as the English Readable does.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001006001"
+          ],
+          "choice": "generic wer, jemand or jeder with er and sein, without a gender span",
+          "alternatives": [
+            "a gender span naming both women and men"
+          ],
+          "reason": "German generic wer, jemand and jeder take er and sein for anyone; naming both sexes here would be heavy and add nothing to the sense.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001006001"
+          ],
+          "choice": "generic wie, iemand or ieder with hij and zijn, without a gender span",
+          "alternatives": [
+            "a gender span naming both women and men"
+          ],
+          "reason": "Dutch generic wie, iemand and ieder take hij and zijn for anyone; naming both sexes here would be heavy and add nothing to the sense.",
           "uncertain": false,
           "footnote": false
         }
@@ -4543,10 +4847,25 @@
           "B": "Huwag asahan ng ganoong tao na tatanggap siya ng anuman mula sa Panginoon. \\v 8 Dalawa ang isip niya at hindi siya matatag sa lahat ng kaniyang ginagawa.",
           "R": "Ang ganoong tao ay huwag umasang may ibibigay sa kaniya ang Panginoon. \\v 8 Nahahati ang loob niya, at walang katatagan ang anumang ginagawa niya."
         },
+        "de": {
+          "L": "Denn jener Mensch meine nicht, dass er etwas vom Herrn empfangen werde, \\v 8 [ein] Mensch mit geteilter Seele, unbeständig auf allen seinen Wegen.",
+          "B": "Ein solcher Mensch darf nicht erwarten, etwas vom Herrn zu bekommen. \\v 8 Er ist innerlich gespalten und unbeständig in allem, was er tut.",
+          "R": "Ein solcher Mensch soll nicht meinen, dass der Herr ihm etwas geben wird. \\v 8 Er wird in zwei Richtungen zugleich gezogen, und nichts von dem, was er tut, hat Bestand."
+        },
+        "nl": {
+          "L": "Want die mens moet niet denken dat hij iets van de Heer zal ontvangen, \\v 8 [een] mens met een verdeeld hart, onbestendig in al zijn wegen.",
+          "B": "Zo’n mens moet niet verwachten iets van de Heer te krijgen. \\v 8 Hij is innerlijk verdeeld en onvast in alles wat hij doet.",
+          "R": "Zo’n mens moet niet denken dat de Heer hem iets zal geven. \\v 8 Hij wordt twee kanten tegelijk op getrokken, en niets van wat hij doet, staat vast."
+        },
         "th": {
           "L": "เพราะอย่าให้คนนั้นคิดว่าตนจะได้รับสิ่งใดจากองค์พระผู้เป็นเจ้า \\v 8[เขาเป็น]คนสองใจ ไม่มั่นคงในทุกทางของตน",
           "B": "คนเช่นนั้นอย่าหวังว่าจะได้รับสิ่งใดจากองค์พระผู้เป็นเจ้า \\v 8 เขาเป็นคนสองใจและไม่มั่นคงในทุกสิ่งที่ทำ",
           "R": "คนแบบนั้นไม่ควรคิดว่าองค์พระผู้เป็นเจ้าจะประทานสิ่งใดแก่เขา \\v 8 เขาถูกดึงไปสองทางพร้อมกัน และไม่มีสิ่งใดที่เขาทำมั่นคงเลย"
+        },
+        "bn": {
+          "L": "কারণ সেই মানুষ যেন মনে না করে যে সে প্রভুর কাছ থেকে কিছু পাবে, \\v 8 [সে] দ্বিমনা মানুষ, তার সব পথে অস্থির।",
+          "B": "এমন মানুষ যেন প্রভুর কাছ থেকে কিছু পাওয়ার আশা না করে। \\v 8 সে দুই মনের মানুষ, তার সব কাজে সে টলমল।",
+          "R": "এমন মানুষ যেন না ভাবে যে প্রভু তাকে কিছু দেবেন। \\v 8 তার মন দুই দিকে টানা, আর তার কোনো কাজই স্থির নয়।"
         }
       },
       "decisions": [
@@ -5006,6 +5325,114 @@
           "reason": "The Greek word is \"two-souled\": a divided loyalty to God (m1), more than doubt. \"Nag-aalinlangan\" already stands for the other word in verse 6. The same wording returns in 4:8.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001007005",
+            "n59001008001"
+          ],
+          "choice": "Mensch or Menschen, which includes women and men",
+          "alternatives": [
+            "Mann or Männer, with a gender span"
+          ],
+          "reason": "German Mensch already covers anyone, so the English gender span is not needed.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-2",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001008008"
+          ],
+          "choice": "generic wer, jemand or jeder with er and sein, without a gender span",
+          "alternatives": [
+            "a gender span naming both women and men"
+          ],
+          "reason": "German generic wer, jemand and jeder take er and sein for anyone; naming both sexes here would be heavy and add nothing to the sense.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001007005",
+            "n59001008001"
+          ],
+          "choice": "mens or mensen, which includes women and men",
+          "alternatives": [
+            "man or mannen, with a gender span"
+          ],
+          "reason": "Dutch mens already covers anyone, so the English gender span is not needed.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-2",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001008008"
+          ],
+          "choice": "generic wie, iemand or ieder with hij and zijn, without a gender span",
+          "alternatives": [
+            "a gender span naming both women and men"
+          ],
+          "reason": "Dutch generic wie, iemand and ieder take hij and zijn for anyone; naming both sexes here would be heavy and add nothing to the sense.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "n59001007005",
+            "n59001008001"
+          ],
+          "choice": "no gender span for the pronouns and \"মানুষ\": Bengali সে, তার and মানুষ already include men and women; double-minded \"দ্বিমনা\" (L), \"দুই মনের\" (B)",
+          "alternatives": [
+            "a span on each pronoun as in English"
+          ],
+          "reason": "Style §8: Bengali pronouns and common words for people are inclusive, so gender spans are kept only where Bengali has two wordings",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -5324,10 +5751,25 @@
           "B": "Ang kapatid na mababa ang kalagayan ay dapat magmalaki sa pagtataas sa kaniya, \\v 10 at ang mayaman naman sa pagbababa sa kaniya, sapagkat lilipas ang mayaman gaya ng bulaklak sa parang.",
           "R": "Ang kapatid na dukha at minamaliit ay dapat magmalaki dahil itinaas siya ng Diyos. \\v 10 At ang mayaman ay dapat magmalaki na ibinaba siya, dahil mawawala ang mayayaman gaya ng bulaklak sa damuhan."
         },
+        "de": {
+          "L": "Wer aber als {{gender:Bruder oder Schwester|Bruder}} niedrig ist, rühme sich seiner Erhöhung, \\v 10 der Reiche aber seiner Erniedrigung, denn wie die Blüte des Grases wird er vergehen.",
+          "B": "Wer als {{gender:Bruder oder Schwester|Bruder}} in niedriger Stellung lebt, soll stolz darauf sein, erhöht zu werden, \\v 10 und wer reich ist, darauf, erniedrigt zu werden, denn die Reichen werden vergehen wie eine Wildblume.",
+          "R": "Wer als {{gender:Bruder oder Schwester|Bruder}} arm ist und verachtet wird, soll stolz darauf sein, dass Gott ihn erhöht hat. \\v 10 Und wer reich ist, soll stolz darauf sein, erniedrigt zu werden, denn reiche Menschen werden vergehen wie eine Blume im Gras."
+        },
+        "nl": {
+          "L": "Wie als {{gender:broeder of zuster|broeder}} gering is, moet roemen in zijn verhoging, \\v 10 en de rijke in zijn vernedering, want als een bloem van het gras zal hij voorbijgaan.",
+          "B": "Wie als {{gender:broeder of zuster|broeder}} in een lage positie leeft, moet er trots op zijn verhoogd te worden, \\v 10 en wie rijk is, erop vernederd te worden, want de rijken zullen voorbijgaan als een veldbloem.",
+          "R": "Wie als {{gender:broeder of zuster|broeder}} arm is en op wie neergekeken wordt, moet er trots op zijn dat God hem verhoogd heeft. \\v 10 En wie rijk is, moet er trots op zijn vernederd te worden, want rijke mensen zullen verdwijnen, net als een bloem in het gras."
+        },
         "th": {
           "L": "และให้พี่น้องที่ต่ำต้อยอวดในการที่ตนถูกยกขึ้น \\v 10 และคนมั่งมีในการที่ตนถูกทำให้ต่ำลง เพราะเขาจะล่วงไปเหมือนดอกหญ้า",
           "B": "พี่น้องที่มีฐานะต่ำต้อยควรภูมิใจที่ตนถูกยกขึ้นสูง \\v 10 และคนมั่งมีควรภูมิใจที่ตนถูกทำให้ต่ำลง เพราะคนมั่งมีจะล่วงไปเหมือนดอกไม้ป่า",
           "R": "พี่น้องที่ยากจนและถูกดูถูกควรภูมิใจที่พระเจ้าทรงยกเขาขึ้น \\v 10 และคนมั่งมีควรภูมิใจที่ถูกทำให้ต่ำลง เพราะคนมั่งมีจะหายไปเหมือนดอกไม้ในทุ่งหญ้า"
+        },
+        "bn": {
+          "L": "আর নিচু অবস্থার {{gender:ভাই বা বোন|ভাই}} তার উচ্চতায় গর্ব করুক, \\v 10 আর ধনী [গর্ব করুক] তার নিচু হওয়ায়, কারণ ঘাসের ফুলের মতো সে চলে যাবে।",
+          "B": "যে {{gender:ভাই বা বোন|ভাই}} নিচু অবস্থায় আছে, তাকে উঁচুতে তোলা হয়েছে বলে সে গর্ব করুক, \\v 10 আর ধনী গর্ব করুক তাকে নিচু করা হয়েছে বলে, কারণ ধনী বুনো ফুলের মতো ঝরে যাবে।",
+          "R": "যে {{gender:ভাই বা বোন|ভাই}} গরিব আর যাকে লোকে তুচ্ছ করে, সে গর্ব করুক যে ঈশ্বর তাকে উঁচুতে তুলেছেন। \\v 10 আর ধনী মানুষ গর্ব করুক যে তাকে নিচু করা হয়েছে, কারণ ঘাসের মধ্যে ফোটা ফুলের মতো ধনীরা একদিন হারিয়ে যাবে।"
         }
       },
       "decisions": [
@@ -5878,6 +6320,69 @@
           "reason": "Kauchasthō.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "L",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001009010",
+            "n59001010007"
+          ],
+          "choice": "generic wer, jemand or jeder with er and sein, without a gender span",
+          "alternatives": [
+            "a gender span naming both women and men"
+          ],
+          "reason": "German generic wer, jemand and jeder take er and sein for anyone; naming both sexes here would be heavy and add nothing to the sense.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "L",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001009010",
+            "n59001010007"
+          ],
+          "choice": "generic wie, iemand or ieder with hij and zijn, without a gender span",
+          "alternatives": [
+            "a gender span naming both women and men"
+          ],
+          "reason": "Dutch generic wie, iemand and ieder take hij and zijn for anyone; naming both sexes here would be heavy and add nothing to the sense.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "n59001009004"
+          ],
+          "choice": "{{gender:ভাই বা বোন|ভাই}} for the singular adelphos; the pronouns after it carry no span",
+          "alternatives": [
+            "ভাই without a span"
+          ],
+          "reason": "Style §5 and §8: the singular form of the brothers-and-sisters span; Bengali সে is already inclusive",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -6230,10 +6735,25 @@
           "B": "Sumisikat ang araw na may nakapapasong init at tinutuyo ang damo; nalalagas ang bulaklak nito, at naglalaho ang buong kagandahan nito. Ganoon din malalanta ang mayaman, habang abala pa siya sa kaniyang mga gawain.",
           "R": "Sumisikat ang araw, at sinusunog ng init nito ang damo hanggang matuyo. Nalalagas ang mga bulaklak nito, at nawawala ang ganda ng mga iyon. Ganoon ang mayayaman. Malalanta sila habang abala pa sila sa kanilang hanapbuhay."
         },
+        "de": {
+          "L": "Denn die Sonne ging auf mit der Glut und dörrte das Gras aus, und seine Blume fiel ab, und die Schönheit ihres Aussehens verging; so wird auch der Reiche auf seinen Wegen dahinwelken.",
+          "B": "Die Sonne geht auf mit ihrer brennenden Hitze und dörrt das Gras aus; seine Blüte fällt ab, und all ihre Pracht ist dahin. So werden die Reichen vergehen, gerade während sie mit ihren Geschäften beschäftigt sind.",
+          "R": "Die Sonne geht auf, und ihre Hitze verbrennt das Gras, bis es vertrocknet. Seine Blumen fallen ab, und ihre Schönheit ist verloren. So ist es mit reichen Menschen. Sie werden vergehen, während sie noch mit ihren Geschäften beschäftigt sind."
+        },
+        "nl": {
+          "L": "Want de zon ging op met de schroeiende hitte en deed het gras verdorren, en zijn bloem viel af en de schoonheid van haar aanzien verging; zo zal ook de rijke op zijn wegen verwelken.",
+          "B": "De zon komt op met haar brandende hitte en verschroeit het gras; de bloem valt af, en al haar pracht is verdwenen. Zo zullen de rijken vergaan, juist terwijl ze druk bezig zijn met hun zaken.",
+          "R": "De zon komt op, en haar hitte verbrandt het gras tot het verdort. De bloemen vallen af, en hun schoonheid is weg. Zo gaat het met rijke mensen. Ze zullen verdwijnen terwijl ze nog druk bezig zijn met hun zaken."
+        },
         "th": {
           "L": "เพราะดวงอาทิตย์ขึ้นพร้อมกับความร้อนแผดเผาและทำให้หญ้าเหี่ยวแห้ง ดอกของมันก็ร่วงและความงามของรูปลักษณ์มันก็สูญไป คน[มั่งมี]ก็จะเหี่ยวเฉาไปในทางที่ตนดำเนินอยู่เช่นนั้นด้วย",
           "B": "ดวงอาทิตย์ขึ้นพร้อมกับความร้อนที่แผดเผาและทำให้หญ้าแห้งเกรียม ดอกของมันร่วง และความงามทั้งสิ้นของมันก็หมดไป คนมั่งมีจะร่วงโรยไปเช่นนั้น แม้ขณะที่ยังวุ่นอยู่กับกิจธุระของตน",
           "R": "ดวงอาทิตย์ขึ้น และความร้อนของมันเผาหญ้าจนแห้ง ดอกของมันร่วงหล่น และความงามก็หมดไป คนมั่งมีก็เป็นเช่นนั้น เขาจะร่วงโรยไปขณะที่ยังวุ่นกับการทำธุระของตน"
+        },
+        "bn": {
+          "L": "কারণ সূর্য প্রখর তাপ নিয়ে উঠল আর ঘাস শুকিয়ে দিল, আর তার ফুল ঝরে পড়ল আর তার চেহারার সৌন্দর্য নষ্ট হল; তেমনি ধনীও তার চলাফেরার মধ্যেই ম্লান হয়ে যাবে।",
+          "B": "সূর্য তার জ্বলন্ত তাপ নিয়ে ওঠে আর ঘাস শুকিয়ে ফেলে; তার ফুল ঝরে পড়ে, আর তার সব সৌন্দর্য শেষ হয়ে যায়। ধনীরাও ঠিক এভাবে ম্লান হয়ে যাবে, এমনকি যখন তারা নিজেদের কাজকর্মে ব্যস্ত।",
+          "R": "সূর্য ওঠে, আর তার তাপে ঘাস পুড়ে শুকিয়ে যায়। তার ফুলগুলো ঝরে পড়ে, আর তাদের সৌন্দর্য আর থাকে না। ধনী লোকেরাও এমনই। তারা নিজেদের কাজকারবারে ব্যস্ত থাকতে থাকতেই শেষ হয়ে যাবে।"
         }
       },
       "decisions": [
@@ -6419,6 +6939,66 @@
             "completed aspect at every level"
           ],
           "reason": "The Greek past tenses describe what always happens (m1). Literal keeps the tense; the other levels use the aspect Tagalog uses for a general truth.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001011031"
+          ],
+          "choice": "generic wer, jemand or jeder with er and sein, without a gender span",
+          "alternatives": [
+            "a gender span naming both women and men"
+          ],
+          "reason": "German generic wer, jemand and jeder take er and sein for anyone; naming both sexes here would be heavy and add nothing to the sense.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001011031"
+          ],
+          "choice": "generic wie, iemand or ieder with hij and zijn, without a gender span",
+          "alternatives": [
+            "a gender span naming both women and men"
+          ],
+          "reason": "Dutch generic wie, iemand and ieder take hij and zijn for anyone; naming both sexes here would be heavy and add nothing to the sense.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L"
+          ],
+          "category": "word_order",
+          "tokens": [
+            "n59001011001",
+            "n59001011009",
+            "n59001011016",
+            "n59001011023"
+          ],
+          "choice": "the Greek past tenses are kept as Bengali past tenses at L (উঠল, শুকিয়ে দিল, ঝরে পড়ল, নষ্ট হল); B and R use the present for what always happens",
+          "alternatives": [
+            "present tense at L"
+          ],
+          "reason": "meaning m1: the past tenses describe what always happens; L keeps the Greek form",
           "uncertain": false,
           "footnote": false
         }
@@ -6830,10 +7410,25 @@
           "B": "Mapalad ang sinumang nagtitiyaga sa gitna ng pagsubok. Kapag napatunayan nang tunay siya, tatanggap siya ng korona ng buhay na ipinangako ng Diyos sa mga umiibig sa {{deity_pronoun:kaniya|Kaniya}}.",
           "R": "Pinagpapala ng Diyos ang taong patuloy na nagtitiyaga sa mga pagsubok. Kapag nasubok na siya at napatunayang tapat, tatanggap siya ng korona ng buhay. Ipinangako ng Diyos ang gantimpalang ito sa lahat ng umiibig sa {{deity_pronoun:kaniya|Kaniya}}."
         },
+        "de": {
+          "L": "Glückselig [ist der] Mensch, der die Prüfung erduldet; denn nachdem er sich bewährt hat, wird er den Kranz des Lebens empfangen, den [Gott] denen verheißen hat, die {{deity_pronoun:ihn|Ihn}} lieben.",
+          "B": "Glücklich ist jeder, der in der Prüfung standhält. Wenn er sich als echt erwiesen hat, wird er den Kranz des Lebens empfangen, den Gott denen verheißen hat, die {{deity_pronoun:ihn|Ihn}} lieben.",
+          "R": "Gott segnet den Menschen, der in Prüfungen weiter durchhält. Wenn dieser Mensch geprüft worden ist und sich bewährt hat, wird er den Kranz des Lebens bekommen. Gott hat diesen Preis allen versprochen, die {{deity_pronoun:ihn|Ihn}} lieben."
+        },
+        "nl": {
+          "L": "Gelukkig [is de] mens die de beproeving verdraagt; want als hij de toets heeft doorstaan, zal hij de kroon van het leven ontvangen, die [God] beloofd heeft aan hen die {{deity_pronoun:hem|Hem}} liefhebben.",
+          "B": "Gelukkig is ieder die standhoudt in de beproeving. Als hij echt gebleken is, zal hij de kroon van het leven ontvangen die God beloofd heeft aan wie {{deity_pronoun:hem|Hem}} liefhebben.",
+          "R": "God zegent de mens die blijft volhouden in beproevingen. Als die mens op de proef gesteld is en betrouwbaar gebleken is, zal hij de kroon van het leven krijgen. God heeft die prijs beloofd aan iedereen die {{deity_pronoun:hem|Hem}} liefheeft."
+        },
         "th": {
           "L": "ผู้ที่อดทนต่อการทดลองก็[เป็น]สุข เพราะเมื่อได้รับการรับรองแล้ว เขาจะได้รับมงกุฎแห่งชีวิต ซึ่ง[พระเจ้า]ทรงสัญญาไว้แก่คนที่รักพระองค์",
           "B": "ผู้ใดอดทนผ่านการทดลองก็เป็นสุข เมื่อเขาได้รับการพิสูจน์ว่าแท้แล้ว เขาจะได้รับมงกุฎแห่งชีวิตที่พระเจ้าทรงสัญญาไว้แก่คนที่รักพระองค์",
           "R": "พระเจ้าทรงอวยพรคนที่อดทนผ่านการทดลองต่อไป เมื่อคนนั้นถูกทดสอบและพิสูจน์ว่าแท้แล้ว เขาจะได้รับมงกุฎแห่งชีวิต พระเจ้าทรงสัญญารางวัลนี้ไว้แก่ทุกคนที่รักพระองค์"
+        },
+        "bn": {
+          "L": "ধন্য সেই মানুষ, যে পরীক্ষা সহ্য করে, কারণ খাঁটি প্রমাণিত হয়ে সে জীবনের জয়মাল্য পাবে, যা [ঈশ্বর] তাঁকে যারা ভালোবাসে তাদের কাছে প্রতিজ্ঞা করেছেন।",
+          "B": "ধন্য সেই মানুষ, যে পরীক্ষার মধ্যে ধৈর্য ধরে টিকে থাকে। খাঁটি বলে প্রমাণিত হলে সে জীবনের জয়মাল্য পাবে, যা ঈশ্বর তাঁকে যারা ভালোবাসে তাদের দেবেন বলে প্রতিজ্ঞা করেছেন।",
+          "R": "যে মানুষ পরীক্ষার মধ্যেও ধৈর্য ধরে টিকে থাকে, ঈশ্বর তাকে আশীর্বাদ করেন। পরীক্ষায় খাঁটি প্রমাণিত হলে সে জয়ের মুকুট হিসেবে জীবন পাবে। যারা ঈশ্বরকে ভালোবাসে, তাদের সবাইকে তিনি এই পুরস্কারের প্রতিজ্ঞা করেছেন।"
         }
       },
       "decisions": [
@@ -7358,6 +7953,109 @@
           "reason": "Anēr here means any person.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001012002"
+          ],
+          "choice": "Mensch or Menschen, which includes women and men",
+          "alternatives": [
+            "Mann or Männer, with a gender span"
+          ],
+          "reason": "German Mensch already covers anyone, so the English gender span is not needed.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-2",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001012009"
+          ],
+          "choice": "generic wer, jemand or jeder with er and sein, without a gender span",
+          "alternatives": [
+            "a gender span naming both women and men"
+          ],
+          "reason": "German generic wer, jemand and jeder take er and sein for anyone; naming both sexes here would be heavy and add nothing to the sense.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001012002"
+          ],
+          "choice": "mens or mensen, which includes women and men",
+          "alternatives": [
+            "man or mannen, with a gender span"
+          ],
+          "reason": "Dutch mens already covers anyone, so the English gender span is not needed.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-2",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001012009"
+          ],
+          "choice": "generic wie, iemand or ieder with hij and zijn, without a gender span",
+          "alternatives": [
+            "a gender span naming both women and men"
+          ],
+          "reason": "Dutch generic wie, iemand and ieder take hij and zijn for anyone; naming both sexes here would be heavy and add nothing to the sense.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001012011",
+            "n59001012012",
+            "n59001012013"
+          ],
+          "choice": "crown of life \"জীবনের জয়মাল্য\" (L, B), \"জয়ের মুকুট হিসেবে জীবন\" (R); \"মানুষ\" and সে with no gender span",
+          "alternatives": [
+            "\"জীবনের মুকুট\" (L, B)"
+          ],
+          "reason": "conventions: the victor's wreath (stephanos as prize) is জয়মাল্য at L and B; meaning m3: the wreath is life itself, which R says outright",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -7709,10 +8407,25 @@
           "B": "Ang sinumang tinutukso ay huwag magsabing, \"Tinutukso ako ng Diyos.\" Sapagkat ang Diyos ay hindi maaabot ng tukso ng kasamaan, at kailanman ay hindi {{deity_pronoun:siya|Siya}} tumutukso kaninuman.",
           "R": "Kapag tinutukso kayong gumawa ng masama, huwag ninyong sabihing, \"Tinutukso ako ng Diyos.\" Hindi matutukso ng kasamaan ang Diyos, at kailanman ay hindi tinutukso ng Diyos ang sinuman na gumawa ng masama."
         },
+        "de": {
+          "L": "Niemand, der versucht wird, sage: \"Ich werde von Gott versucht\"; denn Gott ist unversuchbar vom Bösen, und {{deity_pronoun:er|Er}} selbst versucht niemanden.",
+          "B": "Niemand, der versucht wird, soll sagen: \"Gott versucht mich.\" Denn Gott ist für die Versuchung durch das Böse unerreichbar, und {{deity_pronoun:er|Er}} versucht niemals jemanden.",
+          "R": "Wenn ihr versucht werdet, Unrecht zu tun, dann sagt nicht: \"Gott versucht mich.\" Das Böse kann Gott nicht versuchen, und Gott versucht niemanden, Unrecht zu tun."
+        },
+        "nl": {
+          "L": "Laat niemand die verzocht wordt zeggen: \"Ik word door God verzocht\"; want God is onverzoekbaar door het kwade, en {{deity_pronoun:hij|Hij}} zelf verzoekt niemand.",
+          "B": "Niemand die verzocht wordt, moet zeggen: \"God verzoekt mij.\" Want God is buiten het bereik van de verzoeking door het kwaad, en {{deity_pronoun:hij|Hij}} verzoekt nooit iemand.",
+          "R": "Als jullie in de verleiding komen om verkeerd te doen, zeg dan niet: \"God brengt mij in verleiding.\" Het kwaad kan God niet verleiden, en God brengt niemand in verleiding om verkeerd te doen."
+        },
         "th": {
           "L": "เมื่อผู้ใดถูกล่อลวง อย่าให้เขาพูดว่า “ข้าพเจ้าถูกพระเจ้าล่อลวง” เพราะพระเจ้าไม่ทรงถูก[สิ่ง]ชั่วล่อลวงได้ และพระองค์เองก็ไม่ทรงล่อลวงผู้ใด",
           "B": "ไม่ควรมีใครที่ถูกล่อลวงพูดว่า “พระเจ้ากำลังล่อลวงข้าพเจ้า” เพราะความชั่วล่อลวงพระเจ้าไม่ได้ และพระองค์ไม่เคยล่อลวงใครเลย",
           "R": "เมื่อพวกท่านถูกล่อลวงให้ทำผิด อย่าพูดว่า “พระเจ้ากำลังล่อลวงข้าพเจ้า” ความชั่วล่อลวงพระเจ้าไม่ได้ และพระเจ้าไม่เคยล่อลวงใครให้ทำผิด"
+        },
+        "bn": {
+          "L": "প্রলোভিত হওয়ার সময় কেউ যেন না বলে, \"ঈশ্বর আমাকে প্রলোভিত করছেন\"; কারণ ঈশ্বর মন্দ [বিষয়ের] প্রলোভনের অতীত, আর তিনি নিজে কাউকে প্রলোভিত করেন না।",
+          "B": "প্রলোভনে পড়লে কেউ যেন না বলে, \"ঈশ্বর আমাকে প্রলোভন দেখাচ্ছেন।\" কারণ মন্দ ঈশ্বরকে প্রলুব্ধ করতে পারে না, আর তিনি কাউকে কখনো প্রলোভন দেখান না।",
+          "R": "মন্দ কাজ করার লোভ যখন তোমাদের মনে জাগে, তখন বোলো না, \"ঈশ্বর আমাকে লোভ দেখাচ্ছেন।\" মন্দ ঈশ্বরকে টানতে পারে না, আর ঈশ্বর কাউকে কখনো মন্দ কাজের দিকে টানেন না।"
         }
       },
       "decisions": [
@@ -8176,6 +8889,29 @@
           "reason": "The Greek uses one word family for the trial that tests faith and the pull toward sin. Tagalog, like English, must choose: God tests but does not tempt (m4).",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001013002",
+            "n59001013007",
+            "n59001013014"
+          ],
+          "choice": "tempt (peirazo, 1:13-14) \"প্রলোভিত করা\" / \"প্রলোভন দেখানো\" (L, B), \"লোভ দেখানো\", \"মন্দ কাজের দিকে টানা\" (R); the same Greek root is \"পরীক্ষা\" in 1:2 and 1:12",
+          "alternatives": [
+            "\"পরীক্ষা\" throughout, keeping the Greek word play"
+          ],
+          "reason": "meaning m1 and m4: here the sense is drawing someone toward sin, which Bengali পরীক্ষা (a test) does not say; the shift is the point of 1:12-13",
+          "uncertain": true,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -8532,10 +9268,25 @@
           "B": "Sa halip, ang bawat tao ay tinutukso ng sarili niyang pagnanasa, na humihila sa kaniya palayo at umaakit sa kaniya na parang pain.",
           "R": "Natutukso ang tao dahil sa masasamang bagay na gusto niya. Hinihila siya palayo ng sarili niyang mga pagnanasa at nahuhuli siya, gaya ng isdang nahuhuli sa pain."
         },
+        "de": {
+          "L": "Jeder aber wird versucht, indem er von seiner eigenen Begierde fortgezogen und gelockt wird;",
+          "B": "Vielmehr wird jeder von seiner eigenen Begierde versucht, die ihn herauszieht und ihn wie ein Köder lockt.",
+          "R": "Menschen werden von den falschen Dingen versucht, die sie haben wollen. Ihre eigenen Begierden ziehen sie weg und fangen sie, so wie ein Köder einen Fisch fängt."
+        },
+        "nl": {
+          "L": "Maar ieder wordt verzocht doordat hij door zijn eigen begeerte meegesleurd en verlokt wordt;",
+          "B": "Integendeel, ieder wordt verzocht door zijn eigen begeerte, die hem wegtrekt en hem als met aas lokt.",
+          "R": "Mensen worden verleid door de verkeerde dingen die ze willen. Hun eigen verlangens trekken hen weg en vangen hen, zoals aas een vis vangt."
+        },
         "th": {
           "L": "แต่แต่ละคนถูกล่อลวงโดยตัณหาของตนเอง เมื่อถูกลากไปและถูกล่อ",
           "B": "แต่แต่ละคนถูกล่อลวงโดยความปรารถนาของตนเอง ซึ่งชักพาเขาออกไปและล่อเขาเหมือนเหยื่อ",
           "R": "คนถูกล่อลวงโดยสิ่งผิดที่ตนเองอยากได้ ความอยากของเขาเองดึงเขาออกไปและดักเขาไว้ เหมือนเหยื่อที่ใช้จับปลา"
+        },
+        "bn": {
+          "L": "কিন্তু প্রত্যেকে নিজের কামনার দ্বারা প্রলোভিত হয়, [যা তাকে] টেনে নিয়ে যায় ও টোপ দিয়ে ভোলায়;",
+          "B": "বরং প্রত্যেকে প্রলোভনে পড়ে নিজেরই কামনার কারণে, যা তাকে টেনে বের করে আনে আর টোপের মতো ভোলায়।",
+          "R": "মানুষ প্রলোভনে পড়ে নিজেদের মন্দ ইচ্ছার জন্য। তাদের নিজেদের কামনাই তাদের টেনে নিয়ে যায় আর ফাঁদে ফেলে, যেমন টোপ মাছকে ধরে।"
         }
       },
       "decisions": [
@@ -8746,6 +9497,67 @@
           "choice": "\"خواهش\"",
           "alternatives": [],
           "reason": "Epithymia.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001014001"
+          ],
+          "choice": "generic wer, jemand or jeder with er and sein, without a gender span",
+          "alternatives": [
+            "a gender span naming both women and men"
+          ],
+          "reason": "German generic wer, jemand and jeder take er and sein for anyone; naming both sexes here would be heavy and add nothing to the sense.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001014001"
+          ],
+          "choice": "generic wie, iemand or ieder with hij and zijn, without a gender span",
+          "alternatives": [
+            "a gender span naming both women and men"
+          ],
+          "reason": "Dutch generic wie, iemand and ieder take hij and zijn for anyone; naming both sexes here would be heavy and add nothing to the sense.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001014007"
+          ],
+          "choice": "desire (epithumia) \"কামনা\" (L, B), \"মন্দ ইচ্ছা\" beside \"কামনা\" (R); no gender span",
+          "alternatives": [
+            "\"লালসা\""
+          ],
+          "reason": "meaning m1: craving for what is wrong; কামনা is the ordinary word and carries the sense without a sexual narrowing",
           "uncertain": false,
           "footnote": false
         }
@@ -9008,10 +9820,25 @@
           "B": "Naglilihi ang pagnanasa at nanganganak ng kasalanan, at ang kasalanan, kapag lubos nang lumaki, ay nagsisilang ng kamatayan.",
           "R": "Ang masamang pagnanasa ay parang isang ina. Lumalaki ito sa loob ng tao at isinisilang bilang kasalanan. Pagkatapos ay lumalaki ang kasalanan, at nagsisilang ito ng kamatayan."
         },
+        "de": {
+          "L": "Dann, wenn die Begierde empfangen hat, gebiert sie Sünde; die Sünde aber, wenn sie ausgewachsen ist, bringt den Tod hervor.",
+          "B": "Die Begierde empfängt und bringt Sünde zur Welt, und die Sünde, wenn sie ausgewachsen ist, gebiert den Tod.",
+          "R": "Falsches Begehren ist wie eine Mutter. Es wächst in einem Menschen heran und wird als Sünde geboren. Dann wird die Sünde groß, und sie bringt den Tod zur Welt."
+        },
+        "nl": {
+          "L": "Daarna, wanneer de begeerte bevrucht is, baart zij zonde, en de zonde, wanneer zij volgroeid is, brengt de dood voort.",
+          "B": "De begeerte wordt zwanger en baart zonde, en de zonde, eenmaal volgroeid, brengt de dood ter wereld.",
+          "R": "Verkeerd verlangen is als een moeder. Het groeit in een mens en wordt geboren als zonde. Daarna groeit de zonde op, en die brengt de dood ter wereld."
+        },
         "th": {
           "L": "แล้วเมื่อตัณหาตั้งครรภ์แล้วก็คลอดบาปออกมา และบาปเมื่อโตเต็มที่แล้วก็ให้กำเนิดความตาย",
           "B": "ความปรารถนาตั้งครรภ์และคลอดบาปออกมา และเมื่อบาปโตเต็มที่ก็ให้กำเนิดความตาย",
           "R": "ความอยากที่ผิดเป็นเหมือนแม่ มันเติบโตอยู่ในตัวคนและเกิดออกมาเป็นบาป แล้วบาปก็โตขึ้นและให้กำเนิดความตาย"
+        },
+        "bn": {
+          "L": "তারপর কামনা গর্ভধারণ করে পাপ প্রসব করে, আর পাপ পূর্ণতা লাভ করে মৃত্যুর জন্ম দেয়।",
+          "B": "কামনা গর্ভধারণ করে পাপের জন্ম দেয়, আর পাপ যখন পূর্ণবয়স্ক হয়, তখন মৃত্যুর জন্ম দেয়।",
+          "R": "মন্দ ইচ্ছা একজন মায়ের মতো। তা মানুষের ভিতরে বেড়ে ওঠে আর পাপ হয়ে জন্ম নেয়। তারপর পাপ বড় হয়, আর তা মৃত্যুর জন্ম দেয়।"
         }
       },
       "decisions": [
@@ -9566,10 +10393,25 @@
           "B": "Huwag kayong palinlang, mga minamahal kong kapatid.",
           "R": "Mga mahal kong kapatid, huwag kayong magpalinlang kaninuman tungkol dito."
         },
+        "de": {
+          "L": "Irrt euch nicht, meine geliebten {{gender:Brüder und Schwestern|Brüder}}.",
+          "B": "Lasst euch nicht täuschen, meine lieben {{gender:Brüder und Schwestern|Brüder}}.",
+          "R": "Meine lieben {{gender:Brüder und Schwestern|Brüder}}, lasst euch darin von niemandem täuschen."
+        },
+        "nl": {
+          "L": "Dwaal niet, mijn geliefde {{gender:broeders en zusters|broeders}}.",
+          "B": "Laat je niet misleiden, mijn lieve {{gender:broeders en zusters|broeders}}.",
+          "R": "Mijn lieve {{gender:broeders en zusters|broeders}}, laat niemand jullie hierover misleiden."
+        },
         "th": {
           "L": "อย่าหลงผิดเลย พี่น้องที่รักของข้าพเจ้า",
           "B": "อย่าให้ใครหลอกได้ พี่น้องที่รักของข้าพเจ้า",
           "R": "พี่น้องที่รักของข้าพเจ้า อย่าให้ใครหลอกพวกท่านในเรื่องนี้"
+        },
+        "bn": {
+          "L": "বিপথে চালিত হয়ো না, আমার প্রিয় {{gender:ভাই ও বোনেরা|ভাইয়েরা}}।",
+          "B": "ধোঁকা খেয়ো না, আমার প্রিয় {{gender:ভাই ও বোনেরা|ভাইয়েরা}}।",
+          "R": "আমার প্রিয় {{gender:ভাই ও বোনেরা|ভাইয়েরা}}, এই বিষয়ে কেউ যেন তোমাদের ধোঁকা না দেয়।"
         }
       },
       "decisions": [
@@ -9895,10 +10737,25 @@
           "B": "Ang bawat mabuting pagbibigay at ang bawat ganap na kaloob ay mula sa itaas. Bumababa ito mula sa Ama ng mga ilaw sa langit, na hindi nagbabago at walang aninong dulot ng pagbaling.",
           "R": "Ang bawat mabuti at ganap na kaloob ay galing sa langit. Bumababa ito mula sa Diyos Ama, na lumikha ng araw, buwan, at mga bituin. Ang liwanag ng mga ito ay gumagalaw at nagbabago, at pabagu-bago ang mga aninong likha nila, ngunit ang Diyos ay hindi kailanman nagbabago."
         },
+        "de": {
+          "L": "Jede gute Gabe und jedes vollkommene Geschenk ist von oben, herabkommend vom Vater der Lichter, bei dem keine Veränderung ist noch eines Wechsels Schatten.",
+          "B": "Jedes gute Geben und jedes vollkommene Geschenk kommt von oben. Es kommt herab vom Vater der Lichter am Himmel, bei dem es keine Veränderung gibt und keinen Schatten, den ein Wechsel wirft.",
+          "R": "Jedes gute und vollkommene Geschenk kommt vom Himmel. Es kommt von Gott, dem Vater, der die Sonne, den Mond und die Sterne gemacht hat. Ihr Licht wandert und verändert sich, und sie werfen wechselnde Schatten, aber Gott verändert sich nie."
+        },
+        "nl": {
+          "L": "Elke goede gave en elk volmaakt geschenk is van boven, neerdalend van de Vader van de lichten, bij wie geen verandering is of schaduw van omkering.",
+          "B": "Elke goede gave en elk volmaakt geschenk komt van boven. Het daalt neer van de Vader van de lichten aan de hemel, bij wie geen verandering is, en geen schaduw die door draaiing ontstaat.",
+          "R": "Elk goed en volmaakt geschenk komt uit de hemel. Het komt van God de Vader, die de zon, de maan en de sterren gemaakt heeft. Hun licht beweegt en verandert, en ze werpen verschuivende schaduwen, maar God verandert nooit."
+        },
         "th": {
           "L": "การให้ที่ดีทุกอย่างและของประทานที่สมบูรณ์ทุกอย่างมาจากเบื้องบน ลงมาจากพระบิดาแห่งดวงสว่างทั้งหลาย ผู้ซึ่งในพระองค์ไม่มีการแปรเปลี่ยนหรือเงาของการหมุนเวียน",
           "B": "การให้ที่ดีทุกครั้งและของประทานที่สมบูรณ์ทุกอย่างมาจากเบื้องบน ลงมาจากพระบิดาแห่งดวงสว่างในท้องฟ้า ผู้ซึ่งไม่มีการเปลี่ยนแปลง และไม่มีเงาที่เกิดจากการหมุนเวียน",
           "R": "ของประทานที่ดีและสมบูรณ์ทุกอย่างมาจากสวรรค์ ลงมาจากพระเจ้าพระบิดา ผู้ทรงสร้างดวงอาทิตย์ ดวงจันทร์ และดวงดาว แสงของดวงเหล่านั้นเคลื่อนที่และเปลี่ยนไป และทอดเงาที่เลื่อนไปมา แต่พระเจ้าไม่ทรงเปลี่ยนแปลงเลย"
+        },
+        "bn": {
+          "L": "প্রত্যেক উত্তম দান ও প্রত্যেক সম্পূর্ণ উপহার উপর থেকে আসে, জ্যোতিসমূহের পিতার কাছ থেকে নেমে আসে, যাঁর মধ্যে কোনো পরিবর্তন বা ঘোরার ছায়া নেই।",
+          "B": "প্রত্যেক ভালো দান আর প্রত্যেক নিখুঁত উপহার উপর থেকে আসে। তা আকাশের জ্যোতিগুলোর পিতার কাছ থেকে নেমে আসে, যাঁর মধ্যে কোনো পরিবর্তন নেই, ঘুরে যাওয়ার ফলে পড়া কোনো ছায়াও নেই।",
+          "R": "যা কিছু ভালো আর নিখুঁত দান, সবই স্বর্গ থেকে আসে। তা নেমে আসে পিতা ঈশ্বরের কাছ থেকে, যিনি সূর্য, চাঁদ আর তারা সৃষ্টি করেছেন। ওগুলোর আলো সরে যায় ও বদলায়, ওগুলোর ছায়াও সরে সরে যায়, কিন্তু ঈশ্বর কখনো বদলান না।"
         }
       },
       "decisions": [
@@ -10609,10 +11466,25 @@
           "B": "Niloob {{deity_pronoun:niyang|Niyang}} isilang tayo sa pamamagitan ng salita ng katotohanan, upang tayo'y maging parang unang bunga sa lahat ng {{deity_pronoun:kaniyang|Kaniyang}} nilikha.",
           "R": "Pinili ng Diyos na bigyan tayo ng bagong buhay sa pamamagitan ng {{deity_pronoun:kaniyang|Kaniyang}} mensahe ng katotohanan. Nais {{deity_pronoun:niyang|Niyang}} tayo ay maging gaya ng unang bahagi ng ani, na para sa {{deity_pronoun:kaniya|Kaniya}}, ang una sa lahat ng {{deity_pronoun:kaniyang|Kaniyang}} nilikha."
         },
+        "de": {
+          "L": "Nach {{deity_pronoun:seinem|Seinem}} Willen hat {{deity_pronoun:er|Er}} uns geboren durch [das] Wort der Wahrheit, damit wir eine Art Erstlingsfrucht {{deity_pronoun:seiner|Seiner}} Geschöpfe seien.",
+          "B": "Es war {{deity_pronoun:sein|Sein}} Wille, uns durch das Wort der Wahrheit das Leben zu geben, damit wir so etwas wie die Erstlingsfrucht unter allem seien, was {{deity_pronoun:er|Er}} geschaffen hat.",
+          "R": "Gott hat beschlossen, uns durch {{deity_pronoun:seine|Seine}} Botschaft der Wahrheit neues Leben zu geben. Er wollte, dass wir wie der erste Teil der Ernte sind, der {{deity_pronoun:ihm|Ihm}} gehört, das Erste von allem, was {{deity_pronoun:er|Er}} gemacht hat."
+        },
+        "nl": {
+          "L": "Omdat {{deity_pronoun:hij|Hij}} het wilde, heeft {{deity_pronoun:hij|Hij}} ons gebaard door [het] woord van de waarheid, opdat wij een soort eerstelingen van {{deity_pronoun:zijn|Zijn}} schepselen zouden zijn.",
+          "B": "Het was {{deity_pronoun:zijn|Zijn}} wil ons het leven te geven door het woord van de waarheid, zodat we iets als de eerstelingen zouden zijn van alles wat {{deity_pronoun:hij|Hij}} geschapen heeft.",
+          "R": "God koos ervoor ons nieuw leven te geven door {{deity_pronoun:zijn|Zijn}} boodschap van de waarheid. Hij wilde dat we zouden zijn als het eerste deel van de oogst, dat van {{deity_pronoun:hem|Hem}} is, het eerste van alles wat {{deity_pronoun:hij|Hij}} gemaakt heeft."
+        },
         "th": {
           "L": "เมื่อทรงประสงค์[เช่นนั้น]พระองค์ได้ทรงให้กำเนิดเราโดยถ้อยคำแห่งความจริง เพื่อเราจะเป็นเหมือนผลแรกแห่งสิ่งที่พระองค์ทรงสร้าง",
           "B": "เป็นพระประสงค์ของพระองค์ที่จะให้กำเนิดเราโดยถ้อยคำแห่งความจริง เพื่อเราจะเป็นเสมือนผลแรกท่ามกลางทุกสิ่งที่พระองค์ทรงสร้าง",
           "R": "พระเจ้าทรงเลือกที่จะประทานชีวิตใหม่แก่เราโดยข่าวสารแห่งความจริงของพระองค์ พระองค์ทรงต้องการให้เราเป็นเหมือนผลผลิตส่วนแรกของการเก็บเกี่ยวซึ่งเป็นของพระองค์ เป็นส่วนแรกของทุกสิ่งที่พระองค์ทรงสร้าง"
+        },
+        "bn": {
+          "L": "ইচ্ছা করে তিনি সত্যের বাক্য দিয়ে আমাদের জন্ম দিলেন, যেন আমরা তাঁর সৃষ্ট প্রাণীদের মধ্যে এক রকম প্রথম ফসল হই।",
+          "B": "নিজের ইচ্ছাতেই তিনি সত্যের বাক্যের মধ্য দিয়ে আমাদের জন্ম দিয়েছেন, যেন তাঁর সৃষ্ট সবকিছুর মধ্যে আমরা প্রথম ফসলের মতো হই।",
+          "R": "ঈশ্বর তাঁর সত্যের বার্তার মধ্য দিয়ে আমাদের নতুন জীবন দিতে চাইলেন। তিনি চাইলেন, আমরা যেন ফসলের প্রথম অংশের মতো হই, যা তাঁরই, অর্থাৎ তাঁর সৃষ্ট সবকিছুর মধ্যে প্রথম।"
         }
       },
       "decisions": [
@@ -10983,6 +11855,27 @@
           "reason": "James and his readers alike were given birth by the word, so the hearers are included.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001018010"
+          ],
+          "choice": "firstfruits \"প্রথম ফসল\" (L, B), \"ফসলের প্রথম অংশ\" (R); honorific তিনি / তাঁর for God, no deity_pronoun span",
+          "alternatives": [
+            "\"অগ্রিমাংশ\""
+          ],
+          "reason": "conventions: firstfruits প্রথম ফসল; Style §4",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -11308,10 +12201,25 @@
           "B": "Tandaan ninyo ito, mga minamahal kong kapatid.",
           "R": "Mga mahal kong kapatid, tandaan ninyo ito."
         },
+        "de": {
+          "L": "Wisst [das], meine geliebten {{gender:Brüder und Schwestern|Brüder}}.",
+          "B": "Seid euch darüber im Klaren, meine lieben {{gender:Brüder und Schwestern|Brüder}}.",
+          "R": "Meine lieben {{gender:Brüder und Schwestern|Brüder}}, denkt daran."
+        },
+        "nl": {
+          "L": "Weet [dit], mijn geliefde {{gender:broeders en zusters|broeders}}.",
+          "B": "Wees hiervan zeker, mijn lieve {{gender:broeders en zusters|broeders}}.",
+          "R": "Mijn lieve {{gender:broeders en zusters|broeders}}, denk hieraan."
+        },
         "th": {
           "L": "จงรู้[ข้อนี้]พี่น้องที่รักของข้าพเจ้า",
           "B": "จงแน่ใจในข้อนี้ พี่น้องที่รักของข้าพเจ้า",
           "R": "พี่น้องที่รักของข้าพเจ้า จงจำข้อนี้ไว้"
+        },
+        "bn": {
+          "L": "[এটা] জেনে রাখো, আমার প্রিয় {{gender:ভাই ও বোনেরা|ভাইয়েরা}}।",
+          "B": "এ কথা নিশ্চিত জেনো, আমার প্রিয় {{gender:ভাই ও বোনেরা|ভাইয়েরা}}।",
+          "R": "আমার প্রিয় {{gender:ভাই ও বোনেরা|ভাইয়েরা}}, এ কথা মনে রেখো।"
         }
       },
       "decisions": [
@@ -11574,10 +12482,25 @@
           "B": "Ang bawat tao ay dapat maging maagap sa pakikinig, mabagal sa pagsasalita, at mabagal sa pagkagalit, \\v 20 sapagkat ang galit ng tao ay hindi nagbubunga ng katuwiran ng Diyos.",
           "R": "Ang bawat isa ay dapat maging mabilis makinig at mabagal magsalita. Huwag kayong madaling magalit. \\v 20 Kapag galit ang tao, hindi niya naipamumuhay ang matuwid na buhay na nais ng Diyos."
         },
+        "de": {
+          "L": "Jeder Mensch aber sei schnell zum Hören, langsam zum Reden [und] langsam zum Zürnen; \\v 20 denn der Zorn des Menschen bewirkt nicht [die] Gerechtigkeit Gottes.",
+          "B": "Jeder Mensch sollte bereit sein zuzuhören, langsam zum Reden und langsam zum Zorn, \\v 20 denn menschlicher Zorn bringt die Gerechtigkeit Gottes nicht zustande.",
+          "R": "Alle sollen schnell zuhören und langsam reden. Werdet nicht schnell zornig. \\v 20 Wenn Menschen zornig sind, leben sie nicht das gerechte Leben, das Gott will."
+        },
+        "nl": {
+          "L": "Laat ieder mens snel zijn om te luisteren, langzaam om te spreken, langzaam tot toorn; \\v 20 want de toorn van een mens brengt [de] gerechtigheid van God niet tot stand.",
+          "B": "Ieder mens moet graag luisteren, langzaam spreken en langzaam boos worden, \\v 20 want menselijke toorn brengt de gerechtigheid van God niet tot stand.",
+          "R": "Iedereen moet snel zijn om te luisteren en langzaam om te spreken. Word niet snel boos. \\v 20 Als mensen boos zijn, leven ze niet het rechtvaardige leven dat God wil."
+        },
         "th": {
           "L": "และให้ทุกคนไวในการฟัง ช้าในการพูด ช้าในการโกรธ \\v 20 เพราะความโกรธของมนุษย์ไม่ได้ทำให้เกิดความชอบธรรมของพระเจ้า",
           "B": "ทุกคนควรกระตือรือร้นที่จะฟัง ช้าในการพูด และช้าในการโกรธ \\v 20 เพราะความโกรธของมนุษย์ไม่ได้ทำให้ความชอบธรรมของพระเจ้าสำเร็จ",
           "R": "ทุกคนควรไวในการฟังและช้าในการพูด อย่าโกรธเร็ว \\v 20 เมื่อคนโกรธ เขาไม่ได้ดำเนินชีวิตอย่างชอบธรรมตามที่พระเจ้าทรงต้องการ"
+        },
+        "bn": {
+          "L": "আর প্রত্যেক মানুষ শোনার জন্য তৎপর, বলার জন্য ধীর, রাগের জন্য ধীর হোক; \\v 20 কারণ মানুষের রাগ ঈশ্বরের ধার্মিকতা সাধন করে না।",
+          "B": "প্রত্যেক মানুষ শুনতে আগ্রহী, বলতে ধীর আর রাগতে ধীর হোক, \\v 20 কারণ মানুষের রাগ ঈশ্বরের ধার্মিকতা সম্পন্ন করে না।",
+          "R": "সবাই যেন শুনতে তৈরি থাকে আর কথা বলতে ধীর হয়। তাড়াতাড়ি রেগে যেয়ো না। \\v 20 মানুষ যখন রাগ করে, তখন ঈশ্বর যে ধার্মিক জীবন চান, তারা সেভাবে চলে না।"
         }
       },
       "decisions": [
@@ -12139,6 +13062,70 @@
           "reason": "The glossary gives \"poot\" for wrath, but this is a person's quick temper (m2), for which \"galit\" is the plain word.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001019008",
+            "n59001020003"
+          ],
+          "choice": "Mensch or Menschen, which includes women and men",
+          "alternatives": [
+            "Mann or Männer, with a gender span"
+          ],
+          "reason": "German Mensch already covers anyone, so the English gender span is not needed.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001019008",
+            "n59001020003"
+          ],
+          "choice": "mens or mensen, which includes women and men",
+          "alternatives": [
+            "man or mannen, with a gender span"
+          ],
+          "reason": "Dutch mens already covers anyone, so the English gender span is not needed.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "n59001019008",
+            "n59001020003"
+          ],
+          "choice": "no gender span for the pronouns and \"মানুষ\": Bengali সে, তার and মানুষ already include men and women",
+          "alternatives": [
+            "a span on each pronoun as in English"
+          ],
+          "reason": "Style §8: Bengali pronouns and common words for people are inclusive, so gender spans are kept only where Bengali has two wordings",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -12520,10 +13507,25 @@
           "B": "Kaya hubarin ninyo ang lahat ng karumihan at ang nag-uumapaw na kasamaan, at tanggapin ninyo nang may maamong kalooban ang salitang itinanim sa inyo, na may kapangyarihang iligtas ang inyong mga kaluluwa.",
           "R": "Kaya alisin ninyo sa inyong buhay ang lahat ng marumi at masama. Magpakumbaba kayo, at tanggapin ninyo ang mensaheng itinanim ng Diyos sa inyong puso. May kapangyarihan itong iligtas kayo."
         },
+        "de": {
+          "L": "Darum legt alle Unsauberkeit und [das] Übermaß an Bosheit ab und nehmt in Sanftmut das eingepflanzte Wort auf, das eure Seelen retten kann.",
+          "B": "Darum legt alles Schmutzige ab und die Bosheit, die überquillt, und nehmt mit sanftem Geist das Wort an, das in euch Wurzeln geschlagen hat und eure Seelen retten kann.",
+          "R": "Darum werdet alles Schmutzige und Böse in eurem Leben los. Seid demütig und nehmt die Botschaft an, die Gott in eure Herzen gepflanzt hat. Sie hat die Kraft, euch zu retten."
+        },
+        "nl": {
+          "L": "Leg daarom alle vuilheid en [de] overvloed van slechtheid af en ontvang in zachtmoedigheid het ingeplante woord, dat jullie zielen kan redden.",
+          "B": "Leg dus alles af wat vuil is en de slechtheid die overloopt, en ontvang met een zachtmoedige geest het woord dat in jullie geworteld is en dat de kracht heeft jullie zielen te redden.",
+          "R": "Doe dus alles weg wat vuil en slecht is in jullie leven. Wees nederig, en ontvang de boodschap die God in jullie hart geplant heeft. Die heeft de kracht om jullie te redden."
+        },
         "th": {
           "L": "เหตุฉะนั้นเมื่อได้ถอดทิ้งความโสโครกทั้งสิ้นและความชั่วที่ล้นเหลือแล้ว จงรับพระวจนะที่ปลูกฝังไว้ด้วยใจอ่อนสุภาพ ซึ่งสามารถช่วยจิตวิญญาณของท่านทั้งหลายให้รอดได้",
           "B": "ดังนั้นจงถอดทิ้งทุกสิ่งที่โสโครกและความชั่วที่ล้นเหลือ และด้วยใจอ่อนสุภาพจงต้อนรับพระวจนะที่หยั่งรากอยู่ในพวกท่าน ซึ่งมีฤทธิ์ช่วยจิตวิญญาณของพวกท่านให้รอดได้",
           "R": "ดังนั้นจงกำจัดทุกสิ่งที่สกปรกและชั่วในชีวิตของพวกท่าน จงถ่อมใจ และต้อนรับข่าวสารที่พระเจ้าทรงปลูกไว้ในใจของพวกท่าน ข่าวสารนี้มีฤทธิ์ช่วยพวกท่านให้รอดได้"
+        },
+        "bn": {
+          "L": "তাই সব নোংরামি ও দুষ্টতার বাড়াবাড়ি খুলে ফেলে, নম্রতায় সেই রোপিত বাক্য গ্রহণ করো, যা তোমাদের প্রাণ উদ্ধার করতে সক্ষম।",
+          "B": "তাই যা কিছু নোংরা আর উপচে পড়া দুষ্টতা, সব খুলে ফেলে দাও, আর নম্র মনে তোমাদের মধ্যে রোপিত বাক্য গ্রহণ করো, যার তোমাদের প্রাণ উদ্ধার করার শক্তি আছে।",
+          "R": "তাই তোমাদের জীবনের সব নোংরা আর মন্দ জিনিস দূর করে দাও। নম্র হও, আর ঈশ্বর তোমাদের হৃদয়ে যে বার্তা রোপণ করেছেন, তা সাদরে গ্রহণ করো। সেই বার্তার তোমাদের উদ্ধার করার শক্তি আছে।"
         }
       },
       "decisions": [
@@ -13131,10 +14133,25 @@
           "B": "Maging mga tagatupad kayo ng salita, at hindi mga tagapakinig lamang. Kung hindi, dinadaya ninyo ang inyong sarili.",
           "R": "Hindi sapat na pakinggan lang ang mensahe ng Diyos. Dapat din ninyong gawin ang sinasabi nito, kung hindi ay dinadaya lang ninyo ang inyong sarili."
         },
+        "de": {
+          "L": "Werdet aber Täter [des] Wortes und nicht nur Hörer, die sich selbst betrügen.",
+          "B": "Seid Menschen, die das Wort tun, nicht nur Menschen, die es hören. Sonst täuscht ihr euch selbst.",
+          "R": "Es reicht nicht, Gottes Botschaft zu hören. Ihr müsst auch tun, was sie sagt, sonst betrügt ihr nur euch selbst."
+        },
+        "nl": {
+          "L": "En wees daders van [het] woord en niet alleen hoorders, die zichzelf bedriegen.",
+          "B": "Wees mensen die het woord doen, niet alleen mensen die het horen. Anders houden jullie jezelf voor de gek.",
+          "R": "Gods boodschap horen is niet genoeg. Jullie moeten ook doen wat ze zegt, anders bedriegen jullie alleen jezelf."
+        },
         "th": {
           "L": "และจงเป็นผู้ประพฤติตามพระวจนะ และไม่ใช่เป็นเพียงผู้ฟังเท่านั้น ซึ่งเป็นการหลอกตนเอง",
           "B": "จงเป็นคนที่ทำตามพระวจนะ ไม่ใช่เป็นแค่คนที่ฟัง มิฉะนั้นพวกท่านก็กำลังหลอกตนเอง",
           "R": "การฟังข่าวสารของพระเจ้าเท่านั้นยังไม่พอ พวกท่านต้องทำตามที่ข่าวสารนั้นบอกด้วย มิฉะนั้นพวกท่านก็แค่หลอกตนเอง"
+        },
+        "bn": {
+          "L": "আর বাক্যের পালনকারী হও, কেবল শ্রোতা নয়, [যারা] নিজেদের প্রতারণা করে।",
+          "B": "বাক্য যারা কাজে পরিণত করে, তোমরা তেমন মানুষ হও, শুধু শোনে এমন মানুষ নয়। নইলে তোমরা নিজেদের ঠকাচ্ছ।",
+          "R": "ঈশ্বরের বার্তা শুধু শোনা যথেষ্ট নয়। তা যা বলে, তা তোমাদের করতেও হবে, নইলে তোমরা কেবল নিজেদের ঠকাচ্ছ।"
         }
       },
       "decisions": [
@@ -13319,6 +14336,26 @@
             "\"tagasunod\""
           ],
           "reason": "\"Tuparin\" is what Tagalog says of carrying out a word or a law; \"tagagawa\" would be a maker.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001022003"
+          ],
+          "choice": "doers of the word \"বাক্যের পালনকারী\" (L), \"বাক্য যারা কাজে পরিণত করে\" (B); the word \"বাক্য\" (L, B), \"ঈশ্বরের বার্তা\" (R) as English R \"God's message\"",
+          "alternatives": [
+            "\"বাক্যের কার্যকারী\""
+          ],
+          "reason": "meaning m1: people whose lives carry out what they hear",
           "uncertain": false,
           "footnote": false
         }
@@ -13583,10 +14620,25 @@
           "B": "Ang sinumang nakikinig sa salita ngunit hindi tumutupad nito ay gaya ng isang lalaking pinagmamasdan ang sarili niyang mukha sa salamin. \\v 24 Tinitingnan niya ang kaniyang sarili, umaalis, at agad na nalilimutan kung ano ang kaniyang anyo.",
           "R": "May mga taong nakikinig sa mensahe ng Diyos ngunit hindi ginagawa ang sinasabi nito. Katulad sila ng isang lalaking tumitingin sa kaniyang mukha sa salamin. \\v 24 Nakikita niya ang kaniyang sarili, pagkatapos ay umaalis siya, at agad niyang nalilimutan kung ano ang anyo ng mukha niya."
         },
+        "de": {
+          "L": "Denn ist jemand ein Hörer [des] Wortes und nicht ein Täter, so gleicht er einem Mann, der sein angeborenes Gesicht in einem Spiegel betrachtet; \\v 24 denn er hat sich betrachtet und ist weggegangen und hat sogleich vergessen, wie er war.",
+          "B": "Wer das Wort hört, es aber nicht tut, ist wie ein Mann, der sein eigenes Gesicht in einem Spiegel betrachtet. \\v 24 Er schaut sich an, geht weg und vergisst sofort, wie er aussah.",
+          "R": "Manche Menschen hören Gottes Botschaft, aber sie tun nicht, was sie sagt. Sie sind wie ein Mann, der sein Gesicht in einem Spiegel anschaut. \\v 24 Er sieht sich, dann geht er weg, und bald weiß er nicht mehr, wie sein Gesicht aussah."
+        },
+        "nl": {
+          "L": "Want als iemand een hoorder van [het] woord is en geen dader, die lijkt op een man die zijn aangeboren gezicht in een spiegel bekijkt; \\v 24 want hij heeft zichzelf bekeken en is weggegaan, en is meteen vergeten hoe hij eruitzag.",
+          "B": "Wie het woord hoort maar het niet doet, is als een man die zijn eigen gezicht in een spiegel bestudeert. \\v 24 Hij bekijkt zichzelf, gaat weg en vergeet meteen hoe hij eruitzag.",
+          "R": "Sommige mensen horen Gods boodschap, maar ze doen niet wat ze zegt. Ze zijn als een man die in een spiegel naar zijn gezicht kijkt. \\v 24 Hij ziet zichzelf, loopt dan weg, en algauw weet hij niet meer hoe zijn gezicht eruitzag."
+        },
         "th": {
           "L": "เพราะถ้าผู้ใดเป็นผู้ฟังพระวจนะและไม่ใช่ผู้ประพฤติตาม[คน]นี้ก็เป็นเหมือนชายที่พินิจดูหน้าโดยกำเนิดของตนในกระจก \\v 24 เพราะเขาดูตนเองแล้วก็จากไป และลืมทันทีว่าตนเป็นอย่างไร",
           "B": "ใครที่ฟังพระวจนะแต่ไม่ทำตามก็เป็นเหมือนชายที่พิจารณาหน้าของตนเองในกระจก \\v 24 เขาดูตนเองจนทั่ว แล้วเดินจากไป และลืมทันทีว่าตนมีหน้าตาอย่างไร",
           "R": "บางคนฟังข่าวสารของพระเจ้าแต่ไม่ทำตามที่ข่าวสารนั้นบอก เขาเป็นเหมือนชายที่มองหน้าตนเองในกระจก \\v 24 เขาเห็นตนเอง แล้วเดินจากไป และไม่นานก็จำไม่ได้ว่าหน้าของตนเป็นอย่างไร"
+        },
+        "bn": {
+          "L": "কারণ কেউ যদি বাক্যের শ্রোতা হয় অথচ পালনকারী না হয়, সে এমন একজন মানুষের মতো, যে আয়নায় নিজের জন্মগত মুখ খুঁটিয়ে দেখছে; \\v 24 কারণ সে নিজেকে দেখল আর চলে গেছে, আর সঙ্গে সঙ্গে ভুলে গেল সে কেমন ছিল।",
+          "B": "যে বাক্য শোনে কিন্তু তা পালন করে না, সে এমন লোকের মতো, যে আয়নায় নিজের মুখ খুঁটিয়ে দেখে। \\v 24 সে নিজেকে ভালো করে দেখে, চলে যায়, আর সঙ্গে সঙ্গে ভুলে যায় তাকে দেখতে কেমন।",
+          "R": "কিছু লোক ঈশ্বরের বার্তা শোনে, কিন্তু তা যা বলে তা করে না। তারা এমন একজন লোকের মতো, যে আয়নায় নিজের মুখ দেখে। \\v 24 সে নিজেকে দেখে, তারপর চলে যায়, আর একটু পরেই মনে করতে পারে না তার মুখটা কেমন ছিল।"
         }
       },
       "decisions": [
@@ -14311,10 +15363,25 @@
           "B": "Ngunit ang sinumang tumitingin nang mabuti sa ganap na kautusan ng kalayaan at nananatili roon, na hindi nakikinig at pagkatapos ay nakalilimot kundi gumagawa ng iniuutos nito, ay magiging mapalad sa kaniyang ginagawa.",
           "R": "Ngunit may mga taong tumitingin nang mabuti sa ganap na kautusan ng Diyos, ang kautusan ng kalayaan, at patuloy nila itong tinitingnan. Hindi nila nalilimutan ang kanilang narinig. Ginagawa nila ang sinasabi nito. Pagpapalain sila ng Diyos sa kanilang ginagawa."
         },
+        "de": {
+          "L": "Wer aber sich in [das] vollkommene Gesetz, das der Freiheit, hineingebeugt hat und dabei geblieben ist und kein vergesslicher Hörer, sondern ein Täter [des] Werkes geworden ist, der wird glückselig sein in seinem Tun.",
+          "B": "Wer aber genau in das vollkommene Gesetz der Freiheit hineinschaut und dabei bleibt, wer nicht hört und dann vergisst, sondern das Werk tut, der wird glücklich sein in dem, was er tut.",
+          "R": "Aber manche Menschen schauen genau in Gottes vollkommenes Gesetz, das Gesetz der Freiheit, und sie schauen immer wieder hinein. Sie vergessen nicht, was sie hören. Sie tun, was es sagt. Gott wird sie segnen in dem, was sie tun."
+        },
+        "nl": {
+          "L": "Maar wie zich gebogen heeft over [de] volmaakte wet, die van de vrijheid, en daarbij gebleven is, en geen vergeetachtige hoorder maar een dader van [het] werk geworden is, die zal gelukkig zijn in zijn doen.",
+          "B": "Maar wie zich nauwkeurig verdiept in de volmaakte wet van de vrijheid en daarbij blijft, wie niet hoort en dan vergeet maar het werk doet, die zal gelukkig zijn in wat hij doet.",
+          "R": "Maar sommige mensen kijken nauwkeurig in Gods volmaakte wet, de wet van de vrijheid, en ze blijven kijken. Ze vergeten niet wat ze horen. Ze doen wat die wet zegt. God zal hen zegenen in wat ze doen."
+        },
         "th": {
           "L": "แต่ผู้ที่ได้พินิจดูกฎอันสมบูรณ์ คือ[กฎ]แห่งเสรีภาพ และได้อยู่[กับกฎนั้น]ต่อไป โดยไม่ได้เป็นผู้ฟังที่หลงลืม แต่เป็นผู้ประพฤติตามการงานนั้น[คน]นี้จะได้รับพรในการกระทำของตน",
           "B": "แต่ผู้ใดพิจารณากฎอันสมบูรณ์แห่งเสรีภาพอย่างถี่ถ้วนและอยู่กับกฎนั้นต่อไป ไม่ใช่ฟังแล้วลืม แต่ลงมือทำ ผู้นั้นจะได้รับพรในสิ่งที่ตนทำ",
           "R": "แต่บางคนมองเข้าไปในกฎอันสมบูรณ์ของพระเจ้าอย่างถี่ถ้วน คือกฎแห่งเสรีภาพ และเขามองอยู่ต่อไป เขาไม่ลืมสิ่งที่ได้ยิน เขาทำตามที่กฎนั้นบอก พระเจ้าจะทรงอวยพรเขาในสิ่งที่เขาทำ"
+        },
+        "bn": {
+          "L": "কিন্তু যে সম্পূর্ণ ব্যবস্থার মধ্যে, স্বাধীনতার [ব্যবস্থার মধ্যে], ঝুঁকে দেখেছে আর [তাতে] স্থির থেকেছে, ভুলে-যাওয়া শ্রোতা না হয়ে বরং কাজের পালনকারী হয়েছে, সে তার কাজে ধন্য হবে।",
+          "B": "কিন্তু যে স্বাধীনতার নিখুঁত ব্যবস্থার দিকে মন দিয়ে তাকায় আর তাতে লেগে থাকে, শুনে ভুলে যায় না বরং কাজটি করে, সে তার কাজে ধন্য হবে।",
+          "R": "কিন্তু কিছু লোক ঈশ্বরের নিখুঁত বিধান, অর্থাৎ স্বাধীনতার বিধান, মন দিয়ে দেখে, আর দেখতেই থাকে। তারা যা শোনে, তা ভুলে যায় না। তা যা বলে, তারা তা-ই করে। তারা যা করে, তাতে ঈশ্বর তাদের আশীর্বাদ করবেন।"
         }
       },
       "decisions": [
@@ -14683,6 +15750,68 @@
             "\"batas\""
           ],
           "reason": "The glossary capitalises the Law of Moses. The \"law of freedom\" is God's law as received and fulfilled in Jesus' teaching (m2), so the common noun is used, as the English writes \"law\".",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001025024"
+          ],
+          "choice": "generic wer, jemand or jeder with er and sein, without a gender span",
+          "alternatives": [
+            "a gender span naming both women and men"
+          ],
+          "reason": "German generic wer, jemand and jeder take er and sein for anyone; naming both sexes here would be heavy and add nothing to the sense.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001025024"
+          ],
+          "choice": "generic wie, iemand or ieder with hij and zijn, without a gender span",
+          "alternatives": [
+            "a gender span naming both women and men"
+          ],
+          "reason": "Dutch generic wie, iemand and ieder take hij and zijn for anyone; naming both sexes here would be heavy and add nothing to the sense.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001025005",
+            "n59001025009"
+          ],
+          "choice": "the law \"ব্যবস্থা\" (L, B), \"ঈশ্বরের বিধান\" (R); the law of freedom \"স্বাধীনতার ব্যবস্থা\"",
+          "alternatives": [
+            "\"মোশির বিধান\" (R)"
+          ],
+          "reason": "conventions: the law ব্যবস্থা; R says মোশির বিধান only where Moses' law as such is meant, and here it is God's law as Jesus taught it (meaning m2)",
           "uncertain": false,
           "footnote": false
         }
@@ -15084,10 +16213,25 @@
           "B": "Kung iniisip ng sinuman na siya'y relihiyoso ngunit hindi niya nirerendahan ang kaniyang dila, dinadaya niya ang kaniyang sarili, at walang kabuluhan ang kaniyang relihiyon.",
           "R": "May mga taong nag-aakalang mabuti ang paglilingkod nila sa Diyos, ngunit hindi nila pinipigilan ang kanilang dila. Dinadaya nila ang kanilang sarili, at walang halaga ang kanilang relihiyon."
         },
+        "de": {
+          "L": "Wenn jemand meint, er sei fromm, und zügelt seine Zunge nicht, sondern betrügt sein Herz, dessen Frömmigkeit ist nichtig.",
+          "B": "Wenn jemand meint, er sei fromm, aber seiner Zunge keinen Zaum anlegt, dann betrügt er sich selbst, und seine Frömmigkeit ist leer.",
+          "R": "Manche Menschen meinen, dass sie Gott gut dienen, aber sie haben nicht unter Kontrolle, was sie sagen. Sie betrügen sich selbst, und ihr Glaube ist nichts wert."
+        },
+        "nl": {
+          "L": "Als iemand meent godsdienstig te zijn en zijn tong niet beteugelt, maar zijn hart misleidt, dan is zijn godsdienst zinloos.",
+          "B": "Als iemand denkt dat hij vroom is maar zijn tong geen teugel aanlegt, houdt hij zichzelf voor de gek, en zijn godsdienst is leeg.",
+          "R": "Sommige mensen denken dat ze God goed dienen, maar ze hebben niet onder controle wat ze zeggen. Ze bedriegen zichzelf, en hun godsdienst is niets waard."
+        },
         "th": {
           "L": "ถ้าผู้ใดคิดว่าตนเป็นคนเคร่งศาสนา โดยไม่บังเหียนลิ้นของตนแต่หลอกใจของตนเอง ศาสนาของคนนี้ก็ไร้ค่า",
           "B": "ถ้าใครคิดว่าตนเป็นคนเคร่งศาสนาแต่ไม่ใส่บังเหียนลิ้นของตน เขาก็กำลังหลอกตนเอง และศาสนาของเขาก็ว่างเปล่า",
           "R": "บางคนคิดว่าตนรับใช้พระเจ้าอย่างดี แต่ไม่ควบคุมคำพูดของตน เขากำลังหลอกตนเอง และศาสนาของเขาไม่มีค่าอะไรเลย"
+        },
+        "bn": {
+          "L": "কেউ যদি মনে করে যে সে ধর্মপরায়ণ, অথচ নিজের জিভে লাগাম দেয় না, বরং নিজের হৃদয়কে প্রতারণা করে, তার ধর্মপালন অসার।",
+          "B": "কেউ যদি নিজেকে ধর্মপরায়ণ বলে মনে করে, অথচ নিজের জিভে লাগাম না দেয়, তবে সে নিজেকে ঠকাচ্ছে, আর তার ধর্মপালন অন্তঃসারশূন্য।",
+          "R": "কেউ কেউ ভাবে, তারা ঈশ্বরের সেবা ভালোভাবেই করছে, কিন্তু মুখে যা আসে তা-ই বলে। তারা নিজেদের ঠকাচ্ছে, আর তাদের ধর্মের কোনো মূল্য নেই।"
         }
       },
       "decisions": [
@@ -15502,6 +16646,68 @@
           "reason": "The picture is a rider's bridle (m3), which returns in 3:2-3. \"Renda\" is the Filipino word for reins; Readable says the plain sense.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001026002"
+          ],
+          "choice": "generic wer, jemand or jeder with er and sein, without a gender span",
+          "alternatives": [
+            "a gender span naming both women and men"
+          ],
+          "reason": "German generic wer, jemand and jeder take er and sein for anyone; naming both sexes here would be heavy and add nothing to the sense.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001026002"
+          ],
+          "choice": "generic wie, iemand or ieder with hij and zijn, without a gender span",
+          "alternatives": [
+            "a gender span naming both women and men"
+          ],
+          "reason": "Dutch generic wie, iemand and ieder take hij and zijn for anyone; naming both sexes here would be heavy and add nothing to the sense.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001026004",
+            "n59001026017"
+          ],
+          "choice": "religious (threskos) \"ধর্মপরায়ণ\"; religion (threskeia) \"ধর্মপালন\" (L, B), \"ধর্ম\" (R); no gender span",
+          "alternatives": [
+            "\"ভক্ত\", \"ভক্তি\""
+          ],
+          "reason": "meaning m1: the outward practice of worship; Style §7 keeps ধর্ম out of righteousness, and here religion is exactly what is meant",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -15837,10 +17043,25 @@
           "B": "Sa paningin ng Diyos Ama, ganito ang relihiyong dalisay at walang dungis: ang pagdalaw at pagtulong sa mga ulila at mga balo sa kanilang kagipitan, at ang pag-iingat sa sarili upang hindi mabahiran ng sanlibutan.",
           "R": "Ito ang relihiyong itinuturing ng Diyos Ama na dalisay at mabuti: ang pag-aalaga sa mga ulila at mga balo kapag naghihirap sila, at ang hindi pagpapadungis sa kasamaan ng sanlibutan."
         },
+        "de": {
+          "L": "Eine reine und unbefleckte Frömmigkeit vor [unserem] Gott und Vater ist diese: Waisen und Witwen in ihrer Bedrängnis besuchen [und] sich selbst unbefleckt von der Welt bewahren.",
+          "B": "Vor Gott, dem Vater, sieht reine und makellose Frömmigkeit so aus: Waisen und Witwen in ihrer Not beistehen und sich selbst von der Welt nicht beflecken lassen.",
+          "R": "So sieht ein Glaube aus, den Gott, der Vater, für rein und gut hält: sich um Waisen und Witwen kümmern, wenn sie leiden, und sich nicht vom Bösen der Welt schmutzig machen lassen."
+        },
+        "nl": {
+          "L": "Zuivere en onbevlekte godsdienst voor [onze] God en Vader is deze: naar wezen en weduwen omzien in hun nood, [en] zichzelf onbesmet bewaren van de wereld.",
+          "B": "Voor God de Vader ziet zuivere en smetteloze godsdienst er zo uit: wezen en weduwen bijstaan in hun nood, en jezelf niet laten bezoedelen door de wereld.",
+          "R": "Dit is de godsdienst die God de Vader zuiver en goed vindt: zorgen voor wezen en weduwen als ze lijden, en je niet laten bevuilen door het kwaad van de wereld."
+        },
         "th": {
           "L": "ศาสนาที่บริสุทธิ์และไร้มลทินต่อพระพักตร์พระเจ้าพระบิดา[ของเรา]คือเช่นนี้ การเยี่ยมเยียนลูกกำพร้าและหญิงม่ายในความทุกข์ยากของเขา[และ]การรักษาตนให้พ้นจากรอยด่างของโลก",
           "B": "สำหรับพระเจ้าพระบิดา ศาสนาที่บริสุทธิ์และไม่มีมลทินเป็นเช่นนี้ คือการไปช่วยเหลือลูกกำพร้าและหญิงม่ายในความเดือดร้อนของเขา และการรักษาตนไม่ให้โลกทำให้ด่างพร้อย",
           "R": "นี่คือศาสนาแบบที่พระเจ้าพระบิดาทรงเห็นว่าบริสุทธิ์และดี คือการดูแลลูกกำพร้าและหญิงม่ายเมื่อเขาทนทุกข์ และการไม่ปล่อยให้ความชั่วของโลกทำให้ตนสกปรก"
+        },
+        "bn": {
+          "L": "[আমাদের] ঈশ্বর ও পিতার সামনে শুদ্ধ ও নিষ্কলুষ ধর্মপালন এই: অনাথ ও বিধবাদের ক্লেশের সময় তাদের দেখাশোনা করা, [আর] নিজেকে জগৎ থেকে নিষ্কলঙ্ক রাখা।",
+          "B": "পিতা ঈশ্বরের চোখে শুদ্ধ ও নির্মল ধর্মপালন হল এই: অনাথ ও বিধবাদের কষ্টের সময় তাদের সাহায্যে এগিয়ে যাওয়া, আর জগতের দাগ থেকে নিজেকে নিষ্কলঙ্ক রাখা।",
+          "R": "পিতা ঈশ্বর যে ধর্মকে শুদ্ধ ও ভালো বলে দেখেন, তা হল এই: অনাথ ও বিধবারা যখন বিপদে পড়ে, তখন তাদের দেখাশোনা করা, আর জগতের মন্দতা যেন তোমাকে নোংরা করতে না পারে, সেদিকে খেয়াল রাখা।"
         }
       },
       "decisions": [
@@ -16218,6 +17439,27 @@
             "\"زيارة\""
           ],
           "reason": "The visit is a coming to help and care (m1): \"تفقّد\" is looking after someone, where \"افتقاد\" is the old church word that most readers now take as \"missing\" someone, and \"زيارة\" a social call. God and Father are one person (m4): Balanced and Readable say \"الله الآب\".",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n59001027018"
+          ],
+          "choice": "affliction \"ক্লেশ\" (L), \"কষ্ট\" (B), \"বিপদ\" (R)",
+          "alternatives": [
+            "\"দুঃখ\""
+          ],
+          "reason": "conventions (settled for the letters)",
           "uncertain": false,
           "footnote": false
         }

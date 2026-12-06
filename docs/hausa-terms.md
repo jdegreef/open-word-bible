@@ -304,3 +304,169 @@ uncertain, with a rendering decision where it first appears.
 | three seahs of flour | `{{units:kimanin kilo 18|mudu uku}}` ? |
 | talents | `{{units:jakunkunan azurfa biyar|talanti biyar}}` |
 | two-drachma tax | `{{units:harajin Haikali|harajin darakma biyu}}` |
+
+## 11. Added with Mark
+
+Terms and names the Mark drafts settled, beside those of §10. "?" marks a
+form drafted as uncertain, with a rendering decision where it first appears.
+
+### Names and places
+
+| English | Hausa |
+|---|---|
+| Abiathar | Abiyatar ? |
+| Idumea | Idumiya ? |
+| Boanerges, Sons of Thunder | Buwanarjis, ʼYaʼyan Tsawa ? |
+| Gerasenes | Gerasawa ? |
+| Legion | Legiyon ? |
+| Joses (brother of Jesus); Joses (son of Mary) | Yosi ?; Yoses ? |
+| Talitha koum | Talita kum |
+| a Greek woman, Syrophoenician by birth | Bagirkiya, Basurofinikiya ? |
+| Phoenicia | Finikiya ? |
+| Ephphatha | Effata, "Ka buɗu" ? |
+| Dalmanutha | Dalmanuta ? |
+| Timaeus | Timawus ? |
+| Rabbouni | Rabbuni (L, B); Malamina (R) ? |
+| Alexander; Rufus | Iskandari; Rufus ? |
+| Salome | Salomi ? |
+| Eloi, Eloi, lema sabachthani | Eloi, Eloi, lema sabaktani ? |
+| the Eleven | Goma Sha Ɗayan (L, B); manzannin nan 11 (R) |
+
+### Terms
+
+| Source | Hausa | Note |
+|---|---|---|
+| Corban | Korban | ? |
+| officers, commanders | hafsoshin soja | |
+| guard (executioner) | dogari | |
+| synagogue leader | shugaban majamiʼa | |
+| physicians | masu magani | |
+| mat | tabarma | |
+| hired men | ʼyan kwadago | |
+| hardness of heart | taurin zuciya | |
+| eternal sin | zunubi madawwami | |
+| deaf | kurma, kurame | |
+| mute spirit | ruhun bebantaka | |
+| evil eye / envy | mugun ido, hassada | ? |
+| unbelief | rashin bangaskiya | |
+| fuller | mai wanki | |
+| cloud | gajimare | |
+| bush (Moses) | kurmi | ? |
+| treasury | baitulmali (L); akwatunan sadaka (B, R) | ? |
+| widow | gwauruwa, gwauraye | |
+| burnt offerings | hadayun ƙonawa | |
+| nard | nardi | ? |
+| linen cloth | mayafin lilin (14:51); zanen lilin (15:46) | ? |
+| the Blessed One | Mai Albarka | |
+| purple | shunayya | |
+| forecourt | zaure (L) | |
+| councils (local) | majalisu; Majalisa for the council in Jerusalem | |
+| rebels, uprising | ʼyan tawaye, tawaye, bore | |
+| sponge | soso | |
+| amen (16:8 shorter ending) | Amin | |
+
+### Measures and money (settings)
+
+| Source | Hausa |
+|---|---|
+| 200 denarii | `{{units:albashin wata takwas|dinari 200}}` |
+| two lepta, a quadrans | `{{units:ƙananan kuɗin jan ƙarfe biyu ...|lefta biyu, wato kodrante ɗaya}}` ? |
+
+## 12. Added with Luke
+
+Terms and names the Luke drafts settled, beside those of §10 and §11. "?"
+marks a form drafted as uncertain, with a rendering decision where it first
+appears.
+
+### Names and places
+
+| English | Hausa |
+|---|---|
+| Theophilus | Tiyofilus ? |
+| Gabriel | Jibrilu |
+| Aaron; Abijah | Haruna; Abiya |
+| Caesar Augustus; Quirinius; Tiberius Caesar | Kaisar Augustus ?; Kiriniyus ?; Tibariyus Kaisar ? |
+| Lysanias; Phanuel; Naaman | Lisaniyas ?; Fanuwel ?; Naʼaman ? |
+| Judah (tribe, town); Judea | Yahuza; Yahudiya |
+| Ituraea; Trachonitis; Abilene | Ituriya ?; Tarakonitis ?; Abiliya ? |
+| Zarephath; Asher | Zarefat ?; Ashiru ? |
+| Luke 3:23-38 names not in Matthew 1 | Heli, Matat, Malki, Yannai, Matatiya, Esli, Naggai, Maʼat, Simeyi, Yosek, Yoda, Yohanan, Resa, Neri, Addi, Kosam, Elmadam, Er, Yoshuwa, Eliyezer, Yorim, Yonam, Eliyakim, Meleya, Menna, Matata, Natan, Sala, Admin, Arni, Tera, Nahor, Serug, Reyu, Feleg, Eber, Shela, Kainan, Arfakshad, Shem, Lamek, Metusela, Anuhu, Yared, Mahalalel, Enosh, Shitu ? |
+| Nain | Nayin ? |
+| Judas son of James | Yahuza ɗan Yakubu ? |
+| Simon the Zealot | Siman Zaloti (all levels in Luke) |
+| Joanna; Chuza; Susanna | Yowanna ?; Kuza ?; Suzana ? |
+| a Levite | Balawe ? |
+| a Samaritan; Galileans | Basamariye; Galilawa (R mutanen Galili) |
+| Siloam | Siluwam ? |
+| Cleopas | Kiliyobas ? |
+| the lake of Gennesaret | tafkin Janisarata ? |
+| the Eleven | Goma Sha Ɗayan (L, B); manzanni 11 (R) |
+| the Skull (23:33) | Ƙoƙon Kai |
+
+### Terms
+
+| Source | Hausa | Note |
+|---|---|---|
+| sanctuary (the building) | wuri mai tsarki; Haikali for the temple and its courts | |
+| priestly division | ƙungiyar firistoci | |
+| incense; altar of incense | turare; bagadin turare | |
+| barren (woman) | juya | |
+| manger; guest room; cloths | komin dabbobi; ɗakin baƙi; ƙyallaye | |
+| shepherds; heavenly host | makiyaya; rundunar sama | |
+| census | ƙidaya | |
+| Master (God, 2:29) | Ya Mai Mulki | ? |
+| Master (to Jesus) | Malam | |
+| the Mighty One | Mai Iko | |
+| scroll | naɗaɗɗen littafi | |
+| the year of the Lord's favour | shekarar tagomashin Ubangiji | |
+| teachers of the law; experts in the law | masu koyar da Attaura ?; masanan Attaura | kept apart from malaman Attaura |
+| messengers (human) | ʼyan saƙo | manzanni for apostles |
+| roof tiles | tukwanen rufi | ? |
+| bier | makara | |
+| moneylender; bill | mai ba da rance; takardar bashi | |
+| credit (6:32-34) | yabo (L); godiya (B, R) | ? |
+| betrayer | mai cin amana (L); maci amana (B, R) | |
+| steward, manager | wakili | |
+| the abyss | rami marar iyaka | ? |
+| lake (Luke) | tafki | Matthew and Mark: teku |
+| the Chosen One | Zaɓaɓɓe | |
+| plow | garma | |
+| inn; innkeeper | masaukin baƙi; mai masaukin | |
+| scorpions; robbers | kunamai; ʼyan fashi | |
+| rue | ruta | ? |
+| ravens | hankaki | ? |
+| fox | dila | |
+| menservants; maidservants | barori; kuyangi | |
+| ritual washing | wankan tsarki | ? |
+| dropsy | ciwon kumburin jiki (L); ciwon ruwa (B) | ? |
+| maimed; lame | masu dungu (L) ?; guragu | |
+| tower; dunghill | hasumiya; juji | |
+| carob pods | kwasfa (L); kwasfar ƙaro (B) | ? |
+| robe; ring; sandals | babbar riga; zobe; takalma | |
+| chasm | babban rami (L, R); kwazazzabo (B) | |
+| mulberry tree | itacen sikamina | ? |
+| sulfur | kibiritu | ? |
+| sycamore-fig | itacen ɓaure | ? |
+| mina | mina | ? |
+| chief tax collector | shugaban masu karɓar haraji | |
+| opponent at law | abokin husuma | |
+| redemption | fansa (R ʼyanci) | |
+| Benefactor | Mai Alheri | |
+| Woman (polite address) | Baiwar Allah (B, R) | |
+| courtyard; servant girl | farfajiya; baiwa | |
+| council member | ɗan Majalisa | |
+| paradise | Aljanna | ? |
+| burial linen | likkafani | |
+| ghost | fatalwa | |
+| Psalms | Zabura | |
+| trial; temptation | gwaji | |
+
+### Measures and money (settings)
+
+| Source | Hausa |
+|---|---|
+| a hundred baths of oil | `{{units:Kimanin lita 2,200|Bat 100}}` |
+| a hundred cors of wheat | `{{units:Kimanin lita 22,000|Kor 100}}` |
+| the last lepton | `{{units:anini na ƙarshe|lefton na ƙarshe}}` ? |
+| two lepta (21:2) | `{{units:kwabo biyu|lefta biyu}}` |
+| sixty stadia | `{{units:kimanin kilomita 11|stadiya 60}}` |
