@@ -2398,3 +2398,212 @@ Reviewer questions for Exodus:
    and R. Are the rounded figures right for Thai readers?
 8. The Ten Commandments keep เจ้าจะต้องไม่… at L and B. Is อย่า… (R)
    better at B too, for memorising?
+
+### Leviticus
+
+Follows the Genesis and Exodus conventions (tabernacle terms, units,
+register). New terms:
+
+| English | Thai | Where |
+| --- | --- | --- |
+| sin offering; guilt offering | เครื่องบูชาลบบาป; เครื่องบูชาชดใช้ความผิด | 4-7, 14, 16, 19 |
+| peace offering | เครื่องสันติบูชา (L) / เครื่องสามัคคีบูชา (B, R) | 3, 7, 17, 19, 22-23 |
+| grain offering | เครื่องบูชาธัญพืช (as Exodus) | 2, 6, 23 |
+| food offering / offering by fire | เครื่องบูชาด้วยไฟ (L) / เครื่องบูชาอาหาร (B) / เครื่องบูชาอาหารที่เผาด้วยไฟ (R) | throughout |
+| soothing aroma | กลิ่นที่พอพระทัย (L, B) / กลิ่นที่ทำให้ (span) พอพระทัย (R) | throughout |
+| memorial portion | ส่วนที่เป็นอนุสรณ์ (L, B) / ส่วนที่เป็นเครื่องระลึก (R) | 2, 5-6, 24 |
+| contribution; wave offering | เครื่องบูชายก (L) / เครื่องถวาย (B) / ของถวาย (R); เครื่องบูชาโบก | 7-10, 14, 22-23 |
+| anointed priest | ปุโรหิตผู้ได้รับการเจิม (L, B) / มหาปุโรหิต (R) | 4, 6, 16, 21 |
+| make atonement | ลบมลทิน | throughout |
+| cut off from his people | ถูกตัดขาดจากชนชาติ (L, B) / ถูกขับออกไปจากประชาชน (R) | 7, 17-20, 22-23 |
+| law of X | กฎ (L, R) / ข้อกำหนด (B) | 6-7, 11-15 |
+| detestable; abomination | น่ารังเกียจ (L, B) / น่าขยะแขยง (R) | 11, 18, 20 |
+| scale disease | โรคผิวหนังสะเก็ด (L) / โรคผิวหนังร้ายแรง (B, R) | 13-14, 22 |
+| mold (garments, houses) | as scale disease (L) / เชื้อรา (B, R) | 13-14 |
+| pronounce clean / unclean | ประกาศว่าสะอาด / ไม่สะอาด | 13-15 |
+| discharge | สิ่งไหลออก | 15, 22 |
+| Azazel; lots | อาซาเซล; สลาก | 16 |
+| afflict yourselves | ถ่อมใจลง (L) / ถ่อมตัวโดยการอดอาหาร (B) / อดอาหารและถ่อมตัว (R) | 16, 23 |
+| sabbath of rest | สะบาโตแห่งการหยุดพัก (อย่างสิ้นเชิง at B) / วันหยุดพักอย่างสิ้นเชิง (R) | 16, 23, 25 |
+| statute forever | กฎถาวร (L, B) / กฎสำหรับทุกยุคทุกสมัย (R) | 3, 6-7, 16-17, 23-24 |
+| goat-demons | ปีศาจแพะ | 17:7 |
+| uncover nakedness | เปิดเผยความเปลือยเปล่าของ (L) / ร่วมหลับนอนกับ (B) / มีเพศสัมพันธ์กับ (R) | 18, 20 |
+| Molech | พระโมเลค | 18, 20 |
+| mediums; spiritists | คนทรง; หมอผี (R: คนที่อ้างว่าพูดกับคนตายหรือกับวิญญาณได้) | 19-20 |
+| his blood is on him | เลือดของเขาตกอยู่บนเขาเอง (L) / ความผิดที่ทำให้เขาตายเป็นของเขาเอง (B) / เป็นต้นเหตุแห่งความตายของตัวเอง (R) | 20 |
+| appointed times; holy convocation | เทศกาลที่กำหนด (L) / เทศกาลตามกำหนด (B) / เทศกาลพิเศษ (R); การประชุมบริสุทธิ์ (L, B) / การชุมนุมนมัสการอันบริสุทธิ์ (R) | 23 |
+| Festival of Booths; booths | เทศกาลอยู่เพิง (as John 7); เพิง | 23 |
+| Jubilee | ปีเสียงแตร (L, B) / ปีแห่งการปลดปล่อย (R) | 25, 27 |
+| redeemer (kinsman) | ผู้ไถ่ | 25 |
+| devoted thing | สิ่งที่ถวายไว้อย่างสิ้นเชิง | 27 |
+| tithe | สิบลด (L, B) / หนึ่งในสิบ (R) | 27 |
+
+Units at B and R: ephah ประมาณ 20 ลิตร, homer ประมาณ 200 ลิตร, log
+ประมาณ 0.3 ลิตร, shekels in grams (50 = 570 กรัม). Clean and unclean
+animals in chapter 11 use common Thai names where one exists.
+
+Register: God plain; Moses to Aaron, his sons and the people ข้าพเจ้า
+/ ท่าน / พวกท่าน; narration about God royal. No gender spans: "any man"
+in the laws is ผู้ใด / คนใด, and "sons of Israel" ลูกหลานอิสราเอล (L) /
+ชาวอิสราเอล (B, R).
+
+Reviewer questions for Leviticus:
+
+1. The food offering has three wordings by level. Is เครื่องบูชาอาหาร
+   (B) clear, or should B keep เครื่องบูชาด้วยไฟ?
+2. ลบมลทิน for "make atonement" throughout. Is ไถ่บาป better where the
+   object is a person rather than the altar or the sanctuary?
+3. Scale disease is โรคผิวหนังสะเก็ด at L and โรคผิวหนังร้ายแรง at B and
+   R, avoiding โรคเรื้อน. Is that right?
+4. Jubilee: ปีเสียงแตร at L and B, ปีแห่งการปลดปล่อย at R. Is ปีจูบิลี
+   better known to Thai readers?
+5. "Uncover nakedness" is literal at L only. Is the L wording too
+   obscure without a note?
+6. Leviticus 18 and 20 name relatives (ป้า, น้า, อา, ลุง) at R where the
+   Hebrew says "father's sister" or "mother's sister". Are the Thai kin
+   terms right in each verse?
+7. Goat-demons (17:7) are ปีศาจแพะ. Is there a better established term?
+8. Shekels are given in grams at B and R. Are the rounded figures
+   (11.4 g a shekel) acceptable?
+
+### Numbers
+
+Follows the Genesis, Exodus and Leviticus conventions (tabernacle and
+offering terms, units, register). Names follow THSV 2011, without
+hyphens (คาเดชบารเนีย, ขิบโรทหัทธาอาวาห์). Numbers keeps the Hebrew
+chapter division (17:1-28, 26:1-65, 30:1-17). New terms:
+
+| English | Thai | Where |
+| --- | --- | --- |
+| house of their fathers | วงศ์วานบิดา (L) / ครอบครัวบรรพบุรุษ (B, R) | 1-4, 17, 26, 34, 36 |
+| enrolled (census) | ผู้ที่ถูกลงทะเบียน | 1-4, 26 |
+| tabernacle of the testimony | พลับพลาพระโอวาท (L, B) | 1, 9-10, 17-18 |
+| Nazirite | นาศีร์ | 6 |
+| tassels | พู่ | 15 |
+| contribution | ของถวาย (L ของถวายที่ยกถวาย, R ของถวายพิเศษ) | 5, 15, 18, 31 |
+| tithe; tithe of the tithe | สิบลด; สิบลดจากสิบลด | 18 |
+| covenant of salt | พันธสัญญาเกลือ | 18:19 |
+| red heifer; water of impurity | วัวสาวสีแดง; น้ำชำระมลทิน (L) / น้ำสำหรับขจัดมลทิน (B) / น้ำที่ขจัดความไม่สะอาด (R) | 19, 31 |
+| hyssop; scarlet yarn | ต้นหุสบ; ด้ายสีแดงเข้ม | 19 |
+| bronze snake | งูทองสัมฤทธิ์ | 21 |
+| angel of the LORD | ทูตของ (divine_name span) | 22 |
+| oracle | คำพยากรณ์ | 23-24 |
+| the Almighty; the Most High | ผู้ทรงฤทธานุภาพสูงสุด; องค์ผู้สูงสุด | 24 |
+| Baal of Peor | พระบาอัลแห่งเปโอร์ | 25, 31 |
+| holy convocation; solemn assembly | การประชุมบริสุทธิ์ (R การชุมนุมนมัสการอันบริสุทธิ์); การประชุมสง่า | 28-29 |
+| do no regular work | อย่าทำงานอาชีพใดๆ (L) / ห้ามทำงานตามปกติ (B) / อย่าทำงานประจำวัน (R) | 28-29 |
+| day of trumpet blasts | วันเป่าแตร (heading) | 29 |
+| tribute (from the plunder) | ส่วนที่ต้องถวายแด่ (span) (L, B) / ส่วนของ (span) (R) | 31 |
+| city of refuge | เมืองลี้ภัย | 35 |
+| avenger of blood | ผู้แก้แค้นแทนโลหิต (L, B) / ญาติผู้แก้แค้นแทนผู้ตาย (R) | 35 |
+| killer; murderer | ผู้ฆ่า (L) / ฆาตกร (B, R) | 35 |
+| Salt Sea; Great Sea | ทะเลเกลือ (L) / ทะเลตาย (B, R); ทะเลใหญ่ (L, B) / ทะเลเมดิเตอร์เรเนียน (R) | 34 |
+| Sea of Reeds | ทะเลต้นอ้อ (L) / ทะเลแดง (B, R), as Exodus | 14, 21, 33 |
+| wilderness | ถิ่นทุรกันดาร (L, B) / ทะเลทราย (R) | throughout |
+
+Units at B and R as Leviticus, plus cubits in metres (1,000 cubits =
+ประมาณ 450 เมตร) and large shekel weights in kilograms (16,750 shekels
+= ประมาณ 190 กิโลกรัม). The census and offering lists (1-2, 7, 26,
+28-29) keep the same wording in every repetition.
+
+Register: God plain to Moses; the angel of the LORD speaks plain (เรา /
+เจ้า). Balaam speaks to God as ข้าพระองค์, to Balak and the angel as
+ข้าพเจ้า / ท่าน, and to his donkey as ข้า / เจ้า. Balak is a king but
+speaks plain (เรา / ท่าน); other kings are plain as in Genesis.
+Officers, Reubenites, Gadites and clan heads speak to Moses as
+ผู้รับใช้ของท่าน and call him นายของข้าพเจ้า (R ท่านผู้เป็นนายของพวกเรา).
+
+Reviewer questions for Numbers:
+
+1. "Contribution" is ของถวาย here but เครื่องบูชายก at L in Leviticus.
+   Should one wording be used in both books?
+2. The water of impurity has a different wording at each level. Is
+   น้ำชำระมลทิน clear enough to use at B as well?
+3. The avenger of blood is ผู้แก้แค้นแทนโลหิต at L and B. Is
+   ผู้อาฆาตโลหิต or another phrase more natural?
+4. Balaam's oracles (23-24) are set as poetry with the English line
+   breaks. Do the lines read as Thai verse?
+5. Balak is a king but speaks plain, and Balaam answers him with
+   ข้าพเจ้า / ท่าน, not royal words. Should Balaam use royal register to
+   Balak, as speakers do to Pharaoh?
+6. Numbers 26 lists clans with the THSV forms of names. Are there names
+   whose THSV form readers no longer recognise?
+7. Is ทะเลทราย at R right for the wilderness of Sinai and Paran, which
+   are not sandy deserts?
+8. Numbers 31 describes killing the Midianite women and boys. Is the R
+   wording too blunt or too soft for a Thai reader?
+
+### Deuteronomy
+
+Follows the Genesis to Numbers conventions (offering and tabernacle
+terms, units, names in THSV 2011 forms without hyphens). Deuteronomy
+keeps the Hebrew chapter division (13:1-19, 23:1-26, 28:69, 29:1-28).
+
+Register: Moses speaks to Israel as ข้าพเจ้า and calls them ท่าน or
+ท่านทั้งหลาย at L, พวกท่าน at B and R. "The LORD your God" is the
+divine_name span + พระเจ้าของท่าน; "our God" is พระเจ้าของเรา. When God
+speaks to Israel through Moses (for example 29:4-5, "I led you"), God
+is เรา. God speaks to Moses and Joshua as เรา / เจ้า. Prayers use
+ข้าพระองค์, and "Lord GOD" and "O LORD" are ข้าแต่ + span. In the song
+(32) and the blessing (33), Israel and the tribes are addressed as เจ้า,
+as in Hebrew poetry; Moses' prose speeches keep ท่าน. The future king
+of Israel (17) is plain. Quotes nest “ ‘ “ as in Genesis; Moses' long
+speeches open once and close once (5:1 to 26:19, 27:12 to 28:68, 29:1
+to 30:20).
+
+| English | Thai | Where |
+| --- | --- | --- |
+| the Ten Words | ถ้อยคำสิบประการ (L, B) / พระบัญญัติสิบประการ (R) | 4-5, 10 |
+| statutes and rulings | กฎเกณฑ์และคำตัดสิน (L, B) / กฎหมายและข้อบังคับ (R) | throughout |
+| law (torah) | บทบัญญัติ (L, B) / คำสอน (R) | throughout |
+| sojourner | คนต่างด้าว (L, B) / คนต่างถิ่น (R) | throughout |
+| fatherless | ลูกกำพร้าพ่อ (L) / ลูกกำพร้า (B) / เด็กที่ไม่มีพ่อ (R) | throughout |
+| Levitical priests | ปุโรหิตชาวเลวี (L, B) / ปุโรหิตจากเผ่าเลวี (R) | throughout |
+| the place the LORD will choose to make his name dwell | ...เพื่อให้พระนามของพระองค์สถิตที่นั่น (L) / ...เป็นที่สถิตของพระนามของพระองค์ (B, R) | throughout |
+| golden calf | รูปหล่อ (L) / รูปเคารพหล่อด้วยโลหะ (B) / รูปเคารพโลหะ (R) | 9 |
+| stiff-necked | คอแข็ง (L, B) / ดื้อรั้น (R) | 9-10, 31 |
+| ark of acacia wood | หีบไม้กระถินเทศ | 10 |
+| Asherah pole; pillar | เสาอาเชราห์ (R เสาที่ใช้นมัสการเจ้าแม่อาเชราห์); เสาศักดิ์สิทธิ์ (L, B) / เสาหิน (R) | throughout |
+| tithe | สิบลด (L, B) / หนึ่งในสิบ (R) | throughout |
+| contribution of your hand | เครื่องบูชายกจากมือของท่าน (L) / ของถวายที่ท่านแยกไว้ (B) / ของถวายพิเศษ (R) | 12 |
+| abomination | สิ่งน่ารังเกียจ (L, B) / น่าขยะแขยง (R) | throughout |
+| detestable things (idols) | สิ่งน่าสะอิดสะเอียน (L, B) | 29, 32 |
+| release (15:1) | การปลดปล่อย (L) / การยกหนี้ (B, R) | 15, 31 |
+| Weeks; Booths; solemn assembly | เทศกาลสัปดาห์; เทศกาลอยู่เพิง; การประชุมสง่า | 16, 31 |
+| officials | เจ้าหน้าที่ | throughout |
+| occult practices (18:10-11) | ทำนาย, หมอดู, ผู้ถือโชคลาง, ผู้ใช้เวทมนตร์, ผู้ร่ายมนตร์, คนทรง, หมอผี, ผู้สอบถามคนตาย | 18 |
+| cult prostitute; price of a dog | โสเภณีประจำวิหาร; ค่าตัวของสุนัข (L) / ค่าจ้างของชายขายตัว (B) | 23 |
+| scale disease | โรคผิวหนังสะเก็ด (L) / โรคผิวหนังร้ายแรง (B, R) | 24 |
+| assembly of the LORD | ที่ประชุมของ (span) | 23 |
+| Amen | อาเมน | 27 |
+| the Rock (God) | พระศิลา | 32 |
+| Jeshurun | เยชูรูน (R อิสราเอล) | 32-33 |
+| Sheol | แดนคนตาย (L) / หลุมศพ (B, R), as Genesis | 32 |
+| wormwood | บอระเพ็ด (L) / ขมขื่น (B) | 29 |
+| Thummim and Urim | ทูมมิมและอูริม | 33 |
+| Aram-naharaim | อารัมนาหะราอิม (L, B) / เมโสโปเตเมีย (R) | 23 |
+
+Units at B and R: silver in grams and kilograms ({{units:เงินประมาณ
+1.15 กิโลกรัม|เงิน 100 เชเขล}}, {{units:เงินประมาณ 575 กรัม|เงิน 50
+เชเขล}}). The curse list in 27:15-26 repeats one formula with
+"อาเมน" in ‘ ’ at every level.
+
+Reviewer questions for Deuteronomy:
+
+1. Moses calls Israel ท่าน in prose but the song and blessing (32-33)
+   use เจ้า. Is the switch natural, or should the poems keep ท่าน?
+2. Where Moses speaks God's words in the first person (29:4-5), God is
+   เรา while Israel is still ท่าน. Does that read clearly?
+3. Torah is บทบัญญัติ at L and B but คำสอน at R. Is คำสอน too weak for
+   "this book of the law" (28-31)?
+4. The release of debts (15) is การปลดปล่อย at L. Is การยกหนี้ better
+   at every level?
+5. "The place the LORD will choose to make his name dwell" has a
+   different wording at L and at B/R. Are both clear?
+6. The occult list in 18:10-11 uses eight separate terms. Are any of
+   them unfamiliar or overlapping for Thai readers?
+7. The price of a dog (23:19) is ค่าตัวของสุนัข at L and explained at
+   B. Is the B wording acceptable for church reading?
+8. Eye for eye (19:21) and some name lists still match other Thai
+   Bibles word for word because the wording is fixed. Is that
+   acceptable, or should even these be varied?
