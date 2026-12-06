@@ -705,3 +705,7 @@ Names and terms a drafter added, in the book where they first appear.
 | Nahum | jealous and avenging; slow to anger; the worthless one | *غيور ومنتقم*; *طويل الغضب* (L), *بطيء الغضب* (B, R); *اللئيم* (L), *الشرّير* (B, R) | Nahum 1:2–3, 11; 2:1. Exodus 34:6 has *طويل الأناة*; Nahum keeps the anger word. |
 | Nahum | locusts (*yeleq*, *arbeh*) | *الجندب* for *yeleq*, *الجراد* for *arbeh* (L, B); *الجراد*, *الجنادب* (R) | Nahum 3:15–17. Joel 1:4 should agree. |
 | Nahum | Nineveh addressed; the king addressed | feminine *ـكِ* for Nineveh; masculine *ـكَ* for the king of Assyria (1:14; 3:18–19) | The fatha and kasra are written on the suffix to show who is addressed, as in the Song of Songs. Judah in 1:12–13 is feminine at L and B, plural at R. |
+| Habakkuk | Chaldeans; names and places | *الكلدانيّون* (L, B), *البابليّون* (R); *تيمان*; *جبل فاران*; *كوشان*; *مديان*; *لبنان* | Habakkuk 1:6; 3:3, 7. As the 2 Kings row. |
+| Habakkuk | shigionoth; for the director | *على الشجيونوت* (L, B), *لتُرتَّل ترتيلًا* (R); *لقائد الإنشاد* (L), *لقائد الموسيقى* (B, R) | Habakkuk 3:1, 19. |
+| Habakkuk | the righteous by faithfulness will live | *أمّا البارّ فبأمانته يحيا* (L); *فيحيا بأمانته* (B, R) | Habakkuk 2:4, quoted in Romans 1:17, Galatians 3:11 and Hebrews 10:38 with *إيمان*; the Hebrew *emunah* is faithfulness. No gender span: the Arabic pronoun is fixed by the noun. |
+| Habakkuk | woe (2:6–19); instruction (*torah*) 1:4 | *ويلٌ لـ* (L), *الويل لـ* (B), *ما أتعس* (R); *الشريعة* | As section 12. |
