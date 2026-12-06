@@ -370,3 +370,93 @@ Reviewer questions from Mark:
    quotations matches for red letters.
 5. The text-critical brackets at 16:8-20 are kept at every level, as in
    English.
+
+### Matthew
+
+| English | Thai | Note |
+|---|---|---|
+| kingdom of heaven | อาณาจักรแห่งฟ้าสวรรค์ (L) / อาณาจักรสวรรค์ (B, R) | Matthew's own phrase; "kingdom of God" stays อาณาจักรของพระเจ้า |
+| your Father in heaven | พระบิดาของท่านผู้สถิตในฟ้าสวรรค์ (L) / ในสวรรค์ (B, R) | 5:16 and often |
+| Immanuel | อิมมานูเอล | 1:23, glossed in the text |
+| magi | โหราจารย์ | 2:1 |
+| Rachel; Ramah | ราเชล; รามาห์ | 2:18 |
+| Zebulun; Naphtali | เศบูลุน; นัฟทาลี | 4:13-15 |
+| blessed (Beatitudes) | เป็นสุข | 5:3-11; 16:17; 24:46 |
+| raka | รากา (L) / เจ้าคนหัวกลวง (B) | 5:22 |
+| Gehenna | นรก | 5:22; 23:15, 33 |
+| the evil one | มารร้าย | 5:37; 6:13; 13:19 |
+| perfect | ดีพร้อม | 5:48; 19:21 |
+| reward | บำเหน็จ (L, B) / รางวัล (R) | 6:1 |
+| hypocrites | คนหน้าซื่อใจคด (L, B) / "เพียงแต่แสร้งทำเป็นคนดี" (R) | 6:2; 15:7; 23:13 |
+| mammon | มัมโมน (L) / เงินทอง (B, R) | 6:24 |
+| Gadarenes | กาดารา | 8:28 |
+| Chorazin; Bethsaida; Tyre; Sidon; Sodom | โคราซิน; เบธไซดา; ไทระ; ไซดอน; โสโดม | 11:21-24 |
+| Hades | ฮาเดส (L) / แดนคนตาย (B, R) | 11:23; 16:18 |
+| Beelzebul | เบเอลเซบูล | 10:25; 12:24 |
+| weeds (darnel) | ข้าวละมาน (L, B) / วัชพืช (R) | 13:25 |
+| end of the age | วาระสิ้นยุค (L, B) / วันสิ้นโลก (R) | 13:39; 24:3; 28:20 |
+| gnashing of teeth | ขบเขี้ยวเคี้ยวฟัน (L) / ขบฟัน (B) / กัดฟัน (R) | 8:12 and five more |
+| Simon Bar-Jonah | ซีโมนบารโยนาห์ (L) / ซีโมนบุตรโยนาห์ (B) | 16:17 |
+| Peter; this rock | เปโตร; ศิลานี้ | 16:18, the wordplay is not carried; reviewer question 2 |
+| church | คริสตจักร | 16:18; 18:17 |
+| bind; loose | ผูกมัด; ปลดปล่อย (L, B) / ห้าม; อนุญาต (R) | 16:19; 18:18 |
+| the two-drachma tax | ภาษีสองดรัคมา (L) / units span, default ภาษีบำรุงพระวิหาร | 17:24 |
+| stater | เหรียญสเตเตอร์ (L) / units span | 17:27 |
+| talent | ตะลันต์ (L) / units span, default "bags of silver" (เงินห้าถุง) in 25:15-28 and a worker's lifetimes in 18:24 | |
+| eunuch | ขันที | 19:12 |
+| the renewal of all things | [ทุกสิ่ง]ถูกสร้างขึ้นใหม่ (L) / ทุกสิ่งถูกทำให้ใหม่ (B) | 19:28 |
+| Hosanna to the Son of David | โฮซันนาแด่บุตรดาวิด | 21:9, 15 |
+| Herodians | พวกที่สนับสนุนเฮโรด | 22:16, as in Mark |
+| lawyer | ผู้เชี่ยวชาญธรรมบัญญัติ (L) | 22:35 |
+| phylacteries; tassels | กลักพระธรรม (L, B); พู่ | 23:5 |
+| Rabbi | รับบี (L, B) | 23:7-8; 26:25, 49 |
+| instructor | ผู้ชี้นำ (L, B) / ผู้นำทาง (R) | 23:10 |
+| woe to you | วิบัติแก่พวกเจ้า (L, B) / น่าสังเวชพวกเจ้าจริง ๆ (R) | 23:13-29 |
+| proselyte | คนเข้าจารีต (L, B) | 23:15 |
+| mint, dill, cumin | สะระแหน่ ผักชีลาว ยี่หร่า | 23:23 |
+| gnat | ลูกน้ำ (L, B) / แมลงตัวจิ๋ว (R) | 23:24; reviewer question 5 |
+| Abel; Zechariah son of Barachiah | อาแบล; เศคาริยาห์บุตรเบเรคิยาห์ | 23:35 |
+| the coming (parousia) | การเสด็จมาของพระองค์ (said by the disciples) / การมาของบุตรมนุษย์ (said by Jesus) | 24:3, 27 |
+| Noah; the ark | โนอาห์; เรือใหญ่ | 24:37-38 |
+| virgins / bridesmaids | หญิงพรหมจารี (L) / เพื่อนเจ้าสาว (B, R) | 25:1 |
+| the King (25:34, 40) | องค์กษัตริย์, with plain verbs | he is the Son of Man of 25:31 |
+| Caiaphas | คายาฟาส | 26:3, 57 |
+| thirty pieces of silver | เงินสามสิบแผ่น (L) / เหรียญเงินสามสิบเหรียญ (B, R) | 26:15; 27:3, 9 |
+| Gethsemane | เกทเสมนี | 26:36 |
+| legions (of angels) | กองพล (L, B) / กองทัพ (R) | 26:53 |
+| the council (Sanhedrin) | สภาซันเฮดริน (L, B) / สภาสูงของชาวยิว (R) | 26:59, as in Mark |
+| governor | ผู้ว่าราชการ | 27:2 |
+| Potter's Field; Field of Blood | ทุ่งช่างปั้นหม้อ; ทุ่งโลหิต (R ทุ่งเลือด) | 27:7-8 |
+| Jesus Barabbas | เยซูบารับบัส | 27:16-17, no พระ |
+| Golgotha | กลโกธา | 27:33 |
+| Eli, Eli, lema sabachthani | เอลี เอลี เลมา สะบักธานี | 27:46 |
+| Arimathea | อาริมาเธีย | 27:57 |
+| "Sir" to Pilate | ใต้เท้า | 27:63 |
+| make disciples; baptize into the name | ทำให้...เป็นสาวก; ให้บัพติศมา...เข้าในพระนาม (L, B) / ในพระนาม (R) | 28:19 |
+
+Reviewer questions from Matthew:
+
+1. The prayer of 6:9-13 was worded freshly and then checked against the
+   Thai Bibles in print; no run of more than eight words is shared with any
+   of them. Does it still read as a prayer a congregation could say aloud?
+2. 16:18 keeps the name เปโตร and says ศิลานี้, so the play on Peter's name is
+   lost in Thai. Should Literal add the meaning of the name in brackets?
+3. In the seven woes (23:13-36) and to the cursed in 25:41-45 Jesus says
+   พวกเจ้า, as to the unrepentant towns (11:21); to the same leaders when
+   they question him (21:23-22:46) he says ท่านทั้งหลาย / พวกท่าน. Is the
+   shift natural?
+4. The King of 25:34-45 is องค์กษัตริย์ with plain verbs (he is the Son of
+   Man speaking of himself), while those who answer him use the royal
+   register. Should the narrator's verbs for him be royal here?
+5. 23:24 strains out a ลูกน้ำ (mosquito larva) at Literal and Balanced
+   because that is what Thai readers strain out of water; the Greek is a
+   gnat in wine.
+6. Unit defaults at Balanced and Readable describe the value in wages or
+   plain objects (ค่าจ้างหนึ่งวัน, เงินห้าถุง, about 18 กิโลกรัม for three
+   measures of flour); Literal spells the ancient unit.
+7. Judas says รับบี (L, B) and พระอาจารย์ (R) with the plain verb พูด
+   (26:25, 49), against the other disciples' องค์พระผู้เป็นเจ้า with ทูล.
+8. The risen Jesus greets the women with "จงยินดีเถิด!" (28:9), the literal
+   sense of the Greek greeting, since Thai greetings need a polite particle
+   that the style guide leaves out.
+9. The leaders address Pilate as ใต้เท้า (27:63).
