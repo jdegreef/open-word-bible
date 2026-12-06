@@ -54,7 +54,7 @@ COMPARED = [s for s in markup.SETTINGS if s not in OWN_SETTINGS]
 # Languages whose words are not separated by spaces, or take particles and
 # suffixes on the same word: their wording is matched as a substring, not as
 # a whole word.
-NO_WORD_BOUNDARY = {"ja", "zh", "ko", "am", "hi", "pa"}
+NO_WORD_BOUNDARY = {"ja", "zh", "ko", "am", "hi", "pa", "bn", "th"}
 # A language whose share is below this fraction of the median is an outlier.
 OUTLIER_RATIO = 0.5
 
@@ -78,9 +78,15 @@ DOCUMENTED = {
     ("pa", "christos"): "docs/punjabi-style.md section 8: ਮਸੀਹ is both the name and the word Messiah",
     ("pa", "deity_pronoun"): "docs/punjabi-style.md section 8: Gurmukhi has no capitals",
     ("pa", "gender"): "docs/punjabi-style.md section 8: Punjabi nouns for people are often already inclusive",
+    ("bn", "gender"): "docs/bengali-style.md section 8: Bengali nouns and pronouns for people carry no gender",
+    ("bn", "deity_pronoun"): "docs/bengali-style.md section 8: Bengali script has no capitals",
+    ("th", "deity_pronoun"): "docs/thai-style.md section 8: Thai script has no capitals",
+    ("th", "gender"): "docs/thai-style.md section 8: Thai nouns and pronouns for people are mostly unmarked",
     ("ar", "christos"): "docs/arabic-style.md section 8: المسيح is both the title Christ and the word Messiah",
     ("fa", "christos"): "docs/persian-style.md section 9: مسیح is both the name and the word Messiah",
     ("fa", "deity_pronoun"): "docs/persian-style.md section 4: Persian has no capitals and one third-person pronoun",
+    ("ur", "christos"): "docs/urdu-style.md section 9: مسیح is both the name and the word Messiah",
+    ("ur", "deity_pronoun"): "docs/urdu-style.md section 4: Urdu has no capitals and one third-person pronoun",
     ("fa", "gender"): "docs/persian-style.md section 5: Persian words for people are already inclusive",
     ("ha", "christos"): "docs/hausa-style.md section 8: Almasihu is both the name and the word Messiah",
     ("ha", "deity_pronoun"): "docs/hausa-style.md section 8: Hausa pronouns are fused with the verb's aspect",
