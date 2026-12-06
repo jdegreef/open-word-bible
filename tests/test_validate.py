@@ -452,6 +452,23 @@ class ValidateTest(unittest.TestCase):
         record["renderings"]["en"]["B"] += " \u064a"
         self.assertEqual(validate.validate_record(record), [])
 
+    def test_hausa_writes_its_hooked_letters_and_its_apostrophe(self):
+        # Hausa's \u0253, \u0257, \u0199 and the apostrophe letter \u02bc are its
+        # own; their look-alikes, and a quotation mark standing for the
+        # apostrophe inside a word, are refused (docs/hausa-style.md, section 10).
+        record = next(r for r in example_records() if r["id"] == "JHN.1.3.s1")
+        record["renderings"]["ha"] = {
+            level: text + " \u0253awa, \u0257an Isra\u02bcila, \u0199asa, \u02bcya\u02bcyan"
+                          " {{deity_pronoun:sa|Sa}}; ya ce, 'Ku zo.'"
+            for level, text in record["renderings"]["en"].items()}
+        self.assertEqual(validate.validate_record(record), [])
+        record["renderings"]["ha"]["L"] += " Isra'ila"
+        record["renderings"]["ha"]["B"] += " \u0111aya"
+        record["renderings"]["ha"]["R"] += " Isra\u2019ila"
+        errors = validate.validate_record(record)
+        for level in "LBR":
+            self.assertTrue(any(e.startswith(f"renderings.ha.{level}: a look-alike") for e in errors), errors)
+
     def test_urdu_letters_and_digits_are_urdu(self):
         # Urdu's yeh, kaf, heh and digits, not the Arabic look-alikes an
         # Arabic keyboard or an old converter types.

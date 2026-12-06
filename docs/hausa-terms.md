@@ -1,0 +1,226 @@
+# Hausa terms and names
+
+The glossary for Hausa (`ha`): the recurring terms and names, so that books
+drafted in parallel agree. It grows book by book, starting with the
+Gospels; `docs/hausa-style.md` is the brief and wins where the two differ.
+A drafter who meets a term or name not listed here chooses it by the brief,
+uses it consistently in the book, and adds it here in the book's pull
+request.
+
+Forms are standard Nigerian Hausa in the Latin script, with the hooked
+letters ɓ ɗ ƙ and the apostrophe letter ʼ (U+02BC). Plurals follow the
+singular after a comma.
+
+## 1. God and the divine name
+
+| Source | Hausa | Note |
+|---|---|---|
+| θεός, אֱלֹהִים | Allah | every level |
+| a god, gods | allah, alloli | lower case |
+| idol | gunki, gumaka | |
+| κύριος (God, Jesus) | Ubangiji | |
+| κύριος (owner, master) | ubangiji; maigida; shugaba | by sense (Style §4) |
+| YHWH | `{{divine_name:UBANGIJI|Yahweh}}` | Old Testament only |
+| Father (God) | Uba; Ubanmu; Ubana | joined possessive |
+| Most High | Maɗaukaki | |
+| Almighty | Mai Iko Duka | |
+
+## 2. Jesus and his titles
+
+| Source | Hausa | Note |
+|---|---|---|
+| Ἰησοῦς | Yesu | |
+| χριστός | Almasihu | no `christos` span (Style §8) |
+| υἱὸς τοῦ ἀνθρώπου | Ɗan Mutum | |
+| υἱὸς τοῦ θεοῦ | Ɗan Allah | |
+| υἱὸς Δαυίδ | Ɗan Dawuda | |
+| ῥαββί, διδάσκαλε | Malam | in address |
+| Lamb of God | Ɗan Ragon Allah | |
+| Savior | Mai Ceto | |
+| the Holy One of God | Mai Tsarki na Allah | |
+
+## 3. The Spirit, spirits and angels
+
+| Source | Hausa |
+|---|---|
+| πνεῦμα ἅγιον | Ruhu Mai Tsarki |
+| πνεῦμα (spirit, wind, breath) | ruhu; iska; numfashi (by sense) |
+| ἄγγελος | malaʼika, malaʼiku |
+| δαιμόνιον | aljani, aljanu |
+| unclean spirit | ruhu mai ƙazanta, aljanu masu ƙazanta |
+| Σατανᾶς | Shaiɗan |
+| διάβολος | Iblis |
+| Beelzebul | Baʼalzabul |
+
+## 4. Key terms
+
+| Source | Hausa | Note |
+|---|---|---|
+| βασιλεία τοῦ θεοῦ | mulkin Allah | |
+| βασιλεία τῶν οὐρανῶν | Mulkin Sama | Matthew |
+| εὐαγγέλιον | bishara | R may say labari mai daɗi |
+| πίστις | bangaskiya | |
+| πιστεύω | ba da gaskiya ga; gaskata | |
+| ἁμαρτία | zunubi, zunubai | |
+| ἁμαρτωλός | mai zunubi, masu zunubi | |
+| μετανοέω, μετάνοια | tuba | |
+| ἀφίημι, ἄφεσις | gafarta, gafara | |
+| σῴζω, σωτηρία | ceci, ceto | |
+| ζωὴ αἰώνιος | rai madawwami | |
+| χάρις | alheri | |
+| δόξα, δοξάζω | ɗaukaka | |
+| δικαιοσύνη; δίκαιος | adalci; mai adalci | |
+| ἀλήθεια; ἀληθινός | gaskiya; na gaskiya | |
+| ἀγάπη, ἀγαπάω | ƙauna, ƙaunaci | |
+| εἰρήνη | salama | |
+| ζωή | rai | |
+| φῶς; σκοτία | haske; duhu | |
+| κόσμος | duniya | |
+| σημεῖον | alama, alamu | |
+| δύναμις (miracle) | ayyukan iko; muʼujiza (R) | |
+| μαρτυρία, μαρτυρέω | shaida, ba da shaida | |
+| κρίσις, κρίνω | shariʼa, yi shariʼa | |
+| ἀνάστασις | tashin matattu | |
+| βαπτίζω, βάπτισμα | yi baftisma, baftisma | |
+| σταυρός, σταυρόω | gicciye | noun and verb |
+| ἐκκλησία | ikilisiya | |
+| προφήτης | annabi, annabawa | |
+| ἀπόστολος | manzo, manzanni | |
+| μαθητής | almajiri, almajirai | |
+| ὑποκριτής | munafuki, munafukai | |
+| παραβολή | misali, misalai | |
+| ἀμὴν λέγω ὑμῖν | Hakika ina gaya muku | |
+| οὐαί | kaito | |
+
+## 5. Law, temple and worship
+
+| Source | Hausa |
+|---|---|
+| νόμος (of Moses) | Attaura |
+| the Law and the Prophets | Attaura da Annabawa |
+| γραμματεύς | malamin Attaura, malaman Attaura |
+| νομικός | masanin Attaura, masanan Attaura |
+| ἱερεύς; ἀρχιερεύς | firist, firistoci; babban firist, manyan firistoci |
+| πρεσβύτεροι | dattawa |
+| συνέδριον | Majalisa |
+| συναγωγή | majamiʼa, majamiʼu |
+| ἱερόν; ναός | Haikali; wuri mai tsarki |
+| θυσία | hadaya, hadayu |
+| σάββατον | ranar Asabar |
+| πάσχα | Idin Ƙetarewa |
+| feast of Unleavened Bread | Idin Gurasa Marar Yisti |
+| feast of Tabernacles | Idin Bukkoki |
+| προσεύχομαι, προσευχή | yi adduʼa, adduʼa |
+| νηστεύω | yi azumi |
+| ἐλεημοσύνη | sadaka |
+| tithe | zakka |
+| ἀκάθαρτος (ritually) | marar tsarki |
+| circumcision | kaciya |
+
+## 6. People and groups
+
+| Source | Hausa |
+|---|---|
+| Ἰουδαῖοι | Yahudawa |
+| Φαρισαῖοι | Farisiyawa |
+| Σαδδουκαῖοι | Sadukiyawa |
+| Ἡρῳδιανοί | magoya bayan Hirudus |
+| Σαμαρῖται | Samariyawa |
+| ἔθνη | alʼummai |
+| τελώνης | mai karɓar haraji, masu karɓar haraji |
+| λεπρός | kuturu, kutare |
+| centurion | jarumi mai mutum ɗari; shugaban sojoji ɗari (R) |
+| soldier | soja, sojoji |
+| governor | gwamna |
+| king | sarki, sarakuna |
+| Caesar | Kaisar |
+| tetrarch | sarkin yanki |
+| crowd | taron jamaʼa |
+
+## 7. Names: people (Gospels)
+
+| English | Hausa |
+|---|---|
+| Jesus | Yesu |
+| John the Baptist | Yohanna Mai Baftisma |
+| John (apostle) | Yohanna |
+| Simon Peter | Siman Bitrus |
+| Andrew | Andarawus |
+| James son of Zebedee | Yakubu ɗan Zabadi |
+| James son of Alphaeus | Yakubu ɗan Halfa |
+| Philip | Filibus |
+| Bartholomew | Bartalamawus |
+| Thomas (Didymus) | Toma (wanda ake kira Ɗan Tagwaye) |
+| Matthew (Levi) | Matiyu (Lawi) |
+| Thaddaeus | Taddawus |
+| Simon the Zealot | Siman Zaloti |
+| Judas Iscariot | Yahuza Iskariyoti |
+| Mary (mother of Jesus) | Maryamu |
+| Mary Magdalene | Maryamu Magadaliya |
+| Joseph | Yusufu |
+| Zechariah | Zakariya |
+| Elizabeth | Alisabatu |
+| Herod | Hirudus |
+| Herodias | Hirudiya |
+| Pontius Pilate | Buntus Bilatus |
+| Caiaphas | Kayafa |
+| Annas | Hanana |
+| Barabbas | Barabbas |
+| Lazarus | Liʼazaru |
+| Martha | Marta |
+| Nicodemus | Nikodimu |
+| Zacchaeus | Zakka |
+| Bartimaeus | Bartimawus |
+| Jairus | Yayirus |
+| Simeon; Anna | Saminu; Hannatu |
+| Joseph of Arimathea | Yusufu daga Arimatiya |
+| Abraham, Isaac, Jacob | Ibrahim, Ishaku, Yakubu |
+| Moses | Musa |
+| David; Solomon | Dawuda; Sulemanu |
+| Elijah; Elisha | Iliya; Elisha |
+| Isaiah; Jeremiah; Jonah | Ishaya; Irmiya; Yona |
+| Noah; Lot | Nuhu; Lutu |
+| Adam; Eve | Adamu; Hawwaʼu |
+| Abel; Zechariah son of Barachiah | Habila; Zakariya ɗan Barakiya |
+
+## 8. Names: places (Gospels)
+
+| English | Hausa |
+|---|---|
+| Jerusalem | Urushalima |
+| Bethlehem | Baitalami |
+| Nazareth | Nazarat |
+| Galilee; Sea of Galilee | Galili; Tekun Galili |
+| Judea | Yahudiya |
+| Samaria | Samariya |
+| Capernaum | Kafarnahum |
+| Bethsaida | Betsaida |
+| Chorazin | Korazin |
+| Bethany | Betanya |
+| Jericho | Yariko |
+| Cana | Kana |
+| the Jordan | Kogin Urdun |
+| Egypt | Masar |
+| Syria | Suriya |
+| Tyre; Sidon | Taya; Sidon |
+| Decapolis | Dikafolis |
+| Caesarea Philippi | Kaisariya ta Filibi |
+| Gethsemane | Getsamani |
+| Golgotha | Golgota |
+| Mount of Olives | Dutsen Zaitun |
+| Sodom; Gomorrah | Saduma; Gwamrata |
+| Nineveh | Nineba |
+| Emmaus | Imawus |
+
+## 9. Measures, money and time
+
+| Source | Hausa |
+|---|---|
+| denarius | dinari |
+| talent | talanti |
+| drachma | darakma |
+| cubit | kamu |
+| stadion | stadiya |
+| hour | saʼa, awa |
+| the third, sixth, ninth hour | ƙarfe tara na safe, tsakar rana, ƙarfe uku na yamma (R); saʼa ta uku ... (L) |
+| watch of the night | tsaro na dare |
