@@ -2305,3 +2305,96 @@ Reviewer questions for Genesis:
    scepter, donkey, vine). Do the B lines read as poetry?
 7. Units: grams and kilograms for shekels at B and R. Is that the
    right choice for Thai readers?
+
+### Exodus
+
+Follows the Genesis conventions. New terms:
+
+| English | Thai | Where |
+| --- | --- | --- |
+| I AM WHO I AM; I AM | เราเป็นผู้ที่เราเป็น; เราเป็น (R ผู้ทรงพระนามว่าเราเป็น) | 3:14 |
+| harden (Pharaoh's heart) | ทำให้ใจแข็ง (L) / ดื้อดึง (B) / ดื้อ (R) | 4-14 |
+| gnats; flies; boils; locusts | ริ้น; ฝูงแมลงวัน; ฝีร้าย; ตั๊กแตน | 8-10 |
+| Passover; unleavened bread | ปัสกา; ขนมปังไร้เชื้อ | 12-13, 23, 34 |
+| firstborn | ลูกหัวปี (people: บุตรหัวปี at L) | 4, 11-13, 34 |
+| Sea of Reeds | ทะเลต้นอ้อ (L) / ทะเลแดง (B, R) | 13-15 |
+| wilderness | ถิ่นทุรกันดาร (L, B) / ทะเลทราย (R) | throughout |
+| manna; quail | มานา; นกคุ่ม | 16 |
+| Sabbath | สะบาโต | 16, 20, 31, 35 |
+| Yahweh Is My Banner | span + ทรงเป็นธงชัยของข้าพเจ้า | 17:15 |
+| kingdom of priests | อาณาจักรแห่งปุโรหิต | 19:6 |
+| the Ten Words | ถ้อยคำสิบประการ (L, B) / พระบัญญัติสิบประการ (R, headings) | 34:28 |
+| commandments 20:3-17 | เจ้าจะต้องไม่… (L, B) / อย่า… (R) | 20 |
+| congregation | ชุมนุมชน (L, B) / plain wording (R) | 12, 16, 35 |
+| tabernacle; tent of meeting | พลับพลา; เต็นท์นัดพบ | 25-40 |
+| ark of the testimony; testimony | หีบพระโอวาท; พระโอวาท (L, B) / หีบที่ใส่แผ่นศิลาพันธสัญญา (R) | 25-40 |
+| mercy seat | พระที่นั่งกรุณา (L, B) / ฝาหีบ + "ที่ที่บาปได้รับการปกคลุม" (R) | 25-40 |
+| cherubim | เครูบ | 25-37 |
+| lampstand; bread of the Presence | คันประทีป; ขนมปังเฉพาะพระพักตร์ | 25-40 |
+| veil; screen | ม่าน (R ม่านชั้นใน); ม่านบังตา | 26-40 |
+| frames; bars; tenons | โครง; กลอน; เดือย | 26, 36 |
+| holy place; most holy place | วิสุทธิสถาน; อภิสุทธิสถาน (L, B) / สถานที่บริสุทธิ์ (ที่สุด) (R) | 26-40 |
+| sanctuary (shekel of the) | สถานนมัสการ (เชเขลของสถานนมัสการ) | 25, 30, 38 |
+| basin | ขัน (L, B) / อ่าง (R) | 30, 38, 40 |
+| ephod; breastpiece; Urim and Thummim | เอโฟด; ทับทรวง; อูริมและทูมมิม | 28, 39 |
+| acacia wood | ไม้กระถินเทศ | 25-38 |
+| burnt offering; peace offering | เครื่องเผาบูชา; สันติบูชา (L) / สามัคคีบูชา (B, R) | 20, 24, 29, 32 |
+| heave offering / contribution | เครื่องบูชายก (L) / เครื่องถวาย (B) / ของถวาย (R) | 25, 29, 35-36 |
+| wave offering; freewill offering | เครื่องบูชาโบก; ของถวายด้วยใจสมัคร | 29, 35-36, 38 |
+| grain offering | เครื่องบูชาธัญพืช | 29, 30, 40 |
+| make atonement | ลบมลทิน | 29-30, 32 |
+| stiff-necked | คอแข็ง (L, B) / ดื้อรั้น (R) | 32-34 |
+| glory of the LORD; God's own "my glory" | พระสิริ (narration, prayer); สง่าราศีของเรา (God speaking) | 16, 24, 29, 33, 40 |
+| Jealous (name of God) | ผู้หวงแหน; พระเจ้าผู้หวงแหน | 20:5, 34:14 |
+| Asherah poles; sacred pillars | เสาอาเชราห์; เสาศักดิ์สิทธิ์ | 23, 34 |
+| Lord (Adonai), Lord GOD | as Genesis: องค์พระผู้เป็นเจ้า, no span; "Lord GOD" is the span alone | 4:10, 5:22, 15:17, 34:9, 34:23 |
+
+Units at B and R (units span): cubit 45 cm (2½ cubits ประมาณ 1.1 เมตร,
+1½ cubits ประมาณ 68 เซนติเมตร, 15 cubits เกือบ 7 เมตร, 100 cubits
+ประมาณ 45 เมตร), handbreadth 7.5 cm, span 23 cm, talent 34 kg, shekel
+11.5 g (half shekel / beka เงินประมาณ 5.7 กรัม), omer and tenth of an
+ephah 2 ลิตร, hin 4 ลิตร. L keeps the Hebrew units.
+
+Gems of the breastpiece follow Revelation 21: คาร์เนเลียน, บุษราคัม,
+เบริล, เทอร์คอยซ์, ไพลิน, มรกต, ไฮยาซินธ์, อาเกต, อเมทิสต์,
+คริโซไลต์, โอนิกซ์, แจสเปอร์.
+
+Names: เยโธร, ศิปโปราห์, เกอร์โชม, เอลีเอเซอร์, มิเรียม, โยชูวา,
+อามาเลข, เฮอร์, เบซาเลล, อูรี, โอโฮลีอับ, อาหิสะมัค, นาดับ, อาบีฮู,
+เอเลอาซาร์, อิธามาร์, ชิฟราห์, ปูอาห์; places มีเดียน, โฮเรบ, ซีนาย,
+มาราห์, เอลิม, สีน, ชูร์, เรฟีดิม, มัสสาห์, เมรีบาห์; the month อาบีบ.
+
+Register in Exodus:
+
+- God speaks plain (เรา / เจ้า / พวกเจ้า), and of himself says
+  สง่าราศีของเรา, หน้าของเรา; narration about God is royal.
+- Moses to the people: ข้าพเจ้า / พวกท่าน. Moses and Aaron to Pharaoh:
+  ข้าพระองค์ / ฝ่าพระบาท; Pharaoh royal at L and B as in Genesis.
+- Jethro to Moses ข้า / เจ้า. Aaron to Moses (32:22) calls him
+  เจ้านายของข้าพเจ้า (L, B) / นายท่าน (R).
+- No gender spans: "sons of Israel" is ลูกหลานอิสราเอล (L) / ชาวอิสราเอล
+  (B, R); the twelve "sons of Israel" on the stones of the ephod are
+  บุตรชายของอิสราเอล.
+- Chapters 35-40 repeat the wording of 25-31 with "they made" in place
+  of "you shall make", so the two halves read the same.
+
+Reviewer questions for Exodus:
+
+1. "I AM WHO I AM" (3:14) is เราเป็นผู้ที่เราเป็น. Is that clear, or is
+   เราคือผู้ที่เราเป็น better?
+2. ทะเลต้นอ้อ at L only, ทะเลแดง at B and R. Should L also say ทะเลแดง
+   with a note?
+3. พระที่นั่งกรุณา for the mercy seat follows the THSV. Is it right at
+   B, or should B already use the plain ฝาหีบ of R?
+4. The heave offering has three renderings by level (เครื่องบูชายก,
+   เครื่องถวาย, ของถวาย). Is that too many?
+5. God's "my glory" is สง่าราศีของเรา and the narrator's "the glory of
+   the LORD" is พระสิริ. Is that split natural, or should God also say
+   พระสิริ?
+6. Adonai is องค์พระผู้เป็นเจ้า without a span, as in Genesis, so "Lord
+   GOD" (34:23) shows the divine name only. Would องค์เจ้านาย for Adonai
+   keep the two apart better?
+7. Units: cubits in metres and centimetres, talents in kilograms at B
+   and R. Are the rounded figures right for Thai readers?
+8. The Ten Commandments keep เจ้าจะต้องไม่… at L and B. Is อย่า… (R)
+   better at B too, for memorising?
