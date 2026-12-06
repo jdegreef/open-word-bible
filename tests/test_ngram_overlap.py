@@ -30,6 +30,13 @@ class NgramOverlapTest(unittest.TestCase):
         self.assertEqual(ngram_overlap.words("Christ’s body, God's people."),
                          ["Christ's", "body", "God's", "people"])
 
+    def test_hausa_apostrophe_letter_matches_a_typed_apostrophe(self):
+        # Open Word Bible writes Hausa's glottal stop as the letter ʼ; other
+        # Hausa Bibles type ' or ’ (docs/hausa-style.md, section 10).
+        self.assertEqual(ngram_overlap.words("ʼyaʼyan Israʼila ɗaya"),
+                         ngram_overlap.words("'ya'yan Isra’ila ɗaya"))
+        self.assertEqual(ngram_overlap.words("ʼyaʼyan Israʼila ɗaya"), ["ya'yan", "Isra'ila", "ɗaya"])
+
     def test_arabic_words_are_compared_without_marks(self):
         self.assertEqual(ngram_overlap.words("فَقَالَتْ رَاعُوثُ ٱلْمُوآبِيَّةُ إِلَى ٱلْحَقْلِ"),
                          ngram_overlap.words("فقالت راعوث الموابيه الي الحقل"))
