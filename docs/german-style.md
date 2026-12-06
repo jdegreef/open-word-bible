@@ -225,10 +225,8 @@ lowercase instead).
   `{{deity_pronoun:seines|Seines}}`);
 - God or Jesus spoken to: `{{deity_pronoun:du|Du}}`, `{{deity_pronoun:dich|Dich}}`,
   `{{deity_pronoun:dir|Dir}}`, `{{deity_pronoun:dein|Dein}}` and its endings;
-- God or Jesus speaking: `{{deity_pronoun:mein|Mein}}` and its endings,
-  `{{deity_pronoun:mich|Mich}}`, `{{deity_pronoun:mir|Mir}}`, wherever the
-  English has a span on "my" or "me"; *ich* takes **no span**, as English
-  "I" takes none.
+- the first person *ich*, *mich*, *mir*, *mein* takes **no span** (English
+  "I" is always a capital, and German *ich* never is).
 - Pronouns for the child Jesus follow German grammar: *das Kind* is
   neuter, so `{{deity_pronoun:es|Es}}` where the English spans "him"
   (Matthew 2:8); *ihm* in the dative.
