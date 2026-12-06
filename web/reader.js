@@ -1717,7 +1717,10 @@
   // timeline; English pages) and a map of every place it names (the word
   // cards with a location), drawn when first opened.
   function drawWhenWhere() {
-    if (document.getElementById("when-where")) return;
+    // The build draws the row (build_site.reader_bars) so the text does
+    // not move down when it appears; the first draw takes its place.
+    var drawn = document.getElementById("when-where");
+    if (drawn && !drawn.hasAttribute("data-ssr")) return;
     var seen = {}, placed = [];
     DATA.records.forEach(function (r) {
       r.source.tokens.forEach(function (id) {
@@ -1726,7 +1729,10 @@
       });
     });
     if (!DATA.map) placed = [];
-    if (!DATA.when && !placed.length) return;
+    if (!DATA.when && !placed.length) {
+      if (drawn) drawn.parentNode.removeChild(drawn);
+      return;
+    }
     var box = el("details", "when-where");
     box.id = "when-where";
     var sum = el("summary");
@@ -1766,6 +1772,10 @@
       js.onload = go;
       document.head.appendChild(js);
     });
+    if (drawn) {
+      drawn.parentNode.replaceChild(box, drawn);
+      return;
+    }
     var text = document.getElementById("text");
     text.parentNode.insertBefore(box, text);
   }
@@ -1841,6 +1851,10 @@
   function drawUnsureToggle(n) {
     var bar = document.getElementById("unsure-bar");
     var b = document.getElementById("unsure-toggle");
+    // The build's copy of the bar (build_site.reader_bars) holds its room
+    // until this one replaces it.
+    var drawn = bar && bar.hasAttribute("data-ssr") ? bar : null;
+    if (drawn) bar = null;
     if (!bar) {
       bar = el("div", "unsure-bar");
       bar.id = "unsure-bar";
@@ -1850,7 +1864,8 @@
       b.addEventListener("click", function () { setSetting("uncertain", settings.uncertain ? 0 : 1); });
       bar.appendChild(b);
       var box = document.getElementById("text");
-      box.parentNode.insertBefore(bar, box);
+      if (drawn) drawn.parentNode.replaceChild(bar, drawn);
+      else box.parentNode.insertBefore(bar, box);
     }
     // Script view: where the chapter marks who speaks (data/speakers/),
     // each voice's name in the margin, as in a play, for reading aloud.
