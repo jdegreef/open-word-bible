@@ -705,3 +705,17 @@ Names and terms a drafter added, in the book where they first appear.
 | Nahum | jealous and avenging; slow to anger; the worthless one | *غيور ومنتقم*; *طويل الغضب* (L), *بطيء الغضب* (B, R); *اللئيم* (L), *الشرّير* (B, R) | Nahum 1:2–3, 11; 2:1. Exodus 34:6 has *طويل الأناة*; Nahum keeps the anger word. |
 | Nahum | locusts (*yeleq*, *arbeh*) | *الجندب* for *yeleq*, *الجراد* for *arbeh* (L, B); *الجراد*, *الجنادب* (R) | Nahum 3:15–17. Joel 1:4 should agree. |
 | Nahum | Nineveh addressed; the king addressed | feminine *ـكِ* for Nineveh; masculine *ـكَ* for the king of Assyria (1:14; 3:18–19) | The fatha and kasra are written on the suffix to show who is addressed, as in the Song of Songs. Judah in 1:12–13 is feminine at L and B, plural at R. |
+| Habakkuk | Chaldeans; names and places | *الكلدانيّون* (L, B), *البابليّون* (R); *تيمان*; *جبل فاران*; *كوشان*; *مديان*; *لبنان* | Habakkuk 1:6; 3:3, 7. As the 2 Kings row. |
+| Habakkuk | shigionoth; for the director | *على الشجيونوت* (L, B), *لتُرتَّل ترتيلًا* (R); *لقائد الإنشاد* (L), *لقائد الموسيقى* (B, R) | Habakkuk 3:1, 19. |
+| Habakkuk | the righteous by faithfulness will live | *أمّا البارّ فبأمانته يحيا* (L); *فيحيا بأمانته* (B, R) | Habakkuk 2:4, quoted in Romans 1:17, Galatians 3:11 and Hebrews 10:38 with *إيمان*; the Hebrew *emunah* is faithfulness. No gender span: the Arabic pronoun is fixed by the noun. |
+| Habakkuk | woe (2:6–19); instruction (*torah*) 1:4 | *ويلٌ لـ* (L), *الويل لـ* (B), *ما أتعس* (R); *الشريعة* | As section 12. |
+| Zephaniah | names and places | *صفنيا بن كوشي*; *الكماريم* (L), *كهنة الأوثان* (B), described at R; *باب السمك*; *القسم الثاني*; *الهاون*; *الكريتيّون*; *بنو عمّون* (L), *العمّونيّون* (B), *عمّون* (R) | Zephaniah 1:1, 4, 10–11; 2:5, 8–9. |
+| Zephaniah | complacent men (1:12) | `{{gender:الناس|الرجال}}` at L | The Hebrew is masculine plural *anashim*; B and R say *المطمئنّين*, *الناس* without a span. |
+| Zephaniah | the oath of 2:9 | *حيٌّ أنا* (L), *بحياتي أُقسم* (B), *أُقسم بحياتي* (R) | Varied at B so that no run of seven words matches Van Dyck. |
+| Malachi | oracle; my messenger; the Lord (*adon*) | *وحي* (L, B), *رسالة* (R); *رسولي*, *رسول العهد* (3:1); *السيّد* (1:12, 14; 3:1) | *رسولي* as Mark 1:2 and Matthew 11:10. The plain title *adon* is *السيّد*, never the divine-name span. |
+| Malachi | Yahweh of hosts after a preposition | *إلى {{divine_name:رب\|يهوه}} الجنود* (2:12); *خاصّة {{divine_name:الرب\|يهوه}}* (3:3) | Never لـ before the span (section 12): "to the LORD" is written with *إلى* or reworded. |
+| Malachi | Elijah; Horeb; children (3:6, 3:24) | *إيليا النبيّ*; *حوريب*; `{{gender:ذرّيّة\|بني}} يعقوب`, `{{gender:الأولاد\|البنين}}` at L | Verse numbers follow the Hebrew (3:19–24 = English 4:1–6). B and R say *نسل*, *أولاد*, which already include daughters. |
+| Zechariah | the two staffs (11:7–14); thirty pieces of silver | *رضى* (Favor), *وحدة* (Union), without quotation marks; *ثلاثين [قطعة] فضّة* (L), *ثلاثين قطعة من الفضّة* (B, R) | Zechariah 11:12–13 is quoted in Matthew 27:9–10. |
+| Zechariah | names and places in 12–14 | *هدد رمّون*, *سهل مجدّو*; *الشمعيّون*; *آصَل*; *عزّيا*; *جبل الزيتون*; *جبع*, *رمّون*; *باب بنيامين*, *باب الزاوية*, *برج حننئيل*; *عيد المظالّ* | As 2 Kings, Nehemiah and Jeremiah. |
+| Zechariah | Holy to the LORD (14:20–21) | *قُدس [خاصّ] ب{{divine_name:الرب\|يهوه}}* (L), *مقدَّس خاصّ ب...* (B, R) | As Exodus 28:36 and 39:30; never لـ before the span. |
+| Zechariah | the one they pierced (12:10) | *إليّ، أنا الذي طعنوه* | Quoted in John 19:37 and Revelation 1:7. |
