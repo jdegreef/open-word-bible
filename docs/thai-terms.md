@@ -2103,4 +2103,5 @@ Reviewer questions for Jude:
 6. Verse 15 repeats "ungodly" four times in Greek; the Thai keeps
    อธรรม each time. Is the repetition effective or heavy?
 7. Verse 19 Literal "natural people" is คนฝ่ายธรรมชาติ. 1 Corinthians
-   2:14 has the same Greek word; please check that the two agree.
+   2:14 has the same Greek word as มนุษย์ธรรมดา. Should the two
+   agree?
