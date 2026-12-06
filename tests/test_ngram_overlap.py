@@ -55,6 +55,15 @@ class NgramOverlapTest(unittest.TestCase):
                          ngram_overlap.words("যিশু খ্রিষ্ট ইশ্বরের দয\u09bc\u09be"))
         self.assertEqual(len(ngram_overlap.words("আমি তোমাকে ভালবাসি।")), 3)
 
+    def test_thai_is_cut_into_words_or_clusters(self):
+        # Thai has no spaces between words: without a dictionary it is cut
+        # into clusters, a letter with its vowels and tone marks.
+        found = ngram_overlap.words("พระเจ้าทรงรักโลก")
+        self.assertGreater(len(found), 1)
+        self.assertEqual("".join(found), "พระเจ้าทรงรักโลก")
+        if not ngram_overlap.THAI_WORDS:
+            self.assertEqual(found, ["พ", "ระ", "เจ้า", "ท", "ร", "ง", "รั", "ก", "โล", "ก"])
+
     def test_usfm_verses(self):
         usfm = ("\\id RUT Punjabi\n\\h ਰੂਥ\n\\c 1\n\\s ਸਿਰਲੇਖ\n"
                 "\\p \\v 1 ਇੱਕ \\f + \\ft ਨੋਟ\\f* ਦੋ\n\\q ਤਿੰਨ \\v 2 \\wj ਚਾਰ\\wj*\n")

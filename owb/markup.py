@@ -122,7 +122,7 @@ def line_errors(text):
 # outside, ‘ ’ inside, and “ ” again at the third level; in
 # Chinese text (Han characters, curly quotes and no straight double quote)
 # a ’ is never an apostrophe, so it can close a ‘ an earlier
-# sentence opened.
+# sentence opened. Thai quotes the same way and has no apostrophes either.
 # A straight quote opens at the start or after a space, bracket or dash,
 # when a word follows it, and closes anywhere else (as
 # build_site.smart_quotes curls it). A straight single quote can also be an
@@ -134,17 +134,19 @@ _PAIRS = {"\u00bb": "\u00ab", "\u201d": "\u201c", "\u2019": "\u2018", "\u300d": 
 # Han characters (Chinese; Japanese kanji, but Japanese quotes with corner
 # brackets, which are tested first).
 _HAN = re.compile("[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
+_THAI = re.compile("[\u0e01-\u0e5b]")
 
 
 def _marks(text):
     """(outer, inner, curly): the opening marks of the outermost
     quotations in text and of those inside them, and whether text is
-    Chinese with curly quotes, where a \u2019 is never an apostrophe."""
+    Chinese or Thai with curly quotes, where a \u2019 is never an
+    apostrophe."""
     if re.search("[\u300c-\u300f]", text):
         return "\u300c", "\u300e", False
     if re.search("[\u00ab\u00bb]", text):
         return "\u00ab", "\u201c", False
-    if '"' not in text and _HAN.search(text) and re.search("[\u201c\u201d\u2018\u2019]", text):
+    if '"' not in text and (_HAN.search(text) or _THAI.search(text)) and re.search("[\u201c\u201d\u2018\u2019]", text):
         return "\u201c", "\u2018", True
     return '"', "'", False
 
@@ -279,10 +281,10 @@ def render(text, settings=None):
 
 def _unspaced(ch):
     """True for a character of a script written without spaces between
-    words (Chinese characters, hiragana, katakana): Japanese 「言は」 holds
-    the word 言, so a span may begin or end beside such a character."""
+    words (Chinese characters, hiragana, katakana, Thai): Japanese 「言は」
+    holds the word 言, so a span may begin or end beside such a character."""
     o = ord(ch)
-    return (0x3040 <= o <= 0x30FF or 0x3400 <= o <= 0x4DBF or 0x4E00 <= o <= 0x9FFF
+    return (0x0E01 <= o <= 0x0E5B or 0x3040 <= o <= 0x30FF or 0x3400 <= o <= 0x4DBF or 0x4E00 <= o <= 0x9FFF
             or 0xF900 <= o <= 0xFAFF or 0xFF66 <= o <= 0xFF9F or o == 0x3005)
 
 

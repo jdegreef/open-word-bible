@@ -38,6 +38,7 @@ Each language has two files:
 | Bengali | [bn-review-checklist.md](bn-review-checklist.md) (an outline written before drafting) | `bn-uncertain.md`, once books are drafted |
 | German | [de-review-checklist.md](de-review-checklist.md) (an outline written before drafting) | `de-uncertain.md`, once books are drafted |
 | Dutch | [nl-review-checklist.md](nl-review-checklist.md) (an outline written before drafting) | `nl-uncertain.md`, once books are drafted |
+| Thai | [th-review-checklist.md](th-review-checklist.md) (an outline written before drafting) | `th-uncertain.md`, once books are drafted |
 
 Amharic has a guide (`docs/amharic-review-guide.md`: the levels, the settings,
 what to check, how review works in the admin and where to start) and a

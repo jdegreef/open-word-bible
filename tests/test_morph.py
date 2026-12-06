@@ -111,6 +111,9 @@ class MorphTest(unittest.TestCase):
         self.assertEqual(morph.describe("V-2AAI-3S", "nl"),
                          "Werkwoord · tweede aoristus indicatief, actief · 3e persoon enkelvoud")
         self.assertEqual(morph.describe("N-DSF", "nl"), "Zelfstandig naamwoord · datief enkelvoud vrouwelijk")
+        self.assertEqual(morph.describe("V-2AAI-3S", "th"),
+                         "คำกริยา · เอโอริสต์ (อดีตกาลธรรมดา) แบบที่สอง, มาลาบอกเล่า, กรรตุวาจก · บุรุษที่สาม เอกพจน์")
+        self.assertEqual(morph.describe("N-DSF", "th"), "คำนาม · การกผู้รับ, เอกพจน์, เพศหญิง")
 
     def test_every_hebrew_code_in_the_extracts_is_described(self):
         words = [w for path in (ROOT / "data" / "hbo").glob("*.json")
@@ -172,6 +175,8 @@ class MorphTest(unittest.TestCase):
                          "Verb · Qal · Erzähltempus (wayyiqtol) · 3. Person maskulin Singular")
         self.assertEqual(morph.describe_hebrew("Vqw3ms", "nl"),
                          "Werkwoord · Qal · verhalende verleden tijd (wayyiqtol) · 3e persoon mannelijk enkelvoud")
+        self.assertEqual(morph.describe_hebrew("Vqw3ms", "th"),
+                         "คำกริยา · Qal · เล่าเรื่องในอดีต (วัยยิกโทล) · บุรุษที่สาม เพศชาย เอกพจน์")
         # Aramaic stems share letters with Hebrew ones but not names.
         self.assertEqual(morph.describe_hebrew("Vai3ms", "en", "A"),
                          "Verb · Aphel · imperfect (yiqtol) · 3rd person masculine singular")
