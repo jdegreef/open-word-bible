@@ -29,6 +29,16 @@ def built_site():
     return out
 
 
+def stub_chapter(lang="ar", other="es"):
+    """(book, chapter) of the first chapter that has sentences in other but
+    none in lang yet: lang's page there is a stub (build_site.chapter_stub).
+    Found in the content, so drafting a book never breaks the tests that
+    need a stub."""
+    return next((p.book, p.chapter) for p in build_site.passages()
+                if build_site.chapter_has(p.book, p.chapter, other)
+                and not build_site.chapter_has(p.book, p.chapter, lang))
+
+
 def reader_chapter(lang, book="JHN", chapter=1):
     """The address of a chapter that lang's reader shows: book chapter, or,
     where lang has no sentence of it yet (a stub page, build_site.chapter_stub),
