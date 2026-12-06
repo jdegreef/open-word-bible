@@ -632,7 +632,7 @@ def og_card_article(article):
 OG_LOCALES = {"en": "en_US", "es": "es_MX", "fr": "fr_FR", "sw": "sw_TZ", "vi": "vi_VN", "ko": "ko_KR",
               "pt": "pt_BR", "am": "am_ET", "hi": "hi_IN", "ru": "ru_RU", "uk": "uk_UA", "ja": "ja_JP",
               "id": "id_ID", "zh": "zh_CN", "ar": "ar_AR", "tl": "tl_PH", "fa": "fa_IR", "pa": "pa_IN",
-              "ha": "ha_NG"}
+              "ha": "ha_NG", "ur": "ur_PK", "bn": "bn_IN", "th": "th_TH"}
 
 
 def og_locale(lang):
@@ -718,6 +718,7 @@ def page(lang, title, body, path=None, current="", description="", card="site", 
 <script>{BOOT_SCRIPT}</script>
 <link rel="preload" href="/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/gentium-book-plus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{asset("style.css")}">
 <script src="{nav_script(lang)[1]}" defer></script>
 <script src="{asset("site.js")}" defer></script>
@@ -1354,7 +1355,7 @@ _BARE_BEFORE = {
     "en": r"\b(?:[Vv]erses?|vv?\.)", "es": r"\b[Vv]ers[íi]culos?|\bvv?\.", "pt": r"\b[Vv]ers[íi]culos?|\bvv?\.",
     "fr": r"\b[Vv]ersets?|\bv\.", "sw": r"\b[Mm]stari|\b[Mm]istari|\b[Aa]ya", "vi": r"\b[Cc]âu",
     "am": r"ቁጥር", "hi": r"पद", "ru": r"\b[Сс]тих(?:и|а|е|ов|ам|ах)?", "uk": r"\b[Вв]ірш(?:і|а|у|ів|ах)?",
-    "id": r"\b[Aa]yat", "zh": r"第",
+    "id": r"\b[Aa]yat", "zh": r"第", "bn": r"পদ", "th": r"ข้อ",
 }
 _BARE_AFTER = {"ko": "절", "ja": "節", "zh": "节"}
 
@@ -2522,6 +2523,10 @@ def chapter_language_data(book, chapter, code):
     A page loads its own language's (page_texts); Parallel the other's."""
     records, _ = load_chapter(book, chapter)
     data = {"renderings": {r["id"]: r["renderings"][code] for r in records if code in r["renderings"]},
+            # Each sentence's verses, so the comparison page (web/compare.js)
+            # can show our wording from this script alone, before the
+            # chapter's records (chapter_shared) come.
+            "refs": {r["id"]: r["refs"] for r in records if code in r["renderings"]},
             "links": {r["id"]: r["links"][code] for r in records if code in r.get("links", {})},
             # Furigana over kanji (data/furigana/), as ranges into each rendering.
             "ruby": {r["id"]: r["ruby"][code] for r in records if code in r.get("ruby", {})},
@@ -2627,6 +2632,54 @@ def familiar_wordings():
     return out
 
 
+def reader_bars(records, lang, source, data):
+    """The rows web/reader.js draws between the title and the text, as it
+    first draws them at the default settings: the Parallel and Interlinear
+    tools (hidden), "When and where" (drawWhenWhere) and the bar of text
+    tools (drawUnsureToggle). Drawn here, they take their room before the
+    first paint, so the text does not jump down when the reader starts (a
+    layout shift that failed the speed budget, .github/workflows/lighthouse.yml).
+    reader.js replaces each data-ssr row with its own."""
+    ui = catalog(lang)["reader.ui"]
+
+    def rt(key):  # reader.js t(): an Old Testament page's own wording first
+        return ui.get(key + "_hbo", ui[key]) if source == "hbo" else ui[key]
+
+    esc = html.escape
+    rows = ['<div class="view-tools" id="view-tools" hidden></div>']
+    when = data.get("when")
+    cards = data["cards"]
+    places = len({cards["tokens"][tok] for r in records for tok in r["source"]["tokens"]
+                  if tok in cards["tokens"] and cards["list"][cards["tokens"][tok]].get("at")})
+    if when or places:
+        summary = f'<span class="ww-title">{esc(rt("when_where"))}</span>'
+        body = ""
+        if when:
+            summary += f'<span class="ww-when" lang="en">{esc(when["name"])} \u00b7 {esc(when["years"])}</span>'
+            body = (f'<p class="ww-era"><a href="{esc(when["href"])}" lang="en">{esc(when["era"])}</a>'
+                    f'<span class="fine"> {esc(rt("when_rough"))}</span></p>')
+        if places:
+            summary += (f'<span class="ww-places">'
+                        f'{esc(rt("when_place") if places == 1 else rt("when_places").replace("{n}", str(places)))}</span>')
+        rows.append(f'<details class="when-where" id="when-where" data-ssr><summary>{summary}</summary>'
+                    f'<div class="ww-body">{body}</div></details>')
+
+    def text_lang(r):
+        return lang if lang in r["renderings"] else next(code for code in data["languages"] if code in r["renderings"])
+    unsure = sum(1 for r in records if any(
+        d.get("uncertain") and (d["layer"] == "meaning" or (d.get("language") == lang and "B" in d.get("levels", ())))
+        for d in r["decisions"]))
+    voiced = bool(data.get("speakers"))
+    poems = any("\\q" in text for r in records for text in r["renderings"][text_lang(r)].values())
+
+    def tool(label, shown):
+        return f'<button type="button" class="text-tool"{"" if shown else " hidden"}>{esc(label)}</button>'
+    rows.append(f'<div class="unsure-bar" id="unsure-bar" data-ssr{"" if unsure or voiced or poems else " hidden"}>'
+                f'{tool(rt("script_view"), voiced)}{tool(rt("echoes"), poems)}'
+                f'{tool(rt("unsure_toggle").replace("{n}", str(unsure)), unsure)}</div>')
+    return "\n    ".join(rows)
+
+
 def chapter_page(book, chapter, lang="en"):
     records, words = load_chapter(book, chapter)
     title = chapter_name(records, book, chapter, lang)
@@ -2691,6 +2744,12 @@ def chapter_page(book, chapter, lang="en"):
     data["versePages"] = {str(refs.parse(vid).verse): url(lang, verse_page_url(vid))
                           for vid in chapter_verse_pages(book, chapter, lang)}
     text = chapter_text(records, chapter, data["paragraphs"], data["disputed"], lang, data["versePages"])
+    # The reader's scripts stand in a <template> (#owb-after-paint), inert
+    # until web/site.js runs them, in order, once the text is on screen: the
+    # text is in the page, and the stylesheet and fonts its first paint waits
+    # for need the connection more than ~150 KB of script does (the speed
+    # budget, .github/workflows/lighthouse.yml). As plain <script src> tags
+    # they still name the chapter's data for compare.js and sw.js.
     own_texts = "".join(f'<script src="{chapter_language_data(book, chapter, code)[1]}"></script>\n'
                         for code in page_texts(records, lang))
     partial = any(lang not in r["renderings"] for r in records)
@@ -2791,6 +2850,7 @@ def chapter_page(book, chapter, lang="en"):
     <p class="notice" id="partial"{"" if partial else " hidden"}>{html.escape(catalog(lang)["reader.ui"]["partial"]) if partial else ""}</p>
     <noscript><p class="notice">{t(lang, "reader.noscript", level=levels["B"])}</p><style>{NOSCRIPT_STYLE}</style></noscript>
     <div class="xr-margin" id="xr-margin"></div>
+    {reader_bars(records, lang, source, data)}
     <div class="text" id="text">{text}</div>
     {chapter_notes(records, chapter, lang, words)}
     {chapter_crossrefs_html(records, chapter, lang)}
@@ -2810,11 +2870,13 @@ def chapter_page(book, chapter, lang="en"):
 <script type="application/json" id="owb-data">{blob}</script>
 {chapter_ld(records, book, chapter, title, lang, None if partial else summaries().get((book, chapter), {}).get(lang))}
 {breadcrumb_ld(lang, book_crumbs(book, lang) + [(title, chapter_url(book, chapter))])}
+<template id="owb-after-paint">
 <script src="{reader_shared(lang)[1]}"></script>
 <script src="{chapter_shared(book, chapter)[1]}"></script>
 {own_texts}<script src="{asset("markup.js")}"></script>
 <script src="{asset("memorize.js")}"></script>
 <script src="{asset("reader.js")}"></script>
+</template>
 """
     # The summary says what this chapter is about; the plain description
     # is the fallback, and stands where the summary is not in lang.
@@ -3057,7 +3119,7 @@ def book_words_html(book, lang):
 # Reading speed for a book's reading time: words a minute, or characters a
 # minute for languages written without spaces between words.
 READ_WPM = 200
-READ_CPM = {"zh": 400, "ja": 450}
+READ_CPM = {"zh": 400, "ja": 450, "th": 900}
 
 
 def reading_minutes(records, lang):
@@ -7028,10 +7090,13 @@ def hero_demo(lang="en"):
     levels = "".join(f'<p class="hd-lvl" data-lvl="{code}"><span class="lvl-tag">{name}</span>'
                      f'<span{lang_attr(shown, lang)}>{example_rendering(record["renderings"][shown][code])}</span></p>'
                      for code, name in names.items())
-    return (f'<aside class="hero-demo" aria-label="{t(lang, "home.example_heading")}">'
+    # Drawn at Balanced with its switch, as web/site.js shows it, so the
+    # first screen does not shrink when the script starts (a layout shift
+    # in the speed budget); without JavaScript, style.css shows all three.
+    return (f'<aside class="hero-demo" data-lvl="B" aria-label="{t(lang, "home.example_heading")}">'
             f'<p class="hd-ref">{chapter_book(book, lang)} {ref.chapter}:{ref.verse}</p>'
             f'<p class="{"hebrew" if hebrew else "greek"}" lang="{source}"{rtl}>{html.escape(original)}</p>'
-            f'<span class="seg hd-switch" role="group" aria-label="{t(lang, "home.example_levels")}" hidden>{switch}</span>'
+            f'<span class="seg hd-switch" role="group" aria-label="{t(lang, "home.example_levels")}">{switch}</span>'
             f'{levels}'
             f'<p class="hd-why"><span class="label">{t(lang, "home.example_decision")}</span> '
             f'<span{en}>&ldquo;{html.escape(plain(said["choice"]))}&rdquo;</span></p>'
@@ -9822,9 +9887,11 @@ _WIDE = {**{c: c - 0xFEE0 for c in range(0xFF01, 0xFF5F)}, 0x3000: 0x20}
 # Arabic-script letters written more than one way, as the backend's
 # search.ARABIC folds them (the marks go with the other combining marks).
 _ARABIC = {0x0640: None, 0x0622: 0x0627, 0x0623: 0x0627, 0x0625: 0x0627, 0x0671: 0x0627,
-           0x0624: 0x0648, 0x0626: 0x064A, 0x0649: 0x064A, 0x06CC: 0x064A, 0x06A9: 0x0643,
+           0x0624: 0x0648, 0x0626: 0x064A, 0x0649: 0x064A, 0x06CC: 0x064A, 0x06D2: 0x064A,
+           0x06A9: 0x0643, 0x06C1: 0x0647, 0x06BE: 0x0647, 0x06C3: 0x0629,
            **{0x0660 + i: 0x30 + i for i in range(10)},
-           **{0x06F0 + i: 0x30 + i for i in range(10)}}
+           **{0x06F0 + i: 0x30 + i for i in range(10)},
+           **{0x09E6 + i: 0x30 + i for i in range(10)}}   # and Bengali digits
 
 
 def fold(text):
