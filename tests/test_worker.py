@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT))
 
 import build_site  # noqa: E402
-from tests.site_build import built_site  # noqa: E402
+from tests.site_build import built_site, stub_chapter  # noqa: E402
 
 
 def worker(site, *paths):
@@ -59,7 +59,9 @@ class WorkerTest(unittest.TestCase):
                 self.assertEqual(got[path]["body"], build_site.verse_page(vid, lang))
 
     def test_a_verse_not_in_a_language_and_a_verse_that_is_not_are_not_found(self):
-        missing = next(vid for vid, langs in build_site.chapter_verse_languages("GEN", 30).items() if "ar" not in langs)
+        book, chapter = stub_chapter("ar", "es")
+        missing = next(vid for vid, langs in build_site.chapter_verse_languages(book, chapter).items()
+                       if "ar" not in langs)
         got = worker(self.out, "/jhn/3/99/", "/jhn/99/1/", "/xyz/3/1/", "/xx/jhn/3/1/", "/en/jhn/3/1/",
                      build_site.url("ar", build_site.verse_page_url(missing)))
         for path, answer in got.items():
