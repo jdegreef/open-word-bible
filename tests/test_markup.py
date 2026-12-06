@@ -74,6 +74,10 @@ class MarkupTest(unittest.TestCase):
         text3 = "初めに、言はおられた。"
         self.assertEqual([text3[s:e] for s, e in markup.alignment_ranges(text3, ["初めに", "言", "おられた"])],
                          ["初めに", "言", "おられた"])
+        # Thai has no spaces between words either: พระวาทะ is a word of its clause.
+        text4 = "ในปฐมกาลพระวาทะดำรงอยู่แล้ว"
+        self.assertEqual([text4[s:e] for s, e in markup.alignment_ranges(text4, ["พระวาทะ", "ดำรงอยู่"])],
+                         ["พระวาทะ", "ดำรงอยู่"])
         with self.assertRaisesRegex(ValueError, "not found"):
             markup.alignment_ranges("the light", ["ight"])
         for bad, reason in ((["shines", "light"], "after the previous"),
