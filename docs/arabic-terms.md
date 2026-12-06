@@ -709,3 +709,6 @@ Names and terms a drafter added, in the book where they first appear.
 | Habakkuk | shigionoth; for the director | *على الشجيونوت* (L, B), *لتُرتَّل ترتيلًا* (R); *لقائد الإنشاد* (L), *لقائد الموسيقى* (B, R) | Habakkuk 3:1, 19. |
 | Habakkuk | the righteous by faithfulness will live | *أمّا البارّ فبأمانته يحيا* (L); *فيحيا بأمانته* (B, R) | Habakkuk 2:4, quoted in Romans 1:17, Galatians 3:11 and Hebrews 10:38 with *إيمان*; the Hebrew *emunah* is faithfulness. No gender span: the Arabic pronoun is fixed by the noun. |
 | Habakkuk | woe (2:6–19); instruction (*torah*) 1:4 | *ويلٌ لـ* (L), *الويل لـ* (B), *ما أتعس* (R); *الشريعة* | As section 12. |
+| Zephaniah | names and places | *صفنيا بن كوشي*; *الكماريم* (L), *كهنة الأوثان* (B), described at R; *باب السمك*; *القسم الثاني*; *الهاون*; *الكريتيّون*; *بنو عمّون* (L), *العمّونيّون* (B), *عمّون* (R) | Zephaniah 1:1, 4, 10–11; 2:5, 8–9. |
+| Zephaniah | complacent men (1:12) | `{{gender:الناس|الرجال}}` at L | The Hebrew is masculine plural *anashim*; B and R say *المطمئنّين*, *الناس* without a span. |
+| Zephaniah | the oath of 2:9 | *حيٌّ أنا* (L), *بحياتي أُقسم* (B), *أُقسم بحياتي* (R) | Varied at B so that no run of seven words matches Van Dyck. |
