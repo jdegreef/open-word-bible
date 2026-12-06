@@ -2206,6 +2206,45 @@ For reviewers:
 - The two-line sayings keep the Hebrew order at Literal; do any read as
   awkward Persian that should be marked for smoothing?
 
+### Haggai
+
+- Haggai: حجی. Zerubbabel son of Shealtiel: زروبابل پسر شئلتیئیل. Joshua son
+  of Jehozadak: یشوع پسر یوصاداق, as in Ezra. Darius: داریوش. Governor: والی
+  (Ezra, Nehemiah). High priest: کاهن اعظم.
+- The house (bayit): خانه at Literal and Balanced, معبد in the Readable
+  where the English has "temple". The temple (hekal, 2:15, 18): هیکل
+  (Literal) / معبد (Balanced, Readable).
+- "By the hand of Haggai": به دست حجی (Literal) / به واسطهٔ حجی.
+- "Set your heart on your ways" (1:5, 7; 2:15, 18): «دل خود را بر راه‌های
+  خود بگذارید» (Literal) / «دربارهٔ شیوهٔ زندگی خود خوب بیندیشید»
+  (Balanced) / «خوب فکر کنید …» (Readable).
+- "Thus says the LORD of hosts": «{{divine_name:خداوند|یهوه}} لشکرها چنین
+  می‌گوید:». "Declares" is می‌فرماید and "says" is می‌گوید; in Balanced and
+  Readable the clause moves to the head of its sentence or follows as «این
+  را … می‌گوید», and the number of divine-name spans matches the English.
+- Remnant of the people: باقی‌ماندهٔ قوم (Literal) / بقیهٔ قوم (Balanced).
+  2:14 "this people … this nation": این قوم … این ملت.
+- 2:6 matches Hebrews 12:26: «یک بار دیگر … خواهم لرزاند». 2:7 treasures of
+  all the nations: گنجینه‌های همهٔ قوم‌ها. 2:9 peace (shalom): سلامتی
+  (Literal) / صلح و سلامتی (Balanced) / صلح و آرامش (Readable).
+- 2:17 blight and mildew: باد سموم و یرقان (Literal) / باد سموم و زنگ
+  گیاه (Balanced), as in Deuteronomy 28:22 and 1 Kings 8:37. 2:23 signet
+  ring: انگشتر مهر (Jeremiah 22:24); my servant: خادم من.
+- No gender spans: the English spans at 1:9 and 2:12 sit on "their/his",
+  which Persian خود does not mark.
+
+Names: حجی, داریوش, زروبابل, شئلتیئیل, یشوع, یوصاداق, یهودا, مصر.
+
+For reviewers:
+
+- هیکل at Literal for the temple building: is the older word welcome, or
+  should all levels use معبد?
+- 1:9 «من بر آن دمیدم»: clear that God blew the harvest away?
+- 2:7 گنجینه‌ها follows the English "treasures"; the traditional reading
+  "the desire of all nations" is not kept. Add a note?
+- 2:15, 18 the Literal «دل خود را بگذارید از این روز و پیش از آن / پس از
+  آن» is stiff; acceptable for the Literal?
+
 ### 1 Timothy
 
 - Paul addresses Timothy as تو; teknon is فرزند (Literal) / پسر (Balanced)
