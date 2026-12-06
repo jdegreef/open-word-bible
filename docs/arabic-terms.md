@@ -715,3 +715,7 @@ Names and terms a drafter added, in the book where they first appear.
 | Malachi | oracle; my messenger; the Lord (*adon*) | *وحي* (L, B), *رسالة* (R); *رسولي*, *رسول العهد* (3:1); *السيّد* (1:12, 14; 3:1) | *رسولي* as Mark 1:2 and Matthew 11:10. The plain title *adon* is *السيّد*, never the divine-name span. |
 | Malachi | Yahweh of hosts after a preposition | *إلى {{divine_name:رب\|يهوه}} الجنود* (2:12); *خاصّة {{divine_name:الرب\|يهوه}}* (3:3) | Never لـ before the span (section 12): "to the LORD" is written with *إلى* or reworded. |
 | Malachi | Elijah; Horeb; children (3:6, 3:24) | *إيليا النبيّ*; *حوريب*; `{{gender:ذرّيّة\|بني}} يعقوب`, `{{gender:الأولاد\|البنين}}` at L | Verse numbers follow the Hebrew (3:19–24 = English 4:1–6). B and R say *نسل*, *أولاد*, which already include daughters. |
+| Zechariah | the two staffs (11:7–14); thirty pieces of silver | *رضى* (Favor), *وحدة* (Union), without quotation marks; *ثلاثين [قطعة] فضّة* (L), *ثلاثين قطعة من الفضّة* (B, R) | Zechariah 11:12–13 is quoted in Matthew 27:9–10. |
+| Zechariah | names and places in 12–14 | *هدد رمّون*, *سهل مجدّو*; *الشمعيّون*; *آصَل*; *عزّيا*; *جبل الزيتون*; *جبع*, *رمّون*; *باب بنيامين*, *باب الزاوية*, *برج حننئيل*; *عيد المظالّ* | As 2 Kings, Nehemiah and Jeremiah. |
+| Zechariah | Holy to the LORD (14:20–21) | *قُدس [خاصّ] ب{{divine_name:الرب\|يهوه}}* (L), *مقدَّس خاصّ ب...* (B, R) | As Exodus 28:36 and 39:30; never لـ before the span. |
+| Zechariah | the one they pierced (12:10) | *إليّ، أنا الذي طعنوه* | Quoted in John 19:37 and Revelation 1:7. |
