@@ -74,8 +74,8 @@
     return { text: out, start: start, end: end };
   }
 
-  // Kanji, hiragana and katakana (as the backend's search.CJK_RUN).
-  var CJK = /[\u3005-\u3007\u3041-\u3096\u309d\u309e\u30a1-\u30fa\u30fc-\u30ff\u31f0-\u31ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff66-\uff9f]/u;
+  // Kanji, hiragana and katakana, and Thai (as the backend's search.CJK_RUN).
+  var CJK = /[\u0e01-\u0e4e\u3005-\u3007\u3041-\u3096\u309d\u309e\u30a1-\u30fa\u30fc-\u30ff\u31f0-\u31ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff66-\uff9f]/u;
 
   // A query long enough to search: MIN characters, or one kanji or kana,
   // which is a word in Japanese (as the API's MIN_QUERY).
@@ -95,8 +95,8 @@
         if (p && terms.indexOf(p) < 0) terms.push(p);
       });
     }
-    // Japanese has no spaces between words, so a term in kanji or kana
-    // matches anywhere, not only at the start of a word.
+    // Japanese and Thai have no spaces between words, so a term in kanji,
+    // kana or Thai matches anywhere, not only at the start of a word.
     return terms.map(function (t) {
       var start = CJK.test(t) ? "()" : "(^|[^\\p{L}\\p{N}])";
       return { text: t, re: new RegExp(start + "(" + escapeRe(t).replace(/ +/g, "\\s+") + ")", "gu") };
