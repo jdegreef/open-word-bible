@@ -2044,3 +2044,63 @@ Reviewer questions for 3 John:
    ปากกา fine?
 4. Verse 15 Readable "say hello" is ฝากสวัสดี. Is that too casual
    beside the rest of the letter?
+
+### Jude
+
+| English | Thai | Where |
+| --- | --- | --- |
+| Jude | ยูดา | 1 |
+| slave / servant | ทาส (L) / ผู้รับใช้ (B, R) | 1 |
+| brother of James | น้องชายของยากอบ | 1; reviewer question 1 |
+| saints | ธรรมิกชน (L) / ประชากรบริสุทธิ์ของพระเจ้า (B, R) | 3 |
+| ungodly | คนอธรรม, อธรรม (L, B) / ไม่ให้เกียรติพระเจ้า (R, verse 4) | 4, 15, 18 |
+| Master and Lord | องค์เจ้านายและองค์พระผู้เป็นเจ้า | 4, as 2 Peter 2:1 |
+| lordship / the Lord's authority | อำนาจครอบครอง (L) / อำนาจขององค์พระผู้เป็นเจ้า (B, R) | 8, as 2 Peter 2:10 |
+| glorious ones | ผู้ทรงสง่าราศีทั้งหลาย | 8, as 2 Peter 2:10 |
+| blaspheme, slander | กล่าวหมิ่นประมาท (L) / ใส่ร้าย (B) / ดูหมิ่น (R) | 8-10, as 2 Peter 2 |
+| archangel | หัวหน้าทูตสวรรค์ | 9 |
+| devil | มาร | 9 |
+| Woe to them | วิบัติแก่พวกเขา | 11 |
+| love feasts | งานเลี้ยงแห่งความรัก | 12 |
+| reefs | หินโสโครก | 12 |
+| gloom of darkness | ความมืดมนแห่งความมืด (L) / ความมืดที่ดำสนิทที่สุด (B) | 13, same words as 2 Peter 2:17 |
+| holy myriads | ผู้บริสุทธิ์นับหมื่นๆ (L, B) / ทูตสวรรค์บริสุทธิ์หลายพันหลายหมื่น (R) | 14 |
+| scoffers | คนเยาะเย้ย | 18, as 2 Peter 3:3 |
+| natural, worldly | คนฝ่ายธรรมชาติ (L) / คนฝ่ายโลก (B) | 19 |
+| majesty | ความโอฬาร (L, B) / ความยิ่งใหญ่ (R) | 25 |
+
+Names: ยูดา, ยากอบ, มีคาเอล, โมเสส, คาอิน, บาลาอัม, โคราห์, เอโนค,
+อาดัม, อียิปต์, โสโดม, โกโมราห์.
+
+Register and style in Jude:
+
+- Jude writes as ข้าพเจ้า. The readers are ท่านทั้งหลาย at Literal
+  and พวกท่าน at Balanced and Readable; "Beloved" is as in 1 and 2
+  Peter.
+- Michael says เจ้า to the devil, and the devil is มัน. Balanced and
+  Readable call Michael ท่าน.
+- Verse 5 has "Jesus" (พระเยซู) as the one who saved the people out
+  of Egypt, as the English does, with royal verbs.
+- "Lord" in Enoch's prophecy (14) and Michael's words (9) is
+  องค์พระผู้เป็นเจ้า with no divine-name span, as in the English.
+
+Reviewer questions for Jude:
+
+1. Verse 1 "brother of James" is น้องชายของยากอบ (younger brother).
+   Thai must choose older or younger; is น้องชาย the right guess, or
+   should it be the neutral พี่น้องของยากอบ?
+2. Verse 7 "went after other flesh" is ไปตามเนื้อหนังอื่น at Literal
+   and เนื้อหนังต่างชนิด at Balanced and Readable. Is the meaning
+   clear without saying more than the Greek does?
+3. Verse 8 "dreaming / these dreamers" is เพ้อฝัน, นักเพ้อฝัน. Does
+   that sound like harmless daydreaming? Would ผู้ฝันเห็น (those who
+   claim dreams) be closer?
+4. Verse 12 "reefs" is หินโสโครก. Is the word known to readers away
+   from the sea? Readable explains it.
+5. Verse 12 "trees of late autumn" is ต้นไม้ปลายฤดูใบไม้ร่วง. Thailand
+   has no autumn; is the picture (the season when fruit is expected)
+   clear enough, or should Readable say ปลายฤดูเก็บผล?
+6. Verse 15 repeats "ungodly" four times in Greek; the Thai keeps
+   อธรรม each time. Is the repetition effective or heavy?
+7. Verse 19 Literal "natural people" is คนฝ่ายธรรมชาติ. 1 Corinthians
+   2:14 has the same Greek word; please check that the two agree.
