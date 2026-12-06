@@ -470,3 +470,98 @@ appears.
 | the last lepton | `{{units:anini na ƙarshe|lefton na ƙarshe}}` ? |
 | two lepta (21:2) | `{{units:kwabo biyu|lefta biyu}}` |
 | sixty stadia | `{{units:kimanin kilomita 11|stadiya 60}}` |
+
+## 13. Added with John
+
+Terms and names the John drafts settled, beside those of §10-12 and the
+cross-language choices in `docs/john-terms.md`. "?" marks a form drafted as
+uncertain, with a rendering decision where it first appears.
+
+### Names and places
+
+| English | Hausa |
+|---|---|
+| Levites | Lawiyawa ? |
+| Nathanael | Natanayilu ? |
+| Cephas | Kefas ? |
+| Messias (1:41; 4:25) | Masihu, glossed Almasihu ? |
+| an Israelite; a Jew | Baʼisraʼile ?; Bayahude |
+| Aenon; Salim | Ainon; Salim ? |
+| Sychar | Sukar ? |
+| a Samaritan woman | Basamariya |
+| Bethesda; the Sheep Gate | Betesda ?; Ƙofar Tumaki |
+| Tiberias | Tiberiya ? |
+| Greeks | Girkawa ? |
+| Siloam; "Sent" | tafkin Siluwam ?; Wanda Aka Aiko |
+| Solomon's Colonnade | Shirayin Sulemanu ? |
+| Didymus | Didimus (L, B); Ɗan Tagwaye (R) ? |
+| Ephraim (town) | Ifraimu ? |
+| Kidron | rafin Kidron (L); Kwarin Kidron (B, R) ? |
+| Malchus; Clopas | Malkus ?; Kulofas ? |
+| the Stone Pavement, Gabbatha | Shimfiɗar Duwatsu, Gabbata ? |
+| Hebrew; Latin; Greek (languages) | Ibraniyanci; Latinanci; Girkanci |
+
+### Terms
+
+| Source | Hausa | Note |
+|---|---|---|
+| the Word (Logos) | Kalma (construct Kalmar) | feminine noun, masculine pronouns for him; see 1:1 |
+| the Lamb of God | Ɗan Ragon Allah | |
+| the Chosen One of God | Zaɓaɓɓen Allah | |
+| the Prophet | Annabin nan | |
+| I am (absolute) | ni ne (lower case mid-sentence) | |
+| the Paraclete | Mai Taimako | ? alternatives Mai Kare Mu, Mai Taʼaziyya |
+| the Spirit of truth | Ruhun gaskiya | |
+| the Feast of Dedication | Idin Keɓewa | ? |
+| the Dispersion | Yahudawan da suke warwatse | |
+| the Jews (authorities, B and R) | shugabannin Yahudawa | footnoted; L Yahudawa |
+| Sir (kyrie, before faith) | Ranka ya daɗe (all levels) | footnote Ubangiji |
+| Woman (address) | mace (L); Baiwar Allah (B); Uwata (R at 2:4, 19:26) | ? |
+| master of the feast | shugaban biki | ? |
+| money changers; whip | masu canjin kuɗi; bulala | |
+| water jars | tulunan dutse | |
+| friend of the bridegroom | abokin ango | |
+| royal official | ɗan fada | ? |
+| bucket | guga | |
+| the Scriptures | Nassosi | |
+| Saviour of the world | Mai Ceton duniya | |
+| barley loaves; manna | gurasar shaʼir; manna | |
+| living water | ruwa mai rai | |
+| conscience | lamiri | ? |
+| officers (temple) | dogarai (L); masu gadin Haikali (B, R) | |
+| shepherd; good shepherd | makiyayi; makiyayi nagari | |
+| sheep; fold; flock | tumaki (tunkiya); garken tumaki; garke | |
+| wolf | kerkeci | ? |
+| thief; bandit; doorkeeper | ɓarawo; ɗan fashi; mai tsaron ƙofa | |
+| figure of speech | karin magana (L, B); misali (R) | |
+| lay down one's life | ajiye ransa (L); sadaukar da ransa (B); ba da ransa (R) | |
+| blasphemy; consecrate | saɓo; keɓe | |
+| beggar | maroƙi | |
+| towel; morsel | tawul ?; loma | |
+| commandment (Jesus') | umarni, umarnai; doka for the Law | |
+| vine; branch | kuringar inabi; reshe, rassa | |
+| dwelling places | wuraren zama | |
+| the ruler of this world | mai mulkin duniyar nan | |
+| affliction | ƙunci (L, B); wahala (R) | |
+| torches; charcoal fire | sandunan wuta ?; wutar gawayi | |
+| judgment seat | kujerar shariʼa | |
+| the notice on the cross | sanarwa | |
+| tunic; cast lots | taguwa; jefa ƙuriʼa | |
+| hyssop; aloes; myrrh | izob ?; aloyes ?; mur | |
+| spear; side | mashi; kwiɓi | |
+| face cloth | ƙyallen fuska | |
+| fishing net; breakfast | taru; karya kumallo (L), abincin safe (B, R) | |
+| lambs | ʼyan raguna | |
+
+### Measures and money (settings)
+
+| Source | Hausa |
+|---|---|
+| two or three measures (2:6) | `{{units:lita 80 zuwa 120|maʼauni biyu ko uku}}` ? |
+| 200 denarii (6:7) | `{{units:albashin fiye da wata shida|dinari 200}}` |
+| 25 or 30 stadia | `{{units:kilomita 5 ko 6|stadiya 25 ko 30}}` |
+| 15 stadia | `{{units:kimanin kilomita 3|stadiya 15}}` |
+| a litra of nard | `{{units:kimanin gram 330|litra ɗaya}}` ? |
+| 300 denarii | `{{units:albashin shekara guda|dinari 300}}` |
+| 100 litrai | `{{units:kimanin kilo 32|kimanin litra 100 na Romawa}}` ? |
+| 200 cubits | `{{units:mita 90|kamu 200}}` |
