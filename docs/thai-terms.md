@@ -2226,3 +2226,82 @@ Reviewer questions for Revelation:
 11. 13:18 "the number of a human" is เลขของมนุษย์; Readable has
     "it stands for a person" (เลขนั้นหมายถึงคนคนหนึ่ง). Is the
     difference between the levels clear in Thai?
+
+### Genesis
+
+The first Old Testament book in Thai. These choices are meant to hold
+for the rest of the Old Testament unless a reviewer changes them.
+
+| English | Thai | Where |
+| --- | --- | --- |
+| the LORD (YHWH) | {{divine_name:องค์พระผู้เป็นเจ้า\|พระยาห์เวห์}} | throughout; "O LORD" is ข้าแต่ + span |
+| the LORD God | span + พระเจ้า, no space | 2-3 |
+| Lord (Adonai) | องค์พระผู้เป็นเจ้า, no span | 15:2, 18:27-32 |
+| God Almighty (El Shaddai) | พระเจ้าผู้ทรงฤทธานุภาพสูงสุด | 17:1, 28:3, 35:11, 43:14, 48:3; "the Almighty" 49:25 องค์ผู้ทรงฤทธานุภาพสูงสุด |
+| God Most High | พระเจ้าผู้สูงสุด | 14 |
+| angel of God / angel of the LORD | ทูตสวรรค์ของพระเจ้า / ทูตของ + span | 16, 21, 22, 31 |
+| ark | นาวา | 6-9 |
+| bow (in the clouds) | คันธนู | 9 |
+| stairway | บันได | 28 |
+| covenant | พันธสัญญา | throughout |
+| offspring, seed | พงศ์พันธุ์ (L) / เชื้อสาย, ลูกหลาน (B, R) | throughout |
+| birthright | สิทธิบุตรหัวปี (L, B) / สิทธิของลูกชายคนโต (R) | 25, 27, 43 |
+| concubine | ภรรยาน้อย | 22, 25, 35, 36 |
+| slave / servant of Abraham | ทาส (L) / ผู้รับใช้ (B, R) | 24 |
+| Hagar, Zilpah, Bilhah | ทาสหญิง (L) / สาวใช้ (B, R) | 16, 29-30 |
+| household gods | รูปเคารพประจำบ้าน | 31, 35 |
+| pillar | เสาหิน (L) / เสา (B) / หลักหมาย (R) | 28, 31, 35 |
+| chiefs of Edom | เจ้าเผ่า (L, B) / ผู้นำ (R) | 36 |
+| Sheol | แดนคนตาย (L) / หลุมศพ (B, R) | 37, 42, 44 |
+| gathered to his people | ถูกรวบรวมไปอยู่กับชนชาติของเขา | 25, 35, 49 |
+| sons of Heth / Hittites | บุตรทั้งหลายของเฮท (L) / ชาวฮิตไทต์ (B, R) | 23, 49 |
+| cupbearer; baker | พนักงานเชิญถ้วย; พนักงานทำขนม | 40-41 |
+| commander of the guard | ผู้บัญชาการทหารรักษาพระองค์ | 37, 39-41 |
+| magicians | นักเวท | 41 |
+| famine | การกันดารอาหาร | 12, 26, 41-47 |
+| Mighty One of Jacob; Stone of Israel | องค์ผู้ทรงฤทธิ์ของยาโคบ; ศิลาแห่งอิสราเอล | 49:24 |
+| shekel amounts | units span in grams (20 shekels ประมาณ 230 กรัม; 300 shekels ประมาณ 3.4 กิโลกรัม) at B, R | 37, 45 |
+
+Names follow the Thai New Testament where a form exists there
+(อับราฮัม, อิสอัค, ยาโคบ, ยูดาห์, เปเรศ, เฮสโรน, เมลคีเซเดค, เอโนค,
+คาอิน, อาแบล, โสโดม, โกโมราห์, ราเชล, รูเบน, เศบูลุน, นัฟทาลี,
+อาเชอร์, อิสสาคาร์, เบนยามิน, โยเซฟ, มนัสเสห์, เอฟราอิม). Others:
+นาวา, เนฟิลิม, บาเบล, เทราห์, นาโฮร์, เกราร์, อาบีเมเลค, เฮโบรน,
+มัคเพลาห์, มัมเร, เอโฟรน, เบเออร์เชบา, ปัดดานอารัม, เบธเอล, ลูส,
+มาหะนาอิม, เปนีเอล, เชเคม, เอโดม, เสอีร์, ชาวโฮรี, โปทิฟาร์,
+โปทิเฟรา, อาเสนัท, ศาเฟนาทปาเนอาห์, โอน, โกเชน, ราเมเสส, อาทาด,
+อาเบลมิสราอิม, แม่น้ำไนล์.
+
+Register in Genesis:
+
+- God uses เรา / เจ้า; people praying say ข้าพระองค์ and ข้าแต่ +
+  span. Royal vocabulary for God at every level (lighter at R).
+- Pharaoh is royal at L and B (ตรัส, พระสุบิน, ทรงพระพิโรธ) and plain
+  at R narration; people speaking to him say ข้าพระองค์ / ฝ่าพระบาท at
+  every level. Other kings (Abimelech, the kings of chapter 14) are
+  plain.
+- Parents to children: พ่อ / แม่ and เจ้า, ลูกเอ๋ย; children to
+  parents: ลูก and พ่อ / แม่. Laban to Jacob ข้า / เจ้า; Jacob to
+  Laban, Esau and strangers ข้าพเจ้า / ท่าน; Esau to Jacob ข้า / เจ้า.
+  Jacob to his wives ฉัน / เธอ; the wives to Jacob ท่าน.
+- Joseph as ruler speaks to his brothers ข้า / พวกเจ้า until he makes
+  himself known (45), then ข้า / พวกท่าน. The brothers call him
+  นายท่าน and themselves ผู้รับใช้ของท่าน.
+- Third-level quotations (a quote inside ‘ ’) use “ ” again, as the
+  English does (44:28, 50:5, 50:17).
+
+Reviewer questions for Genesis:
+
+1. Is พระยาห์เวห์ the right alternative form for the divine name, and
+   is องค์พระผู้เป็นเจ้า (the THSV form) right as the default?
+2. นาวา for Noah's ark follows the THSV tradition; would เรือใหญ่ read
+   better at R?
+3. Pharaoh gets royal vocabulary at L and B but not at R narration.
+   Should he be royal everywhere, or plain everywhere?
+4. ภรรยาน้อย for "concubine": is it too colloquial for L?
+5. Sheol is แดนคนตาย at L and หลุมศพ at B and R. Is a transliteration
+   (เชโอล) wanted at L?
+6. Jacob's blessing (49) keeps the Hebrew images at L and B (lion,
+   scepter, donkey, vine). Do the B lines read as poetry?
+7. Units: grams and kilograms for shekels at B and R. Is that the
+   right choice for Thai readers?
