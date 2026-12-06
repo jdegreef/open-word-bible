@@ -1891,3 +1891,78 @@ Reviewer questions for 2 Peter:
    stand?
 8. 2:17 "the gloom of darkness" is ความมืดมนแห่งความมืด at Literal.
    Jude 13 should use the same words; please compare the two.
+
+### 1 John
+
+| English | Thai | Where |
+| --- | --- | --- |
+| word of life | พระวาทะแห่งชีวิต (L, B) / ข่าวสารเรื่องชีวิต (R) | 1:1; reviewer question 1 |
+| his word, word of God | พระวจนะ | 1:10; 2:5, 14 |
+| revealed | ถูกสำแดง, ทรงถูกสำแดง | 1:2; 3:2, 5, 8; 4:9 |
+| fellowship | สามัคคีธรรม (L, B) / ร่วมชีวิต (R) | 1:3, 6-7; reviewer question 2 |
+| light / darkness | ความสว่าง / ความมืด | 1:5-7; 2:8-11 |
+| liar | ผู้มุสา (L) / คนโกหก, ผู้โกหก (B, R) | 1:10; 2:4, 22; 4:20; 5:10 |
+| little children / dear children | ลูกน้อยทั้งหลาย (L) / ลูกที่รักทั้งหลาย (B, R) | 2:1, 12, 28; 3:7, 18; 4:4; 5:21 |
+| advocate | ผู้แก้ต่าง | 2:1; reviewer question 3 |
+| atoning sacrifice | เครื่องบูชาลบบาป (L) / เครื่องบูชาที่ลบบาป (B) / เครื่องบูชาที่ขจัดบาป (R) | 2:2; 4:10 |
+| commands (God's) | พระบัญญัติ (L, B) / คำสั่ง (R) | 2:3-4; 3:22-24; 5:2-3 |
+| new / old command | บัญญัติใหม่ / บัญญัติเก่า | 2:7-8, as John 13:34 |
+| remain | คงอยู่, as John 15 | throughout |
+| brother | พี่น้อง (L, B) / เพื่อนผู้เชื่อ (R) | 2:9-11; 3:10-17; 4:20-21 |
+| the evil one | มารร้าย, as John 17:15 | 2:13-14; 3:12; 5:18-19 |
+| antichrist | ปฏิปักษ์พระคริสต์ | 2:18, 22; 4:3; reviewer question 4 |
+| anointing; the Holy One | การเจิม; องค์บริสุทธิ์ | 2:20, 27 |
+| confess (the Son) | ยอมรับ | 2:23; 4:2-3, 15 |
+| born of God | บังเกิดจากพระเจ้า | 2:29; 3:9; 4:7; 5:1, 4, 18 |
+| children of God | ลูกของพระเจ้า | 3:1-2, 10; 5:2 |
+| devil | มาร | 3:8, 10 |
+| God's seed | เมล็ดพันธุ์ของพระองค์ | 3:9 |
+| lay down one's life | วางชีวิตลง (L) / สละชีวิต (B) / ยอมสละชีวิต (R), as John 10 | 3:16 |
+| one and only Son | พระบุตรองค์เดียว | 4:9 |
+| in him / joined to him | อยู่ในพระองค์ (L, B) / เป็นหนึ่งเดียวกับพระองค์ (R) | 2:5; 5:20 |
+| sin to death | บาปที่ถึงความตาย (L) / บาปที่นำไปสู่ความตาย (B, R) | 5:16-17 |
+| the true one | พระองค์ผู้เที่ยงแท้; พระเจ้าเที่ยงแท้ | 5:20 |
+
+Names: คาอิน, อาแบล (Readable only, as in English).
+
+Register and style in 1 John:
+
+- The writer is ข้าพเจ้า, and เรา where the English has "we". The
+  readers are ท่านทั้งหลาย or ท่าน at Literal and พวกท่าน at Balanced
+  and Readable. "Beloved" is ท่านที่รักทั้งหลาย at Literal and
+  เพื่อนที่รักทั้งหลาย at Balanced and Readable.
+- Imagined speakers ("I know him", "I love God") say ข้าพเจ้า at
+  Literal and Balanced and ฉัน at Readable.
+- Where the English Readable names Jesus or God in place of "he",
+  the Thai Readable does the same; Literal keeps พระองค์ผู้นั้น for
+  "that one".
+- English has dashes in 1:1-3 and 2:16; the Thai uses spaces and
+  คือ instead.
+- "Antichrist" contains พระคริสต์ with no `christos` span, because
+  the English word has none; the span appears only where the English
+  has one (2:18 Readable).
+
+Reviewer questions for 1 John:
+
+1. 1:1 "the word of life" is พระวาทะแห่งชีวิต at Literal and Balanced,
+   the title used in John 1:1, and ข่าวสารเรื่องชีวิต at Readable,
+   following the English "message about life". Is the title right
+   here, or should all levels have พระวจนะ or ข่าวสาร?
+2. "Fellowship" is สามัคคีธรรม at Literal and Balanced. Is that church
+   word understood by ordinary readers? Readable has ร่วมชีวิต.
+3. 2:1 "advocate" is ผู้แก้ต่าง, a court word. The same Greek word
+   is องค์ผู้ช่วย for the Spirit in John 14-16. Should the two match?
+4. "Antichrist" is ปฏิปักษ์พระคริสต์. Thai Bibles have
+   ปฏิปักษ์ของพระคริสต์ or ผู้ต่อต้านพระคริสต์. Which is most
+   familiar? With the reader setting on "Messiah" the word still
+   says พระคริสต์; is that acceptable?
+5. 3:9 "his seed" is เมล็ดพันธุ์ของพระองค์. Is เมล็ดพันธุ์ (plant
+   seed) right, or would เชื้อสาย or ชีวิตของพระเจ้า be clearer at
+   Balanced?
+6. "Does not go on sinning" (3:6, 9; 5:18 Balanced and Readable) is
+   ไม่ทำบาปอยู่เรื่อยไป. Is that natural for a continuing habit?
+7. 5:19 Literal "lies in the evil one" is ทอดตัวอยู่ในมารร้าย. Is it
+   understandable, or too wooden even for Literal?
+8. 5:6-8 "water and blood" uses โลหิต without พระ, since the text
+   does not say "his blood"; 1:7 has พระโลหิตของพระเยซู. Should 5:6-8
+   be พระโลหิต?
