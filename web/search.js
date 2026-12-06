@@ -46,14 +46,16 @@
   // one character (NFD splits it into its letters) and the kana voicing marks
   // are kept (ガ is not カ), as in the API's search.fold. Arabic script loses
   // its short vowels and tatweel, and letters typed more than one way are made
-  // one (أ إ آ ٱ as ا, ى and Persian ی as ي, Persian ک as ك), with
+  // one (أ إ آ ٱ as ا, ى, Persian ی and Urdu ے as ي, Persian ک as ك, Urdu
+  // ہ and ھ as ه, Urdu ۃ as ة), with
   // Arabic-Indic, Persian and Bengali digits as ASCII.
   function fold(s) {
     return s.replace(/[\uff01-\uff5e]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xfee0); })
       .replace(/\u3000/g, " ")
       .normalize("NFD").replace(/[\u0300-\u036f\u0640\u064b-\u065f\u0670]/g, "").normalize("NFC").toLowerCase()
       .replace(/\u0111/g, "d")
-      .replace(/\u0671/g, "\u0627").replace(/[\u0649\u06cc]/g, "\u064a").replace(/\u06a9/g, "\u0643")
+      .replace(/\u0671/g, "\u0627").replace(/[\u0649\u06cc\u06d2]/g, "\u064a").replace(/\u06a9/g, "\u0643")
+      .replace(/[\u06c1\u06be]/g, "\u0647").replace(/\u06c3/g, "\u0629")
       .replace(/[\u0660-\u0669\u06f0-\u06f9]/g, function (d) { return String((d.charCodeAt(0) & 0xf)); })
       .replace(/[\u09e6-\u09ef]/g, function (d) { return String(d.charCodeAt(0) - 0x09e6); })
       .replace(/[\u2018\u2019\u02bc]/g, "'").replace(/[\u201c\u201d\u00ab\u00bb]/g, '"');
@@ -72,8 +74,8 @@
     return { text: out, start: start, end: end };
   }
 
-  // Kanji, hiragana and katakana (as the backend's search.CJK_RUN).
-  var CJK = /[\u3005-\u3007\u3041-\u3096\u309d\u309e\u30a1-\u30fa\u30fc-\u30ff\u31f0-\u31ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff66-\uff9f]/u;
+  // Kanji, hiragana and katakana, and Thai (as the backend's search.CJK_RUN).
+  var CJK = /[\u0e01-\u0e4e\u3005-\u3007\u3041-\u3096\u309d\u309e\u30a1-\u30fa\u30fc-\u30ff\u31f0-\u31ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff66-\uff9f]/u;
 
   // A query long enough to search: MIN characters, or one kanji or kana,
   // which is a word in Japanese (as the API's MIN_QUERY).
@@ -93,8 +95,8 @@
         if (p && terms.indexOf(p) < 0) terms.push(p);
       });
     }
-    // Japanese has no spaces between words, so a term in kanji or kana
-    // matches anywhere, not only at the start of a word.
+    // Japanese and Thai have no spaces between words, so a term in kanji,
+    // kana or Thai matches anywhere, not only at the start of a word.
     return terms.map(function (t) {
       var start = CJK.test(t) ? "()" : "(^|[^\\p{L}\\p{N}])";
       return { text: t, re: new RegExp(start + "(" + escapeRe(t).replace(/ +/g, "\\s+") + ")", "gu") };

@@ -106,6 +106,21 @@
           "L": "[Ang] aklat ng pinagmulan ni Jesus {{christos:Cristo|na Mesiyas}}, anak ni David, anak ni Abraham.",
           "B": "Ang talaan ng angkang pinagmulan ni Jesus {{christos:Cristo|na Mesiyas}}, na anak ni David, na anak ni Abraham.",
           "R": "Ito ang listahan ng mga ninuno ni Jesus {{christos:Cristo|na Mesiyas}}. Nagmula {{deity_pronoun:siya|Siya}} sa angkan ni Haring David at sa angkan ni Abraham."
+        },
+        "ur": {
+          "L": "یسوع مسیح کی پیدائش کی کتاب، [جو] داؤد کا بیٹا، ابرہام کا بیٹا [تھا]۔",
+          "B": "یسوع مسیح کا نسب نامہ، جو داؤد کی نسل سے اور ابرہام کی نسل سے تھا۔",
+          "R": "یہ یسوع مسیح کے باپ دادا کی فہرست ہے۔ وہ بادشاہ داؤد کے خاندان سے تھا، اور ابرہام کے خاندان سے بھی۔"
+        },
+        "bn": {
+          "L": "যীশু {{christos:খ্রীষ্টের|মশীহের}} উৎপত্তির পুস্তক, [যিনি] দাউদের সন্তান, অব্রাহামের সন্তান।",
+          "B": "দাউদের সন্তান, অব্রাহামের সন্তান যীশু {{christos:খ্রীষ্টের|মশীহের}} বংশ-তালিকার বিবরণ।",
+          "R": "এটি যীশু {{christos:খ্রীষ্টের|মশীহের}} পূর্বপুরুষদের তালিকা। তিনি এসেছিলেন রাজা দাউদের বংশ থেকে, আর অব্রাহামের বংশ থেকেও।"
+        },
+        "th": {
+          "L": "หนังสือ[ว่าด้วย]ต้นกำเนิดของพระเยซู{{christos:คริสต์|เมสสิยาห์}} บุตรของดาวิด บุตรของอับราฮัม",
+          "B": "บันทึกลำดับวงศ์ตระกูลของพระเยซู{{christos:คริสต์|เมสสิยาห์}} ผู้เป็นบุตรของดาวิด ผู้เป็นบุตรของอับราฮัม",
+          "R": "นี่คือรายชื่อบรรพบุรุษของพระเยซู{{christos:คริสต์|เมสสิยาห์}} พระองค์ทรงสืบเชื้อสายมาจากกษัตริย์ดาวิด และจากอับราฮัม"
         }
       },
       "decisions": [
@@ -872,6 +887,164 @@
           "reason": "The same word returns in 1:18 for the birth, so one Tagalog word that can cover both a family line and a coming-to-be is kept; Balanced and Readable say what the list is.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "n40001001001"
+          ],
+          "choice": "No christos span: \"مسیح\" at every level",
+          "alternatives": [],
+          "reason": "مسیح is both the title and the word Messiah in Urdu, so the English setting's choice is already made (Urdu style section 9).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ur-2",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001001002"
+          ],
+          "choice": "\"یسوع\" for Jesus",
+          "alternatives": [],
+          "reason": "The name the Urdu church prays in; عیسیٰ is a founder decision (Urdu style section 15).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ur-3",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001001001"
+          ],
+          "choice": "\"نسب نامہ\"",
+          "alternatives": [],
+          "reason": "The Urdu word for a written family line.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "n40001001004"
+          ],
+          "choice": "Every Christos is {{christos:খ্রীষ্ট|মশীহ}}, with the case ending inside the span (\"খ্রীষ্টের|মশীহের\")",
+          "alternatives": [
+            "\"খ্রীষ্ট\" with no span"
+          ],
+          "reason": "Style §8: unlike Hindi and Punjabi, Bengali has two living words, so Bengali keeps the christos setting; first use in the book.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-2",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001001001",
+            "n40001001002"
+          ],
+          "choice": "\"উৎপত্তির পুস্তক\" (L); \"বংশ-তালিকার বিবরণ\" (B); \"পূর্বপুরুষদের তালিকা\" (R)",
+          "alternatives": [
+            "\"বংশাবলি\""
+          ],
+          "reason": "The phrase heads the family line of 1:2-17 (meaning decision m1); Literal keeps \"origin\", the word 1:18 repeats.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-3",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001001005",
+            "n40001001006"
+          ],
+          "choice": "\"দাউদের সন্তান\" for son of David; honorific \"তিনি\" for Jesus",
+          "alternatives": [
+            "\"দাউদের পুত্র\""
+          ],
+          "reason": "Terms 12.6 (Son of David); Style §5 (honorific forms for Jesus at every level).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-th-1",
+          "layer": "rendering",
+          "language": "th",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "n40001001003"
+          ],
+          "choice": "พระเยซู{{christos:คริสต์|เมสสิยาห์}}",
+          "alternatives": [],
+          "reason": "Style 3: after the name the title drops \"พระ\", so the span holds only the part that changes.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-th-2",
+          "layer": "rendering",
+          "language": "th",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001001005"
+          ],
+          "choice": "\"บุตรของดาวิด\"",
+          "alternatives": [],
+          "reason": "\"Son of David\" is a title of descent; Thai keeps \"บุตร\" at Literal and Balanced and Readable says \"สืบเชื้อสาย\", as the English explains it.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -1190,6 +1363,21 @@
           "L": "Si Abraham ay naging ama ni Isaac, at si Isaac ay naging ama ni Jacob, at si Jacob ay naging ama ni Juda at ng kaniyang mga kapatid, \\v 3 at si Juda ay naging ama nina Perez at Zerah kay Tamar, at si Perez ay naging ama ni Hezron, at si Hezron ay naging ama ni Ram, \\v 4 at si Ram ay naging ama ni Aminadab, at si Aminadab ay naging ama ni Naason, at si Naason ay naging ama ni Salmon, \\v 5 at si Salmon ay naging ama ni Boaz kay Rahab, at si Boaz ay naging ama ni Obed kay Ruth, at si Obed ay naging ama ni Jesse, \\v 6 at si Jesse ay naging ama ni David na hari.",
           "B": "Si Abraham ang ama ni Isaac, si Isaac ang ama ni Jacob, at si Jacob ang ama ni Juda at ng kaniyang mga kapatid. \\v 3 Si Juda ang ama nina Perez at Zerah kay Tamar. Si Perez ang ama ni Hezron, at si Hezron ang ama ni Ram. \\v 4 Si Ram ang ama ni Aminadab, si Aminadab ang ama ni Naason, at si Naason ang ama ni Salmon. \\v 5 Si Salmon ang ama ni Boaz kay Rahab. Si Boaz ang ama ni Obed kay Ruth. Si Obed ang ama ni Jesse, \\v 6 at si Jesse ang ama ni Haring David.",
           "R": "Si Abraham ang ama ni Isaac. Si Isaac ang ama ni Jacob. Si Jacob ang ama ni Juda at ng mga kapatid nito. \\v 3 Si Juda ang ama nina Perez at Zerah, at si Tamar ang kanilang ina. Si Perez ang ama ni Hezron. Si Hezron ang ama ni Ram. \\v 4 Si Ram ang ama ni Aminadab. Si Aminadab ang ama ni Naason. Si Naason ang ama ni Salmon. \\v 5 Si Salmon ang ama ni Boaz, at si Rahab ang ina ni Boaz. Si Boaz ang ama ni Obed, at si Ruth ang ina ni Obed. Si Obed ang ama ni Jesse. \\v 6 Si Jesse ang ama ni David, na naging hari."
+        },
+        "ur": {
+          "L": "ابرہام اضحاق کا باپ ہوا، اور اضحاق یعقوب کا باپ ہوا، اور یعقوب یہوداہ اور اس کے بھائیوں کا باپ ہوا، \\v 3 اور یہوداہ تمر سے فارص اور زارح کا باپ ہوا، اور فارص حصرون کا باپ ہوا، اور حصرون رام کا باپ ہوا، \\v 4 اور رام عمینداب کا باپ ہوا، اور عمینداب نحسون کا باپ ہوا، اور نحسون سلمون کا باپ ہوا، \\v 5 اور سلمون راحب سے بوعز کا باپ ہوا، اور بوعز روت سے عوبید کا باپ ہوا، اور عوبید یسی کا باپ ہوا، \\v 6 اور یسی داؤد بادشاہ کا باپ ہوا۔",
+          "B": "ابرہام اضحاق کا باپ تھا، اضحاق یعقوب کا، اور یعقوب یہوداہ اور اس کے بھائیوں کا۔ \\v 3 یہوداہ تمر سے فارص اور زارح کا باپ تھا۔ فارص حصرون کا باپ تھا، اور حصرون رام کا۔ \\v 4 رام عمینداب کا باپ تھا، عمینداب نحسون کا، اور نحسون سلمون کا۔ \\v 5 سلمون راحب سے بوعز کا باپ تھا۔ بوعز روت سے عوبید کا باپ تھا۔ عوبید یسی کا باپ تھا، \\v 6 اور یسی داؤد بادشاہ کا باپ تھا۔",
+          "R": "ابرہام اضحاق کا باپ تھا۔ اضحاق یعقوب کا باپ تھا۔ یعقوب یہوداہ اور اس کے بھائیوں کا باپ تھا۔ \\v 3 یہوداہ فارص اور زارح کا باپ تھا، اور ان کی ماں تمر تھی۔ فارص حصرون کا باپ تھا۔ حصرون رام کا باپ تھا۔ \\v 4 رام عمینداب کا باپ تھا۔ عمینداب نحسون کا باپ تھا۔ نحسون سلمون کا باپ تھا۔ \\v 5 سلمون بوعز کا باپ تھا، اور بوعز کی ماں راحب تھی۔ بوعز عوبید کا باپ تھا، اور عوبید کی ماں روت تھی۔ عوبید یسی کا باپ تھا۔ \\v 6 یسی داؤد کا باپ تھا، جو بادشاہ بنا۔"
+        },
+        "bn": {
+          "L": "অব্রাহাম ইসহাকের পিতা হলেন, আর ইসহাক যাকোবের পিতা হলেন, আর যাকোব যিহূদা ও তাঁর ভাইদের পিতা হলেন, \\v 3 আর যিহূদা তামরের গর্ভে পেরস ও সেরহের পিতা হলেন, আর পেরস হিষ্রোণের পিতা হলেন, আর হিষ্রোণ রামের পিতা হলেন, \\v 4 আর রাম অম্মীনাদবের পিতা হলেন, আর অম্মীনাদব নহশোনের পিতা হলেন, আর নহশোন সলমনের পিতা হলেন, \\v 5 আর সলমন রাহবের গর্ভে বোয়সের পিতা হলেন, আর বোয়স রূতের গর্ভে ওবেদের পিতা হলেন, আর ওবেদ যিশয়ের পিতা হলেন, \\v 6 আর যিশয় রাজা দাউদের পিতা হলেন।",
+          "B": "অব্রাহাম ছিলেন ইসহাকের পিতা, ইসহাক যাকোবের, আর যাকোব যিহূদা ও তাঁর ভাইদের। \\v 3 তামরের গর্ভে যিহূদা পেরস ও সেরহের পিতা হন। পেরস ছিলেন হিষ্রোণের পিতা, আর হিষ্রোণ রামের। \\v 4 রাম ছিলেন অম্মীনাদবের পিতা, অম্মীনাদব নহশোনের, আর নহশোন সলমনের। \\v 5 রাহবের গর্ভে সলমন বোয়সের পিতা হন। রূতের গর্ভে বোয়স ওবেদের পিতা হন। ওবেদ ছিলেন যিশয়ের পিতা, \\v 6 আর যিশয় ছিলেন রাজা দাউদের পিতা।",
+          "R": "অব্রাহাম ছিলেন ইসহাকের বাবা। ইসহাক ছিলেন যাকোবের বাবা। যাকোব ছিলেন যিহূদা আর যিহূদার ভাইদের বাবা। \\v 3 যিহূদা ছিলেন পেরস আর সেরহের বাবা, আর তাঁদের মা ছিলেন তামর। পেরস ছিলেন হিষ্রোণের বাবা। হিষ্রোণ ছিলেন রামের বাবা। \\v 4 রাম ছিলেন অম্মীনাদবের বাবা। অম্মীনাদব ছিলেন নহশোনের বাবা। নহশোন ছিলেন সলমনের বাবা। \\v 5 সলমন ছিলেন বোয়সের বাবা, আর বোয়সের মা ছিলেন রাহব। বোয়স ছিলেন ওবেদের বাবা, আর ওবেদের মা ছিলেন রূত। ওবেদ ছিলেন যিশয়ের বাবা। \\v 6 যিশয় ছিলেন দাউদের বাবা, যিনি পরে রাজা হয়েছিলেন।"
+        },
+        "th": {
+          "L": "อับราฮัมให้กำเนิดอิสอัค และอิสอัคให้กำเนิดยาโคบ และยาโคบให้กำเนิดยูดาห์กับพี่น้องของเขา \\v 3 และยูดาห์ให้กำเนิดเปเรศกับเศราห์โดยนางทามาร์ และเปเรศให้กำเนิดเฮสโรน และเฮสโรนให้กำเนิดราม \\v 4 และรามให้กำเนิดอัมมีนาดับ และอัมมีนาดับให้กำเนิดนาโชน และนาโชนให้กำเนิดสัลโมน \\v 5 และสัลโมนให้กำเนิดโบอาสโดยนางราหับ และโบอาสให้กำเนิดโอเบดโดยนางรูธ และโอเบดให้กำเนิดเจสซี \\v 6 และเจสซีให้กำเนิดดาวิดผู้เป็นกษัตริย์",
+          "B": "อับราฮัมเป็นบิดาของอิสอัค อิสอัคเป็นบิดาของยาโคบ และยาโคบเป็นบิดาของยูดาห์กับพี่น้องของเขา \\v 3 ยูดาห์เป็นบิดาของเปเรศกับเศราห์ซึ่งเกิดจากนางทามาร์ เปเรศเป็นบิดาของเฮสโรน และเฮสโรนเป็นบิดาของราม \\v 4 รามเป็นบิดาของอัมมีนาดับ อัมมีนาดับเป็นบิดาของนาโชน และนาโชนเป็นบิดาของสัลโมน \\v 5 สัลโมนเป็นบิดาของโบอาสซึ่งเกิดจากนางราหับ โบอาสเป็นบิดาของโอเบดซึ่งเกิดจากนางรูธ โอเบดเป็นบิดาของเจสซี \\v 6 และเจสซีเป็นบิดาของกษัตริย์ดาวิด",
+          "R": "อับราฮัมเป็นพ่อของอิสอัค อิสอัคเป็นพ่อของยาโคบ ยาโคบเป็นพ่อของยูดาห์และพี่น้องของยูดาห์ \\v 3 ยูดาห์เป็นพ่อของเปเรศกับเศราห์ แม่ของทั้งสองคือทามาร์ เปเรศเป็นพ่อของเฮสโรน เฮสโรนเป็นพ่อของราม \\v 4 รามเป็นพ่อของอัมมีนาดับ อัมมีนาดับเป็นพ่อของนาโชน นาโชนเป็นพ่อของสัลโมน \\v 5 สัลโมนเป็นพ่อของโบอาส แม่ของโบอาสคือราหับ โบอาสเป็นพ่อของโอเบด แม่ของโอเบดคือรูธ โอเบดเป็นพ่อของเจสซี \\v 6 เจสซีเป็นพ่อของดาวิดซึ่งได้เป็นกษัตริย์"
         }
       },
       "decisions": [
@@ -2172,6 +2360,149 @@
           "choice": "the Old Testament forms of the names: Juda, Perez, Zerah, Hezron, Ram, Aminadab, Naason, Salmon, Boaz, Obed, Jesse",
           "alternatives": [],
           "reason": "An Old Testament name keeps its Old Testament form in the New Testament (style guide, section 6, rule 5); these are the glossary's forms from Genesis and Ruth, not forms taken from the Greek spelling.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001002001"
+          ],
+          "choice": "\"... کا باپ ہوا\" for each \"fathered\"",
+          "alternatives": [],
+          "reason": "Keeps one verb through the line without the Revised Version's \"... سے ... پیدا ہوا\".",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ur-2",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001002001"
+          ],
+          "choice": "Genealogy names in the Urdu Bible's forms: اضحاق، یہوداہ، فارص، زارح، تمر، حصرون، رام، عمینداب، نحسون، سلمون، راحب، بوعز، روت، عوبید، یسی",
+          "alternatives": [],
+          "reason": "The conventional forms (docs/urdu-terms.md, Matthew).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001002002",
+            "n40001002007",
+            "n40001002012"
+          ],
+          "choice": "\"...-এর পিতা হলেন\" (L); \"...-এর পিতা ছিলেন / হন\" (B); \"...-এর বাবা ছিলেন\" (R)",
+          "alternatives": [
+            "\"X-এর ছেলে Y\"",
+            "\"জন্ম দিলেন\""
+          ],
+          "reason": "Keeps the father as the subject of each link, as the Greek verb does; the familiar \"X-এর ছেলে Y\" list form turns the sentence round.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-2",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "supplied_words",
+          "tokens": [
+            "n40001003009",
+            "n40001003010",
+            "n40001003011"
+          ],
+          "choice": "\"তামরের গর্ভে\" (L, B) for the mother; \"তাঁদের মা ছিলেন তামর\" (R)",
+          "alternatives": [
+            "\"তামর থেকে\""
+          ],
+          "reason": "Bengali names the mother of a child with \"-এর গর্ভে\"; Readable says it in full, as the English Readable does.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-3",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001003005",
+            "n40001003016",
+            "n40001003021"
+          ],
+          "choice": "Names in the glossary's Old Testament forms (পেরস, হিষ্রোণ, অম্মীনাদব, নহশোন, সলমন, যিশয়), with honorific forms (ছিলেন, তাঁর) for every ancestor",
+          "alternatives": [],
+          "reason": "Terms 12.9; Style §5 gives patriarchs and kings honorific forms, and the whole list takes them so the line reads alike.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-th-1",
+          "layer": "rendering",
+          "language": "th",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001002002"
+          ],
+          "choice": "\"ให้กำเนิด\" (L); \"เป็นบิดาของ\" (B); \"เป็นพ่อของ\" (R)",
+          "alternatives": [],
+          "reason": "The Greek verb \"begot\" is kept as a verb at Literal; the other levels follow the English \"was the father of\", with the everyday word at Readable. Unlike the English Balanced, Thai repeats the verb each time, since \"Isaac of Jacob\" cannot be left elliptical.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-th-2",
+          "layer": "rendering",
+          "language": "th",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001002003",
+            "n40001002004"
+          ],
+          "choice": "Old Testament names in their Thai Standard Version forms",
+          "alternatives": [],
+          "reason": "Terms 11: readers know these spellings; \"พี่น้อง\" covers Judah's older and younger brothers.",
           "uncertain": false,
           "footnote": false
         }
@@ -3198,6 +3529,21 @@
           "L": "At si David ay naging ama ni Solomon sa [asawa] ni Urias, \\v 7 at si Solomon ay naging ama ni Rehoboam, at si Rehoboam ay naging ama ni Abias, at si Abias ay naging ama ni Asaf, \\v 8 at si Asaf ay naging ama ni Josafat, at si Josafat ay naging ama ni Joram, at si Joram ay naging ama ni Uzias, \\v 9 at si Uzias ay naging ama ni Jotam, at si Jotam ay naging ama ni Ahaz, at si Ahaz ay naging ama ni Hezekias, \\v 10 at si Hezekias ay naging ama ni Manases, at si Manases ay naging ama ni Amos, at si Amos ay naging ama ni Josias, \\v 11 at si Josias ay naging ama ni Jeconias at ng kaniyang mga kapatid noong [panahon ng] pagpapatapon sa Babilonia.",
           "B": "Si David ang ama ni Solomon sa asawa ni Urias. \\v 7 Si Solomon ang ama ni Rehoboam, si Rehoboam ang ama ni Abias, at si Abias ang ama ni Asa. \\v 8 Si Asa ang ama ni Josafat, si Josafat ang ama ni Joram, at si Joram ang ama ni Uzias. \\v 9 Si Uzias ang ama ni Jotam, si Jotam ang ama ni Ahaz, at si Ahaz ang ama ni Hezekias. \\v 10 Si Hezekias ang ama ni Manases, si Manases ang ama ni Amon, at si Amon ang ama ni Josias. \\v 11 Si Josias ang ama ni Jeconias at ng kaniyang mga kapatid noong panahon ng pagpapatapon sa Babilonia.",
           "R": "Si David ang ama ni Solomon, at ang ina ni Solomon ay ang dating asawa ni Urias. \\v 7 Si Solomon ang ama ni Rehoboam. Si Rehoboam ang ama ni Abias. Si Abias ang ama ni Asa. \\v 8 Si Asa ang ama ni Josafat. Si Josafat ang ama ni Joram. Si Joram ang ama ni Uzias. \\v 9 Si Uzias ang ama ni Jotam. Si Jotam ang ama ni Ahaz. Si Ahaz ang ama ni Hezekias. \\v 10 Si Hezekias ang ama ni Manases. Si Manases ang ama ni Amon. Si Amon ang ama ni Josias. \\v 11 Si Josias ang ama ni Jeconias at ng mga kapatid nito. Iyon ang panahon nang dalhing bihag sa Babilonia ang mga taga-Juda."
+        },
+        "ur": {
+          "L": "اور داؤد اوریاہ کی [بیوی] سے سلیمان کا باپ ہوا، \\v 7 اور سلیمان رحبعام کا باپ ہوا، اور رحبعام ابیاہ کا باپ ہوا، اور ابیاہ آساف کا باپ ہوا، \\v 8 اور آساف یہوسفط کا باپ ہوا، اور یہوسفط یورام کا باپ ہوا، اور یورام عزیاہ کا باپ ہوا، \\v 9 اور عزیاہ یوتام کا باپ ہوا، اور یوتام آخز کا باپ ہوا، اور آخز حزقیاہ کا باپ ہوا، \\v 10 اور حزقیاہ منسی کا باپ ہوا، اور منسی عاموس کا باپ ہوا، اور عاموس یوسیاہ کا باپ ہوا، \\v 11 اور بابل کی جلاوطنی کے [وقت] یوسیاہ یکونیاہ اور اس کے بھائیوں کا باپ ہوا۔",
+          "B": "داؤد اوریاہ کی بیوی سے سلیمان کا باپ تھا۔ \\v 7 سلیمان رحبعام کا باپ تھا، رحبعام ابیاہ کا، اور ابیاہ آسا کا۔ \\v 8 آسا یہوسفط کا باپ تھا، یہوسفط یورام کا، اور یورام عزیاہ کا۔ \\v 9 عزیاہ یوتام کا باپ تھا، یوتام آخز کا، اور آخز حزقیاہ کا۔ \\v 10 حزقیاہ منسی کا باپ تھا، منسی امون کا، اور امون یوسیاہ کا۔ \\v 11 بابل کی جلاوطنی کے زمانے میں یوسیاہ یکونیاہ اور اس کے بھائیوں کا باپ تھا۔",
+          "R": "داؤد سلیمان کا باپ تھا، اور سلیمان کی ماں پہلے اوریاہ کی بیوی تھی۔ \\v 7 سلیمان رحبعام کا باپ تھا۔ رحبعام ابیاہ کا باپ تھا۔ ابیاہ آسا کا باپ تھا۔ \\v 8 آسا یہوسفط کا باپ تھا۔ یہوسفط یورام کا باپ تھا۔ یورام عزیاہ کا باپ تھا۔ \\v 9 عزیاہ یوتام کا باپ تھا۔ یوتام آخز کا باپ تھا۔ آخز حزقیاہ کا باپ تھا۔ \\v 10 حزقیاہ منسی کا باپ تھا۔ منسی امون کا باپ تھا۔ امون یوسیاہ کا باپ تھا۔ \\v 11 یوسیاہ یکونیاہ اور اس کے بھائیوں کا باپ تھا۔ یہ وہ وقت تھا جب یہوداہ کے لوگوں کو پکڑ کر بابل لے جایا گیا۔"
+        },
+        "bn": {
+          "L": "আর দাউদ উরিয়ের [স্ত্রীর] গর্ভে শলোমনের পিতা হলেন, \\v 7 আর শলোমন রহবিয়ামের পিতা হলেন, আর রহবিয়াম অবিয়ের পিতা হলেন, আর অবিয় আসাফের পিতা হলেন, \\v 8 আর আসাফ যিহোশাফটের পিতা হলেন, আর যিহোশাফট যোরামের পিতা হলেন, আর যোরাম উষিয়ের পিতা হলেন, \\v 9 আর উষিয় যোথমের পিতা হলেন, আর যোথম আহসের পিতা হলেন, আর আহস হিষ্কিয়ের পিতা হলেন, \\v 10 আর হিষ্কিয় মনঃশির পিতা হলেন, আর মনঃশি আমোষের পিতা হলেন, আর আমোষ যোশিয়ের পিতা হলেন, \\v 11 আর বাবিলে নির্বাসনের [সময়ে] যোশিয় যিকনিয় ও তাঁর ভাইদের পিতা হলেন।",
+          "B": "উরিয়ের স্ত্রীর গর্ভে দাউদ শলোমনের পিতা হন। \\v 7 শলোমন ছিলেন রহবিয়ামের পিতা, রহবিয়াম অবিয়ের, আর অবিয় আসার। \\v 8 আসা ছিলেন যিহোশাফটের পিতা, যিহোশাফট যোরামের, আর যোরাম উষিয়ের। \\v 9 উষিয় ছিলেন যোথমের পিতা, যোথম আহসের, আর আহস হিষ্কিয়ের। \\v 10 হিষ্কিয় ছিলেন মনঃশির পিতা, মনঃশি আমোনের, আর আমোন যোশিয়ের। \\v 11 বাবিলে নির্বাসনের সময়ে যোশিয় ছিলেন যিকনিয় ও তাঁর ভাইদের পিতা।",
+          "R": "দাউদ ছিলেন শলোমনের বাবা, আর শলোমনের মা আগে ছিলেন উরিয়ের স্ত্রী। \\v 7 শলোমন ছিলেন রহবিয়ামের বাবা। রহবিয়াম ছিলেন অবিয়ের বাবা। অবিয় ছিলেন আসার বাবা। \\v 8 আসা ছিলেন যিহোশাফটের বাবা। যিহোশাফট ছিলেন যোরামের বাবা। যোরাম ছিলেন উষিয়ের বাবা। \\v 9 উষিয় ছিলেন যোথমের বাবা। যোথম ছিলেন আহসের বাবা। আহস ছিলেন হিষ্কিয়ের বাবা। \\v 10 হিষ্কিয় ছিলেন মনঃশির বাবা। মনঃশি ছিলেন আমোনের বাবা। আমোন ছিলেন যোশিয়ের বাবা। \\v 11 যোশিয় ছিলেন যিকনিয় আর তাঁর ভাইদের বাবা। সেই সময়ে যিহূদার লোকদের বন্দি করে বাবিলে নিয়ে যাওয়া হয়েছিল।"
+        },
+        "th": {
+          "L": "และดาวิดให้กำเนิดซาโลมอนโดย[ภรรยา]ของอุรียาห์ \\v 7 และซาโลมอนให้กำเนิดเรโหโบอัม และเรโหโบอัมให้กำเนิดอาบียาห์ และอาบียาห์ให้กำเนิดอาสาฟ \\v 8 และอาสาฟให้กำเนิดเยโฮชาฟัท และเยโฮชาฟัทให้กำเนิดโยรัม และโยรัมให้กำเนิดอุสซียาห์ \\v 9 และอุสซียาห์ให้กำเนิดโยธาม และโยธามให้กำเนิดอาหัส และอาหัสให้กำเนิดเฮเซคียาห์ \\v 10 และเฮเซคียาห์ให้กำเนิดมนัสเสห์ และมนัสเสห์ให้กำเนิดอาโมส และอาโมสให้กำเนิดโยสิยาห์ \\v 11 และโยสิยาห์ให้กำเนิดเยโคนิยาห์กับพี่น้องของเขาใน[คราว]การกวาดต้อนไปยังบาบิโลน",
+          "B": "ดาวิดเป็นบิดาของซาโลมอนซึ่งเกิดจากภรรยาของอุรียาห์ \\v 7 ซาโลมอนเป็นบิดาของเรโหโบอัม เรโหโบอัมเป็นบิดาของอาบียาห์ และอาบียาห์เป็นบิดาของอาสา \\v 8 อาสาเป็นบิดาของเยโฮชาฟัท เยโฮชาฟัทเป็นบิดาของโยรัม และโยรัมเป็นบิดาของอุสซียาห์ \\v 9 อุสซียาห์เป็นบิดาของโยธาม โยธามเป็นบิดาของอาหัส และอาหัสเป็นบิดาของเฮเซคียาห์ \\v 10 เฮเซคียาห์เป็นบิดาของมนัสเสห์ มนัสเสห์เป็นบิดาของอาโมน และอาโมนเป็นบิดาของโยสิยาห์ \\v 11 โยสิยาห์เป็นบิดาของเยโคนิยาห์กับพี่น้องของเขา ในคราวที่ถูกกวาดต้อนไปยังบาบิโลน",
+          "R": "ดาวิดเป็นพ่อของซาโลมอน แม่ของซาโลมอนเคยเป็นภรรยาของอุรียาห์ \\v 7 ซาโลมอนเป็นพ่อของเรโหโบอัม เรโหโบอัมเป็นพ่อของอาบียาห์ อาบียาห์เป็นพ่อของอาสา \\v 8 อาสาเป็นพ่อของเยโฮชาฟัท เยโฮชาฟัทเป็นพ่อของโยรัม โยรัมเป็นพ่อของอุสซียาห์ \\v 9 อุสซียาห์เป็นพ่อของโยธาม โยธามเป็นพ่อของอาหัส อาหัสเป็นพ่อของเฮเซคียาห์ \\v 10 เฮเซคียาห์เป็นพ่อของมนัสเสห์ มนัสเสห์เป็นพ่อของอาโมน อาโมนเป็นพ่อของโยสิยาห์ \\v 11 โยสิยาห์เป็นพ่อของเยโคนิยาห์กับพี่น้องของเขา นั่นเป็นเวลาที่ชาวยูดาห์ถูกพาตัวไปยังบาบิโลน"
         }
       },
       "decisions": [
@@ -3947,6 +4293,128 @@
             "\"pagkakatapon\""
           ],
           "reason": "The Greek noun names the act of moving a people away; \"pagpapatapon\" says that, and Readable explains it as the English does.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001006008"
+          ],
+          "choice": "\"آساف\" and \"عاموس\" (L); \"آسا\" and \"امون\" (B, R)",
+          "alternatives": [],
+          "reason": "As the English levels: Literal keeps the SBLGNT's spelling, Balanced and Readable name the kings.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ur-2",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001006008"
+          ],
+          "choice": "Names in the Urdu Bible's forms: اوریاہ، رحبعام، ابیاہ، یہوسفط، یورام، عزیاہ، یوتام، آخز، حزقیاہ، منسی، یوسیاہ، یکونیاہ",
+          "alternatives": [],
+          "reason": "The conventional forms (docs/urdu-terms.md, Matthew).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001007015",
+            "n40001008001",
+            "n40001010010",
+            "n40001010011"
+          ],
+          "choice": "\"আসাফ\", \"আমোষ\" (L); \"আসা\", \"আমোন\" (B, R)",
+          "alternatives": [],
+          "reason": "Literal follows the Greek spelling; Balanced and Readable give the kings' Old Testament names (meaning decision m2; Terms 12.9).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-2",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001011010",
+            "n40001011011",
+            "n40001011012",
+            "n40001011013"
+          ],
+          "choice": "\"বাবিলে নির্বাসন\" (L, B); \"যিহূদার লোকদের বন্দি করে বাবিলে নিয়ে যাওয়া হয়েছিল\" (R)",
+          "alternatives": [
+            "\"বাবিলে দেশান্তর\""
+          ],
+          "reason": "The forced removal to Babylon (meaning decision m5); Readable explains the event in its own sentence, as the English Readable does.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-th-1",
+          "layer": "rendering",
+          "language": "th",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001007014",
+            "n40001007015"
+          ],
+          "choice": "\"อาสาฟ\", \"อาโมส\" (L); \"อาสา\", \"อาโมน\" (B, R)",
+          "alternatives": [],
+          "reason": "Literal keeps the spellings of the Greek text, as the English does; the other levels give the kings' Old Testament names.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-th-2",
+          "layer": "rendering",
+          "language": "th",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001011011",
+            "n40001011012"
+          ],
+          "choice": "\"การกวาดต้อนไปยังบาบิโลน\"",
+          "alternatives": [],
+          "reason": "The deportation: \"กวาดต้อน\" is the usual Thai for carrying a people into exile.",
           "uncertain": false,
           "footnote": false
         }
@@ -4981,6 +5449,21 @@
           "L": "At pagkatapos ng pagpapatapon sa Babilonia, si Jeconias ay naging ama ni Shealtiel, at si Shealtiel ay naging ama ni Zerubabel, \\v 13 at si Zerubabel ay naging ama ni Abiud, at si Abiud ay naging ama ni Eliakim, at si Eliakim ay naging ama ni Azor, \\v 14 at si Azor ay naging ama ni Zadok, at si Zadok ay naging ama ni Akim, at si Akim ay naging ama ni Eliud, \\v 15 at si Eliud ay naging ama ni Eleazar, at si Eleazar ay naging ama ni Matan, at si Matan ay naging ama ni Jacob, \\v 16 at si Jacob ay naging ama ni Jose na asawa ni Maria, na mula sa kaniya ay ipinanganak si Jesus, ang tinatawag na {{christos:Cristo|Mesiyas}}.",
           "B": "Pagkatapos ng pagpapatapon sa Babilonia, si Jeconias ang ama ni Shealtiel, at si Shealtiel ang ama ni Zerubabel. \\v 13 Si Zerubabel ang ama ni Abiud, si Abiud ang ama ni Eliakim, at si Eliakim ang ama ni Azor. \\v 14 Si Azor ang ama ni Zadok, si Zadok ang ama ni Akim, at si Akim ang ama ni Eliud. \\v 15 Si Eliud ang ama ni Eleazar, si Eleazar ang ama ni Matan, at si Matan ang ama ni Jacob. \\v 16 Si Jacob ang ama ni Jose, na asawa ni Maria, at kay Maria ipinanganak si Jesus, na tinatawag na {{christos:Cristo|Mesiyas}}.",
           "R": "Pagkatapos dalhing bihag sa Babilonia ang mga tao, si Jeconias ang ama ni Shealtiel. Si Shealtiel ang ama ni Zerubabel. \\v 13 Si Zerubabel ang ama ni Abiud. Si Abiud ang ama ni Eliakim. Si Eliakim ang ama ni Azor. \\v 14 Si Azor ang ama ni Zadok. Si Zadok ang ama ni Akim. Si Akim ang ama ni Eliud. \\v 15 Si Eliud ang ama ni Eleazar. Si Eleazar ang ama ni Matan. Si Matan ang ama ni Jacob. \\v 16 Si Jacob ang ama ni Jose. Si Jose ang asawa ni Maria, at si Maria ang ina ni Jesus, na tinatawag na {{christos:Cristo|Mesiyas}}."
+        },
+        "ur": {
+          "L": "اور بابل کی جلاوطنی کے بعد یکونیاہ سیالتی ایل کا باپ ہوا، اور سیالتی ایل زربابل کا باپ ہوا، \\v 13 اور زربابل ابیہود کا باپ ہوا، اور ابیہود الیاقیم کا باپ ہوا، اور الیاقیم عازور کا باپ ہوا، \\v 14 اور عازور صدوق کا باپ ہوا، اور صدوق اخیم کا باپ ہوا، اور اخیم الیہود کا باپ ہوا، \\v 15 اور الیہود الیعزر کا باپ ہوا، اور الیعزر متان کا باپ ہوا، اور متان یعقوب کا باپ ہوا، \\v 16 اور یعقوب مریم کے شوہر یوسف کا باپ ہوا، جس [مریم] سے یسوع پیدا ہوا، جو مسیح کہلاتا ہے۔",
+          "B": "بابل کی جلاوطنی کے بعد یکونیاہ سیالتی ایل کا باپ تھا، اور سیالتی ایل زربابل کا۔ \\v 13 زربابل ابیہود کا باپ تھا، ابیہود الیاقیم کا، اور الیاقیم عازور کا۔ \\v 14 عازور صدوق کا باپ تھا، صدوق اخیم کا، اور اخیم الیہود کا۔ \\v 15 الیہود الیعزر کا باپ تھا، الیعزر متان کا، اور متان یعقوب کا۔ \\v 16 یعقوب یوسف کا باپ تھا، جو مریم کا شوہر تھا، اور مریم سے یسوع پیدا ہوا، جو مسیح کہلاتا ہے۔",
+          "R": "جب لوگوں کو بابل لے جایا گیا، اس کے بعد یکونیاہ سیالتی ایل کا باپ تھا۔ سیالتی ایل زربابل کا باپ تھا۔ \\v 13 زربابل ابیہود کا باپ تھا۔ ابیہود الیاقیم کا باپ تھا۔ الیاقیم عازور کا باپ تھا۔ \\v 14 عازور صدوق کا باپ تھا۔ صدوق اخیم کا باپ تھا۔ اخیم الیہود کا باپ تھا۔ \\v 15 الیہود الیعزر کا باپ تھا۔ الیعزر متان کا باپ تھا۔ متان یعقوب کا باپ تھا۔ \\v 16 یعقوب یوسف کا باپ تھا۔ یوسف مریم کا شوہر تھا، اور مریم یسوع کی ماں تھی، جو مسیح کہلاتا ہے۔"
+        },
+        "bn": {
+          "L": "আর বাবিলে নির্বাসনের পরে যিকনিয় শল্টীয়েলের পিতা হলেন, আর শল্টীয়েল সরুব্বাবিলের পিতা হলেন, \\v 13 আর সরুব্বাবিল অবীহূদের পিতা হলেন, আর অবীহূদ ইলীয়াকীমের পিতা হলেন, আর ইলীয়াকীম আসোরের পিতা হলেন, \\v 14 আর আসোর সাদোকের পিতা হলেন, আর সাদোক আখীমের পিতা হলেন, আর আখীম ইলীহূদের পিতা হলেন, \\v 15 আর ইলীহূদ ইলিয়াসরের পিতা হলেন, আর ইলিয়াসর মত্তনের পিতা হলেন, আর মত্তন যাকোবের পিতা হলেন, \\v 16 আর যাকোব মরিয়মের স্বামী যোষেফের পিতা হলেন; [সেই মরিয়মের] গর্ভে যীশু জন্মগ্রহণ করলেন, যাঁকে {{christos:খ্রীষ্ট|মশীহ}} বলা হয়।",
+          "B": "বাবিলে নির্বাসনের পরে যিকনিয় ছিলেন শল্টীয়েলের পিতা, আর শল্টীয়েল সরুব্বাবিলের। \\v 13 সরুব্বাবিল ছিলেন অবীহূদের পিতা, অবীহূদ ইলীয়াকীমের, আর ইলীয়াকীম আসোরের। \\v 14 আসোর ছিলেন সাদোকের পিতা, সাদোক আখীমের, আর আখীম ইলীহূদের। \\v 15 ইলীহূদ ছিলেন ইলিয়াসরের পিতা, ইলিয়াসর মত্তনের, আর মত্তন যাকোবের। \\v 16 যাকোব ছিলেন মরিয়মের স্বামী যোষেফের পিতা, আর মরিয়মের গর্ভে জন্ম নিলেন যীশু, যাঁকে {{christos:খ্রীষ্ট|মশীহ}} বলা হয়।",
+          "R": "লোকদের বাবিলে নিয়ে যাওয়ার পরে যিকনিয় ছিলেন শল্টীয়েলের বাবা। শল্টীয়েল ছিলেন সরুব্বাবিলের বাবা। \\v 13 সরুব্বাবিল ছিলেন অবীহূদের বাবা। অবীহূদ ছিলেন ইলীয়াকীমের বাবা। ইলীয়াকীম ছিলেন আসোরের বাবা। \\v 14 আসোর ছিলেন সাদোকের বাবা। সাদোক ছিলেন আখীমের বাবা। আখীম ছিলেন ইলীহূদের বাবা। \\v 15 ইলীহূদ ছিলেন ইলিয়াসরের বাবা। ইলিয়াসর ছিলেন মত্তনের বাবা। মত্তন ছিলেন যাকোবের বাবা। \\v 16 যাকোব ছিলেন যোষেফের বাবা। যোষেফ ছিলেন মরিয়মের স্বামী, আর মরিয়ম ছিলেন যীশুর মা। এই যীশুকেই {{christos:খ্রীষ্ট|মশীহ}} বলা হয়।"
+        },
+        "th": {
+          "L": "และหลังจากการกวาดต้อนไปยังบาบิโลน เยโคนิยาห์ให้กำเนิดเชอัลทิเอล และเชอัลทิเอลให้กำเนิดเศรุบบาเบล \\v 13 และเศรุบบาเบลให้กำเนิดอาบียุด และอาบียุดให้กำเนิดเอลียาคิม และเอลียาคิมให้กำเนิดอาซอร์ \\v 14 และอาซอร์ให้กำเนิดศาโดก และศาโดกให้กำเนิดอาคิม และอาคิมให้กำเนิดเอลีอูด \\v 15 และเอลีอูดให้กำเนิดเอเลอาซาร์ และเอเลอาซาร์ให้กำเนิดมัทธาน และมัทธานให้กำเนิดยาโคบ \\v 16 และยาโคบให้กำเนิดโยเซฟสามีของมารีย์ พระเยซู[ผู้]ที่เรียกกันว่า{{christos:พระคริสต์|พระเมสสิยาห์}}ทรงบังเกิดจากนาง",
+          "B": "หลังจากถูกกวาดต้อนไปยังบาบิโลน เยโคนิยาห์เป็นบิดาของเชอัลทิเอล และเชอัลทิเอลเป็นบิดาของเศรุบบาเบล \\v 13 เศรุบบาเบลเป็นบิดาของอาบียุด อาบียุดเป็นบิดาของเอลียาคิม และเอลียาคิมเป็นบิดาของอาซอร์ \\v 14 อาซอร์เป็นบิดาของศาโดก ศาโดกเป็นบิดาของอาคิม และอาคิมเป็นบิดาของเอลีอูด \\v 15 เอลีอูดเป็นบิดาของเอเลอาซาร์ เอเลอาซาร์เป็นบิดาของมัทธาน และมัทธานเป็นบิดาของยาโคบ \\v 16 ยาโคบเป็นบิดาของโยเซฟสามีของมารีย์ และพระเยซูผู้ที่เรียกกันว่า{{christos:พระคริสต์|พระเมสสิยาห์}}ทรงบังเกิดจากมารีย์",
+          "R": "หลังจากประชาชนถูกพาตัวไปยังบาบิโลน เยโคนิยาห์เป็นพ่อของเชอัลทิเอล เชอัลทิเอลเป็นพ่อของเศรุบบาเบล \\v 13 เศรุบบาเบลเป็นพ่อของอาบียุด อาบียุดเป็นพ่อของเอลียาคิม เอลียาคิมเป็นพ่อของอาซอร์ \\v 14 อาซอร์เป็นพ่อของศาโดก ศาโดกเป็นพ่อของอาคิม อาคิมเป็นพ่อของเอลีอูด \\v 15 เอลีอูดเป็นพ่อของเอเลอาซาร์ เอเลอาซาร์เป็นพ่อของมัทธาน มัทธานเป็นพ่อของยาโคบ \\v 16 ยาโคบเป็นพ่อของโยเซฟ โยเซฟเป็นสามีของมารีย์ และมารีย์เป็นมารดาของพระเยซูผู้ที่เรียกกันว่า{{christos:พระคริสต์|พระเมสสิยาห์}}"
         }
       },
       "decisions": [
@@ -5570,6 +6053,66 @@
           "choice": "{{christos:Cristo|Mesiyas}} after \"tinatawag na\"",
           "alternatives": [],
           "reason": "After \"called\" both options stand as a bare title, so no marker goes inside the span here.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001012001"
+          ],
+          "choice": "Names in the Urdu Bible's forms: سیالتی ایل، زربابل، ابیہود، الیاقیم، عازور، صدوق، اخیم، الیہود، الیعزر، متان",
+          "alternatives": [],
+          "reason": "The conventional forms (docs/urdu-terms.md, Matthew).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "supplied_words",
+          "tokens": [
+            "n40001016009",
+            "n40001016010",
+            "n40001016011"
+          ],
+          "choice": "Mary named in the relative clause: \"[সেই মরিয়মের] গর্ভে\" (L); \"মরিয়মের গর্ভে\" (B); \"মরিয়ম ছিলেন যীশুর মা\" (R)",
+          "alternatives": [
+            "\"যাঁর থেকে\""
+          ],
+          "reason": "The Greek relative pronoun is feminine, so Mary, not Joseph, is the mother; Bengali relatives do not mark gender, so the name is supplied (bracketed at Literal).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-th-1",
+          "layer": "rendering",
+          "language": "th",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "register",
+          "tokens": [
+            "n40001016011"
+          ],
+          "choice": "\"ทรงบังเกิด\" of Jesus",
+          "alternatives": [],
+          "reason": "Style 5: the narrator uses the royal word for Jesus' birth; the passive \"was born of her\" becomes an active royal verb with \"จาก\", which keeps Mary, not Joseph, as the source.",
           "uncertain": false,
           "footnote": false
         }
@@ -6480,6 +7023,21 @@
           "L": "Kaya ang lahat ng salinlahi mula kay Abraham hanggang kay David [ay] labing-apat na salinlahi, at mula kay David hanggang sa pagpapatapon sa Babilonia ay labing-apat na salinlahi, at mula sa pagpapatapon sa Babilonia hanggang {{christos:sa Cristo|sa Mesiyas}} ay labing-apat na salinlahi.",
           "B": "Kaya labing-apat na salinlahi lahat mula kay Abraham hanggang kay David, labing-apat mula kay David hanggang sa pagpapatapon sa Babilonia, at labing-apat mula sa pagpapatapon sa Babilonia hanggang {{christos:kay Cristo|sa Mesiyas}}.",
           "R": "Kaya may labing-apat na salinlahi mula kay Abraham hanggang kay David. May labing-apat pa mula kay David hanggang sa panahon nang dalhing bihag sa Babilonia ang mga tao. At may labing-apat pa mula sa panahong iyon hanggang sa pagdating {{christos:ni Cristo|ng Mesiyas}}."
+        },
+        "ur": {
+          "L": "پس ابرہام سے داؤد تک سب پشتیں چودہ پشتیں [تھیں]، اور داؤد سے بابل کی جلاوطنی تک چودہ پشتیں، اور بابل کی جلاوطنی سے مسیح تک چودہ پشتیں۔",
+          "B": "یوں ابرہام سے داؤد تک کل چودہ پشتیں ہوئیں، داؤد سے بابل کی جلاوطنی تک چودہ، اور بابل کی جلاوطنی سے مسیح تک چودہ۔",
+          "R": "تو ابرہام سے داؤد تک چودہ پشتیں تھیں۔ داؤد سے اس وقت تک جب لوگوں کو بابل لے جایا گیا، چودہ پشتیں اور تھیں۔ اور اس وقت سے مسیح کے آنے تک چودہ پشتیں اور تھیں۔"
+        },
+        "bn": {
+          "L": "অতএব অব্রাহাম থেকে দাউদ পর্যন্ত সব প্রজন্ম [ছিল] চৌদ্দ প্রজন্ম, আর দাউদ থেকে বাবিলে নির্বাসন পর্যন্ত চৌদ্দ প্রজন্ম, আর বাবিলে নির্বাসন থেকে {{christos:খ্রীষ্ট|মশীহ}} পর্যন্ত চৌদ্দ প্রজন্ম।",
+          "B": "এভাবে অব্রাহাম থেকে দাউদ পর্যন্ত মোট চৌদ্দ প্রজন্ম, দাউদ থেকে বাবিলে নির্বাসন পর্যন্ত চৌদ্দ প্রজন্ম, আর বাবিলে নির্বাসন থেকে {{christos:খ্রীষ্ট|মশীহ}} পর্যন্ত চৌদ্দ প্রজন্ম।",
+          "R": "তাহলে অব্রাহাম থেকে দাউদ পর্যন্ত ছিল চৌদ্দ প্রজন্ম। দাউদ থেকে লোকদের বাবিলে নিয়ে যাওয়ার সময় পর্যন্ত আরও চৌদ্দ প্রজন্ম। আর সেই সময় থেকে {{christos:খ্রীষ্টের|মশীহের}} আসা পর্যন্ত আরও চৌদ্দ প্রজন্ম।"
+        },
+        "th": {
+          "L": "ดังนั้นชั่วอายุคนทั้งหมดตั้งแต่อับราฮัมจนถึงดาวิด[มี]สิบสี่ชั่วอายุคน และตั้งแต่ดาวิดจนถึงการกวาดต้อนไปยังบาบิโลนสิบสี่ชั่วอายุคน และตั้งแต่การกวาดต้อนไปยังบาบิโลนจนถึง{{christos:พระคริสต์|พระเมสสิยาห์}}สิบสี่ชั่วอายุคน",
+          "B": "ดังนั้นจึงมีทั้งหมดสิบสี่ชั่วอายุคนตั้งแต่อับราฮัมถึงดาวิด สิบสี่ชั่วอายุคนตั้งแต่ดาวิดถึงคราวถูกกวาดต้อนไปยังบาบิโลน และสิบสี่ชั่วอายุคนตั้งแต่คราวถูกกวาดต้อนไปยังบาบิโลนถึง{{christos:พระคริสต์|พระเมสสิยาห์}}",
+          "R": "ดังนั้นจึงมีสิบสี่ชั่วคนตั้งแต่อับราฮัมถึงดาวิด มีอีกสิบสี่ชั่วคนตั้งแต่ดาวิดถึงเวลาที่ประชาชนถูกพาตัวไปยังบาบิโลน และมีอีกสิบสี่ชั่วคนตั้งแต่เวลานั้นจนถึงเมื่อ{{christos:พระคริสต์|พระเมสสิยาห์}}เสด็จมา"
         }
       },
       "decisions": [
@@ -7089,6 +7647,21 @@
           "L": "At ang pinagmulan ni Jesus {{christos:Cristo|na Mesiyas}} ay ganito.",
           "B": "Ganito ang pagkapanganak kay Jesus {{christos:Cristo|na Mesiyas}}.",
           "R": "Ito ang kuwento kung paano ipinanganak si Jesus {{christos:Cristo|na Mesiyas}}."
+        },
+        "ur": {
+          "L": "اب یسوع مسیح کی پیدائش یوں تھی۔",
+          "B": "یسوع مسیح کی پیدائش اس طرح ہوئی۔",
+          "R": "یسوع مسیح کی پیدائش کا حال یہ ہے۔"
+        },
+        "bn": {
+          "L": "আর যীশু {{christos:খ্রীষ্টের|মশীহের}} উৎপত্তি এইভাবে হয়েছিল।",
+          "B": "যীশু {{christos:খ্রীষ্টের|মশীহের}} জন্ম এভাবে হয়েছিল।",
+          "R": "যীশু {{christos:খ্রীষ্টের|মশীহের}} জন্মের ঘটনা এই।"
+        },
+        "th": {
+          "L": "ต้นกำเนิดของพระเยซู{{christos:คริสต์|เมสสิยาห์}}เป็นดังนี้",
+          "B": "พระเยซู{{christos:คริสต์|เมสสิยาห์}}ทรงบังเกิดมาดังนี้",
+          "R": "นี่คือเรื่องที่ว่าพระเยซู{{christos:คริสต์|เมสสิยาห์}}ทรงบังเกิดอย่างไร"
         }
       },
       "decisions": [
@@ -7164,6 +7737,25 @@
             "\"탄생\""
           ],
           "reason": "The Greek word is the one used in 1:1, so Literal repeats \"기원\". Here it means his birth, as the meaning decision says, and Balanced and Readable say so with the honorific for Jesus.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "n40001018001"
+          ],
+          "choice": "No deity_pronoun spans in Urdu",
+          "alternatives": [],
+          "reason": "Urdu pronouns (وہ، اس) have no capital form, so the setting has nothing to change; respect is in address and verb forms (Urdu style section 4).",
           "uncertain": false,
           "footnote": false
         }
@@ -7366,6 +7958,21 @@
           "L": "Nang ang {{deity_pronoun:kaniyang|Kaniyang}} inang si Maria ay naipagkasundo na kay Jose, bago sila magsama ay natagpuan siyang nagdadalang-tao mula sa Banal na Espiritu.",
           "B": "Ang {{deity_pronoun:kaniyang|Kaniyang}} inang si Maria ay nakatakda nang ikasal kay Jose, ngunit bago sila magsama ay nakitang nagdadalang-tao siya sa pamamagitan ng Banal na Espiritu.",
           "R": "Ang ina ni Jesus na si Maria ay nakatakdang ikasal kay Jose. Ngunit bago sila magsama, nakitang magkakaanak na siya. Ang sanggol ay mula sa Banal na Espiritu."
+        },
+        "ur": {
+          "L": "جب اس کی ماں مریم کی منگنی یوسف سے ہو چکی تھی، تو ان کے اکٹھے ہونے سے پہلے وہ روح القدس سے حاملہ پائی گئی۔",
+          "B": "اس کی ماں مریم کی منگنی یوسف سے ہو چکی تھی، لیکن ان کے ساتھ رہنے سے پہلے ظاہر ہو گیا کہ وہ روح القدس سے حاملہ ہے۔",
+          "R": "اس کی ماں مریم کی منگنی یوسف سے ہوئی تھی۔ لیکن ان کے ایک ساتھ رہنے سے پہلے پتا چلا کہ اس کے ہاں بچہ ہونے والا ہے۔ یہ بچہ روح القدس سے تھا۔"
+        },
+        "bn": {
+          "L": "তাঁর মা মরিয়মের সঙ্গে যোষেফের বাগদান হয়ে গেলে, তাঁদের মিলিত হওয়ার আগেই দেখা গেল যে তিনি পবিত্র আত্মা থেকে গর্ভে [সন্তান] ধারণ করেছেন।",
+          "B": "তাঁর মা মরিয়মের সঙ্গে যোষেফের বিয়ের কথা পাকা হয়েছিল, কিন্তু তাঁরা একসঙ্গে সংসার শুরু করার আগেই জানা গেল যে মরিয়ম পবিত্র আত্মার মাধ্যমে সন্তানসম্ভবা।",
+          "R": "যোষেফের সঙ্গে তাঁর মা মরিয়মের বাগদান হয়েছিল। কিন্তু তাঁরা একসঙ্গে থাকতে শুরু করার আগেই বোঝা গেল যে মরিয়মের সন্তান হবে। সেই সন্তান এসেছিল পবিত্র আত্মা থেকে।"
+        },
+        "th": {
+          "L": "เมื่อมารีย์มารดาของพระองค์ได้หมั้นไว้กับโยเซฟแล้ว ก่อนที่ทั้งสองจะมาอยู่ร่วมกัน ก็พบว่านางมี[บุตร]ในครรภ์โดยพระวิญญาณบริสุทธิ์",
+          "B": "มารีย์มารดาของพระองค์ได้หมั้นไว้กับโยเซฟแล้ว แต่ก่อนที่ทั้งสองจะเริ่มอยู่กินด้วยกัน ก็ปรากฏว่านางตั้งครรภ์โดยพระวิญญาณบริสุทธิ์",
+          "R": "มารีย์มารดาของพระองค์หมั้นอยู่กับโยเซฟ แต่ก่อนที่ทั้งสองจะเริ่มอยู่ด้วยกัน ก็เห็นได้ชัดว่านางกำลังจะมีลูก เด็กนั้นมาจากพระวิญญาณบริสุทธิ์"
         }
       },
       "decisions": [
@@ -8088,6 +8695,128 @@
           "reason": "The Greek idiom \"having in the womb\" is one Tagalog word, so nothing is supplied where the English Literal brackets \"a child\" and \"the\".",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001018009"
+          ],
+          "choice": "\"منگنی\" for the betrothal",
+          "alternatives": [],
+          "reason": "The Urdu word for a binding engagement; the meaning decision explains that only divorce could end it.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ur-2",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001018025"
+          ],
+          "choice": "\"روح القدس\" for the Holy Spirit",
+          "alternatives": [],
+          "reason": "The Urdu church's term at every level (Urdu style section 8).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001018012",
+            "n40001018013",
+            "n40001018015"
+          ],
+          "choice": "Honorific forms for Mary and Joseph (তিনি, তাঁরা) and for Jesus (\"তাঁর মা\"); no deity_pronoun span",
+          "alternatives": [],
+          "reason": "Style §5 (the respected persons of the infancy stories) and §4 (Bengali has no deity_pronoun spans).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-2",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001018021",
+            "n40001018022",
+            "n40001018023"
+          ],
+          "choice": "\"গর্ভে [সন্তান] ধারণ করেছেন\" (L); \"সন্তানসম্ভবা\" (B); \"মরিয়মের সন্তান হবে\" (R)",
+          "alternatives": [
+            "\"গর্ভবতী\""
+          ],
+          "reason": "Literal keeps \"having in womb\"; Balanced uses the ordinary respectful word; Readable the everyday phrase.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-3",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001018009"
+          ],
+          "choice": "\"বাগদান\" (L, R); \"বিয়ের কথা পাকা হয়েছিল\" (B)",
+          "alternatives": [
+            "\"বিয়ে ঠিক হয়েছিল\""
+          ],
+          "reason": "A binding betrothal before the couple lived together; both are current Bengali for it.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-th-1",
+          "layer": "rendering",
+          "language": "th",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001018009"
+          ],
+          "choice": "\"หมั้น\"",
+          "alternatives": [],
+          "reason": "The Jewish betrothal was binding, more than a Thai engagement; \"หมั้น\" is the nearest word and verse 19's \"สามี\" and divorce show its force.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -8412,6 +9141,21 @@
           "L": "At si Jose na kaniyang asawa, yamang matuwid at ayaw na ilantad siya sa kahihiyan, ay nagpasiyang hiwalayan siya nang lihim.",
           "B": "Si Jose na kaniyang asawa ay isang taong matuwid at ayaw niyang mapahiya si Maria sa harap ng madla, kaya ipinasiya niyang hiwalayan ito nang tahimik.",
           "R": "Si Jose, ang lalaking nakatakda niyang pakasalan, ay taong sumusunod sa Kautusan ng Diyos. Ayaw niyang mapahiya si Maria sa harap ng lahat. Kaya nagpasiya siyang tapusin nang tahimik ang kasunduan nilang magpakasal."
+        },
+        "ur": {
+          "L": "اور اس کا شوہر یوسف، راستباز ہوتے ہوئے اور اسے سب کے سامنے رسوا کرنا نہ چاہتے ہوئے، اسے چپکے سے چھوڑ دینے کا ارادہ کیا۔",
+          "B": "اس کا شوہر یوسف ایک راستباز آدمی تھا اور اسے سب کے سامنے رسوا نہیں کرنا چاہتا تھا، اس لیے اس نے چپکے سے اسے طلاق دینے کا فیصلہ کیا۔",
+          "R": "یوسف، جس سے مریم کی منگنی ہوئی تھی، خدا کی شریعت پر چلنے والا آدمی تھا۔ وہ نہیں چاہتا تھا کہ سب کے سامنے اس کی بدنامی ہو۔ اس لیے اس نے فیصلہ کیا کہ خاموشی سے یہ رشتہ ختم کر دے۔"
+        },
+        "bn": {
+          "L": "আর তাঁর স্বামী যোষেফ ধার্মিক হওয়ায় এবং তাঁকে লোকের সামনে লজ্জায় ফেলতে না চাওয়ায়, গোপনে তাঁকে বিদায় দিতে মনস্থ করলেন।",
+          "B": "তাঁর স্বামী যোষেফ ছিলেন একজন ধার্মিক মানুষ, আর তিনি চাননি যে সবার সামনে মরিয়মের অপমান হোক; তাই তিনি গোপনে বিবাহবিচ্ছেদ করবেন বলে ঠিক করলেন।",
+          "R": "যোষেফের সঙ্গে মরিয়মের বিয়ে ঠিক হয়েছিল। যোষেফ ছিলেন এমন একজন মানুষ, যিনি ঈশ্বরের বিধান মেনে চলতেন। তিনি চাননি যে সবার সামনে মরিয়ম লজ্জা পান। তাই তিনি ঠিক করলেন, চুপচাপ এই বিয়ের সম্পর্ক শেষ করে দেবেন।"
+        },
+        "th": {
+          "L": "และโยเซฟสามีของนาง เพราะเป็นคนชอบธรรมและไม่ต้องการประจานนาง จึงตั้งใจจะปล่อยนางไปอย่างลับ ๆ",
+          "B": "โยเซฟสามีของนางเป็นคนชอบธรรมและไม่อยากให้นางอับอายต่อหน้าผู้คน เขาจึงตัดสินใจจะหย่ากับนางเงียบ ๆ",
+          "R": "โยเซฟชายที่นางหมั้นไว้เป็นคนที่ทำตามบัญญัติของพระเจ้า เขาไม่อยากทำให้นางอับอายต่อหน้าทุกคน เขาจึงตัดสินใจจะเลิกการแต่งงานนี้อย่างเงียบ ๆ"
         }
       },
       "decisions": [
@@ -8957,6 +9701,63 @@
           "reason": "The English Readable says \"end their marriage\"; since Readable has called Mary engaged, the Tagalog names what is ended as the marriage agreement, which is what the betrothal was (m1 of 1:18).",
           "uncertain": true,
           "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L"
+          ],
+          "category": "word_order",
+          "tokens": [
+            "n40001019001"
+          ],
+          "choice": "\"یوسف ... ارادہ کیا\" without نے",
+          "alternatives": [],
+          "reason": "Literal keeps the participles before the main verb; the ergative نے is left out because the subject is separated from the verb by the clauses. B and R use full clauses.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001019006"
+          ],
+          "choice": "\"ধার্মিক\" (L, B); \"ঈশ্বরের বিধান মেনে চলতেন\" (R)",
+          "alternatives": [],
+          "reason": "Style §7: righteous ধার্মিক, never ধর্ম; Readable says what it meant for Joseph, as the English Readable does.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-2",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001019015"
+          ],
+          "choice": "\"বিদায় দিতে\" (L); \"বিবাহবিচ্ছেদ\" (B); \"বিয়ের সম্পর্ক শেষ করে দেবেন\" (R)",
+          "alternatives": [
+            "\"তালাক দেওয়া\""
+          ],
+          "reason": "The word for ending a betrothal; \"তালাক\" is avoided as the word of Muslim law (Style §9), though it is common in both countries.",
+          "uncertain": true,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -9296,6 +10097,21 @@
           "L": "Ngunit habang pinag-iisipan niya ang mga bagay na ito, narito, isang anghel ng Panginoon ang nagpakita sa kaniya sa panaginip, na nagsasabi, \"Jose, anak ni David, huwag kang matakot na tanggapin si Maria [bilang] iyong asawa, sapagkat ang ipinaglihi sa kaniya ay mula sa Banal na Espiritu.",
           "B": "Habang pinag-iisipan niya ito, nagpakita sa kaniya sa panaginip ang isang anghel ng Panginoon. \"Jose, anak ni David,\" sabi nito, \"huwag kang matakot na iuwi si Maria bilang iyong asawa. Ang batang ipinaglilihi niya ay mula sa Banal na Espiritu.",
           "R": "Iniisip pa niya ito nang magpakita sa kaniya sa panaginip ang isang anghel ng Panginoon. Sinabi ng anghel, \"Jose, na mula sa angkan ni David, huwag kang matakot na pakasalan si Maria. Ang sanggol na dinadala niya ay mula sa Banal na Espiritu."
+        },
+        "ur": {
+          "L": "لیکن جب وہ ان باتوں پر سوچ رہا تھا، دیکھو، خداوند کا ایک فرشتہ خواب میں اس پر ظاہر ہوا اور کہا: \"اے یوسف، ابن داؤد، مریم کو اپنی بیوی [بنا کر] لانے سے مت ڈر، کیونکہ جو اس کے پیٹ میں ہے وہ روح القدس سے ہے۔",
+          "B": "جب وہ ابھی اس بات پر غور کر رہا تھا، خداوند کا ایک فرشتہ خواب میں اس پر ظاہر ہوا۔ \"یوسف، داؤد کی اولاد،\" اس نے کہا، \"مریم کو بیوی بنا کر اپنے گھر لانے سے مت ڈرو۔ جو بچہ اس کے پیٹ میں ہے وہ روح القدس سے ہے۔",
+          "R": "وہ ابھی یہی سوچ رہا تھا کہ خداوند کا ایک فرشتہ خواب میں اس کے پاس آیا۔ فرشتے نے کہا: \"یوسف، داؤد کی نسل کے آدمی، مریم کو اپنی بیوی بنانے سے ڈرو نہیں۔ اس کا بچہ روح القدس سے ہے۔"
+        },
+        "bn": {
+          "L": "কিন্তু তিনি যখন এসব বিষয় ভাবছিলেন, দেখো, প্রভুর এক দূত স্বপ্নে তাঁকে দেখা দিয়ে বললেন, \"দাউদের সন্তান যোষেফ, তোমার স্ত্রী মরিয়মকে গ্রহণ করতে ভয় কোরো না, কারণ তাঁর গর্ভে যা জন্মেছে, তা পবিত্র আত্মা থেকে।",
+          "B": "তিনি যখন এসব নিয়ে মনে মনে ভাবছিলেন, তখন প্রভুর এক দূত স্বপ্নে তাঁকে দেখা দিলেন। \"দাউদের সন্তান যোষেফ,\" দূত বললেন, \"মরিয়মকে তোমার স্ত্রী হিসেবে ঘরে নিয়ে আসতে ভয় পেয়ো না। তাঁর গর্ভে যে সন্তান এসেছে, তা পবিত্র আত্মা থেকে।",
+          "R": "তিনি এই কথা ভাবছিলেন, এমন সময় প্রভুর এক দূত স্বপ্নে তাঁর কাছে এলেন। দূত বললেন, \"দাউদের বংশধর যোষেফ, মরিয়মকে তোমার স্ত্রী করে নিতে ভয় পেয়ো না। তাঁর গর্ভের শিশুটি পবিত্র আত্মা থেকে এসেছে।"
+        },
+        "th": {
+          "L": "แต่ขณะที่เขาคิดถึงเรื่องเหล่านี้อยู่ ดูเถิด ทูตสวรรค์ขององค์พระผู้เป็นเจ้าปรากฏแก่เขาในความฝัน กล่าวว่า “โยเซฟ บุตรของดาวิด อย่ากลัวที่จะรับมารีย์[เป็น]ภรรยาของท่าน เพราะสิ่งที่ปฏิสนธิในนางนั้นมาจากพระวิญญาณบริสุทธิ์",
+          "B": "ขณะที่เขาครุ่นคิดเรื่องนี้อยู่ ทูตสวรรค์ขององค์พระผู้เป็นเจ้ามาปรากฏแก่เขาในความฝัน ทูตนั้นกล่าวว่า “โยเซฟ บุตรของดาวิด” และ “อย่ากลัวที่จะรับมารีย์มาอยู่ในบ้านเป็นภรรยาของท่าน เด็กที่นางตั้งครรภ์นั้นมาจากพระวิญญาณบริสุทธิ์",
+          "R": "เขายังคิดเรื่องนี้อยู่ เมื่อทูตสวรรค์ขององค์พระผู้เป็นเจ้ามาหาเขาในความฝัน ทูตสวรรค์กล่าวว่า “โยเซฟ ผู้สืบเชื้อสายของดาวิด อย่ากลัวที่จะรับมารีย์เป็นภรรยาของท่าน ลูกในท้องของนางมาจากพระวิญญาณบริสุทธิ์"
         }
       },
       "decisions": [
@@ -9996,6 +10812,118 @@
           "reason": "Style §5: one person is ਤੂੰ.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001020001"
+          ],
+          "choice": "\"اے یوسف، ابن داؤد\" (L); \"داؤد کی اولاد\" (B); \"داؤد کی نسل کے آدمی\" (R)",
+          "alternatives": [],
+          "reason": "ابن داؤد is kept for Jesus' title; for Joseph Balanced and Readable say what it means, heir of David's line.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ur-2",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "register",
+          "tokens": [
+            "n40001020001"
+          ],
+          "choice": "\"مت ڈرو\", \"ڈرو نہیں\" (تم) to Joseph; \"مت ڈر\" (تو) at L",
+          "alternatives": [],
+          "reason": "Address forms of Urdu style section 5: Literal keeps the singular تو.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001020005"
+          ],
+          "choice": "\"দেখো\" (L); not a separate word (B, R)",
+          "alternatives": [],
+          "reason": "Style §12a, behold.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-2",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001020006",
+            "n40001020007"
+          ],
+          "choice": "\"প্রভুর এক দূত\", with honorific forms; the angel says \"তুমি\" to Joseph",
+          "alternatives": [
+            "\"স্বর্গদূত\""
+          ],
+          "reason": "Style §5: angels sent by God take honorific forms; God's messengers speak to one person with তুমি.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-th-1",
+          "layer": "rendering",
+          "language": "th",
+          "levels": [
+            "B"
+          ],
+          "category": "word_order",
+          "tokens": [
+            "n40001020012"
+          ],
+          "choice": "\"ทูตนั้นกล่าวว่า “…” และ “…”\"",
+          "alternatives": [],
+          "reason": "Style 2: English Balanced breaks the speech with \"he said\"; Thai puts the speech verb first and joins the two parts with \"และ\", so the number of quotations matches.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-th-2",
+          "layer": "rendering",
+          "language": "th",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "register",
+          "tokens": [
+            "n40001020006"
+          ],
+          "choice": "The angel \"กล่าว\" and says \"ท่าน\" to Joseph",
+          "alternatives": [],
+          "reason": "Style 5: angels get the dignified plain verb \"กล่าว\", not the royal \"ตรัส\", and address people with the respectful \"ท่าน\".",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -10517,6 +11445,21 @@
           "L": "At manganganak siya ng isang lalaki, at tatawagin mo ang {{deity_pronoun:kaniyang|Kaniyang}} pangalan na Jesus, sapagkat {{deity_pronoun:siya|Siya}} ang magliligtas sa {{deity_pronoun:kaniyang|Kaniyang}} bayan mula sa kanilang mga kasalanan.\"",
           "B": "Manganganak siya ng isang lalaki, at Jesus ang ipapangalan mo sa {{deity_pronoun:kaniya|Kaniya}}, sapagkat {{deity_pronoun:siya|Siya}} mismo ang magliligtas sa {{deity_pronoun:kaniyang|Kaniyang}} bayan mula sa kanilang mga kasalanan.\"",
           "R": "Manganganak siya ng isang lalaki, at Jesus ang ipapangalan mo sa {{deity_pronoun:kaniya|Kaniya}}, na ang ibig sabihin ay 'Nagliligtas ang Panginoon.' Ililigtas {{deity_pronoun:niya|Niya}} ang {{deity_pronoun:kaniyang|Kaniyang}} bayan mula sa kanilang mga kasalanan.\""
+        },
+        "ur": {
+          "L": "اور وہ بیٹا جنے گی، اور تو اس کا نام یسوع رکھنا، کیونکہ وہی اپنے لوگوں کو ان کے گناہوں سے بچائے گا۔\"",
+          "B": "وہ بیٹے کو جنم دے گی، اور تم اس کا نام یسوع رکھنا، کیونکہ وہی ہے جو اپنے لوگوں کو ان کے گناہوں سے نجات دے گا۔\"",
+          "R": "اس کے ہاں بیٹا ہوگا، اور تم اس کا نام یسوع رکھنا، جس کا مطلب ہے 'خداوند بچاتا ہے'۔ وہ اپنے لوگوں کو ان کے گناہوں سے بچائے گا۔\""
+        },
+        "bn": {
+          "L": "আর তিনি এক পুত্রের জন্ম দেবেন, আর তুমি তাঁর নাম যীশু রাখবে, কারণ তিনি তাঁর লোকদের তাদের পাপ থেকে উদ্ধার করবেন।\"",
+          "B": "তিনি একটি পুত্রসন্তানের জন্ম দেবেন, আর তুমি তাঁর নাম রাখবে যীশু, কারণ তিনিই তাঁর লোকদের তাদের পাপ থেকে উদ্ধার করবেন।\"",
+          "R": "মরিয়মের একটি ছেলে হবে, আর তুমি তাঁর নাম রাখবে যীশু, যে নামের মানে 'প্রভু উদ্ধার করেন।' তিনি তাঁর লোকদের তাদের পাপ থেকে উদ্ধার করবেন।\""
+        },
+        "th": {
+          "L": "และนางจะคลอดบุตรชาย และท่านจะเรียกชื่อของท่านว่าเยซู เพราะท่านจะช่วยชนชาติของท่านให้รอดจากบาปของพวกเขา”",
+          "B": "นางจะคลอดบุตรชาย และท่านจงตั้งชื่อบุตรนั้นว่าเยซู เพราะท่านผู้นี้คือผู้ที่จะช่วยชนชาติของตนให้รอดจากบาปของพวกเขา”",
+          "R": "นางจะมีลูกชาย และท่านต้องตั้งชื่อเด็กนั้นว่าเยซู ซึ่งมีความหมายว่า ‘องค์พระผู้เป็นเจ้าทรงช่วยให้รอด’ ท่านผู้นี้จะช่วยชนชาติของตนให้รอดจากบาปของพวกเขา”"
         }
       },
       "decisions": [
@@ -10915,6 +11858,64 @@
           "reason": "Greek autos is emphatic.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001021001"
+          ],
+          "choice": "\"نجات دے گا\" (B); \"بچائے گا\" (L, R)",
+          "alternatives": [],
+          "reason": "Both are current; Balanced uses the church's word for salvation, Literal and Readable the everyday verb.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001021012"
+          ],
+          "choice": "\"উদ্ধার করা\" for save at every level",
+          "alternatives": [
+            "\"রক্ষা করা\"",
+            "\"ত্রাণ করা\""
+          ],
+          "reason": "Terms §2 (save উদ্ধার করা); first use in the book.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-th-1",
+          "layer": "rendering",
+          "language": "th",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "register",
+          "tokens": [
+            "n40001021009"
+          ],
+          "choice": "\"เยซู\" as the name to be given, and \"ท่าน\" for the child",
+          "alternatives": [],
+          "reason": "Where the name itself is being bestowed, the bare name is given; elsewhere the narrator writes \"พระเยซู\". The angel speaks of the child with the respectful \"ท่าน\" and plain verbs.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -11250,6 +12251,21 @@
           "L": "At ang lahat ng ito ay nangyari upang matupad ang sinabi ng Panginoon sa pamamagitan ng propeta, na nagsasabi:",
           "B": "Nangyari ang lahat ng ito upang matupad ang sinabi ng Panginoon sa pamamagitan ng propeta:",
           "R": "Nangyari ang lahat ng ito upang magkatotoo ang sinabi ng Panginoon sa pamamagitan ni propeta Isaias. Sinabi ng propeta:"
+        },
+        "ur": {
+          "L": "اب یہ سب کچھ اس لیے ہوا تاکہ جو خداوند نے نبی کی معرفت کہا تھا وہ پورا ہو، کہ:",
+          "B": "یہ سب کچھ اس لیے ہوا کہ خداوند کی وہ بات پوری ہو جو اس نے نبی کے ذریعے کہی تھی:",
+          "R": "یہ سب کچھ اس لیے ہوا کہ وہ بات سچ ثابت ہو جو خداوند نے یسعیاہ نبی کے ذریعے کہی تھی۔ نبی نے کہا تھا:"
+        },
+        "bn": {
+          "L": "আর এই সব কিছু ঘটেছে, যাতে প্রভু ভাববাদীর মাধ্যমে যা বলেছিলেন তা পূর্ণ হয়, যা বলে:",
+          "B": "এসব ঘটল, যাতে ভাববাদীর মাধ্যমে বলা প্রভুর কথা পূর্ণ হয়:",
+          "R": "এই সব কিছু ঘটল, যাতে প্রভু ভাববাদী যিশাইয়ের মধ্য দিয়ে যা বলেছিলেন তা সত্যি হয়। ভাববাদী বলেছিলেন:"
+        },
+        "th": {
+          "L": "ทั้งหมดนี้เกิดขึ้นเพื่อให้สิ่งที่องค์พระผู้เป็นเจ้าตรัสไว้ผ่านทางผู้เผยพระวจนะสำเร็จ ที่ว่า",
+          "B": "ทั้งหมดนี้เกิดขึ้นเพื่อให้พระดำรัสที่องค์พระผู้เป็นเจ้าตรัสไว้ผ่านทางผู้เผยพระวจนะสำเร็จ คือ",
+          "R": "ทั้งหมดนี้เกิดขึ้นเพื่อให้สิ่งที่องค์พระผู้เป็นเจ้าตรัสไว้ผ่านทางอิสยาห์ผู้เผยพระวจนะเป็นจริง ผู้เผยพระวจนะกล่าวว่า"
         }
       },
       "decisions": [
@@ -11610,6 +12626,84 @@
           "reason": "One form for the formula that returns through Matthew (\"upang matupad ang sinabi ...\"), with the plainer verb at Readable where the English says \"come true\".",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001022001"
+          ],
+          "choice": "\"تاکہ ... پورا ہو\" (L); \"کہ ... پوری ہو\" (B); \"سچ ثابت ہو\" (R)",
+          "alternatives": [],
+          "reason": "The fulfilment formula of Urdu style section 11, one form per level through Matthew.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001022013"
+          ],
+          "choice": "\"ভাববাদী\" at every level",
+          "alternatives": [
+            "\"নবী\""
+          ],
+          "reason": "Style §7 and §9: নবী and পয়গম্বর are not used.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-2",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001022006"
+          ],
+          "choice": "\"পূর্ণ হওয়া\" (L, B); \"সত্যি হওয়া\" (R) for fulfilled",
+          "alternatives": [],
+          "reason": "Matthew's fulfilment formula, first use; Readable uses the everyday phrase.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-th-1",
+          "layer": "rendering",
+          "language": "th",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001022006"
+          ],
+          "choice": "\"เพื่อให้ … สำเร็จ\" (L, B); \"เป็นจริง\" (R)",
+          "alternatives": [],
+          "reason": "Matthew's fulfilment formula, kept in one form through the book.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -11886,6 +12980,21 @@
           "L": "\"Narito, ang birhen ay magdadalang-tao at manganganak ng isang lalaki, at tatawagin nila ang {{deity_pronoun:kaniyang|Kaniyang}} pangalan na Emmanuel,\" na kung isasalin ay, \"Kasama natin ang Diyos.\"",
           "B": "\"Tingnan ninyo, ang birhen ay magdadalang-tao at manganganak ng isang lalaki, at tatawagin {{deity_pronoun:siyang|Siyang}} Emmanuel.\" Ang kahulugan ng pangalang ito ay \"Kasama natin ang Diyos.\"",
           "R": "\"Magdadalang-tao ang birhen at manganganak ng isang lalaki. Tatawagin {{deity_pronoun:siya|Siya}} ng mga tao na Emmanuel.\" Ang ibig sabihin ng pangalang Emmanuel ay \"Kasama natin ang Diyos.\""
+        },
+        "ur": {
+          "L": "\"دیکھو، کنواری حاملہ ہوگی اور بیٹا جنے گی، اور اس کا نام عمانوایل رکھیں گے\"، جس کا ترجمہ ہے: \"خدا ہمارے ساتھ۔\"",
+          "B": "\"دیکھو، کنواری حاملہ ہوگی اور اس کے ہاں بیٹا ہوگا، اور لوگ اسے عمانوایل کہیں گے۔\" اس نام کا مطلب ہے: \"خدا ہمارے ساتھ ہے۔\"",
+          "R": "\"کنواری حاملہ ہوگی اور اس کے ہاں بیٹا ہوگا۔ لوگ اسے عمانوایل کہیں گے۔\" عمانوایل کا مطلب ہے: \"خدا ہمارے ساتھ ہے۔\""
+        },
+        "bn": {
+          "L": "\"দেখো, সেই কুমারী গর্ভে [সন্তান] ধারণ করবেন এবং এক পুত্রের জন্ম দেবেন, আর লোকে তাঁর নাম রাখবে ইম্মানূয়েল,\" যার অনুবাদ, \"ঈশ্বর আমাদের সঙ্গে।\"",
+          "B": "\"দেখো, কুমারী গর্ভবতী হবেন, আর তাঁর একটি ছেলে হবে; লোকে তাঁকে ইম্মানূয়েল বলে ডাকবে।\" এই নামের মানে, \"ঈশ্বর আমাদের সঙ্গে আছেন।\"",
+          "R": "\"একজন কুমারী গর্ভবতী হবেন, আর তাঁর একটি ছেলে হবে। লোকে তাঁকে ইম্মানূয়েল বলে ডাকবে।\" ইম্মানূয়েল নামের মানে, \"ঈশ্বর আমাদের সঙ্গে আছেন।\""
+        },
+        "th": {
+          "L": "“ดูเถิด หญิงพรหมจารีจะมี[บุตร]ในครรภ์และจะคลอดบุตรชาย และพวกเขาจะเรียกชื่อของท่านว่าอิมมานูเอล” ซึ่งแปลว่า “พระเจ้าอยู่กับเรา”",
+          "B": "“ดูเถิด หญิงพรหมจารีจะตั้งครรภ์และคลอดบุตรชาย และผู้คนจะเรียกท่านว่าอิมมานูเอล” ชื่อนี้หมายความว่า “พระเจ้าทรงอยู่กับเรา”",
+          "R": "“หญิงพรหมจารีจะตั้งครรภ์และมีลูกชาย ผู้คนจะเรียกท่านว่าอิมมานูเอล” ชื่ออิมมานูเอลหมายความว่า “พระเจ้าทรงอยู่กับเรา”"
         }
       },
       "decisions": [
@@ -12461,6 +13570,45 @@
           "reason": "The name speaks for everyone God comes to be with, the readers included, so the inclusive pronoun is used.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001023001"
+          ],
+          "choice": "\"عمانوایل\"",
+          "alternatives": [],
+          "reason": "The Urdu Bible's form of the name.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001023003",
+            "n40001023015"
+          ],
+          "choice": "\"কুমারী\" with honorific forms; \"ইম্মানূয়েল\"",
+          "alternatives": [],
+          "reason": "Terms 12.9 (Emmanuel); the virgin is Mary in Matthew's reading, so she takes the honorific forms of Style §5.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -12823,6 +13971,21 @@
           "L": "At si Jose, nang magising mula sa pagkakatulog, ay ginawa ang gaya ng iniutos sa kaniya ng anghel ng Panginoon, at tinanggap niya ang kaniyang asawa.",
           "B": "Nang magising si Jose, ginawa niya ang iniutos sa kaniya ng anghel ng Panginoon. Iniuwi niya ang kaniyang asawa.",
           "R": "Pagkatapos ay nagising si Jose. Sinunod niya ang anghel ng Panginoon at iniuwi si Maria bilang asawa niya."
+        },
+        "ur": {
+          "L": "اور یوسف نے نیند سے اٹھ کر ویسا ہی کیا جیسا خداوند کے فرشتے نے اسے حکم دیا تھا، اور اپنی بیوی کو [اپنے پاس] لے آیا۔",
+          "B": "یوسف نیند سے جاگا اور اس نے وہی کیا جس کا خداوند کے فرشتے نے اسے حکم دیا تھا۔ وہ اپنی بیوی کو اپنے گھر لے آیا۔",
+          "R": "پھر یوسف جاگ اٹھا۔ اس نے خداوند کے فرشتے کی بات مانی اور مریم کو بیوی بنا کر اپنے گھر لے آیا۔"
+        },
+        "bn": {
+          "L": "আর যোষেফ ঘুম থেকে উঠে, প্রভুর দূত তাঁকে যেমন আদেশ দিয়েছিলেন তেমনই করলেন, আর নিজের স্ত্রীকে [নিজের কাছে] গ্রহণ করলেন।",
+          "B": "যোষেফ ঘুম থেকে জেগে উঠে প্রভুর দূতের আদেশমতো কাজ করলেন। তিনি তাঁর স্ত্রীকে নিজের ঘরে নিয়ে এলেন।",
+          "R": "তখন যোষেফ ঘুম থেকে জেগে উঠলেন। প্রভুর দূতের কথামতো তিনি মরিয়মকে নিজের স্ত্রী করে ঘরে নিয়ে এলেন।"
+        },
+        "th": {
+          "L": "และโยเซฟเมื่อตื่นขึ้นจากหลับแล้ว ก็ทำตามที่ทูตสวรรค์ขององค์พระผู้เป็นเจ้าสั่งเขา และรับภรรยาของตน[มา]",
+          "B": "โยเซฟตื่นขึ้นจากหลับและทำตามที่ทูตสวรรค์ขององค์พระผู้เป็นเจ้าสั่งเขาไว้ เขารับภรรยามาอยู่ในบ้าน",
+          "R": "แล้วโยเซฟก็ตื่นขึ้น เขาเชื่อฟังทูตสวรรค์ขององค์พระผู้เป็นเจ้าและรับมารีย์มาเป็นภรรยาที่บ้าน"
         }
       },
       "decisions": [
@@ -13214,6 +14377,21 @@
           "L": "At hindi niya siya sinipingan hanggang sa maipanganak nito ang isang anak na lalaki, at tinawag niya ang {{deity_pronoun:kaniyang|Kaniyang}} pangalan na Jesus.",
           "B": "Ngunit hindi siya sumiping sa kaniya hanggang sa makapanganak ito ng isang lalaki, at Jesus ang ipinangalan niya sa {{deity_pronoun:kaniya|Kaniya}}.",
           "R": "Ngunit hindi sumiping si Jose kay Maria hanggang sa maipanganak ang anak nito. At pinangalanan {{deity_pronoun:siya|Siya}} ni Jose na Jesus."
+        },
+        "ur": {
+          "L": "اور اس نے اسے نہ جانا جب تک اس نے بیٹا نہ جنا، اور اس نے اس کا نام یسوع رکھا۔",
+          "B": "لیکن جب تک اس کے ہاں بیٹا پیدا نہ ہوا، یوسف نے اس سے ہم بستری نہ کی، اور اس نے اس کا نام یسوع رکھا۔",
+          "R": "لیکن جب تک اس کا بیٹا پیدا نہ ہوا، یوسف اس کے ساتھ نہیں سویا۔ اور یوسف نے اس کا نام یسوع رکھا۔"
+        },
+        "bn": {
+          "L": "আর [মরিয়ম] এক পুত্রের জন্ম না দেওয়া পর্যন্ত [যোষেফ] তাঁকে জানলেন না; আর তিনি তাঁর নাম রাখলেন যীশু।",
+          "B": "কিন্তু পুত্রের জন্ম না হওয়া পর্যন্ত তিনি মরিয়মের সঙ্গে শারীরিকভাবে মিলিত হননি। আর তিনি সেই পুত্রের নাম রাখলেন যীশু।",
+          "R": "কিন্তু ছেলের জন্ম না হওয়া পর্যন্ত যোষেফ মরিয়মের সঙ্গে স্বামী-স্ত্রী হিসেবে মেলামেশা করেননি। আর যোষেফ শিশুটির নাম রাখলেন যীশু।"
+        },
+        "th": {
+          "L": "และเขาไม่ได้ร่วมรู้กับนางจนนางคลอดบุตรชายแล้ว และเขาเรียกชื่อของท่านว่าเยซู",
+          "B": "แต่เขาไม่ได้มีเพศสัมพันธ์กับนางจนกระทั่งนางคลอดบุตรชายแล้ว และเขาตั้งชื่อบุตรนั้นว่าเยซู",
+          "R": "แต่โยเซฟไม่ได้หลับนอนกับนางจนกระทั่งลูกชายของนางเกิดมา และโยเซฟตั้งชื่อเด็กนั้นว่าเยซู"
         }
       },
       "decisions": [
@@ -13549,6 +14727,60 @@
             "\"nakilala\""
           ],
           "reason": "The Greek idiom \"to know\" a woman means sexual union (m1). \"Hindi niya nakilala\" would say in Tagalog that he had not met her, so Literal uses the plain Tagalog verb for the sense.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001025003"
+          ],
+          "choice": "\"জানলেন না\" (L); \"শারীরিকভাবে মিলিত হননি\" (B); \"স্বামী-স্ত্রী হিসেবে মেলামেশা করেননি\" (R)",
+          "alternatives": [],
+          "reason": "Literal keeps the Greek idiom; Balanced and Readable say what it means in a decent register.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-2",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L"
+          ],
+          "category": "supplied_words",
+          "tokens": [
+            "n40001025004",
+            "n40001025007"
+          ],
+          "choice": "\"[মরিয়ম]\", \"[যোষেফ]\" supplied at Literal",
+          "alternatives": [],
+          "reason": "Bengali pronouns do not mark gender, so the honorific তিনি / তাঁকে could be either; the names are bracketed.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-th-1",
+          "layer": "rendering",
+          "language": "th",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40001025003"
+          ],
+          "choice": "\"ร่วมรู้\"",
+          "alternatives": [],
+          "reason": "The Greek idiom \"knew her\" for sexual relations: Thai \"ร่วมรู้\" keeps the verb \"know\" in a recognised literary expression.",
           "uncertain": false,
           "footnote": false
         }

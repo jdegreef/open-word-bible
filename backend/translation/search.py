@@ -20,9 +20,9 @@ query word matches an entry in its stemmed forms, in the entry's own
 language only, or word for word as the start of a word (tsquery explains
 why). A "quoted phrase" matches word for word, in order.
 
-Japanese and Chinese are written without spaces, and Postgres's parser
-takes a run of kanji and kana (or Chinese characters) as one word, so a
-word could only be found at the start of a clause. Japanese and Chinese
+Japanese, Chinese and Thai are written without spaces, and Postgres's parser
+takes a run of kanji and kana (or Chinese or Thai characters) as one word, so a
+word could only be found at the start of a clause. Japanese, Chinese and Thai
 entries (owb_cjk, migration 0011) are indexed by character bigrams instead
 (ngrams): each run becomes its overlapping pairs and its last character,
 and a query term in those scripts becomes the phrase of its pairs, so it
@@ -56,15 +56,17 @@ KINDS = {"passage": "c", "verse": "v", "note": "n", "article": "a"}
 NAMES = {code: name for name, code in KINDS.items()}
 CONFIGS = {"en": "owb_english", "es": "owb_spanish", "fr": "owb_french", "pt": "owb_portuguese",
            "ru": "owb_russian", "ja": "owb_cjk", "id": "owb_indonesian", "zh": "owb_cjk",
-           "ar": "owb_arabic"}
+           "ar": "owb_arabic", "th": "owb_cjk"}
 SIMPLE = "owb_simple"
 # Entries in languages written without spaces between words: indexed and
 # queried by character bigrams (ngrams).
 CJK = "owb_cjk"
 # A run of kanji, hiragana or katakana (with the long-vowel mark and the
 # iteration marks), the characters Japanese writes words in. The middle dot
-# (・) between the parts of a name is punctuation, so it ends a run.
-CJK_RUN = re.compile("[\u3005-\u3007\u3041-\u3096\u309d\u309e\u30a1-\u30fa\u30fc-\u30ff\u31f0-\u31ff"
+# (・) between the parts of a name is punctuation, so it ends a run. Thai,
+# also written without spaces between words, is indexed the same way: its
+# letters, vowels and tone marks (not its digits) make a run.
+CJK_RUN = re.compile("[\u0e01-\u0e4e\u3005-\u3007\u3041-\u3096\u309d\u309e\u30a1-\u30fa\u30fc-\u30ff\u31f0-\u31ff"
                      "\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff66-\uff9f\U00020000-\U0003134f]+")
 # The shortest query searched: two characters, or one kanji or kana (a word
 # in Japanese, where one Latin letter is not).
@@ -119,14 +121,17 @@ WIDE = {**{c: c - 0xFEE0 for c in range(0xFF01, 0xFF5F)}, 0x3000: 0x20}
 # marks (harakat, which fold removes with every combining mark) and the
 # tatweel stretching a word dropped; alef with hamza or madda and alef wasla
 # as alef, the hamza seats waw and yeh as their letters, alef maqsura and the
-# Persian yeh (ی) as yeh (ي), the Persian keheh (ک) as kaf (ك); Arabic-Indic
-# and Persian digits as ASCII (fold also makes Bengali digits ASCII). A word written either way then finds the
-# other. Teh marbuta (ة) stays: the Arabic stemmer takes it off a word
+# Persian yeh (ی) and the Urdu bari yeh (ے) as yeh (ي), the Persian keheh (ک)
+# as kaf (ك), the Urdu gol heh (ہ) and do-chashmi heh (ھ) as heh (ه) and the
+# Urdu teh marbuta goal (ۃ) as ة; Arabic-Indic and Persian digits as ASCII
+# (fold also makes Bengali digits ASCII). A word written either way then
+# finds the other. Teh marbuta (ة) stays: the Arabic stemmer takes it off a word
 # (كلمة, الكلمة: كلم) but leaves a heh after the article (الكلمه: كلمه).
 # The site's search.js and build_site.fold do the same.
 ARABIC = {0x0640: None, 0x0670: None, **dict.fromkeys(range(0x064B, 0x0660)),
           0x0622: 0x0627, 0x0623: 0x0627, 0x0625: 0x0627, 0x0671: 0x0627, 0x0624: 0x0648,
-          0x0626: 0x064A, 0x0649: 0x064A, 0x06CC: 0x064A, 0x06A9: 0x0643,
+          0x0626: 0x064A, 0x0649: 0x064A, 0x06CC: 0x064A, 0x06D2: 0x064A, 0x06A9: 0x0643,
+          0x06C1: 0x0647, 0x06BE: 0x0647, 0x06C3: 0x0629,
           **{0x0660 + i: 0x30 + i for i in range(10)},
           **{0x06F0 + i: 0x30 + i for i in range(10)},
           **{0x09E6 + i: 0x30 + i for i in range(10)}}   # Bengali digits too, for fold

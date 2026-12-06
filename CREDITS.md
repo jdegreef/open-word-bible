@@ -141,8 +141,10 @@ Ethiopic, Copyright 2022 The Noto Project Authors, and Hindi in Noto Serif
 Devanagari and Noto Sans Devanagari, Copyright 2022 The Noto Project Authors,
 Punjabi in Noto Serif Gurmukhi and Noto Sans Gurmukhi, Copyright 2022 The
 Noto Project Authors, Bengali in Noto Serif Bengali and Noto Sans Bengali,
-Copyright 2025 The Noto Project Authors, and Arabic and Persian in Noto Naskh Arabic and Noto
-Sans Arabic, Copyright 2022 The Noto Project Authors. Headings are set in Fraunces, Copyright 2020 The
+Copyright 2025 The Noto Project Authors, Thai in Noto Serif Thai and Noto Sans
+Thai, Copyright 2022 The Noto Project Authors, Arabic and Persian in Noto Naskh Arabic and Noto
+Sans Arabic, Copyright 2022 The Noto Project Authors, and Urdu in Noto
+Nastaliq Urdu, Copyright 2022 The Noto Project Authors. Headings are set in Fraunces, Copyright 2020 The
 Fraunces Project Authors, and the interface in Hanken Grotesk, Copyright 2021
 The Hanken Grotesk Project Authors, with Cyrillic in Noto Sans, Copyright 2022
 The Noto Project Authors. Readers can choose Atkinson Hyperlegible

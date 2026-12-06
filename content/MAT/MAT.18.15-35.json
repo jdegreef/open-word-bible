@@ -114,6 +114,21 @@
           "L": "At kung ang iyong kapatid ay magkasala laban sa iyo, pumunta ka at ipakita mo sa kaniya ang [kaniyang] pagkakamali nang ikaw at siya lamang.",
           "B": "Kung magkasala sa iyo ang iyong kapatid, puntahan mo siya at pagsabihan tungkol dito, nang kayong dalawa lamang.",
           "R": "Kung magkasala sa iyo ang kapatid mo sa pamilya ng Diyos, puntahan mo siya at kausapin nang kayong dalawa lang. Ipakita mo sa kaniya ang nagawa niyang mali."
+        },
+        "ur": {
+          "L": "اور اگر {{gender:تیرا بھائی یا تیری بہن|تیرا بھائی}} تیرا گناہ کرے تو جا اور اکیلے میں بات چیت کر کے اسے سمجھا۔",
+          "B": "اگر {{gender:کوئی بھائی یا بہن|تمہارا بھائی}} تمہارے خلاف گناہ کرے تو جا کر اکیلے میں اس سے بات کرو، جہاں صرف تم دونوں ہو۔",
+          "R": "اگر خدا کے خاندان میں {{gender:کوئی بھائی یا بہن|تمہارا بھائی}} تمہارے خلاف گناہ کرے تو اکیلے میں جا کر اس سے بات کرو۔ اسے دکھاؤ کہ اس نے کیا غلط کیا۔"
+        },
+        "bn": {
+          "L": "আর তোমার {{gender:ভাই বা বোন|ভাই}} যদি তোমার বিরুদ্ধে পাপ করে, তবে যাও, কেবল তোমার আর তার মধ্যে [তার] দোষ তাকে দেখিয়ে দাও।",
+          "B": "কোনো {{gender:ভাই বা বোন|ভাই}} যদি তোমার বিরুদ্ধে পাপ করে, তবে গিয়ে তার সঙ্গে এ বিষয়ে মুখোমুখি কথা বলো, যেন কেবল তোমরা দুজনই থাকো।",
+          "R": "ঈশ্বরের পরিবারের কোনো {{gender:ভাই বা বোন|ভাই}} যদি তোমার বিরুদ্ধে পাপ করে, তবে একা তার কাছে গিয়ে কথা বলো। সে কী অন্যায় করেছে, তা তাকে দেখিয়ে দাও।"
+        },
+        "th": {
+          "L": "และถ้าพี่น้องของท่านทำบาปต่อท่าน จงไปชี้ความผิดให้เขาเห็นระหว่างท่านกับเขาสองต่อสอง",
+          "B": "ถ้าพี่น้องของท่านทำบาปต่อท่าน จงไปพูดกับเขาตรง ๆ ในเรื่องนั้น โดยมีเพียงท่านสองคน",
+          "R": "ถ้าพี่น้องในครอบครัวของพระเจ้าทำบาปต่อท่าน จงไปพูดกับเขาตามลำพัง ชี้ให้เขาเห็นว่าเขาทำผิดอะไร"
         }
       },
       "decisions": [
@@ -696,6 +711,101 @@
           "reason": "Tagalog \"kapatid\" already means a brother or a sister, so the English gender spans have no counterpart in 18:15–35; the pronouns \"siya\", \"niya\" need none either.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "n40018015001"
+          ],
+          "choice": "{{gender:تیرا بھائی یا تیری بہن|تیرا بھائی}} (L); {{gender:کوئی بھائی یا بہن|تمہارا بھائی}} (B, R); no span on \"اسے\", \"اس سے\"",
+          "alternatives": [],
+          "reason": "As the English: a fellow disciple, man or woman, by default, the source's brother as the alternative; Urdu's pronouns are the same for anyone, so the English's other spans have nothing to change.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ur-2",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L"
+          ],
+          "category": "register",
+          "tokens": [
+            "n40018015001"
+          ],
+          "choice": "\"تو\" (L); \"تم\" (B, R)",
+          "alternatives": [],
+          "reason": "The source speaks to each hearer in the singular; the Literal keeps it.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "n40018015007"
+          ],
+          "choice": "{{gender:ভাই বা বোন|ভাই}}, with no span on the pronouns (সে, তার, তাকে); likewise through 18:15-35",
+          "alternatives": [],
+          "reason": "Style §5 and §8: the inclusive default for a fellow believer, the traditional form as the alternative. Bengali pronouns do not mark gender, so the English pronoun spans have no second wording; the Bengali has fewer gender spans than the English.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-2",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40018015005"
+          ],
+          "choice": "\"তুমি\" for the singular you through 18:15-17",
+          "alternatives": [],
+          "reason": "Jesus says তুমি to one person (Style §5); the Greek addresses each disciple in the singular here.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-th-1",
+          "layer": "rendering",
+          "language": "th",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40018015006",
+            "n40018015007",
+            "n40018015008"
+          ],
+          "choice": "\"พี่น้อง\" without a gender span",
+          "alternatives": [],
+          "reason": "Style 15: Thai \"พี่น้อง\" already means brother or sister, so the gender setting has nothing to switch.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -942,6 +1052,21 @@
           "L": "Kung makinig siya sa iyo, natamo mo ang iyong kapatid;",
           "B": "Kung makinig siya sa iyo, nabawi mo ang iyong kapatid.",
           "R": "Baka makinig siya sa iyo. Kung ganoon, nabawi mo ang iyong kapatid."
+        },
+        "ur": {
+          "L": "اگر وہ تیری سنے تو تو نے {{gender:اپنے بھائی یا بہن|اپنے بھائی}} کو پا لیا؛",
+          "B": "اگر وہ تمہاری بات مان لے تو تم نے {{gender:اپنے بھائی یا بہن|اپنے بھائی}} کو واپس جیت لیا۔",
+          "R": "ہو سکتا ہے وہ تمہاری بات سن لے۔ تب تم نے {{gender:اپنے بھائی یا بہن|اپنے بھائی}} کو واپس جیت لیا۔"
+        },
+        "bn": {
+          "L": "সে যদি তোমার কথা শোনে, তবে তুমি তোমার {{gender:ভাই বা বোনকে|ভাইকে}} লাভ করলে।",
+          "B": "সে যদি তোমার কথা শোনে, তবে তুমি তোমার {{gender:ভাই বা বোনকে|ভাইকে}} ফিরে পেলে।",
+          "R": "হয়তো সে তোমার কথা শুনবে। তাহলে তুমি তোমার {{gender:ভাই বা বোনকে|ভাইকে}} ফিরে পেলে।"
+        },
+        "th": {
+          "L": "ถ้าเขาฟังท่าน ท่านก็ได้พี่น้องของท่านคืนมา",
+          "B": "ถ้าเขายอมฟังท่าน ท่านก็ได้พี่น้องกลับคืนมา",
+          "R": "เขาอาจจะฟังท่าน ถ้าเป็นอย่างนั้นท่านก็ได้พี่น้องกลับคืนมา"
         }
       },
       "decisions": [
@@ -1075,6 +1200,25 @@
             "\"얻다\" at every level"
           ],
           "reason": "To gain the brother is to win him back to God and to the community (meaning decision); Balanced and Readable say \"back\".",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "n40018015017"
+          ],
+          "choice": "{{gender:اپنے بھائی یا بہن|اپنے بھائی}}",
+          "alternatives": [],
+          "reason": "As the English, with the possessive Urdu uses after the verb.",
           "uncertain": false,
           "footnote": false
         }
@@ -1286,6 +1430,21 @@
           "L": "Ngunit kung hindi siya makinig, magsama ka pa ng isa o dalawa, upang 'sa bibig ng dalawa o tatlong saksi ay mapagtibay ang bawat salita.'",
           "B": "Kung ayaw pa rin niyang makinig, bumalik ka na may kasamang isa o dalawa pa, upang 'mapagtibay ang bawat paratang sa salita ng dalawa o tatlong saksi.'",
           "R": "Kung ayaw pa rin niyang makinig, magsama ka ng isa o dalawa pang tao. Sinasabi ng Kasulatan, 'Ang bawat paratang ay kailangang patunayan ng dalawa o tatlong saksi.'"
+        },
+        "ur": {
+          "L": "اور اگر نہ سنے تو ایک دو آدمیوں کو اپنے ساتھ لے جا تاکہ 'ہر ایک بات دو یا تین گواہوں کی زبان سے ثابت ہو جائے۔'",
+          "B": "اگر وہ پھر بھی نہ سنے تو ایک دو اور کو ساتھ لے کر جاؤ، تاکہ 'ہر الزام کا فیصلہ دو یا تین گواہوں کی بات پر ہو۔'",
+          "R": "اگر وہ پھر بھی نہ سنے تو ایک یا دو اور لوگوں کو اپنے ساتھ لے جاؤ۔ صحیفے کہتے ہیں، 'ہر الزام دو یا تین گواہوں سے ثابت ہونا چاہیے۔'"
+        },
+        "bn": {
+          "L": "কিন্তু সে যদি না শোনে, তবে আরও এক বা দুজনকে তোমার সঙ্গে নাও, যেন 'দুই বা তিনজন সাক্ষীর মুখে প্রত্যেকটি কথা প্রতিষ্ঠিত হয়।'",
+          "B": "তবুও যদি সে না শোনে, তবে আরও এক বা দুজনকে সঙ্গে নিয়ে আবার যাও, যেন 'দুই বা তিনজন সাক্ষীর কথায় প্রতিটি অভিযোগের মীমাংসা হয়।'",
+          "R": "তবুও যদি সে না শোনে, তবে আরও একজন বা দুজন লোককে সঙ্গে নাও। পবিত্র শাস্ত্রে লেখা আছে, 'প্রতিটি অভিযোগ দুই বা তিনজন সাক্ষী দিয়ে প্রমাণ করতে হবে।'"
+        },
+        "th": {
+          "L": "แต่ถ้าเขาไม่ฟัง จงพาอีกคนหนึ่งหรือสองคนไปกับท่าน เพื่อ ‘ทุกถ้อยคำจะได้รับการยืนยันด้วยปากของพยานสองหรือสามคน’",
+          "B": "ถ้าเขายังไม่ยอมฟัง จงกลับไปพร้อมกับอีกคนหนึ่งหรือสองคน เพื่อ ‘ทุกข้อกล่าวหาจะตัดสินได้ด้วยคำของพยานสองหรือสามคน’",
+          "R": "ถ้าเขายังไม่ยอมฟัง จงพาอีกคนหนึ่งหรือสองคนไปกับท่าน พระคัมภีร์กล่าวว่า ‘ทุกข้อกล่าวหาต้องพิสูจน์ด้วยพยานสองหรือสามคน’"
         }
       },
       "decisions": [
@@ -1488,6 +1647,41 @@
           "choice": "the words of Deuteronomy 19:15 in 『』",
           "alternatives": [],
           "reason": "The words of the law stand inside Jesus's speech, so they take the inner brackets, as the English takes single quotation marks.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "n40018016001"
+          ],
+          "choice": "No gender span: \"آدمیوں\"",
+          "alternatives": [],
+          "reason": "Urdu's آدمی in its general sense is the same for anyone.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40018016013",
+            "n40018016014"
+          ],
+          "choice": "\"পবিত্র শাস্ত্রে লেখা আছে\" (R)",
+          "alternatives": [],
+          "reason": "Terms 12.6: Scripture is পবিত্র শাস্ত্র at R; it introduces Deuteronomy 19:15, as the English Readable does.",
           "uncertain": false,
           "footnote": false
         }
@@ -1888,6 +2082,21 @@
           "L": "At kung ayaw niyang pakinggan sila, sabihin mo sa iglesya; at kung ayaw rin niyang pakinggan pati ang iglesya, ituring mo siyang gaya ng Hentil at ng maniningil ng buwis.",
           "B": "Kung ayaw rin niyang pakinggan sila, iharap mo ang bagay na ito sa iglesya. At kung ayaw rin niyang pakinggan ang iglesya, ituring mo siyang tagalabas, gaya ng isang Hentil o maniningil ng buwis.",
           "R": "Kung ayaw niyang makinig sa kanila, sabihin mo sa buong iglesya. Kung ayaw niyang makinig kahit sa iglesya, ituring mo siyang gaya ng taong hindi kumikilala sa Diyos, o gaya ng maniningil ng buwis."
+        },
+        "ur": {
+          "L": "اگر وہ ان کی بھی سننے سے انکار کرے تو کلیسیا سے کہہ؛ اور اگر کلیسیا کی بھی سننے سے انکار کرے تو تو اسے غیر قوم والے اور محصول لینے والے کی مانند جان۔",
+          "B": "اگر وہ ان کی بھی نہ سنے تو معاملہ کلیسیا کے سامنے لاؤ۔ اور اگر وہ کلیسیا کی بھی نہ سنے تو اسے باہر کا آدمی سمجھو، جیسے کوئی غیر یہودی یا محصول لینے والا۔",
+          "R": "اگر وہ ان کی بھی نہ سنے تو ساری کلیسیا کو بتاؤ۔ اگر وہ کلیسیا کی بھی نہ سنے تو اس سے ایسا سلوک کرو جیسے وہ خدا کو نہ جاننے والا ہو، یا جیسے محصول لینے والا ہو۔"
+        },
+        "bn": {
+          "L": "আর সে যদি তাদের কথা না মানে, তবে মণ্ডলীকে [তা] বলো; আর যদি মণ্ডলীর কথাও না মানে, তবে সে তোমার কাছে পরজাতি ও কর-আদায়কারীর মতো হোক।",
+          "B": "সে যদি তাদের কথাও না শোনে, তবে বিষয়টি মণ্ডলীর সামনে নিয়ে যাও। আর যদি মণ্ডলীর কথাও না শোনে, তবে তাকে বাইরের লোক বলে গণ্য করো, একজন পরজাতি বা কর-আদায়কারীর মতো।",
+          "R": "সে যদি তাদের কথাও না শোনে, তবে সমস্ত মণ্ডলীকে জানাও। আর যদি সে মণ্ডলীর কথাও না শোনে, তবে তার সঙ্গে এমন লোকের মতো ব্যবহার করো, যে ঈশ্বরকে জানে না, বা একজন কর-আদায়কারীর মতো।"
+        },
+        "th": {
+          "L": "และถ้าเขาไม่ยอมฟังคนเหล่านั้น จงบอกคริสตจักร และถ้าเขาไม่ยอมฟังแม้แต่คริสตจักร ก็ให้เขาเป็นเหมือนคนต่างชาติและคนเก็บภาษีสำหรับท่าน",
+          "B": "ถ้าเขาไม่ฟังคนเหล่านั้นด้วย จงนำเรื่องไปแจ้งคริสตจักร และถ้าเขาไม่ฟังคริสตจักรด้วย ก็จงถือว่าเขาเป็นคนนอก เหมือนคนต่างชาติหรือคนเก็บภาษี",
+          "R": "ถ้าเขาไม่ยอมฟังคนเหล่านั้น จงบอกคริสตจักรทั้งหมด ถ้าเขาไม่ยอมฟังแม้แต่คริสตจักร จงปฏิบัติต่อเขาเหมือนคนที่ไม่รู้จักพระเจ้า หรือเหมือนคนเก็บภาษี"
         }
       },
       "decisions": [
@@ -2509,6 +2718,46 @@
           "reason": "The glossary's Literal form \"mga bansa\" does not work for one person, so Literal shares Balanced's \"Hentil\"; Readable explains it as the English Readable does.",
           "uncertain": true,
           "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40018017001"
+          ],
+          "choice": "\"کلیسیا\"",
+          "alternatives": [],
+          "reason": "The gathered community of Jesus's disciples, as the meaning decision reads it; glossary form, as in 16:18.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40018017007",
+            "n40018017018",
+            "n40018017021"
+          ],
+          "choice": "\"মণ্ডলী\"; \"পরজাতি\" (L, B), R \"যে ঈশ্বরকে জানে না\"; \"কর-আদায়কারী\"",
+          "alternatives": [],
+          "reason": "Style §7 and Terms 12.1; R follows the English Readable's explanation of the Gentile.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -2879,6 +3128,21 @@
           "L": "Amen, sinasabi ko sa inyo, anumang igapos ninyo sa lupa ay magiging nakagapos sa langit, at anumang kalagan ninyo sa lupa ay magiging nakalag sa langit.",
           "B": "Totoo ang sinasabi ko sa inyo: ang igapos ninyo sa lupa ay gagapusin sa langit, at ang kalagan ninyo sa lupa ay kakalagan sa langit.",
           "R": "Tandaan ninyo ito: anumang ipagbawal ninyo sa lupa ay ipagbabawal sa langit. At anumang ipahintulot ninyo sa lupa ay ipahihintulot sa langit."
+        },
+        "ur": {
+          "L": "آمین، میں تم سے کہتا ہوں کہ جو کچھ تم زمین پر باندھو گے وہ آسمان پر بندھا ہوگا، اور جو کچھ تم زمین پر کھولو گے وہ آسمان پر کھلا ہوگا۔",
+          "B": "میں تم سے سچ کہتا ہوں، جو کچھ تم زمین پر باندھو گے وہ آسمان پر بندھا ہوگا، اور جو کچھ تم زمین پر کھولو گے وہ آسمان پر کھلا ہوگا۔",
+          "R": "میں تمہیں سچ بتاتا ہوں، جس بات سے تم زمین پر منع کرو گے، آسمان پر بھی اس سے منع کیا جائے گا۔ اور جس بات کی تم زمین پر اجازت دو گے، آسمان پر بھی اس کی اجازت ہوگی۔"
+        },
+        "bn": {
+          "L": "আমি তোমাদের সত্যি বলছি, পৃথিবীতে তোমরা যা কিছু বাঁধবে, তা স্বর্গে বাঁধা হয়ে থাকবে, আর পৃথিবীতে তোমরা যা কিছু খুলবে, তা স্বর্গে খোলা হয়ে থাকবে।",
+          "B": "আমি তোমাদের সত্যি বলছি, পৃথিবীতে তোমরা যা বাঁধবে, স্বর্গেও তা বাঁধা থাকবে, আর পৃথিবীতে তোমরা যা খুলবে, স্বর্গেও তা খোলা থাকবে।",
+          "R": "আমি তোমাদের সত্যি বলছি, পৃথিবীতে তোমরা যা নিষেধ করবে, স্বর্গেও তা নিষেধ থাকবে। আর পৃথিবীতে তোমরা যা করতে দেবে, স্বর্গেও তা করতে দেওয়া হবে।"
+        },
+        "th": {
+          "L": "เราบอกความจริงแก่ท่านทั้งหลายว่า สิ่งใดที่ท่านผูกมัดในโลกจะถูกผูกมัดแล้วในสวรรค์ และสิ่งใดที่ท่านปลดปล่อยในโลกจะถูกปลดปล่อยแล้วในสวรรค์",
+          "B": "เราบอกความจริงแก่ท่านทั้งหลายว่า สิ่งที่พวกท่านผูกมัดในโลกจะถูกผูกมัดในสวรรค์ และสิ่งที่พวกท่านปลดปล่อยในโลกจะถูกปลดปล่อยในสวรรค์",
+          "R": "เราบอกพวกท่านตามจริงว่า สิ่งใดที่พวกท่านห้ามในโลกจะถูกห้ามในสวรรค์ และสิ่งใดที่พวกท่านอนุญาตในโลกจะได้รับอนุญาตในสวรรค์"
         }
       },
       "decisions": [
@@ -3304,6 +3568,44 @@
           "reason": "Same saying, now to all the disciples.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40018018001"
+          ],
+          "choice": "Worded as 16:19, in the plural",
+          "alternatives": [],
+          "reason": "The same authority, here given to the disciples together.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40018018006"
+          ],
+          "choice": "The wording of 16:19 at each level, with plural \"তোমরা\"",
+          "alternatives": [],
+          "reason": "The same saying, now to the disciples together (meaning decision).",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -3700,6 +4002,21 @@
           "L": "Muli, amen, sinasabi ko sa inyo na kung dalawa sa inyo ang magkasundo sa lupa tungkol sa anumang bagay na kanilang hihingin, gagawin ito para sa kanila ng aking Ama na nasa langit.",
           "B": "At muli, totoo ang sinasabi ko sa inyo: kung dalawa sa inyo rito sa lupa ang magkaisa tungkol sa anumang hihingin nila, gagawin ito para sa kanila ng aking Ama na nasa langit.",
           "R": "Tandaan din ninyo ito: halimbawang dalawa sa inyo rito sa lupa ang nagkasundo tungkol sa isang bagay at hiningi nila ito sa Diyos. Gagawin ito para sa kanila ng aking Ama na nasa langit."
+        },
+        "ur": {
+          "L": "پھر میں تم سے سچ کہتا ہوں کہ اگر تم میں سے دو شخص زمین پر کسی بات کے لیے جسے وہ چاہتے ہوں اتفاق کریں تو وہ میرے باپ کی طرف سے جو آسمانوں پر ہے ان کے لیے ہو جائے گی۔",
+          "B": "اور پھر میں تم سے سچ کہتا ہوں: اگر تم میں سے دو یہاں زمین پر کسی بات پر جو وہ مانگیں ایک دل ہوں تو میرا آسمانی باپ ان کے لیے وہ کر دے گا۔",
+          "R": "میں تمہیں پھر سچ بتاتا ہوں۔ فرض کرو تم میں سے دو یہاں زمین پر کسی بات پر متفق ہو جائیں اور خدا سے وہ مانگیں۔ تب میرا آسمانی باپ ان کے لیے وہ کر دے گا۔"
+        },
+        "bn": {
+          "L": "আবার আমি তোমাদের সত্যি বলছি যে, পৃথিবীতে তোমাদের মধ্যে দুজন যদি কোনো বিষয়ে একমত হয়ে [কিছু] চায়, তবে আমার স্বর্গস্থ পিতা তাদের জন্য তা করবেন।",
+          "B": "আবার আমি তোমাদের সত্যি বলছি: এখানে পৃথিবীতে তোমাদের মধ্যে দুজন যদি কোনো কিছু চাওয়ার বিষয়ে এক মন হয়, তবে আমার স্বর্গস্থ পিতা তাদের জন্য তা করবেন।",
+          "R": "আমি তোমাদের আবার সত্যি বলছি, ধরো, এই পৃথিবীতে তোমাদের দুজন কোনো বিষয়ে একমত হয়ে ঈশ্বরের কাছে তা চাইল। তখন আমার স্বর্গের পিতা তাদের জন্য তা করবেন।"
+        },
+        "th": {
+          "L": "อีกประการหนึ่ง เราบอกความจริงแก่ท่านทั้งหลายว่า ถ้าสองคนในพวกท่านเห็นพ้องกันในโลกเรื่องใดก็ตามที่พวกเขาขอ พระบิดาของเราผู้[สถิต]ในฟ้าสวรรค์จะทรงทำให้พวกเขา",
+          "B": "และอีกครั้งหนึ่ง เราบอกความจริงแก่ท่านทั้งหลายว่า ถ้าสองคนในพวกท่านที่นี่ในโลกมีใจตรงกันในสิ่งใดที่พวกเขาขอ พระบิดาของเราในสวรรค์จะทรงทำสิ่งนั้นให้พวกเขา",
+          "R": "เราบอกพวกท่านตามจริงอีกว่า สมมุติว่าสองคนในพวกท่านที่นี่ในโลกเห็นตรงกันในเรื่องหนึ่งและทูลขอพระเจ้า พระบิดาของเราในสวรรค์ก็จะทรงทำให้พวกเขา"
         }
       },
       "decisions": [
@@ -3915,6 +4232,23 @@
           "choice": "No deity_pronoun spans",
           "alternatives": [],
           "reason": "Book convention.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40018019001"
+          ],
+          "choice": "\"پھر میں تم سے سچ کہتا ہوں\" (L)",
+          "alternatives": [],
+          "reason": "The amen formula after again; the Literal joins the two words here so that پھر is not read as then.",
           "uncertain": false,
           "footnote": false
         }
@@ -4336,6 +4670,21 @@
           "L": "Sapagkat kung saan nagkakatipon ang dalawa o tatlo sa aking pangalan, naroon ako sa gitna nila.\"",
           "B": "Sapagkat saanman magtipon ang dalawa o tatlo sa aking pangalan, naroon ako sa piling nila.\"",
           "R": "Kapag nagtipon ang dalawa o tatlong tao dahil sumusunod sila sa akin, naroon akong kasama nila.\""
+        },
+        "ur": {
+          "L": "کیونکہ جہاں دو یا تین میرے نام پر اکٹھے ہیں وہاں میں ان کے بیچ میں ہوں۔\"",
+          "B": "کیونکہ جب بھی دو یا تین میرے نام پر جمع ہوتے ہیں، میں ان کے درمیان موجود ہوتا ہوں۔\"",
+          "R": "جب دو یا تین لوگ اس لیے اکٹھے ہوتے ہیں کہ وہ میرے پیروکار ہیں، تو میں ان کے ساتھ وہاں ہوتا ہوں۔\""
+        },
+        "bn": {
+          "L": "কারণ যেখানে দুই বা তিনজন আমার নামে একত্র হয়, সেখানে আমি তাদের মাঝখানে আছি।\"",
+          "B": "কারণ যেখানেই দুই বা তিনজন আমার নামে মিলিত হয়, সেখানে আমি তাদের মধ্যে আছি।\"",
+          "R": "দুই বা তিনজন লোক যখন আমার অনুসারী হিসেবে একসঙ্গে মিলিত হয়, আমি তখন তাদের সঙ্গে থাকি।\""
+        },
+        "th": {
+          "L": "เพราะที่ใดมีสองหรือสามคนมาชุมนุมกันในนามของเรา เราก็อยู่ที่นั่นท่ามกลางพวกเขา”",
+          "B": "เพราะเมื่อใดที่สองหรือสามคนมาร่วมกันในนามของเรา เราก็อยู่ที่นั่นท่ามกลางพวกเขา”",
+          "R": "เมื่อสองหรือสามคนมาประชุมกันเพราะพวกเขาติดตามเรา เราก็อยู่ที่นั่นกับพวกเขา”"
         }
       },
       "decisions": [
@@ -4787,6 +5136,21 @@
           "L": "Pagkatapos ay lumapit si Pedro at sinabi sa {{deity_pronoun:kaniya|Kaniya}}, \"Panginoon, makailang ulit magkakasala laban sa akin ang aking kapatid at patatawarin ko siya?",
           "B": "Pagkatapos ay lumapit si Pedro kay Jesus at nagtanong, \"Panginoon, kung paulit-ulit na magkasala sa akin ang aking kapatid, ilang ulit ko po siya dapat patawarin?",
           "R": "Pagkatapos ay lumapit si Pedro kay Jesus at nagtanong, \"Panginoon, halimbawa po ay paulit-ulit na nagkasala sa akin ang kapatid ko sa pamilya ng Diyos. Ilang beses ko siya dapat patawarin?"
+        },
+        "ur": {
+          "L": "تب پطرس نے پاس آ کر اس سے کہا، \"اے خداوند، اگر {{gender:میرا بھائی یا میری بہن|میرا بھائی}} میرا گناہ کرتا رہے تو میں کتنی دفعہ اسے معاف کروں؟",
+          "B": "تب پطرس یسوع کے پاس آیا اور پوچھا، \"اے خداوند، اگر {{gender:کوئی بھائی یا بہن|میرا بھائی}} میرے خلاف بار بار گناہ کرے تو میں کتنی بار معاف کروں؟",
+          "R": "تب پطرس یسوع کے پاس آیا اور پوچھا، \"خداوند، فرض کریں خدا کے خاندان میں {{gender:کوئی بھائی یا بہن|میرا بھائی}} بار بار میرے خلاف گناہ کرے۔ میں کتنی بار اسے معاف کروں؟"
+        },
+        "bn": {
+          "L": "তখন পিতর তাঁর কাছে এসে বলল, \"প্রভু, আমার {{gender:ভাই বা বোন|ভাই}} কতবার আমার বিরুদ্ধে পাপ করবে, আর আমি তাকে ক্ষমা করব?",
+          "B": "তখন পিতর যীশুর কাছে এসে জিজ্ঞাসা করল, \"প্রভু, কোনো {{gender:ভাই বা বোন|ভাই}} যদি বারবার আমার বিরুদ্ধে পাপ করে, তবে কতবার আমাকে ক্ষমা করতে হবে?",
+          "R": "তখন পিতর যীশুর কাছে এসে জিজ্ঞাসা করল, \"প্রভু, ধরুন, ঈশ্বরের পরিবারের কোনো {{gender:ভাই বা বোন|ভাই}} বারবার আমার বিরুদ্ধে পাপ করে। আমি তাকে কতবার ক্ষমা করব?"
+        },
+        "th": {
+          "L": "แล้วเปโตรมาทูลพระองค์ว่า “องค์พระผู้เป็นเจ้า พี่น้องของข้าพระองค์จะทำบาปต่อข้าพระองค์กี่ครั้ง และข้าพระองค์จะยกโทษให้เขา?",
+          "B": "แล้วเปโตรมาทูลถามพระเยซูว่า “องค์พระผู้เป็นเจ้า ถ้าพี่น้องทำบาปต่อข้าพระองค์อยู่เรื่อย ๆ ข้าพระองค์ต้องยกโทษให้กี่ครั้ง?",
+          "R": "แล้วเปโตรมาทูลถามพระเยซูว่า “พระองค์เจ้าข้า สมมุติว่าพี่น้องในครอบครัวของพระเจ้าทำบาปต่อข้าพเจ้าครั้งแล้วครั้งเล่า ข้าพเจ้าควรยกโทษให้เขากี่ครั้ง?"
         }
       },
       "decisions": [
@@ -5116,6 +5480,44 @@
           "reason": "Book term for aphiemi in forgiving.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "n40018021001"
+          ],
+          "choice": "{{gender:میرا بھائی یا میری بہن|میرا بھائی}} (L); {{gender:کوئی بھائی یا بہن|میرا بھائی}} (B, R); no span on \"اسے\"",
+          "alternatives": [],
+          "reason": "As the English: a fellow disciple, man or woman, by default.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40018021016"
+          ],
+          "choice": "\"ক্ষমা করা\" at every level",
+          "alternatives": [],
+          "reason": "Terms 2; the same verb ties Peter's question to the parable (18:27, 32, 35).",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -5406,6 +5808,21 @@
           "L": "Hanggang pitong ulit ba?\"",
           "B": "Hanggang pitong ulit po ba?\"",
           "R": "Pitong beses po ba?\""
+        },
+        "ur": {
+          "L": "کیا سات بار تک؟\"",
+          "B": "کیا سات بار تک؟\"",
+          "R": "کیا میں سات بار معاف کروں؟\""
+        },
+        "bn": {
+          "L": "সাতবার পর্যন্ত?\"",
+          "B": "সাতবার পর্যন্ত?\"",
+          "R": "সাতবার কি ক্ষমা করব?\""
+        },
+        "th": {
+          "L": "ถึงเจ็ดครั้งหรือ?”",
+          "B": "มากถึงเจ็ดครั้งหรือ?”",
+          "R": "ควรยกโทษให้เจ็ดครั้งหรือ?”"
         }
       },
       "decisions": [
@@ -5594,6 +6011,21 @@
           "L": "Sinabi ni Jesus sa kaniya, \"Hindi ko sinasabi sa iyo na hanggang pitong ulit, kundi hanggang pitumpu't pitong ulit.",
           "B": "Sinabi ni Jesus sa kaniya, \"Hindi lamang hanggang pitong ulit, kundi hanggang pitumpu't pitong ulit.",
           "R": "Sumagot si Jesus, \"Sinasabi ko sa iyo, hindi lang pitong beses. Dapat kang magpatawad nang pitumpu't pitong beses."
+        },
+        "ur": {
+          "L": "یسوع نے اس سے کہا، \"میں تجھ سے یہ نہیں کہتا کہ سات بار تک بلکہ ستتر بار تک۔",
+          "B": "یسوع نے اس سے کہا، \"صرف سات بار تک نہیں، بلکہ ستتر بار تک۔",
+          "R": "یسوع نے جواب دیا، \"میں تمہیں بتاتا ہوں، صرف سات بار نہیں۔ تمہیں ستتر بار معاف کرنا ہے۔"
+        },
+        "bn": {
+          "L": "যীশু তাকে বলেন, \"আমি তোমাকে সাতবার পর্যন্ত বলছি না, কিন্তু সাতাত্তর বার পর্যন্ত।",
+          "B": "যীশু তাকে বললেন, \"শুধু সাতবার পর্যন্ত নয়, সাতাত্তর বার পর্যন্ত।",
+          "R": "যীশু বললেন, \"আমি তোমাকে বলছি, কেবল সাতবার নয়। তোমাকে সাতাত্তর বার ক্ষমা করতে হবে।"
+        },
+        "th": {
+          "L": "พระเยซูตรัสกับเขาว่า “เราไม่ได้บอกท่านว่าถึงเจ็ดครั้ง แต่ถึงเจ็ดสิบเจ็ดครั้ง",
+          "B": "พระเยซูตรัสกับเขาว่า “ไม่ใช่แค่เจ็ดครั้ง แต่ถึงเจ็ดสิบเจ็ดครั้ง",
+          "R": "พระเยซูตรัสตอบว่า “เราบอกท่านว่า ไม่ใช่เพียงเจ็ดครั้ง ท่านต้องยกโทษเจ็ดสิบเจ็ดครั้ง"
         }
       },
       "decisions": [
@@ -5882,6 +6314,47 @@
           "reason": "The meaning decision reads seventy-seven (as Genesis 4:24), not seventy times seven.",
           "uncertain": true,
           "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40018022001"
+          ],
+          "choice": "\"ستتر بار\"",
+          "alternatives": [],
+          "reason": "Seventy-seven times, as the meaning decision reads the number, echoing Lamech in Genesis 4:24.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40018022012",
+            "n40018022013"
+          ],
+          "choice": "\"সাতাত্তর বার\"; the quotation opens here and closes at the end of 18:35",
+          "alternatives": [
+            "\"সত্তর গুণ সাত বার\""
+          ],
+          "reason": "As the meaning decision (seventy-seven times, Genesis 4:24); quotation structure as the English.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -6135,6 +6608,21 @@
           "L": "Dahil dito, ang kaharian ng langit ay naitulad sa isang taong hari na nagnais makipagtuos sa kaniyang mga alipin.",
           "B": "Dahil dito, ang kaharian ng langit ay maitutulad sa ganito: may isang haring nagpasiyang suriin ang mga utang ng kaniyang mga lingkod.",
           "R": "Kaya ganito ang kaharian ng langit. May isang haring nagpasiyang singilin ang mga lingkod niya sa mga utang nila sa kaniya."
+        },
+        "ur": {
+          "L": "پس آسمانوں کی بادشاہی اس بادشاہ کی مانند ٹھہری جس نے اپنے غلاموں سے حساب لینا چاہا۔",
+          "B": "اسی لیے آسمان کی بادشاہی ایسی ہے: ایک بادشاہ نے سوچا کہ اب اپنے خادموں کے حساب کا جائزہ لینے کا وقت ہے۔",
+          "R": "تو آسمان کی بادشاہی ایسی ہے۔ ایک بادشاہ تھا جس نے فیصلہ کیا کہ اس کے خادم جو کچھ اس کے قرض دار ہیں وہ چکائیں۔"
+        },
+        "bn": {
+          "L": "এই কারণে স্বর্গরাজ্যকে এমন একজন মানুষের সঙ্গে, একজন রাজার সঙ্গে তুলনা করা হয়েছে, যিনি তাঁর দাসদের সঙ্গে হিসাব মেটাতে চাইলেন।",
+          "B": "তাই স্বর্গরাজ্য এই রকম: একজন রাজা ঠিক করলেন, তাঁর দাসদের সঙ্গে হিসাবপত্র মিলিয়ে নেবেন।",
+          "R": "তাই স্বর্গরাজ্য এমন। একজন রাজা ছিলেন। তিনি ঠিক করলেন, তাঁর দাসেরা তাঁর কাছে যা ধারে, তার হিসাব নেবেন।"
+        },
+        "th": {
+          "L": "เพราะเหตุนี้อาณาจักรแห่งฟ้าสวรรค์จึงเปรียบได้กับชายคนหนึ่งซึ่งเป็นกษัตริย์ ที่ต้องการคิดบัญชีกับพวกทาสของตน",
+          "B": "เพราะฉะนั้นอาณาจักรสวรรค์จึงเป็นเช่นนี้ กษัตริย์องค์หนึ่งเห็นว่าถึงเวลาตรวจบัญชีของคนรับใช้",
+          "R": "อาณาจักรสวรรค์จึงเป็นอย่างนี้ มีกษัตริย์องค์หนึ่งที่ตัดสินใจให้คนรับใช้มาชำระหนี้ที่ติดค้างเขา"
         }
       },
       "decisions": [
@@ -6821,6 +7309,65 @@
           "reason": "The meaning decision says royal slaves who might hold high office; Literal keeps the Greek word and Balanced and Readable follow the English \"servants\".",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40018023001"
+          ],
+          "choice": "\"غلام\" (L); \"خادم\" (B, R)",
+          "alternatives": [],
+          "reason": "Royal slaves, who might hold high office, as the meaning decision reads them; Urdu style section 8.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "register",
+          "tokens": [
+            "n40018023009"
+          ],
+          "choice": "Honorific forms for the king (যিনি, তাঁর, চাইলেন), plain forms for his slaves",
+          "alternatives": [
+            "plain forms for the king, as for other parable figures"
+          ],
+          "reason": "Style §5: kings take honorific forms, and in this parable the king stands for the Father (18:35). The Punjabi uses plain forms for him.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-2",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40018023016"
+          ],
+          "choice": "\"দাস\" at every level",
+          "alternatives": [
+            "\"চাকর\" (R)"
+          ],
+          "reason": "Terms 12.1 (master; slave); royal slaves (meaning decision). The English B and R say \"servants\"; Bengali দাস is current at every level, and the debt-slavery of 18:25 depends on it.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -7108,6 +7655,21 @@
           "L": "At nang magsimula siyang makipagtuos, dinala sa kaniya ang isang may utang na sampung libong talento.",
           "B": "Nang magsimula siya, iniharap sa kaniya ang isang lalaking may utang sa kaniya na {{units:halagang hindi kikitain ng isang manggagawa sa loob ng sandaang libong taon|sampung libong talento}}.",
           "R": "Nang magsimula siya, dinala sa kaniya ang isang lingkod na may utang sa kaniya na {{units:halagang hindi kikitain ng isang manggagawa sa loob ng sandaang libong taon|sampung libong talento}}. Walang sinumang makababayad ng ganoon kalaking pera."
+        },
+        "ur": {
+          "L": "اور جب حساب لینے لگا تو اس کے سامنے ایک قرض دار حاضر کیا گیا جس پر اس کے دس ہزار توڑے آتے تھے۔",
+          "B": "جب اس نے شروع کیا تو ایک آدمی کو اس کے سامنے لایا گیا جس پر اس کا {{units:اتنا قرض تھا جو کوئی مزدور ایک لاکھ سال میں بھی نہ کما سکے|دس ہزار توڑوں کا قرض تھا}}۔",
+          "R": "جب اس نے شروع کیا تو ایک خادم کو اس کے پاس لایا گیا جس پر اس کا {{units:اتنا قرض تھا جو کوئی مزدور ایک لاکھ سال میں بھی نہ کما سکے|دس ہزار توڑوں کا قرض تھا}}۔ کوئی کبھی اتنی رقم واپس نہیں کر سکتا تھا۔"
+        },
+        "bn": {
+          "L": "আর তিনি হিসাব মেটাতে শুরু করলে তাঁর কাছে এমন একজনকে আনা হল, যে দশ হাজার তালন্তের ঋণী।",
+          "B": "তিনি হিসাব শুরু করতেই একজনকে তাঁর সামনে আনা হল, যার কাছে তাঁর {{units:এত টাকা, যা কোনো মজুর এক লক্ষ বছরেও আয় করতে পারে না|দশ হাজার তালন্ত}} পাওনা ছিল।",
+          "R": "তিনি হিসাব শুরু করতেই একজন দাসকে তাঁর কাছে আনা হল, যার কাছে তাঁর {{units:এত টাকা, যা কোনো মজুর এক লক্ষ বছরেও আয় করতে পারে না|দশ হাজার তালন্ত}} পাওনা ছিল। এত টাকা কেউ কখনও শোধ করতে পারত না।"
+        },
+        "th": {
+          "L": "และเมื่อเขาเริ่มคิดบัญชี มีคนพาลูกหนี้คนหนึ่งซึ่งเป็นหนี้หนึ่งหมื่นตะลันต์มาหาเขา",
+          "B": "เมื่อเขาเริ่ม ก็มีคนพาชายคนหนึ่งมาต่อหน้าเขา ชายนั้นเป็นหนี้เขา{{units:จำนวนที่คนงานทำงานแสนปีก็หาไม่ได้|10,000 ตะลันต์}}",
+          "R": "เมื่อเขาเริ่ม ก็มีคนพาคนรับใช้คนหนึ่งมาหาเขา คนนั้นเป็นหนี้เขา{{units:จำนวนที่คนงานทำงานแสนปีก็หาไม่ได้|10,000 ตะลันต์}} ไม่มีใครใช้หนี้มากขนาดนั้นได้เลย"
         }
       },
       "decisions": [
@@ -7436,6 +7998,62 @@
           "reason": "Talent is ਤੋੜਾ in the Punjabi Old Testament.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "n40018024001"
+          ],
+          "choice": "{{units:اتنا قرض تھا جو کوئی مزدور ایک لاکھ سال میں بھی نہ کما سکے|دس ہزار توڑوں کا قرض تھا}}; \"دس ہزار توڑے\" (L)",
+          "alternatives": [],
+          "reason": "As the English: the sum in a worker's wages by default, the source's talents as the alternative; توڑا is the Urdu Bible's word for a talent.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "n40018024009",
+            "n40018024010"
+          ],
+          "choice": "{{units:এত টাকা, যা কোনো মজুর এক লক্ষ বছরেও আয় করতে পারে না|দশ হাজার তালন্ত}}; L \"দশ হাজার তালন্ত\"",
+          "alternatives": [],
+          "reason": "The English span's value as the default and the coin as the alternative (Style §8, Terms 12.4).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-th-1",
+          "layer": "rendering",
+          "language": "th",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "n40018024009",
+            "n40018024010"
+          ],
+          "choice": "\"{{units:จำนวนที่คนงานทำงานแสนปีก็หาไม่ได้|10,000 ตะลันต์}}\"",
+          "alternatives": [],
+          "reason": "A talent was about twenty years' wages, so the sum is beyond any repayment; the default says so in plain terms and the alternative keeps the figure.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -7662,6 +8280,21 @@
           "L": "At dahil wala siyang [maibayad], iniutos ng panginoon na ipagbili siya, at ang [kaniyang] asawa at mga anak at ang lahat ng mayroon siya, at nang makabayad.",
           "B": "Wala siyang maibayad, kaya iniutos ng kaniyang panginoon na ipagbili siya, kasama ang kaniyang asawa, mga anak at lahat ng kaniyang ari-arian, upang maibayad sa utang.",
           "R": "Hindi makabayad ang lingkod. Kaya iniutos ng hari na ipagbili siya bilang alipin, kasama ang kaniyang asawa at mga anak at lahat ng ari-arian niya. Ang mapagbibilhan ay ibabayad sa utang niya."
+        },
+        "ur": {
+          "L": "مگر چونکہ اس کے پاس ادا کرنے کو کچھ نہ تھا اس لیے اس کے مالک نے حکم دیا کہ یہ اور اس کی بیوی بچے اور جو کچھ اس کا ہے سب بیچا جائے اور قرض وصول کر لیا جائے۔",
+          "B": "اس کے پاس ادا کرنے کو کچھ نہ تھا، اس لیے اس کے مالک نے حکم دیا کہ اسے اس کی بیوی، بچوں اور اس کی ساری جائیداد سمیت بیچ دیا جائے تاکہ قرض میں کچھ ادا ہو۔",
+          "R": "خادم قرض ادا نہیں کر سکتا تھا۔ اس لیے بادشاہ نے حکم دیا کہ اسے غلام بنا کر بیچ دیا جائے، اور اس کی بیوی بچوں اور اس کی ہر چیز کو بھی۔ وہ رقم اس کا قرض چکانے میں جائے گی۔"
+        },
+        "bn": {
+          "L": "আর তার শোধ করার [সামর্থ্য] না থাকায় প্রভু আদেশ দিলেন, তাকে, আর [তার] স্ত্রী ও ছেলেমেয়েদের আর তার যা কিছু আছে সব বিক্রি করে শোধ করা হোক।",
+          "B": "ঋণ শোধ করার কোনো উপায় তার ছিল না, তাই তার মনিব আদেশ দিলেন, তাকে, তার স্ত্রী ও ছেলেমেয়েদের আর তার সব কিছু বিক্রি করে ঋণের টাকা আদায় করা হোক।",
+          "R": "দাসটি ঋণ শোধ করতে পারল না। তাই রাজা আদেশ দিলেন, তাকে তার স্ত্রী, ছেলেমেয়ে আর সব কিছুসহ দাস হিসেবে বিক্রি করা হোক। সেই টাকা দিয়ে তার ঋণ শোধ করা হবে।"
+        },
+        "th": {
+          "L": "และเพราะเขาไม่มี[อะไร]จะใช้หนี้ นายจึงสั่งให้ขายตัวเขา และภรรยาและลูก ๆ และทุกสิ่งที่เขามี และให้ใช้หนี้",
+          "B": "เขาไม่มีทางใช้หนี้ได้ นายของเขาจึงสั่งให้ขายตัวเขา พร้อมทั้งภรรยา ลูก ๆ และทุกสิ่งที่เขามี เพื่อนำมาใช้หนี้",
+          "R": "คนรับใช้นั้นใช้หนี้ไม่ได้ กษัตริย์จึงสั่งให้ขายเขาเป็นทาส พร้อมกับภรรยา ลูก ๆ และทุกอย่างที่เขามี เงินนั้นจะนำมาใช้หนี้ที่เขาติดค้าง"
         }
       },
       "decisions": [
@@ -7885,6 +8518,25 @@
             "[a sua] mulher"
           ],
           "reason": "Portuguese uses the article where English needs \"his\", so \"a mulher\" needs no bracket; \"[com que]\" and \"[a dívida]\" are words Portuguese needs that the Greek lacks.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40018025009"
+          ],
+          "choice": "\"প্রভু\" (L); \"মনিব\" (B); \"রাজা\" (R)",
+          "alternatives": [],
+          "reason": "Style §4: a human master is মনিব, প্রভু at L where the master stands for God in a parable; R names the king, as the English Readable does.",
           "uncertain": false,
           "footnote": false
         }
@@ -8202,6 +8854,21 @@
           "L": "Kaya nagpatirapa ang alipin at yumukod sa harap niya, na sinasabi, 'Pagpasensiyahan mo ako, at babayaran ko sa iyo ang lahat.'",
           "B": "Dahil doon ay nagpatirapa ang lingkod sa harap niya at nagmakaawa, 'Bigyan mo po ako ng panahon, at babayaran ko ang lahat.'",
           "R": "Lumuhod ang lingkod sa harap ng hari at nagmakaawa, 'Pagpasensiyahan mo po ako. Babayaran ko po sa iyo ang lahat.'"
+        },
+        "ur": {
+          "L": "پس اس غلام نے گر کر اسے سجدہ کیا اور کہا، 'مجھے مہلت دے، میں تیرا سب قرض ادا کروں گا۔'",
+          "B": "اس پر وہ خادم اس کے آگے زمین پر گر پڑا اور منت کی، 'مجھے مہلت دیجیے، میں سب کچھ ادا کر دوں گا۔'",
+          "R": "خادم بادشاہ کے سامنے گھٹنوں کے بل گرا اور منت کی، 'مہربانی سے مجھ پر صبر کیجیے۔ میں آپ کا سب کچھ ادا کر دوں گا۔'"
+        },
+        "bn": {
+          "L": "তাই সেই দাস পড়ে গিয়ে তাঁকে প্রণাম করতে করতে বলল, 'আমার প্রতি ধৈর্য ধরুন, আর আমি আপনাকে সব শোধ করে দেব।'",
+          "B": "তখন দাসটি তাঁর সামনে মাটিতে লুটিয়ে পড়ে মিনতি করল, 'আমাকে একটু সময় দিন, আমি সব শোধ করে দেব।'",
+          "R": "দাসটি রাজার সামনে হাঁটু গেড়ে বসে অনুনয় করল, 'দয়া করে আমার প্রতি ধৈর্য ধরুন। আমি আপনাকে সব শোধ করে দেব।'"
+        },
+        "th": {
+          "L": "ทาสนั้นจึงหมอบลงกราบเขา พูดว่า ‘ขอทรงอดทนกับข้าพระองค์เถิด และข้าพระองค์จะใช้คืนทั้งหมด’",
+          "B": "คนรับใช้นั้นจึงทิ้งตัวลงกับพื้นต่อหน้าเขาและวิงวอนว่า ‘ขอทรงให้เวลาข้าพระองค์ แล้วข้าพระองค์จะใช้คืนทั้งหมด’",
+          "R": "คนรับใช้คุกเข่าลงต่อหน้ากษัตริย์และอ้อนวอนว่า ‘ขอทรงอดทนกับข้าพระองค์ด้วย ข้าพระองค์จะใช้คืนทุกอย่าง’"
         }
       },
       "decisions": [
@@ -8601,6 +9268,43 @@
           "reason": "A servant speaks to his master with deference at Balanced and Readable.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L"
+          ],
+          "category": "register",
+          "tokens": [
+            "n40018026001"
+          ],
+          "choice": "\"تو\" (L); \"آپ\" (B, R) from the servant to the king",
+          "alternatives": [],
+          "reason": "Urdu style section 6: a servant pleading with a king.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "register",
+          "tokens": [
+            "n40018026008",
+            "n40018026014"
+          ],
+          "choice": "The slave says \"আপনি\" to the king (ধরুন, দিন, আপনাকে); in 18:29 the fellow slave says \"তুমি\" (ধরো)",
+          "alternatives": [],
+          "reason": "Style §5: আপনি to rulers and from slaves to their master; তুমি between equals.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -8849,6 +9553,21 @@
           "L": "At ang panginoon ng aliping iyon, dahil nahabag, ay nagpalaya sa kaniya at ipinatawad sa kaniya ang utang.",
           "B": "Nahabag ang panginoon sa lingkod na iyon. Pinalaya niya ito at ipinatawad ang utang.",
           "R": "Naawa ang hari sa lingkod. Kaya pinalaya niya ito at pinatawad sa buong utang nito."
+        },
+        "ur": {
+          "L": "اس غلام کے مالک نے ترس کھا کر اسے چھوڑ دیا اور قرض بخش دیا۔",
+          "B": "مالک کو اس خادم پر ترس آیا۔ اس نے اسے آزاد کر دیا اور اس کا قرض معاف کر دیا۔",
+          "R": "بادشاہ کو خادم پر ترس آیا۔ اس لیے اس نے اسے جانے دیا اور اس کا سارا قرض معاف کر دیا۔"
+        },
+        "bn": {
+          "L": "আর সেই দাসের প্রভুর মমতা হল, তিনি তাকে ছেড়ে দিলেন, আর তার ঋণ ক্ষমা করলেন।",
+          "B": "সেই দাসের প্রতি মনিবের মনে করুণা জাগল। তিনি তাকে মুক্ত করে দিলেন আর তার ঋণ ক্ষমা করলেন।",
+          "R": "দাসটির জন্য রাজার মায়া হল। তাই তিনি তাকে ছেড়ে দিলেন, আর তার সমস্ত ঋণ ক্ষমা করে দিলেন।"
+        },
+        "th": {
+          "L": "และนายของทาสนั้นสงสาร จึงปล่อยเขาไปและยกหนี้ให้เขา",
+          "B": "นายสงสารคนรับใช้นั้น จึงปล่อยเขาเป็นอิสระและยกหนี้ให้",
+          "R": "กษัตริย์สงสารคนรับใช้ จึงปล่อยเขาไปและยกหนี้ทั้งหมดให้"
         }
       },
       "decisions": [
@@ -9085,6 +9804,25 @@
             "\"帳消しにして\""
           ],
           "reason": "The verb of Peter's question (18:21) and of 18:35 is kept, so the story stays tied to them (m3).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40018027001"
+          ],
+          "choice": "\"بخش دیا\" (L); \"معاف کر دیا\" (B, R)",
+          "alternatives": [],
+          "reason": "The same verb as Peter's question in 18:21 and the warning of 18:35, as the meaning decision notes; Urdu's معاف keeps the link at the Balanced and Readable levels.",
           "uncertain": false,
           "footnote": false
         }
@@ -9338,6 +10076,21 @@
           "L": "Ngunit paglabas ng aliping iyon, nakita niya ang isa sa kaniyang mga kapwa alipin na may utang sa kaniya na sandaang denaryo, at pagkasunggab sa kaniya ay sinakal [siya], na sinasabi, 'Bayaran mo ang anumang utang mo.'",
           "B": "Ngunit kalalabas pa lamang ng lingkod na iyon nang makita niya ang isa sa kaniyang mga kapwa lingkod na may utang sa kaniya na {{units:mga sandaang araw na sahod|sandaang denaryo}}. Sinunggaban niya ito sa leeg. 'Bayaran mo ang utang mo!' sabi niya.",
           "R": "Pagkatapos ay lumabas ang lingkod na iyon at nakita ang isa pang lingkod na may utang sa kaniya na {{units:mga sandaang araw na sahod|sandaang denaryo}}. Sinunggaban niya ito at sinimulang sakalin. Sinabi niya, 'Bayaran mo ang utang mo sa akin!'"
+        },
+        "ur": {
+          "L": "جب وہ غلام باہر نکلا تو اس کے ہم خدمتوں میں سے ایک اس کو ملا جس پر اس کے سو دینار آتے تھے، اور اس نے اس کو پکڑ کر اس کا گلا گھونٹا اور کہا، 'جو تیرے ذمے ہے ادا کر۔'",
+          "B": "لیکن وہ خادم ابھی باہر نکلا ہی تھا کہ اسے اپنا ایک ساتھی خادم ملا جس پر اس کا {{units:تقریباً سو دن کی مزدوری جتنا|سو دینار کا}} قرض تھا۔ اس نے اس کا گلا پکڑ لیا۔ 'جو تجھ پر میرا ہے ادا کر!' اس نے کہا۔",
+          "R": "پھر وہ خادم باہر گیا اور اسے ایک اور خادم ملا جس پر اس کا {{units:تقریباً سو دن کی مزدوری جتنا|سو دینار کا}} قرض تھا۔ اس نے اس آدمی کو پکڑ لیا اور اس کا گلا دبانے لگا۔ اس نے کہا، 'جو پیسے تجھ پر میرے ہیں وہ واپس کر!'"
+        },
+        "bn": {
+          "L": "কিন্তু সেই দাস বাইরে গিয়ে তার সহদাসদের মধ্যে এমন একজনকে পেল, যে তার কাছে একশো দিনার ধারত; আর তাকে ধরে তার গলা টিপতে লাগল, বলল, 'তুমি যা ধারো, শোধ করো।'",
+          "B": "কিন্তু সেই দাস বাইরে যেতে না যেতেই তার এক সহদাসের দেখা পেল, যে তার কাছে {{units:প্রায় একশো দিনের মজুরি|একশো দিনার}} ধারত। সে তার গলা চেপে ধরল। 'আমার পাওনা শোধ করো!' সে বলল।",
+          "R": "তারপর সেই দাস বাইরে গিয়ে আর একজন দাসকে পেল, যে তার কাছে {{units:প্রায় একশো দিনের মজুরি|একশো দিনার}} ধারত। সে লোকটিকে ধরে তার গলা টিপতে শুরু করল। সে বলল, 'আমার কাছে যা ধার করেছ, শোধ করো!'"
+        },
+        "th": {
+          "L": "แต่ทาสคนนั้นออกไปและพบเพื่อนทาสคนหนึ่งซึ่งเป็นหนี้เขาหนึ่งร้อยเดนาริอัน เขาจับคนนั้นและบีบคอ พูดว่า ‘ใช้หนี้ที่เจ้าติดอยู่มา’",
+          "B": "แต่พอคนรับใช้นั้นออกไป ก็พบเพื่อนคนรับใช้คนหนึ่งซึ่งเป็นหนี้เขา{{units:ค่าจ้างราวร้อยวัน|100 เดนาริอัน}} เขาคว้าคอคนนั้นและพูดว่า ‘ใช้หนี้ที่ติดข้ามา!’",
+          "R": "แล้วคนรับใช้นั้นออกไปและพบคนรับใช้อีกคนหนึ่งซึ่งเป็นหนี้เขา{{units:ค่าจ้างราวร้อยวัน|100 เดนาริอัน}} เขาคว้าตัวคนนั้นและเริ่มบีบคอ เขาพูดว่า ‘ใช้เงินที่เจ้าติดข้าคืนมา!’"
         }
       },
       "decisions": [
@@ -9777,6 +10530,83 @@
           "reason": "Coins are given as their value in wages by default with the coin as the alternative, as the style guide rules and as the English does here; the talents of 18:24 follow the English span in the same way.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "n40018028001"
+          ],
+          "choice": "{{units:تقریباً سو دن کی مزدوری جتنا|سو دینار کا}}; \"سو دینار\" (L)",
+          "alternatives": [],
+          "reason": "As the English: about a hundred days' wages by default, the coin as the alternative.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ur-2",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "register",
+          "tokens": [
+            "n40018028001"
+          ],
+          "choice": "\"تو\" at every level",
+          "alternatives": [],
+          "reason": "The servant's rough words to his fellow servant.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "n40018028014",
+            "n40018028015"
+          ],
+          "choice": "{{units:প্রায় একশো দিনের মজুরি|একশো দিনার}}; L \"একশো দিনার\"",
+          "alternatives": [],
+          "reason": "The English span and Terms 12.4 (denarius দিনার, not the Carey/BSI সিকি).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-2",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "register",
+          "tokens": [
+            "n40018028021"
+          ],
+          "choice": "The fellow slaves say \"তুমি\" to each other, even in anger",
+          "alternatives": [
+            "\"তুই\""
+          ],
+          "reason": "Style §5: তুমি between equals; তুই is kept for insults the Greek itself makes.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -10124,6 +10954,21 @@
           "L": "Kaya nagpatirapa ang kaniyang kapwa alipin at nagmakaawa sa kaniya, na sinasabi, 'Pagpasensiyahan mo ako, at babayaran kita.'",
           "B": "Nagpatirapa ang kaniyang kapwa lingkod at nagmakaawa sa kaniya, 'Bigyan mo ako ng panahon, at babayaran kita.'",
           "R": "Lumuhod ang lingkod na iyon at nagmakaawa sa kaniya, 'Pagpasensiyahan mo ako. Babayaran kita.'"
+        },
+        "ur": {
+          "L": "پس اس کے ہم خدمت نے اس کے آگے گر کر منت کی اور کہا، 'مجھے مہلت دے، میں تجھے ادا کر دوں گا۔'",
+          "B": "اس کا ساتھی خادم زمین پر گر پڑا اور اس سے منت کی، 'مجھے مہلت دو، میں تمہیں ادا کر دوں گا۔'",
+          "R": "دوسرا خادم گھٹنوں کے بل گرا اور اس کی منت کی، 'مہربانی سے مجھ پر صبر کرو۔ میں تمہیں واپس کر دوں گا۔'"
+        },
+        "bn": {
+          "L": "তাই তার সহদাস পড়ে গিয়ে তাকে মিনতি করে বলল, 'আমার প্রতি ধৈর্য ধরো, আর আমি তোমাকে শোধ করে দেব।'",
+          "B": "তার সহদাস মাটিতে লুটিয়ে পড়ে তাকে মিনতি করল, 'আমাকে একটু সময় দাও, আমি তোমার টাকা শোধ করে দেব।'",
+          "R": "অন্য দাসটি হাঁটু গেড়ে বসে তাকে অনুনয় করল, 'দয়া করে আমার প্রতি ধৈর্য ধরো। আমি তোমাকে শোধ করে দেব।'"
+        },
+        "th": {
+          "L": "เพื่อนทาสของเขาจึงหมอบลงอ้อนวอนเขาว่า ‘ขออดทนกับข้าพเจ้าเถิด และข้าพเจ้าจะใช้คืนให้ท่าน’",
+          "B": "เพื่อนคนรับใช้ทรุดตัวลงกับพื้นและวิงวอนเขาว่า ‘ขอเวลาให้ข้าพเจ้า แล้วข้าพเจ้าจะใช้คืนให้ท่าน’",
+          "R": "คนรับใช้อีกคนนั้นคุกเข่าลงอ้อนวอนเขาว่า ‘ขออดทนกับฉันด้วย ฉันจะใช้คืนให้’"
         }
       },
       "decisions": [
@@ -10266,6 +11111,25 @@
             "해라체 between fellow servants"
           ],
           "reason": "The plea is the same as the first servant's (meaning decision), and the English keeps the same words; Korean keeps them too, speech level included, so the reader hears the echo. A debtor begging his creditor naturally uses the deferential style.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40018029001"
+          ],
+          "choice": "The plea of 18:26",
+          "alternatives": [],
+          "reason": "Worded as the first servant's plea, as the meaning decision notes.",
           "uncertain": false,
           "footnote": false
         }
@@ -10494,6 +11358,21 @@
           "L": "Ngunit ayaw niya; sa halip ay umalis siya at ipinabilanggo ito hanggang sa mabayaran nito ang utang.",
           "B": "Ngunit ayaw niyang pumayag. Umalis siya at ipinabilanggo ang lalaki hanggang sa mabayaran ang utang.",
           "R": "Pero ayaw maghintay ng unang lingkod. Ipinabilanggo niya ang lalaki. Mananatili ito roon hanggang sa mabayaran nito ang utang."
+        },
+        "ur": {
+          "L": "مگر اس نے نہ مانا بلکہ جا کر اسے قید خانہ میں ڈال دیا کہ جب تک قرض ادا نہ کرے قید رہے۔",
+          "B": "لیکن اس نے ایک نہ سنی۔ اس نے جا کر اس آدمی کو قید میں ڈلوا دیا جب تک قرض ادا نہ ہو جائے۔",
+          "R": "لیکن پہلے خادم نے انتظار نہ کیا۔ اس نے دوسرے آدمی کو قید خانے میں ڈلوا دیا۔ وہ وہیں رہتا جب تک اپنا قرض واپس نہ کر دیتا۔"
+        },
+        "bn": {
+          "L": "কিন্তু সে রাজি হল না, বরং গিয়ে তাকে কারাগারে ফেলল, যতক্ষণ না সে পাওনা শোধ করে।",
+          "B": "কিন্তু সে কিছুতেই রাজি হল না। সে গিয়ে লোকটিকে কারাগারে ভরে দিল, যতদিন না ঋণ শোধ হয়।",
+          "R": "কিন্তু প্রথম দাসটি অপেক্ষা করতে রাজি হল না। সে অন্য লোকটিকে জেলে ভরে দিল। ঋণ শোধ না করা পর্যন্ত সে সেখানেই থাকবে।"
+        },
+        "th": {
+          "L": "แต่เขาไม่ยอม กลับไปจับคนนั้นขังคุกจนกว่าจะใช้หนี้ที่ติดอยู่",
+          "B": "แต่เขาไม่ยอมฟัง เขาไปจัดการให้คนนั้นถูกขังคุกจนกว่าจะใช้หนี้หมด",
+          "R": "แต่คนรับใช้คนแรกไม่ยอมรอ เขาให้คนนั้นถูกจับขังคุก ต้องอยู่ที่นั่นจนกว่าจะใช้หนี้ที่ติดอยู่"
         }
       },
       "decisions": [
@@ -10848,6 +11727,21 @@
           "L": "Kaya nang makita ng kaniyang mga kapwa alipin ang nangyari, lubha silang nalungkot, at pumunta sila at isinalaysay sa kanilang panginoon ang lahat ng nangyari.",
           "B": "Nang makita ng ibang mga lingkod ang nangyari, labis silang nabagabag. Pumunta sila sa kanilang panginoon at isinalaysay ang buong pangyayari.",
           "R": "Nakita ng ibang mga lingkod ang nangyari, at sumama nang husto ang loob nila. Kaya pumunta sila sa hari at sinabi ang lahat."
+        },
+        "ur": {
+          "L": "پس اس کے ہم خدمت یہ حال دیکھ کر بہت غمگین ہوئے، اور آ کر اپنے مالک کو سب کچھ جو ہوا تھا سنا دیا۔",
+          "B": "جب دوسرے خادموں نے دیکھا کہ کیا ہوا ہے تو وہ بہت پریشان ہوئے۔ وہ اپنے مالک کے پاس گئے اور اسے سارا ماجرا سنا دیا۔",
+          "R": "دوسرے خادموں نے دیکھا کہ کیا ہوا، اور وہ بہت پریشان ہوئے۔ اس لیے انہوں نے جا کر بادشاہ کو سب کچھ بتا دیا۔"
+        },
+        "bn": {
+          "L": "তাই তার সহদাসেরা যা ঘটেছিল তা দেখে ভীষণ দুঃখিত হল, আর গিয়ে যা যা ঘটেছিল সব তাদের প্রভুকে খুলে বলল।",
+          "B": "যা ঘটল তা দেখে অন্য দাসেরা খুব মর্মাহত হল। তারা তাদের মনিবের কাছে গিয়ে সমস্ত ঘটনা জানাল।",
+          "R": "অন্য দাসেরা যা ঘটল তা দেখে খুব কষ্ট পেল। তাই তারা গিয়ে রাজাকে সব কিছু বলে দিল।"
+        },
+        "th": {
+          "L": "เมื่อเพื่อนทาสของเขาเห็นสิ่งที่เกิดขึ้น ก็เสียใจยิ่งนัก และไปเล่าทุกสิ่งที่เกิดขึ้นให้นายของตนฟัง",
+          "B": "เมื่อคนรับใช้อื่น ๆ เห็นสิ่งที่เกิดขึ้น ก็ทุกข์ใจมาก พวกเขาไปหานายและเล่าเรื่องทั้งหมดให้ฟัง",
+          "R": "คนรับใช้อื่น ๆ เห็นสิ่งที่เกิดขึ้น และไม่สบายใจมาก พวกเขาจึงไปเล่าทุกอย่างให้กษัตริย์ฟัง"
         }
       },
       "decisions": [
@@ -11226,6 +12120,21 @@
           "L": "Pagkatapos ay ipinatawag siya ng kaniyang panginoon at sinabi sa kaniya, 'Masamang alipin! Ipinatawad ko sa iyo ang lahat ng utang na iyon, dahil nagmakaawa ka sa akin.",
           "B": "Kaya ipinatawag siya ng panginoon at sinabi sa kaniya, 'Masamang lingkod! Nagmakaawa ka sa akin, at ipinatawad ko sa iyo ang buong utang na iyon.",
           "R": "Pagkatapos ay ipinatawag ng hari ang lingkod. Sinabi niya rito, 'Napakasama mong lingkod! Nagmakaawa ka sa akin, kaya pinatawad kita sa lahat ng utang mo."
+        },
+        "ur": {
+          "L": "اس پر اس کے مالک نے اس کو پاس بلا کر اس سے کہا، 'اے شریر غلام! میں نے وہ سارا قرض تجھے اس لیے بخش دیا کہ تو نے میری منت کی تھی۔",
+          "B": "تب مالک نے اسے واپس بلوایا اور اس سے کہا، 'اے شریر خادم! تو نے میری منت کی، اور میں نے تیرا وہ سارا قرض معاف کر دیا۔",
+          "R": "پھر بادشاہ نے خادم کو اندر بلایا۔ اس نے اس سے کہا، 'اے برے خادم! تو نے مجھ سے مدد کی منت کی، اس لیے میں نے تیرا سارا قرض معاف کر دیا۔"
+        },
+        "bn": {
+          "L": "তখন তার প্রভু তাকে ডেকে তাকে বলেন, 'দুষ্ট দাস! তুমি আমাকে মিনতি করেছিলে বলে আমি তোমার সেই সমস্ত ঋণ ক্ষমা করেছিলাম।",
+          "B": "তখন মনিব তাকে ডেকে পাঠিয়ে বললেন, 'দুষ্ট দাস! তুমি আমার কাছে মিনতি করেছিলে, আর আমি তোমার ওই সমস্ত ঋণ ক্ষমা করে দিয়েছিলাম।",
+          "R": "তখন রাজা দাসটিকে ডেকে পাঠালেন। তিনি তাকে বললেন, 'তুমি একটা দুষ্ট দাস! তুমি আমার কাছে সাহায্য চেয়েছিলে, তাই আমি তোমার সব ঋণ ক্ষমা করে দিয়েছিলাম।"
+        },
+        "th": {
+          "L": "แล้วนายของเขาเรียกเขามาและพูดกับเขาว่า ‘เจ้าทาสชั่ว! เรายกหนี้ทั้งหมดนั้นให้เจ้า เพราะเจ้าอ้อนวอนเรา",
+          "B": "นายจึงให้เรียกเขากลับมาและพูดกับเขาว่า ‘เจ้าคนรับใช้ชั่ว! เจ้าวิงวอนเรา และเราก็ยกหนี้ทั้งหมดนั้นให้เจ้า",
+          "R": "แล้วกษัตริย์เรียกคนรับใช้นั้นเข้ามา เขาพูดว่า ‘เจ้าคนรับใช้ชั่ว! เจ้าอ้อนวอนให้เราช่วย เราจึงยกหนี้ทุกอย่างที่เจ้าติดเราให้"
         }
       },
       "decisions": [
@@ -11404,6 +12313,25 @@
           "choice": "『 opens here and 』 closes at the end of 18:33",
           "alternatives": [],
           "reason": "The master's rebuke runs over two sentences, so the inner bracket stays open, as in the English.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "register",
+          "tokens": [
+            "n40018032001"
+          ],
+          "choice": "\"تو\" from the king to the servant",
+          "alternatives": [],
+          "reason": "A master rebuking his servant; Urdu style section 6.",
           "uncertain": false,
           "footnote": false
         }
@@ -11719,6 +12647,21 @@
           "L": "Hindi ba dapat ay nahabag ka rin sa iyong kapwa alipin, gaya ng pagkahabag ko sa iyo?'",
           "B": "Hindi ba dapat ay naawa ka rin sa iyong kapwa lingkod, gaya ng pagkaawa ko sa iyo?'",
           "R": "Dapat sana ay naawa ka rin sa kapwa mo lingkod, gaya ng pagkaawa ko sa iyo.'"
+        },
+        "ur": {
+          "L": "کیا تجھے لازم نہ تھا کہ جیسا میں نے تجھ پر رحم کیا تو بھی اپنے ہم خدمت پر رحم کرتا؟'",
+          "B": "کیا تجھے اپنے ساتھی خادم پر ویسا ہی رحم نہیں کرنا چاہیے تھا جیسا میں نے تجھ پر کیا؟'",
+          "R": "تجھے دوسرے خادم پر رحم کرنا چاہیے تھا، جیسے میں نے تجھ پر رحم کیا۔'"
+        },
+        "bn": {
+          "L": "আমি যেমন তোমার প্রতি দয়া করেছিলাম, তেমনি তোমারও কি তোমার সহদাসের প্রতি দয়া করা উচিত ছিল না?'",
+          "B": "আমি তোমার প্রতি যে দয়া দেখিয়েছিলাম, সেই একই দয়া কি তোমার সহদাসকে দেখানো উচিত ছিল না?'",
+          "R": "আমি যেমন তোমাকে দয়া করেছিলাম, তেমনি তোমারও উচিত ছিল অন্য দাসটিকে দয়া করা।'"
+        },
+        "th": {
+          "L": "เจ้าไม่ควรเมตตาเพื่อนทาสของเจ้า เหมือนที่เราเมตตาเจ้าด้วยหรือ?’",
+          "B": "เจ้าไม่ควรเมตตาเพื่อนคนรับใช้ของเจ้าอย่างเดียวกับที่เราเมตตาเจ้าหรือ?’",
+          "R": "เจ้าควรเมตตาคนรับใช้อีกคนนั้น เหมือนที่เราเมตตาเจ้า’"
         }
       },
       "decisions": [
@@ -12113,6 +13056,21 @@
           "L": "At sa galit ng kaniyang panginoon ay ibinigay siya sa mga tagapagpahirap hanggang sa mabayaran niya ang lahat ng utang.",
           "B": "At sa galit ng panginoon ay ibinigay siya sa mga tagapagpahirap, upang manatili sa kanila hanggang sa mabayaran niya ang buong utang.",
           "R": "Galit na galit ang hari. Ibinigay niya ang lingkod sa mga taong magpapahirap sa kaniya sa bilangguan. Mananatili siya roon hanggang sa mabayaran niya ang lahat ng utang niya."
+        },
+        "ur": {
+          "L": "اور اس کے مالک نے خفا ہو کر اس کو جلادوں کے حوالے کیا کہ جب تک تمام قرض ادا نہ کرے قید رہے۔",
+          "B": "پھر مالک نے غصے میں آ کر اسے اذیت دینے والوں کے حوالے کر دیا، کہ وہ ان کے پاس رہے جب تک سارا قرض ادا نہ کر دے۔",
+          "R": "بادشاہ کو بہت غصہ آیا۔ اس نے خادم کو ایسے آدمیوں کے حوالے کر دیا جو قید خانے میں اسے اذیت دیتے۔ وہ وہیں رہتا جب تک اپنا سب قرض واپس نہ کر دیتا۔"
+        },
+        "bn": {
+          "L": "আর তার প্রভু রেগে গিয়ে তাকে নির্যাতনকারীদের হাতে তুলে দিলেন, যতক্ষণ না সে সমস্ত পাওনা শোধ করে।",
+          "B": "তখন মনিব রেগে গিয়ে তাকে নির্যাতনকারীদের হাতে তুলে দিলেন; সমস্ত ঋণ শোধ না করা পর্যন্ত সে তাদের কাছেই থাকবে।",
+          "R": "রাজা খুব রেগে গেলেন। তিনি দাসটিকে এমন লোকদের হাতে তুলে দিলেন, যারা জেলে তাকে যন্ত্রণা দেবে। সব ঋণ শোধ না করা পর্যন্ত তাকে সেখানেই থাকতে হবে।"
+        },
+        "th": {
+          "L": "และนายของเขาโกรธ จึงมอบเขาให้พวกผู้ทรมาน จนกว่าเขาจะใช้หนี้ทั้งหมดที่ติดอยู่",
+          "B": "แล้วนายซึ่งโกรธแล้วก็มอบเขาให้ผู้ทรมาน ให้อยู่กับคนพวกนั้นจนกว่าจะใช้หนี้คืนทั้งหมด",
+          "R": "กษัตริย์โกรธมาก เขามอบคนรับใช้นั้นให้คนที่จะทรมานเขาในคุก เขาต้องอยู่ที่นั่นจนกว่าจะใช้คืนทุกอย่างที่ติดค้าง"
         }
       },
       "decisions": [
@@ -12227,6 +13185,23 @@
             "\"옥졸\""
           ],
           "reason": "The torturers were jailers who used torture (meaning decision); Balanced names them as jailers.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40018034001"
+          ],
+          "choice": "\"جلاد\" (L); \"اذیت دینے والے\" (B, R)",
+          "alternatives": [],
+          "reason": "Jailers who used torture, as the meaning decision reads the torturers.",
           "uncertain": false,
           "footnote": false
         }
@@ -12494,6 +13469,21 @@
           "L": "Gayundin ang gagawin sa inyo ng aking Amang makalangit, kung hindi patatawarin ng bawat isa sa inyo ang kaniyang kapatid mula sa inyong mga puso.\"",
           "B": "Ganiyan din ang gagawin sa inyo ng aking Ama na nasa langit kung hindi ninyo patatawarin nang buong puso ang inyong kapatid, bawat isa sa inyo.\"",
           "R": "Ganiyan din ang gagawin sa inyo ng aking Ama na nasa langit kung hindi ninyo patatawarin nang taos-puso ang inyong kapatid.\""
+        },
+        "ur": {
+          "L": "میرا آسمانی باپ بھی تمہارے ساتھ اسی طرح کرے گا اگر تم میں سے ہر ایک {{gender:اپنے بھائی یا بہن|اپنے بھائی}} کو دل سے معاف نہ کرے۔\"",
+          "B": "اگر تم میں سے ہر ایک {{gender:اپنے بھائی یا بہن|اپنے بھائی}} کو دل سے معاف نہ کرے تو میرا آسمانی باپ بھی تمہارے ساتھ ایسا ہی کرے گا۔\"",
+          "R": "اور اگر تم {{gender:اپنے بھائی یا بہن|اپنے بھائی}} کو سچے دل سے معاف نہیں کرتے تو میرا آسمانی باپ بھی تمہارے ساتھ ایسا ہی کرے گا۔\""
+        },
+        "bn": {
+          "L": "তোমরা প্রত্যেকে যদি অন্তর থেকে নিজের {{gender:ভাই বা বোনকে|ভাইকে}} ক্ষমা না করো, তবে আমার স্বর্গীয় পিতাও তোমাদের প্রতি তেমনই করবেন।\"",
+          "B": "তোমরা প্রত্যেকে যদি মন থেকে নিজের {{gender:ভাই বা বোনকে|ভাইকে}} ক্ষমা না করো, তবে আমার স্বর্গস্থ পিতাও তোমাদের সঙ্গে ঠিক এমনই ব্যবহার করবেন।\"",
+          "R": "তোমরা যদি সত্যি সত্যি মন থেকে তোমাদের {{gender:ভাই বা বোনকে|ভাইকে}} ক্ষমা না করো, তবে আমার স্বর্গের পিতাও তোমাদের সঙ্গে একই কাজ করবেন।\""
+        },
+        "th": {
+          "L": "พระบิดาของเราผู้สถิตในสวรรค์ก็จะทรงทำกับท่านทั้งหลายอย่างนั้นด้วย ถ้าท่านแต่ละคนไม่ยกโทษให้พี่น้องของตนจากใจ”",
+          "B": "พระบิดาของเราในสวรรค์จะทรงทำกับพวกท่านในแบบเดียวกัน ถ้าพวกท่านแต่ละคนไม่ยกโทษให้พี่น้องของตนจากใจ”",
+          "R": "และพระบิดาของเราในสวรรค์จะทรงทำกับพวกท่านอย่างเดียวกัน ถ้าพวกท่านไม่ยกโทษให้พี่น้องจากใจจริง”"
         }
       },
       "decisions": [
