@@ -2680,6 +2680,89 @@ For reviewers:
 - 5:7 «باران‌های اول و آخر» (Literal): clear to Iranian readers, whose rains
   fall in the same seasons?
 
+### Ezekiel
+
+- Lord GOD: خداوند {{divine_name:خدا|یهوه}} throughout; the LORD alone is
+  {{divine_name:خداوند|یهوه}}. Son of man is «ای پسر انسان» at every
+  level. The hand of the LORD: دست {{divine_name:خداوند|یهوه}}.
+- Formulas: the word came, «کلام {{divine_name:خداوند|یهوه}} بر من نازل شد
+  و گفت:» (Literal) / «… به من رسید:» (Balanced) /
+  «{{divine_name:خداوند|یهوه}} این پیام را به من داد:» (Readable). Thus
+  says: «خداوند {{divine_name:خدا|یهوه}} چنین می‌گوید:». Declares: «…
+  می‌فرماید» after the saying (Literal, Balanced) and «… می‌گوید:» before
+  it (Readable). The recognition formula is «خواهید دانست که من
+  {{divine_name:خداوند|یهوه}} هستم» (Literal with [هستم]). The oath is
+  «[به] حیات خودم» (Literal) / «به حیات خودم سوگند» (Balanced) / «به حیات
+  خودم قسم» (Readable).
+- Rebellious house: خاندان عصیان (Literal) / خاندان سرکش (Balanced) /
+  «مردمی که از اطاعت سر باز می‌زنند» (Readable). House of Israel: خاندان
+  اسرائیل (Readable مردم اسرائیل). Watchman: دیده‌بان. Elders: مشایخ.
+- The visions: موجود زنده (living creature), کروبیان, چرخ‌ها; the expanse
+  is فلک (Literal) / گنبد; appearance is نما and likeness شباهت at
+  Literal, with freer wording at the other levels; جلال
+  {{divine_name:خداوند|یهوه}}; the Spirit or wind that lifts the prophet
+  is روح. Breath in chapter 37 is دم (Literal, Balanced) / نفس (Readable).
+- Idols: بت‌های پلید (Literal) / بت‌ها. Abominations: کارهای کراهت‌آور
+  (Readable نفرت‌انگیز). The image of jealousy: تمثال غیرت. To profane:
+  بی‌حرمت کردن. Iniquity: تقصیر (Literal) / گناه. Statutes: فریضه‌ها
+  (Readable دستورها).
+- Chapters 16 and 23: روسپیگری and روسپی at Literal and Balanced; the
+  Readable speaks of unfaithfulness to a husband and of lovers
+  (بی‌وفایی, معشوق‌ها) and keeps the comparison plain without the coarser
+  words. اهوله and اهولیبه are kept as names.
+- Prince (nasi): سرور (Literal, Balanced) / فرمانروا (Readable), for the
+  prince of chapters 44 to 48, for Zedekiah and for Gog («سرور بزرگ ماشک
+  و توبال»). My servant David: خادم من داود. Covenant of peace: عهد
+  سلامتی (Literal) / عهد صلح (Balanced) / پیمان صلح (Readable).
+- Sheol: شئول (Literal, Balanced) / گور (Readable). The pit: گودال. The
+  world below: جهان زیرین, زمین زیرین.
+- Temple vision (40 to 48): the house is خانه (Literal) / معبد; sanctuary
+  مقدس (Literal) / مکان مقدس (Balanced) / معبد (Readable); the main hall
+  هیکل (Literal) / تالار اصلی (Balanced) / اتاق اصلی (Readable); holy of
+  holies قدس‌الاقداس (Literal) / مقدس‌ترین مکان; court صحن (Readable
+  حیاط); porch ایوان; alcove غرفه (Readable اتاقک); jamb جرز (Readable
+  پایهٔ کناری); chambers حجره‌ها (Literal) / اتاق‌ها; altar hearth آتشدان
+  مذبح.
+- Measures: the Literal keeps ذراع, نی, کف دست, ایفه, بت, حومر, کر, هین,
+  شکل, جیره and منا. The Balanced and Readable carry units spans with a
+  metric default, for example {{units:حدود ۳٫۲ متر|یک نی}}. The cubit of
+  the vision is the long cubit (a cubit and a handbreadth), reckoned at
+  about 53 centimeters, so the reed of six cubits is about 3.2 meters.
+  Ephah and bath are about 22 liters, a hin about 4 liters, a homer or
+  kor about 220 liters.
+- Offerings follow Leviticus: قربانی سوختنی, قربانی گناه, قربانی جبران,
+  هدیهٔ آردی, قربانی‌های سلامتی, هدیهٔ ریختنی. Passover: پسح.
+- Stones in 28:13: عقیق سرخ، یاقوت زرد، زمرد، زبرجد، جزع، یشم، یاقوت
+  کبود، فیروزه، بریل.
+- Gender spans follow the English, with
+  {{gender:اسرائیلیان|بنی‌اسرائیل}} at Balanced and Readable and
+  بنی‌اسرائیل without a span at Literal. Fathers: پدران (Literal) / نیاکان.
+- Quotation marks, numbers in words, and آن‌گاه and آن‌جا with a
+  half-space follow the other Persian books.
+
+Names: حزقیال پسر بوزی, نهر کبار (Balanced آبراههٔ کبار), تل‌ابیب, یهویاکین, اهوله, اهولیبه,
+صور, صیدون, کوب, ممفیس, صوعن, تبس, سین (Readable پلوسیوم), آون, فی‌بست,
+تحفنحیس, فتروس, عیلام, ماشک, توبال, جوج, ماجوج, جومر, بیت‌توجرمه,
+همون‌جوج, همونه, صادوق, عربه, عین‌جدی, عین‌عجلایم, دریای بزرگ (Readable
+دریای مدیترانه), حتلون, لبو حمات, صدد, بیروته, سبرایم, حصر تیکون, حوران,
+حصر عینان, جلعاد, تامار, مریبهٔ قادش, وادی مصر. Tribes: دان، اشیر،
+نفتالی، منسی، افرایم، روبین، یهودا، بنیامین، شمعون، یساکار، زبولون، جاد،
+لاوی.
+
+For reviewers:
+
+1. Is «ای پسر انسان» right at the Readable too, or would «ای انسان» or
+   «ای آدمیزاد» read more naturally for God's address to the prophet?
+2. Is the Readable of chapters 16 and 23 (unfaithfulness and lovers
+   instead of روسپیگری) clear enough, or too soft for the passage?
+3. The prince is سرور at Literal and Balanced and فرمانروا at Readable.
+   Would رئیس or شاهزاده serve better?
+4. The temple words (هیکل, غرفه, جرز, حجره, ایوان) are a first choice.
+   Would a reader used to the older Persian Bibles expect other words?
+5. Is «حدود ۵۳ سانتی‌متر» for the long cubit the right basis for the
+   metric defaults in chapters 40 to 48?
+6. Is «بت‌های پلید» a fair Literal for Ezekiel's scornful word for idols?
+
 ### 1 Peter
 
 - Place names follow Acts 2:9 (پونتوس, غلاطیه, کاپادوکیه, آسیا, بیطینیا);
