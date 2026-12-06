@@ -2532,3 +2532,78 @@ Reviewer questions for Numbers:
    are not sandy deserts?
 8. Numbers 31 describes killing the Midianite women and boys. Is the R
    wording too blunt or too soft for a Thai reader?
+
+### Deuteronomy
+
+Follows the Genesis to Numbers conventions (offering and tabernacle
+terms, units, names in THSV 2011 forms without hyphens). Deuteronomy
+keeps the Hebrew chapter division (13:1-19, 23:1-26, 28:69, 29:1-28).
+
+Register: Moses speaks to Israel as ข้าพเจ้า and calls them ท่าน or
+ท่านทั้งหลาย at L, พวกท่าน at B and R. "The LORD your God" is the
+divine_name span + พระเจ้าของท่าน; "our God" is พระเจ้าของเรา. When God
+speaks to Israel through Moses (for example 29:4-5, "I led you"), God
+is เรา. God speaks to Moses and Joshua as เรา / เจ้า. Prayers use
+ข้าพระองค์, and "Lord GOD" and "O LORD" are ข้าแต่ + span. In the song
+(32) and the blessing (33), Israel and the tribes are addressed as เจ้า,
+as in Hebrew poetry; Moses' prose speeches keep ท่าน. The future king
+of Israel (17) is plain. Quotes nest “ ‘ “ as in Genesis; Moses' long
+speeches open once and close once (5:1 to 26:19, 27:12 to 28:68, 29:1
+to 30:20).
+
+| English | Thai | Where |
+| --- | --- | --- |
+| the Ten Words | ถ้อยคำสิบประการ (L, B) / พระบัญญัติสิบประการ (R) | 4-5, 10 |
+| statutes and rulings | กฎเกณฑ์และคำตัดสิน (L, B) / กฎหมายและข้อบังคับ (R) | throughout |
+| law (torah) | บทบัญญัติ (L, B) / คำสอน (R) | throughout |
+| sojourner | คนต่างด้าว (L, B) / คนต่างถิ่น (R) | throughout |
+| fatherless | ลูกกำพร้าพ่อ (L) / ลูกกำพร้า (B) / เด็กที่ไม่มีพ่อ (R) | throughout |
+| Levitical priests | ปุโรหิตชาวเลวี (L, B) / ปุโรหิตจากเผ่าเลวี (R) | throughout |
+| the place the LORD will choose to make his name dwell | ...เพื่อให้พระนามของพระองค์สถิตที่นั่น (L) / ...เป็นที่สถิตของพระนามของพระองค์ (B, R) | throughout |
+| golden calf | รูปหล่อ (L) / รูปเคารพหล่อด้วยโลหะ (B) / รูปเคารพโลหะ (R) | 9 |
+| stiff-necked | คอแข็ง (L, B) / ดื้อรั้น (R) | 9-10, 31 |
+| ark of acacia wood | หีบไม้กระถินเทศ | 10 |
+| Asherah pole; pillar | เสาอาเชราห์ (R เสาที่ใช้นมัสการเจ้าแม่อาเชราห์); เสาศักดิ์สิทธิ์ (L, B) / เสาหิน (R) | throughout |
+| tithe | สิบลด (L, B) / หนึ่งในสิบ (R) | throughout |
+| contribution of your hand | เครื่องบูชายกจากมือของท่าน (L) / ของถวายที่ท่านแยกไว้ (B) / ของถวายพิเศษ (R) | 12 |
+| abomination | สิ่งน่ารังเกียจ (L, B) / น่าขยะแขยง (R) | throughout |
+| detestable things (idols) | สิ่งน่าสะอิดสะเอียน (L, B) | 29, 32 |
+| release (15:1) | การปลดปล่อย (L) / การยกหนี้ (B, R) | 15, 31 |
+| Weeks; Booths; solemn assembly | เทศกาลสัปดาห์; เทศกาลอยู่เพิง; การประชุมสง่า | 16, 31 |
+| officials | เจ้าหน้าที่ | throughout |
+| occult practices (18:10-11) | ทำนาย, หมอดู, ผู้ถือโชคลาง, ผู้ใช้เวทมนตร์, ผู้ร่ายมนตร์, คนทรง, หมอผี, ผู้สอบถามคนตาย | 18 |
+| cult prostitute; price of a dog | โสเภณีประจำวิหาร; ค่าตัวของสุนัข (L) / ค่าจ้างของชายขายตัว (B) | 23 |
+| scale disease | โรคผิวหนังสะเก็ด (L) / โรคผิวหนังร้ายแรง (B, R) | 24 |
+| assembly of the LORD | ที่ประชุมของ (span) | 23 |
+| Amen | อาเมน | 27 |
+| the Rock (God) | พระศิลา | 32 |
+| Jeshurun | เยชูรูน (R อิสราเอล) | 32-33 |
+| Sheol | แดนคนตาย (L) / หลุมศพ (B, R), as Genesis | 32 |
+| wormwood | บอระเพ็ด (L) / ขมขื่น (B) | 29 |
+| Thummim and Urim | ทูมมิมและอูริม | 33 |
+| Aram-naharaim | อารัมนาหะราอิม (L, B) / เมโสโปเตเมีย (R) | 23 |
+
+Units at B and R: silver in grams and kilograms ({{units:เงินประมาณ
+1.15 กิโลกรัม|เงิน 100 เชเขล}}, {{units:เงินประมาณ 575 กรัม|เงิน 50
+เชเขล}}). The curse list in 27:15-26 repeats one formula with
+"อาเมน" in ‘ ’ at every level.
+
+Reviewer questions for Deuteronomy:
+
+1. Moses calls Israel ท่าน in prose but the song and blessing (32-33)
+   use เจ้า. Is the switch natural, or should the poems keep ท่าน?
+2. Where Moses speaks God's words in the first person (29:4-5), God is
+   เรา while Israel is still ท่าน. Does that read clearly?
+3. Torah is บทบัญญัติ at L and B but คำสอน at R. Is คำสอน too weak for
+   "this book of the law" (28-31)?
+4. The release of debts (15) is การปลดปล่อย at L. Is การยกหนี้ better
+   at every level?
+5. "The place the LORD will choose to make his name dwell" has a
+   different wording at L and at B/R. Are both clear?
+6. The occult list in 18:10-11 uses eight separate terms. Are any of
+   them unfamiliar or overlapping for Thai readers?
+7. The price of a dog (23:19) is ค่าตัวของสุนัข at L and explained at
+   B. Is the B wording acceptable for church reading?
+8. Eye for eye (19:21) and some name lists still match other Thai
+   Bibles word for word because the wording is fixed. Is that
+   acceptable, or should even these be varied?
