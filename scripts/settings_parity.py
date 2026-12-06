@@ -75,6 +75,7 @@ DOCUMENTED = {
     ("tl", "gender"): "docs/tagalog-style.md section 8: Tagalog words for people are mostly inclusive",
     ("id", "gender"): "docs/indonesian-style.md section 8: Indonesian words for people are already inclusive",
     ("ar", "deity_pronoun"): "docs/arabic-style.md section 8: Arabic has no capitals and no reverent pronoun",
+    ("ar", "gender"): "docs/arabic-style.md section 8: Arabic words for people are mostly already inclusive",
     ("pa", "christos"): "docs/punjabi-style.md section 8: ਮਸੀਹ is both the name and the word Messiah",
     ("pa", "deity_pronoun"): "docs/punjabi-style.md section 8: Gurmukhi has no capitals",
     ("pa", "gender"): "docs/punjabi-style.md section 8: Punjabi nouns for people are often already inclusive",
