@@ -23,7 +23,8 @@ concurrency:
 jobs:
   check:
     name: Check the live site
-    runs-on: ubuntu-latest
+    # Playwright 1.55 has no Chromium for ubuntu-latest (26.04) yet.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7

@@ -469,6 +469,20 @@ class ValidateTest(unittest.TestCase):
         for level in "LBR":
             self.assertTrue(any(e.startswith(f"renderings.ha.{level}: a look-alike") for e in errors), errors)
 
+    def test_urdu_letters_and_digits_are_urdu(self):
+        # Urdu's yeh, kaf, heh and digits, not the Arabic look-alikes an
+        # Arabic keyboard or an old converter types.
+        record = next(r for r in example_records() if r["id"] == "JHN.1.3.s1")
+        record["renderings"]["ur"] = {level: text + " \u06cc\u06d2\u06a9\u06c1\u06be \u06f4"
+                                      for level, text in record["renderings"]["en"].items()}
+        self.assertEqual(validate.validate_record(record), [])
+        record["renderings"]["ur"]["L"] += " \u0647"
+        record["renderings"]["ur"]["B"] += " \u064a"
+        record["renderings"]["ur"]["R"] += " \u0664"
+        errors = validate.validate_record(record)
+        for level in "LBR":
+            self.assertTrue(any(e.startswith(f"renderings.ur.{level}: the Arabic") for e in errors), errors)
+
     def test_renderings_hold_no_direction_marks(self):
         record = next(r for r in example_records() if r["id"] == "JHN.1.3.s1")
         record["renderings"]["en"]["L"] += "\u200f"
