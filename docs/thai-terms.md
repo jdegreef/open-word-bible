@@ -2007,3 +2007,40 @@ Reviewer questions for 2 John:
    has at Literal?
 5. Verse 12 Literal "paper and ink" is กระดาษและหมึก. Papyrus was
    meant; is กระดาษ fine?
+
+### 3 John
+
+| English | Thai | Where |
+| --- | --- | --- |
+| the elder | ผู้ปกครอง, as 2 John | 1 |
+| Beloved / Dear friend | ท่านที่รัก (L) / เพื่อนที่รัก (B, R) | 2, 5, 11 |
+| walk in the truth | เดินอยู่ในความจริง (L, B) / ดำเนินชีวิตตามความจริง (R) | 3-4 |
+| brothers | พี่น้อง (L, B) / ผู้เชื่อ (R) | 3, 5, 10 |
+| church | คริสตจักร | 6, 9-10 |
+| the Name | พระนาม; Readable พระนามของพระเยซู | 7 |
+| Gentiles / pagans | คนต่างชาติ (L) / คนที่ไม่รู้จักพระเจ้า (B) / คนที่ไม่ใช่ผู้เชื่อ (R) | 7 |
+| support | อุปถัมภ์ (L, B) / ช่วยเหลือ (R) | 8 |
+| fellow workers | เพื่อนร่วมงาน | 8 |
+| friends | มิตรสหาย (L) / เพื่อนๆ (B, R), as John 15 | 15 |
+
+Names: กายอัส, ดิโอเตรเฟส, เดเมตริอัส.
+
+Register and style in 3 John:
+
+- The elder writes as ข้าพเจ้า and calls Gaius ท่าน at every level.
+- "Mouth to mouth" (14) is ปากต่อปาก at Literal and ต่อหน้า at
+  Balanced and Readable, as in 2 John 12.
+- No run of 15 words or more is shared with the Thai Bibles compared,
+  so nothing was reworded.
+
+Reviewer questions for 3 John:
+
+1. The elder says ท่าน to Gaius, his "dear friend" and one of his
+   "children" (verse 4). Is ท่าน too distant? Would เจ้า or คุณ suit
+   a senior writing to a younger friend?
+2. Verse 2 "your soul" is จิตวิญญาณของท่าน at Literal and Balanced.
+   Is that the natural word beside สุขภาพ?
+3. Verse 13 "ink and pen" is หมึกและปากกา. A reed pen was meant; is
+   ปากกา fine?
+4. Verse 15 Readable "say hello" is ฝากสวัสดี. Is that too casual
+   beside the rest of the letter?
