@@ -2919,6 +2919,39 @@ For reviewers:
 - 2 «کامیاب باشی ... چنان‌که جانت کامیاب است» (Literal): natural, or is
   «خوب باشی» (Balanced) better at every level?
 
+### Obadiah
+
+- Obadiah: عوبدیا. Esau: عیسو; Mount Esau: کوه عیسو. Edom is addressed as
+  تو throughout.
+- Verses 1-5 run parallel to Jeremiah 49:9, 14-16 and share its wording
+  where the Hebrew is the same: «خبری از جانب
+  {{divine_name:خداوند|یهوه}} شنیده‌ایم», «قاصدی به میان قوم‌ها فرستاده
+  شده است» (Balanced پیک), «در میان قوم‌ها کوچک ساخته‌ام», «گستاخی دلت تو را
+  فریفته است» (Balanced غرور دلت), «در شکاف‌های صخره», «از آن‌جا تو را فرود
+  خواهم آورد», انگورچینان, خوشه‌ها.
+- Verses 12-14: the Literal keeps the Hebrew prohibitions («منگر», «شادی
+  مکن», «داخل مشو»); Balanced and Readable follow the English "you should
+  not have" with «نمی‌بایست …» / «نباید …».
+- The day of the LORD: روز {{divine_name:خداوند|یهوه}}. Day of distress:
+  روز تنگی. Day of disaster: روز بلا.
+- Possess (yarash, 17-20): تصرف کردن (Literal, Balanced) / گرفتن
+  (Readable). Deliverers (21): رهانندگان. The kingship: پادشاهی.
+- Negev: نگب. Shephelah: شفله (Readable: کوهپایه‌های غربی). Sons of Judah /
+  Israel (12, 20): بنی‌یهودا, بنی‌اسرائیل at Literal with no span.
+
+Names: عوبدیا, ادوم, عیسو, تیمان, یعقوب, یوسف, اورشلیم, یهودا, صهیون, نگب,
+شفله, افرایم, سامره, بنیامین, جلعاد, صرفه, سفاراد.
+
+For reviewers:
+
+- Verses 12-14: is the contrast between the Literal prohibitions and the
+  Balanced «نمی‌بایست» acceptable, or should the Literal also read as past?
+- Verse 7 «مردان هم‌صلح تو» (Literal) for "the men of your peace": clear
+  enough beside the Balanced «دوستانت»?
+- Verse 20 سفاراد and صرفه: are these the forms Persian readers know
+  (1 Kings 17:9 on main has صرفه)?
+- Verse 21 رهانندگان for "deliverers": would نجات‌دهندگان be more natural?
+
 ### Jude
 
 - یهودا, brother of یعقوب; doulos: برده (Literal) / خادم, as James 1:1.
