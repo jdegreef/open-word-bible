@@ -321,10 +321,12 @@ of the Hausa churches, not a coinage.
   ya zaɓa* the first time in a passage, with a decision.
 - **`deity_pronoun`**: none (section 4).
 - **`gender`**: where the English has a gender span and Hausa wording
-  differs, Hausa has one too: `{{gender:mutane|maza}}` for ἄνθρωποι meaning
-  people, `{{gender:ʼyanʼuwa|ʼyanʼuwa maza}}` where the English offers
-  "brothers and sisters | brothers". Where the Hausa word is already
-  inclusive in both readings (*mutum*, *kowa*, *wanda*), Hausa has no span.
+  differs, Hausa has one too: `{{gender:ʼyanʼuwa|ʼyanʼuwa maza}}` where the
+  English offers "brothers and sisters | brothers", and
+  `{{gender:ɗanʼuwansa ko ʼyarʼuwarsa|ɗanʼuwansa}}` for the singular. Where
+  the Hausa word is already inclusive in both readings (*mutum*, *mutane*
+  for ἄνθρωποι, *kowa*, *wanda*, *ɗa*, *ʼyaʼya*, and the generic masculine
+  pronoun), Hausa has no span; a decision says so once in each passage.
 - **`units`**: as the English, with Hausa figures: `{{units:kimanin mita
   90|kamu 200}}`, `{{units:kimanin kilomita 3|stadiya 25}}`; the figures of
   `docs/adding-a-language.md` section 10 for dry and liquid measures. The
@@ -446,5 +448,6 @@ Hausa stemmer: Hausa uses `owb_simple`.
 ## 16. Status
 
 Registered 2026-12-03 with the interface catalog, book names, grammar
-words and this brief. No Hausa text yet; Matthew, Mark, Luke and John
-follow, one book per pull request.
+words and this brief. Matthew drafted 2026-12-03 (all 1,083 records, with
+headings and chapter summaries); Mark, Luke and John follow, one book per
+pull request.
