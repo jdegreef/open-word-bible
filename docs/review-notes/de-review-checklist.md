@@ -71,4 +71,4 @@ The familiar passages, against Luther 2017 and the Einheitsübersetzung for
 originality: Matthew 5-7 (the Lord's Prayer, the Beatitudes), Luke 2, Luke
 15, John 1:1-18, 3:16, 14, and the passion narratives; in the Old Testament
 Genesis 1, Psalm 23, Isaiah 53. The overlap report in each book's pull
-request lists the longest runs shared with Luther 1912 and Elberfelder 1905.
+request lists the longest runs shared with the Elberfelder 1905 and Luther 1545 (modern spelling).
