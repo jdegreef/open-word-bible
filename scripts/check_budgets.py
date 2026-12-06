@@ -86,11 +86,13 @@ BUDGETS = {
     # on 2026-12-03 for Bengali as a reading language, about as big as
     # Punjabi's folder was before its first books, with room for the Gospels;
     # +180 MB the same day for Urdu, its folder about as big as Persian's
-    # before its first books; +200 MB on 2026-12-05 for Thai, with room for
-    # the Gospels].
+    # before its first books; +150 MB the same day for Hausa (Latin script),
+    # its folder about as big as Tagalog's before its first books, with room
+    # for the Gospels; +200 MB on 2026-12-05 for Thai, with room for the
+    # Gospels].
     # Grows with each book translated and each language added. Languages
     # added at the same time each add their own increment.
-    "site_total": 5730 * MB,
+    "site_total": 5880 * MB,
     # Everything a first visit to John 3 in English downloads before a verse
     # is tapped: the page, each script and style sheet it names, the reader
     # data and the fonts it preloads (first_visit_gz). Not the fonts that

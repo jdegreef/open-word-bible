@@ -106,9 +106,11 @@ _BENGALI = str.maketrans({"\u09cd": None, "\u09bc": None, "\u0981": None, "\u09c
 
 
 def words(text):
-    """The words of text, apostrophes kept inside words, Arabic, Gurmukhi
-    and Bengali folded; Thai cut into words (or clusters, see above)."""
-    text = _ARABIC_MARKS.sub("", text.replace("’", "'")).translate(_ARABIC_LETTERS).translate(_GURMUKHI)
+    """The words of text, apostrophes kept inside words (Hausa's letter ʼ
+    read as one), Arabic, Gurmukhi and Bengali folded; Thai cut into words
+    (or clusters, see above)."""
+    text = text.replace("’", "'").replace("ʼ", "'")
+    text = _ARABIC_MARKS.sub("", text).translate(_ARABIC_LETTERS).translate(_GURMUKHI)
     text = unicodedata.normalize("NFC", text).translate(_BENGALI)
     out = []
     for word in _WORD.findall(text):

@@ -34,6 +34,7 @@ Each language has two files:
 | Tagalog | [tl-review-checklist.md](tl-review-checklist.md) (an outline written before drafting and before registration) | `tl-uncertain.md`, once books are drafted |
 | Persian | [fa-review-checklist.md](fa-review-checklist.md) (an outline written before drafting and before registration) | `fa-uncertain.md`, once books are drafted |
 | Punjabi | [pa-review-checklist.md](pa-review-checklist.md) (an outline written before drafting) | `pa-uncertain.md`, once books are drafted |
+| Hausa | [ha-review-checklist.md](ha-review-checklist.md) (an outline written before drafting) | `ha-uncertain.md`, once books are drafted |
 | Urdu | [ur-review-checklist.md](ur-review-checklist.md) (an outline written before drafting) | `ur-uncertain.md`, once books are drafted |
 | Bengali | [bn-review-checklist.md](bn-review-checklist.md) (an outline written before drafting) | `bn-uncertain.md`, once books are drafted |
 | Thai | [th-review-checklist.md](th-review-checklist.md) (an outline written before drafting) | `th-uncertain.md`, once books are drafted |
