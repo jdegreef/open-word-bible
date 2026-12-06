@@ -140,8 +140,11 @@ The Noto Project Authors, Amharic in Noto Serif Ethiopic and Noto Sans
 Ethiopic, Copyright 2022 The Noto Project Authors, and Hindi in Noto Serif
 Devanagari and Noto Sans Devanagari, Copyright 2022 The Noto Project Authors,
 Punjabi in Noto Serif Gurmukhi and Noto Sans Gurmukhi, Copyright 2022 The
-Noto Project Authors, and Arabic and Persian in Noto Naskh Arabic and Noto
-Sans Arabic, Copyright 2022 The Noto Project Authors, and the Hausa letters
+Noto Project Authors, Bengali in Noto Serif Bengali and Noto Sans Bengali,
+Copyright 2025 The Noto Project Authors, Thai in Noto Serif Thai and Noto Sans
+Thai, Copyright 2022 The Noto Project Authors, Arabic and Persian in Noto Naskh Arabic and Noto
+Sans Arabic, Copyright 2022 The Noto Project Authors, Urdu in Noto
+Nastaliq Urdu, Copyright 2022 The Noto Project Authors, and the Hausa letters
 ɓ and ɗ in Noto Serif, Copyright 2022 The Noto Project Authors. Headings are set in Fraunces, Copyright 2020 The
 Fraunces Project Authors, and the interface in Hanken Grotesk, Copyright 2021
 The Hanken Grotesk Project Authors, with Cyrillic and the Hausa hooked letters in Noto Sans, Copyright 2022
