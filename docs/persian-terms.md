@@ -286,7 +286,7 @@ The style guide's section 11 table holds. The rest:
 | Hebrew (English) | Persian |
 |---|---|
 | *lamnatseach* (For the director) | برای رهبر سرایندگان |
-| *mizmor* (a psalm) | مزمور (مزمور داوود) |
+| *mizmor* (a psalm) | مزمور (مزمور داود) |
 | *shir* (a song) | سرود |
 | *maskil*, *miktam*, *shiggayon* | where the English transliterates: مَسکیل, مِکتام, شِگایون; where it translates, translated as the English level |
 | *tefillah* (a prayer) | دعا |
@@ -1972,6 +1972,63 @@ For reviewers:
   پارس و ماد. Haman's sons: فرشنداتا، دلفون، اسفاتا، فوراتا، ادلیا،
   اریداتا، فرمشتا، اریسای، اریدای، ویزاتا.
 
+### Malachi
+
+- Chapters follow the Hebrew numbering used in the content files: English
+  chapter 4 is 3:19 to 24. The chapter summaries keep four entries.
+- Oracle: وحی (Readable پیام), as in Nahum, Habakkuk and Zechariah. "Says
+  {{divine_name:خداوند|یهوه}} لشکرها": می‌گوید; the Readable closes with
+  «این را … می‌گوید.» The disputation pattern keeps one verb pair: «اما
+  می‌گویید: چگونه …؟» (Literal) / «می‌پرسید: از چه راه …؟» (Balanced).
+- 1:2 to 3: «یعقوب را دوست داشتم، اما از عیسو نفرت داشتم», the wording of
+  Romans 9:13; the Readable says «یعقوب را برای محبت برگزیدم، اما عیسو را
+  رد کردم».
+- Adon alone is خداوند without a span (1:6, 3:1); master: آقا. Table of
+  the LORD: سفرهٔ {{divine_name:خداوند|یهوه}} (Readable مذبح). Governor:
+  والی, as in Haggai. Offering (minhah): هدیه. Polluted: آلوده; profane:
+  بی‌حرمت کردن.
+- Covenant with Levi: عهد من با لاوی (Readable قبیلهٔ لاوی). Instruction
+  (torah) in 2:6 to 9: تعلیم; 3:22 تورات موسی (Literal) / شریعت موسی.
+  Messenger: پیام‌آور in 2:7 and 3:1, the word of Matthew 11:10 and Mark
+  1:2. Temple in 3:1: هیکل (Literal) / معبد.
+- Faithless: خیانت کردن (Literal) / بی‌وفایی کردن (Balanced, Readable).
+  Wife of your youth: زن جوانی‌ات; wife by covenant: زن عهد تو (Literal) /
+  همسر هم‌پیمان (Balanced). 2:16: the Literal keeps the third person «[او]
+  از طلاق نفرت دارد»; the Balanced and Readable say «من از طلاق نفرت دارم»,
+  as the English levels do.
+- Refiner's fire: آتش زرگر; fullers' soap: صابون گازران (Literal) / صابون
+  جامه‌شویان (Balanced). Sons of Levi, sons of Jacob: بنی‌لاوی, بنی‌یعقوب at
+  Literal with no span.
+- Rob: غارت کردن (Literal) / دزدیدن از (Balanced, Readable). Tithe: عشر
+  (Literal) / ده‌یک (Balanced) / یک‌دهم (Readable), as in Deuteronomy;
+  contribution: هدیهٔ افراشتنی (Literal) / هدیه‌ها. Storehouse: خانهٔ
+  خزانه (Literal) / انبار. Windows of heaven: روزنه‌های آسمان, as in
+  Genesis 7:11.
+- Book of remembrance: کتاب یادگاری. Treasured possession: خزانهٔ خاص
+  (Literal) / گنج خاص, as in Exodus 19:5. Sun of righteousness: آفتاب
+  عدالت. Devoted to destruction (herem): «[به] حرام زدن» (Literal) /
+  نابودی کامل (Balanced).
+- Gender spans: 2:10 Literal {{gender:با یکدیگر|هر کس با برادر خود}} and
+  3:24 Literal {{gender:فرزندان|پسران}}; the other levels say فرزندان.
+
+Names: ملاکی, عیسو, یعقوب, ادوم, لاوی, یهودا, اورشلیم, موسی, حوریب, ایلیا.
+
+For reviewers:
+
+- Elijah is ایلیا here, as in Kings, while the Persian New Testament has
+  الیاس (Matthew 11:14, 17:10 to 12). Should the two be linked by a note,
+  or should one form be used throughout?
+- 1:3 «از عیسو نفرت داشتم» (Literal, Balanced): is نفرت داشتم too strong
+  beside the Readable «رد کردم»?
+- 2:15 is difficult in the Hebrew. Please check that the three levels read
+  as one sense: God made the couple one, seeking godly offspring.
+- 2:16 Literal «خشونت را بر جامهٔ خود می‌پوشاند»: is the image understood?
+- 3:8 «غارت کردن» (Literal) and «دزدیدن از» (Balanced) for robbing God:
+  which is more natural?
+- 3:17 «خزانهٔ خاص» (Literal): is گنج خاص better at every level?
+- 3:24 Literal «زمین را [به] حرام بزنم» keeps herem as in Joshua; is it
+  clear without the Balanced beside it?
+
 ### 1 Thessalonians
 
 - Paul, Silvanus and Timothy say ما and address the church as شما.
@@ -2058,6 +2115,71 @@ For reviewers:
   Readable level plain enough for new readers?
 - 38:32: is مزاروت acceptable at Literal, or should it be glossed?
 
+### Psalms
+
+- Titles: «برای رهبر سرایندگان»; «مزمور داود» (Literal, Balanced) / «سرودی
+  از داود» (Readable); «از داود»; مسکیل and مکتام are kept at Literal and
+  Balanced, and the Readable says «سرودی برای آموختن». Songs of Ascents:
+  «سرود درجات» / «سرودی برای سفر رو به بالا به اورشلیم» (Readable). Tune
+  names are transliterated at Literal (یونت‌ایلم‌رحوقیم) and translated at
+  Readable. سلاه is kept.
+- The divine name is always {{divine_name:خداوند|یهوه}}, vocative «ای
+  {{divine_name:خداوند|یهوه}}»; the short form is {{divine_name:خداوند|یاه}}.
+  Hallelujah is fixed as «{{divine_name:خداوند|یاه}} را ستایش کنید». Adonai
+  is خداوندگار so that it stays distinct from the name ("my Lord" خداوندگار
+  من); Adonai Yahweh is «خداوندگار {{divine_name:خدا|یهوه}}». "My lord" for
+  the king (110:1) is سرور من.
+- Most High: متعال (Literal) / خدای متعال (Balanced) / «خدایی که بالاتر از
+  همه است» (Readable). Yahweh of Armies: «{{divine_name:خداوند|یهوه}} لشکرها».
+  Mighty One of Jacob: قدیر یعقوب / خدای توانای یعقوب (Readable).
+- Hesed: محبت وفادارانه (Literal) / محبت پایدار (Balanced) / محبت همیشگی
+  (Readable). The thanks refrain (106:1, 107:1, 118, 136) is worded the
+  same way each time at each level.
+- Blessed (ashre): خوشا به حال (Literal) / چه خوشبخت (Balanced) / «زندگی
+  به‌راستی نیکوست برای» (Readable). "Bless the LORD, my soul": «ای جان من،
+  … را متبارک بخوان» (Literal, Balanced) / «با همهٔ وجودم … را می‌ستایم»
+  (Readable).
+- Psalm 119, the eight words: شریعت (Literal, Balanced) / تعلیم (Readable)
+  for instruction; شهادت‌ها / احکام / «آنچه اعلام کرده‌ای» for testimonies;
+  دستورها precepts; فریضه‌ها (Literal, Balanced) / قانون‌ها (Readable)
+  statutes; فرمان‌ها commands; داوری‌ها (Literal, Readable) / حکم‌ها
+  (Balanced) judgments; کلام word; گفته (Literal) / وعده saying. "Give me
+  life": «مرا زنده ساز» (Literal) / «به من زندگی ببخش».
+- Sheol: شئول (Literal) / عالم مردگان (Balanced) / جایگاه مردگان
+  (Readable). The pit: چاه / گودال مرگ / گور. Sea of Reeds: دریای نی
+  (Literal) / دریای سرخ.
+- Nations قوم‌ها, peoples ملت‌ها. The arrogant: متکبران (Literal) / مغروران.
+  Anointed: مسیح او (Literal) / مسح‌شدهٔ او. Melchizedek (110:4): «به رتبهٔ
+  ملکیصدق» / «کاهنی همانند ملکیصدق» (Readable).
+- Instruments: بربط (lyre), چنگ (harp), دف, سنج, نی, «شیپور شاخ قوچ».
+  Cedar: سرو آزاد. لویاتان, رهب.
+- Generic "man" takes a gender span where the English has one:
+  {{gender:کسی|مردی}}, {{gender:انسان|مرد}}, {{gender:آدمیزاد|پسر انسان}},
+  {{gender:آدمیزادگان|پسران انسان}}, {{gender:برادران و خواهران|برادران}},
+  {{gender:فرزندان|پسران}}. Where Persian او or خود already carries no
+  gender, a rendering decision says so instead of a span.
+- Poetry: each level keeps the same number of `\q` line breaks as the
+  English at that level.
+
+Names: داود, آساف, پسران قورح, حیمان ازراحی, ایتان ازراحی, یدوتون, ابشالوم,
+شائول, دوآغ ادومی, زیفیان, صهیون, حوریب, بعل فغور, فینحاس, مریبه, داتان,
+ابیرام, سیحون, عوج, اموریان, باشان, حرمون, افراته, یعار, ماشک, قیدار, نگب.
+
+For reviewers:
+
+- Is خداوندگار a natural way to keep Adonai apart from the divine name, or
+  does it sound too courtly beside خداوند?
+- Readable ashre «زندگی به‌راستی نیکوست برای …» avoids خوشا به حال; does it
+  read as Persian or as a calque?
+- «محبت وفادارانه» is long for a refrain sung 26 times in Psalm 136; would
+  «محبت او» with a note serve the Literal level better?
+- Psalm 119: are فریضه‌ها, دستورها, فرمان‌ها and احکام distinct enough to
+  the ear for the eight-word pattern to be heard?
+- The Readable titles for the Songs of Ascents are long; is «سرود زائران»
+  an acceptable shorter form?
+- Poetic register: the Literal keeps omitted copulas in brackets; check
+  that the Balanced lines scan when read aloud.
+
 ### 2 Thessalonians
 
 - Follows 1 Thessalonians: شما for the church,
@@ -2083,6 +2205,102 @@ For reviewers:
   be بی‌قانونی / شرارت?
 - 2:7: does «آن که باز می‌دارد» read naturally for the restrainer?
 - 3:10: is «نخورد نیز» natural at Literal, or should it say «نباید بخورد»?
+
+### Proverbs
+
+- Wisdom: حکمت. Discipline (musar): تأدیب, with اصلاح often at Readable.
+  Understanding: فهم. Insight: بصیرت. Knowledge: معرفت (Literal) / دانش.
+  Prudence: زیرکی. Discretion: تدبیر or دوراندیشی. Counsel: مشورت.
+- The fear of the LORD: «ترس {{divine_name:خداوند|یهوه}}» (Literal,
+  Balanced); Readable says «{{divine_name:خداوند|یهوه}} را با هیبت حرمت
+  نهادن».
+- The simple: ساده‌دلان (Literal) / ساده‌لوحان (Balanced); Readable follows
+  the English with «کسانی که هر چیزی را باور می‌کنند». Fool: نادان for all
+  the Hebrew words for fool. "Lacking heart": بی‌دل (Literal) / بی‌عقل.
+  Mocker: تمسخرگر. Sluggard: تنبل. Diligent: کوشا. Gossip: سخن‌چین.
+- Righteous: پارسا / پارسایان (Literal, Balanced) / نیکان or «کسانی که کار درست
+  می‌کنند» (Readable). Wicked: شریر(ان) (Literal, Balanced) / بدکاران
+  (Readable). Upright: راستکاران. Righteousness is عدالت beside انصاف for justice; the
+  Righteous One of 21:12 is آن عادل. Blameless: بی‌عیب / درستکاران. Treacherous:
+  خیانتکاران.
+- Abomination: مکروه (Literal); Balanced and Readable say بیزار است or
+  نفرت‌انگیز. Hesed: محبت وفادارانه / محبت پایدار / محبت وفادار.
+- Sheol: شئول (Literal) / عالم مردگان (Balanced) / گور (Readable). Abaddon:
+  ابدون (Literal) / جای هلاکت. The pit: چاه / گودال مرگ.
+- The strange woman: زن بیگانه; the foreign woman: زن غریبه; Balanced often
+  says «زنی که از آن تو نیست». A capable wife (12:4, 31:10): زن توانا
+  (Literal) / زن شایسته.
+- "My son": «ای پسرم» (Literal) / «پسرم». Blessed (ashre): خوشا به حال
+  (Literal) / چه خوشبخت (Balanced) / به‌راستی شادند (Readable).
+- Surety: ضامن شدن, with دست دادن for striking hands. Tree of life: درخت
+  حیات. Proverbs: مثل‌ها, with «سخنان حکیمانه» at Readable. Torah in
+  chapters 28 and 29: شریعت (Literal) / تعلیم خدا.
+- Generic "a man" takes a gender span where the English Literal has one on
+  a noun: {{gender:کسی|مردی}}, {{gender:آدمی|مرد}}, {{gender:شخص|مرد}},
+  {{gender:مردمان|مردان}}, {{gender:فرزندان|پسران}}. Where the English
+  span is only a pronoun, Persian او, خود and the verb carry no gender, and
+  a rendering decision on the record says so.
+- Strong drink: مسکر (Literal, Balanced) / آبجو (Readable). Coral: مرجان.
+  Wormwood: افسنتین. Rock badger (30:26): گورکن کوهی. Leech: زالو. Lizard
+  (30:28): مارمولک.
+- Numerical sayings (6:16, 30:15-31): Literal and Balanced keep «سه چیز …
+  چهار چیز»; Readable says «سه چیز، بلکه چهار چیز».
+
+Names: سلیمان, داود, حزقیا, آگور پسر یاقه, ایتیئیل, اوکال, لموئیل.
+
+For reviewers:
+
+- Is نادان strong enough for the fool of Proverbs, who is morally stubborn
+  and not only ignorant, or would احمق or ابله be better in some places?
+- تأدیب for musar: is it natural to a modern reader, or should Balanced
+  also use اصلاح or تربیت?
+- The fear of the LORD at Readable, «با هیبت حرمت نهادن»: clear, or too
+  heavy for the plain level?
+- 30:26: is گورکن کوهی understood, or is there a better common name for the
+  rock hyrax?
+- 31:10: زن توانا (Literal) and زن شایسته (Balanced, Readable) for the
+  "wife of strength"; is there a better pair?
+- The two-line sayings keep the Hebrew order at Literal; do any read as
+  awkward Persian that should be marked for smoothing?
+
+### Haggai
+
+- Haggai: حجی. Zerubbabel son of Shealtiel: زروبابل پسر شئلتیئیل. Joshua son
+  of Jehozadak: یشوع پسر یوصاداق, as in Ezra. Darius: داریوش. Governor: والی
+  (Ezra, Nehemiah). High priest: کاهن اعظم.
+- The house (bayit): خانه at Literal and Balanced, معبد in the Readable
+  where the English has "temple". The temple (hekal, 2:15, 18): هیکل
+  (Literal) / معبد (Balanced, Readable).
+- "By the hand of Haggai": به دست حجی (Literal) / به واسطهٔ حجی.
+- "Set your heart on your ways" (1:5, 7; 2:15, 18): «دل خود را بر راه‌های
+  خود بگذارید» (Literal) / «دربارهٔ شیوهٔ زندگی خود خوب بیندیشید»
+  (Balanced) / «خوب فکر کنید …» (Readable).
+- "Thus says the LORD of hosts": «{{divine_name:خداوند|یهوه}} لشکرها چنین
+  می‌گوید:». "Declares" is می‌فرماید and "says" is می‌گوید; in Balanced and
+  Readable the clause moves to the head of its sentence or follows as «این
+  را … می‌گوید», and the number of divine-name spans matches the English.
+- Remnant of the people: باقی‌ماندهٔ قوم (Literal) / بقیهٔ قوم (Balanced).
+  2:14 "this people … this nation": این قوم … این ملت.
+- 2:6 matches Hebrews 12:26: «یک بار دیگر … خواهم لرزاند». 2:7 treasures of
+  all the nations: گنجینه‌های همهٔ قوم‌ها. 2:9 peace (shalom): سلامتی
+  (Literal) / صلح و سلامتی (Balanced) / صلح و آرامش (Readable).
+- 2:17 blight and mildew: باد سموم و یرقان (Literal) / باد سموم و زنگ
+  گیاه (Balanced), as in Deuteronomy 28:22 and 1 Kings 8:37. 2:23 signet
+  ring: انگشتر مهر (Jeremiah 22:24); my servant: خادم من.
+- No gender spans: the English spans at 1:9 and 2:12 sit on "their/his",
+  which Persian خود does not mark.
+
+Names: حجی, داریوش, زروبابل, شئلتیئیل, یشوع, یوصاداق, یهودا, مصر.
+
+For reviewers:
+
+- هیکل at Literal for the temple building: is the older word welcome, or
+  should all levels use معبد?
+- 1:9 «من بر آن دمیدم»: clear that God blew the harvest away?
+- 2:7 گنجینه‌ها follows the English "treasures"; the traditional reading
+  "the desire of all nations" is not kept. Add a note?
+- 2:15, 18 the Literal «دل خود را بگذارید از این روز و پیش از آن / پس از
+  آن» is stiff; acceptable for the Literal?
 
 ### 1 Timothy
 
@@ -2116,6 +2334,91 @@ For reviewers:
   خادم?
 - 1:10: is the wording for arsenokoitai clear without being crude?
 
+### Ecclesiastes
+
+- Qoheleth: جامعه (Literal), the traditional Persian name of the speaker
+  and the book; the Teacher: معلم (Balanced, Readable).
+- Hebel, "breath": دم at every level, so the refrain stays one word:
+  «دم دم‌ها … همه چیز دم [است]» (Literal) / «دم بر دم … همه چیز دمی است»
+  (Balanced); Readable follows the English with «هیچ چیز نمی‌پاید … چون
+  دمی می‌گذرد». The traditional بطالت ("futility") is not used, because
+  the English keeps the image and leaves the sense open.
+- Chasing of wind: «در پی باد دویدن» (Literal) / «دویدن در پی باد»
+  (Balanced) / «مانند تلاش برای گرفتن باد» (Readable).
+- Under the sun: زیر آفتاب; Readable says «اینجا بر زمین» or «در این
+  جهان». Under the heavens: زیر آسمان‌ها.
+- Toil: زحمت, زحمت کشیدن (Literal) / کار سخت (Balanced, Readable). Gain:
+  سود. Portion: نصیب (Literal) / سهم (Balanced); Readable says «چیزی که
+  زندگی به آنان می‌دهد». Task: مشغله (Literal) / کار. Vexation: آزردگی.
+- Fate (miqreh): سرنوشت. Time and chance (9:11): وقت و پیشامد. Eternity
+  (3:11): ابدیت.
+- "I said in my heart": «در دل خود گفتم» (Literal) / «با خود گفتم». Heart
+  as the seat of thought is دل at Literal and ذهن at Balanced.
+- Fool: نادان; folly: حماقت, with نادانی at Readable. Madness: دیوانگی.
+- Fear God: از خدا ترسیدن (Literal, Balanced) / «خدا را با هیبت حرمت
+  نهادن» (Readable). There is no divine name in the book.
+- Sheol (9:10): شئول / عالم مردگان / گور.
+- Generic "man": {{gender:آدمی|مرد}}, {{gender:کسی|مردی}},
+  {{gender:آدمیزادگان|پسران انسان}} for "sons of men", and
+  {{gender:آدمیان|بنی‌آدم}} at Balanced in 7:29, wherever the English has a
+  span on a noun. Pronoun-only spans need none in Persian and carry a
+  rendering decision.
+- 2:8 concubines: متعه‌ها (Literal, Balanced), as in Esther; Readable says
+  حرم‌سرا. 12:5 caper-berry: میوهٔ کبر. 12:11 goads: سیخک.
+
+Names: جامعه, داود, اورشلیم, اسرائیل.
+
+For reviewers:
+
+- Is دم clear for hebel without vowel marks, especially «دم دم‌ها» in 1:2
+  and 12:8, or would نفس or بخار read more surely?
+- جامعه at Literal and معلم at Balanced and Readable: is the switch between
+  levels confusing?
+- «در پی باد دویدن»: natural, or is «به دنبال باد دویدن» better?
+- 3:11 ابدیت for olam: is «حس ابدیت» at Balanced the right gloss?
+- 12:3-6, the poem of old age: the images are kept as images at every
+  level; does the Readable need more help?
+
+### Zephaniah
+
+- Zephaniah: صفنیا. 1:1 names: کوشی, جدلیا, امریا, حزقیا, یوشیا, آمون, as
+  in Kings.
+- The day of the LORD: روز {{divine_name:خداوند|یهوه}}; the Readable's
+  "the day when the LORD shows his anger" is «روزی که … خشم خود را نشان
+  می‌دهد». Sweep away (1:2-3): روفتن (Literal, Balanced) / جارو کردن
+  (Readable). Punish (paqad): مجازات کردن.
+- 1:4 idol-priests: کاهنان بت‌پرست, as in 2 Kings 23:5. 1:5 host of heaven:
+  لشکر آسمان. 1:10 Fish Gate: دروازهٔ ماهی (Nehemiah 3:3); Second Quarter:
+  محلهٔ دوم (2 Kings 22:14). 1:11 the Mortar: هاون.
+- 1:12 «بر درد خود غلیظ شده‌اند» (Literal) keeps the wine-dregs image; the
+  English gender span is kept there as {{gender:کسانی|مردانی}}. 2:8-9
+  "sons of Ammon": بنی‌عمون at Literal with no span, عمونیان at Balanced.
+- 1:18; 3:8 fire of his jealousy: آتش غیرت او; Readable خشم غیورانه.
+- Nations (goyim): قوم‌ها; peoples (ammim, 3:9, 20): ملت‌ها. At 2:9 "my
+  people … my nation" is «قوم من … ملت من», since قوم من is fixed for "my
+  people". Coastlands (2:11): جزیره‌ها (Literal) / کرانه‌های دوردست
+  (Balanced).
+- Restore fortunes (2:7; 3:20): بخت … را بازگرداندن; Readable «دوباره
+  روزهای خوش دادن». Remnant: باقی‌مانده (Literal) / بازماندگان (Balanced).
+- 2:15 «منم، و جز من دیگر کسی نیست» matches Isaiah 47:8. Daughter of
+  Zion: دختر صهیون (Literal, Balanced) / مردم صهیون (Readable).
+- "Declares the LORD": می‌فرماید, moved to the head of the sentence in
+  Balanced and Readable (می‌گوید in the Readable); 3:20 "says": می‌گوید.
+
+Names: صفنیا, کوشی, جدلیا, امریا, حزقیا, یوشیا, آمون, بعل, غزه, اشقلون,
+اشدود, عقرون, کریتیان, کنعان, فلسطینیان, موآب, عمون, سدوم, عموره, کوشیان,
+آشور, نینوا, صهیون.
+
+For reviewers:
+
+- 1:5 «به پادشاه خود سوگند می‌خورند»: the Hebrew can also be read as the
+  god Milcom; the Persian follows the English "their king". Add a note?
+- 2:14 خارپشت and جغد بیابان for two uncertain animal names: acceptable?
+- 3:9 «به یک دوش» (Literal) for "with one shoulder": clear beside the
+  Balanced «دوش به دوش»?
+- 3:17 «در محبت خود خاموش خواهد بود»: does the Literal read naturally?
+- 3:18 is very difficult in Hebrew; please check all three levels.
+
 ### 2 Timothy
 
 - Follows 1 Timothy: Paul says تو to Timothy; فرزند / پسر for teknon; سخنان
@@ -2142,6 +2445,94 @@ For reviewers:
 - 2:24: does «بردهٔ خداوند» at Literal sound harsh next to the common
   «بندهٔ خداوند»?
 
+### Song of Songs
+
+- Title: غزل غزل‌ها. No speaker labels are added; the Persian second person
+  does not show gender, so who is speaking rests on the headings and on
+  words such as عروس, محبوب and یار.
+- Dodi, "my beloved" (her word for him): محبوب من (Literal, Balanced) /
+  دلدار من (Readable, where the English says "my love"). Rayati, "my
+  companion" (his word for her): یار من (Literal) / نازنین من (Balanced,
+  Readable, "my darling").
+- Dodim, "lovemaking": عشق‌ورزی (Literal) / عشق (Balanced, Readable).
+  Ahavah, "love": عشق. Sick with love (2:5, 5:8): بیمار عشق (Literal) / از
+  عشق بی‌تابم (Balanced) / از عشق ناتوان شده‌ام (Readable).
+- "Whom my soul loves": «آن که جانم دوستش می‌دارد»; Readable says «آن که
+  با همهٔ دل دوستش دارم».
+- Daughters of Jerusalem: دختران اورشلیم (Literal) / زنان اورشلیم. Young
+  women: دوشیزگان. My sister, bride: «ای خواهر من، ای عروس» (Literal) /
+  «خواهر من، عروس من» (Balanced); Readable says «عروس من، که چون خواهر
+  برایم عزیزی».
+- The oath refrain (2:7, 3:5, 8:4) is worded the same each time: «عشق را
+  برمینگیزید و بیدار مکنید تا خود بخواهد» (Literal). So is «تا روز دم بزند
+  و سایه‌ها بگریزند» (2:17, 4:6).
+- Animals: غزال (gazelle), گوزن (stag), ماده‌آهوان دشت (does of the field),
+  بچه‌آهو (fawn), قمری (turtledove), کبوتر (dove).
+- Plants and spices: سوسن (lily), گل زعفران شارون (crocus of Sharon), حنا,
+  سنبل (nard), مر, کندر, زعفران, نی خوش‌بو (calamus), دارچین, عود (aloes),
+  مهرگیاه (mandrake), انار, سرو آزاد (cedar), صنوبر (cypress).
+- 3:7 litter: تخت روان; 3:9 carriage: کجاوه. Veil: روبند. 6:8 concubines:
+  متعه‌ها. 5:14: یاقوت کبود (Literal) / لاجورد (Balanced).
+- 8:6: the Literal keeps the divine name, «شعلهٔ {{divine_name:خداوند|یاه}}»;
+  Balanced and Readable follow the English "a mighty flame". Sheol there is
+  شئول / عالم مردگان / گور. Jealousy: غیرت (Literal) / شور.
+
+Names: سلیمان, قیدار, عین‌جدی, شارون, بتر, جلعاد, لبنان, امانه, سنیر, حرمون,
+صهیون, ترصه, عمی‌ناداب, شولمیت, محنایم, حشبون, بت‌ربیم, کرمل, دمشق,
+بعل‌هامون, ترشیش.
+
+For reviewers:
+
+- محبوب / دلدار for him and یار / نازنین for her: are these the right pairs,
+  and is it clear enough who speaks without labels?
+- عشق‌ورزی at Literal for dodim: acceptable in a Bible read aloud, or should
+  Literal also say عشق?
+- 2:1 گل زعفران شارون for "crocus of Sharon": would readers expect the
+  traditional نرگس شارون?
+- 1:5 «سیاه [هستم] من و دلربا»: is سیاه right at Literal, with سیه‌چرده at
+  Balanced?
+- The body imagery (4:5, 7:2-9) is kept as plainly as the English at every
+  level; is any wording too blunt for public reading?
+
+### Habakkuk
+
+- Habakkuk: حبقوق. Oracle (1:1): وحی. Chaldeans: کلدانیان (Literal,
+  Balanced); the Readable has بابلیان as the English has Babylonians. The
+  Chaldean nation is singular او in the Literal, as in Hebrew, and plural
+  آنها in Balanced and Readable.
+- 2:4: «پارسا به وفاداری خود زیست خواهد کرد». The verb matches the New
+  Testament quotations (Romans 1:17, Galatians 3:11, Hebrews 10:38), which
+  have به ایمان after the Greek; here the Hebrew emunah is وفاداری. No
+  gender span: خود carries none.
+- 1:5 is quoted in Acts 13:41 from the Greek; the Persian keeps «در شگفت
+  شوید» and «در روزگار شما کاری می‌کنم» in common.
+- 2:14 follows Isaiah 11:9: «چنان که آب‌ها دریا را می‌پوشاند» (Literal),
+  «که دریا از آب پر است» (Balanced).
+- Nations (goyim): قوم‌ها; peoples (ammim): ملت‌ها; leummim (2:13):
+  طایفه‌ها. Instruction (torah, 1:4): تعلیم. Violence (hamas): خشونت.
+- Woe (2:6-19): «وای بر» / Readable «چه هولناک خواهد بود برای». Sheol:
+  شئول (Literal, Balanced) / گور (Readable). Carved image بت تراشیده, cast
+  image بت ریخته‌شده (Balanced تمثال فلزی).
+- 3:1 shigionoth: شگیونوت, after شگایون in Psalm 7. Selah: سلاه. 3:19 «برای
+  رهبر سرایندگان: با سازهای زهی» as in Psalm 4.
+- 3:13 your anointed: مسیح خود (Literal) / مسح‌شدهٔ خود (Balanced) /
+  پادشاه برگزیدهٔ خود (Readable). 3:19 "GOD my Lord": «{{divine_name:خدا|یهوه}}،
+  خداوند من» (Literal), «خداوند {{divine_name:خدا|یهوه}}» (Balanced,
+  Readable).
+
+Names: حبقوق, کلدانیان, لبنان, تیمان, فاران, کوشان, مدیان.
+
+For reviewers:
+
+- 2:4 وفاداری beside the New Testament's ایمان: is the link to Romans 1:17
+  still plain to a Persian reader, or should a note be added?
+- 1:11 and 2:5 are difficult in Hebrew; the Persian follows the English
+  renderings. Please check they read sensibly.
+- 2:16 «نامختونی‌ات آشکار شود» for "be exposed as uncircumcised": clear?
+- 3:1 شگیونوت: transliterate, or follow the Readable's «مانند سرود»?
+- 3:9 «تیرها به کلامی سوگند داده شدند» (Literal): too obscure even for the
+  Literal?
+
 ### Titus
 
 - Follows 1-2 Timothy: Paul says تو to Titus; مشایخ (1:5) and ناظر (1:7)
@@ -2164,6 +2555,123 @@ For reviewers:
 - 2:5 «کدبانو» at Literal: natural, or too old-fashioned?
 - 1:12: is «شکم‌پرستان تنبل» right for the Cretan proverb?
 
+### Isaiah
+
+- LORD of hosts: {{divine_name:خداوند|یهوه}} لشکرها (Literal, Balanced) /
+  «{{divine_name:خداوند|یهوه}}، فرماندهٔ لشکرهای آسمان،» (Readable). Lord
+  GOD: خداوند {{divine_name:خدا|یهوه}}. Adonai alone is خداوند without a
+  span; Yah is یاه.
+- Titles of God: قدوس اسرائیل (Holy One of Israel), قادر یعقوب / قادر
+  اسرائیل (Mighty One), فدیه‌دهنده (Redeemer; the Readable sometimes unfolds
+  it as «همان که … را می‌رهاند»), نجات‌دهنده (Savior), صخره (Rock). To
+  redeem: فدیه دادن (Literal, Balanced) / بازخریدن or رهانیدن (Readable).
+  The ransomed: بازخریدگان.
+- The servant is خادم throughout (خادم من, خادمم داود, خادم خود یعقوب; the
+  servants of God in 54:17 and 65:8 to 15 are خادمان), matching the
+  quotation in Matthew 12:18. Officials speaking of themselves in chapters
+  36 and 37 say بندگانت. Cyrus as God's anointed (45:1): مسیح خود (Literal)
+  / مسح‌شدهٔ خود.
+- Righteousness: God's own or saving righteousness is عدالت (خدای عادل;
+  the Readable often says «آنچه درست است»); human righteousness is پارسایی
+  and the righteous are پارسایان. Where justice and righteousness stand
+  as a pair, justice is عدالت and righteousness پارسایی. The servant in
+  53:11 is «آن عادل» who makes many عادل.
+- Hesed: محبت وفادارانه (Literal) / محبت پایدار (Balanced) / محبت همیشگی
+  (Readable). Peace: سلامتی (Literal) / صلح.
+- Iniquity: تقصیر (Literal) / گناه. Transgression: سرکشی. Sheol: شئول
+  (Literal, Balanced) / گور (Readable). Remnant: باقیمانده, باقیماندگان.
+  Instruction (torah): تعلیم. Oracle: وحی (Literal) / پیام.
+- Formulas: «{{divine_name:خداوند|یهوه}} چنین می‌گوید:» (thus says);
+  «… می‌فرماید» after the saying for "declares the LORD" at Literal and
+  Balanced, and «… می‌گوید:» before it at Readable; در آن روز (Readable در
+  آن زمان); the woe cry is «وای،» (Literal) / «وای بر» (Balanced) / «چه
+  هولناک خواهد بود برای» (Readable); "Look" is اینک (Literal) / بنگرید
+  (Balanced) / نگاه کنید (Readable).
+- Quotation marks: the oracles as a whole take none. Speech quoted inside
+  them takes « », and a quotation inside « » takes “ ”, as in the other
+  Persian books. Chapters 36 to 39 reuse the Persian wording of 2 Kings 18
+  to 20 where the Hebrew is the same.
+- Daughter Zion: دختر صهیون (Literal, Balanced) / مردم صهیون (Readable).
+  Nations: قوم‌ها; peoples: ملت‌ها. Coastlands: کرانه‌ها (Readable
+  سرزمین‌های دوردست). Chaldeans: کلدانیان (Readable بابلیان). Signal flag:
+  پرچم نشانه.
+- 7:14: زن جوان at every level; عمانوئیل. 9:5 Literal: مشاور شگفت، خدای
+  قدیر، پدر جاودان، سرور صلح. 14:12: ای درخشنده، پسر سپیده‌دم. 62:4
+  Literal keeps حفصیبه and بعوله; the other levels translate the names.
+  65:16: خدای آمین (Readable «خدایی که امین و راست است»).
+- Gender spans follow the English: {{gender:فرزندان|پسران}},
+  {{gender:مردم|مردان}}, {{gender:برادران و خواهرانتان|برادرانتان}}, and
+  {{gender:اسرائیلیان|بنی‌اسرائیل}} at Balanced and Readable; the Literal
+  says بنی‌اسرائیل without a span.
+- Trees and plants: سرو آزاد (cedar), صنوبر (juniper), سرو (cypress), آس
+  (myrtle), نارون (elm), شمشاد (box tree), بلوط (oak). Strong drink: مسکرات
+  (Literal) / آبجو. Winepress: چرخشت.
+- Creatures: سرافین, لویاتان, رهب (the sea monster and the nickname of
+  Egypt, not راحاب), جاندار شب (34:14), تیرمار, زغن.
+- David is spelled داود, as in the other Old Testament books.
+
+Names: اشعیا پسر آموص, عزیا, یوتام, آحاز, حزقیا, رصین, فقح پسر رملیا,
+عمانوئیل, مهیر شلال حاش بز, یسا, اریئیل, صوعن, حانیس, توفت, سنحاریب,
+لاکیش, ربشاقی (Literal) / افسر ارشد (Balanced) / فرماندهٔ آشوری (Readable),
+الیاقیم پسر حلقیا, شبنای کاتب, یوآخ پسر آساف وقایع‌نگار, ترهاقه, نسروک,
+ادرملک, شرآصر, اسرحدون, مرودک بلادان, کوروش, بل, نبو, یشورون, سبا, سینیم,
+قیدار, نبایوت, مدیان, عیفه, ترشیش, ادوم, بصره, شارون, درهٔ عخور, جاد, منی,
+فول, لود, توبال, یاوان.
+
+For reviewers:
+
+- Is the split between عدالت (God's saving righteousness) and پارسایی
+  (human righteousness) clear, or should one word serve for both?
+- خادم for the servant of the LORD: is it the word readers expect, or
+  would بنده read more naturally in the servant songs?
+- 53:5 Literal «به زخم‌های او برای ما شفا هست» and 53:10 «قربانی جرم»:
+  are these clear?
+- 34:14 جاندار شب for the night creature, and 27:1 لویاتان: acceptable, or
+  should they be glossed?
+- 62:4 and 62:12: the symbolic names are given without quotation marks;
+  do they read clearly as names?
+- The poetry keeps formal diction (ایشان, آن‌گاه); is the Readable level
+  plain enough for new readers?
+
+### Nahum
+
+- Nahum: ناحوم; the Elkoshite: القوشی (Balanced and Readable اهل القوش).
+  Oracle (1:1): وحی, as in Isaiah 13-23.
+- 1:2-3 echoes Exodus 34:6-7: دیرخشم (Literal) / دیر به خشم می‌آید
+  (Balanced), and «هرگز بی‌سزا نخواهد گذاشت» as in Exodus. Jealous: غیور.
+  Avenging: انتقام‌گیرنده; Readable follows the English "punishes" with
+  مجازات می‌کند.
+- 2:1 shares Isaiah 52:7's wording: «بر کوه‌ها پاهای مژده‌رسان … که صلح را
+  اعلام می‌کند» (Balanced «پاهای کسی که مژده می‌آورد … صلح را ندا می‌دهد»).
+  The worthless one (beliyaal, 1:11; 2:1): فرومایه.
+- Nineveh is "she" in Hebrew; Persian has no gender, so the Literal adds
+  [شهر] at 1:8 and 2:6. Nineveh and the king of Assyria are addressed as تو;
+  Judah is تو at Literal and Balanced, شما in the Readable.
+- Nations (goyim, 3:4-5): قوم‌ها; clans / peoples: طایفه‌ها; kingdoms:
+  مملکت‌ها. Prostitute: فاحشه (Literal) / روسپی (Balanced, Readable).
+- Locusts (3:15-17) follow Joel: yeleq ملخ جهنده, arbeh ملخ انبوه; the
+  Readable has ملخ‌ها and once مور و ملخ for "grasshoppers".
+- No-amon (3:8): نوآمون at Literal and Balanced; the Readable has «شهر تبس در
+  مصر» as the English has Thebes. Fortresses: دژها (Readable قلعه‌ها).
+  Bars: پشت‌بندها. Officials (3:17): صاحب‌منصبان.
+- "Declares the LORD of hosts" (2:14; 3:5): «{{divine_name:خداوند|یهوه}}
+  لشکرها می‌فرماید»; Readable می‌گوید.
+
+Names: ناحوم, القوش, نینوا, باشان, کرمل, لبنان, یهودا, یعقوب, اسرائیل,
+نوآمون, تبس, نیل, کوش, مصر, فوط, لیبیایی‌ها, آشور.
+
+For reviewers:
+
+- 1:5 Literal «زمین از حضور او برمی‌خیزد» for "the earth heaves before
+  him": is it clear, or should it read «به لرزه می‌افتد»?
+- 2:8 «مقرر شده است» follows the English "it is decided" for a disputed
+  Hebrew word (huzzab). Should the Literal keep a note of the uncertainty?
+- 3:13 «لشکریان تو در میانت زنان هستند» keeps the Hebrew image at Literal
+  and Balanced; the Readable gives only the sense. Acceptable?
+- 3:8 تبس: is this the form Persian readers know for Thebes (also طیوه or
+  تب in some works)?
+- 3:15 مور و ملخ in the Readable: natural, or better just ملخ‌های بسیار?
+
 ### Philemon
 
 - Paul says تو to Philemon and شما where the Greek is plural (verses 3, 22,
@@ -2181,6 +2689,99 @@ For reviewers:
 - 11: does the بی‌فایده / سودمند pair carry the pun for readers who do not
   know Greek, without the Readable note?
 - 19: is «جان خود را به من مدیونی» natural for "you owe me your very self"?
+
+### Jeremiah
+
+- LORD of hosts: {{divine_name:خداوند|یهوه}} لشکرها (Literal, Balanced) /
+  «{{divine_name:خداوند|یهوه}}، فرماندهٔ لشکرهای آسمان،» (Readable); with
+  "the God of Israel" the Readable says «فرماندهٔ لشکرهای آسمان و خدای
+  اسرائیل». Lord GOD: خداوند {{divine_name:خدا|یهوه}}. "The King, whose
+  name is the LORD of hosts": «پادشاه می‌فرماید، که نامش … لشکرها است».
+- Formulas: «{{divine_name:خداوند|یهوه}} چنین می‌گوید:» (thus says);
+  "declares the LORD" is «… می‌فرماید» in place at Literal and Balanced and
+  «… می‌گوید:» moved to the front at Readable; "says the LORD" is می‌گوید.
+  The word-event formula: «کلام … بر ارمیا نازل شد و گفت:» (Literal) /
+  «کلام … به ارمیا رسید:» (Balanced) / «… این پیام را به ارمیا داد:»
+  (Readable). "Rising early and sending": «سحرخیزی کرده و فرستاده»
+  (Literal) / «بارها و بارها». "Look": اینک (Literal) / بنگرید or به‌زودی
+  (Balanced) / نگاه کنید or می‌خواهم (Readable).
+- Oaths: «[به] حیات {{divine_name:خداوند|یهوه}}» (Literal) / «به حیات …
+  سوگند» (Balanced) / «به حیات … قسم» (Readable); "As I live" is «به حیات
+  خودم».
+- Restore the fortunes: «بخت … را بازخواهم گرداند» (Literal) / «روزگار
+  خوش … را بازخواهم گرداند» (Balanced) / «اوضاع را برای … دوباره خوب
+  می‌کنم» (Readable). Life as a prize of war: «جانش برای او غنیمت خواهد
+  بود» (Literal) / «جان خود را به در خواهد برد».
+- Sword, famine and pestilence: شمشیر و قحطی و وبا (Readable جنگ و قحطی و
+  بیماری). The curse list: مایهٔ لعنت و وحشت و نفرین و ننگ. Disaster: بلا.
+  "Terror on every side": «هراس از هر سو». Devote to destruction: وقف
+  نابودی کردن.
+- Hesed: محبت وفادارانه / محبت پایدار / محبت همیشگی. God's righteousness
+  is عدالت («{{divine_name:خداوند|یهوه}} عدالت ماست», the righteous Branch
+  شاخه‌ای عادل); "justice and righteousness" is عدالت و پارسایی. Iniquity:
+  تقصیر (Literal) / گناه. Peace: سلامتی (Literal) / صلح. Instruction:
+  تعلیم. Correction: تأدیب (Readable اصلاح). The new covenant: عهدی تازه.
+- People and offices: princes سروران (Literal) / بزرگان (Balanced) /
+  رهبران (Readable); elders مشایخ / ریش‌سفیدان; eunuchs خواجه‌سرایان /
+  درباریان / مقام‌های دربار; scribe کاتب (Literal; Baruch at every level)
+  / دبیر; Nebuzaradan رئیس نگهبانان (Literal) / فرماندهٔ نگهبانان;
+  commanders of the forces سرداران لشکر. Chaldeans: کلدانیان (Readable
+  بابلیان); Chaldea کلده (Readable سرزمین بابل). Judeans: یهودیان
+  (Readable مردم یهودا). Remnant: باقیمانده.
+- Places of worship and offerings: خانهٔ {{divine_name:خداوند|یهوه}}
+  (Literal, Balanced) / معبد (Readable); مکان‌های بلند (Readable
+  پرستشگاه‌ها); قربانی سوختنی, هدیهٔ آردی, هدایای ریختنی (Literal) /
+  هدایای نوشیدنی (Balanced) / شراب (Readable); ملکهٔ آسمان. Cistern:
+  آب‌انبار. Courtyard of the guard: حیاط نگهبانان.
+- Virgin or Daughter with a nation: باکرهٔ اسرائیل, دختر صهیون, دختر مصر,
+  دختر بابل (Literal, Balanced; Balanced has دوشیزه for "virgin") / مردم …
+  (Readable).
+- Gender spans follow the English: {{gender:فرزندان|پسران}},
+  {{gender:مردم|مردان}}, {{gender:انسانی|پسر انسانی}},
+  {{gender:پدران و مادران|پدران}}. "Sons of Israel" is بنی‌اسرائیل without
+  a span at Literal and {{gender:اسرائیلیان|بنی‌اسرائیل}} at Balanced and
+  Readable; "sons of Judah" is {{gender:فرزندان|پسران}} یهودا at Literal
+  and {{gender:مردم|پسران}} یهودا at Balanced and Readable; "sons of
+  Ammon" is عمونیان at Balanced and Readable.
+- Repeated passages reuse their own wording: 10:12 to 16 and 51:15 to
+  19; 30:10 to 11 and 46:27 to 28; 49:18 to 21 and 50:40 to 46. Chapter 52
+  follows the Persian of 2 Kings 24:18 to 25:30 where the Hebrew is the
+  same. Other doublets (6:12 to 15 with 8:10 to 12, 23:5 to 6 with 33:15
+  to 16, chapter 39 with chapter 52) were drafted separately and still
+  need a harmonizing pass.
+- Cipher names stay as written and the Readable explains them: شیشک (Babylon,
+  25:26 and 51:41), لب‌قامای (the Chaldeans, 51:1), مراتایم and فقود
+  (50:21).
+- Numbers are written in words, also the exile counts in 52:28 to 30;
+  digits appear only inside units spans.
+
+Names: ارمیا پسر حلقیا, عناتوت, باروک پسر نیریا, سرایا پسر نیریا, یوشیا,
+یهویاقیم, یهویاکین (Jehoiachin; یکنیا and کنیا where the Hebrew has those
+forms), شلوم, صدقیا, نبوکدنصر (for both Nebuchadnezzar and Nebuchadrezzar),
+نبوزرادان, اویل مرودک, فشحور, حننیا پسر عزور, شمعیای نحلامی, اوریا پسر
+شمعیا, اخیقام پسر شافان, جدلیا, اسماعیل پسر نتنیا, یوحانان پسر قاریح,
+عبدملک کوشی, رکابیان, یوناداب پسر رکاب, حنمئیل, فرعون نکو, فرعون حفرع,
+بنهدد, بل, مرودک (Literal) / مردوک, کموش, ملکوم, مولک, توفت, درهٔ بن‌هنوم,
+شیلوه, مصفه, ربله, حمات, تحفنحیس, مجدل, ممفیس, فتروس, کرکمیش, کفتور, نبو,
+حشبون, دیبون, قیرحارس, ربه, تیمان, ددان, بصره, قیدار, حاصور, عیلام, آرارات,
+منی, اشکناز, مادها.
+
+For reviewers:
+
+- "Declares the LORD" stands in place as «… می‌فرماید» at Literal and
+  Balanced and moves to the front as «… می‌گوید:» at Readable. Does the
+  fronted form read naturally where the saying is short?
+- «بخت … را بازخواهم گرداند» (Literal) and «روزگار خوش … را بازخواهم
+  گرداند» (Balanced) for "restore the fortunes": are these clear, or would
+  «اسیران … را بازخواهم آورد» be expected?
+- 20:7 «مرا فریفتی و فریفته شدم»: is فریفتن the right strength for the
+  Hebrew verb here?
+- 31:22 (a woman encompasses a man) and 31:31 to 34 (the new covenant):
+  please check the wording against Hebrews 8 on main.
+- The woe cry at Readable is «چه هولناک خواهد بود برای …»; is it too
+  heavy for the many short woes in chapters 48 to 51?
+- 51:3 Readable follows the English, which has "the LORD" without the
+  divine-name span; the Persian has خداوند without a span there too.
 
 ### Hebrews
 
@@ -2221,6 +2822,50 @@ For reviewers:
 - 9:5 «کرسی رحمت» for the mercy seat: familiar, or would «تخت رحمت» or
   «کفاره‌گاه» read better?
 
+### Lamentations
+
+- The Lord (Adonai) without the divine-name span is خداوند;
+  {{divine_name:خداوند|یهوه}} only where the English has the span. The
+  Most High: آن متعال (Readable خدای متعال).
+- The city as a woman: دختر صهیون, دختر یهودا, دختر اورشلیم, دختر ادوم
+  (Literal, Balanced) / مردم … (Readable). Virgin daughter: «باکره، دختر
+  …» (Literal) / «دوشیزه، دختر …» (Balanced). "Daughter of my people": دختر
+  قوم من (Literal) / قوم عزیزم (Balanced) / قومم (Readable). Where the
+  Readable addresses the people of Zion it uses the plural شما.
+- Comforter: تسلی‌دهنده (Literal, Balanced «کسی نیست که او را تسلی دهد») /
+  دلداری دادن (Readable). Foe: خصم; enemy: دشمن. Lovers: دلدادگان.
+- Transgressions: سرکشی‌ها. Iniquity: تقصیر (Literal) / گناه or مجازات
+  where the Balanced and Readable read it as punishment (4:6, 4:22).
+  Affliction: مصیبت.
+- 3:22 to 23: محبت وفادارانه (Literal) / محبت پایدار (Balanced) / محبت
+  همیشگی (Readable); رحمت‌ها; وفاداری. 3:24 نصیب من. Wormwood: افسنطین.
+- Appointed feast: عید مقرر (Literal) / عید. Sabbath: شبات. Sanctuary:
+  مقدس (Literal) / مکان مقدس (Balanced) / معبد (Readable). Footstool:
+  پای‌انداز. Sackcloth: پلاس. Elders: مشایخ (Literal) / ریش‌سفیدان.
+  Princes: سروران / بزرگان / رهبران; the nobles of 4:7 are بزرگ‌زادگان.
+- 4:20: مسیح {{divine_name:خداوند|یهوه}} (Literal) / مسح‌شدهٔ … (Balanced);
+  the Readable says «پادشاه ما، که … او را مسح کرده بود».
+- Gender spans follow the English: {{gender:فرزندان|پسران}} (4:2) and
+  {{gender:فرزندان آدمی|پسران انسان}} / {{gender:آدمیان|پسران انسان}} /
+  {{gender:مردم|مردان}} (3:33).
+- Each line break of the acrostic poems is kept as in the English; the
+  acrostic itself is not imitated.
+
+Names: صهیون, یهودا, یعقوب, سدوم, ادوم, عوص, مصر, آشور.
+
+For reviewers:
+
+- The poems use a formal, elevated diction at Literal and Balanced. Is the
+  Readable level plain enough, and does the plural شما for Zion at
+  Readable read naturally beside the singular تو of the other levels?
+- 1:1 «خراج‌گزار بیگاری» (Literal) for forced labor: is بیگاری alone
+  better?
+- 3:13 Literal keeps «پسران ترکش خود» (the sons of his quiver); is it
+  understood as arrows?
+- 3:65 «پوششی بر دل» (Literal) / «دلی پوشیده و سخت» (Balanced): clear?
+- 5:22 is read as "unless you have utterly rejected us"; please check the
+  tone of «مگر آن‌که».
+
 ### James
 
 - James says شما to the readers; {{gender:برادران و خواهران|برادران}}.
@@ -2249,6 +2894,89 @@ For reviewers:
 - 5:7 «باران‌های اول و آخر» (Literal): clear to Iranian readers, whose rains
   fall in the same seasons?
 
+### Ezekiel
+
+- Lord GOD: خداوند {{divine_name:خدا|یهوه}} throughout; the LORD alone is
+  {{divine_name:خداوند|یهوه}}. Son of man is «ای پسر انسان» at every
+  level. The hand of the LORD: دست {{divine_name:خداوند|یهوه}}.
+- Formulas: the word came, «کلام {{divine_name:خداوند|یهوه}} بر من نازل شد
+  و گفت:» (Literal) / «… به من رسید:» (Balanced) /
+  «{{divine_name:خداوند|یهوه}} این پیام را به من داد:» (Readable). Thus
+  says: «خداوند {{divine_name:خدا|یهوه}} چنین می‌گوید:». Declares: «…
+  می‌فرماید» after the saying (Literal, Balanced) and «… می‌گوید:» before
+  it (Readable). The recognition formula is «خواهید دانست که من
+  {{divine_name:خداوند|یهوه}} هستم» (Literal with [هستم]). The oath is
+  «[به] حیات خودم» (Literal) / «به حیات خودم سوگند» (Balanced) / «به حیات
+  خودم قسم» (Readable).
+- Rebellious house: خاندان عصیان (Literal) / خاندان سرکش (Balanced) /
+  «مردمی که از اطاعت سر باز می‌زنند» (Readable). House of Israel: خاندان
+  اسرائیل (Readable مردم اسرائیل). Watchman: دیده‌بان. Elders: مشایخ.
+- The visions: موجود زنده (living creature), کروبیان, چرخ‌ها; the expanse
+  is فلک (Literal) / گنبد; appearance is نما and likeness شباهت at
+  Literal, with freer wording at the other levels; جلال
+  {{divine_name:خداوند|یهوه}}; the Spirit or wind that lifts the prophet
+  is روح. Breath in chapter 37 is دم (Literal, Balanced) / نفس (Readable).
+- Idols: بت‌های پلید (Literal) / بت‌ها. Abominations: کارهای کراهت‌آور
+  (Readable نفرت‌انگیز). The image of jealousy: تمثال غیرت. To profane:
+  بی‌حرمت کردن. Iniquity: تقصیر (Literal) / گناه. Statutes: فریضه‌ها
+  (Readable دستورها).
+- Chapters 16 and 23: روسپیگری and روسپی at Literal and Balanced; the
+  Readable speaks of unfaithfulness to a husband and of lovers
+  (بی‌وفایی, معشوق‌ها) and keeps the comparison plain without the coarser
+  words. اهوله and اهولیبه are kept as names.
+- Prince (nasi): سرور (Literal, Balanced) / فرمانروا (Readable), for the
+  prince of chapters 44 to 48, for Zedekiah and for Gog («سرور بزرگ ماشک
+  و توبال»). My servant David: خادم من داود. Covenant of peace: عهد
+  سلامتی (Literal) / عهد صلح (Balanced) / پیمان صلح (Readable).
+- Sheol: شئول (Literal, Balanced) / گور (Readable). The pit: گودال. The
+  world below: جهان زیرین, زمین زیرین.
+- Temple vision (40 to 48): the house is خانه (Literal) / معبد; sanctuary
+  مقدس (Literal) / مکان مقدس (Balanced) / معبد (Readable); the main hall
+  هیکل (Literal) / تالار اصلی (Balanced) / اتاق اصلی (Readable); holy of
+  holies قدس‌الاقداس (Literal) / مقدس‌ترین مکان; court صحن (Readable
+  حیاط); porch ایوان; alcove غرفه (Readable اتاقک); jamb جرز (Readable
+  پایهٔ کناری); chambers حجره‌ها (Literal) / اتاق‌ها; altar hearth آتشدان
+  مذبح.
+- Measures: the Literal keeps ذراع, نی, کف دست, ایفه, بت, حومر, کر, هین,
+  شکل, جیره and منا. The Balanced and Readable carry units spans with a
+  metric default, for example {{units:حدود ۳٫۲ متر|یک نی}}. The cubit of
+  the vision is the long cubit (a cubit and a handbreadth), reckoned at
+  about 53 centimeters, so the reed of six cubits is about 3.2 meters.
+  Ephah and bath are about 22 liters, a hin about 4 liters, a homer or
+  kor about 220 liters.
+- Offerings follow Leviticus: قربانی سوختنی, قربانی گناه, قربانی جبران,
+  هدیهٔ آردی, قربانی‌های سلامتی, هدیهٔ ریختنی. Passover: پسح.
+- Stones in 28:13: عقیق سرخ، یاقوت زرد، زمرد، زبرجد، جزع، یشم، یاقوت
+  کبود، فیروزه، بریل.
+- Gender spans follow the English, with
+  {{gender:اسرائیلیان|بنی‌اسرائیل}} at Balanced and Readable and
+  بنی‌اسرائیل without a span at Literal. Fathers: پدران (Literal) / نیاکان.
+- Quotation marks, numbers in words, and آن‌گاه and آن‌جا with a
+  half-space follow the other Persian books.
+
+Names: حزقیال پسر بوزی, نهر کبار (Balanced آبراههٔ کبار), تل‌ابیب, یهویاکین, اهوله, اهولیبه,
+صور, صیدون, کوب, ممفیس, صوعن, تبس, سین (Readable پلوسیوم), آون, فی‌بست,
+تحفنحیس, فتروس, عیلام, ماشک, توبال, جوج, ماجوج, جومر, بیت‌توجرمه,
+همون‌جوج, همونه, صادوق, عربه, عین‌جدی, عین‌عجلایم, دریای بزرگ (Readable
+دریای مدیترانه), حتلون, لبو حمات, صدد, بیروته, سبرایم, حصر تیکون, حوران,
+حصر عینان, جلعاد, تامار, مریبهٔ قادش, وادی مصر. Tribes: دان، اشیر،
+نفتالی، منسی، افرایم، روبین، یهودا، بنیامین، شمعون، یساکار، زبولون، جاد،
+لاوی.
+
+For reviewers:
+
+1. Is «ای پسر انسان» right at the Readable too, or would «ای انسان» or
+   «ای آدمیزاد» read more naturally for God's address to the prophet?
+2. Is the Readable of chapters 16 and 23 (unfaithfulness and lovers
+   instead of روسپیگری) clear enough, or too soft for the passage?
+3. The prince is سرور at Literal and Balanced and فرمانروا at Readable.
+   Would رئیس or شاهزاده serve better?
+4. The temple words (هیکل, غرفه, جرز, حجره, ایوان) are a first choice.
+   Would a reader used to the older Persian Bibles expect other words?
+5. Is «حدود ۵۳ سانتی‌متر» for the long cubit the right basis for the
+   metric defaults in chapters 40 to 48?
+6. Is «بت‌های پلید» a fair Literal for Ezekiel's scornful word for idols?
+
 ### 1 Peter
 
 - Place names follow Acts 2:9 (پونتوس, غلاطیه, کاپادوکیه, آسیا, بیطینیا);
@@ -2273,6 +3001,82 @@ For reviewers:
 - 5:13 «آن [زن] که در بابل است» (Literal), «آن که در بابل است» (Balanced),
   «کلیسا» only at Readable: should Balanced name the church?
 
+### Daniel
+
+- God: خدای متعال (Most High God), «آن متعال» for the Most High alone
+  (Readable خدای متعال), خدای آسمان, پادشاه آسمان, خداوند آسمان. Adonai
+  is خداوند without a span; the divine name appears only in chapter 9 as
+  {{divine_name:خداوند|یهوه}}. Ancient of Days: قدیم‌الایام (Literal,
+  Balanced) / «آن ازلی» (Readable).
+- 7:13: «[کسی] مانند پسر انسان» (Literal, Balanced), matching the Gospels'
+  پسر انسان; the Readable says «کسی که شبیه انسان بود». Gabriel's address
+  in 8:17 is «ای پسر انسان».
+- Holy ones: the heavenly watcher of chapter 4 is «نگاهبانی، قدوسی»
+  (Literal) / «نگاهبانی، یکی از مقدسان» (Balanced) / «پیام‌آوری آسمانی»
+  (Readable). The holy ones of the Most High in chapter 7 are مقدسان آن
+  متعال (Readable قوم مقدس خدا).
+- Court words: رئیس خواجه‌سرایان (Literal) / رئیس درباریان (Balanced) /
+  رئیس خادمان کاخ (Readable); حکیمان, جادوگران, افسونگران, ساحران,
+  فالگیران; the Chaldeans as a class are کلدانیان (Readable ستاره‌شناسان)
+  and as a people کلدانیان (Readable بابلیان); ساتراپ‌ها (Readable
+  فرمانداران مناطق), سرپرستان, والیان, مشاوران, خزانه‌داران, داوران,
+  قاضیان. Province: ولایت (Literal) / استان.
+- Dream words: خواب, رؤیا, راز (mystery), تعبیر (Literal) / معنا
+  (interpretation). The statue is تمثال (Literal) / مجسمه. Furnace: کورهٔ
+  آتش سوزان (Literal) / کورهٔ آتشین (Balanced) / کورهٔ بسیار داغ
+  (Readable). Lions' den: چاه شیران.
+- Instruments in chapter 3: شیپور, نی, چنگ, چنگ سه‌گوش, بربط, نی‌انبان
+  (Readable سنتور for the trigon).
+- "Peoples, nations and languages": ملت‌ها، قوم‌ها و زبان‌ها (Readable
+  مردم هر قوم و زبان).
+- Speech to kings: تو at Literal and Balanced, شما at Readable, as in
+  Esther and Nehemiah. "O king, live forever": «ای پادشاه، تا ابد زنده
+  باش!» (Balanced باشی, Readable باشید).
+- 5:25 to 28: منا، منا، ثقیل و فرسین; فرس. Medes and Persians: مادها و
+  پارس‌ها; Darius the Mede: داریوش مادی.
+- Beasts of chapters 7 and 8: وحش (Literal, Balanced, as in Revelation)
+  / جانور (Readable); قوچ, بز نر; dominion سلطنت (Literal) / اقتدار.
+  "A time, times and half a time": «زمانی و زمان‌ها و نیم زمانی»
+  (Literal, as in Revelation 12:14) / «یک زمان و دو زمان و نیم زمان»
+  (Balanced) / «سه دوره و نیم» (Readable).
+- Chapter 9: محبت وفادارانه / محبت پایدار / محبت همیشگی for hesed; عدالت
+  for God's righteousness; شریعت موسی. The seventy sevens are هفتاد هفته
+  (Literal, Balanced) / هفتاد دورهٔ هفت‌تایی (Readable). The anointed
+  one is مسیح (Literal) / مسح‌شده (Balanced) / «کسی که مسح شده است»
+  (Readable).
+- The regular offering: [قربانی] دائمی (Literal) / قربانی دائمی (Balanced)
+  / قربانی‌های روزانه (Readable). The abomination that makes desolate:
+  مکروه ویرانگر (Literal) / «آن پلیدی ویرانگر» (Balanced, as in Matthew
+  24:15) / «آن چیز نفرت‌انگیز که ویرانی می‌آورد» (Readable).
+- Princes of chapter 10: سرور پارس, سرور یونان, «میکائیل، سرور شما»
+  (Literal, Balanced) / فرشتهٔ فرمانروا (Readable). The wise of chapters
+  11 and 12: اهل بصیرت (Literal) / حکیمان (Balanced) / رهبران دانا
+  (Readable). The beautiful land: سرزمین زیبا.
+- 12:2: حیات جاودان (Literal, Balanced) / زندگی جاودان (Readable), as in
+  the New Testament.
+- Units: 3:1 keeps شصت ذراع and شش ذراع at Literal and carries
+  {{units:حدود ۲۷ متر|شصت ذراع}} at the other levels. Numbers are written
+  in words (صد و بیست ساتراپ, دو هزار و سیصد شام و بامداد).
+
+Names: دانیال (بلطشصر), حننیا (شدرک), میشائیل (میشک), عزریا (عبدنغو),
+نبوکدنصر, یهویاقیم, اشفناز, اریوک, بلشصر, داریوش مادی, کورش, اخشورش,
+جبرئیل, میکائیل, شنعار, دشت دورا, شوش, عیلام, آبراههٔ اولای, دجله,
+اوفاز, کتیم, لیبیاییان, کوشیان.
+
+For reviewers:
+
+1. Cyrus is کورش here and in Ezra and 2 Chronicles, but کوروش in Isaiah
+   44 and 45. Which spelling should all books use?
+2. Is قدیم‌الایام still understood, or should the Balanced also use a
+   plainer phrase such as «آن ازلی»?
+3. Is هفتاد هفته the right word for the seventy "sevens", or does هفته
+   say "weeks of days" too firmly?
+4. Is «نگاهبان» a good word for the heavenly watcher of chapter 4?
+5. Is وحش right for the beasts of chapter 7 at Balanced, or would جانور
+   be better at every level?
+6. The Readable has ستاره‌شناسان for the Chaldeans as a class of wise
+   men. Is that fair, or should it keep کلدانیان?
+
 ### 2 Peter
 
 - شمعون پطرس (1:1) as Acts 15:14; the greeting (1:2) as 1 Peter 1:2; the
@@ -2292,6 +3096,67 @@ For reviewers:
 - 2:13 «عیش [در] روز را لذت می‌شمارند» (Literal): clear enough?
 - 3:10 «آشکار خواهند شد» for heurethēsetai: right, or should a footnote give
   the readings «سوخته خواهند شد» found in some manuscripts?
+
+### Hosea
+
+- Names of the children: the Literal keeps the Hebrew names, لوروحامه,
+  لوعمی, عمی, روحامه; Balanced and Readable give the meaning, رحمت‌نیافته,
+  قوم‌من‌نیست, «قوم من», «رحمت‌یافته». یزرعیل is kept at every level. The
+  verb for compassion is رحمت کردن.
+- Prostitution (zanah, zenunim): روسپیگری (Literal, Balanced; Balanced also
+  uses هرزگی) / بی‌وفایی (Readable). Spirit of prostitution: روح روسپیگری
+  (Readable: میل به بی‌وفایی). Prostitute's fee (9:1): مزد روسپی. Lovers:
+  عاشقان.
+- Baal: بعل, بعل‌ها, «بعل من»; 9:10 بعل‌فغور. Betroth (2:21-22): نامزد خود
+  ساختن (Readable: عروس خود کردن).
+- Hesed: محبت وفادارانه (Literal) / محبت پایدار (Balanced) / محبت همیشگی
+  (Readable), as in the other prophets. 6:6 «محبت وفادارانه می‌خواهم، و نه
+  قربانی».
+- Iniquity: تقصیر (Literal) / گناه. Righteousness in 10:12: پارسایی.
+  Sacred pillars: ستون‌های مقدس (Readable: ستون‌های سنگی). High places:
+  مکان‌های بلند. Idol-priests (10:5): کاهنان بت‌پرست. The calf: گوسالهٔ
+  سامره, گوسالهٔ بیت‌آون.
+- New wine: شراب تازه. Ephod: ایفود. Teraphim: ترافیم (Balanced, Readable:
+  بت‌های خانگی). Threshing floor: خرمنگاه. Winepress: چرخشت.
+- 3:2 has units spans: {{units:حدود ۱۷۰ گرم نقره|پانزده شکل نقره}} and
+  {{units:حدود ۳۳۰ لیتر جو|یک حومر و یک لتک جو}} at Balanced and Readable.
+- "Declares the LORD": «…، {{divine_name:خداوند|یهوه}} می‌فرماید» (Literal,
+  Balanced) / «این را {{divine_name:خداوند|یهوه}} می‌گوید» (Readable). God of
+  hosts (12:6): خدای لشکرها. The Holy One: آن قدوس.
+- Sheol (13:14): شئول (Literal, Balanced) / گور (Readable). The verse is
+  worded with 1 Corinthians 15:55 in view: «ای مرگ، … تو کجاست؟ … نیش تو
+  کجاست؟».
+- New Testament quotations kept close: 10:8 «ما را بپوشانید» / «بر ما
+  بیفتید» (Luke 23:30); 11:1 «پسر خود را از مصر فراخواندم» (Matthew 2:15).
+- 8:7: «باد می‌کارند و گردباد درو خواهند کرد». 6:7: «مانند آدم».
+- The gender spans follow the English: {{gender:نیاکان شما|پدران شما}}
+  (9:10), {{gender:انسان|مرد}} (11:9), {{gender:فرزندان|پسران}} (11:10). The
+  English span on "they/he" in 14:10 has no Persian counterpart, since او
+  does not show gender.
+- Trees: بلوط, سپیدار, بنه (4:13); سرو (cypress, 14:9); سروهای آزاد لبنان
+  (cedars of Lebanon, Balanced and Readable in 14:6-7); سوسن (lily).
+
+Names: هوشع, بئیری, جومر, دبلایم, یزرعیل, یاهو, افرایم, آشور, سامره, جلجال,
+بیت‌آون, بیت‌ئیل, مصفه, تابور, جبعه, رامه, شکیم, جلعاد, درهٔ عخور, ممفیس,
+بعل‌فغور, صور, شلمان, بیت‌اربیل, ادمه, صبوئیم, ارام, لبنان.
+
+For reviewers:
+
+- The children's names: is it right to translate them at Balanced and
+  Readable (رحمت‌نیافته, قوم‌من‌نیست) and keep the Hebrew only at Literal?
+- روسپیگری for Israel's unfaithfulness at Literal and Balanced: suitable for
+  public reading, or should Balanced say زناکاری or بی‌وفایی?
+- 6:6 says محبت وفادارانه / محبت پایدار, but Matthew 9:13 and 12:7 quote it
+  with رحمت. Should Hosea, Matthew or neither change?
+- 9:7 «مرد روح» for "the man of the Spirit": clear, or should Balanced
+  explain it as the Readable does?
+- 11:4 «ریسمان‌های انسانی»: does it read as "cords fit for people", or does
+  it need the Readable's fuller wording?
+- 13:14 is drafted as questions with a refusal of pity, following the
+  English; the Literal «هلاکت» and Balanced «نیش» differ on purpose. Is the
+  link with 1 Corinthians 15:55 clear enough?
+- 14:3 «لب‌های خود را [چون] گاوان نر ادا خواهیم کرد» is very literal; is
+  it understandable at the Literal level?
 
 ### 1 John
 
@@ -2315,6 +3180,59 @@ For reviewers:
 - 5:16 «گناهی نه به سوی مرگ» (Literal): understandable, or should Literal
   also say «که به مرگ نمی‌انجامد»?
 
+### Joel
+
+- Chapters follow the Hebrew numbering used in `content/JOL` (four
+  chapters: English 2:28-32 is chapter 3, English 3 is chapter 4). The
+  summaries file has three entries, as in English.
+- The four locusts (1:4, 2:25): ملخ جونده (cutting), ملخ انبوه (swarming),
+  ملخ جهنده (hopping), ملخ ویرانگر (stripping). The Readable says «دسته‌های
+  ملخ یکی پس از دیگری».
+- The day of the LORD: روز {{divine_name:خداوند|یهوه}}. The Almighty
+  (1:15): قادر مطلق, worded as Isaiah 13:6.
+- Grain offering and drink offering: هدیهٔ آردی, هدیهٔ ریختنی (Readable:
+  غله و شراب). Sackcloth: پلاس. Fast: روزه. Solemn assembly: جماعت مقدس
+  (Literal) / گردهمایی مقدس (Balanced) / گردهمایی ویژه (Readable).
+- Trumpet (2:1, 2:15): شیپور (Literal, Readable) / شاخ قوچ (Balanced).
+- 2:13 follows Jonah 4:2: «پرفیض و رحیم، دیرخشم و سرشار از محبت وفادارانه»
+  (Literal); Balanced «پرفیض و بسیار دلسوز … سرشار از محبت پایدار»;
+  Readable محبت همیشگی. Relent: پشیمان شدن (Literal) / منصرف شدن.
+- Early and late rain (2:23): باران نخستین و باران آخرین (Literal) /
+  باران پاییزی و باران بهاری. "For righteousness" there is «برای پارسایی»
+  at Literal and «در وفاداری خود» at Balanced, following the English.
+- 3:1-5 is worded with Acts 2:17-21 and Romans 10:13 on main in view:
+  «روح خود را بر همهٔ بشر فرو خواهم ریخت», نبوت خواهند کرد, خواب‌ها,
+  رؤیاها, غلامان و کنیزان, شگفتی‌ها, «هر که نام
+  {{divine_name:خداوند|یهوه}} را بخواند». The Literal of 3:5 says رهایی
+  خواهد یافت ("will escape"); Balanced and Readable say نجات خواهد یافت.
+- Restore the fortunes (4:1): بخت … را بازگرداندن, as in the Psalms.
+- 4:10 reverses Isaiah 2:4 with the same nouns: گاوآهن, شمشیر, داس
+  تاک‌بری / داس هرس, نیزه.
+- Valley of Jehoshaphat: درهٔ یهوشافاط. Valley of decision: درهٔ تصمیم.
+  Winepress: چرخشت; vats: خمره‌ها. Eastern and western sea (2:20): دریای
+  شرقی, دریای غربی (Readable: دریای مرده, دریای مدیترانه).
+- "Children of Israel / Judah" (4:16, 4:19): بنی‌اسرائیل, بنی‌یهودا at
+  Literal; مردم اسرائیل, مردم یهودا at Balanced and Readable. The English
+  has no gender span there, so the Persian has none.
+
+Names: یوئیل, فتوئیل, صهیون, اورشلیم, یهودا, عدن, یهوشافاط, صور, صیدون,
+فلسطیه, یونانیان, سبائیان, شطیم, مصر, ادوم.
+
+For reviewers:
+
+- The four locust names are descriptive coinages (جونده, انبوه, جهنده,
+  ویرانگر). Would Persian readers prefer the older names (سن, کرم, etc.)
+  or a single ملخ with adjectives as here?
+- 2:20 «آن شمالی» at Literal for "the northerner": clear, or should it
+  say لشکر شمالی as Balanced does?
+- 2:23 «باران نخستین را برای پارسایی»: the Hebrew can also be read as
+  "the teacher for righteousness". Is the Literal wording acceptable?
+- 4:14 درهٔ تصمیم for "valley of decision" (God's verdict): would درهٔ
+  داوری or درهٔ حکم be better?
+- 4:21 Literal «خون ایشان را … بی‌گناه خواهم شمرد» follows a difficult
+  Hebrew line; Balanced says «حق خون آنها را خواهم گرفت». Is the Literal
+  understandable?
+
 ### 2 John
 
 - Ho presbyteros: «شیخ» (Literal, Balanced), «شیخ کلیسا» (Readable),
@@ -2331,6 +3249,71 @@ For reviewers:
 - 1 «بانوی برگزیده»: clear that this may be a church, or should Readable
   say so, as 1 Peter 5:13 does?
 
+### Amos
+
+- The refrain of chapters 1-2 is the same each time: Literal «به سبب سه
+  عصیان …، و به سبب چهار، آن را برنخواهم گرداند»; Balanced «به سبب سه جرم
+  …، بلکه چهار، مجازات را باز نخواهم داشت»; Readable «مردم … بارها و بارها
+  گناه کرده‌اند، پس مجازاتشان را باز نخواهم داشت». The fire line: «آتشی بر
+  … خواهم فرستاد، و دژهای … را خواهد خورد» (Balanced بلعید, Readable
+  سوزاند). Fortresses: دژها.
+- Transgression (pesha): عصیان (Literal) / جرم (Balanced) / گناه
+  (Readable).
+- "Thus says the LORD": «{{divine_name:خداوند|یهوه}} چنین می‌گوید:»
+  (Literal, Balanced) / «این است آنچه {{divine_name:خداوند|یهوه}}
+  می‌گوید:» (Readable). "Says the LORD" at the end of a line is می‌گوید;
+  "declares" is می‌فرماید; the Readable ends with «این را … می‌گوید».
+- The Lord GOD: خداوند {{divine_name:خدا|یهوه}}. The LORD God of hosts:
+  {{divine_name:خداوند|یهوه}} خدای لشکرها. "The Lord GOD of hosts" (9:5) is
+  «خداوند، {{divine_name:خداوند|یهوه}} لشکرها», as in Isaiah. The Lord
+  (Adonai) alone, 7:7-8 and 9:1: خداوند.
+- Sons of Israel: بنی‌اسرائیل at Literal with no span; Balanced has
+  {{gender:اسرائیلیان|بنی‌اسرائیل}} where the English Balanced has the span
+  (2:11, 3:1, 3:12, 4:5); otherwise مردم اسرائیل. 6:9 has
+  {{gender:نفر|مرد}}.
+- Justice and righteousness (5:7, 5:24, 6:12): عدالت and پارسایی.
+  Wormwood: افسنتین. "In the gate": در دروازه (Literal) / در دادگاه.
+- The poor: بینوا / بینوایان (dal), نیازمند (evyon), فروتنان (anavim);
+  the Readable says فقیران.
+- Offerings (5:22): قربانی‌های سوختنی, هدیه‌های آردی, قربانی‌های سلامتی.
+  Solemn assemblies (5:21): جماعت‌های مقدس / گردهمایی‌های مقدس, as in Joel.
+  Thank offering: قربانی سپاس. Tithes: ده‌یک‌ها. Nazirites: نذیره‌ها.
+- Plumb line (7:7-8): شاقول. Summer fruit (8:1-2): میوهٔ تابستانی; the
+  Hebrew wordplay with "end" is explained only at Readable, as in English.
+- Seer (7:12): رایی (Readable: نبی). "Son of a prophet" (7:14): پسر نبی
+  (Literal) / عضو گروهی از نبیان (Balanced). Sycamore figs: انجیرهای چنار.
+- Stars (5:8): ثریا (Pleiades), جبار (Orion). Sheol (9:2): شئول / گور.
+- Units in 8:5 are kept as ایفه and شکل without a span (the English has
+  none).
+- 9:11 «سایبان فروافتادهٔ داود»; Acts 15:16 on main says «خیمهٔ فروافتادهٔ
+  داوود» because it follows the Greek. 5:25-27 is worded with Acts 7:42-43
+  in view (ذبیحه‌ها, ای خاندان اسرائیل), but keeps the Hebrew names سکوت and
+  کیون and «آن سوی دمشق».
+- Restore the fortunes (9:14): بخت … را بازگرداندن.
+
+Names: عاموس, تقوع, عزیا, یربعام, یوآش, کرمل, دمشق, جلعاد, حزائیل, بنهدد,
+درهٔ آون, بیت‌عدن, ارام, قیر, غزه, ادوم, اشدود, اشقلون, عقرون, صور, تیمان,
+بصره, عمون, ربه, موآب, قریوت, اموری, باشان, سامره, هرمون (Harmon, 4:3),
+بیت‌ئیل, جلجال, بئرشبع, سدوم, عموره, یوسف, سکوت, کیون, کلنه, حمات, جت,
+لودبار, قرنایم, لبوحمات, وادی عربه, امصیا, اسحاق, دان, کوش, کفتور.
+
+For reviewers:
+
+- عصیان / جرم / گناه for pesha across the three levels: is the spread
+  right, or should one word serve all three?
+- 4:3 "Harmon" is written هرمون, which differs from Mount Hermon (حرمون)
+  only by its first letter. Should it be spelled another way, such as
+  هارمون?
+- 4:6 «پاکی دندان» (Literal) and «دندان‌های پاک» (Balanced) for the idiom
+  of hunger: understandable, or should Balanced say گرسنگی?
+- 5:26 سکوت and کیون follow the English and the Hebrew; Acts 7:43 on main
+  has مولک and رمفان from the Greek. Is a note needed to connect them?
+- 7:14 انجیرهای چنار for sycamore figs: would انجیر مصری or توت‌انجیر be
+  the better name?
+- 9:11 سایبان (booth) here but خیمه in Acts 15:16: should the two agree?
+- David is داود here, as in the rest of the Old Testament, while Acts
+  15:16 on main has داوود.
+
 ### 3 John
 
 - شیخ as 2 John. Gaius is تو throughout (one reader, a friend).
@@ -2343,6 +3326,39 @@ For reviewers:
 
 - 2 «کامیاب باشی ... چنان‌که جانت کامیاب است» (Literal): natural, or is
   «خوب باشی» (Balanced) better at every level?
+
+### Obadiah
+
+- Obadiah: عوبدیا. Esau: عیسو; Mount Esau: کوه عیسو. Edom is addressed as
+  تو throughout.
+- Verses 1-5 run parallel to Jeremiah 49:9, 14-16 and share its wording
+  where the Hebrew is the same: «خبری از جانب
+  {{divine_name:خداوند|یهوه}} شنیده‌ایم», «قاصدی به میان قوم‌ها فرستاده
+  شده است» (Balanced پیک), «در میان قوم‌ها کوچک ساخته‌ام», «گستاخی دلت تو را
+  فریفته است» (Balanced غرور دلت), «در شکاف‌های صخره», «از آن‌جا تو را فرود
+  خواهم آورد», انگورچینان, خوشه‌ها.
+- Verses 12-14: the Literal keeps the Hebrew prohibitions («منگر», «شادی
+  مکن», «داخل مشو»); Balanced and Readable follow the English "you should
+  not have" with «نمی‌بایست …» / «نباید …».
+- The day of the LORD: روز {{divine_name:خداوند|یهوه}}. Day of distress:
+  روز تنگی. Day of disaster: روز بلا.
+- Possess (yarash, 17-20): تصرف کردن (Literal, Balanced) / گرفتن
+  (Readable). Deliverers (21): رهانندگان. The kingship: پادشاهی.
+- Negev: نگب. Shephelah: شفله (Readable: کوهپایه‌های غربی). Sons of Judah /
+  Israel (12, 20): بنی‌یهودا, بنی‌اسرائیل at Literal with no span.
+
+Names: عوبدیا, ادوم, عیسو, تیمان, یعقوب, یوسف, اورشلیم, یهودا, صهیون, نگب,
+شفله, افرایم, سامره, بنیامین, جلعاد, صرفه, سفاراد.
+
+For reviewers:
+
+- Verses 12-14: is the contrast between the Literal prohibitions and the
+  Balanced «نمی‌بایست» acceptable, or should the Literal also read as past?
+- Verse 7 «مردان هم‌صلح تو» (Literal) for "the men of your peace": clear
+  enough beside the Balanced «دوستانت»?
+- Verse 20 سفاراد and صرفه: are these the forms Persian readers know
+  (1 Kings 17:9 on main has صرفه)?
+- Verse 21 رهانندگان for "deliverers": would نجات‌دهندگان be more natural?
 
 ### Jude
 
@@ -2359,6 +3375,63 @@ For reviewers:
 - 9 «فرشتهٔ اعظم» for archangel: the usual term, or «رئیس فرشتگان»?
 - 12 «صخره‌های [پنهان]» for spilades: clear, or would «لکه‌ها» (another
   sense of the word) be better at Literal?
+
+### Micah
+
+- Micah of Moresheth: میکای مورشتی (Literal) / میکای اهل مورشت, as in
+  Jeremiah 26:18.
+- Nations and peoples: in this book goyim is ملت‌ها and ammim is قوم‌ها,
+  so that 4:1-3 matches Isaiah 2:2-4 on main word for word where the
+  Hebrew is the same (کوه خانهٔ {{divine_name:خداوند|یهوه}}, «از صهیون
+  تعلیم بیرون خواهد آمد», گاوآهن, داس تاک‌بری / داس هرس, «ملتی بر ملتی
+  شمشیر نخواهد کشید»). 3:12 matches Jeremiah 26:18 («صهیون [چون] کشتزار
+  شخم زده خواهد شد … کوه این خانه بلندی‌های جنگل»).
+- Transgression (pesha): عصیان (Literal) / سرکشی (Balanced). Iniquity:
+  تقصیر (Literal) / خطا, گناه.
+- The wordplays on town names in 1:10-15 are explained only at Readable,
+  as in English (خانهٔ خاک, شهر زیبا, شهر تلخ, شهر دروغ, «فاتح»).
+- Daughter of Zion / Jerusalem: دختر صهیون, دختر اورشلیم (Readable: مردم
+  صهیون). Remnant: باقی‌مانده. The lame (4:6-7): لنگان.
+- 5:1: بیت‌لحم افراته; "thousands of Judah" is هزاره‌های یهودا (Literal) /
+  طایفه‌های یهودا; ruler: فرمانروا; «خاستگاهش از قدیم است، از روزهای کهن».
+  Matthew 2:6 on main follows the Greek and says پیشوا.
+- 6:8: «عدالت را به جا آوری و محبت وفادارانه را دوست بداری، و فروتنانه
+  با خدای خود گام برداری» (Literal); Balanced says وفاداری for the
+  English "loyalty". The address is {{gender:ای انسان|ای مرد}}.
+- 7:6 follows Matthew 10:35-36 on main: «دشمنان
+  {{gender:آدمی|مرد}} {{gender:اهل|مردان}} خانهٔ خود او».
+- Hesed in 7:18, 7:20: محبت وفادارانه / محبت پایدار / محبت همیشگی. God's
+  righteousness (7:9): عدالت. Righteous acts (6:5): کارهای عادلانه
+  (Balanced: کارهای نجات‌بخش).
+- Idols (5:12-13): تمثال‌های تراشیده / بت‌های تراشیده; standing stones:
+  ستون‌های سنگی (Balanced: ستون‌های مقدس); Asherah poles: تیرک‌های اشیره,
+  as in Isaiah. Diviners: فالگیران; seers: رؤیابینان.
+- The LORD of hosts (4:4): {{divine_name:خداوند|یهوه}} لشکرها. The Lord of
+  the whole earth (4:13): خداوند تمام زمین. The River (7:12): نهر (Literal)
+  / فرات.
+- 4:4 has one gender span, هر {{gender:کس|مرد}}; the English spans on
+  "their/his" have no Persian counterpart (خود).
+
+Names: میکا, مورشت, یوتام, آحاز, حزقیا, سامره, جت, بیت‌لعفره, شافیر, صانان,
+بیت‌ایصل, ماروت, لاکیش, مورشت‌جت, اکزیب, مریشه, عدلام, بابل, بیت‌لحم افراته,
+آشور, نمرود, موسی, هارون, مریم, بالاق, بلعام, بعور, شطیم, جلجال, عمری, اخاب,
+کرمل, باشان, جلعاد, ابراهیم.
+
+For reviewers:
+
+- Nations and peoples: Micah and Isaiah say ملت‌ها for goyim and قوم‌ها for
+  ammim, while Hosea, Joel, Amos and Obadiah say قوم‌ها for goyim. Which
+  mapping should the whole Old Testament follow?
+- 1:10-15: should the Balanced level also hint at the wordplays, or is it
+  right to keep them for the Readable?
+- 5:1 هزاره‌های یهودا (Literal) for "thousands of Judah": understandable,
+  or should it say هزاران?
+- 5:4 «و این [شخص] صلح خواهد بود»: is صلح or سلامتی the better word here
+  (Ephesians 2:14 on main)?
+- 6:8 at Balanced: وفاداری for hesed here, but محبت پایدار elsewhere. Should
+  it be محبت پایدار here too?
+- 7:3 is difficult in Hebrew; the Persian follows the English closely. Is
+  «آن را با هم می‌بافند» (Literal) understandable?
 
 ### Revelation
 
