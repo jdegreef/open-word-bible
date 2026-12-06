@@ -30,6 +30,13 @@ class NgramOverlapTest(unittest.TestCase):
         self.assertEqual(ngram_overlap.words("Christ’s body, God's people."),
                          ["Christ's", "body", "God's", "people"])
 
+    def test_hausa_apostrophe_letter_matches_a_typed_apostrophe(self):
+        # Open Word Bible writes Hausa's glottal stop as the letter ʼ; other
+        # Hausa Bibles type ' or ’ (docs/hausa-style.md, section 10).
+        self.assertEqual(ngram_overlap.words("ʼyaʼyan Israʼila ɗaya"),
+                         ngram_overlap.words("'ya'yan Isra’ila ɗaya"))
+        self.assertEqual(ngram_overlap.words("ʼyaʼyan Israʼila ɗaya"), ["ya'yan", "Isra'ila", "ɗaya"])
+
     def test_arabic_words_are_compared_without_marks(self):
         self.assertEqual(ngram_overlap.words("فَقَالَتْ رَاعُوثُ ٱلْمُوآبِيَّةُ إِلَى ٱلْحَقْلِ"),
                          ngram_overlap.words("فقالت راعوث الموابيه الي الحقل"))
@@ -54,6 +61,15 @@ class NgramOverlapTest(unittest.TestCase):
         self.assertEqual(ngram_overlap.words("যীশু খ্রীষ্ট ঈশ্বরের দয়া"),
                          ngram_overlap.words("যিশু খ্রিষ্ট ইশ্বরের দয\u09bc\u09be"))
         self.assertEqual(len(ngram_overlap.words("আমি তোমাকে ভালবাসি।")), 3)
+
+    def test_thai_is_cut_into_words_or_clusters(self):
+        # Thai has no spaces between words: without a dictionary it is cut
+        # into clusters, a letter with its vowels and tone marks.
+        found = ngram_overlap.words("พระเจ้าทรงรักโลก")
+        self.assertGreater(len(found), 1)
+        self.assertEqual("".join(found), "พระเจ้าทรงรักโลก")
+        if not ngram_overlap.THAI_WORDS:
+            self.assertEqual(found, ["พ", "ระ", "เจ้า", "ท", "ร", "ง", "รั", "ก", "โล", "ก"])
 
     def test_usfm_verses(self):
         usfm = ("\\id RUT Punjabi\n\\h ਰੂਥ\n\\c 1\n\\s ਸਿਰਲੇਖ\n"
