@@ -1972,6 +1972,63 @@ For reviewers:
   پارس و ماد. Haman's sons: فرشنداتا، دلفون، اسفاتا، فوراتا، ادلیا،
   اریداتا، فرمشتا، اریسای، اریدای، ویزاتا.
 
+### Malachi
+
+- Chapters follow the Hebrew numbering used in the content files: English
+  chapter 4 is 3:19 to 24. The chapter summaries keep four entries.
+- Oracle: وحی (Readable پیام), as in Nahum, Habakkuk and Zechariah. "Says
+  {{divine_name:خداوند|یهوه}} لشکرها": می‌گوید; the Readable closes with
+  «این را … می‌گوید.» The disputation pattern keeps one verb pair: «اما
+  می‌گویید: چگونه …؟» (Literal) / «می‌پرسید: از چه راه …؟» (Balanced).
+- 1:2 to 3: «یعقوب را دوست داشتم، اما از عیسو نفرت داشتم», the wording of
+  Romans 9:13; the Readable says «یعقوب را برای محبت برگزیدم، اما عیسو را
+  رد کردم».
+- Adon alone is خداوند without a span (1:6, 3:1); master: آقا. Table of
+  the LORD: سفرهٔ {{divine_name:خداوند|یهوه}} (Readable مذبح). Governor:
+  والی, as in Haggai. Offering (minhah): هدیه. Polluted: آلوده; profane:
+  بی‌حرمت کردن.
+- Covenant with Levi: عهد من با لاوی (Readable قبیلهٔ لاوی). Instruction
+  (torah) in 2:6 to 9: تعلیم; 3:22 تورات موسی (Literal) / شریعت موسی.
+  Messenger: پیام‌آور in 2:7 and 3:1, the word of Matthew 11:10 and Mark
+  1:2. Temple in 3:1: هیکل (Literal) / معبد.
+- Faithless: خیانت کردن (Literal) / بی‌وفایی کردن (Balanced, Readable).
+  Wife of your youth: زن جوانی‌ات; wife by covenant: زن عهد تو (Literal) /
+  همسر هم‌پیمان (Balanced). 2:16: the Literal keeps the third person «[او]
+  از طلاق نفرت دارد»; the Balanced and Readable say «من از طلاق نفرت دارم»,
+  as the English levels do.
+- Refiner's fire: آتش زرگر; fullers' soap: صابون گازران (Literal) / صابون
+  جامه‌شویان (Balanced). Sons of Levi, sons of Jacob: بنی‌لاوی, بنی‌یعقوب at
+  Literal with no span.
+- Rob: غارت کردن (Literal) / دزدیدن از (Balanced, Readable). Tithe: عشر
+  (Literal) / ده‌یک (Balanced) / یک‌دهم (Readable), as in Deuteronomy;
+  contribution: هدیهٔ افراشتنی (Literal) / هدیه‌ها. Storehouse: خانهٔ
+  خزانه (Literal) / انبار. Windows of heaven: روزنه‌های آسمان, as in
+  Genesis 7:11.
+- Book of remembrance: کتاب یادگاری. Treasured possession: خزانهٔ خاص
+  (Literal) / گنج خاص, as in Exodus 19:5. Sun of righteousness: آفتاب
+  عدالت. Devoted to destruction (herem): «[به] حرام زدن» (Literal) /
+  نابودی کامل (Balanced).
+- Gender spans: 2:10 Literal {{gender:با یکدیگر|هر کس با برادر خود}} and
+  3:24 Literal {{gender:فرزندان|پسران}}; the other levels say فرزندان.
+
+Names: ملاکی, عیسو, یعقوب, ادوم, لاوی, یهودا, اورشلیم, موسی, حوریب, ایلیا.
+
+For reviewers:
+
+- Elijah is ایلیا here, as in Kings, while the Persian New Testament has
+  الیاس (Matthew 11:14, 17:10 to 12). Should the two be linked by a note,
+  or should one form be used throughout?
+- 1:3 «از عیسو نفرت داشتم» (Literal, Balanced): is نفرت داشتم too strong
+  beside the Readable «رد کردم»?
+- 2:15 is difficult in the Hebrew. Please check that the three levels read
+  as one sense: God made the couple one, seeking godly offspring.
+- 2:16 Literal «خشونت را بر جامهٔ خود می‌پوشاند»: is the image understood?
+- 3:8 «غارت کردن» (Literal) and «دزدیدن از» (Balanced) for robbing God:
+  which is more natural?
+- 3:17 «خزانهٔ خاص» (Literal): is گنج خاص better at every level?
+- 3:24 Literal «زمین را [به] حرام بزنم» keeps herem as in Joshua; is it
+  clear without the Balanced beside it?
+
 ### 1 Thessalonians
 
 - Paul, Silvanus and Timothy say ما and address the church as شما.
@@ -2321,6 +2378,46 @@ For reviewers:
 - 3:11 ابدیت for olam: is «حس ابدیت» at Balanced the right gloss?
 - 12:3-6, the poem of old age: the images are kept as images at every
   level; does the Readable need more help?
+
+### Zephaniah
+
+- Zephaniah: صفنیا. 1:1 names: کوشی, جدلیا, امریا, حزقیا, یوشیا, آمون, as
+  in Kings.
+- The day of the LORD: روز {{divine_name:خداوند|یهوه}}; the Readable's
+  "the day when the LORD shows his anger" is «روزی که … خشم خود را نشان
+  می‌دهد». Sweep away (1:2-3): روفتن (Literal, Balanced) / جارو کردن
+  (Readable). Punish (paqad): مجازات کردن.
+- 1:4 idol-priests: کاهنان بت‌پرست, as in 2 Kings 23:5. 1:5 host of heaven:
+  لشکر آسمان. 1:10 Fish Gate: دروازهٔ ماهی (Nehemiah 3:3); Second Quarter:
+  محلهٔ دوم (2 Kings 22:14). 1:11 the Mortar: هاون.
+- 1:12 «بر درد خود غلیظ شده‌اند» (Literal) keeps the wine-dregs image; the
+  English gender span is kept there as {{gender:کسانی|مردانی}}. 2:8-9
+  "sons of Ammon": بنی‌عمون at Literal with no span, عمونیان at Balanced.
+- 1:18; 3:8 fire of his jealousy: آتش غیرت او; Readable خشم غیورانه.
+- Nations (goyim): قوم‌ها; peoples (ammim, 3:9, 20): ملت‌ها. At 2:9 "my
+  people … my nation" is «قوم من … ملت من», since قوم من is fixed for "my
+  people". Coastlands (2:11): جزیره‌ها (Literal) / کرانه‌های دوردست
+  (Balanced).
+- Restore fortunes (2:7; 3:20): بخت … را بازگرداندن; Readable «دوباره
+  روزهای خوش دادن». Remnant: باقی‌مانده (Literal) / بازماندگان (Balanced).
+- 2:15 «منم، و جز من دیگر کسی نیست» matches Isaiah 47:8. Daughter of
+  Zion: دختر صهیون (Literal, Balanced) / مردم صهیون (Readable).
+- "Declares the LORD": می‌فرماید, moved to the head of the sentence in
+  Balanced and Readable (می‌گوید in the Readable); 3:20 "says": می‌گوید.
+
+Names: صفنیا, کوشی, جدلیا, امریا, حزقیا, یوشیا, آمون, بعل, غزه, اشقلون,
+اشدود, عقرون, کریتیان, کنعان, فلسطینیان, موآب, عمون, سدوم, عموره, کوشیان,
+آشور, نینوا, صهیون.
+
+For reviewers:
+
+- 1:5 «به پادشاه خود سوگند می‌خورند»: the Hebrew can also be read as the
+  god Milcom; the Persian follows the English "their king". Add a note?
+- 2:14 خارپشت and جغد بیابان for two uncertain animal names: acceptable?
+- 3:9 «به یک دوش» (Literal) for "with one shoulder": clear beside the
+  Balanced «دوش به دوش»?
+- 3:17 «در محبت خود خاموش خواهد بود»: does the Literal read naturally?
+- 3:18 is very difficult in Hebrew; please check all three levels.
 
 ### 2 Timothy
 
