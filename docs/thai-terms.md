@@ -2398,3 +2398,70 @@ Reviewer questions for Exodus:
    and R. Are the rounded figures right for Thai readers?
 8. The Ten Commandments keep เจ้าจะต้องไม่… at L and B. Is อย่า… (R)
    better at B too, for memorising?
+
+### Leviticus
+
+Follows the Genesis and Exodus conventions (tabernacle terms, units,
+register). New terms:
+
+| English | Thai | Where |
+| --- | --- | --- |
+| sin offering; guilt offering | เครื่องบูชาลบบาป; เครื่องบูชาชดใช้ความผิด | 4-7, 14, 16, 19 |
+| peace offering | เครื่องสันติบูชา (L) / เครื่องสามัคคีบูชา (B, R) | 3, 7, 17, 19, 22-23 |
+| grain offering | เครื่องบูชาธัญพืช (as Exodus) | 2, 6, 23 |
+| food offering / offering by fire | เครื่องบูชาด้วยไฟ (L) / เครื่องบูชาอาหาร (B) / เครื่องบูชาอาหารที่เผาด้วยไฟ (R) | throughout |
+| soothing aroma | กลิ่นที่พอพระทัย (L, B) / กลิ่นที่ทำให้ (span) พอพระทัย (R) | throughout |
+| memorial portion | ส่วนที่เป็นอนุสรณ์ (L, B) / ส่วนที่เป็นเครื่องระลึก (R) | 2, 5-6, 24 |
+| contribution; wave offering | เครื่องบูชายก (L) / เครื่องถวาย (B) / ของถวาย (R); เครื่องบูชาโบก | 7-10, 14, 22-23 |
+| anointed priest | ปุโรหิตผู้ได้รับการเจิม (L, B) / มหาปุโรหิต (R) | 4, 6, 16, 21 |
+| make atonement | ลบมลทิน | throughout |
+| cut off from his people | ถูกตัดขาดจากชนชาติ (L, B) / ถูกขับออกไปจากประชาชน (R) | 7, 17-20, 22-23 |
+| law of X | กฎ (L, R) / ข้อกำหนด (B) | 6-7, 11-15 |
+| detestable; abomination | น่ารังเกียจ (L, B) / น่าขยะแขยง (R) | 11, 18, 20 |
+| scale disease | โรคผิวหนังสะเก็ด (L) / โรคผิวหนังร้ายแรง (B, R) | 13-14, 22 |
+| mold (garments, houses) | as scale disease (L) / เชื้อรา (B, R) | 13-14 |
+| pronounce clean / unclean | ประกาศว่าสะอาด / ไม่สะอาด | 13-15 |
+| discharge | สิ่งไหลออก | 15, 22 |
+| Azazel; lots | อาซาเซล; สลาก | 16 |
+| afflict yourselves | ถ่อมใจลง (L) / ถ่อมตัวโดยการอดอาหาร (B) / อดอาหารและถ่อมตัว (R) | 16, 23 |
+| sabbath of rest | สะบาโตแห่งการหยุดพัก (อย่างสิ้นเชิง at B) / วันหยุดพักอย่างสิ้นเชิง (R) | 16, 23, 25 |
+| statute forever | กฎถาวร (L, B) / กฎสำหรับทุกยุคทุกสมัย (R) | 3, 6-7, 16-17, 23-24 |
+| goat-demons | ปีศาจแพะ | 17:7 |
+| uncover nakedness | เปิดเผยความเปลือยเปล่าของ (L) / ร่วมหลับนอนกับ (B) / มีเพศสัมพันธ์กับ (R) | 18, 20 |
+| Molech | พระโมเลค | 18, 20 |
+| mediums; spiritists | คนทรง; หมอผี (R: คนที่อ้างว่าพูดกับคนตายหรือกับวิญญาณได้) | 19-20 |
+| his blood is on him | เลือดของเขาตกอยู่บนเขาเอง (L) / ความผิดที่ทำให้เขาตายเป็นของเขาเอง (B) / เป็นต้นเหตุแห่งความตายของตัวเอง (R) | 20 |
+| appointed times; holy convocation | เทศกาลที่กำหนด (L) / เทศกาลตามกำหนด (B) / เทศกาลพิเศษ (R); การประชุมบริสุทธิ์ (L, B) / การชุมนุมนมัสการอันบริสุทธิ์ (R) | 23 |
+| Festival of Booths; booths | เทศกาลอยู่เพิง (as John 7); เพิง | 23 |
+| Jubilee | ปีเสียงแตร (L, B) / ปีแห่งการปลดปล่อย (R) | 25, 27 |
+| redeemer (kinsman) | ผู้ไถ่ | 25 |
+| devoted thing | สิ่งที่ถวายไว้อย่างสิ้นเชิง | 27 |
+| tithe | สิบลด (L, B) / หนึ่งในสิบ (R) | 27 |
+
+Units at B and R: ephah ประมาณ 20 ลิตร, homer ประมาณ 200 ลิตร, log
+ประมาณ 0.3 ลิตร, shekels in grams (50 = 570 กรัม). Clean and unclean
+animals in chapter 11 use common Thai names where one exists.
+
+Register: God plain; Moses to Aaron, his sons and the people ข้าพเจ้า
+/ ท่าน / พวกท่าน; narration about God royal. No gender spans: "any man"
+in the laws is ผู้ใด / คนใด, and "sons of Israel" ลูกหลานอิสราเอล (L) /
+ชาวอิสราเอล (B, R).
+
+Reviewer questions for Leviticus:
+
+1. The food offering has three wordings by level. Is เครื่องบูชาอาหาร
+   (B) clear, or should B keep เครื่องบูชาด้วยไฟ?
+2. ลบมลทิน for "make atonement" throughout. Is ไถ่บาป better where the
+   object is a person rather than the altar or the sanctuary?
+3. Scale disease is โรคผิวหนังสะเก็ด at L and โรคผิวหนังร้ายแรง at B and
+   R, avoiding โรคเรื้อน. Is that right?
+4. Jubilee: ปีเสียงแตร at L and B, ปีแห่งการปลดปล่อย at R. Is ปีจูบิลี
+   better known to Thai readers?
+5. "Uncover nakedness" is literal at L only. Is the L wording too
+   obscure without a note?
+6. Leviticus 18 and 20 name relatives (ป้า, น้า, อา, ลุง) at R where the
+   Hebrew says "father's sister" or "mother's sister". Are the Thai kin
+   terms right in each verse?
+7. Goat-demons (17:7) are ปีศาจแพะ. Is there a better established term?
+8. Shekels are given in grams at B and R. Are the rounded figures
+   (11.4 g a shekel) acceptable?
