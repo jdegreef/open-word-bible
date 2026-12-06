@@ -2465,3 +2465,70 @@ Reviewer questions for Leviticus:
 7. Goat-demons (17:7) are ปีศาจแพะ. Is there a better established term?
 8. Shekels are given in grams at B and R. Are the rounded figures
    (11.4 g a shekel) acceptable?
+
+### Numbers
+
+Follows the Genesis, Exodus and Leviticus conventions (tabernacle and
+offering terms, units, register). Names follow THSV 2011, without
+hyphens (คาเดชบารเนีย, ขิบโรทหัทธาอาวาห์). Numbers keeps the Hebrew
+chapter division (17:1-28, 26:1-65, 30:1-17). New terms:
+
+| English | Thai | Where |
+| --- | --- | --- |
+| house of their fathers | วงศ์วานบิดา (L) / ครอบครัวบรรพบุรุษ (B, R) | 1-4, 17, 26, 34, 36 |
+| enrolled (census) | ผู้ที่ถูกลงทะเบียน | 1-4, 26 |
+| tabernacle of the testimony | พลับพลาพระโอวาท (L, B) | 1, 9-10, 17-18 |
+| Nazirite | นาศีร์ | 6 |
+| tassels | พู่ | 15 |
+| contribution | ของถวาย (L ของถวายที่ยกถวาย, R ของถวายพิเศษ) | 5, 15, 18, 31 |
+| tithe; tithe of the tithe | สิบลด; สิบลดจากสิบลด | 18 |
+| covenant of salt | พันธสัญญาเกลือ | 18:19 |
+| red heifer; water of impurity | วัวสาวสีแดง; น้ำชำระมลทิน (L) / น้ำสำหรับขจัดมลทิน (B) / น้ำที่ขจัดความไม่สะอาด (R) | 19, 31 |
+| hyssop; scarlet yarn | ต้นหุสบ; ด้ายสีแดงเข้ม | 19 |
+| bronze snake | งูทองสัมฤทธิ์ | 21 |
+| angel of the LORD | ทูตของ (divine_name span) | 22 |
+| oracle | คำพยากรณ์ | 23-24 |
+| the Almighty; the Most High | ผู้ทรงฤทธานุภาพสูงสุด; องค์ผู้สูงสุด | 24 |
+| Baal of Peor | พระบาอัลแห่งเปโอร์ | 25, 31 |
+| holy convocation; solemn assembly | การประชุมบริสุทธิ์ (R การชุมนุมนมัสการอันบริสุทธิ์); การประชุมสง่า | 28-29 |
+| do no regular work | อย่าทำงานอาชีพใดๆ (L) / ห้ามทำงานตามปกติ (B) / อย่าทำงานประจำวัน (R) | 28-29 |
+| day of trumpet blasts | วันเป่าแตร (heading) | 29 |
+| tribute (from the plunder) | ส่วนที่ต้องถวายแด่ (span) (L, B) / ส่วนของ (span) (R) | 31 |
+| city of refuge | เมืองลี้ภัย | 35 |
+| avenger of blood | ผู้แก้แค้นแทนโลหิต (L, B) / ญาติผู้แก้แค้นแทนผู้ตาย (R) | 35 |
+| killer; murderer | ผู้ฆ่า (L) / ฆาตกร (B, R) | 35 |
+| Salt Sea; Great Sea | ทะเลเกลือ (L) / ทะเลตาย (B, R); ทะเลใหญ่ (L, B) / ทะเลเมดิเตอร์เรเนียน (R) | 34 |
+| Sea of Reeds | ทะเลต้นอ้อ (L) / ทะเลแดง (B, R), as Exodus | 14, 21, 33 |
+| wilderness | ถิ่นทุรกันดาร (L, B) / ทะเลทราย (R) | throughout |
+
+Units at B and R as Leviticus, plus cubits in metres (1,000 cubits =
+ประมาณ 450 เมตร) and large shekel weights in kilograms (16,750 shekels
+= ประมาณ 190 กิโลกรัม). The census and offering lists (1-2, 7, 26,
+28-29) keep the same wording in every repetition.
+
+Register: God plain to Moses; the angel of the LORD speaks plain (เรา /
+เจ้า). Balaam speaks to God as ข้าพระองค์, to Balak and the angel as
+ข้าพเจ้า / ท่าน, and to his donkey as ข้า / เจ้า. Balak is a king but
+speaks plain (เรา / ท่าน); other kings are plain as in Genesis.
+Officers, Reubenites, Gadites and clan heads speak to Moses as
+ผู้รับใช้ของท่าน and call him นายของข้าพเจ้า (R ท่านผู้เป็นนายของพวกเรา).
+
+Reviewer questions for Numbers:
+
+1. "Contribution" is ของถวาย here but เครื่องบูชายก at L in Leviticus.
+   Should one wording be used in both books?
+2. The water of impurity has a different wording at each level. Is
+   น้ำชำระมลทิน clear enough to use at B as well?
+3. The avenger of blood is ผู้แก้แค้นแทนโลหิต at L and B. Is
+   ผู้อาฆาตโลหิต or another phrase more natural?
+4. Balaam's oracles (23-24) are set as poetry with the English line
+   breaks. Do the lines read as Thai verse?
+5. Balak is a king but speaks plain, and Balaam answers him with
+   ข้าพเจ้า / ท่าน, not royal words. Should Balaam use royal register to
+   Balak, as speakers do to Pharaoh?
+6. Numbers 26 lists clans with the THSV forms of names. Are there names
+   whose THSV form readers no longer recognise?
+7. Is ทะเลทราย at R right for the wilderness of Sinai and Paran, which
+   are not sandy deserts?
+8. Numbers 31 describes killing the Midianite women and boys. Is the R
+   wording too blunt or too soft for a Thai reader?
