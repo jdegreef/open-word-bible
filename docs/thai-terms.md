@@ -1,0 +1,672 @@
+# Thai terms
+
+**Status: proposed, awaiting native Thai reviewers.** Every Thai record is
+`ai_draft`. If a choice here changes, every passage drafted under it is
+revised.
+
+Reviewers: start with
+[`docs/review-notes/th-review-checklist.md`](review-notes/th-review-checklist.md).
+
+## How this glossary relates to the style guide
+
+`docs/thai-style.md` is the brief for drafting Thai and holds in full: the
+levels, the royal register, address, spelling, punctuation and the reader
+settings. This glossary is the single reference for names and recurring
+words. Each book's own terms note (`docs/john-terms.md` and the others)
+still settles the meaning; this file settles only the Thai wording.
+
+The New Testament is drafted first, the Gospels before the rest, so this
+file covers it in depth. Names take the established Thai church form (style
+section 6); everything else was chosen for Open Word Bible. Where an
+earlier book already has a form, that form wins. A drafter who needs a name
+or term not listed adds it under section 12 in the same pull request.
+Where a cell gives one form, it holds at every level; "L, B / R" gives the
+Literal and Balanced form, then the Readable one.
+
+## 1. God, the Lord and divine titles
+
+| Source (English) | Thai |
+|---|---|
+| God (*theos*) | พระเจ้า |
+| the Lord (*kyrios*, of God or the risen Jesus) | องค์พระผู้เป็นเจ้า |
+| "Lord!" (to Jesus) | องค์พระผู้เป็นเจ้า / R พระองค์เจ้าข้า |
+| "Sir" (courtesy) | ท่านเจ้าข้า |
+| the LORD (`divine_name`) | `{{divine_name:องค์พระผู้เป็นเจ้า\|พระยาห์เวห์}}` |
+| Father (God) | พระบิดา |
+| Son (of God) | พระบุตร |
+| Son of God | พระบุตรของพระเจ้า |
+| Son of Man | บุตรมนุษย์ |
+| Son of David | บุตรดาวิด |
+| Holy Spirit; the Spirit | พระวิญญาณบริสุทธิ์; พระวิญญาณ |
+| Christ (*Christos*) | `{{christos:พระคริสต์\|พระเมสสิยาห์}}` |
+| Jesus Christ | `พระเยซู{{christos:คริสต์\|เมสสิยาห์}}` |
+| Most High | องค์ผู้สูงสุด |
+| Almighty | องค์ผู้ทรงฤทธานุภาพ / R พระเจ้าผู้ทรงฤทธิ์ทั้งสิ้น |
+| the Word (John 1) | พระวาทะ |
+| Lamb of God | พระเมษโปดกของพระเจ้า / R ลูกแกะของพระเจ้า |
+| Teacher (to Jesus) | พระอาจารย์ |
+| Rabbi; Rabboni | รับบี; รับโบนี |
+| Master (*epistata*, Luke) | พระอาจารย์ |
+| Savior | พระผู้ช่วยให้รอด |
+| the Holy One of God | องค์บริสุทธิ์ของพระเจ้า |
+
+## 2. Key theological terms
+
+| Source (English) | Thai |
+|---|---|
+| grace | พระคุณ |
+| mercy | ความเมตตา; (God's) พระเมตตา |
+| glory (God's, Christ's) | พระสิริ |
+| glorify (God) | ถวายพระเกียรติ (L, B) / สรรเสริญ (R) |
+| faith; believe | ความเชื่อ; เชื่อ |
+| unbelief | ความไม่เชื่อ |
+| righteousness; righteous | ความชอบธรรม; ชอบธรรม |
+| sin; sinner | บาป; คนบาป |
+| repent; repentance | กลับใจ; การกลับใจ |
+| forgive; forgiveness | ยกโทษ; การยกโทษ |
+| save; salvation | ช่วยให้รอด; ความรอด |
+| kingdom of God | อาณาจักรของพระเจ้า |
+| kingdom of heaven | อาณาจักรสวรรค์ |
+| gospel, good news | ข่าวประเสริฐ |
+| eternal life | ชีวิตนิรันดร์ |
+| love (agapē, agapaō) | ความรัก; รัก |
+| peace | สันติสุข (L, B) / ความสงบสุข (R) |
+| joy; rejoice | ความชื่นชมยินดี; ชื่นชมยินดี |
+| hope | ความหวัง |
+| truth; true | ความจริง; จริง, แท้ |
+| holy; saints | บริสุทธิ์; ธรรมิกชน (L, B) / ประชากรของพระเจ้า (R) |
+| covenant | พันธสัญญา |
+| law (*nomos*, the Law of Moses) | ธรรมบัญญัติ |
+| commandment | พระบัญญัติ (God's); ข้อบัญญัติ |
+| the Scriptures | พระคัมภีร์ |
+| prophet; prophesy | ผู้เผยพระวจนะ; เผยพระวจนะ |
+| angel | ทูตสวรรค์ |
+| Satan; the devil | ซาตาน; มาร |
+| demon | ผีปิศาจ |
+| unclean spirit | วิญญาณชั่ว (L, B) / ผีร้าย (R) |
+| demon-possessed | ถูกผีปิศาจเข้าสิง |
+| heaven; the heavens | สวรรค์; ฟ้าสวรรค์ |
+| hell (Gehenna) | นรก |
+| Hades | แดนคนตาย |
+| resurrection; rise | การเป็นขึ้นจากความตาย; เป็นขึ้นมา |
+| judgment; judge | การพิพากษา; พิพากษา |
+| world (*kosmos*) | โลก |
+| flesh (*sarx*, human nature) | เนื้อหนัง |
+| soul (*psychē*) | จิตใจ, ชีวิต (as the sense requires) |
+| spirit (human) | จิตวิญญาณ |
+| sign (miracle, John) | หมายสำคัญ |
+| miracle (*dynamis*) | การอัศจรรย์ |
+| parable | คำอุปมา |
+| cross; crucify | กางเขน; ตรึงที่กางเขน |
+| baptize; baptism | ให้บัพติศมา; บัพติศมา |
+| disciple | สาวก |
+| apostle | อัครทูต |
+| church (*ekklēsia*) | คริสตจักร |
+| worship (*proskyneō*) | นมัสการ |
+| pray; prayer | อธิษฐาน; คำอธิษฐาน |
+| bless (God blesses) | อวยพร; (people praise God) สรรเสริญ |
+| blessed (Beatitudes) | ความสุขมีแก่ (L, B) / เป็นสุข (R) |
+| amen (opening "truly I tell you") | เราบอกความจริงแก่ท่าน (L, B) / เราบอกท่านตามจริง (R) |
+| hypocrite | คนหน้าซื่อใจคด |
+| reward | บำเหน็จ (L, B) / รางวัล (R) |
+
+## 3. Worship, the temple and the feasts
+
+| Source (English) | Thai |
+|---|---|
+| temple (*hieron*, the whole) | พระวิหาร |
+| sanctuary (*naos*) | พระวิหาร (L, B) / ตัวพระวิหาร (R) |
+| synagogue | ธรรมศาลา |
+| Sabbath | วันสะบาโต |
+| Passover | ปัสกา |
+| Feast of Unleavened Bread | เทศกาลขนมปังไร้เชื้อ |
+| Feast of Tabernacles (Booths) | เทศกาลอยู่เพิง |
+| Feast of Dedication | เทศกาลฉลองการถวายพระวิหาร |
+| Pentecost | วันเพ็นเทคอสต์ |
+| day of Preparation | วันเตรียม |
+| sacrifice; offering | เครื่องบูชา; ของถวาย |
+| altar | แท่นบูชา |
+| incense | เครื่องหอม |
+| curtain of the temple | ม่านในพระวิหาร |
+| circumcise; circumcision | เข้าสุหนัต; การเข้าสุหนัต |
+| clean; unclean (ritually) | สะอาด; มลทิน |
+| treasury | คลังทรัพย์ในพระวิหาร |
+| tithe | สิบลด |
+| fast | อดอาหาร |
+| the ninth hour (3 p.m.) | เวลาบ่ายสามโมง (B, R); ชั่วโมงที่เก้า (L) |
+
+## 4. Groups, offices and people by role
+
+| Source (English) | Thai |
+|---|---|
+| Pharisees | พวกฟาริสี |
+| Sadducees | พวกสะดูสี |
+| scribes (teachers of the law) | พวกธรรมาจารย์ |
+| chief priests | พวกหัวหน้าปุโรหิต |
+| high priest | มหาปุโรหิต |
+| priest; Levite | ปุโรหิต; คนเลวี |
+| elders | พวกผู้อาวุโส |
+| the council (Sanhedrin) | สภาซันเฮดริน (L, B) / สภาสูงของชาวยิว (R) |
+| Herodians | พวกที่สนับสนุนเฮโรด |
+| Zealot | พรรคชาตินิยม |
+| tax collector | คนเก็บภาษี |
+| governor | ผู้ว่าราชการ |
+| centurion | นายร้อย |
+| soldier | ทหาร |
+| tetrarch | เจ้าผู้ครองแคว้น |
+| Caesar; emperor | ซีซาร์; จักรพรรดิ |
+| Gentiles; the nations | คนต่างชาติ; ประชาชาติ |
+| the Jews (John) | ชาวยิว; (the leaders) พวกผู้นำชาวยิว where the English has it |
+| Samaritan | ชาวสะมาเรีย |
+| leper | คนโรคเรื้อน |
+| widow | หญิงม่าย |
+| servant; slave (*doulos*) | ผู้รับใช้ (L, B) / คนรับใช้ (R); ทาส where the English says "slave" |
+| crowd | ฝูงชน |
+| shepherd | ผู้เลี้ยงแกะ |
+| fisherman | ชาวประมง |
+| the Twelve | อัครทูตสิบสองคน; สิบสองคนนั้น |
+
+## 5. Measures and money (the `units` setting)
+
+Conversions are the English ones; the span holds the metric figure first.
+
+| Source | Thai default | Original (alternative, and Literal) |
+|---|---|---|
+| stadion (185 m); 15 stadia | ประมาณ 185 เมตร; ประมาณ 3 กิโลเมตร | หนึ่งสเตเดีย; 15 สเตเดีย |
+| cubit (45 cm) | ประมาณครึ่งเมตร | หนึ่งศอก |
+| 200 cubits | ประมาณ 90 เมตร | 200 ศอก |
+| mile (*milion*) | ประมาณ 1.5 กิโลเมตร | หนึ่งไมล์ |
+| denarius | ค่าจ้างหนึ่งวัน | หนึ่งเดนาริอัน |
+| 200 denarii | ค่าจ้างประมาณแปดเดือน | 200 เดนาริอัน |
+| 300 denarii | ค่าจ้างประมาณหนึ่งปี | 300 เดนาริอัน |
+| drachma | ค่าจ้างหนึ่งวัน | หนึ่งดรักมา |
+| lepton (two small coins) | เหรียญทองแดงเล็ก ๆ สองเหรียญ | สองเลปตอน |
+| talent | ค่าจ้างประมาณยี่สิบปี | หนึ่งตะลันต์ |
+| mina | ค่าจ้างประมาณสามเดือน | หนึ่งมินา |
+| three measures of flour (Matthew 13:33) | แป้งประมาณ 18 กิโลกรัม | แป้งสามถัง |
+| a pound (*litra*) of nard (John 12:3) | ประมาณครึ่งลิตร | หนึ่งลิตรา |
+| 100 litrai (John 19:39) | ประมาณ 33 กิโลกรัม | 100 ลิตรา |
+
+## 6. Times of day
+
+The Gospels' hours count from sunrise. Literal keeps ชั่วโมงที่สาม,
+ชั่วโมงที่หก, ชั่วโมงที่เก้า; Balanced and Readable give the clock time:
+เก้าโมงเช้า, เที่ยงวัน, บ่ายสามโมง. A night watch is ยาม (ยามสี่ = between
+three and six in the morning, B and R ตอนใกล้รุ่ง).
+
+## 7. Things of daily life
+
+| Source (English) | Thai |
+|---|---|
+| bread; loaf | ขนมปัง; ก้อน (classifier) |
+| wine; new wine | เหล้าองุ่น; เหล้าองุ่นใหม่ |
+| wineskin | ถุงหนัง |
+| vineyard | สวนองุ่น |
+| fig tree | ต้นมะเดื่อ |
+| mustard seed | เมล็ดมัสตาร์ด |
+| sheep; lamb | แกะ; ลูกแกะ |
+| boat | เรือ |
+| net | อวน |
+| the sea (of Galilee) | ทะเลกาลิลี; ทะเลสาบ where the English says "lake" |
+| mountain; hill | ภูเขา; เนินเขา |
+| wilderness | ถิ่นทุรกันดาร |
+| house; household | บ้าน; ครอบครัว |
+| mat, pallet | ที่นอน |
+| oil | น้ำมัน |
+| myrrh; frankincense | มดยอบ; กำยาน |
+| linen cloth | ผ้าป่าน |
+| tomb | อุโมงค์ฝังศพ |
+
+## 8. Aramaic and Hebrew words kept
+
+| Source | Thai |
+|---|---|
+| Abba | อับบา |
+| Talitha koum | ทาลิธาคูม |
+| Ephphatha | เอฟฟาธา |
+| Eloi, Eloi, lema sabachthani | เอโลอี เอโลอี ลามา สะบักธานี |
+| Hosanna | โฮซันนา |
+| Amen (at the end of a prayer) | อาเมน |
+| Golgotha | กลโกธา |
+| Gabbatha | กับบาธา |
+| Corban | โกระบาน |
+| Raca | ราคา (with a decision) |
+| mammon | เงินทอง (B, R); ทรัพย์สมบัติ (L) |
+
+## 9. People of the New Testament
+
+| English | Thai |
+|---|---|
+| Jesus | พระเยซู |
+| Mary (mother of Jesus) | มารีย์ |
+| Joseph | โยเซฟ |
+| John the Baptist | ยอห์นผู้ให้บัพติศมา |
+| Zechariah; Elizabeth | เศคาริยาห์; เอลีซาเบธ |
+| Simon Peter; Cephas | ซีโมนเปโตร; เคฟาส |
+| Andrew | อันดรูว์ |
+| James; John (sons of Zebedee) | ยากอบ; ยอห์น (บุตรเศเบดี) |
+| Philip; Bartholomew | ฟีลิป; บารโธโลมิว |
+| Thomas (Didymus) | โธมัส (ดิดุมัส) |
+| Matthew; Levi | มัทธิว; เลวี |
+| James son of Alphaeus | ยากอบบุตรอัลเฟอัส |
+| Thaddaeus | ธัดเดอัส |
+| Simon the Zealot | ซีโมนพรรคชาตินิยม |
+| Judas Iscariot | ยูดาสอิสคาริโอท |
+| Mary Magdalene | มารีย์ชาวมักดาลา |
+| Martha; Lazarus | มารธา; ลาซารัส |
+| Nicodemus | นิโคเดมัส |
+| Zacchaeus | ศักเคียส |
+| Bartimaeus | บารทิเมอัส |
+| Jairus | ไยรัส |
+| Herod (the Great); Herod Antipas | เฮโรด |
+| Herodias; Salome | เฮโรเดียส; สะโลเม |
+| Pontius Pilate | ปอนทิอัสปีลาต |
+| Caiaphas; Annas | คายาฟาส; อันนาส |
+| Barabbas | บารับบัส |
+| Simon of Cyrene | ซีโมนชาวไซรีน |
+| Joseph of Arimathea | โยเซฟชาวอาริมาเธีย |
+| Beelzebul | เบเอลเซบูล |
+| Caesar Augustus; Tiberius | ซีซาร์ออกัสตัส; ทิเบริอัส |
+| Quirinius | คีรินิอัส |
+| Simeon; Anna | สิเมโอน; อันนา |
+| Theophilus | เธโอฟีลัส |
+| Paul; Saul | เปาโล; เซาโล |
+| Barnabas; Silas; Timothy | บารนาบัส; สิลาส; ทิโมธี |
+| Stephen | สเทเฟน |
+
+## 10. Places of the New Testament
+
+| English | Thai |
+|---|---|
+| Jerusalem | เยรูซาเล็ม |
+| Judea; Galilee; Samaria | แคว้นยูเดีย; แคว้นกาลิลี; แคว้นสะมาเรีย |
+| Nazareth; Bethlehem | นาซาเร็ธ; เบธเลเฮม |
+| Capernaum | คาเปอรนาอุม |
+| Bethany; Bethphage | เบธานี; เบธฟายี |
+| Bethsaida; Chorazin | เบธไซดา; โคราซิน |
+| Cana | คานา |
+| Jericho | เยรีโค |
+| the Jordan | แม่น้ำจอร์แดน |
+| Decapolis | แคว้นทศบุรี |
+| Tyre; Sidon | ไทระ; ไซดอน |
+| Caesarea Philippi | ซีซารียาฟีลิปปี |
+| Gennesaret | เยนเนซาเรท |
+| Gerasenes; Gadarenes | ชาวเกราซา; ชาวกาดารา |
+| Mount of Olives | ภูเขามะกอกเทศ |
+| Gethsemane | เกทเสมนี |
+| Emmaus | เอมมาอูส |
+| Sychar | สิคาร์ |
+| pool of Siloam; Bethesda | สระสิโลอัม; เบธซาธา |
+| Egypt; Rome | อียิปต์; โรม |
+| Syria; Idumea | ซีเรีย; อิดูเมีย |
+
+## 11. Old Testament names that the New Testament uses
+
+| English | Thai |
+|---|---|
+| Abraham; Isaac; Jacob | อับราฮัม; อิสอัค; ยาโคบ |
+| Moses; Elijah; Elisha | โมเสส; เอลียาห์; เอลีชา |
+| David; Solomon | ดาวิด; ซาโลมอน |
+| Isaiah; Jeremiah; Jonah | อิสยาห์; เยเรมีย์; โยนาห์ |
+| Noah; Lot | โนอาห์; โลท |
+| Abel; Zechariah son of Berachiah | อาแบล; เศคาริยาห์บุตรเบเรคิยาห์ |
+| Sodom and Gomorrah | เมืองโสโดมและโกโมราห์ |
+| Nineveh; Sheba (the queen of the South) | นีนะเวห์; ราชินีแห่งทิศใต้ |
+| Israel; Judah | อิสราเอล; ยูดาห์ |
+
+## 12. Added while drafting
+
+Terms and names settled while drafting, book by book, go here in the
+pull request that drafts the book.
+
+### Mark
+
+| English | Thai | Note |
+|---|---|---|
+| Abiathar | อาบียาธาร | 2:26 |
+| Boanerges | โบอาเนอเย | 3:17, glossed in the text |
+| the Cananaean | คานาเนียน | 3:18 |
+| mystery (of the kingdom) | ข้อล้ำลึก | 4:11 |
+| Gerasenes; Decapolis | เกราซา; ทศบุรี | 5:1, 5:20 |
+| Legion | กองพล | 5:9, translated since the name is the point |
+| Jairus; synagogue leader | ไยรัส; หัวหน้าธรรมศาลา | 5:22 |
+| Talitha koum; Ephphatha | ทาลิธาคูม; เอฟฟาธา | 5:41, 7:34, each glossed in the text |
+| Joses | โยเสส | 6:3, 15:40 |
+| Syrophoenician | ซีเรียฟีนิเซีย | 7:26 |
+| Dalmanutha | ดาลมานูธา | 8:10 |
+| Bartimaeus son of Timaeus | บารทิเมอัสบุตรทิเมอัส | 10:46 |
+| ransom | ค่าไถ่ | 10:45 |
+| colt | ลูกลา | 11:2 |
+| house of God; house of prayer | พระนิเวศของพระเจ้า; นิเวศแห่งการอธิษฐาน | 2:26, 11:17 |
+| poll tax | ภาษีรายหัว (L) | 12:14 |
+| the treasury (offering chests) | ตู้รับเงินถวาย | 12:41 |
+| lepton; quadrans | เลปตอน; ควอดรันส์ | 12:42, Literal; the other levels give the value |
+| abomination of desolation | สิ่งน่ารังเกียจแห่งการร้างเปล่า (L) / สิ่งน่ารังเกียจที่นำความย่อยยับมา (B) / สิ่งน่าขยะแขยงที่ทำลายล้าง (R) | 13:14 |
+| the elect | ผู้ถูกเลือกสรร (L) / ผู้ที่ถูกเลือก (B) / คนที่พระเจ้าทรงเลือกไว้ (R) | 13:20 |
+| this generation | คนยุคนี้ | 8:12, 13:30 |
+| alabaster flask; nard | ขวดหินอะลาบาสเตอร์; นารดา | 14:3 |
+| hand over; betray | มอบ (L everywhere) / ทรยศ (B, R of Judas) | 14:10 |
+| the Blessed One; the Power | พระองค์ผู้ทรงควรแก่การสรรเสริญ; ผู้ทรงฤทธานุภาพ | 14:61-62 |
+| praetorium | ปรีโทเรียม (L) / กองบัญชาการของผู้ว่าราชการ (B) | 15:16 |
+| Alexander; Rufus | อเล็กซานเดอร์; รูฟัส | 15:21 |
+| Eloi, Eloi, lema sabachthani | เอโลอี เอโลอี เลมา สะบักธานี | 15:34 |
+| curtain of the sanctuary | ม่านของสถานบริสุทธิ์ | 15:38 |
+| James the younger | ยากอบผู้น้อย | 15:40 |
+| day of Preparation | วันเตรียม | 15:42 |
+| the Lord Jesus | พระเยซูองค์พระผู้เป็นเจ้า | 16:19 |
+
+Reviewer questions from Mark:
+
+1. Hostile and accusing speakers (the scribes, Pilate, the high priest, the
+   servant girl, the mockers at the cross) use ท่าน, เจ้า or เขา of Jesus and
+   the bare name เยซู, with plain verbs. Is that too harsh for a Thai reader
+   at Readable?
+2. Jesus speaks of himself, the Son of Man and "the Son" with plain verbs
+   and ท่าน, and of his body and blood as กาย and โลหิต (ร่างกาย and เลือด at
+   Readable), not พระกาย and พระโลหิต.
+3. Jesus prays ข้าพระองค์ to the Father at every level (14:36, 15:34).
+4. Where Balanced English breaks a quotation with "he said", Thai puts the
+   speech verb first and joins the two parts with และ, so that the count of
+   quotations matches for red letters.
+5. The text-critical brackets at 16:8-20 are kept at every level, as in
+   English.
+
+### Matthew
+
+| English | Thai | Note |
+|---|---|---|
+| kingdom of heaven | อาณาจักรแห่งฟ้าสวรรค์ (L) / อาณาจักรสวรรค์ (B, R) | Matthew's own phrase; "kingdom of God" stays อาณาจักรของพระเจ้า |
+| your Father in heaven | พระบิดาของท่านผู้สถิตในฟ้าสวรรค์ (L) / ในสวรรค์ (B, R) | 5:16 and often |
+| Immanuel | อิมมานูเอล | 1:23, glossed in the text |
+| magi | โหราจารย์ | 2:1 |
+| Rachel; Ramah | ราเชล; รามาห์ | 2:18 |
+| Zebulun; Naphtali | เศบูลุน; นัฟทาลี | 4:13-15 |
+| blessed (Beatitudes) | เป็นสุข | 5:3-11; 16:17; 24:46 |
+| raka | รากา (L) / เจ้าคนหัวกลวง (B) | 5:22 |
+| Gehenna | นรก | 5:22; 23:15, 33 |
+| the evil one | มารร้าย | 5:37; 6:13; 13:19 |
+| perfect | ดีพร้อม | 5:48; 19:21 |
+| reward | บำเหน็จ (L, B) / รางวัล (R) | 6:1 |
+| hypocrites | คนหน้าซื่อใจคด (L, B) / "เพียงแต่แสร้งทำเป็นคนดี" (R) | 6:2; 15:7; 23:13 |
+| mammon | มัมโมน (L) / เงินทอง (B, R) | 6:24 |
+| Gadarenes | กาดารา | 8:28 |
+| Chorazin; Bethsaida; Tyre; Sidon; Sodom | โคราซิน; เบธไซดา; ไทระ; ไซดอน; โสโดม | 11:21-24 |
+| Hades | ฮาเดส (L) / แดนคนตาย (B, R) | 11:23; 16:18 |
+| Beelzebul | เบเอลเซบูล | 10:25; 12:24 |
+| weeds (darnel) | ข้าวละมาน (L, B) / วัชพืช (R) | 13:25 |
+| end of the age | วาระสิ้นยุค (L, B) / วันสิ้นโลก (R) | 13:39; 24:3; 28:20 |
+| gnashing of teeth | ขบเขี้ยวเคี้ยวฟัน (L) / ขบฟัน (B) / กัดฟัน (R) | 8:12 and five more |
+| Simon Bar-Jonah | ซีโมนบารโยนาห์ (L) / ซีโมนบุตรโยนาห์ (B) | 16:17 |
+| Peter; this rock | เปโตร; ศิลานี้ | 16:18, the wordplay is not carried; reviewer question 2 |
+| church | คริสตจักร | 16:18; 18:17 |
+| bind; loose | ผูกมัด; ปลดปล่อย (L, B) / ห้าม; อนุญาต (R) | 16:19; 18:18 |
+| the two-drachma tax | ภาษีสองดรัคมา (L) / units span, default ภาษีบำรุงพระวิหาร | 17:24 |
+| stater | เหรียญสเตเตอร์ (L) / units span | 17:27 |
+| talent | ตะลันต์ (L) / units span, default "bags of silver" (เงินห้าถุง) in 25:15-28 and a worker's lifetimes in 18:24 | |
+| eunuch | ขันที | 19:12 |
+| the renewal of all things | [ทุกสิ่ง]ถูกสร้างขึ้นใหม่ (L) / ทุกสิ่งถูกทำให้ใหม่ (B) | 19:28 |
+| Hosanna to the Son of David | โฮซันนาแด่บุตรดาวิด | 21:9, 15 |
+| Herodians | พวกที่สนับสนุนเฮโรด | 22:16, as in Mark |
+| lawyer | ผู้เชี่ยวชาญธรรมบัญญัติ (L) | 22:35 |
+| phylacteries; tassels | กลักพระธรรม (L, B); พู่ | 23:5 |
+| Rabbi | รับบี (L, B) | 23:7-8; 26:25, 49 |
+| instructor | ผู้ชี้นำ (L, B) / ผู้นำทาง (R) | 23:10 |
+| woe to you | วิบัติแก่พวกเจ้า (L, B) / น่าสังเวชพวกเจ้าจริง ๆ (R) | 23:13-29 |
+| proselyte | คนเข้าจารีต (L, B) | 23:15 |
+| mint, dill, cumin | สะระแหน่ ผักชีลาว ยี่หร่า | 23:23 |
+| gnat | ลูกน้ำ (L, B) / แมลงตัวจิ๋ว (R) | 23:24; reviewer question 5 |
+| Abel; Zechariah son of Barachiah | อาแบล; เศคาริยาห์บุตรเบเรคิยาห์ | 23:35 |
+| the coming (parousia) | การเสด็จมาของพระองค์ (said by the disciples) / การมาของบุตรมนุษย์ (said by Jesus) | 24:3, 27 |
+| Noah; the ark | โนอาห์; เรือใหญ่ | 24:37-38 |
+| virgins / bridesmaids | หญิงพรหมจารี (L) / เพื่อนเจ้าสาว (B, R) | 25:1 |
+| the King (25:34, 40) | องค์กษัตริย์, with plain verbs | he is the Son of Man of 25:31 |
+| Caiaphas | คายาฟาส | 26:3, 57 |
+| thirty pieces of silver | เงินสามสิบแผ่น (L) / เหรียญเงินสามสิบเหรียญ (B, R) | 26:15; 27:3, 9 |
+| Gethsemane | เกทเสมนี | 26:36 |
+| legions (of angels) | กองพล (L, B) / กองทัพ (R) | 26:53 |
+| the council (Sanhedrin) | สภาซันเฮดริน (L, B) / สภาสูงของชาวยิว (R) | 26:59, as in Mark |
+| governor | ผู้ว่าราชการ | 27:2 |
+| Potter's Field; Field of Blood | ทุ่งช่างปั้นหม้อ; ทุ่งโลหิต (R ทุ่งเลือด) | 27:7-8 |
+| Jesus Barabbas | เยซูบารับบัส | 27:16-17, no พระ |
+| Golgotha | กลโกธา | 27:33 |
+| Eli, Eli, lema sabachthani | เอลี เอลี เลมา สะบักธานี | 27:46 |
+| Arimathea | อาริมาเธีย | 27:57 |
+| "Sir" to Pilate | ใต้เท้า | 27:63 |
+| make disciples; baptize into the name | ทำให้...เป็นสาวก; ให้บัพติศมา...เข้าในพระนาม (L, B) / ในพระนาม (R) | 28:19 |
+
+Reviewer questions from Matthew:
+
+1. The prayer of 6:9-13 was worded freshly and then checked against the
+   Thai Bibles in print; no run of more than eight words is shared with any
+   of them. Does it still read as a prayer a congregation could say aloud?
+2. 16:18 keeps the name เปโตร and says ศิลานี้, so the play on Peter's name is
+   lost in Thai. Should Literal add the meaning of the name in brackets?
+3. In the seven woes (23:13-36) and to the cursed in 25:41-45 Jesus says
+   พวกเจ้า, as to the unrepentant towns (11:21); to the same leaders when
+   they question him (21:23-22:46) he says ท่านทั้งหลาย / พวกท่าน. Is the
+   shift natural?
+4. The King of 25:34-45 is องค์กษัตริย์ with plain verbs (he is the Son of
+   Man speaking of himself), while those who answer him use the royal
+   register. Should the narrator's verbs for him be royal here?
+5. 23:24 strains out a ลูกน้ำ (mosquito larva) at Literal and Balanced
+   because that is what Thai readers strain out of water; the Greek is a
+   gnat in wine.
+6. Unit defaults at Balanced and Readable describe the value in wages or
+   plain objects (ค่าจ้างหนึ่งวัน, เงินห้าถุง, about 18 กิโลกรัม for three
+   measures of flour); Literal spells the ancient unit.
+7. Judas says รับบี (L, B) and พระอาจารย์ (R) with the plain verb พูด
+   (26:25, 49), against the other disciples' องค์พระผู้เป็นเจ้า with ทูล.
+8. The risen Jesus greets the women with "จงยินดีเถิด!" (28:9), the literal
+   sense of the Greek greeting, since Thai greetings need a polite particle
+   that the style guide leaves out.
+9. The leaders address Pilate as ใต้เท้า (27:63).
+
+### Luke
+
+| English | Thai | Note |
+|---|---|---|
+| Theophilus | เธโอฟีลัส | 1:3 |
+| Zechariah; Elizabeth; Gabriel | เศคาริยาห์; เอลีซาเบธ; กาเบรียล | chapter 1 |
+| the child Jesus | ทารก, เด็กนั้น, with ท่าน and plain verbs | chapter 2, as in Matthew 2; reviewer question 3 |
+| Simeon; Anna | สิเมโอน; อันนา | 2:25, 36 |
+| Master (epistata) | พระอาจารย์ | 5:5; 8:24, 45; 9:33, 49; 17:13; reviewer question 1 |
+| lawyer / expert in the law | ผู้เชี่ยวชาญธรรมบัญญัติ (R adds ของพระเจ้า) | 7:30; 10:25; 11:45-52; 14:3 |
+| woe to you | วิบัติแก่… (L, B) / น่าสังเวช…จริง ๆ (R) | 6:24-26; 10:13; 11:42-52 |
+| Nain; Jairus; Joanna; Susanna | นาอิน; ไยรัส; โยอันนา; สูสันนา | 7:11; 8:3, 41 |
+| the seventy-two | เจ็ดสิบสองคน | 10:1, 17 |
+| Martha; Mary; Lazarus | มารธา; มารีย์; ลาซารัส | 10:38-42; 16:20 |
+| rue | ขมิ้นเทศ | 11:42; reviewer question 7 |
+| repent | กลับใจ (L, B) / หันจากบาป (R) | 13:3, 5; 15:7; 24:47 |
+| this generation | คนยุคนี้ (L, B) / คนสมัยนี้ (R) | 7:31; 11:29-51; 17:25; 21:32 |
+| dropsy | โรคบวมน้ำ | 14:2 |
+| drachma | ดรัคมา (L) / เหรียญเงิน (B, R) | 15:8 |
+| the prodigal's speech | ท่านพ่อ, ข้าพเจ้า (L) / พ่อ, ลูก (B) / พ่อ, ผม (R) | 15:12-32 |
+| mammon | มัมโมน (L) / เงินทอง (B, R) | 16:9-13, as in Matthew |
+| baths; cors | บัท; โคร์ (L) / units span, default in litres | 16:6-7; reviewer question 10 |
+| Hades | ฮาเดส (L) / แดนคนตาย (B, R) | 10:15; 16:23 |
+| Abraham's side | อกของอับราฮัม (L) / เคียงข้างอับราฮัม (B) / ใกล้ชิดอับราฮัม (R) | 16:22 |
+| Zacchaeus | ศักเคียส | 19:1-10 |
+| mina | มินา | 19:13-25, the name kept at every level |
+| Psalm 118:26 at the entry | สรรเสริญกษัตริย์ผู้เสด็จมาในพระนามขององค์พระผู้เป็นเจ้า | 19:38, royal verb because the crowd names him King |
+| captains (of the temple) | นายทหารรักษาพระวิหาร | 22:4, 52 |
+| Passover; Unleavened Bread | ปัสกา; เทศกาลขนมปังไร้เชื้อ | 22:1, 7 |
+| apostles | อัครทูต | 6:13; 22:14; 24:10 |
+| new covenant | พันธสัญญาใหม่ | 22:20 |
+| Benefactor | ผู้มีพระคุณ | 22:25 |
+| the council | สภา (R สภาของชาวยิว in 23:50) | 22:66; 23:50. Luke's Greek has "council of elders" and "their council", so the loanword ซันเฮดริน used in Mark and Matthew is not brought in |
+| Herod (Antipas) | เฮโรด | 23:7-12 |
+| the Skull | กะโหลกศีรษะ | 23:33 (Luke has no "Golgotha") |
+| paradise | อุทยานสวรรค์ | 23:43; reviewer question 12 |
+| sanctuary curtain | ม่านของสถานนมัสการ (L, B) / ม่านผืนหนาในพระวิหาร (R) | 23:45 |
+| Emmaus; Cleopas | เอมมาอูส; เคลโอปัส | 24:13, 18 |
+| sixty stadia | หกสิบสทาดิออน (L) / units span, default ประมาณ 11 กิโลเมตร | 24:13 |
+| he has been raised | ทรงถูกทำให้เป็นขึ้นมา (L) / ทรงเป็นขึ้นมา (B) / ทรงเป็นขึ้นจากตาย (R) | 24:6, 34 |
+
+Register notes for Luke (they follow the Mark and Matthew rules unless
+said here):
+
+- The narrator's "the Lord" for Jesus (7:13; 10:1, 39, 41; 11:39; 12:42;
+  13:15; 17:5-6; 18:6; 19:8; 22:61) is องค์พระผู้เป็นเจ้า, and Readable
+  says พระเยซูองค์พระผู้เป็นเจ้า the first time in a passage.
+- Critics and testers (the Pharisees, the lawyer of 10:25, the Sadducees,
+  the spies of 20:20) say ท่านอาจารย์ and ท่าน with plain verbs; friends
+  and people asking for help say พระอาจารย์ or องค์พระผู้เป็นเจ้า with
+  royal verbs.
+- The two disciples on the Emmaus road speak to Jesus as a stranger
+  (ท่าน, plain verbs) until they recognise him; the narrator keeps royal
+  verbs throughout.
+- The second criminal (23:42) uses royal speech to Jesus; the first says
+  เจ้า.
+
+Reviewer questions from Luke:
+
+1. "Master" (epistata, Luke's own word on the disciples' lips) is
+   พระอาจารย์, the same word as friendly "Teacher". Should the two be
+   told apart, for example with นายท่าน or พระองค์เจ้าข้า?
+2. At twelve (2:49) Jesus says เรา of himself and ท่าน to his parents.
+   Is that right for a Thai child speaking to his mother and father, or
+   should he say ลูก and พ่อกับแม่?
+3. The infant Jesus is ทารก or เด็กนั้น with ท่าน and plain verbs in
+   chapter 2, as in Matthew 2; royal forms begin at 2:41. Would พระกุมาร
+   with royal verbs from birth be better?
+4. The woes of 6:24-26 address the rich with ท่าน, while the woes on the
+   Pharisees and lawyers in 11:39-52 use พวกเจ้า, as Matthew 23 does. A
+   reviewer may want one form for both.
+5. Mary is นาง in narrative at Literal and Balanced and เธอ at Readable.
+   Is นาง respectful enough for the mother of Jesus?
+6. Jesus says เธอ to Martha (10:41). It is warm and close, but some
+   readers may hear it as too modern.
+7. 10:39 calls Mary Martha's น้องสาว and 12:13 has พี่ชาย for "my
+   brother". Greek does not say who is older; Thai has to choose. Martha
+   as the elder is the usual reading because the house is hers.
+8. "Rue" (11:42) is ขมิ้นเทศ following the older Thai Bibles; the plant
+   is not known in Thailand. Would a plain ผักสมุนไพร be better at
+   Readable?
+9. Jesus says เจ้า to people he heals or forgives (7:50; 8:48; 13:12;
+   17:19; 18:42) and to the criminal in 23:43. Mark 10:51-52 in this
+   translation has ท่าน. Which should both books use?
+10. 17:21 is "อยู่ท่ามกลางพวกท่าน" (among you), with "within you" noted
+    in the decision. Please check that the Thai does not rule out either
+    reading more than the Greek does.
+11. The baths and cors of 16:6-7 are given in litres in the units span
+    (2,200 ลิตร of oil, 22,000 ลิตร of wheat). Are litre figures clear
+    for grain, or should it be ถัง or กระสอบ?
+12. "Paradise" (23:43) is อุทยานสวรรค์. The Thai Bibles in print have
+    เมืองบรมสุขเกษม, which churchgoers know but which is not transparent
+    to new readers.
+13. Peter in the courtyard (22:57-60) says ข้า and เจ้า and addresses the
+    servant girl as แม่หญิง and the men as พ่อหนุ่ม (L) or เพื่อนเอ๋ย (B).
+    Are these the right tone for rough speech among strangers?
+
+### John
+
+| English | Thai | Note |
+|---|---|---|
+| In the beginning | ในกาลเริ่มแรก (L, B) / ตั้งแต่เริ่มแรก (R) | 1:1-2; reviewer question 1 |
+| the Word | พระวาทะ | 1:1, 14 |
+| the Lamb of God | ลูกแกะของพระเจ้า | 1:29, 36; reviewer question 2 |
+| Truly, truly, I say to you | เราบอกความจริงแท้แก่ท่านทั้งหลายว่า (L, B) / เราบอกพวกท่านตามจริงว่า (R) | throughout; singular …แก่ท่านว่า; reviewer question 3 |
+| sign | หมายสำคัญ | 2:11 and throughout |
+| Woman (address) | หญิงเอ๋ย (L, B) / แม่ to his mother, แม่หญิง to Mary Magdalene (R) | 2:4; 19:26; 20:13, 15; reviewer question 4 |
+| born from above | เกิดจากเบื้องบน (L, B) / การเกิดใหม่จากเบื้องบน (R) | 3:3, 7; reviewer question 5 |
+| the one and only Son | พระบุตรองค์เดียว | 1:14, 18; 3:16, 18 |
+| eternal life | ชีวิตนิรันดร์ | R adds the gloss the English R has, where it has one |
+| living water | น้ำที่มีชีวิต | 4:10-11; 7:38 |
+| Sychar; Jacob's well | สิคาร์; บ่อน้ำของยาโคบ | 4:5-6 |
+| Sir | ท่านเจ้าข้า | 4:11-19; 5:7; 12:21; 20:15; reviewer question 7 |
+| I am he | เราเป็น[ผู้นั้น] (L) / เราคือผู้นั้น (B, R) | 4:26; 18:5-8 |
+| I am (absolute) | เราเป็น (L) / เราเป็นผู้นั้น (B, R); 8:58 เราเป็นอยู่แล้ว (B, R) | 8:24, 28, 58; 13:19; reviewer question 9 |
+| Bethzatha; Siloam | เบธซาธา; สิโลอัม | 5:2; 9:7 |
+| the one who sent me | ผู้ที่ทรงส่งเรามา | throughout |
+| bread of life | อาหารแห่งชีวิต | 6:35, 48; ขนมปัง is kept for the loaves; reviewer question 6 |
+| manna | มานา | 6:31, 49 |
+| the Jews | พวกยิว (L) / พวกผู้นำชาวยิว or ชาวยิว (B, R), as the English level has it | throughout; reviewer question 8 |
+| his brothers | พวกน้องชายของพระองค์ | 7:3-10; reviewer question 11 |
+| Festival of Tabernacles; Festival of Dedication | เทศกาลอยู่เพิง; เทศกาลฉลองการถวายพระวิหาร | 7:2; 10:22 |
+| Solomon's Colonnade | เฉลียงของซาโลมอน | 10:23 |
+| put out of the synagogue | ถูกขับออกจากธรรมศาลา (L, B) / ถูกไล่ออกจากธรรมศาลา (R) | 9:22; 12:42; 16:2 |
+| the good shepherd | ผู้เลี้ยงแกะที่ดี | 10:11, 14 |
+| lay down one's life | วางชีวิตลง (L) / สละชีวิต (B) / ยอมสละชีวิต (R) | 10:11-18; 13:37; 15:13 |
+| Lazarus; Bethany; Ephraim | ลาซารัส; เบธานี; เอฟราอิม | chapter 11; Lazarus is the sisters' น้องชาย, reviewer question 12 |
+| tomb | อุโมงค์ฝังศพ | 11:17, 31, 38; 12:17; 19:41-20:11 |
+| Thomas called Didymus | โธมัสที่เรียกกันว่าดิดุมัส (L) / …ดิดุมัส (แปลว่า แฝด) (B) / …ที่คนเรียกกันว่าแฝด (R) | 11:16; 20:24; 21:2 |
+| pure nard | นาระดาบริสุทธิ์ | 12:3 |
+| glory; glorify | พระสิริ; ถวายพระสิริ, ทรงได้รับพระสิริ | throughout |
+| the ruler of this world | ผู้ครองโลกนี้ (R ซาตานผู้ครองโลกนี้) | 12:31; 14:30; 16:11 |
+| the disciple whom Jesus loved | สาวกที่พระเยซูทรงรัก (R ผู้ติดตามที่พระเยซูทรงรัก) | 13:23; 19:26; 20:2; 21:7, 20 |
+| the Advocate | องค์ผู้ช่วย | 14:16, 26; 15:26; 16:7; reviewer question 10 |
+| the Spirit of truth | พระวิญญาณแห่งความจริง | 14:17; 15:26; 16:13 |
+| vine; branches; vinedresser | เถาองุ่น; กิ่ง; ผู้ดูแลสวนองุ่น (R ชาวสวน) | 15:1-6 |
+| friends | มิตรสหาย (L) / เพื่อน (B, R) | 15:13-15 |
+| son of destruction | ลูกแห่งความพินาศ (L) / คนที่ถูกกำหนดให้พินาศ (B) / คนที่ต้องพินาศ (R) | 17:12 |
+| Kidron; Malchus; Annas; Caiaphas; Barabbas | ขิดโรน; มัลคัส; อันนาส; คายาฟาส; บารับบัส | chapter 18 |
+| praetorium | ปรีโทเรียม (L) / ที่ทำการของผู้ว่าราชการ (B) / วังของผู้ว่าราชการ (R) | 18:28, 33; 19:9 |
+| Gabbatha; the Stone Pavement; Golgotha | กับบาธา; ลานปูศิลา; กลโกธา | 19:13, 17 |
+| Day of Preparation | วันเตรียม | 19:14, 31, 42 |
+| hyssop; myrrh and aloes | หุสบ; มดยอบผสมกฤษณา | 19:29, 39 |
+| Mary Magdalene; Clopas | มารีย์ชาวมักดาลา; เคลโอปัส | 19:25; 20:1-18 |
+| Rabbouni | รับโบนี (ซึ่งแปลว่า อาจารย์) | 20:16 |
+| Sea of Tiberias | ทะเลทิเบเรียส (R ทะเลสาบทิเบเรียส) | 6:1; 21:1 |
+| metretes; Roman pounds; stadia; cubits | เมเทรเทส; ลิตรา; สทาดิออน; ศอก (L) / units spans with metric defaults | 2:6; 11:18; 12:3; 19:39; 21:8 |
+
+Register notes for John (they follow the Mark, Matthew and Luke rules
+unless said here):
+
+- "The Son" and "the Son of Man" on Jesus's own lips take ท่าน and plain
+  verbs, as the Son of Man does in the other Gospels; the Father takes
+  ทรง and พระองค์.
+- In prayer (11:41-42; 12:27-28; chapter 17) Jesus says ข้าพระองค์ and
+  พระองค์ to the Father, with ข้าแต่พระบิดา at Literal and Balanced and
+  พระบิดา at Readable.
+- The Samaritan woman and the royal official say ท่านเจ้าข้า and ท่าน;
+  the woman says ดิฉัน at Readable. Jesus says เจ้า to her (L, B) and
+  เธอ (R).
+- Pilate says ท่าน to Jesus. Jesus says ท่าน to Pilate and เรา of himself.
+- Ordinary men say ข้าพเจ้า at Literal and Balanced and ผม at Readable
+  (the man born blind, Peter to the other disciples, Thomas in 20:25).
+- The bracketed passage 7:53-8:11 keeps its square brackets at every
+  level, as Mark 16:9-20 does.
+
+Reviewer questions from John:
+
+1. 1:1 is ในกาลเริ่มแรก at Literal and Balanced. The Thai Bibles in print
+   have ในปฐมกาล, which ties the verse to Genesis 1:1 for churchgoers but
+   is not an everyday word. Which should it be?
+2. "The Lamb of God" is ลูกแกะของพระเจ้า. Older Thai Bibles and hymns
+   have พระเมษโปดกของพระเจ้า. Should Literal use the church word?
+3. "Truly, truly, I say to you" is เราบอกความจริงแท้แก่ท่านทั้งหลายว่า,
+   with แท้ carrying the doubled amen. Would จริง ๆ or a doubled
+   เราบอกความจริง…ความจริง read better?
+4. Jesus calls his mother หญิงเอ๋ย at Literal and Balanced (2:4; 19:26)
+   and แม่ at Readable. Thai has no neutral, respectful "Woman" as an
+   address. Is หญิงเอ๋ย too cold for a son, and is แม่ too free?
+5. "Born from above" (3:3, 7) is เกิดจากเบื้องบน, with "born again" noted
+   in the decision. Readable has การเกิดใหม่จากเบื้องบน to carry both.
+   Please check that this does not say more than the Greek.
+6. "Bread of life" is อาหารแห่งชีวิต, since rice, not bread, is the
+   staple and ขนมปัง sounds like a snack; the five loaves stay ขนมปัง.
+   Is the link between the feeding and the discourse still clear?
+7. "Sir" (kyrie from strangers) is ท่านเจ้าข้า. Is that natural today,
+   or would plain ท่าน or นายท่าน be better?
+8. "The Jews" is พวกยิว at Literal. At Balanced and Readable it is
+   พวกผู้นำชาวยิว where the English has "the Jewish leaders" and ชาวยิว
+   elsewhere. Does พวกยิว sound hostile to a Thai reader in a way the
+   Greek does not?
+9. The absolute "I am" sayings are เราเป็น at Literal, which is not a
+   full Thai sentence, and เราเป็นผู้นั้น at Balanced and Readable. 8:58
+   is เราเป็นอยู่แล้ว, with เราเป็นอยู่ noted as the alternative. Can the
+   echo of Exodus 3:14 be kept more clearly?
+10. "The Advocate" is องค์ผู้ช่วย, with องค์ที่ปรึกษา as the alternative
+    in the decision at 14:16. องค์ผู้ปลอบโยน and พระผู้ช่วย are other
+    choices.
+11. Jesus's brothers are his น้องชาย (younger), the traditional reading.
+    At Readable they call him พี่ and he says พวกเจ้า to them (7:3-8).
+12. Lazarus is the น้องชาย of Martha and Mary, and Martha is Mary's
+    พี่สาว. Greek gives no ages, and Thai has to choose.
+13. 20:22-23: the English closes the quotation after "Receive the Holy
+    Spirit" and leaves verse 23 outside it, and the Thai follows so the
+    quote counts match. Verse 23 is still Jesus speaking; the English
+    may need the fix first.
+14. In chapter 21 the two Greek verbs for love and the two for tending
+    the flock are not told apart in Thai (รัก; เลี้ยง and ดูแล), as the
+    English does not press them. Should Literal show the change of verb?

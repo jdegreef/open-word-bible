@@ -115,6 +115,21 @@
           "L": "Almajiri ba ya fin malaminsa, bawa kuma ba ya fin ubangijinsa.",
           "B": "Ba almajirin da ya fi malaminsa matsayi, ba kuma bawan da ya fi maigidansa.",
           "R": "Ɗalibai ba su fi malaminsu muhimmanci ba. Bayi ba su fi maigidansu muhimmanci ba."
+        },
+        "ur": {
+          "L": "شاگرد اپنے استاد سے بڑا نہیں ہوتا، نہ غلام اپنے مالک سے۔",
+          "B": "کوئی شاگرد اپنے استاد سے بڑا نہیں، اور کوئی خادم اپنے مالک سے بڑا نہیں۔",
+          "R": "شاگرد اپنے استاد سے زیادہ اہم نہیں ہوتے۔ خادم اپنے مالک سے زیادہ اہم نہیں ہوتے۔"
+        },
+        "bn": {
+          "L": "শিষ্য গুরুর ঊর্ধ্বে নয়, আর দাসও তার মনিবের ঊর্ধ্বে নয়।",
+          "B": "কোনো শিষ্য তার গুরুর চেয়ে বড় নয়, আর কোনো দাস তার মনিবের চেয়ে বড় নয়।",
+          "R": "ছাত্র তার শিক্ষকের চেয়ে বড় নয়। দাসও তার মনিবের চেয়ে বড় নয়।"
+        },
+        "th": {
+          "L": "ศิษย์ไม่อยู่เหนืออาจารย์ และทาสก็ไม่อยู่เหนือนายของตน",
+          "B": "ไม่มีศิษย์คนใดสูงกว่าอาจารย์ และไม่มีคนรับใช้คนใดสูงกว่านาย",
+          "R": "ศิษย์ไม่สำคัญกว่าอาจารย์ คนรับใช้ก็ไม่สำคัญกว่านาย"
         }
       },
       "decisions": [
@@ -795,6 +810,82 @@
           "reason": "Style §4: a slaveʼs human master, in lower case.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "n40010024001"
+          ],
+          "choice": "No gender span: \"اپنے\"",
+          "alternatives": [],
+          "reason": "The reflexive is the same for anyone, through this passage.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ur-2",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40010024001"
+          ],
+          "choice": "\"غلام\" (L); \"خادم\" (B, R); \"مالک\"",
+          "alternatives": [],
+          "reason": "doulos and kyrios of a household as Urdu style section 8 gives them.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "n40010024011",
+            "n40010024012"
+          ],
+          "choice": "\"তার মনিব\" with no gender span where the English Literal has {{gender:their|his}}; the same through 10:24-42",
+          "alternatives": [],
+          "reason": "Bengali তার, সে and মানুষ mean he or she alike, so the English pronoun and \"men\" spans have no Bengali counterpart (Style §8).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-2",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40010024006",
+            "n40010024008"
+          ],
+          "choice": "\"গুরু\" (L, B), \"শিক্ষক\" (R) for the teacher; \"দাস\" at every level",
+          "alternatives": [
+            "\"গুরু\" at Readable"
+          ],
+          "reason": "doulos is দাস at every level (Terms 15), also where the English Readable says \"servant\".",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -1063,6 +1154,21 @@
           "L": "[Ya] isa almajiri ya zama kamar malaminsa, bawa kuma kamar ubangijinsa.",
           "B": "Ya isa almajiri ya zama kamar malaminsa, bawa kuma ya zama kamar maigidansa.",
           "R": "Ya kamata ɗalibi ya gamsu da zama kamar malaminsa. Ya kamata bawa ya gamsu da zama kamar maigidansa."
+        },
+        "ur": {
+          "L": "شاگرد کے لیے یہ کافی [ہے] کہ اپنے استاد کی مانند ہو، اور غلام کے لیے کہ اپنے مالک کی مانند۔",
+          "B": "شاگردوں کے لیے اتنا کافی ہے کہ اپنے استاد کی طرح بن جائیں، اور خادموں کے لیے کہ اپنے مالک کی طرح بن جائیں۔",
+          "R": "شاگردوں کو اسی پر خوش رہنا چاہیے کہ وہ اپنے استاد کی طرح بن جائیں۔ خادموں کو اسی پر خوش رہنا چاہیے کہ وہ اپنے مالک کی طرح بن جائیں۔"
+        },
+        "bn": {
+          "L": "শিষ্যের পক্ষে তার গুরুর মতো হওয়াই যথেষ্ট, আর দাসের পক্ষে তার মনিবের মতো [হওয়া]।",
+          "B": "শিষ্যেরা যদি তাদের গুরুর মতো হতে পারে, আর দাসেরা তাদের মনিবের মতো, সেটাই তাদের পক্ষে যথেষ্ট।",
+          "R": "ছাত্রেরা তাদের শিক্ষকের মতো হতে পারলেই খুশি থাকুক। দাসেরাও তাদের মনিবের মতো হতে পারলেই খুশি থাকুক।"
+        },
+        "th": {
+          "L": "ศิษย์ได้เป็นเหมือนอาจารย์ของตน และทาสได้เป็นเหมือนนายของตน ก็พอแล้ว",
+          "B": "ศิษย์ได้เป็นเหมือนอาจารย์ และคนรับใช้ได้เป็นเหมือนนาย ก็เพียงพอแล้ว",
+          "R": "ศิษย์ควรพอใจที่ได้เป็นเหมือนอาจารย์ คนรับใช้ก็ควรพอใจที่ได้เป็นเหมือนนาย"
         }
       },
       "decisions": [
@@ -1423,6 +1529,21 @@
           "L": "In sun kira maigidan Baʼalzabul, balle kuma iyalin gidansa!",
           "B": "In har sun kira shugaban gidan Baʼalzabul, iyalin gidansa kuwa za su fi shan zagi!",
           "R": "Mutane sun kira shugaban gidan Baʼalzabul, wato sarkin aljanu. Saboda haka za su fi saurin zagin sauran iyalinsa."
+        },
+        "ur": {
+          "L": "جب انہوں نے گھر کے مالک کو بعلزبول کہا تو اس کے گھر والوں کو کیوں نہ کہیں گے!",
+          "B": "اگر انہوں نے گھر کے سربراہ کو بعلزبول کہا ہے تو اس کے گھر والوں کو اس سے کہیں زیادہ برا بھلا کہیں گے!",
+          "R": "لوگوں نے گھر کے سربراہ کو بعلزبول کہا ہے، جو بدروحوں کا سردار ہے۔ تو وہ اس کے باقی گھر والوں کی بے عزتی اور بھی جلدی کریں گے۔"
+        },
+        "bn": {
+          "L": "তারা যদি গৃহকর্তাকে বেলসবূল বলে ডেকে থাকে, তবে তাঁর পরিবারের লোকদের আরও কত বেশি [বলবে]!",
+          "B": "তারা যদি বাড়ির কর্তাকেই বেলসবূল বলে থাকে, তবে তাঁর পরিবারের লোকদের তারা আরও কত বেশি অপমান করবে!",
+          "R": "লোকেরা বাড়ির কর্তাকে বেলসবূল, অর্থাৎ ভূতদের রাজা বলে ডেকেছে। তাহলে তাঁর পরিবারের বাকি সবাইকে তারা আরও সহজেই অপমান করবে।"
+        },
+        "th": {
+          "L": "ถ้าพวกเขาเรียกเจ้าบ้านว่าเบเอลเซบูล พวกเขาจะยิ่งเรียกคนในครัวเรือนของท่านมากกว่านั้นสักเท่าใด!",
+          "B": "ถ้าพวกเขาเรียกเจ้าบ้านว่าเบเอลเซบูลแล้ว พวกเขาจะยิ่งดูหมิ่นคนในครัวเรือนของท่านมากกว่านั้นเพียงใด!",
+          "R": "ผู้คนเรียกหัวหน้าครอบครัวว่าเบเอลเซบูล ซึ่งเป็นหัวหน้าของผีร้าย พวกเขาก็จะยิ่งดูถูกคนอื่นในครอบครัวของท่านได้ง่ายกว่านั้นอีก"
         }
       },
       "decisions": [
@@ -1813,6 +1934,47 @@
           "reason": "Glossary name; Readable adds who he is, as the English Readable does.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40010025017"
+          ],
+          "choice": "\"بعلزبول\"",
+          "alternatives": [],
+          "reason": "The Urdu Bible's form of Beelzebul; added to docs/urdu-terms.md.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40010025019",
+            "n40010025020"
+          ],
+          "choice": "\"বেলসবূল\"; honorific \"তাঁর\" for the master of the house",
+          "alternatives": [
+            "\"তার\""
+          ],
+          "reason": "Terms §12.6 for Beelzebul. The master of the house is Jesus himself (meaning decision), so he takes honorific forms (Style §5).",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -2064,6 +2226,21 @@
           "L": "Saboda haka kada ku ji tsoronsu; gama ba abin da yake rufe da ba za a bayyana ba, [ba] kuma ɓoyayye da ba za a sani ba.",
           "B": "Saboda haka kada ku ji tsoronsu. Duk abin da yake a rufe yanzu za a bayyana shi, kowane asiri kuma zai fito fili.",
           "R": "Saboda haka kada ku ji tsoron waɗannan mutane. Duk abin da yake ɓoye yanzu za a nuna shi. Za a san kowane asiri."
+        },
+        "ur": {
+          "L": "پس ان سے نہ ڈرو، کیونکہ کوئی چیز ڈھکی نہیں جو کھولی نہ جائے گی، اور نہ کوئی چھپی ہے جو جانی نہ جائے گی۔",
+          "B": "اس لیے ان سے مت ڈرو۔ جو کچھ اب ڈھکا ہے وہ کھولا جائے گا، اور ہر راز ظاہر ہو جائے گا۔",
+          "R": "اس لیے ان لوگوں سے ڈرو نہیں۔ جو کچھ اب چھپا ہے وہ دکھایا جائے گا۔ ہر راز کھل جائے گا۔"
+        },
+        "bn": {
+          "L": "অতএব তাদের ভয় কোরো না; কারণ এমন কিছুই ঢাকা নেই যা প্রকাশ পাবে না, আর এমন কিছুই গোপন নেই যা জানা যাবে না।",
+          "B": "তাই তাদের ভয় পেয়ো না। এখন যা ঢাকা আছে, তা খুলে দেওয়া হবে, আর যা কিছু গোপন, সবই আলোয় আসবে।",
+          "R": "তাই ওই লোকদের ভয় পেয়ো না। এখন যা লুকানো আছে, তা সবই দেখানো হবে। সব গোপন কথা জানাজানি হয়ে যাবে।"
+        },
+        "th": {
+          "L": "เหตุฉะนั้นอย่ากลัวพวกเขา เพราะไม่มีสิ่งใดปิดบังไว้ที่จะไม่ถูกเปิดเผย และ[ไม่มีสิ่งใด]ซ่อนเร้นที่จะไม่เป็นที่รู้",
+          "B": "ดังนั้นอย่ากลัวพวกเขา ทุกสิ่งที่ปิดคลุมไว้ในเวลานี้จะถูกเปิดออก และความลับทุกอย่างจะปรากฏแจ้ง",
+          "R": "ดังนั้นอย่ากลัวคนพวกนั้น ทุกสิ่งที่ซ่อนอยู่ในตอนนี้จะถูกเปิดให้เห็น ความลับทุกอย่างจะเป็นที่รู้กัน"
         }
       },
       "decisions": [
@@ -2150,6 +2327,25 @@
             "\"恐れるな\""
           ],
           "reason": "The command comes three times in these verses (m2), so Japanese keeps one form for it. \"恐れるな\" is curt and old-fashioned; \"恐れてはならない\" is a firm plain command, and Readable uses the everyday \"こわがる\".",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40010026001"
+          ],
+          "choice": "\"مت ڈرو\" (B); \"ڈرو نہیں\" (R); \"نہ ڈرو\" (L)",
+          "alternatives": [],
+          "reason": "The \"fear not\" formula of Urdu style section 11; Literal uses نہ in this clause.",
           "uncertain": false,
           "footnote": false
         }
@@ -2429,6 +2625,21 @@
           "L": "Abin da nake gaya muku cikin duhu, ku faɗe shi cikin haske; abin da kuke ji a kunne kuma, ku yi shelarsa a kan rufin gidaje.",
           "B": "Abubuwan da nake gaya muku a ɓoye, ku faɗe su a fili; abubuwan da kuke ji a raɗe, ku yi shelarsu daga kan rufin gidaje.",
           "R": "Ina gaya muku abubuwa yanzu a keɓe. Ku gaya wa kowa su a fili. Abin da kuka ji daga gare ni da raɗa, ku yi ihu da shi daga kan rufin gidaje."
+        },
+        "ur": {
+          "L": "جو کچھ میں تم سے اندھیرے میں کہتا ہوں اسے اجالے میں کہو، اور جو کچھ تم کان میں سنتے ہو کوٹھوں پر اس کی منادی کرو۔",
+          "B": "جو باتیں میں تمہیں اندھیرے میں بتاتا ہوں وہ تم کھلے عام کہو؛ جو باتیں تم سرگوشی میں سنتے ہو، چھتوں پر سے ان کی منادی کرو۔",
+          "R": "میں ابھی تمہیں اکیلے میں باتیں بتا رہا ہوں۔ تم انہیں سب کے سامنے کھل کر بتاؤ۔ جو کچھ تم مجھ سے سرگوشی میں سنتے ہو، اسے چھتوں پر سے پکار کر کہو۔"
+        },
+        "bn": {
+          "L": "আমি তোমাদের অন্ধকারে যা বলি, তা আলোতে বলো; আর কানে কানে যা শোনো, তা ছাদের উপর থেকে প্রচার করো।",
+          "B": "অন্ধকারে আমি তোমাদের যা বলি, তা তোমরা খোলাখুলি বলবে; ফিসফিস করে যা শোনো, তা ছাদে উঠে ঘোষণা করবে।",
+          "R": "আমি এখন তোমাদের গোপনে অনেক কথা বলছি। সেগুলো তোমরা সবার সামনে খোলাখুলি বলো। আমার কাছ থেকে ফিসফিস করে যা শোনো, তা ছাদের উপর থেকে চেঁচিয়ে বলো।"
+        },
+        "th": {
+          "L": "สิ่งที่เราบอกท่านทั้งหลายในความมืด จงพูดในความสว่าง และสิ่งที่ท่านได้ยินข้างหู จงประกาศบนดาดฟ้าหลังคาบ้าน",
+          "B": "สิ่งที่เราบอกพวกท่านในที่มืด พวกท่านต้องพูดในที่แจ้ง สิ่งที่พวกท่านได้ยินเป็นเสียงกระซิบ พวกท่านต้องประกาศจากดาดฟ้าหลังคาบ้าน",
+          "R": "ตอนนี้เราบอกเรื่องต่าง ๆ แก่พวกท่านเป็นส่วนตัว จงบอกเรื่องเหล่านั้นแก่ทุกคนอย่างเปิดเผย สิ่งที่พวกท่านได้ยินจากเราเป็นเสียงกระซิบ จงตะโกนบอกจากหลังคาบ้าน"
         }
       },
       "decisions": [
@@ -2987,6 +3198,21 @@
           "L": "Kada kuma ku ji tsoron masu kashe jiki, amma ba sa iya kashe rai; amma gara ku ji tsoron wanda yake iya hallaka rai da jiki duka a Jahannama.",
           "B": "Masu kashe jiki ba su da ikon kashe rai, saboda haka kada ku ji tsoronsu. Maimakon haka ku ji tsoron wanda yake iya hallaka rai da jiki duka a Jahannama.",
           "R": "Kada ku ji tsoron mutane. Za su iya kashe jikinku, amma ba za su iya kashe ranku ba. Allah ne ya kamata ku ji tsoronsa. Yana iya hallaka jikinku da ranku duka a Jahannama."
+        },
+        "ur": {
+          "L": "اور ان سے نہ ڈرو جو بدن کو قتل کرتے ہیں مگر جان کو قتل نہیں کر سکتے، بلکہ اسی سے ڈرو جو جان اور بدن دونوں کو جہنم میں ہلاک کر سکتا ہے۔",
+          "B": "جو بدن کو مار ڈالتے ہیں ان کے پاس جان کو مارنے کی طاقت نہیں، اس لیے ان سے مت ڈرو۔ بلکہ اس سے ڈرو جو جان اور بدن دونوں کو جہنم میں ہلاک کر سکتا ہے۔",
+          "R": "لوگوں سے ڈرو نہیں۔ وہ تمہارے بدن کو مار سکتے ہیں، لیکن تمہاری جان کو نہیں مار سکتے۔ تمہیں خدا سے ڈرنا چاہیے۔ وہ تمہارے بدن اور جان دونوں کو جہنم میں ہلاک کر سکتا ہے۔"
+        },
+        "bn": {
+          "L": "আর যারা দেহকে মেরে ফেলে কিন্তু প্রাণকে মারতে পারে না, তাদের ভয় কোরো না; বরং যিনি প্রাণ ও দেহ দুটোকেই গেহেন্নায় ধ্বংস করতে পারেন, তাঁকেই ভয় করো।",
+          "B": "যারা দেহকে মারে, তারা প্রাণকে মারতে পারে না; তাই তাদের ভয় পেয়ো না। বরং যিনি প্রাণ আর দেহ দুটোকেই নরকে ধ্বংস করতে পারেন, তাঁকে ভয় করো।",
+          "R": "মানুষকে ভয় পেয়ো না। তারা তোমাদের শরীরকে মেরে ফেলতে পারে, কিন্তু তোমাদের প্রাণকে মারতে পারে না। তোমাদের ভয় করা উচিত ঈশ্বরকে। তিনি নরকে তোমাদের শরীর আর প্রাণ দুটোকেই ধ্বংস করতে পারেন।"
+        },
+        "th": {
+          "L": "และอย่ากลัวผู้ที่ฆ่ากาย แต่ไม่สามารถฆ่าจิตวิญญาณ แต่จงกลัวท่านผู้ทรงสามารถทำลายทั้งจิตวิญญาณและกายในนรกดีกว่า",
+          "B": "ผู้ที่ฆ่าร่างกายไม่มีอำนาจฆ่าจิตวิญญาณ ดังนั้นอย่ากลัวพวกเขา แต่จงเกรงกลัวพระองค์ผู้ทรงทำลายได้ทั้งจิตวิญญาณและร่างกายในนรก",
+          "R": "อย่ากลัวมนุษย์ พวกเขาฆ่าร่างกายของพวกท่านได้ แต่ฆ่าจิตวิญญาณไม่ได้ ผู้ที่พวกท่านควรเกรงกลัวคือพระเจ้า พระองค์ทรงทำลายได้ทั้งร่างกายและจิตวิญญาณของพวกท่านในนรก"
         }
       },
       "decisions": [
@@ -3530,6 +3756,46 @@
           "reason": "\"Rai\" is the life and inner self that outlasts the body, the sense of the Greek here; \"Jahannama\" as at 5:22.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40010028001"
+          ],
+          "choice": "\"جان\" for psyche",
+          "alternatives": [],
+          "reason": "Here the person's life and self beyond bodily death, as the meaning decision reads it; روح is kept for the Spirit and spirits.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40010028026"
+          ],
+          "choice": "\"গেহেন্না\" (L); \"নরক\" (B, R)",
+          "alternatives": [
+            "\"নরক\" at Literal"
+          ],
+          "reason": "Terms §12.6: Literal keeps the place name, as the English Literal keeps Gehenna, with a decision the first time in a passage; the place of final judgment (meaning decision). The one who can destroy is God (meaning decision), so honorific যিনি, তাঁকে.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -3923,6 +4189,21 @@
           "L": "Ba a kan sayar da gwarare biyu a kan asariyon ɗaya ba?",
           "B": "Ana sayar da gwarare biyu a kan {{units:kwabo ɗaya|asariyon ɗaya}}, ko ba haka ba?",
           "R": "Ana sayar da gwarare biyu a kan {{units:kwabo ɗaya|asariyon ɗaya}} kawai."
+        },
+        "ur": {
+          "L": "کیا دو چڑیاں ایک اسارین میں نہیں بکتیں؟",
+          "B": "دو چڑیاں {{units:ایک پیسے|ایک اسارین}} میں بکتی ہیں، کیا نہیں؟",
+          "R": "دو چڑیاں صرف {{units:ایک پیسے|ایک اسارین}} میں بکتی ہیں۔"
+        },
+        "bn": {
+          "L": "দুটো চড়ুই কি এক আসারিয়নে বিক্রি হয় না?",
+          "B": "দুটো চড়ুই {{units:এক পয়সায়|এক আসারিয়নে}} বিক্রি হয়, তাই না?",
+          "R": "দুটো চড়ুই মাত্র {{units:এক পয়সায়|এক আসারিয়নে}} বিক্রি হয়।"
+        },
+        "th": {
+          "L": "นกกระจอกสองตัวขายกันหนึ่งอัสซาริอันไม่ใช่หรือ?",
+          "B": "นกกระจอกสองตัวขายกัน{{units:เหรียญเล็กเหรียญเดียว|หนึ่งอัสซาริอัน}}ไม่ใช่หรือ?",
+          "R": "นกกระจอกสองตัวขายกันเพียง{{units:เหรียญเล็กเหรียญเดียว|หนึ่งอัสซาริอัน}}เท่านั้น"
         }
       },
       "decisions": [
@@ -4351,6 +4632,62 @@
           "reason": "The Hausa name of the small seed-eating sparrow.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "n40010029001"
+          ],
+          "choice": "{{units:ایک پیسے|ایک اسارین}}; \"اسارین\" (L)",
+          "alternatives": [],
+          "reason": "As the English: the smallest everyday coin by default, the Roman coin as the alternative.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "n40010029004"
+          ],
+          "choice": "{{units:এক পয়সায়|এক আসারিয়নে}} (B, R), with the case ending inside the span; Literal keeps \"আসারিয়ন\" with no span",
+          "alternatives": [
+            "{{units:এক পয়সা|এক আসারিয়ন}} with the ending outside"
+          ],
+          "reason": "Terms §12.4 for the assarion; the default is the small everyday coin, as the English \"a penny\", and the alternative the Roman coin. Bengali writes the case ending onto the noun, so it goes inside the span (Style §4, §8).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-th-1",
+          "layer": "rendering",
+          "language": "th",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "n40010029004"
+          ],
+          "choice": "\"{{units:เหรียญเล็กเหรียญเดียว|หนึ่งอัสซาริอัน}}\"",
+          "alternatives": [],
+          "reason": "The assarion was a small copper coin, a sixteenth of a day's wage; the default says \"a single small coin\" and the alternative keeps the coin's name.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -4553,6 +4890,21 @@
           "L": "Duk da haka ko ɗaya daga cikinsu ba zai faɗi ƙasa ba sai da yardar Ubanku.",
           "B": "Duk da haka ko ɗaya daga cikinsu ba ya faɗuwa ƙasa ba tare da Ubanku ba.",
           "R": "Amma ko ɗaya daga cikinsu ba ya faɗuwa ƙasa ya mutu sai Ubanku ya yarda."
+        },
+        "ur": {
+          "L": "اور ان میں سے ایک بھی تمہارے باپ کے بغیر زمین پر نہیں گرے گی۔",
+          "B": "پھر بھی ان میں سے ایک بھی تمہارے باپ کے بغیر زمین پر نہیں گرتی۔",
+          "R": "لیکن ان میں سے ایک بھی زمین پر گر کر نہیں مرتی جب تک تمہارا باپ اجازت نہ دے۔"
+        },
+        "bn": {
+          "L": "আর তোমাদের পিতা [ছাড়া] তাদের একটিও মাটিতে পড়বে না।",
+          "B": "তবুও তোমাদের পিতার অজান্তে তাদের একটিও মাটিতে পড়ে না।",
+          "R": "কিন্তু তোমাদের পিতা অনুমতি না দিলে তাদের একটিও মাটিতে পড়ে মরে না।"
+        },
+        "th": {
+          "L": "และไม่มีสักตัวเดียวในพวกมันที่จะตกลงถึงดินโดยปราศจากพระบิดาของท่านทั้งหลาย",
+          "B": "แต่ไม่มีสักตัวเดียวที่ตกลงถึงดินโดยที่พระบิดาของพวกท่านไม่ทรงเกี่ยวข้อง",
+          "R": "แต่ไม่มีแม้แต่ตัวเดียวที่ตกลงบนดินและตาย ถ้าพระบิดาของพวกท่านไม่ทรงอนุญาต"
         }
       },
       "decisions": [
@@ -4990,6 +5342,21 @@
           "L": "Amma ko gashin kanku ma duka an ƙidaya su.",
           "B": "Ku kuwa, har gashin kanku ma an ƙidaya shi duka.",
           "R": "Allah ya san yawan gashin da ke kanku."
+        },
+        "ur": {
+          "L": "بلکہ تمہارے سر کے بال بھی سب گنے ہوئے ہیں۔",
+          "B": "اور تمہارے سر کے بال تک سب گنے جا چکے ہیں۔",
+          "R": "خدا یہ بھی جانتا ہے کہ تمہارے سر پر کتنے بال ہیں۔"
+        },
+        "bn": {
+          "L": "আর তোমাদের মাথার চুলগুলোও সব গোনা আছে।",
+          "B": "আর তোমাদের বেলায়, মাথার প্রতিটি চুলও গোনা হয়ে আছে।",
+          "R": "তোমাদের মাথায় কয়টা চুল আছে, ঈশ্বর তা-ও জানেন।"
+        },
+        "th": {
+          "L": "แต่แม้ผมบนศีรษะของท่านทั้งหลายก็ถูกนับไว้หมดแล้ว",
+          "B": "ส่วนพวกท่านนั้น แม้แต่เส้นผมบนศีรษะก็ถูกนับไว้ครบทุกเส้นแล้ว",
+          "R": "พระเจ้าทรงรู้แม้กระทั่งว่าบนศีรษะของพวกท่านมีผมกี่เส้น"
         }
       },
       "decisions": [
@@ -5274,6 +5641,21 @@
           "L": "Saboda haka kada ku ji tsoro; kun fi gwarare masu yawa daraja.",
           "B": "Saboda haka kada ku ji tsoro. Darajarku ta fi ta garken gwarare duka.",
           "R": "Saboda haka kada ku ji tsoro. A gaban Allah kun fi gwarare masu yawa daraja ƙwarai."
+        },
+        "ur": {
+          "L": "پس ڈرو نہیں؛ تم بہت سی چڑیوں سے زیادہ قدر رکھتے ہو۔",
+          "B": "اس لیے مت ڈرو۔ تم چڑیوں کے پورے جھنڈ سے زیادہ قیمتی ہو۔",
+          "R": "اس لیے ڈرو نہیں۔ تم خدا کی نظر میں بہت سی چڑیوں سے کہیں زیادہ قیمتی ہو۔"
+        },
+        "bn": {
+          "L": "অতএব ভয় কোরো না; অনেক চড়ুইয়ের চেয়েও তোমাদের মূল্য বেশি।",
+          "B": "তাই ভয় পেয়ো না। এক ঝাঁক চড়ুইয়ের চেয়েও তোমাদের মূল্য অনেক বেশি।",
+          "R": "তাই ভয় পেয়ো না। অনেক চড়ুইয়ের চেয়ে ঈশ্বরের কাছে তোমাদের দাম অনেক বেশি।"
+        },
+        "th": {
+          "L": "เหตุฉะนั้นอย่ากลัวเลย ท่านทั้งหลายมีค่ามากกว่านกกระจอกหลายตัว",
+          "B": "ดังนั้นอย่ากลัวเลย พวกท่านมีค่ามากกว่านกกระจอกทั้งฝูง",
+          "R": "ดังนั้นอย่ากลัวเลย สำหรับพระเจ้าแล้ว พวกท่านมีค่ามากกว่านกกระจอกหลายตัวมากนัก"
         }
       },
       "decisions": [
@@ -5548,6 +5930,21 @@
           "L": "Saboda haka duk wanda zai shaida ni a gaban mutane, ni ma zan shaida shi a gaban Ubana wanda yake cikin sammai;",
           "B": "Saboda haka duk wanda ya bayyana ni a fili a gaban mutane, ni ma zan bayyana shi a gaban Ubana da ke sama.",
           "R": "Waɗansu mutane za su faɗa a fili cewa su mabiyana ne. Ni kuma zan gaya wa Ubana da ke sama cewa su nawa ne."
+        },
+        "ur": {
+          "L": "پس جو کوئی آدمیوں کے سامنے میرا اقرار کرے گا، میں بھی اپنے باپ کے سامنے جو آسمانوں میں [ہے] اس کا اقرار کروں گا؛",
+          "B": "اس لیے جو کوئی دوسروں کے سامنے کھل کر میرا اقرار کرے گا، میں بھی اپنے آسمانی باپ کے سامنے اس کا اقرار کروں گا۔",
+          "R": "کچھ لوگ کھل کر کہیں گے کہ وہ میرے شاگرد ہیں۔ میں اپنے آسمانی باپ کو بتاؤں گا کہ وہ میرے ہیں۔"
+        },
+        "bn": {
+          "L": "অতএব যে কেউ মানুষের সামনে আমাকে স্বীকার করবে, আমিও স্বর্গে [থাকা] আমার পিতার সামনে তাকে স্বীকার করব;",
+          "B": "তাই যে কেউ সবার সামনে খোলাখুলি আমাকে স্বীকার করে, আমিও আমার স্বর্গের পিতার সামনে তাকে স্বীকার করব।",
+          "R": "কিছু লোক সবার সামনে বলবে যে তারা আমার শিষ্য। আমিও স্বর্গে থাকা আমার পিতাকে বলব যে তারা আমার লোক।"
+        },
+        "th": {
+          "L": "เหตุฉะนั้นทุกคนที่จะยอมรับเราต่อหน้ามนุษย์ เราก็จะยอมรับผู้นั้นต่อพระพักตร์พระบิดาของเราผู้[สถิต]ในฟ้าสวรรค์ด้วย",
+          "B": "ดังนั้นทุกคนที่ประกาศยอมรับเราอย่างเปิดเผยต่อหน้าคนอื่น เราก็จะประกาศยอมรับผู้นั้นต่อพระพักตร์พระบิดาของเราในสวรรค์ด้วย",
+          "R": "บางคนจะพูดอย่างเปิดเผยว่าตนเป็นผู้ติดตามของเรา เราจะทูลพระบิดาของเราในสวรรค์ว่าพวกเขาเป็นคนของเรา"
         }
       },
       "decisions": [
@@ -5867,6 +6264,23 @@
           "choice": "\"shaida\" (L); \"bayyana\" (B) for acknowledge",
           "alternatives": [],
           "reason": "The Greek is to declare openly that one belongs to someone; \"shaida\" keeps the sense of testimony, \"bayyana a fili\" says it plainly.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "n40010032001"
+          ],
+          "choice": "No gender spans: \"آدمیوں\", \"اس کا\"",
+          "alternatives": [],
+          "reason": "Urdu's آدمی in its general sense and اس are the same for anyone.",
           "uncertain": false,
           "footnote": false
         }
@@ -6225,6 +6639,21 @@
           "L": "amma duk wanda ya yi musun sanina a gaban mutane, ni ma zan yi musun saninsa a gaban Ubana wanda yake cikin sammai.",
           "B": "Amma duk wanda ya yi musun sanina a gaban mutane, ni ma zan yi musun saninsa a gaban Ubana da ke sama.",
           "R": "Amma waɗansu mutane za su ce a gaban waɗansu ba su san ni ba. Ni kuma zan gaya wa Ubana da ke sama cewa ban san su ba."
+        },
+        "ur": {
+          "L": "مگر جو کوئی آدمیوں کے سامنے میرا انکار کرے گا، میں بھی اپنے باپ کے سامنے جو آسمانوں میں [ہے] اس کا انکار کروں گا۔",
+          "B": "لیکن جو کوئی لوگوں کے سامنے میرا انکار کرے گا، میں بھی اپنے آسمانی باپ کے سامنے اس کا انکار کروں گا۔",
+          "R": "لیکن کچھ لوگ دوسروں کے سامنے کہیں گے کہ وہ مجھے نہیں جانتے۔ میں اپنے آسمانی باپ کو بتاؤں گا کہ میں انہیں نہیں جانتا۔"
+        },
+        "bn": {
+          "L": "কিন্তু যে কেউ মানুষের সামনে আমাকে অস্বীকার করবে, আমিও স্বর্গে [থাকা] আমার পিতার সামনে তাকে অস্বীকার করব।",
+          "B": "কিন্তু যে কেউ লোকের সামনে আমাকে অস্বীকার করে, আমিও আমার স্বর্গের পিতার সামনে তাকে অস্বীকার করব।",
+          "R": "কিন্তু কিছু লোক অন্যদের সামনে বলবে যে তারা আমাকে চেনে না। আমিও স্বর্গে থাকা আমার পিতাকে বলব যে আমি তাদের চিনি না।"
+        },
+        "th": {
+          "L": "แต่ผู้ใดปฏิเสธเราต่อหน้ามนุษย์ เราก็จะปฏิเสธผู้นั้นต่อพระพักตร์พระบิดาของเราผู้[สถิต]ในฟ้าสวรรค์ด้วย",
+          "B": "แต่ผู้ใดปฏิเสธเราต่อหน้าผู้คน ผู้นั้นจะถูกเราปฏิเสธต่อพระพักตร์พระบิดาของเราในสวรรค์",
+          "R": "แต่บางคนจะพูดต่อหน้าคนอื่นว่าไม่รู้จักเรา เราจะทูลพระบิดาของเราในสวรรค์ว่าเราไม่รู้จักพวกเขา"
         }
       },
       "decisions": [
@@ -6799,6 +7228,21 @@
           "L": "Kada ku zaci na zo ne domin in kawo salama a duniya; ban zo domin in kawo salama ba, sai dai takobi.",
           "B": "Kada ku ɗauka cewa zuwana domin kawo salama a duniya ne. Na zo ne in kawo takobi, ba salama ba.",
           "R": "Kada ku zaci na zo ne in kawo salama ga kowa a duniya. Ban zo domin in kawo salama ba. Na zo ne in kawo takobin da zai raba mutane."
+        },
+        "ur": {
+          "L": "یہ نہ سمجھو کہ میں زمین پر صلح کرانے آیا ہوں؛ صلح کرانے نہیں بلکہ تلوار چلانے آیا ہوں۔",
+          "B": "یہ خیال نہ کرو کہ میرا آنا زمین پر صلح لانے کے لیے تھا۔ میں صلح نہیں، تلوار لانے آیا ہوں۔",
+          "R": "یہ مت سوچو کہ میں زمین پر سب لوگوں کے لیے صلح لانے آیا ہوں۔ میں صلح لانے نہیں آیا۔ میں ایسی تلوار لانے آیا ہوں جو لوگوں کو جدا کرتی ہے۔"
+        },
+        "bn": {
+          "L": "মনে কোরো না যে আমি পৃথিবীতে শান্তি দিতে এসেছি; আমি শান্তি দিতে আসিনি, কিন্তু তলোয়ার।",
+          "B": "এমন ভেবো না যে আমি পৃথিবীতে শান্তি আনার জন্য এসেছি। আমি শান্তি নয়, তলোয়ার আনতে এসেছি।",
+          "R": "এমন ভেবো না যে আমি পৃথিবীর সবার জন্য শান্তি নিয়ে এসেছি। আমি শান্তি আনতে আসিনি। আমি এমন এক তলোয়ার আনতে এসেছি, যা মানুষকে আলাদা করে দেয়।"
+        },
+        "th": {
+          "L": "อย่าคิดว่าเรามาเพื่อนำสันติสุขมาสู่แผ่นดินโลก เราไม่ได้มาเพื่อนำสันติสุขมา แต่[นำ]ดาบมา",
+          "B": "อย่านึกว่าการมาของเราคือการนำสันติสุขมาสู่โลก เรามาเพื่อนำดาบมา ไม่ใช่สันติสุข",
+          "R": "อย่าคิดว่าเรามาเพื่อนำสันติสุขมาให้ทุกคนในโลก เราไม่ได้มาเพื่อนำสันติสุขมา เรามาเพื่อนำดาบที่ทำให้ผู้คนแตกแยกกัน"
         }
       },
       "decisions": [
@@ -7293,6 +7737,21 @@
           "L": "Gama na zo ne in raba mutum da mahaifinsa, ɗiya kuma da mahaifiyarta, matar ɗa kuma da surukarta; \\v 36 maƙiyan mutum kuma [za su zama] mutanen gidansa.",
           "B": "Zuwana zai sa ɗa ya yi gaba da mahaifinsa, ɗiya da mahaifiyarta, matar ɗa kuma da surukarta. \\v 36 Maƙiyan mutum za su zama mutanen gidansa.",
           "R": "Na zo ne domin in sa ʼyaʼya maza su juya wa iyayensu maza baya, ʼyaʼya mata kuma su juya wa iyayensu mata baya. Na zo in sa matan ʼyaʼya maza su juya wa surukansu baya. \\v 36 Maƙiyan mutum za su zama mutanen iyalinsa."
+        },
+        "ur": {
+          "L": "کیونکہ میں اس لیے آیا ہوں کہ آدمی کو اس کے باپ سے اور بیٹی کو اس کی ماں سے اور بہو کو اس کی ساس سے جدا کر دوں، \\v 36 اور آدمی کے دشمن اس کے گھر ہی کے لوگ [ہوں گے]۔",
+          "B": "میرے آنے سے بیٹا باپ کے، بیٹی ماں کے، اور بہو ساس کے خلاف ہو جائے گی۔ \\v 36 آدمی کے دشمن اس کے اپنے گھر والے ہوں گے۔",
+          "R": "میں بیٹوں کو ان کے باپوں کے اور بیٹیوں کو ان کی ماؤں کے خلاف کرنے آیا ہوں۔ میں بہوؤں کو ان کی ساسوں کے خلاف کرنے آیا ہوں۔ \\v 36 انسان کے دشمن اس کے اپنے خاندان کے لوگ ہوں گے۔"
+        },
+        "bn": {
+          "L": "কারণ আমি এসেছি মানুষকে তার বাবার বিরুদ্ধে, মেয়েকে তার মায়ের বিরুদ্ধে, আর পুত্রবধূকে তার শাশুড়ির বিরুদ্ধে দাঁড় করাতে; \\v 36 আর মানুষের শত্রু [হবে] তার নিজের ঘরের লোকেরাই।",
+          "B": "আমার আসার ফলে ছেলে বাবার বিরুদ্ধে, মেয়ে মায়ের বিরুদ্ধে, আর বউ শাশুড়ির বিরুদ্ধে দাঁড়াবে। \\v 36 মানুষের শত্রু হবে তার নিজের ঘরের লোকেরাই।",
+          "R": "আমি এসেছি, যাতে ছেলেরা তাদের বাবার বিরুদ্ধে আর মেয়েরা তাদের মায়ের বিরুদ্ধে যায়। আমি এসেছি, যাতে বউমারা তাদের শাশুড়ির বিরুদ্ধে যায়। \\v 36 মানুষের শত্রু হবে তার নিজের পরিবারের লোকেরাই।"
+        },
+        "th": {
+          "L": "เพราะเรามาเพื่อทำให้ชายขัดแย้งกับพ่อของตน และลูกสาวกับแม่ของตน และลูกสะใภ้กับแม่สามีของตน \\v 36 และศัตรูของคน[จะเป็น]คนในครัวเรือนของเขาเอง",
+          "B": "การมาของเราจะทำให้ลูกชายขัดแย้งกับพ่อ ลูกสาวกับแม่ และลูกสะใภ้กับแม่สามี \\v 36 ศัตรูของคนเราจะเป็นคนในครัวเรือนของตนเอง",
+          "R": "เรามาเพื่อทำให้ลูกชายต่อต้านพ่อ และลูกสาวต่อต้านแม่ เรามาเพื่อทำให้ลูกสะใภ้ต่อต้านแม่สามี \\v 36 ศัตรูของคนคนหนึ่งจะเป็นคนในครอบครัวของเขาเอง"
         }
       },
       "decisions": [
@@ -7534,6 +7993,23 @@
           "choice": "\"matar ɗa\" (daughter-in-law); \"suruka\" (mother-in-law)",
           "alternatives": [],
           "reason": "Hausa \"suruka\" names a womanʼs mother-in-law; \"matar ɗa\" (a sonʼs wife) keeps the two women apart.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "n40010035001"
+          ],
+          "choice": "No gender span: \"آدمی\", \"اس کے\"",
+          "alternatives": [],
+          "reason": "آدمی in its general sense and اس are the same for anyone.",
           "uncertain": false,
           "footnote": false
         }
@@ -7890,6 +8366,21 @@
           "L": "Wanda yake ƙaunar uba ko uwa fiye da ni bai cancanci zama nawa ba; wanda kuma yake ƙaunar ɗa ko ɗiya fiye da ni bai cancanci zama nawa ba;",
           "B": "Duk wanda ya fi ƙaunar mahaifinsa ko mahaifiyarsa fiye da ni bai cancanci zama nawa ba, duk kuma wanda ya fi ƙaunar ɗansa ko ɗiyarsa fiye da ni bai cancanci zama nawa ba.",
           "R": "Mutanen da suke ƙaunar mahaifinsu ko mahaifiyarsu fiye da yadda suke ƙaunata, ba su cancanci zama mabiyana ba. Mutanen da suke ƙaunar ɗansu ko ɗiyarsu fiye da yadda suke ƙaunata, ba su cancanci zama mabiyana ba."
+        },
+        "ur": {
+          "L": "جو کوئی باپ یا ماں کو مجھ سے زیادہ عزیز رکھتا ہے وہ میرے لائق نہیں؛ اور جو کوئی بیٹے یا بیٹی کو مجھ سے زیادہ عزیز رکھتا ہے وہ میرے لائق نہیں؛",
+          "B": "جو کوئی باپ یا ماں کی محبت کو مجھ پر ترجیح دے وہ میرے لائق نہیں، اور جو کوئی بیٹے یا بیٹی کی محبت کو مجھ پر ترجیح دے وہ میرے لائق نہیں۔",
+          "R": "جو لوگ اپنے باپ یا ماں سے مجھ سے زیادہ محبت کرتے ہیں وہ میرے شاگرد ہونے کے لائق نہیں۔ جو لوگ اپنے بیٹے یا بیٹی سے مجھ سے زیادہ محبت کرتے ہیں وہ میرے شاگرد ہونے کے لائق نہیں۔"
+        },
+        "bn": {
+          "L": "যে আমার চেয়ে বাবা বা মাকে বেশি ভালোবাসে, সে আমার যোগ্য নয়; আর যে আমার চেয়ে ছেলে বা মেয়েকে বেশি ভালোবাসে, সে আমার যোগ্য নয়;",
+          "B": "যে বাবা বা মায়ের প্রতি ভালোবাসাকে আমার চেয়ে বড় করে দেখে, সে আমার যোগ্য নয়; আর যে ছেলে বা মেয়ের প্রতি ভালোবাসাকে আমার চেয়ে বড় করে দেখে, সে-ও আমার যোগ্য নয়।",
+          "R": "যারা আমার চেয়ে নিজেদের বাবা বা মাকে বেশি ভালোবাসে, তারা আমার শিষ্য হওয়ার যোগ্য নয়। যারা আমার চেয়ে নিজেদের ছেলে বা মেয়েকে বেশি ভালোবাসে, তারাও আমার শিষ্য হওয়ার যোগ্য নয়।"
+        },
+        "th": {
+          "L": "ผู้ที่รักพ่อหรือแม่มากกว่าเราก็ไม่คู่ควรกับเรา และผู้ที่รักลูกชายหรือลูกสาวมากกว่าเราก็ไม่คู่ควรกับเรา",
+          "B": "ผู้ใดรักพ่อหรือแม่ยิ่งกว่าเรา ผู้นั้นไม่คู่ควรกับเรา และผู้ใดรักลูกชายหรือลูกสาวยิ่งกว่าเรา ผู้นั้นก็ไม่คู่ควรกับเรา",
+          "R": "คนที่รักพ่อหรือแม่มากกว่ารักเราไม่สมควรเป็นผู้ติดตามของเรา คนที่รักลูกชายหรือลูกสาวมากกว่ารักเราก็ไม่สมควรเป็นผู้ติดตามของเรา"
         }
       },
       "decisions": [
@@ -8479,6 +8970,21 @@
           "L": "kuma wanda bai ɗauki gicciyensa ya bi bayana ba, bai cancanci zama nawa ba.",
           "B": "Duk wanda ya ƙi ɗaukar gicciyensa ya bi bayana bai cancanci zama nawa ba.",
           "R": "Mutanen da ba za su ɗauki gicciyensu su bi ni ba, ba su cancanci zama mabiyana ba."
+        },
+        "ur": {
+          "L": "اور جو کوئی اپنی صلیب نہ اٹھائے اور میرے پیچھے نہ چلے وہ میرے لائق نہیں۔",
+          "B": "جو کوئی اپنی صلیب اٹھا کر میرے پیچھے چلنے سے انکار کرے وہ میرے لائق نہیں۔",
+          "R": "جو لوگ اپنی صلیب اٹھا کر میرے پیچھے نہیں آتے وہ میرے شاگرد ہونے کے لائق نہیں۔"
+        },
+        "bn": {
+          "L": "আর যে তার ক্রুশ তুলে নিয়ে আমার পিছনে না চলে, সে আমার যোগ্য নয়।",
+          "B": "যে নিজের ক্রুশ তুলে নিয়ে আমার পিছনে পিছনে চলতে রাজি নয়, সে আমার যোগ্য নয়।",
+          "R": "যারা নিজেদের ক্রুশ বয়ে নিয়ে আমার পিছনে আসতে চায় না, তারা আমার শিষ্য হওয়ার যোগ্য নয়।"
+        },
+        "th": {
+          "L": "และผู้ใดไม่รับกางเขนของตนและตามหลังเรามา ผู้นั้นก็ไม่คู่ควรกับเรา",
+          "B": "ผู้ใดไม่ยอมแบกกางเขนของตนเองและเดินตามหลังเรา ผู้นั้นไม่คู่ควรกับเรา",
+          "R": "คนที่ไม่ยอมแบกกางเขนของตนและตามเรามา ไม่สมควรเป็นผู้ติดตามของเรา"
         }
       },
       "decisions": [
@@ -8642,6 +9148,46 @@
           "choice": "\"gicciye\" (cross)",
           "alternatives": [],
           "reason": "Glossary term.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-ur-1",
+          "layer": "rendering",
+          "language": "ur",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40010038001"
+          ],
+          "choice": "\"صلیب\"",
+          "alternatives": [],
+          "reason": "Glossary form.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40010038004",
+            "n40010038005",
+            "n40010038006"
+          ],
+          "choice": "\"ক্রুশ তুলে নেওয়া\" (L, B), \"নিজেদের ক্রুশ বয়ে নেওয়া\" (R)",
+          "alternatives": [],
+          "reason": "Terms §12.6 for taking up the cross, its first use in Matthew; a condemned man carried his cross to execution (meaning decision).",
           "uncertain": false,
           "footnote": false
         }
@@ -8923,6 +9469,21 @@
           "L": "Wanda ya sami ransa zai rasa shi, wanda kuma ya rasa ransa saboda ni zai same shi.",
           "B": "Masu riƙe ransu za su rasa shi, masu rasa ransu saboda ni kuma za su same shi.",
           "R": "Mutanen da suke ƙoƙari su riƙe ransu domin kansu za su rasa shi. Amma mutanen da suka ba da ransu saboda ni za su same shi."
+        },
+        "ur": {
+          "L": "جس نے اپنی جان پائی وہ اسے کھوئے گا، اور جس نے میری خاطر اپنی جان کھوئی وہ اسے پائے گا۔",
+          "B": "جو اپنی جان بچاتے ہیں وہ اسے کھو دیں گے، اور جو میری خاطر اپنی جان کھوتے ہیں وہ اسے پائیں گے۔",
+          "R": "جو لوگ اپنی زندگی اپنے لیے بچانے کی کوشش کرتے ہیں وہ اسے کھو دیں گے۔ لیکن جو لوگ میری خاطر اپنی زندگی دے دیتے ہیں وہ اسے پائیں گے۔"
+        },
+        "bn": {
+          "L": "যে তার প্রাণ খুঁজে পেয়েছে, সে তা হারাবে, আর যে আমার জন্য তার প্রাণ হারিয়েছে, সে তা খুঁজে পাবে।",
+          "B": "যে নিজের প্রাণ রক্ষা করতে চায়, সে তা হারাবে, আর যে আমার জন্য নিজের প্রাণ হারায়, সে তা ফিরে পাবে।",
+          "R": "যারা নিজেদের জীবন নিজেদের জন্য ধরে রাখতে চায়, তারা তা হারাবে। কিন্তু যারা আমার জন্য নিজেদের জীবন দিয়ে দেয়, তারা তা ফিরে পাবে।"
+        },
+        "th": {
+          "L": "ผู้ที่ได้พบชีวิตของตนจะเสียชีวิตนั้น และผู้ที่ได้เสียชีวิตของตนเพราะเห็นแก่เราจะพบชีวิตนั้น",
+          "B": "ผู้ที่ยึดชีวิตของตนไว้จะเสียชีวิตนั้นไป และผู้ที่เสียชีวิตของตนเพื่อเห็นแก่เราจะได้พบชีวิต",
+          "R": "คนที่พยายามเก็บชีวิตไว้เพื่อตัวเองจะเสียชีวิตนั้นไป แต่คนที่สละชีวิตของตนเพื่อเราจะได้พบชีวิต"
         }
       },
       "decisions": [
@@ -9454,6 +10015,21 @@
           "L": "Wanda ya karɓe ku, ni ya karɓa, wanda kuma ya karɓe ni, ya karɓi wanda ya aiko ni.",
           "B": "Karɓar ku karɓata ne, karɓata kuma karɓar wanda ya aiko ni ne.",
           "R": "Saʼad da mutane suka karɓe ku, ni ne suke karɓa. Saʼad da kuma suka karɓe ni, Allah ne suke karɓa, wanda ya aiko ni."
+        },
+        "ur": {
+          "L": "جو تمہیں قبول کرتا ہے وہ مجھے قبول کرتا ہے، اور جو مجھے قبول کرتا ہے وہ میرے بھیجنے والے کو قبول کرتا ہے۔",
+          "B": "تمہیں قبول کرنا مجھے قبول کرنا ہے، اور مجھے قبول کرنا اسے قبول کرنا ہے جس نے مجھے بھیجا۔",
+          "R": "جب لوگ تمہیں قبول کرتے ہیں تو وہ مجھے قبول کرتے ہیں۔ اور جب وہ مجھے قبول کرتے ہیں تو وہ خدا کو قبول کرتے ہیں جس نے مجھے بھیجا۔"
+        },
+        "bn": {
+          "L": "যে তোমাদের গ্রহণ করে, সে আমাকেই গ্রহণ করে, আর যে আমাকে গ্রহণ করে, সে তাঁকেই গ্রহণ করে, যিনি আমাকে পাঠিয়েছেন।",
+          "B": "তোমাদের যে সাদরে গ্রহণ করে, সে আমাকেই গ্রহণ করে; আর আমাকে যে গ্রহণ করে, সে আমার প্রেরণকর্তাকেই গ্রহণ করে।",
+          "R": "লোকে যখন তোমাদের সাদরে গ্রহণ করে, তখন তারা আমাকেই গ্রহণ করে। আর যখন তারা আমাকে গ্রহণ করে, তখন তারা ঈশ্বরকেই গ্রহণ করে, যিনি আমাকে পাঠিয়েছেন।"
+        },
+        "th": {
+          "L": "ผู้ที่ต้อนรับท่านทั้งหลายก็ต้อนรับเรา และผู้ที่ต้อนรับเราก็ต้อนรับ[พระองค์]ผู้ทรงส่งเรามา",
+          "B": "การต้อนรับพวกท่านคือการต้อนรับเรา และการต้อนรับเราคือการต้อนรับพระองค์ผู้ทรงส่งเรามา",
+          "R": "เมื่อผู้คนต้อนรับพวกท่าน พวกเขาก็ต้อนรับเรา และเมื่อพวกเขาต้อนรับเรา พวกเขาก็ต้อนรับพระเจ้าผู้ทรงส่งเรามา"
         }
       },
       "decisions": [
@@ -9933,6 +10509,21 @@
           "L": "Wanda ya karɓi annabi saboda sunan annabi, zai karɓi ladan annabi, wanda kuma ya karɓi mai adalci saboda sunan mai adalci, zai karɓi ladan mai adalci.",
           "B": "Duk wanda ya karɓi annabi saboda shi annabi ne, za a ba shi ladan annabi; duk wanda kuma ya karɓi mai adalci saboda shi mai adalci ne, za a ba shi ladan masu adalci.",
           "R": "Duk wanda ya karɓi annabi saboda yana magana a madadin Allah, zai sami lada irin na annabi. Duk wanda kuma ya karɓi mai adalci saboda yana rayuwa daidai a gaban Allah, zai sami lada irin na mai adalci."
+        },
+        "ur": {
+          "L": "جو نبی کے نام سے نبی کو قبول کرتا ہے وہ نبی کا اجر پائے گا، اور جو راستباز کے نام سے راستباز کو قبول کرتا ہے وہ راستباز کا اجر پائے گا۔",
+          "B": "جو کوئی نبی کو اس لیے قبول کرے کہ وہ نبی ہے، اسے نبی کا اجر ملے گا؛ اور جو کوئی راستباز کو اس لیے قبول کرے کہ وہ راستباز ہے، اسے راستباز کا اجر ملے گا۔",
+          "R": "جو کوئی نبی کو اس لیے قبول کرتا ہے کہ وہ خدا کی طرف سے بولتا ہے، اسے وہی اجر ملے گا جو نبی کو ملتا ہے۔ اور جو کوئی راستباز کو اس لیے قبول کرتا ہے کہ وہ خدا کے سامنے صحیح زندگی گزارتا ہے، اسے وہی اجر ملے گا جو راستباز کو ملتا ہے۔"
+        },
+        "bn": {
+          "L": "যে ভাববাদীকে ভাববাদীর নামে গ্রহণ করে, সে ভাববাদীর পুরস্কার পাবে, আর যে ধার্মিক [লোককে] ধার্মিকের নামে গ্রহণ করে, সে ধার্মিকের পুরস্কার পাবে।",
+          "B": "কেউ যদি কোনো ভাববাদীকে ভাববাদী বলেই গ্রহণ করে, তবে সে ভাববাদীর পুরস্কার পাবে; আর কেউ যদি কোনো ধার্মিক লোককে ধার্মিক বলেই গ্রহণ করে, তবে সে ধার্মিকের পুরস্কার পাবে।",
+          "R": "কেউ যদি কোনো ভাববাদীকে এই জন্য সাদরে গ্রহণ করে যে তিনি ঈশ্বরের হয়ে কথা বলেন, তবে একজন ভাববাদী যে পুরস্কার পান, সে-ও সেই পুরস্কার পাবে। আর কেউ যদি কোনো ধার্মিক লোককে এই জন্য গ্রহণ করে যে সে ঈশ্বরের চোখে ঠিক পথে চলে, তবে একজন ধার্মিক লোক যে পুরস্কার পায়, সে-ও সেই পুরস্কার পাবে।"
+        },
+        "th": {
+          "L": "ผู้ที่ต้อนรับผู้เผยพระวจนะในนามของผู้เผยพระวจนะจะได้รับบำเหน็จของผู้เผยพระวจนะ และผู้ที่ต้อนรับ[คน]ชอบธรรมในนามของ[คน]ชอบธรรมจะได้รับบำเหน็จของ[คน]ชอบธรรม",
+          "B": "ผู้ใดต้อนรับผู้เผยพระวจนะเพราะคนนั้นเป็นผู้เผยพระวจนะ จะได้รับบำเหน็จอย่างผู้เผยพระวจนะ ผู้ใดต้อนรับคนชอบธรรมเพราะคนนั้นเป็นคนชอบธรรม จะได้รับบำเหน็จของคนชอบธรรม",
+          "R": "ใครต้อนรับผู้เผยพระวจนะเพราะคนนั้นพูดแทนพระเจ้า จะได้รับรางวัลเหมือนที่ผู้เผยพระวจนะได้รับ และใครต้อนรับคนชอบธรรมเพราะคนนั้นดำเนินชีวิตถูกต้องต่อพระเจ้า จะได้รับรางวัลเหมือนที่คนชอบธรรมได้รับ"
         }
       },
       "decisions": [
@@ -10655,6 +11246,21 @@
           "L": "Kuma duk wanda ya ba ɗaya daga cikin ƙanƙanan nan ko da kofin [ruwa] mai sanyi kawai ya sha saboda sunan almajiri, hakika ina gaya muku, ba zai rasa ladansa ko kaɗan ba.\"",
           "B": "Duk wanda kuma ya ba ɗaya daga cikin ƙanƙanan nan ko da kofin ruwan sanyi kawai saboda shi almajiri ne, hakika ina gaya muku, mutumin nan ba zai taɓa rasa ladansa ba.\"",
           "R": "Mabiyan nan nawa suna iya zama kamar ƙanana marasa muhimmanci. Amma in wani ya ba ɗaya daga cikinsu ko da kofin ruwan sanyi kawai saboda shi mabiyina ne, ina gaya muku gaskiya, lalle za a ba wannan mutum lada.\""
+        },
+        "ur": {
+          "L": "اور جو کوئی شاگرد کے نام سے ان چھوٹوں میں سے کسی ایک کو صرف ایک پیالہ ٹھنڈا [پانی] ہی پلائے، آمین، میں تم سے کہتا ہوں کہ وہ اپنا اجر ہرگز نہ کھوئے گا۔\"",
+          "B": "اور جو کوئی ان چھوٹوں میں سے کسی ایک کو اس لیے کہ وہ شاگرد ہے صرف ایک پیالہ ٹھنڈا پانی ہی دے، میں تم سے سچ کہتا ہوں، وہ اپنا اجر ہرگز نہ کھوئے گا۔\"",
+          "R": "میرے یہ شاگرد چھوٹے اور معمولی لگ سکتے ہیں۔ لیکن فرض کرو کہ کوئی ان میں سے کسی ایک کو صرف ایک پیالہ ٹھنڈا پانی دیتا ہے کیونکہ وہ میرا شاگرد ہے۔ میں تمہیں سچ بتاتا ہوں، اسے ضرور اجر ملے گا۔\""
+        },
+        "bn": {
+          "L": "আর যে কেউ শিষ্যের নামে এই ছোটদের একজনকেও কেবল এক পেয়ালা ঠান্ডা [জল] পান করতে দেয়, আমি তোমাদের সত্যি বলছি, সে কোনোমতেই তার পুরস্কার হারাবে না।\"",
+          "B": "আর এই ছোটদের কেউ আমার শিষ্য বলে যে তাকে শুধু এক পেয়ালা ঠান্ডা জলও দেয়, আমি তোমাদের সত্যি বলছি, সে কখনো তার পুরস্কার হারাবে না।\"",
+          "R": "আমার এই শিষ্যদের হয়তো ছোট আর সামান্য মনে হয়। কিন্তু ধরো, কেউ তাদের একজনকে আমার শিষ্য বলে শুধু এক পেয়ালা ঠান্ডা জল দিল। আমি তোমাদের সত্যি বলছি, সে নিশ্চয়ই তার পুরস্কার পাবে।\""
+        },
+        "th": {
+          "L": "และผู้ใดให้คนเล็กน้อยเหล่านี้คนหนึ่งดื่ม[น้ำ]เย็นเพียงถ้วยเดียวในนามของสาวก เราบอกความจริงแก่ท่านทั้งหลายว่า ผู้นั้นจะไม่เสียบำเหน็จของตนเลย”",
+          "B": "และผู้ใดให้น้ำเย็นแม้เพียงถ้วยเดียวแก่คนเล็กน้อยเหล่านี้คนหนึ่งเพราะคนนั้นเป็นสาวก เราบอกความจริงแก่ท่านทั้งหลายว่า ผู้นั้นจะไม่มีวันเสียบำเหน็จของตน”",
+          "R": "ผู้ติดตามของเราเหล่านี้อาจดูเล็กน้อยและไม่สำคัญ แต่สมมุติว่ามีคนให้น้ำเย็นเพียงถ้วยเดียวแก่คนหนึ่งในพวกเขาเพราะคนนั้นเป็นผู้ติดตามของเรา เราบอกพวกท่านตามจริงว่า คนนั้นจะได้รับรางวัลอย่างแน่นอน”"
         }
       },
       "decisions": [
@@ -11119,6 +11725,28 @@
           "choice": "\"ਮੈਂ ਤੁਹਾਨੂੰ ਸੱਚ ਆਖਦਾ ਹਾਂ\"",
           "alternatives": [],
           "reason": "Greek amen lego hymin.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "n40010042009",
+            "n40010042010"
+          ],
+          "choice": "\"জল\" for water",
+          "alternatives": [
+            "\"পানি\""
+          ],
+          "reason": "The default of Style §9 and §15.5, a founder decision.",
           "uncertain": false,
           "footnote": false
         }
