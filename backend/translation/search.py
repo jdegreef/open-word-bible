@@ -56,7 +56,7 @@ KINDS = {"passage": "c", "verse": "v", "note": "n", "article": "a"}
 NAMES = {code: name for name, code in KINDS.items()}
 CONFIGS = {"en": "owb_english", "es": "owb_spanish", "fr": "owb_french", "pt": "owb_portuguese",
            "ru": "owb_russian", "ja": "owb_cjk", "id": "owb_indonesian", "zh": "owb_cjk",
-           "ar": "owb_arabic", "th": "owb_cjk"}
+           "ar": "owb_arabic", "th": "owb_cjk", "de": "owb_german", "nl": "owb_dutch"}
 SIMPLE = "owb_simple"
 # Entries in languages written without spaces between words: indexed and
 # queried by character bigrams (ngrams).
