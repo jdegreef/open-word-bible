@@ -1748,3 +1748,73 @@ Reviewer questions for James:
 7. 5:14 Readable "put olive oil on" is ทาน้ำมันมะกอก, while Literal
    and Balanced keep เจิม. Is the plain verb acceptable, or should
    Readable keep เจิม too?
+
+### 1 Peter
+
+| English | Thai | Where |
+| --- | --- | --- |
+| Peter | เปโตร | 1:1 |
+| exiles, foreigners | คนต่างด้าว, ผู้อาศัยชั่วคราว | 1:1; 2:11 |
+| born again | บังเกิดใหม่ | 1:3, 23 |
+| inheritance | มรดก | 1:4; 3:7, 9 |
+| trials | การทดลอง | 1:6; 4:12 |
+| revealed (of Jesus, of glory) | ทรงถูกเปิดเผย, ถูกเปิดเผย | 1:5, 7, 13; 4:13; 5:1, 4; reviewer question 1 |
+| gospel | ข่าวประเสริฐ at every level | 1:12, 25; 4:6, 17 |
+| word | พระวจนะ (L, B) / ข่าวสาร (R) | 1:23-25; 2:8; 3:1 |
+| living stone, cornerstone | ศิลาที่มีชีวิต, ศิลามุมเอก | 2:4-7 |
+| royal priesthood | คณะปุโรหิตหลวง (L, B) | 2:9 |
+| Gentiles | คนต่างชาติ (L) / คนที่ไม่รู้จักพระเจ้า (B, R) | 2:12; 4:3 |
+| submit | ยอมอยู่ใต้ (L, B) / ยอมรับอำนาจ and similar (R) | 2:13, 18; 3:1, 5; 5:5 |
+| king / emperor | กษัตริย์ (L) / จักรพรรดิ (B, R) | 2:13, 17 |
+| conscience | มโนธรรม (L, B) / จิตสำนึก (R) | 2:19; 3:16, 21 |
+| suffer, sufferings | ทนทุกข์, ความทุกข์ทรมาน | throughout |
+| ark | เรือใหญ่ | 3:20 |
+| baptism | บัพติศมา | 3:21 |
+| gift | ของประทาน | 4:10 |
+| Christian | คริสเตียน | 4:16 |
+| house of God | นิเวศของพระเจ้า (L, B) / ครอบครัวของพระองค์ (R) | 4:17 |
+| elders | ผู้ปกครอง | 5:1, 5 |
+| Chief Shepherd | พระผู้เลี้ยงใหญ่ | 5:4 |
+| devil | มาร | 5:8 |
+
+Names: เปโตร, สิลวานัส, มาระโก, โนอาห์, ซาราห์, อับราฮัม, ปอนทัส,
+กาลาเทีย, คัปปาโดเซีย, เอเชีย, บิธีเนีย, บาบิโลน.
+
+Register and style in 1 Peter:
+
+- Peter writes as ข้าพเจ้า. The readers are ท่านทั้งหลาย at Literal
+  and พวกท่าน at Balanced and Readable. "Beloved" is
+  ท่านที่รักทั้งหลาย at Literal and เพื่อนที่รักทั้งหลาย at Balanced and
+  Readable (2:11; 4:12).
+- "Brotherhood" (2:17; 5:9) is หมู่พี่น้อง at Literal, with no gender
+  span at any level.
+- Christ's suffering takes royal forms (ทรงทนทุกข์); the readers'
+  suffering has plain verbs.
+- The devil at 5:8-9 is มัน.
+- The quotation at 5:5 follows the wording of James 4:6 at Balanced
+  and Readable; Literal has ต่ำต้อย where the English has "lowly".
+
+Reviewer questions for 1 Peter:
+
+1. "At the revelation of Jesus Christ" (1:7, 13) is
+   เมื่อพระเยซูคริสต์ทรงถูกเปิดเผย, a passive with ถูก. Does the passive
+   sound negative of Jesus? Would ทรงปรากฏ or ทรงสำแดงพระองค์ be
+   better?
+2. 2:25 Literal has ผู้เลี้ยงและผู้ดูแลจิตวิญญาณ without พระ, while 5:4
+   has พระผู้เลี้ยงใหญ่. Should 2:25 take พระ too?
+3. 3:19 "the spirits in prison" is วิญญาณทั้งหลายที่อยู่ในคุก. Is คุก
+   the right word here, or would ที่คุมขัง be better?
+4. 4:6 Balanced "by human reckoning ... by God's reckoning" is
+   ตามการนับของมนุษย์ ... ตามการนับของพระเจ้า. Is that clear, or is
+   ในสายตาของ better?
+5. 4:10 "stewards" is ผู้อารักขา at Literal and ผู้จัดการ at Balanced
+   and Readable. Is ผู้จัดการ too commercial? Paul's letters may use
+   another word; please compare 1 Corinthians 4:1 and Titus 1:7.
+6. 5:5 "younger ones ... elders": the Thai keeps ผู้ปกครอง, the
+   office, as in 5:1. Should 5:5 be ผู้อาวุโส (older people) instead?
+7. 5:13 "She who is in Babylon" is นางผู้อยู่ในบาบิโลน at Literal and
+   Balanced, and the church (คริสตจักร) at Readable, as in English.
+   Does นาง read naturally for a church?
+8. The kiss of greeting is spelled จุบ here (5:14) and both จุบ and
+   จูบ appear in earlier books. Which spelling should the whole
+   translation use?
