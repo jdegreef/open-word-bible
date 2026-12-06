@@ -632,7 +632,7 @@ def og_card_article(article):
 OG_LOCALES = {"en": "en_US", "es": "es_MX", "fr": "fr_FR", "sw": "sw_TZ", "vi": "vi_VN", "ko": "ko_KR",
               "pt": "pt_BR", "am": "am_ET", "hi": "hi_IN", "ru": "ru_RU", "uk": "uk_UA", "ja": "ja_JP",
               "id": "id_ID", "zh": "zh_CN", "ar": "ar_AR", "tl": "tl_PH", "fa": "fa_IR", "pa": "pa_IN",
-              "ur": "ur_PK", "bn": "bn_IN", "th": "th_TH"}
+              "ha": "ha_NG", "ur": "ur_PK", "bn": "bn_IN", "th": "th_TH"}
 
 
 def og_locale(lang):
