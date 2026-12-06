@@ -3,7 +3,8 @@
 Open Word Bible translates the Bible from Hebrew and Greek into modern
 languages: English first, then Spanish, French, Swahili, Vietnamese, Korean,
 Portuguese, Amharic, Hindi, Russian, Ukrainian, Japanese, Indonesian,
-Chinese (Simplified), Arabic, Tagalog, Persian, Punjabi, Hausa, Urdu, Bengali and Thai.
+Chinese (Simplified), Arabic, Tagalog, Persian, Punjabi, Hausa, Urdu, Bengali, Thai,
+German and Dutch.
 
 Every translated sentence carries a **reasoning record**: the original words,
 a literal gloss, the translation at three levels, and each translation
@@ -61,6 +62,9 @@ Arabic one, growing book by book, and `docs/punjabi-terms.md` the Punjabi one.
 glossary for Bengali (Bengali script, with Bengali digits).
 `docs/thai-style.md` and `docs/thai-terms.md` are the brief and glossary
 for Thai (Thai script, written without spaces between words).
+`docs/german-style.md` and `docs/german-terms.md`, and `docs/dutch-style.md`
+and `docs/dutch-terms.md`, are the briefs and glossaries for German and Dutch,
+drafted together; the glossaries grow book by book.
 `docs/hindi-review-guide.md` and
 `docs/persian-style.md` and `docs/persian-terms.md` are the brief and
 glossary for Persian, also read right to left. `docs/hausa-style.md` and

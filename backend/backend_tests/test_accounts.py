@@ -382,7 +382,7 @@ class RoleTest(TestCase):
         Role.objects.create(user=self.user, kind="language_reviewer", language="am")
         Role.objects.create(user=self.user, kind="editor")
         for kind, language in [("scholar_reviewer", "es"), ("language_reviewer", "grc"),
-                               ("language_reviewer", "de"),
+                               ("language_reviewer", "xx"),
                                ("editor", "en"), ("scholar_reviewer", "")]:
             with self.assertRaises(IntegrityError, msg=(kind, language)), transaction.atomic():
                 Role.objects.create(user=self.user, kind=kind, language=language)

@@ -37,6 +37,8 @@ Each language has two files:
 | Hausa | [ha-review-checklist.md](ha-review-checklist.md) (an outline written before drafting) | `ha-uncertain.md`, once books are drafted |
 | Urdu | [ur-review-checklist.md](ur-review-checklist.md) (an outline written before drafting) | `ur-uncertain.md`, once books are drafted |
 | Bengali | [bn-review-checklist.md](bn-review-checklist.md) (an outline written before drafting) | `bn-uncertain.md`, once books are drafted |
+| German | [de-review-checklist.md](de-review-checklist.md) (an outline written before drafting) | `de-uncertain.md`, once books are drafted |
+| Dutch | [nl-review-checklist.md](nl-review-checklist.md) (an outline written before drafting) | `nl-uncertain.md`, once books are drafted |
 | Thai | [th-review-checklist.md](th-review-checklist.md) (an outline written before drafting) | `th-uncertain.md`, once books are drafted |
 
 Amharic has a guide (`docs/amharic-review-guide.md`: the levels, the settings,
