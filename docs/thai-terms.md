@@ -1966,3 +1966,44 @@ Reviewer questions for 1 John:
 8. 5:6-8 "water and blood" uses โลหิต without พระ, since the text
    does not say "his blood"; 1:7 has พระโลหิตของพระเยซู. Should 5:6-8
    be พระโลหิต?
+
+### 2 John
+
+| English | Thai | Where |
+| --- | --- | --- |
+| the elder | ผู้ปกครอง | 1; reviewer question 1 |
+| the chosen lady | ท่านสุภาพสตรีที่ทรงเลือกไว้ | 1, 5; reviewer question 2 |
+| command | บัญญัติ; God's พระบัญญัติ (L, B) / คำสั่ง (R) | 4-6, as 1 John |
+| remain | คงอยู่ | 2, 9 |
+| deceiver | ผู้ล่อลวง | 7 |
+| antichrist | ปฏิปักษ์พระคริสต์ | 7, as 1 John |
+| reward | บำเหน็จ (L, B) / รางวัล (R) | 8 |
+| "Greetings" | “สวัสดี” (L) / คำทักทาย (B, R) | 10-11 |
+| chosen sister | พี่น้องหญิงของท่านผู้ที่ทรงเลือกไว้ | 13 |
+
+Register and style in 2 John:
+
+- The elder writes as ข้าพเจ้า. The lady is ท่าน; where the Greek
+  turns to the plural (6, 8, 10, 12) the Thai has ท่านทั้งหลาย at
+  Literal and พวกท่าน at Balanced and Readable. Her children are
+  ลูกๆ ของนาง in the address and ลูกๆ ของท่าน after it.
+- "Mouth to mouth" (12) is ปากต่อปาก at Literal and ต่อหน้า at
+  Balanced and Readable.
+
+Reviewer questions for 2 John:
+
+1. "The elder" is ผู้ปกครอง, the word for church elders in the other
+   letters. Would ผู้อาวุโส (the old man, the senior one) fit the
+   writer's title better here and in 3 John?
+2. "The chosen lady" is ท่านสุภาพสตรีที่ทรงเลือกไว้. Is สุภาพสตรี
+   natural as a form of address in a letter, or would ท่านหญิง or
+   คุณนาย read better? The lady may be a church; does the Thai leave
+   that reading open?
+3. In verse 1 the address moves from นาง (her children) to พวกท่าน
+   (I love you) at Balanced and Readable, as the English does. Is
+   the change clear?
+4. Verses 10-11 Literal quote the greeting as “สวัสดี”. Is the
+   modern word acceptable, or should it be ขอคำนับ, as James 1:1
+   has at Literal?
+5. Verse 12 Literal "paper and ink" is กระดาษและหมึก. Papyrus was
+   meant; is กระดาษ fine?
