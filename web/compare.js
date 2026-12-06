@@ -6,9 +6,11 @@
 // form). Our text and its decisions are read from the verse's chapter
 // data, the scripts its chapter page loads (found in the page, so with the
 // page's versions: the chapter's records and the page language's text),
-// which the reader caches for offline use anyway; the other
-// Bibles from /editions/<BOOK>/<chapter>.json. Reader settings (inclusive
-// language, Christ or Messiah, ...) are the reader's own, from owb.settings.
+// which the reader caches for offline use anyway: our wording from the
+// language's text as soon as it comes, the decisions from the records
+// after it; the other Bibles from /editions/<BOOK>/<chapter>.json. Reader
+// settings (inclusive language, Christ or Messiah, ...) are the reader's
+// own, from owb.settings.
 (function () {
   "use strict";
   var DATA = JSON.parse(document.getElementById("cmp-data").textContent);
@@ -64,28 +66,71 @@
     }
     return cache[url];
   }
-  // The reader's data for a chapter, from the scripts its page loads: the
-  // records (window.OWB_CHAPTER), then each language's renderings and
-  // rendering decisions (window.OWB_TEXTS[lang]), joined as reader.js joins them.
+  var texts = {};
+  function getText(url) {
+    if (!texts[url]) {
+      texts[url] = fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); });
+      texts[url].catch(function () { delete texts[url]; });
+    }
+    return texts[url];
+  }
+  // A script's JSON, from where its assignment ends.
+  function json(script, from) { return JSON.parse(script.slice(from).replace(/;\s*$/, "")); }
+  // The scripts a chapter's page loads its reader data from: the records
+  // (window.OWB_CHAPTER) first, then each language's text.
+  function chapterScripts(code, chapter) {
+    return getText(chapterPage(code, chapter)).then(function (page) {
+      var re = /<script src="(\/chapter-data\/[^"]+)"><\/script>/g, m, srcs = [];
+      while ((m = re.exec(page))) srcs.push(m[1]);
+      if (!srcs.length) throw new Error("no data");
+      return srcs;
+    });
+  }
+  // Each language's text of the chapter (window.OWB_TEXTS[lang]: each
+  // sentence's renderings, verses and rendering decisions), {lang: text}.
+  function chapterTexts(code, chapter) {
+    return chapterScripts(code, chapter).then(function (srcs) {
+      return Promise.all(srcs.slice(1).map(getText));
+    }).then(function (scripts) {
+      var out = {};
+      scripts.forEach(function (script) {
+        var m = /window\.OWB_TEXTS\["([a-z]+)"\]=/.exec(script);
+        out[m[1]] = json(script, m.index + m[0].length);
+      });
+      return out;
+    });
+  }
+  // The chapter's sentences with their verses and their renderings in each
+  // language loaded, from the texts alone: enough for our wording, which
+  // so comes before the records (the larger script, chapterData), needed
+  // only for the reasons under it.
+  function sentences(byLang) {
+    var found = {}, list = [];
+    Object.keys(byLang).forEach(function (lang) {
+      var t = byLang[lang];
+      Object.keys(t.renderings).forEach(function (id) {
+        if (!found[id]) {
+          found[id] = { id: id, refs: (t.refs || {})[id] || [], renderings: {} };
+          list.push(found[id]);
+        }
+        found[id].renderings[lang] = t.renderings[id];
+      });
+    });
+    return list;
+  }
+  // The reader's data for a chapter: the records (window.OWB_CHAPTER), then
+  // each language's renderings and rendering decisions, joined as reader.js
+  // joins them.
   function chapterData(code, chapter) {
     var url = chapterPage(code, chapter);
-    function text(r) {
-      if (!r.ok) throw new Error(r.status);
-      return r.text();
-    }
-    // A script's JSON, from where its assignment ends.
-    function json(script, from) { return JSON.parse(script.slice(from).replace(/;\s*$/, "")); }
     if (!cache[url]) {
-      cache[url] = fetch(url).then(text).then(function (page) {
-        var re = /<script src="(\/chapter-data\/[^"]+)"><\/script>/g, m, srcs = [];
-        while ((m = re.exec(page))) srcs.push(m[1]);
-        if (!srcs.length) throw new Error("no data");
-        return Promise.all(srcs.map(function (src) { return fetch(src).then(text); }));
-      }).then(function (scripts) {
-        var data = json(scripts[0], scripts[0].indexOf("=") + 1);
+      cache[url] = chapterScripts(code, chapter).then(function (srcs) {
+        return Promise.all([getText(srcs[0]), chapterTexts(code, chapter)]);
+      }).then(function (got) {
+        var data = json(got[0], got[0].indexOf("=") + 1);
         data.records.forEach(function (r) { r.renderings = {}; });
-        scripts.slice(1).forEach(function (script) {
-          var m = /window\.OWB_TEXTS\["([a-z]+)"\]=/.exec(script), lang = m[1], t = json(script, m.index + m[0].length);
+        Object.keys(got[1]).forEach(function (lang) {
+          var t = got[1][lang];
           data.records.forEach(function (r) {
             if (t.renderings[r.id]) r.renderings[lang] = t.renderings[r.id];
             if (t.decisions[r.id]) r.decisions = r.decisions.concat(t.decisions[r.id]);
@@ -175,11 +220,13 @@
     box.textContent = "";
     box.setAttribute("aria-busy", "true");
     status.textContent = UI.loading;
-    var ours = translated(code, chapter) ? chapterData(code, chapter) : Promise.resolve(null);
+    // Our wording and the other Bibles first; the reasons, from the
+    // chapter's records, under them when those come.
+    var ours = translated(code, chapter) ? chapterTexts(code, chapter).then(sentences) : Promise.resolve(null);
     var others = getJSON(DATA.editionsUrl + code + "/" + chapter + ".json").catch(function () { return {}; });
     Promise.all([ours, others]).then(function (got) {
-      var data = got[0], editions = got[1];
-      var records = data ? data.records.filter(function (r) { return r.refs.indexOf(vid) >= 0; }) : [];
+      var all = got[0], editions = got[1];
+      var records = all ? all.filter(function (r) { return r.refs.indexOf(vid) >= 0; }) : [];
       box.textContent = "";
       if (records.length) {
         var lang = records.every(function (r) { return r.renderings[DATA.lang]; }) ? DATA.lang : "en";
@@ -200,45 +247,53 @@
         if (text) other.appendChild(row(e[1], text, e[2]));
       });
       box.appendChild(other);
-      if (records.length) {
-        var why = section(UI.why, "cmp-why");
-        if (DATA.notesLanguage) why.appendChild(el("p", "cmp-note", DATA.notesLanguage));
-        var lang2 = records.every(function (r) { return r.renderings[DATA.lang]; }) ? DATA.lang : "en";
-        var meaning = [], wording = [];
-        records.forEach(function (r) {
-          r.decisions.forEach(function (d) {
-            if (d.layer === "meaning") meaning.push(d);
-            else if (d.language === lang2) wording.push(d);
-          });
-        });
-        if (!meaning.length && !wording.length) why.appendChild(el("p", "cmp-note", UI.none));
-        if (meaning.length) {
-          why.appendChild(el("h3", "cmp-sub", UI.meaning));
-          meaning.forEach(function (d) { why.appendChild(card(d)); });
-        }
-        if (wording.length) {
-          why.appendChild(el("h3", "cmp-sub", UI.wording));
-          wording.forEach(function (d) {
-            why.appendChild(card(d, (d.levels || []).map(function (l) { return DATA.levels[l]; }).join(", ")));
-          });
-        }
-        box.appendChild(why);
-      }
       // The next verse: in this chapter if any Bible here has it, else the
       // next chapter's first.
       var after = code + "." + chapter + "." + (verse + 1);
       var more = DATA.editions.some(function (e) { return editions[e[0]] && editions[e[0]][String(verse + 1)]; }) ||
-        (data && data.records.some(function (r) { return r.refs.indexOf(after) >= 0; }));
+        (all && all.some(function (r) { return r.refs.indexOf(after) >= 0; }));
       var next = more ? after : chapter < (DATA.counts[code] || 0) ? code + "." + (chapter + 1) + ".1" : null;
-      box.appendChild(nav(code, chapter, verse, next));
+      var turn = box.appendChild(nav(code, chapter, verse, next));
       status.textContent = "";
       box.removeAttribute("aria-busy");
+      if (!records.length) return;
+      chapterData(code, chapter).then(function (data) {
+        // Unless another verse has been asked for since.
+        if (turn.parentNode === box) box.insertBefore(reasons(data, vid), turn);
+      }).catch(function () { /* the wording stands without its reasons */ });
     }).catch(function () {
       box.textContent = "";
       box.appendChild(el("p", "notice", UI.failed));
       status.textContent = UI.failed;
       box.removeAttribute("aria-busy");
     });
+  }
+
+  // The decisions behind our wording of a verse (vid).
+  function reasons(data, vid) {
+    var records = data.records.filter(function (r) { return r.refs.indexOf(vid) >= 0; });
+    var why = section(UI.why, "cmp-why");
+    if (DATA.notesLanguage) why.appendChild(el("p", "cmp-note", DATA.notesLanguage));
+    var lang = records.every(function (r) { return r.renderings[DATA.lang]; }) ? DATA.lang : "en";
+    var meaning = [], wording = [];
+    records.forEach(function (r) {
+      r.decisions.forEach(function (d) {
+        if (d.layer === "meaning") meaning.push(d);
+        else if (d.language === lang) wording.push(d);
+      });
+    });
+    if (!meaning.length && !wording.length) why.appendChild(el("p", "cmp-note", UI.none));
+    if (meaning.length) {
+      why.appendChild(el("h3", "cmp-sub", UI.meaning));
+      meaning.forEach(function (d) { why.appendChild(card(d)); });
+    }
+    if (wording.length) {
+      why.appendChild(el("h3", "cmp-sub", UI.wording));
+      wording.forEach(function (d) {
+        why.appendChild(card(d, (d.levels || []).map(function (l) { return DATA.levels[l]; }).join(", ")));
+      });
+    }
+    return why;
   }
 
   function go(vid, push) {

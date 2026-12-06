@@ -3,8 +3,8 @@
 Open Word Bible translates the Bible from Hebrew and Greek into modern
 languages: English first, then Spanish, French, Swahili, Vietnamese, Korean,
 Portuguese, Amharic, Hindi, Russian, Ukrainian, Japanese, Indonesian,
-Chinese (Simplified), Arabic, Tagalog, Persian, Punjabi, Urdu, Bengali, German
-and Dutch.
+Chinese (Simplified), Arabic, Tagalog, Persian, Punjabi, Hausa, Urdu, Bengali, Thai,
+German and Dutch.
 
 Every translated sentence carries a **reasoning record**: the original words,
 a literal gloss, the translation at three levels, and each translation
@@ -60,12 +60,16 @@ Tagalog glossaries, Genesis to Revelation; `docs/arabic-terms.md` is the
 Arabic one, growing book by book, and `docs/punjabi-terms.md` the Punjabi one.
 `docs/bengali-style.md` and `docs/bengali-terms.md` are the brief and
 glossary for Bengali (Bengali script, with Bengali digits).
+`docs/thai-style.md` and `docs/thai-terms.md` are the brief and glossary
+for Thai (Thai script, written without spaces between words).
 `docs/german-style.md` and `docs/german-terms.md`, and `docs/dutch-style.md`
 and `docs/dutch-terms.md`, are the briefs and glossaries for German and Dutch,
 drafted together; the glossaries grow book by book.
 `docs/hindi-review-guide.md` and
 `docs/persian-style.md` and `docs/persian-terms.md` are the brief and
-glossary for Persian, also read right to left.
+glossary for Persian, also read right to left. `docs/hausa-style.md` and
+`docs/hausa-terms.md` are the brief and glossary for Hausa (Latin script,
+with ɓ, ɗ, ƙ and the apostrophe ʼ).
 `docs/urdu-style.md` and `docs/urdu-terms.md` are the brief and glossary
 for Urdu, read right to left in Nastaliq; the glossary grows book by book
 from the Gospels.
