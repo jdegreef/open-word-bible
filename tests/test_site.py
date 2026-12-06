@@ -15,7 +15,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_site  # noqa: E402
 from owb import crossrefs  # noqa: E402
-from tests.site_build import built_site, foot_data_in, nav_menus_in, page_data, reader_chapter, sitemap_text  # noqa: E402
+from tests.site_build import (  # noqa: E402
+    built_site, foot_data_in, nav_menus_in, page_data, reader_chapter, sitemap_text, stub_chapter)
 
 
 
@@ -243,12 +244,14 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(json.loads(script[script.index(">") + 1:-len("</script>")])["name"], title)
 
     def test_links_to_a_chapter_stub_are_not_followed(self):
-        # Arabic has no Genesis 30 yet: its page there is a stub (chapter_stub).
-        self.assertFalse(build_site.chapter_has("GEN", 30, "ar"))
-        page = (self.out / "gen" / "30" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('<a href="/ar/gen/30/" hreflang="ar" data-lang="ar" rel="nofollow">', page)
-        self.assertRegex(page, r'<a href="/es/gen/30/" hreflang="es" data-lang="es"[^>]*>')
-        self.assertNotRegex(page, r'<a href="/es/gen/30/"[^>]*rel="nofollow"')
+        # A chapter Arabic does not have yet: its page there is a stub (chapter_stub).
+        book, chapter = stub_chapter("ar", "es")
+        at = f"{book.lower()}/{chapter}"
+        self.assertFalse(build_site.chapter_has(book, chapter, "ar"))
+        page = (self.out / book.lower() / str(chapter) / "index.html").read_text(encoding="utf-8")
+        self.assertIn(f'<a href="/ar/{at}/" hreflang="ar" data-lang="ar" rel="nofollow">', page)
+        self.assertRegex(page, rf'<a href="/es/{at}/" hreflang="es" data-lang="es"[^>]*>')
+        self.assertNotRegex(page, rf'<a href="/es/{at}/"[^>]*rel="nofollow"')
 
     def test_footer_counts_the_books_not_started(self):
         # The chips come from nav-en.js (footer_data); the page has a list for each
