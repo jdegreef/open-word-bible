@@ -52,7 +52,8 @@ rendering. Every German record is `ai_draft`.
   Reich Gottes*, *der Menschensohn*, *Vergebung der Sünden*, *der Heilige
   Geist*, *Friede sei mit euch*), not a clause.
 - **Overlap check.** Each book's pull request runs `scripts/ngram_overlap.py`
-  against the public-domain Luther 1912 and Elberfelder 1905, as the Arabic
+  against the public-domain Elberfelder 1905 and Luther 1545 (in modern
+  spelling), as the Arabic
   drafts are checked against Van Dyck, and reports the longest shared runs;
   a run of more than five or six words outside a fixed phrase is rewritten.
   The copyrighted versions cannot be loaded for a check, so they are
@@ -226,6 +227,9 @@ lowercase instead).
   `{{deity_pronoun:dir|Dir}}`, `{{deity_pronoun:dein|Dein}}` and its endings;
 - the first person *ich*, *mich*, *mir*, *mein* takes **no span** (English
   "I" is always a capital, and German *ich* never is).
+- Pronouns for the child Jesus follow German grammar: *das Kind* is
+  neuter, so `{{deity_pronoun:es|Es}}` where the English spans "him"
+  (Matthew 2:8); *ihm* in the dative.
 - A pronoun at the start of a sentence is written plainly with its capital
   and no span, as in English.
 - Never a span on *sie*, *ihr*, *ihnen* (they are not used for God), nor on
@@ -326,6 +330,10 @@ The glossary has the full list.
   default where the English Literal does), `{{gender:Menschen|Männer}}`,
   `{{gender:Kinder Gottes|Söhne Gottes}}`. When the word's gender changes the
   article or an adjective, the whole phrase goes in the span.
+  Where the English spans *anthrōpos* (`{{gender:people|men}}`, "a person|man"),
+  German *Mensch*, *Menschen* already means men and women alike and takes no
+  span (*Menschenfischer*, *der Mensch lebt nicht nur von Brot*); say so in a
+  decision the first time in a book.
 - **divine_name** and **deity_pronoun**: section 4.
 - **units**: metric by default with the original as the alternative,
   following `docs/adding-a-language.md` and the shared figures
