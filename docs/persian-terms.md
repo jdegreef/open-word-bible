@@ -3083,6 +3083,59 @@ For reviewers:
 - 5:16 «گناهی نه به سوی مرگ» (Literal): understandable, or should Literal
   also say «که به مرگ نمی‌انجامد»?
 
+### Joel
+
+- Chapters follow the Hebrew numbering used in `content/JOL` (four
+  chapters: English 2:28-32 is chapter 3, English 3 is chapter 4). The
+  summaries file has three entries, as in English.
+- The four locusts (1:4, 2:25): ملخ جونده (cutting), ملخ انبوه (swarming),
+  ملخ جهنده (hopping), ملخ ویرانگر (stripping). The Readable says «دسته‌های
+  ملخ یکی پس از دیگری».
+- The day of the LORD: روز {{divine_name:خداوند|یهوه}}. The Almighty
+  (1:15): قادر مطلق, worded as Isaiah 13:6.
+- Grain offering and drink offering: هدیهٔ آردی, هدیهٔ ریختنی (Readable:
+  غله و شراب). Sackcloth: پلاس. Fast: روزه. Solemn assembly: جماعت مقدس
+  (Literal) / گردهمایی مقدس (Balanced) / گردهمایی ویژه (Readable).
+- Trumpet (2:1, 2:15): شیپور (Literal, Readable) / شاخ قوچ (Balanced).
+- 2:13 follows Jonah 4:2: «پرفیض و رحیم، دیرخشم و سرشار از محبت وفادارانه»
+  (Literal); Balanced «پرفیض و بسیار دلسوز … سرشار از محبت پایدار»;
+  Readable محبت همیشگی. Relent: پشیمان شدن (Literal) / منصرف شدن.
+- Early and late rain (2:23): باران نخستین و باران آخرین (Literal) /
+  باران پاییزی و باران بهاری. "For righteousness" there is «برای پارسایی»
+  at Literal and «در وفاداری خود» at Balanced, following the English.
+- 3:1-5 is worded with Acts 2:17-21 and Romans 10:13 on main in view:
+  «روح خود را بر همهٔ بشر فرو خواهم ریخت», نبوت خواهند کرد, خواب‌ها,
+  رؤیاها, غلامان و کنیزان, شگفتی‌ها, «هر که نام
+  {{divine_name:خداوند|یهوه}} را بخواند». The Literal of 3:5 says رهایی
+  خواهد یافت ("will escape"); Balanced and Readable say نجات خواهد یافت.
+- Restore the fortunes (4:1): بخت … را بازگرداندن, as in the Psalms.
+- 4:10 reverses Isaiah 2:4 with the same nouns: گاوآهن, شمشیر, داس
+  تاک‌بری / داس هرس, نیزه.
+- Valley of Jehoshaphat: درهٔ یهوشافاط. Valley of decision: درهٔ تصمیم.
+  Winepress: چرخشت; vats: خمره‌ها. Eastern and western sea (2:20): دریای
+  شرقی, دریای غربی (Readable: دریای مرده, دریای مدیترانه).
+- "Children of Israel / Judah" (4:16, 4:19): بنی‌اسرائیل, بنی‌یهودا at
+  Literal; مردم اسرائیل, مردم یهودا at Balanced and Readable. The English
+  has no gender span there, so the Persian has none.
+
+Names: یوئیل, فتوئیل, صهیون, اورشلیم, یهودا, عدن, یهوشافاط, صور, صیدون,
+فلسطیه, یونانیان, سبائیان, شطیم, مصر, ادوم.
+
+For reviewers:
+
+- The four locust names are descriptive coinages (جونده, انبوه, جهنده,
+  ویرانگر). Would Persian readers prefer the older names (سن, کرم, etc.)
+  or a single ملخ with adjectives as here?
+- 2:20 «آن شمالی» at Literal for "the northerner": clear, or should it
+  say لشکر شمالی as Balanced does?
+- 2:23 «باران نخستین را برای پارسایی»: the Hebrew can also be read as
+  "the teacher for righteousness". Is the Literal wording acceptable?
+- 4:14 درهٔ تصمیم for "valley of decision" (God's verdict): would درهٔ
+  داوری or درهٔ حکم be better?
+- 4:21 Literal «خون ایشان را … بی‌گناه خواهم شمرد» follows a difficult
+  Hebrew line; Balanced says «حق خون آنها را خواهم گرفت». Is the Literal
+  understandable?
+
 ### 2 John
 
 - Ho presbyteros: «شیخ» (Literal, Balanced), «شیخ کلیسا» (Readable),
@@ -3225,6 +3278,63 @@ For reviewers:
 - 9 «فرشتهٔ اعظم» for archangel: the usual term, or «رئیس فرشتگان»?
 - 12 «صخره‌های [پنهان]» for spilades: clear, or would «لکه‌ها» (another
   sense of the word) be better at Literal?
+
+### Micah
+
+- Micah of Moresheth: میکای مورشتی (Literal) / میکای اهل مورشت, as in
+  Jeremiah 26:18.
+- Nations and peoples: in this book goyim is ملت‌ها and ammim is قوم‌ها,
+  so that 4:1-3 matches Isaiah 2:2-4 on main word for word where the
+  Hebrew is the same (کوه خانهٔ {{divine_name:خداوند|یهوه}}, «از صهیون
+  تعلیم بیرون خواهد آمد», گاوآهن, داس تاک‌بری / داس هرس, «ملتی بر ملتی
+  شمشیر نخواهد کشید»). 3:12 matches Jeremiah 26:18 («صهیون [چون] کشتزار
+  شخم زده خواهد شد … کوه این خانه بلندی‌های جنگل»).
+- Transgression (pesha): عصیان (Literal) / سرکشی (Balanced). Iniquity:
+  تقصیر (Literal) / خطا, گناه.
+- The wordplays on town names in 1:10-15 are explained only at Readable,
+  as in English (خانهٔ خاک, شهر زیبا, شهر تلخ, شهر دروغ, «فاتح»).
+- Daughter of Zion / Jerusalem: دختر صهیون, دختر اورشلیم (Readable: مردم
+  صهیون). Remnant: باقی‌مانده. The lame (4:6-7): لنگان.
+- 5:1: بیت‌لحم افراته; "thousands of Judah" is هزاره‌های یهودا (Literal) /
+  طایفه‌های یهودا; ruler: فرمانروا; «خاستگاهش از قدیم است، از روزهای کهن».
+  Matthew 2:6 on main follows the Greek and says پیشوا.
+- 6:8: «عدالت را به جا آوری و محبت وفادارانه را دوست بداری، و فروتنانه
+  با خدای خود گام برداری» (Literal); Balanced says وفاداری for the
+  English "loyalty". The address is {{gender:ای انسان|ای مرد}}.
+- 7:6 follows Matthew 10:35-36 on main: «دشمنان
+  {{gender:آدمی|مرد}} {{gender:اهل|مردان}} خانهٔ خود او».
+- Hesed in 7:18, 7:20: محبت وفادارانه / محبت پایدار / محبت همیشگی. God's
+  righteousness (7:9): عدالت. Righteous acts (6:5): کارهای عادلانه
+  (Balanced: کارهای نجات‌بخش).
+- Idols (5:12-13): تمثال‌های تراشیده / بت‌های تراشیده; standing stones:
+  ستون‌های سنگی (Balanced: ستون‌های مقدس); Asherah poles: تیرک‌های اشیره,
+  as in Isaiah. Diviners: فالگیران; seers: رؤیابینان.
+- The LORD of hosts (4:4): {{divine_name:خداوند|یهوه}} لشکرها. The Lord of
+  the whole earth (4:13): خداوند تمام زمین. The River (7:12): نهر (Literal)
+  / فرات.
+- 4:4 has one gender span, هر {{gender:کس|مرد}}; the English spans on
+  "their/his" have no Persian counterpart (خود).
+
+Names: میکا, مورشت, یوتام, آحاز, حزقیا, سامره, جت, بیت‌لعفره, شافیر, صانان,
+بیت‌ایصل, ماروت, لاکیش, مورشت‌جت, اکزیب, مریشه, عدلام, بابل, بیت‌لحم افراته,
+آشور, نمرود, موسی, هارون, مریم, بالاق, بلعام, بعور, شطیم, جلجال, عمری, اخاب,
+کرمل, باشان, جلعاد, ابراهیم.
+
+For reviewers:
+
+- Nations and peoples: Micah and Isaiah say ملت‌ها for goyim and قوم‌ها for
+  ammim, while Hosea, Joel, Amos and Obadiah say قوم‌ها for goyim. Which
+  mapping should the whole Old Testament follow?
+- 1:10-15: should the Balanced level also hint at the wordplays, or is it
+  right to keep them for the Readable?
+- 5:1 هزاره‌های یهودا (Literal) for "thousands of Judah": understandable,
+  or should it say هزاران?
+- 5:4 «و این [شخص] صلح خواهد بود»: is صلح or سلامتی the better word here
+  (Ephesians 2:14 on main)?
+- 6:8 at Balanced: وفاداری for hesed here, but محبت پایدار elsewhere. Should
+  it be محبت پایدار here too?
+- 7:3 is difficult in Hebrew; the Persian follows the English closely. Is
+  «آن را با هم می‌بافند» (Literal) understandable?
 
 ### Revelation
 
