@@ -2762,3 +2762,89 @@ Reviewer questions for Ruth:
 6. The "six measures" of barley (3:15) are หกทะนาน, a traditional
    Thai dry measure. Is this acceptable when the Hebrew unit is not
    named?
+
+### 1 Samuel
+
+Follows the Pentateuch, Joshua and Judges conventions (divine_name span,
+offering terms, units at B and R only, names in THSV 2011 forms without
+hyphens). 1 Samuel is the first book with an Israelite king, so the
+register questions are new.
+
+Register: Saul gets royal vocabulary at L and B from his anointing on
+(ตรัส, ทรง, เสด็จ, พระองค์, พระหัตถ์, โอรส, ธิดา, มเหสี, ฉลองพระองค์,
+พระศพ). Subjects address him with ข้าพระองค์ and ทูล, and David uses
+ฝ่าพระบาท. R keeps plain verbs and pronouns for Saul (พูด, เขา, ท่าน,
+ข้าพเจ้า), as R does for every king. Saul himself says เรา / เจ้า at L
+and B, and ข้า / เจ้า at R. Foreign kings (Nahash, Agag, Achish) are
+plain at every level, and David speaks to Achish with ข้าพเจ้า / ท่าน.
+Samuel speaks to Saul with ท่าน and ทูล (L, B); Saul says เรา to
+Samuel at L and B, ข้าพเจ้า at R. Jonathan says เรา / ท่าน to David,
+and David answers with ข้าพเจ้า and ผู้รับใช้ของท่าน. Abigail speaks to
+David as ดิฉัน / ท่าน and calls herself สาวใช้ของท่าน; David calls her
+เธอ. The medium at Endor speaks plainly to the disguised Saul and
+switches to หม่อมฉัน once she knows who he is (28:12). Goliath, Eliab
+and Nabal speak plain (ข้า / เจ้า).
+
+| English | Thai | Where |
+| --- | --- | --- |
+| judge (Samuel, his sons) | วินิจฉัย / ผู้วินิจฉัย (L, B) / นำ (R) | 4, 7-8, 12 |
+| leader (nagid) | ผู้นำ | 9-10, 13, 25 |
+| seer | ผู้เห็นนิมิต | 9 |
+| high place | สถานบูชาบนที่สูง (L, B) / สถานบูชาบนยอดเนิน (R) | 9-10 |
+| rulers of the Philistines | เจ้านายของคนฟีลิสเตีย; commanders ผู้บัญชาการ | 5-7, 29 |
+| tumors | ฝี | 5-6 |
+| guilt offering | เครื่องบูชาชดใช้ความผิด | 6 |
+| diviners; mediums and spiritists | พวกโหร; คนทรงและคนติดต่อวิญญาณ (R explains them) | 6, 28 |
+| burnt offering; peace offerings | เครื่องเผาบูชา; สันติบูชา (L) / สามัคคีบูชา (B, R) | 6-7, 10-11, 13, 15 |
+| the Spirit rushed on him | พระวิญญาณ...ทรงพลุ่งเข้ามาบน | 10-11, 16 |
+| Long live the king | ขอกษัตริย์ทรงพระชนม์อยู่! (L) / ขอกษัตริย์ทรงพระเจริญ! (B, R) | 10 |
+| devote to destruction | อย่างสิ้นเชิง[ถวายพระองค์] (L) / อย่างสิ้นเชิงเพื่อถวายแด่พระองค์ (B) / จนหมดสิ้นเพื่อถวายแด่ (span) (R), as Joshua | 15 |
+| Glory of Israel (God) | พระสิริของอิสราเอล | 15 |
+| hesed | ความรักมั่นคง (L) / ความรักอันซื่อสัตย์ (B, R) | 20 |
+| oath "as the LORD lives" | (span)ทรงพระชนม์อยู่แน่ฉันใด | throughout |
+| uncircumcised | คนที่ไม่ได้เข้าสุหนัต (L, B) / R adds that they are outside God's covenant | 14, 17, 31 |
+| armor-bearer | คนถือเครื่องอาวุธ | 14, 16, 31 |
+| ephod; Urim | เอโฟด (R explains it at first use in a chapter); อูริม | 2, 14, 21-23, 28, 30 |
+| bread of the Presence; holy bread | ขนมปังหน้าพระพักตร์; ขนมปังบริสุทธิ์ | 21 |
+| new moon | วันข้างขึ้น / เทศกาลวันข้างขึ้น | 20 |
+| the LORD's anointed | ผู้ที่ (span) ทรงเจิมไว้ (L, B) / กษัตริย์ที่ (span) ทรงเจิมตั้งไว้ (R) | 24, 26 |
+| stronghold | ที่มั่น (L, B) / ที่ปลอดภัย, ที่ซ่อน (R) | 22-24 |
+| Negev | เนเกบ (R adds "the dry land in the south" or says ทางใต้) | 27, 30 |
+| Wadi Besor | ห้วยเบโสร์ (L, B) / หุบเขาเบโสร์ (R) | 30 |
+| Sela-hammahlekoth | เสลาฮัมมาเลโคท (R adds “ศิลาแห่งการแยกจากกัน”) | 23 |
+| Rocks of the Wild Goats | ศิลาแพะป่า | 24 |
+| Ashtaroth | พระอัชทาโรท (R explains: เจ้าแม่ที่เรียกว่าพระอัชทาโรท in 7, 12; เทพธิดาที่เรียกว่าอัชทาโรท in 31) | 7, 12, 31 |
+
+Units at B and R: {{units:ประมาณ 22 ลิตร|หนึ่งเอฟาห์}} (1, 17),
+{{units:ประมาณ 36 ลิตร|ห้าเซอาห์}} (25), quarter shekel ประมาณ 3 กรัม
+and pim ประมาณ 7 กรัม (9, 13), Goliath's height ประมาณ 2.9 เมตร, his
+armor ประมาณ 57 กิโลกรัม and spearhead ประมาณ 7 กิโลกรัม (17), the half
+furrow at 14:14 ประมาณหนึ่งไร่. The 13:1 gap in the Hebrew numbers is
+"[…]" at L and "…" at B and R.
+
+Overlap with THSV 1971, THSV 2011 and the Thai KJV at 15+ words: 0.3%,
+0.2% and 0.3%; what is left is name lists, genealogies and the women's
+song (18:7, 21:12, 29:5).
+
+Reviewer questions for 1 Samuel:
+
+1. Saul is royal at L and B and plain at R. Should R keep a light royal
+   touch (ทรง for his actions) as Thai readers may expect for any king?
+2. David is anointed in 16 but is not yet king; he is plain at every
+   level in 1 Samuel. Is that right, or should his anointing change
+   how others speak of him?
+3. Jonathan (a prince) says เรา / ท่าน to David and David answers
+   ข้าพเจ้า. Does this pairing sound right for their friendship, or
+   would เรา on both sides be more natural?
+4. Abigail is ดิฉัน / สาวใช้ของท่าน and David calls her เธอ. Is เธอ
+   too modern at L, and would นาง or เจ้า be better there?
+5. The medium at Endor moves from ดิฉัน to หม่อมฉัน at 28:12. Is the
+   switch helpful, or should she stay with one register?
+6. "Seer" is ผู้เห็นนิมิต and "high place" is สถานบูชาบนที่สูง. Do
+   these read clearly, and is R's สถานบูชาบนยอดเนิน a good plain form?
+7. "Devote to destruction" in 15 follows Joshua. Does the R wording
+   still make clear that the destruction was a vow to God, not only
+   killing?
+8. The oath "as the LORD lives" is ...ทรงพระชนม์อยู่แน่ฉันใด at every
+   level, also when Abner and Abigail swear. Should R use a plainer
+   oath such as "ขอสาบานต่อ (span)"?
