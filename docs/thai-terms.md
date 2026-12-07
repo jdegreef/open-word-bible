@@ -2926,3 +2926,4 @@ Reviewer questions for 2 Samuel:
    carry modern overtones that make ภรรยารอง the better main term?
 8. David's song (22) parallels Psalm 18. Should the two be worded
    alike where the Hebrew is the same, once Psalms is drafted?
+
