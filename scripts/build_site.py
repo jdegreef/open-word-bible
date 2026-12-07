@@ -10181,6 +10181,15 @@ CRAWLERS = ("Googlebot", "Bingbot", "Applebot", "DuckDuckBot", "Google-Extended"
             "PerplexityBot", "Perplexity-User", "CCBot", "Meta-ExternalAgent", "Amazonbot", "MistralAI-User")
 
 
+# Crawlers that index the web for SEO tools (backlink and keyword
+# databases), not for a search engine or an AI answer: they send no readers
+# and fetch every page of every language. All of them say they obey
+# robots.txt. Bots that ignore it need the host's bot rules instead
+# (docs/bots.md).
+SEO_TOOL_CRAWLERS = ("AhrefsBot", "SemrushBot", "MJ12bot", "DotBot", "BLEXBot", "DataForSeoBot",
+                     "serpstatbot", "Barkrowler")
+
+
 # The Worker's own data (worker_files) is not for search results.
 WORKER_DISALLOW = f"Disallow: /{WORKER_DIR}/\n" if WORKER_PAGES else ""
 
@@ -10188,11 +10197,14 @@ WORKER_DISALLOW = f"Disallow: /{WORKER_DIR}/\n" if WORKER_PAGES else ""
 def robots_txt():
     """/robots.txt: every crawler may read every page; the pages that are
     not worth listing say so with a robots meta tag. AI crawlers are named
-    too, as welcome."""
+    too, as welcome. SEO tools' crawlers are asked to stay away."""
     named = "".join(f"User-agent: {bot}\n" for bot in CRAWLERS)
+    seo = "".join(f"User-agent: {bot}\n" for bot in SEO_TOOL_CRAWLERS)
     return (f"# {SITE_NAME} is in the public domain (CC0 1.0): read, quote, index and reuse it.\n"
             f"# A guide for AI tools: {SITE_URL}/llms.txt\n\n"
-            f"{named}Allow: /\n\nUser-agent: *\nAllow: /\n{WORKER_DISALLOW}\nSitemap: {SITE_URL}/sitemap.xml\n")
+            f"{named}Allow: /\n\n"
+            f"# SEO tools' crawlers bring no readers.\n{seo}Disallow: /\n\n"
+            f"User-agent: *\nAllow: /\n{WORKER_DISALLOW}\nSitemap: {SITE_URL}/sitemap.xml\n")
 
 
 class SitemapEntry(NamedTuple):
