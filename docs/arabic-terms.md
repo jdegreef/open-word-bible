@@ -719,3 +719,7 @@ Names and terms a drafter added, in the book where they first appear.
 | Zechariah | names and places in 12–14 | *هدد رمّون*, *سهل مجدّو*; *الشمعيّون*; *آصَل*; *عزّيا*; *جبل الزيتون*; *جبع*, *رمّون*; *باب بنيامين*, *باب الزاوية*, *برج حننئيل*; *عيد المظالّ* | As 2 Kings, Nehemiah and Jeremiah. |
 | Zechariah | Holy to the LORD (14:20–21) | *قُدس [خاصّ] ب{{divine_name:الرب\|يهوه}}* (L), *مقدَّس خاصّ ب...* (B, R) | As Exodus 28:36 and 39:30; never لـ before the span. |
 | Zechariah | the one they pierced (12:10) | *إليّ، أنا الذي طعنوه* | Quoted in John 19:37 and Revelation 1:7. |
+| Isaiah | names and places in 19–23 | *صوعن*, *ممفيس* (as Hosea 9:6), *شيحور*; *ترتان*, *أشدود*, *سرجون*; *عيلام*, *مادي*, *دومة*, *سعير* (R *أدوم*), *ددان*, *تيماء*, *قيدار*, *قير*; *شبنا*, *ألياقيم بن حلقيا* (as 36:3); *صور*, *صيدون*, *ترشيش*, *كتّيم* (R *قبرص*), *الكلدانيّون* (R *بلاد بابل*) | *بيت الغابة* for the House of the Forest (22:8). |
+| Isaiah | the City of Destruction (19:18); the valley of vision (22) | *مدينة الهلاك*; *وادي الرؤيا* | |
+| Isaiah | holy to the LORD (23:18) | *قُدسًا [خاصًّا] ب{{divine_name:الرب\|يهوه}}* (L), *مقدَّسًا خاصًّا ب...* (B, R) | As Zechariah 14:20. Altar and pillar "to the LORD" (19:19) as a construct: *مذبح {{divine_name:الرب\|يهوه}}*. |
+| Isaiah | his anointed, Cyrus (45:1); every knee (45:23) | *لمسيحه، لكورش* (L, B), R *كورش الذي اختاره*; *لي تنحني كلّ ركبة* (L), *أمامي ستنحني كلّ ركبة* (B) | 45:23 is quoted in Romans 14:11 and Philippians 2:10. |
