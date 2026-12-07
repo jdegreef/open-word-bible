@@ -2607,3 +2607,82 @@ Reviewer questions for Deuteronomy:
 8. Eye for eye (19:21) and some name lists still match other Thai
    Bibles word for word because the wording is fixed. Is that
    acceptable, or should even these be varied?
+
+### 2 Samuel
+
+Follows the 1 Samuel conventions (royal vocabulary for Israelite kings
+at L and B, plain at R; divine_name span; offering terms; units at B and
+R only; names in THSV 2011 forms without hyphens).
+
+Register: David is royal at L and B once he is king over Judah (2:4)
+and over all Israel (5:3): ตรัส, ทรง, เสด็จ, ประทับ, เสวย, พระองค์,
+โอรส, มเหสี, ทรงจุมพิต. He says เรา / เจ้า or เรา / ท่าน. Subjects use
+ข้าพระองค์, ทูล, ฝ่าพระบาท and กษัตริย์เจ้านายของข้าพระองค์ for "my
+lord the king", and speak of themselves as ผู้รับใช้ของฝ่าพระบาท. Women
+who speak to the king (the woman of Tekoa, Bathsheba's messengers,
+Araunah's speech is a man's) use ข้าพระองค์ at L and B, with "your
+maidservant" สาวใช้ (L) / ผู้รับใช้ (B). R is plain throughout:
+ท่าน / ข้าพเจ้า / ท่านกษัตริย์, ดิฉัน for women. In his laments for
+Absalom (18:33, 19:4) David says ลูกของพ่อ at R. Ish-bosheth is plain
+at every level (he is a rival king set up by Abner). Absalom is plain
+in narration, but Hushai and Ahithophel address him royally at L and B
+(ฝ่าพระบาท, ข้าแต่กษัตริย์) because they speak to him as king. Amnon
+and Tamar use พี่ / น้อง; Jonadab speaks to Amnon with ข้าพเจ้า / ท่าน.
+Joab and soldiers among themselves use ข้า / เจ้า. In David's song
+(22) and last words (23:1-7) David says ข้าพเจ้า and God is พระองค์;
+prayer to God uses ข้าพระองค์.
+
+| English | Thai | Where |
+| --- | --- | --- |
+| LORD of hosts | (span)จอมโยธา | 5-7 |
+| Lord GOD (in prayer) | ข้าแต่(span) | 7 |
+| concubine | ภรรยาน้อย (R adds ภรรยารอง at first mention in a chapter) | 3, 5, 15-16, 19-20 |
+| rape | ข่มเหง (L) / ข่มขืน (B, R) | 13 |
+| hesed | ความรักมั่นคง (L) / ความรักอันซื่อสัตย์ (B, R) | 2, 7, 9-10, 15, 22 |
+| oath "as the LORD lives" | (span)ทรงพระชนม์อยู่แน่ฉันใด | 2, 4, 12, 14-15 |
+| terebinth | ต้นโอ๊ก (L, B) / ต้นไม้ใหญ่ (R) | 18 |
+| Cushite | ชาวคูช | 18 |
+| recorder | ผู้บันทึกเหตุการณ์ (L) / ผู้บันทึกพงศาวดาร (B) / ผู้จดบันทึกของราชสำนัก (R) | 8, 20 |
+| secretary | ราชเลขาธิการ (L, B) / เลขานุการของกษัตริย์ (R) | 8, 20 |
+| Cherethites and Pelethites | ชาวเคเรธีและชาวเปเลท (R explains them as the king's bodyguard) | 8, 15, 20 |
+| descendants of Rapha | ราฟา (R พวกยักษ์ที่เรียกว่าราฟา) | 21 |
+| impale (21:6, 9) | เสียบประจาน (L, B) / R says they were executed and hung on poles | 21 |
+| sackcloth | ผ้ากระสอบ | 3, 21 |
+| Sheol | แดนคนตาย (L) / หลุมศพ (B) / ที่อยู่ของคนตาย (R) | 22 |
+| cherub | เครูบ (R explains) | 6, 22 |
+| Most High | องค์ผู้สูงสุด | 22 |
+| the Three / the Thirty | กลุ่มสามคน / กลุ่มสามสิบคน; the three mighty men สามทหารกล้า | 23 |
+| threshing floor | ลานนวดข้าว (R explains at 24:16) | 6, 24 |
+| angel | ทูตสวรรค์ | 14, 19, 24 |
+
+Units at B and R: {{units:ประมาณ 34 กิโลกรัม|หนึ่งตะลันต์}} (12),
+Absalom's hair {{units:ประมาณ 2 กิโลกรัมเศษตามมาตราหลวง|200 เชเขลตามน้ำหนักหลวง}}
+(14), ten and a thousand shekels of silver ประมาณ 110 กรัม and
+ประมาณ 11 กิโลกรัม (18), Ishbi-benob's spear ประมาณ 3 กิโลกรัมเศษ (21),
+fifty shekels of silver ประมาณ 570 กรัม (24). Digits stay where English
+has digits (10,000, 800,000, 70,000).
+
+Overlap with THSV 2011, THSV 1971 and the Thai KJV at 15+ words: 0.5%,
+0.3% and 0.1%; what is left is name lists (2:2, 3:3, 8:17, 23:24-39),
+the oath formula at 15:21 and the Elhanan verse (21:19).
+
+Reviewer questions for 2 Samuel:
+
+1. David is royal at L and B from 2:4 and plain at R. Is 2:4 (king
+   over Judah) the right point to switch, or should it wait for 5:3?
+2. Hushai and Ahithophel address Absalom as ฝ่าพระบาท / ข้าแต่กษัตริย์
+   at L and B while narration about him stays plain. Does this mixed
+   treatment read naturally?
+3. Ish-bosheth is plain at every level although he reigns over Israel
+   for two years. Should he get royal vocabulary at L and B like Saul?
+4. Women speaking to the king use ข้าพระองค์ (L, B) rather than
+   หม่อมฉัน. Is ข้าพระองค์ acceptable for women, or is หม่อมฉัน
+   expected?
+5. In R, David's lament for Absalom says ลูกของพ่อ. Is this warm
+   register right for a plain-language reading, or too informal?
+6. Rape in 13 is ข่มเหง at L and ข่มขืน at B and R. Is ข่มเหง clear
+   enough at L, or should L also say ข่มขืน?
+7. Concubine is ภรรยาน้อย, with R adding ภรรยารอง. Does ภรรยาน้อย
+   carry modern overtones that make ภรรยารอง the better main term?
+8. David's song (22) parallels Psalm 18. Should the two be worded
+   alike where the Hebrew is the same, once Psalms is drafted?
