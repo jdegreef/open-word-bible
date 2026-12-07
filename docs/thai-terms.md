@@ -2619,11 +2619,10 @@ and over all Israel (5:3): ตรัส, ทรง, เสด็จ, ประ�
 โอรส, มเหสี, ทรงจุมพิต. He says เรา / เจ้า or เรา / ท่าน. Subjects use
 ข้าพระองค์, ทูล, ฝ่าพระบาท and กษัตริย์เจ้านายของข้าพระองค์ for "my
 lord the king", and speak of themselves as ผู้รับใช้ของฝ่าพระบาท. Women
-who speak to the king (the woman of Tekoa, Bathsheba's messengers,
-Araunah's speech is a man's) use ข้าพระองค์ at L and B, with "your
+who speak to the king (the woman of Tekoa in 14) use ข้าพระองค์ at L and B, with "your
 maidservant" สาวใช้ (L) / ผู้รับใช้ (B). R is plain throughout:
 ท่าน / ข้าพเจ้า / ท่านกษัตริย์, ดิฉัน for women. In his laments for
-Absalom (18:33, 19:4) David says ลูกของพ่อ at R. Ish-bosheth is plain
+Absalom (19:1, 19:5) David says ลูกของพ่อ at R. Ish-bosheth is plain
 at every level (he is a rival king set up by Abner). Absalom is plain
 in narration, but Hushai and Ahithophel address him royally at L and B
 (ฝ่าพระบาท, ข้าแต่กษัตริย์) because they speak to him as king. Amnon
