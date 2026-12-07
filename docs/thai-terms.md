@@ -2607,3 +2607,61 @@ Reviewer questions for Deuteronomy:
 8. Eye for eye (19:21) and some name lists still match other Thai
    Bibles word for word because the wording is fixed. Is that
    acceptable, or should even these be varied?
+
+### Joshua
+
+Follows the Pentateuch conventions (offering and tabernacle terms, names
+in THSV 2011 forms without hyphens, quotes nesting “ ‘ “). Numbers are
+digits where the English uses digits (2,000; 40,000) and words where the
+English uses words.
+
+Register: God speaks to Joshua and to Israel as เรา / เจ้า / พวกเจ้า.
+Joshua speaks to the people as ท่านทั้งหลาย (L) / พวกท่าน (B, R), and
+"the LORD your God" in his speeches is the divine_name span +
+พระเจ้าของท่าน (L) / พระเจ้าของพวกท่าน (B, R). The people answer as
+พวกข้าพเจ้า (L) / พวกเรา (B, R). Canaanite kings and the Gibeonites
+speak plain.
+
+| English | Thai | Where |
+| --- | --- | --- |
+| devote to destruction | ทำลาย...อย่างสิ้นเชิง[ถวายพระองค์] (L) / อย่างสิ้นเชิงเพื่อถวายแด่พระองค์ (B) / จนหมดสิ้นเพื่อถวายแด่ (span) (R) | 6-11 |
+| devoted things | สิ่งของที่ถูกถวาย | 6-7, 22 |
+| breach of faith | ละเมิดความสัตย์ซื่อ (L) / ไม่ซื่อสัตย์ (B, R) | 7, 22 |
+| Shephelah | เชเฟลาห์ (L) / แดนเชิงเขา (B) / แถบเนินเขาเตี้ยๆ ทางตะวันตก (R) | 9-15 |
+| Negev | เนเกบ (L, B) / ทะเลทรายทางใต้ (R) | 10-19 |
+| Arabah | อาราบาห์ (L, B) / หุบเขาจอร์แดน (R) | 3, 8, 11-18 |
+| Great Sea; Salt Sea | ทะเลใหญ่ (L, B) / ทะเลเมดิเตอร์เรเนียน (R); ทะเลเกลือ (L) / ทะเลตาย (B, R) | 1, 3, 9, 15-18 |
+| the River | แม่น้ำ (L, B) / แม่น้ำยูเฟรติส (R) | 24 |
+| by their clans | ตามตระกูลของพวกเขา (L) / ทีละตระกูล (B) / ทีละครอบครัว (R) | 13-21 |
+| pasturelands | ทุ่งหญ้าของมัน (L) / ทุ่งหญ้า (B, R) | 14, 21 |
+| city of refuge | เมืองลี้ภัย (L, B) / เมืองที่ให้ความปลอดภัย (R) | 20-21 |
+| avenger of blood | ผู้แก้แค้นแทนโลหิต (L, B) / ญาติที่ต้องการแก้แค้นแทนผู้ตาย (R) | 20 |
+| peace offerings | เครื่องสันติบูชา (L) / เครื่องสามัคคีบูชา (B, R) | 8, 22 |
+| hornet | ตัวต่อ | 24 |
+| qesitah | เคสิทาห์ (L) / เหรียญ (B, R) | 24 |
+| Lebo-hamath | เลโบฮามัท | 13 |
+| Hill of Foreskins | เนินหนังหุ้มปลาย | 5 |
+| Mighty One, God, the LORD | พระผู้ทรงฤทธิ์ พระเจ้า (span) | 22 |
+
+Reviewer questions for Joshua:
+
+1. "Devote to destruction" adds ถวายพระองค์ in brackets at L and
+   เพื่อถวายแด่ at B and R. Does this make the religious sense clear
+   without sounding like a sacrifice?
+2. Numbers follow the English: digits for 2,000 or 40,000, words for
+   "twelve stones". Is the mix acceptable in Thai, or should one style
+   be used throughout?
+3. Pasturelands is ทุ่งหญ้า. Is ทุ่งเลี้ยงสัตว์ clearer?
+4. The Readable city of refuge is เมืองที่ให้ความปลอดภัย. Is
+   เมืองลี้ภัย already plain enough for every level?
+5. Some town names in 15 and 19 (for example ลาห์มัส, รูมาห์, ยานูม)
+   could not be matched with certainty to a THSV form. Please check
+   the town lists against a printed Thai Bible.
+6. The English at 22:25 closes a quotation with a lone straight
+   apostrophe, so the quotation counts differ there; the Thai follows
+   the meaning. Is the nesting at 22:24-28 clear?
+7. The Readable names regions by description (ทะเลทรายทางใต้,
+   หุบเขาจอร์แดน). Is that helpful, or should R keep the names?
+8. Town lists and a few fixed phrases (for example 20:7, 9:17) still
+   match other Thai Bibles word for word because they are only names.
+   Is that acceptable?

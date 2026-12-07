@@ -589,8 +589,13 @@ class SiteTest(unittest.TestCase):
     def test_search_engines_and_ai_tools_may_read_everything(self):
         robots = (self.out / "robots.txt").read_text(encoding="utf-8")
         # Only the Worker's own data is kept out (build_site.WORKER_PAGES).
-        kept_out = ["Disallow: /_worker/"] if build_site.WORKER_PAGES else []
+        # SEO tools' crawlers are the one group kept out (SEO_TOOL_CRAWLERS).
+        kept_out = ["Disallow: /", "Disallow: /_worker/"] if build_site.WORKER_PAGES else ["Disallow: /"]
         self.assertEqual(re.findall(r"Disallow: \S*", robots), kept_out)
+        seo = robots.split("# SEO tools' crawlers")[1].split("\n\n")[0]
+        self.assertIn("User-agent: AhrefsBot\n", seo)
+        for bot in build_site.CRAWLERS:
+            self.assertNotIn(f"User-agent: {bot}\n", seo)
         for bot in ("GPTBot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot", "Google-Extended"):
             self.assertIn(f"User-agent: {bot}\n", robots)
         self.assertIn("User-agent: *\nAllow: /\n", robots)
