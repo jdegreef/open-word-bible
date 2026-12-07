@@ -2607,3 +2607,56 @@ Reviewer questions for Deuteronomy:
 8. Eye for eye (19:21) and some name lists still match other Thai
    Bibles word for word because the wording is fixed. Is that
    acceptable, or should even these be varied?
+
+### Judges
+
+Follows the Joshua conventions (devote to destruction, peace offerings,
+names in THSV 2011 forms without hyphens, digits where the English uses
+digits). "Lord GOD" in prayer is ข้าแต่ + divine_name span (6:22, 16:28),
+as in Joshua. God speaks plain (เรา / เจ้า); people praying to him use
+ข้าพระองค์. Philistines, Canaanites and the men of Gibeah speak plain.
+Samson's riddle and the songs (5, 9:8-15, 14:14, 14:18, 15:16, 16:23-24)
+keep the English \q line count at every level.
+
+| English | Thai | Where |
+| --- | --- | --- |
+| judge (noun); judged Israel | ผู้วินิจฉัย; วินิจฉัยอิสราเอล (L, B) / นำอิสราเอล (R) | 2-16 |
+| deliverer | ผู้ปลดปล่อย (L, B) / คนที่มาช่วยให้พ้น (R, described) | 3 |
+| did evil in the eyes of the LORD | ทำสิ่งชั่วร้ายใน[สายพระเนตร]ของ (L) / ในสายพระเนตรของ (B) / ทำสิ่งที่ (span) ตรัสว่าชั่วร้าย (R) | 2-13 |
+| the Baals; the Asherah | พระบาอัล; เสาอาเชราห์ (L, B) / เจ้าแม่อาเชราห์ (R where the goddess is meant) | 2-10 |
+| the Spirit of the LORD rushed on him | พระวิญญาณของ (span) ทรงพลุ่งเข้ามาบนเขา | 14-15 |
+| Nazirite | นาศีร์ (all levels; B and R explain it as ถูกแยกไว้สำหรับพระเจ้า) | 13, 16 |
+| wine and strong drink | เหล้าองุ่นหรือสุรา (L) / เหล้าองุ่นหรือเบียร์ (B, R) | 13 |
+| concubine | ภรรยาน้อย (L, B) / ภรรยาน้อย (ภรรยารอง) at first mention (R) | 8, 19-20 |
+| sons of worthlessness | คนอันธพาล (L, B) / คนชั่ว (R) | 19-20 |
+| know (sexually) | รู้จัก (L) / หลับนอนกับ, ข่มขืน (B, R) | 19, 21 |
+| ephod; household gods | เอโฟด; รูปเคารพประจำบ้าน | 8, 17-18 |
+| carved image; cast idol | รูปสลัก; รูปหล่อ (L, B) / รูปเคารพแกะสลัก; รูปเคารพจากโลหะหลอม (R) | 17-18 |
+| fill the hand (ordain) | มอบตำแหน่งแก่ (L) / แต่งตั้ง (B, R) | 17 |
+| rulers of the Philistines | เจ้านายของคนฟีลิสเตีย | 3, 16 |
+| Shibboleth; Sibboleth | ชิบโบเลท; สิบโบเลท | 12 |
+| No king in Israel; right in his own eyes | ไม่[มี]กษัตริย์ในอิสราเอล; ถูกต้องในสายตาของตนเอง (L) / ทำตามที่ตนเห็นว่าถูก (B, R) | 17-21 |
+| shekels of silver | [เชเขล] in brackets (L) / units span (B, R) | 8, 16-17 |
+
+Reviewer questions for Judges:
+
+1. Judge is ผู้วินิจฉัย at every level, and the Readable "led Israel"
+   is นำอิสราเอล. Does ผู้วินิจฉัย read as a law-court judge to Thai
+   readers, and should Readable say ผู้นำ instead?
+2. Deliverer is ผู้ปลดปล่อย at L and B. Is ผู้ช่วยกู้ more natural in
+   church language?
+3. Strong drink is สุรา at L and เบียร์ at B and R. Is เบียร์ too
+   modern for the ancient drink?
+4. Chapters 19-21 are violent. The Balanced and Readable levels say
+   ข่มขืน plainly where the English says "raped". Is this the right
+   level of directness for Thai church reading?
+5. Jotham's fable (9:8-15) and Samson's sayings are set as poetry
+   lines. Do the line breaks work in Thai, or should the fable be
+   prose?
+6. The English at 2:2 closes a quotation with a lone straight
+   apostrophe, which the markup reads as an apostrophe; the Thai
+   closes with ” as usual. Please check the English source.
+7. Menuhah (20:43) follows the English. THSV reads โนฮาห์ from a
+   different text. Is เมนูฮาห์ acceptable?
+8. Some name lists (3:3, 3:5, 10:6, 11:29) match other Thai Bibles
+   word for word because the names are fixed. Is that acceptable?
