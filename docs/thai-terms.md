@@ -2607,3 +2607,47 @@ Reviewer questions for Deuteronomy:
 8. Eye for eye (19:21) and some name lists still match other Thai
    Bibles word for word because the wording is fixed. Is that
    acceptable, or should even these be varied?
+
+### Ruth
+
+Follows the Judges conventions. Family register: Ruth and Naomi speak to
+each other as ลูก and แม่ ("my daughter" is ลูกสาวของแม่); Boaz calls Ruth
+ลูกสาวเอ๋ย and speaks as ข้า / เจ้า; Ruth speaks to Boaz as ข้าพเจ้า and
+calls him นายของข้าพเจ้า (L, B) / นายท่าน (R). Naomi speaks to the
+townswomen as ข้า. The famous lines (1:16-17) were written fresh and do
+not follow the wording of other Thai Bibles.
+
+| English | Thai | Where |
+| --- | --- | --- |
+| steadfast love (hesed) | ความรักมั่นคง (L) / ความรักอันซื่อสัตย์ (B, R) | 1:8, 2:20, 3:10 |
+| redeemer (go'el) | ผู้ไถ่ (L) / ผู้ไถ่ในครอบครัว (B, R; R adds ญาติที่มีหน้าที่ช่วยเหลือเรา at 2:20) | 2-4 |
+| redeem (land, a widow) | ไถ่ (L, B) / ซื้อคืน, ไถ่ (R) | 3-4 |
+| the Almighty | ผู้ทรงฤทธานุภาพสูงสุด (L, B) / พระเจ้าผู้ทรงฤทธานุภาพ (R) | 1:20-21 |
+| rest (a settled home) | ที่พักพิง (L) / ความสงบสุข, บ้านที่มั่นคง (B, R) | 1:9, 3:1 |
+| glean | เก็บข้าว, เก็บรวงข้าว | 2 |
+| threshing floor; winnow | ลานนวดข้าว; ฝัด | 3 |
+| uncover his feet | เปิด[ผ้าคลุม]เท้า (L) / เปิดผ้าคลุมเท้า (B) / R adds โดยพับเสื้อคลุมขึ้น | 3:4, 3:7 |
+| spread your wing | แผ่ปีกของท่าน (L) / แผ่ชายเสื้อคลุม (B) / R explains it as a promise of marriage | 3:9 |
+| under whose wings | ใต้ปีกของพระองค์ | 2:12 |
+| as the LORD lives | (span) ทรงพระชนม์อยู่แน่ฉันใด | 3:13 |
+| Mr. So-and-so | สหายเอ๋ย (L, B) / เพื่อนเอ๋ย (R) | 4:1 |
+| ephah; six measures | ประมาณหนึ่งเอฟาห์ (L) / units span (B, R); หก[ทะนาน] (L) / หกทะนาน (B, R) | 2:17, 3:15 |
+| fathered (genealogy) | ให้กำเนิด (L) / มีบุตรชื่อ (B) / เป็นพ่อของ (R) | 4:18-22 |
+
+Reviewer questions for Ruth:
+
+1. Ruth and Naomi call each other ลูก and แม่ at every level. Is this
+   natural for a daughter-in-law and mother-in-law, or should Literal
+   keep a more formal form?
+2. Ruth speaks to Boaz as ข้าพเจ้า. Would ดิฉัน read better in the
+   Readable level?
+3. Redeemer is ผู้ไถ่. Thai readers know ผู้ไถ่ mainly as a title of
+   Christ. Is ผู้ไถ่ในครอบครัว at B and R clear enough, or would
+   ญาติผู้มีสิทธิ์ไถ่ be better?
+4. Hesed is ความรักมั่นคง at L and ความรักอันซื่อสัตย์ at B and R, as
+   for God. For Ruth's loyalty (3:10), is ความภักดี more natural?
+5. "Mr. So-and-so" (4:1) is สหายเอ๋ย. Is there a better Thai way to
+   leave the man unnamed?
+6. The "six measures" of barley (3:15) are หกทะนาน, a traditional
+   Thai dry measure. Is this acceptable when the Hebrew unit is not
+   named?
