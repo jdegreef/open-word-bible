@@ -719,6 +719,11 @@ Names and terms a drafter added, in the book where they first appear.
 | Zechariah | names and places in 12–14 | *هدد رمّون*, *سهل مجدّو*; *الشمعيّون*; *آصَل*; *عزّيا*; *جبل الزيتون*; *جبع*, *رمّون*; *باب بنيامين*, *باب الزاوية*, *برج حننئيل*; *عيد المظالّ* | As 2 Kings, Nehemiah and Jeremiah. |
 | Zechariah | Holy to the LORD (14:20–21) | *قُدس [خاصّ] ب{{divine_name:الرب\|يهوه}}* (L), *مقدَّس خاصّ ب...* (B, R) | As Exodus 28:36 and 39:30; never لـ before the span. |
 | Zechariah | the one they pierced (12:10) | *إليّ، أنا الذي طعنوه* | Quoted in John 19:37 and Revelation 1:7. |
+| Amos | cows of Bashan (4:1–3) | feminine plural address (*اسمعي*, *ـكنّ*) at every level | The Hebrew mixes masculine and feminine forms; the address follows the image of the cows. |
+| Amos | the Lord GOD; God of hosts; the Lord GOD of hosts | *السيّد {{divine_name:الرب\|يهوه}}*; *{{divine_name:الرب\|يهوه}} إله الجنود*; *السيّد {{divine_name:رب\|يهوه}} الجنود* (9:5) | As Amos 3:13. |
+| Amos | names and places in 4–9 | *هرمون*; *كلنة*, *حماة العظيمة*, *جتّ*; *لودبار*, *قرنايم*; *مدخل حماة* (L), *ليبو حماة* (B, R); *وادي العربة*; *أمصيا*; *سكّوت*, *كيّون*; *كفتور* (L, B), *كريت* (R), *قير* | Amos 4:3; 5:26; 6:2, 13–14; 7:10; 9:7. |
+| Amos | the fallen booth of David (9:11) | *مظلّة داود الساقطة* (L), *خيمة داود الساقطة* (B, R) | Quoted in Acts 15:16; align when Acts is reviewed. |
+| Amos | sons of Israel (4:5; 9:7) | *بني إسرائيل* (L), *شعب إسرائيل* (B, R) | No gender span: as Amos 3:1, 12. |
 | Daniel | kings of the south and the north (11); Kittim (11:30) | *ملك الجنوب*, *ملك الشمال*; *كتّيم* (L, B), *بلاد الغرب* (R, as the English) | Persia *فارس*, Greece *اليونان*, Darius the Mede *داريوس الماديّ*; Libyans and Cushites *اللوبيّون والكوشيّون* (L, B), *ليبيا وكوش* (R). |
 | Daniel | the beautiful land (11:16, 11:41); the beautiful holy mountain (11:45) | *أرض البهاء* (L), *الأرض البهيّة* (B), *أرض إسرائيل الجميلة* (R); *جبل البهاء المقدّس* (L), *الجبل البهيّ المقدّس* (B) | As Daniel 8:9. |
 | Daniel | the abomination that makes desolate (11:31, 12:11); the regular offering | *الرجس المخرِّب* (L), *الرجس الذي يجلب الخراب* (B), *الشيء المروّع الذي يجلب الخراب* (R); *[المحرقة] الدائمة* (L), *المحرقة الدائمة* (B), *الذبائح اليوميّة* (R) | As Daniel 8:13 and 9:27; Matthew 24:15 quotes it. |
