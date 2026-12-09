@@ -795,3 +795,92 @@ Section 13 above holds. Settled while drafting:
   রক্তমণি, পীতমণি, বৈদূর্য, পোখরাজ, সবুজ অকীক, জারকন, কটেলা.
 - **Units**: metric spans with the Hindi figures (6:6, 14:20, 16:21,
   21:16-17); Literal keeps stadia and cubits with no span.
+
+### The Old Testament
+
+Drafted in December 2026, one pull request per book. These choices hold
+across all 39 books; a later book reuses them rather than choosing again.
+
+- **The divine name**: the case ending goes inside the span:
+  {{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} জন্য, never after it. "The day of the
+  LORD" is সদাপ্রভুর দিন; "the LORD of hosts" বাহিনীগণের সদাপ্রভু (L, B),
+  স্বর্গের বাহিনীর অধিপতি সদাপ্রভু (R); "Lord GOD" প্রভু সদাপ্রভু.
+- **Address and honorifics**: Style §5. God, the angel of the LORD, the
+  patriarchs, Moses, Aaron, Joshua, prophets, kings, queens and priests in
+  office take তিনি / তাঁর in narrative; ordinary people, servants, soldiers
+  and Jezebel are plain. Inside God's own speech, kings, priests and
+  prophets take plain forms. God says তুমি / তোমরা; people say তুমি to God
+  and আপনি to a king; a king says তুমি to subjects. Lovers in the Song of
+  Songs and Job with his friends say তুমি.
+- **Gender spans**: "sons/children of Israel" has a span at L only,
+  {{gender:ইস্রায়েলের সন্তানেরা|ইস্রায়েলের পুত্রেরা}}; B and R say ইস্রায়েলীরা.
+  Ancestors পূর্বপুরুষ (B, R), পিতৃপুরুষ (L). Other spans only where Bengali
+  has two real wordings (সন্তান|পুত্র, লোক|পুরুষ).
+- **Covenant and worship**: covenant নিয়ম (L, B), চুক্তি (R), and a treaty
+  between people চুক্তি; congregation (*ʿedah*) সমাজ, never মণ্ডলী; assembly
+  (*qahal*) সভা; tabernacle আবাস (L), সমাগম-তাঁবু (B, R); tent of meeting
+  মিলন-তাঁবু; ark of the covenant নিয়ম-সিন্দুক; mercy seat পাপাবরণ; burnt
+  offering হোমবলি; grain offering নৈবেদ্য; drink offering পানীয়-উৎসর্গ;
+  sanctuary পবিত্র ধাম; house of the LORD গৃহ (L, B), মন্দির (R); high places
+  উচ্চস্থান / উঁচু স্থান; Asherah poles আশেরা-খুঁটি; bronze পিতল; scale disease
+  কঠিন চর্মরোগ, not কুষ্ঠ.
+- **Law words**: torah ব্যবস্থা (শিক্ষা where the English says
+  "instruction"); statutes বিধি; commandments আজ্ঞা; judgments অনুশাসন;
+  testimonies সাক্ষ্যবাণী (Psalm 119).
+- **Key words**: hesed অটল প্রেম (L, B), বিশ্বস্ত ভালোবাসা (R); emet
+  বিশ্বস্ততা; Sheol পাতাল (L, B), মৃতদের জগৎ or কবর (R); the pit গর্ত;
+  prophet ভাববাদী, never নবী; oracle (*massa*) দৈববাণী (L, B), বার্তা (R);
+  God's jealousy অন্তর্জ্বালা, "jealous" ঈর্ষাপরায়ণ at L with the sense at B
+  and R; "after its kind" নিজ নিজ প্রকার অনুসারে (L, B), রকমের (R), never
+  জাত; wine that makes drunk মদ / আঙুরের মদ at R; *hasatan* (Job 1-2,
+  Zechariah 3) অভিযোগকারী; Shaddai সর্বশক্তিমান; redeemer (*go'el*)
+  মুক্তিদাতা; Leviathan লিবিয়াথন; Rahab রহব; Behemoth বহেমোৎ.
+- **Exodus 34:6-7 and its echoes** (Numbers 14:18, Nehemiah 9:17, Psalms
+  86:15, 103:8, 145:8, Joel 2:13, Jonah 4:2, Nahum 1:3): করুণাময় (L) /
+  কোমল করুণা (B) / স্নেহময় (R); অনুগ্রহকারী; ক্রোধে ধীর (L), সহজে রাগ করেন
+  না (B, R); অটল প্রেম; বিশ্বস্ততা; কোনোমতেই নির্দোষ বলে ছেড়ে দেন না;
+  relent ক্ষান্ত হওয়া (L), মন বদলানো (B, R).
+- **The hesed refrain** (Ezra 3:11, Chronicles, Psalms 107 and 136,
+  Jeremiah 33:11): কারণ [তিনি] মঙ্গলময়, কারণ তাঁর অটল প্রেম চিরকালের (L);
+  বিশ্বস্ত ভালোবাসা চিরকাল থাকে (R).
+- **Prophetic formulas**: "declares the LORD" সদাপ্রভুর বাণী (L, B),
+  সদাপ্রভু বলেন (R); "thus says the LORD" সদাপ্রভু এই কথা বলেন (L, B),
+  বলছেন (R); "the word of the LORD came to me" সদাপ্রভুর বাক্য আমার কাছে
+  এল (L, B), সদাপ্রভু আমাকে বললেন (R); Ezekiel's "then they will know that
+  I am the LORD" তখন তারা জানবে যে আমিই সদাপ্রভু; "son of man" addressing
+  Ezekiel হে মানুষের সন্তান (L, B), হে মানুষ (R), never the Gospel title
+  মানবপুত্র (also Daniel 7:13 মানুষের পুত্রের মতো একজন); "as I live" আমার
+  জীবনের দিব্যি; woe on others ধিক্, the speaker's own lament হায়; the
+  Holy One of Israel ইস্রায়েলের পবিত্রতম জন; house of Israel ইস্রায়েল-কুল;
+  daughter Zion সিয়োন-কন্যা; the Branch শাখা (Zechariah), ধার্মিক অঙ্কুর
+  (Jeremiah 23:5, 33:15).
+- **Psalm superscriptions**: প্রধান বাদকের জন্য (L, B), সংগীত-পরিচালকের জন্য
+  (R); দাউদের গীত (L, B), দাউদের লেখা গান (R); মস্কীল, মিক্তাম; Selah সেলা at
+  L and B, left out at R.
+- **Wisdom books**: wisdom প্রজ্ঞা (L, B), জ্ঞান (R); fool মূর্খ (L, B),
+  বোকা (R); the simple সরল লোক; scoffer বিদ্রূপকারী; "my son" হে আমার পুত্র
+  (L, B), বাছা (R).
+- **People**: Babylon বাবিল (Babel বাবেল in Genesis 11:9 only); Chaldeans
+  কল্দীয়, বাবিলীয় at R; Nebuchadnezzar and Jeremiah's and Ezekiel's
+  "Nebuchadrezzar" both নবূখদ্‌নিৎসর, with case endings joined
+  (নবূখদ্‌নিৎসরের, নবূখদ্‌নিৎসরকে); Cyrus কোরস; Darius দারিয়াবস; Daniel দানিয়েল,
+  Belteshazzar বেল্টশৎসর, Shadrach শদ্রক, Meshach মৈশক, Abednego অবেদ-নগো;
+  Jeremiah যিরমিয়; Baruch বারূক; Ezekiel যিহিষ্কেল; Uz ঊষ; Eliphaz ইলীফস,
+  Bildad বিল্‌দদ, Zophar সোফর, Elihu ইলীহূ; Gomer গোমর; Jezreel যিষ্রিয়েল;
+  Ben-hadad বিন্‌হদদ; Jehu যেহূ; Hazael হসায়েল; Joshua the high priest
+  যিহোশূয়; Zerubbabel সরুব্বাবিল.
+- **Places**: Lebanon লেবানন; House of the Forest of Lebanon লেবাননের
+  বনগৃহ; Nile নীল নদ; Salt Sea লবণ সাগর (L), মৃত সাগর (B, R); Euphrates
+  ইউফ্রেটিস (পরাৎ at L in Jeremiah 13); Kebar কবার নদী (L), কবার খাল (B, R);
+  Topheth তোফৎ; Valley of Ben-hinnom বেন-হিন্নোম উপত্যকা; Zin সিন, Sin সীন;
+  Memphis মেম্ফিস; Tahpanhes তহপনহেষ; Gog গোগ, Magog মাগোগ.
+- **Measures**: shekel শেকল; ephah এফা; seah সাতা; bath বাৎ; cubit হাত;
+  metric units spans with the Hindi figures (Ezekiel 40-48 use the long
+  cubit); Literal keeps the Hebrew measure with no span.
+- **Open for a reviewer**: Joab, Benaiah and Bathsheba are plain in parts of
+  2 Samuel and honorific in 1 Kings; Job is plain in Elihu's speeches
+  (32-37); the measuring man of Ezekiel 40-47 and the man in linen of
+  Ezekiel 9-10 are plain, though Style §5 would make an angel honorific;
+  repeated passages drafted by different helpers (Proverbs 14:12 = 16:25,
+  Isaiah 35:10 = 51:11, Jeremiah 1:18-19 = 15:20, 7:34 = 16:9, 30:10-11 =
+  46:27-28) may differ slightly.
