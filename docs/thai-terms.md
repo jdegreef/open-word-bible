@@ -2607,3 +2607,323 @@ Reviewer questions for Deuteronomy:
 8. Eye for eye (19:21) and some name lists still match other Thai
    Bibles word for word because the wording is fixed. Is that
    acceptable, or should even these be varied?
+
+### Joshua
+
+Follows the Pentateuch conventions (offering and tabernacle terms, names
+in THSV 2011 forms without hyphens, quotes nesting “ ‘ “). Numbers are
+digits where the English uses digits (2,000; 40,000) and words where the
+English uses words.
+
+Register: God speaks to Joshua and to Israel as เรา / เจ้า / พวกเจ้า.
+Joshua speaks to the people as ท่านทั้งหลาย (L) / พวกท่าน (B, R), and
+"the LORD your God" in his speeches is the divine_name span +
+พระเจ้าของท่าน (L) / พระเจ้าของพวกท่าน (B, R). The people answer as
+พวกข้าพเจ้า (L) / พวกเรา (B, R). Canaanite kings and the Gibeonites
+speak plain.
+
+| English | Thai | Where |
+| --- | --- | --- |
+| devote to destruction | ทำลาย...อย่างสิ้นเชิง[ถวายพระองค์] (L) / อย่างสิ้นเชิงเพื่อถวายแด่พระองค์ (B) / จนหมดสิ้นเพื่อถวายแด่ (span) (R) | 6-11 |
+| devoted things | สิ่งของที่ถูกถวาย | 6-7, 22 |
+| breach of faith | ละเมิดความสัตย์ซื่อ (L) / ไม่ซื่อสัตย์ (B, R) | 7, 22 |
+| Shephelah | เชเฟลาห์ (L) / แดนเชิงเขา (B) / แถบเนินเขาเตี้ยๆ ทางตะวันตก (R) | 9-15 |
+| Negev | เนเกบ (L, B) / ทะเลทรายทางใต้ (R) | 10-19 |
+| Arabah | อาราบาห์ (L, B) / หุบเขาจอร์แดน (R) | 3, 8, 11-18 |
+| Great Sea; Salt Sea | ทะเลใหญ่ (L, B) / ทะเลเมดิเตอร์เรเนียน (R); ทะเลเกลือ (L) / ทะเลตาย (B, R) | 1, 3, 9, 15-18 |
+| the River | แม่น้ำ (L, B) / แม่น้ำยูเฟรติส (R) | 24 |
+| by their clans | ตามตระกูลของพวกเขา (L) / ทีละตระกูล (B) / ทีละครอบครัว (R) | 13-21 |
+| pasturelands | ทุ่งหญ้าของมัน (L) / ทุ่งหญ้า (B, R) | 14, 21 |
+| city of refuge | เมืองลี้ภัย (L, B) / เมืองที่ให้ความปลอดภัย (R) | 20-21 |
+| avenger of blood | ผู้แก้แค้นแทนโลหิต (L, B) / ญาติที่ต้องการแก้แค้นแทนผู้ตาย (R) | 20 |
+| peace offerings | เครื่องสันติบูชา (L) / เครื่องสามัคคีบูชา (B, R) | 8, 22 |
+| hornet | ตัวต่อ | 24 |
+| qesitah | เคสิทาห์ (L) / เหรียญ (B, R) | 24 |
+| Lebo-hamath | เลโบฮามัท | 13 |
+| Hill of Foreskins | เนินหนังหุ้มปลาย | 5 |
+| Mighty One, God, the LORD | พระผู้ทรงฤทธิ์ พระเจ้า (span) | 22 |
+
+Reviewer questions for Joshua:
+
+1. "Devote to destruction" adds ถวายพระองค์ in brackets at L and
+   เพื่อถวายแด่ at B and R. Does this make the religious sense clear
+   without sounding like a sacrifice?
+2. Numbers follow the English: digits for 2,000 or 40,000, words for
+   "twelve stones". Is the mix acceptable in Thai, or should one style
+   be used throughout?
+3. Pasturelands is ทุ่งหญ้า. Is ทุ่งเลี้ยงสัตว์ clearer?
+4. The Readable city of refuge is เมืองที่ให้ความปลอดภัย. Is
+   เมืองลี้ภัย already plain enough for every level?
+5. Some town names in 15 and 19 (for example ลาห์มัส, รูมาห์, ยานูม)
+   could not be matched with certainty to a THSV form. Please check
+   the town lists against a printed Thai Bible.
+6. The English at 22:25 closes a quotation with a lone straight
+   apostrophe, so the quotation counts differ there; the Thai follows
+   the meaning. Is the nesting at 22:24-28 clear?
+7. The Readable names regions by description (ทะเลทรายทางใต้,
+   หุบเขาจอร์แดน). Is that helpful, or should R keep the names?
+8. Town lists and a few fixed phrases (for example 20:7, 9:17) still
+   match other Thai Bibles word for word because they are only names.
+   Is that acceptable?
+
+### Judges
+
+Follows the Joshua conventions (devote to destruction, peace offerings,
+names in THSV 2011 forms without hyphens, digits where the English uses
+digits). "Lord GOD" in prayer is ข้าแต่ + divine_name span (6:22, 16:28),
+as in Joshua. God speaks plain (เรา / เจ้า); people praying to him use
+ข้าพระองค์. Philistines, Canaanites and the men of Gibeah speak plain.
+Samson's riddle and the songs (5, 9:8-15, 14:14, 14:18, 15:16, 16:23-24)
+keep the English \q line count at every level.
+
+| English | Thai | Where |
+| --- | --- | --- |
+| judge (noun); judged Israel | ผู้วินิจฉัย; วินิจฉัยอิสราเอล (L, B) / นำอิสราเอล (R) | 2-16 |
+| deliverer | ผู้ปลดปล่อย (L, B) / คนที่มาช่วยให้พ้น (R, described) | 3 |
+| did evil in the eyes of the LORD | ทำสิ่งชั่วร้ายใน[สายพระเนตร]ของ (L) / ในสายพระเนตรของ (B) / ทำสิ่งที่ (span) ตรัสว่าชั่วร้าย (R) | 2-13 |
+| the Baals; the Asherah | พระบาอัล; เสาอาเชราห์ (L, B) / เจ้าแม่อาเชราห์ (R where the goddess is meant) | 2-10 |
+| the Spirit of the LORD rushed on him | พระวิญญาณของ (span) ทรงพลุ่งเข้ามาบนเขา | 14-15 |
+| Nazirite | นาศีร์ (all levels; B and R explain it as ถูกแยกไว้สำหรับพระเจ้า) | 13, 16 |
+| wine and strong drink | เหล้าองุ่นหรือสุรา (L) / เหล้าองุ่นหรือเบียร์ (B, R) | 13 |
+| concubine | ภรรยาน้อย (L, B) / ภรรยาน้อย (ภรรยารอง) at first mention (R) | 8, 19-20 |
+| sons of worthlessness | คนอันธพาล (L, B) / คนชั่ว (R) | 19-20 |
+| know (sexually) | รู้จัก (L) / หลับนอนกับ, ข่มขืน (B, R) | 19, 21 |
+| ephod; household gods | เอโฟด; รูปเคารพประจำบ้าน | 8, 17-18 |
+| carved image; cast idol | รูปสลัก; รูปหล่อ (L, B) / รูปเคารพแกะสลัก; รูปเคารพจากโลหะหลอม (R) | 17-18 |
+| fill the hand (ordain) | มอบตำแหน่งแก่ (L) / แต่งตั้ง (B, R) | 17 |
+| rulers of the Philistines | เจ้านายของคนฟีลิสเตีย | 3, 16 |
+| Shibboleth; Sibboleth | ชิบโบเลท; สิบโบเลท | 12 |
+| No king in Israel; right in his own eyes | ไม่[มี]กษัตริย์ในอิสราเอล; ถูกต้องในสายตาของตนเอง (L) / ทำตามที่ตนเห็นว่าถูก (B, R) | 17-21 |
+| shekels of silver | [เชเขล] in brackets (L) / units span (B, R) | 8, 16-17 |
+
+Reviewer questions for Judges:
+
+1. Judge is ผู้วินิจฉัย at every level, and the Readable "led Israel"
+   is นำอิสราเอล. Does ผู้วินิจฉัย read as a law-court judge to Thai
+   readers, and should Readable say ผู้นำ instead?
+2. Deliverer is ผู้ปลดปล่อย at L and B. Is ผู้ช่วยกู้ more natural in
+   church language?
+3. Strong drink is สุรา at L and เบียร์ at B and R. Is เบียร์ too
+   modern for the ancient drink?
+4. Chapters 19-21 are violent. The Balanced and Readable levels say
+   ข่มขืน plainly where the English says "raped". Is this the right
+   level of directness for Thai church reading?
+5. Jotham's fable (9:8-15) and Samson's sayings are set as poetry
+   lines. Do the line breaks work in Thai, or should the fable be
+   prose?
+6. The English at 2:2 closes a quotation with a lone straight
+   apostrophe, which the markup reads as an apostrophe; the Thai
+   closes with ” as usual. Please check the English source.
+7. Menuhah (20:43) follows the English. THSV reads โนฮาห์ from a
+   different text. Is เมนูฮาห์ acceptable?
+8. Some name lists (3:3, 3:5, 10:6, 11:29) match other Thai Bibles
+   word for word because the names are fixed. Is that acceptable?
+
+### Ruth
+
+Follows the Judges conventions. Family register: Ruth and Naomi speak to
+each other as ลูก and แม่ ("my daughter" is ลูกสาวของแม่); Boaz calls Ruth
+ลูกสาวเอ๋ย and speaks as ข้า / เจ้า; Ruth speaks to Boaz as ข้าพเจ้า and
+calls him นายของข้าพเจ้า (L, B) / นายท่าน (R). Naomi speaks to the
+townswomen as ข้า. The famous lines (1:16-17) were written fresh and do
+not follow the wording of other Thai Bibles.
+
+| English | Thai | Where |
+| --- | --- | --- |
+| steadfast love (hesed) | ความรักมั่นคง (L) / ความรักอันซื่อสัตย์ (B, R) | 1:8, 2:20, 3:10 |
+| redeemer (go'el) | ผู้ไถ่ (L) / ผู้ไถ่ในครอบครัว (B, R; R adds ญาติที่มีหน้าที่ช่วยเหลือเรา at 2:20) | 2-4 |
+| redeem (land, a widow) | ไถ่ (L, B) / ซื้อคืน, ไถ่ (R) | 3-4 |
+| the Almighty | ผู้ทรงฤทธานุภาพสูงสุด (L, B) / พระเจ้าผู้ทรงฤทธานุภาพ (R) | 1:20-21 |
+| rest (a settled home) | ที่พักพิง (L) / ความสงบสุข, บ้านที่มั่นคง (B, R) | 1:9, 3:1 |
+| glean | เก็บข้าว, เก็บรวงข้าว | 2 |
+| threshing floor; winnow | ลานนวดข้าว; ฝัด | 3 |
+| uncover his feet | เปิด[ผ้าคลุม]เท้า (L) / เปิดผ้าคลุมเท้า (B) / R adds โดยพับเสื้อคลุมขึ้น | 3:4, 3:7 |
+| spread your wing | แผ่ปีกของท่าน (L) / แผ่ชายเสื้อคลุม (B) / R explains it as a promise of marriage | 3:9 |
+| under whose wings | ใต้ปีกของพระองค์ | 2:12 |
+| as the LORD lives | (span) ทรงพระชนม์อยู่แน่ฉันใด | 3:13 |
+| Mr. So-and-so | สหายเอ๋ย (L, B) / เพื่อนเอ๋ย (R) | 4:1 |
+| ephah; six measures | ประมาณหนึ่งเอฟาห์ (L) / units span (B, R); หก[ทะนาน] (L) / หกทะนาน (B, R) | 2:17, 3:15 |
+| fathered (genealogy) | ให้กำเนิด (L) / มีบุตรชื่อ (B) / เป็นพ่อของ (R) | 4:18-22 |
+
+Reviewer questions for Ruth:
+
+1. Ruth and Naomi call each other ลูก and แม่ at every level. Is this
+   natural for a daughter-in-law and mother-in-law, or should Literal
+   keep a more formal form?
+2. Ruth speaks to Boaz as ข้าพเจ้า. Would ดิฉัน read better in the
+   Readable level?
+3. Redeemer is ผู้ไถ่. Thai readers know ผู้ไถ่ mainly as a title of
+   Christ. Is ผู้ไถ่ในครอบครัว at B and R clear enough, or would
+   ญาติผู้มีสิทธิ์ไถ่ be better?
+4. Hesed is ความรักมั่นคง at L and ความรักอันซื่อสัตย์ at B and R, as
+   for God. For Ruth's loyalty (3:10), is ความภักดี more natural?
+5. "Mr. So-and-so" (4:1) is สหายเอ๋ย. Is there a better Thai way to
+   leave the man unnamed?
+6. The "six measures" of barley (3:15) are หกทะนาน, a traditional
+   Thai dry measure. Is this acceptable when the Hebrew unit is not
+   named?
+
+### 1 Samuel
+
+Follows the Pentateuch, Joshua and Judges conventions (divine_name span,
+offering terms, units at B and R only, names in THSV 2011 forms without
+hyphens). 1 Samuel is the first book with an Israelite king, so the
+register questions are new.
+
+Register: Saul gets royal vocabulary at L and B from his anointing on
+(ตรัส, ทรง, เสด็จ, พระองค์, พระหัตถ์, โอรส, ธิดา, มเหสี, ฉลองพระองค์,
+พระศพ). Subjects address him with ข้าพระองค์ and ทูล, and David uses
+ฝ่าพระบาท. R keeps plain verbs and pronouns for Saul (พูด, เขา, ท่าน,
+ข้าพเจ้า), as R does for every king. Saul himself says เรา / เจ้า at L
+and B, and ข้า / เจ้า at R. Foreign kings (Nahash, Agag, Achish) are
+plain at every level, and David speaks to Achish with ข้าพเจ้า / ท่าน.
+Samuel speaks to Saul with ท่าน and ทูล (L, B); Saul says เรา to
+Samuel at L and B, ข้าพเจ้า at R. Jonathan says เรา / ท่าน to David,
+and David answers with ข้าพเจ้า and ผู้รับใช้ของท่าน. Abigail speaks to
+David as ดิฉัน / ท่าน and calls herself สาวใช้ของท่าน; David calls her
+เธอ. The medium at Endor speaks plainly to the disguised Saul and
+switches to หม่อมฉัน once she knows who he is (28:12). Goliath, Eliab
+and Nabal speak plain (ข้า / เจ้า).
+
+| English | Thai | Where |
+| --- | --- | --- |
+| judge (Samuel, his sons) | วินิจฉัย / ผู้วินิจฉัย (L, B) / นำ (R) | 4, 7-8, 12 |
+| leader (nagid) | ผู้นำ | 9-10, 13, 25 |
+| seer | ผู้เห็นนิมิต | 9 |
+| high place | สถานบูชาบนที่สูง (L, B) / สถานบูชาบนยอดเนิน (R) | 9-10 |
+| rulers of the Philistines | เจ้านายของคนฟีลิสเตีย; commanders ผู้บัญชาการ | 5-7, 29 |
+| tumors | ฝี | 5-6 |
+| guilt offering | เครื่องบูชาชดใช้ความผิด | 6 |
+| diviners; mediums and spiritists | พวกโหร; คนทรงและคนติดต่อวิญญาณ (R explains them) | 6, 28 |
+| burnt offering; peace offerings | เครื่องเผาบูชา; สันติบูชา (L) / สามัคคีบูชา (B, R) | 6-7, 10-11, 13, 15 |
+| the Spirit rushed on him | พระวิญญาณ...ทรงพลุ่งเข้ามาบน | 10-11, 16 |
+| Long live the king | ขอกษัตริย์ทรงพระชนม์อยู่! (L) / ขอกษัตริย์ทรงพระเจริญ! (B, R) | 10 |
+| devote to destruction | อย่างสิ้นเชิง[ถวายพระองค์] (L) / อย่างสิ้นเชิงเพื่อถวายแด่พระองค์ (B) / จนหมดสิ้นเพื่อถวายแด่ (span) (R), as Joshua | 15 |
+| Glory of Israel (God) | พระสิริของอิสราเอล | 15 |
+| hesed | ความรักมั่นคง (L) / ความรักอันซื่อสัตย์ (B, R) | 20 |
+| oath "as the LORD lives" | (span)ทรงพระชนม์อยู่แน่ฉันใด | throughout |
+| uncircumcised | คนที่ไม่ได้เข้าสุหนัต (L, B) / R adds that they are outside God's covenant | 14, 17, 31 |
+| armor-bearer | คนถือเครื่องอาวุธ | 14, 16, 31 |
+| ephod; Urim | เอโฟด (R explains it at first use in a chapter); อูริม | 2, 14, 21-23, 28, 30 |
+| bread of the Presence; holy bread | ขนมปังหน้าพระพักตร์; ขนมปังบริสุทธิ์ | 21 |
+| new moon | วันข้างขึ้น / เทศกาลวันข้างขึ้น | 20 |
+| the LORD's anointed | ผู้ที่ (span) ทรงเจิมไว้ (L, B) / กษัตริย์ที่ (span) ทรงเจิมตั้งไว้ (R) | 24, 26 |
+| stronghold | ที่มั่น (L, B) / ที่ปลอดภัย, ที่ซ่อน (R) | 22-24 |
+| Negev | เนเกบ (R adds "the dry land in the south" or says ทางใต้) | 27, 30 |
+| Wadi Besor | ห้วยเบโสร์ (L, B) / หุบเขาเบโสร์ (R) | 30 |
+| Sela-hammahlekoth | เสลาฮัมมาเลโคท (R adds “ศิลาแห่งการแยกจากกัน”) | 23 |
+| Rocks of the Wild Goats | ศิลาแพะป่า | 24 |
+| Ashtaroth | พระอัชทาโรท (R explains: เจ้าแม่ที่เรียกว่าพระอัชทาโรท in 7, 12; เทพธิดาที่เรียกว่าอัชทาโรท in 31) | 7, 12, 31 |
+
+Units at B and R: {{units:ประมาณ 22 ลิตร|หนึ่งเอฟาห์}} (1, 17),
+{{units:ประมาณ 36 ลิตร|ห้าเซอาห์}} (25), quarter shekel ประมาณ 3 กรัม
+and pim ประมาณ 7 กรัม (9, 13), Goliath's height ประมาณ 2.9 เมตร, his
+armor ประมาณ 57 กิโลกรัม and spearhead ประมาณ 7 กิโลกรัม (17), the half
+furrow at 14:14 ประมาณหนึ่งไร่. The 13:1 gap in the Hebrew numbers is
+"[…]" at L and "…" at B and R.
+
+Overlap with THSV 1971, THSV 2011 and the Thai KJV at 15+ words: 0.3%,
+0.2% and 0.3%; what is left is name lists, genealogies and the women's
+song (18:7, 21:12, 29:5).
+
+Reviewer questions for 1 Samuel:
+
+1. Saul is royal at L and B and plain at R. Should R keep a light royal
+   touch (ทรง for his actions) as Thai readers may expect for any king?
+2. David is anointed in 16 but is not yet king; he is plain at every
+   level in 1 Samuel. Is that right, or should his anointing change
+   how others speak of him?
+3. Jonathan (a prince) says เรา / ท่าน to David and David answers
+   ข้าพเจ้า. Does this pairing sound right for their friendship, or
+   would เรา on both sides be more natural?
+4. Abigail is ดิฉัน / สาวใช้ของท่าน and David calls her เธอ. Is เธอ
+   too modern at L, and would นาง or เจ้า be better there?
+5. The medium at Endor moves from ดิฉัน to หม่อมฉัน at 28:12. Is the
+   switch helpful, or should she stay with one register?
+6. "Seer" is ผู้เห็นนิมิต and "high place" is สถานบูชาบนที่สูง. Do
+   these read clearly, and is R's สถานบูชาบนยอดเนิน a good plain form?
+7. "Devote to destruction" in 15 follows Joshua. Does the R wording
+   still make clear that the destruction was a vow to God, not only
+   killing?
+8. The oath "as the LORD lives" is ...ทรงพระชนม์อยู่แน่ฉันใด at every
+   level, also when Abner and Abigail swear. Should R use a plainer
+   oath such as "ขอสาบานต่อ (span)"?
+
+### 2 Samuel
+
+Follows the 1 Samuel conventions (royal vocabulary for Israelite kings
+at L and B, plain at R; divine_name span; offering terms; units at B and
+R only; names in THSV 2011 forms without hyphens).
+
+Register: David is royal at L and B once he is king over Judah (2:4)
+and over all Israel (5:3): ตรัส, ทรง, เสด็จ, ประทับ, เสวย, พระองค์,
+โอรส, มเหสี, ทรงจุมพิต. He says เรา / เจ้า or เรา / ท่าน. Subjects use
+ข้าพระองค์, ทูล, ฝ่าพระบาท and กษัตริย์เจ้านายของข้าพระองค์ for "my
+lord the king", and speak of themselves as ผู้รับใช้ของฝ่าพระบาท. Women
+who speak to the king (the woman of Tekoa in 14) use ข้าพระองค์ at L and B, with "your
+maidservant" สาวใช้ (L) / ผู้รับใช้ (B). R is plain throughout:
+ท่าน / ข้าพเจ้า / ท่านกษัตริย์, ดิฉัน for women. In his laments for
+Absalom (19:1, 19:5) David says ลูกของพ่อ at R. Ish-bosheth is plain
+at every level (he is a rival king set up by Abner). Absalom is plain
+in narration, but Hushai and Ahithophel address him royally at L and B
+(ฝ่าพระบาท, ข้าแต่กษัตริย์) because they speak to him as king. Amnon
+and Tamar use พี่ / น้อง; Jonadab speaks to Amnon with ข้าพเจ้า / ท่าน.
+Joab and soldiers among themselves use ข้า / เจ้า. In David's song
+(22) and last words (23:1-7) David says ข้าพเจ้า and God is พระองค์;
+prayer to God uses ข้าพระองค์.
+
+| English | Thai | Where |
+| --- | --- | --- |
+| LORD of hosts | (span)จอมโยธา | 5-7 |
+| Lord GOD (in prayer) | ข้าแต่(span) | 7 |
+| concubine | ภรรยาน้อย (R adds ภรรยารอง at first mention in a chapter) | 3, 5, 15-16, 19-20 |
+| rape | ข่มเหง (L) / ข่มขืน (B, R) | 13 |
+| hesed | ความรักมั่นคง (L) / ความรักอันซื่อสัตย์ (B, R) | 2, 7, 9-10, 15, 22 |
+| oath "as the LORD lives" | (span)ทรงพระชนม์อยู่แน่ฉันใด | 2, 4, 12, 14-15 |
+| terebinth | ต้นโอ๊ก (L, B) / ต้นไม้ใหญ่ (R) | 18 |
+| Cushite | ชาวคูช | 18 |
+| recorder | ผู้บันทึกเหตุการณ์ (L) / ผู้บันทึกพงศาวดาร (B) / ผู้จดบันทึกของราชสำนัก (R) | 8, 20 |
+| secretary | ราชเลขาธิการ (L, B) / เลขานุการของกษัตริย์ (R) | 8, 20 |
+| Cherethites and Pelethites | ชาวเคเรธีและชาวเปเลท (R explains them as the king's bodyguard) | 8, 15, 20 |
+| descendants of Rapha | ราฟา (R พวกยักษ์ที่เรียกว่าราฟา) | 21 |
+| impale (21:6, 9) | เสียบประจาน (L, B) / R says they were executed and hung on poles | 21 |
+| sackcloth | ผ้ากระสอบ | 3, 21 |
+| Sheol | แดนคนตาย (L) / หลุมศพ (B) / ที่อยู่ของคนตาย (R) | 22 |
+| cherub | เครูบ (R explains) | 6, 22 |
+| Most High | องค์ผู้สูงสุด | 22 |
+| the Three / the Thirty | กลุ่มสามคน / กลุ่มสามสิบคน; the three mighty men สามทหารกล้า | 23 |
+| threshing floor | ลานนวดข้าว (R explains at 24:16) | 6, 24 |
+| angel | ทูตสวรรค์ | 14, 19, 24 |
+
+Units at B and R: {{units:ประมาณ 34 กิโลกรัม|หนึ่งตะลันต์}} (12),
+Absalom's hair {{units:ประมาณ 2 กิโลกรัมเศษตามมาตราหลวง|200 เชเขลตามน้ำหนักหลวง}}
+(14), ten and a thousand shekels of silver ประมาณ 110 กรัม and
+ประมาณ 11 กิโลกรัม (18), Ishbi-benob's spear ประมาณ 3 กิโลกรัมเศษ (21),
+fifty shekels of silver ประมาณ 570 กรัม (24). Digits stay where English
+has digits (10,000, 800,000, 70,000).
+
+Overlap with THSV 2011, THSV 1971 and the Thai KJV at 15+ words: 0.5%,
+0.3% and 0.1%; what is left is name lists (2:2, 3:3, 8:17, 23:24-39),
+the oath formula at 15:21 and the Elhanan verse (21:19).
+
+Reviewer questions for 2 Samuel:
+
+1. David is royal at L and B from 2:4 and plain at R. Is 2:4 (king
+   over Judah) the right point to switch, or should it wait for 5:3?
+2. Hushai and Ahithophel address Absalom as ฝ่าพระบาท / ข้าแต่กษัตริย์
+   at L and B while narration about him stays plain. Does this mixed
+   treatment read naturally?
+3. Ish-bosheth is plain at every level although he reigns over Israel
+   for two years. Should he get royal vocabulary at L and B like Saul?
+4. Women speaking to the king use ข้าพระองค์ (L, B) rather than
+   หม่อมฉัน. Is ข้าพระองค์ acceptable for women, or is หม่อมฉัน
+   expected?
+5. In R, David's lament for Absalom says ลูกของพ่อ. Is this warm
+   register right for a plain-language reading, or too informal?
+6. Rape in 13 is ข่มเหง at L and ข่มขืน at B and R. Is ข่มเหง clear
+   enough at L, or should L also say ข่มขืน?
+7. Concubine is ภรรยาน้อย, with R adding ภรรยารอง. Does ภรรยาน้อย
+   carry modern overtones that make ภรรยารอง the better main term?
+8. David's song (22) parallels Psalm 18. Should the two be worded
+   alike where the Hebrew is the same, once Psalms is drafted?
+
