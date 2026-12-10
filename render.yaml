@@ -1208,9 +1208,10 @@ services:
   # finish for the next. Billed by the minute it runs, at the plan's rate,
   # rather than as pipeline minutes. Standard (2 GB) for the search
   # update's ~460 MB peak.
-  # Deployed with owb-api by .github/workflows/deploy.yml (its deploy hook
-  # is the RENDER_IMPORT_DEPLOY_HOOK secret), so it imports the same main the
-  # API serves. The EMAIL_* and OWB_SUPER_ADMIN_EMAILS settings, for
+  # Render gives a cron job no Deploy Hook, so .github/workflows/deploy.yml
+  # cannot deploy it: deploy it by hand (Manual Deploy > Deploy latest
+  # commit) when owb-api is deployed with a change to backend/, so it
+  # imports with the code the API serves. The EMAIL_* and OWB_SUPER_ADMIN_EMAILS settings, for
   # send_alerts, are set here in the dashboard (copy owb-api's).
   - type: cron
     name: owb-import
