@@ -20,6 +20,14 @@
 # hand too (Render > owb-import > Manual Deploy > Deploy latest commit);
 # the run's summary says when.
 #
+# The site itself is built here, not on Render: with 24 languages
+# scripts/build_site.py takes about 2 hours and 7.6 GB, past Render's
+# static-site build (120 minutes, 8 GB, 2 CPUs). The "site" job builds the
+# newest green main once (only when a file the site reads changed since the
+# last build) and attaches it to the "site-build" release in parts; Render's
+# build command (scripts/fetch_built_site.py) only downloads and unpacks it.
+# The release keeps the two newest builds.
+#
 # Like the buildFilter it replaces for these deploys, a service is deployed
 # only when a file it reads changed since its last deploy (SITE_IGNORED,
 # API_IGNORED below; keep them in step with render.yaml).
@@ -46,8 +54,113 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  site:
+    name: Build the site for Render
+    runs-on: ubuntu-latest
+    # The build took 2 h 05 min in CI on 2026-12-07; CI's own limit is 300.
+    timeout-minutes: 300
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      sha: ${{ steps.pick.outputs.sha }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Pick the commit
+        id: pick
+        env:
+          FORCE: ${{ inputs.force || 'false' }}
+          SITE_IGNORED: '^(backend/|docs/|tests/|\.github/|\.claude/|cloudflare/)'
+        run: |
+          set -euo pipefail
+          sha=$(gh api "repos/$REPO/actions/workflows/ci.yml/runs?branch=main&event=push&status=success&per_page=1" \
+                --jq '.workflow_runs[0].head_sha // empty')
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          if [ -z "$sha" ]; then echo "No green CI run on main yet"; echo build=false >> "$GITHUB_OUTPUT"; exit 0; fi
+          # The commits already built, newest first.
+          built=$(gh api "repos/$REPO/releases/tags/site-build" \
+                  --jq '[.assets[] | select(.name | test("^site-[0-9a-f]{40}\\.done$"))] | sort_by(.updated_at) | reverse | .[].name' \
+                  2>/dev/null | sed -E 's/^site-([0-9a-f]{40})\.done$/\1/' || true)
+          last=$(head -n1 <<<"$built")
+          if grep -qx "$sha" <<<"$built"; then
+            echo "$sha is already built"; echo build=false >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          build=true
+          if [ "$FORCE" != true ] && [ -n "$last" ]; then
+            out=$(gh api "repos/$REPO/compare/$last...$sha" \
+                  --jq '[.status, (.files | length), (.files[].filename)] | .[]' 2>/dev/null) || out=""
+            if [ "$(sed -n 1p <<<"$out")" = ahead ] && [ "$(sed -n 2p <<<"$out")" -lt 300 ] \
+               && ! tail -n +3 <<<"$out" | grep -qvE "$SITE_IGNORED"; then
+              echo "Nothing the site reads changed since $last"; build=false
+            fi
+          fi
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+          echo "Newest green main: $sha (last built: ${last:-none}, build: $build)"
+      - uses: actions/checkout@v7
+        if: steps.pick.outputs.build == 'true'
+        with:
+          ref: ${{ steps.pick.outputs.sha }}
+      - uses: actions/setup-python@v7
+        if: steps.pick.outputs.build == 'true'
+        with:
+          python-version: "3.13"
+      - uses: actions/cache@v6
+        if: steps.pick.outputs.build == 'true'
+        with:
+          path: vendor
+          key: sources-${{ hashFiles('sources.lock.json') }}
+      - name: Fetch pinned sources
+        if: steps.pick.outputs.build == 'true'
+        run: python3 scripts/fetch_sources.py
+      # Render's kind of build: no OWB_WORKER_PAGES (that is CI's, for
+      # Cloudflare). The values Render's dashboard used to give the build
+      # are repository variables here (Settings > Secrets and variables >
+      # Actions > Variables); unset, their tags are left out as before.
+      - name: Build the site
+        if: steps.pick.outputs.build == 'true'
+        env:
+          OWB_VENDOR: ${{ github.workspace }}/vendor
+          OWB_DOWNLOADS_RELEASE: https://github.com/${{ github.repository }}/releases/download/downloads
+          RENDER_GIT_COMMIT: ${{ steps.pick.outputs.sha }}
+          OWB_GOOGLE_SITE_VERIFICATION: ${{ vars.OWB_GOOGLE_SITE_VERIFICATION }}
+          OWB_BING_SITE_VERIFICATION: ${{ vars.OWB_BING_SITE_VERIFICATION }}
+          OWB_CF_ANALYTICS_TOKEN: ${{ vars.OWB_CF_ANALYTICS_TOKEN }}
+        run: python3 scripts/build_site.py
+      # Parts under GitHub's 2 GiB a release asset; the .done file, holding
+      # the count of parts, goes last so Render never takes half a build.
+      - name: Attach it to the site-build release
+        if: steps.pick.outputs.build == 'true'
+        env:
+          SHA: ${{ steps.pick.outputs.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p pack
+          tar -C site -cf - . | gzip -6 | split -b 1900m -d -a 2 - "pack/site-$SHA.tar.gz.part"
+          ls pack | wc -l | tr -d ' ' > "site-$SHA.done"
+          du -sh site pack
+          if ! gh release view site-build >/dev/null 2>&1; then
+            gh release create site-build --target "$SHA" --latest=false --prerelease \
+              --title "Built site for Render" \
+              --notes "openwordbible.org as built by .github/workflows/deploy.yml, which Render's build fetches (scripts/fetch_built_site.py). Not for download."
+          fi
+          gh release upload site-build pack/* --clobber
+          gh release upload site-build "site-$SHA.done" --clobber
+          # Keep the two newest builds.
+          gh api "repos/$REPO/releases/tags/site-build" \
+            --jq '[.assets[] | select(.name | test("\\.done$"))] | sort_by(.updated_at) | reverse | .[2:] | .[].name' |
+          sed -E 's/^site-([0-9a-f]{40})\.done$/\1/' | while read -r old; do
+            gh api "repos/$REPO/releases/tags/site-build" --jq ".assets[] | select(.name | startswith(\"site-$old.\")) | .id" |
+              while read -r id; do gh api -X DELETE "repos/$REPO/releases/assets/$id"; done
+            echo "Removed the build of $old"
+          done
+
   deploy:
     name: Deploy the newest green main
+    needs: site
+    # The API deploys even if the site's build failed; the site then doesn't.
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -64,6 +177,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           FORCE: ${{ inputs.force || 'false' }}
+          PICKED: ${{ needs.site.outputs.sha }}
+          SITE_RESULT: ${{ needs.site.result }}
           SITE_HOOK: ${{ secrets.RENDER_SITE_DEPLOY_HOOK }}
           API_HOOK: ${{ secrets.RENDER_API_DEPLOY_HOOK }}
           # render.yaml's buildFilter ignoredPaths, as regular expressions.
@@ -73,8 +188,9 @@ jobs:
           set -euo pipefail
           mkdir -p deployed
           # The newest push to main whose CI run passed.
-          sha=$(gh api "repos/$REPO/actions/workflows/ci.yml/runs?branch=main&event=push&status=success&per_page=1" \
-                --jq '.workflow_runs[0].head_sha // empty')
+          # The commit the site job built (or found built): a newer green
+          # commit may have arrived during that build.
+          sha="$PICKED"
           if [ -z "$sha" ]; then echo "No green CI run on main yet"; exit 0; fi
           echo "Newest green main: $sha"
 
@@ -112,7 +228,12 @@ jobs:
             fi
           }
 
-          deploy site "$SITE_HOOK" "$SITE_IGNORED"
+          # Only once the site job built it (or found it built).
+          if [ "$SITE_RESULT" = success ]; then
+            deploy site "$SITE_HOOK" "$SITE_IGNORED"
+          else
+            echo "::warning::site: the site job didn't succeed ($SITE_RESULT), so it was not deployed"
+          fi
           deploy api "$API_HOOK" "$API_IGNORED"
       - uses: actions/cache/save@v6
         if: always()
