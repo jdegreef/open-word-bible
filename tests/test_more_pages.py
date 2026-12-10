@@ -160,6 +160,14 @@ class DebatedTest(unittest.TestCase):
                 self.assertEqual(len(shown), len(entry["decisions"]), entry["verse"])
 
 
+    def test_each_passage_has_its_own_page(self):
+        pages = more_pages.debated_item_pages(build_site)
+        page = pages["/debated/isa-7-14/"]
+        self.assertIn("<title>Isaiah 7:14: The young woman, or the virgin? · Open Word Bible</title>", page)
+        self.assertIn('"@type":"FAQPage"', page)
+        self.assertIn('href="/debated/isa-7-14/"', more_pages.debated_page(build_site))
+
+
 class QuestionsTest(unittest.TestCase):
     def test_quotations_are_our_wording(self):
         """Words a question quotes are our English, at some level, in that chapter."""

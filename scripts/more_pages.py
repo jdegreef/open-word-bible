@@ -608,13 +608,18 @@ def pronunciations(bs):
 def say_page(bs):
     esc = html.escape
     rows = sorted(pronunciations(bs), key=lambda n: n["name"])
+    # A name links to its page in People and places where one entity has
+    # it (that page shows the pronunciation too), else to a search for it.
+    pages = {}
+    for path, e in bs.entities()[0].items():
+        pages.setdefault(e["name"], []).append(path)
     groups = {}
     for n in rows:
         groups.setdefault(n["name"][0], []).append(n)
     letters = "".join(f'<a href="#say-{k}">{k}</a>' for k in groups)
     sections = "".join(
         f'<section id="say-{k}"><h2>{k}</h2><dl class="say-list">' + "".join(
-            f'<div class="say-row"><dt><a href="{bs.url("en", "/search/")}?q={esc(n["name"])}">{esc(n["name"])}</a></dt>'
+            f'<div class="say-row"><dt><a href="{esc(pages[n["name"]][0]) if len(pages.get(n["name"], ())) == 1 else bs.url("en", "/search/") + "?q=" + esc(n["name"])}">{esc(n["name"])}</a></dt>'
             f'<dd><span class="say-respell">{esc(n["say"])}</span> '
             f'<button class="say-btn" type="button" data-say="{esc(n["say"].replace("-", " ").lower())}" hidden>&#9654; Say it</button></dd></div>'
             for n in names) + "</dl></section>"
@@ -657,34 +662,54 @@ def debated_decisions(records, entry):
     return sorted(picked, key=lambda x: not x[1]["alternatives"])[:3]
 
 
-def debated_page(bs):
-    esc = html.escape
+def debated_entries(bs):
+    """[(entry, slug, name, ours, decisions)] for each debated verse that has
+    its sentences in content/."""
     data = json.loads((bs.ROOT / "data" / "debated.json").read_text(encoding="utf-8"))["passages"]
-    cats = bs.catalog("en")["reader.ui"]["category"]
-    toc, items = [], []
+    out = []
     for entry in data:
         vid = entry["verse"]
-        b, c, v = vid.split(".")
+        b, c, _ = vid.split(".")
         records = [r for r in bs.chapter_records(b, int(c)) if vid in r["refs"]]
         if not records:
             continue
-        name = bs.verse_label(vid, "en")
-        slug = vid.lower().replace(".", "-")
-        ours = " ".join(bs.verse_text(r, vid) for r in records)
-        rows = []
-        for _r, d in debated_decisions(records, entry):
-            alts = "".join(f"<li>{esc(bs.plain(a))}</li>" for a in d["alternatives"])
-            rows.append(f'<div class="deb-decision"><p class="deb-cat">{esc(cats.get(d["category"], d["category"]))}'
-                        f'{" · uncertain" if d.get("uncertain") else ""}</p>'
-                        f'<p class="deb-choice"><b>We read:</b> {esc(bs.plain(d["choice"]))}</p>'
-                        + (f'<div class="deb-alts"><b>Also read:</b><ul>{alts}</ul></div>' if alts else "")
-                        + f'<details><summary>Why we read it this way</summary><p>{esc(bs.plain(d["reason"]))}</p></details></div>')
+        out.append((entry, vid.lower().replace(".", "-"), bs.verse_label(vid, "en"),
+                    " ".join(bs.verse_text(r, vid) for r in records), debated_decisions(records, entry)))
+    return out
+
+
+def debated_url(slug):
+    return f"{DEBATED_PATH}{slug}/"
+
+
+def debated_rows(bs, decisions, open_reason=False):
+    esc = html.escape
+    cats = bs.catalog("en")["reader.ui"]["category"]
+    rows = []
+    for _r, d in decisions:
+        alts = "".join(f"<li>{esc(bs.plain(a))}</li>" for a in d["alternatives"])
+        reason = (f'<p><b>Why we read it this way:</b> {esc(bs.plain(d["reason"]))}</p>' if open_reason else
+                  f'<details><summary>Why we read it this way</summary><p>{esc(bs.plain(d["reason"]))}</p></details>')
+        rows.append(f'<div class="deb-decision"><p class="deb-cat">{esc(cats.get(d["category"], d["category"]))}'
+                    f'{" · uncertain" if d.get("uncertain") else ""}</p>'
+                    f'<p class="deb-choice"><b>We read:</b> {esc(bs.plain(d["choice"]))}</p>'
+                    + (f'<div class="deb-alts"><b>Also read:</b><ul>{alts}</ul></div>' if alts else "")
+                    + reason + "</div>")
+    return "".join(rows)
+
+
+def debated_page(bs):
+    esc = html.escape
+    toc, items = [], []
+    for entry, slug, name, ours, decisions in debated_entries(bs):
+        vid = entry["verse"]
+        b, c, v = vid.split(".")
         link = bs.verse_link(b, int(c), int(v)) or bs.chapter_url(b, int(c))
-        items.append(f'<section class="deb-item" id="{slug}"><h2><a href="#{slug}">{esc(entry["title"])}</a></h2>'
+        items.append(f'<section class="deb-item" id="{slug}"><h2><a href="{debated_url(slug)}">{esc(entry["title"])}</a></h2>'
                      f'<p class="deb-ref">{esc(name)} · <a href="{link}">Read it</a> · '
                      f'<a href="{bs.compare_url("en", vid)}">Compare Bibles</a></p>'
                      f'<p class="deb-q">{esc(entry["question"])}</p>'
-                     f'<blockquote class="deb-ours">{esc(ours)}</blockquote>{"".join(rows)}</section>')
+                     f'<blockquote class="deb-ours">{esc(ours)}</blockquote>{debated_rows(bs, decisions)}</section>')
         toc.append(f'<li><a href="#{slug}">{esc(name)}</a> <span>{esc(entry["title"])}</span></li>')
     body = f"""
 <header class="page-head">
@@ -696,9 +721,51 @@ def debated_page(bs):
 {"".join(items)}
 <p class="fine">Our reasons come from each verse's translation decisions, which are drafts until a named reviewer approves them. Where a reading is marked uncertain, the other is a real possibility.</p>
 """
+    body += bs.collection_ld("en", "Debated passages", DEBATED_PATH, body)
     return bs.page("en", "Debated passages", body, path=DEBATED_PATH, current="/read/", translated=("en",),
                    description="The most debated verses of the Bible, from Isaiah 7:14 to 1 John 5:7: the "
                                "readings, and why the Open Word Bible reads as it does.")
+
+
+def debated_item_pages(bs):
+    """{path: html}: a page for each debated verse, titled by its reference
+    and the question it raises ("Isaiah 7:14: The young woman, or the
+    virgin?"), as people ask it: the question, our wording, each reading
+    weighed with its reason in full, and the question and our answer as
+    FAQPage data for answer engines."""
+    esc = html.escape
+    out = {}
+    for entry, slug, name, ours, decisions in debated_entries(bs):
+        vid = entry["verse"]
+        b, c, v = vid.split(".")
+        link = bs.verse_link(b, int(c), int(v)) or bs.chapter_url(b, int(c))
+        answer = " ".join(f"{bs.plain(d['choice']).rstrip('.')}. {bs.plain(d['reason'])}" for _r, d in decisions)
+        answer = answer[:1].upper() + answer[1:]
+        path = debated_url(slug)
+        title = f"{name}: {entry['title']}"
+        body = f"""
+<article class="article deb-page">
+<header class="article-head">
+<p class="eyebrow"><a href="{DEBATED_PATH}">Debated passages</a></p>
+<h1>{esc(title)}</h1>
+<p class="dek">{esc(entry["question"])}</p>
+<p class="notice">An AI-assisted draft, not yet checked by a named reviewer.</p>
+</header>
+<h2>How the Open Word Bible reads {esc(name)}</h2>
+<blockquote class="deb-ours">{esc(ours)}</blockquote>
+<h2>The readings weighed</h2>
+{debated_rows(bs, decisions, open_reason=True)}
+<p class="actions"><a class="button" href="{link}">Read {esc(name)}</a>
+<a class="button ghost" href="{bs.compare_url("en", vid)}">Compare Bibles</a>
+<a class="button ghost" href="{DEBATED_PATH}">All debated passages</a></p>
+</article>
+{bs.ld_script({"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [
+    {"@type": "Question", "name": entry["question"], "acceptedAnswer": {"@type": "Answer", "text": answer}}]})}
+{bs.breadcrumb_ld("en", [(bs.SITE_NAME, "/"), ("Debated passages", DEBATED_PATH), (title, path)])}
+"""
+        out[path] = bs.page("en", title, body, path=path, current="/read/", translated=("en",),
+                            description=bs.shorten(f"{entry['question']} {ours}"), og=[("og:type", "article")])
+    return out
 
 
 # --- Word review (/words/review/) ----------------------------------------------
@@ -1497,7 +1564,7 @@ def english_pages(bs):
     return {GRAMMAR_PATH: grammar_page(bs), FIND_PATH: find_page(bs), **uncertain_pages(bs),
             READABILITY_PATH: readability_page(bs), PEOPLE_PATH: people_page(bs),
             TREES_PATH: family_trees_page(bs), SAY_PATH: say_page(bs),
-            DEBATED_PATH: debated_page(bs), REVIEW_WORDS_PATH: word_review_page(bs),
+            DEBATED_PATH: debated_page(bs), **debated_item_pages(bs), REVIEW_WORDS_PATH: word_review_page(bs),
             CLASSROOM_PATH: classroom_page(bs), **story_pages(bs),
             EMBED_PATH: embed_page(bs), DEVELOPERS_PATH: developers_page(bs), CHURCH_PATH: church_page(bs),
             LECTIONARY_PATH: lectionary_page(bs), BIBLE_MAP_PATH: bible_map_page(bs), YEAR_PATH: year_page(bs),
