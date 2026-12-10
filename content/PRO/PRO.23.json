@@ -126,6 +126,11 @@
           "L": "Wanneer je aanzit om met een heerser te eten, \\q let dan goed op wat er voor je [staat],",
           "B": "Als je aan de tafel van een heerser zit, \\q let dan goed op wat er voor je staat,",
           "R": "Stel dat je wordt uitgenodigd om met een belangrijke heerser te eten. \\q Let goed op wat je wordt voorgezet."
+        },
+        "bn": {
+          "L": "যখন তুমি কোনো শাসকের সঙ্গে খেতে বসো, \\q তখন ভালো করে বিবেচনা করো তোমার সামনে কী [আছে],",
+          "B": "যখন তুমি কোনো শাসকের খাবারের টেবিলে বসো, \\q তখন তোমার সামনে যা আছে, তা ভালো করে লক্ষ করো,",
+          "R": "ধরো, কোনো বড় শাসক তোমাকে তাঁর সঙ্গে খেতে নিমন্ত্রণ করেছেন। \\q তোমার সামনে যা পরিবেশন করা হয়, তার দিকে ভালো করে খেয়াল রাখো।"
         }
       },
       "decisions": [
@@ -289,6 +294,26 @@
           "choice": "\"ਤੇਰੇ ਅੱਗੇ ਕੀ [ਹੈ]\" (Literal)",
           "alternatives": [],
           "reason": "'Et 'asher lefanekha can mean what or who is before you; the food is taken as meant.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200230010091",
+            "o200230010101"
+          ],
+          "choice": "\"তোমার সামনে কী [আছে]\" (neutral \"what\")",
+          "alternatives": [],
+          "reason": "What is before you may be the food or the host (m1); Bengali keeps the neutral \"what\", as the English and Hindi do, so that both readings stay open.",
           "uncertain": false,
           "footnote": false
         }
@@ -528,6 +553,11 @@
           "L": "en zet een mes op je keel, \\q als je een mens van [grote] eetlust [bent].",
           "B": "en als je een grote eetlust hebt, \\q houd dan een mes op je eigen keel.",
           "R": "Als je graag eet, houd je dan in, \\q alsof er een mes op je keel staat."
+        },
+        "bn": {
+          "L": "আর তোমার গলায় ছুরি রাখো, \\q যদি তুমি [প্রবল] খিদের মানুষ হও।",
+          "B": "আর যদি তোমার খিদে বেশি হয়, \\q তবে নিজের গলায় ছুরি ধরে রাখো।",
+          "R": "তুমি যদি খেতে ভালোবাসো, তবে নিজেকে সামলে রাখো, \\q যেন তোমার গলায় ছুরি ধরা আছে।"
         }
       },
       "decisions": [
@@ -892,6 +922,11 @@
           "L": "Begeer zijn lekkernijen niet, \\q want het [is] voedsel [van] leugen.",
           "B": "Verlang niet naar de fijne gerechten van de heerser, \\q want dat eten is bedrieglijk.",
           "R": "Wees niet hebberig naar zijn chique eten. \\q Het is niet wat het lijkt."
+        },
+        "bn": {
+          "L": "তাঁর সুস্বাদু খাবারের লালসা কোরো না, \\q কারণ তা মিথ্যার খাবার।",
+          "B": "শাসকের ভালো ভালো খাবারের জন্য লোভ কোরো না, \\q কারণ সেই খাবার প্রতারণা করে।",
+          "R": "তাঁর দামি খাবারের জন্য লোভী হয়ো না। \\q তা যেমন দেখায়, আসলে তেমন নয়।"
         }
       },
       "decisions": [
@@ -1185,6 +1220,47 @@
           "reason": "Dutch generic wie, iemand and ieder take hij and zijn for anyone; naming both sexes here would be heavy and add nothing to the sense.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "o200230030033"
+          ],
+          "choice": "\"সে\", \"তার\", \"নিজে\" with no gender span",
+          "alternatives": [
+            "gender spans as in the English"
+          ],
+          "reason": "Bengali pronouns (সে, তার, তাকে, নিজে) and words for people (মানুষ, লোক, যে) do not mark gender, so the gender setting has nothing to change and the English spans are dropped (Style §8); this holds through the chapter.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-2",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "R"
+          ],
+          "category": "register",
+          "tokens": [
+            "o200230030033"
+          ],
+          "choice": "honorific \"তাঁর\" for the ruler",
+          "alternatives": [
+            "plain \"তার\""
+          ],
+          "reason": "Rulers take honorific forms in narrative and description (Style §5), as kings do through Proverbs; the meal's hidden purpose (m1) does not make the ruler hostile in the text.",
+          "uncertain": true,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -1406,6 +1482,11 @@
           "L": "Sloof je niet af om rijkdom te verwerven; \\q houd op met je [eigen] inzicht.",
           "B": "Werk je niet uit de naad om rijk te worden; \\q wees zo verstandig om op te houden.",
           "R": "Werk je niet dood om rijk te worden. \\q Wees wijs genoeg om te stoppen."
+        },
+        "bn": {
+          "L": "ধনী হওয়ার জন্য নিজেকে ক্লান্ত কোরো না; \\q তোমার [নিজের] বুদ্ধিতে থামো।",
+          "B": "ধনী হওয়ার জন্য নিজেকে খাটিয়ে শেষ কোরো না; \\q থামার মতো বুদ্ধি রাখো।",
+          "R": "ধনী হওয়ার চেষ্টায় নিজেকে খেটে মেরো না। \\q থামার মতো জ্ঞানী হও।"
         }
       },
       "decisions": [
@@ -1783,6 +1864,11 @@
           "L": "Laat je je ogen erop vliegen, en [het is] er niet meer? \\q Want zeker maakt het zich vleugels, \\q als een arend [die] naar de hemel vliegt.",
           "B": "Werp een blik op rijkdom, en hij is weg; \\q er groeien hem vleugels, \\q en hij vliegt weg naar de hemel als een arend.",
           "R": "Geld kan in een oogwenk verdwijnen. \\q Het is als een vogel die vleugels krijgt en wegvliegt."
+        },
+        "bn": {
+          "L": "তুমি কি তোমার চোখ তার দিকে উড়তে দেবে, আর তা [আর] নেই? \\q কারণ তা নিশ্চয়ই নিজের জন্য ডানা তৈরি করে, \\q ঈগলের মতো, [যে] আকাশের [দিকে] উড়ে যায়।",
+          "B": "ধনের দিকে একবার চোখ ফেলো, আর তা উধাও; \\q তার ডানা গজায়, \\q আর তা ঈগলের মতো আকাশে উড়ে যায়।",
+          "R": "চোখের পলকে টাকা উধাও হয়ে যেতে পারে। \\q তা এমন পাখির মতো, যার ডানা গজায় আর উড়ে চলে যায়।"
         }
       },
       "decisions": [
@@ -1931,6 +2017,25 @@
             "\"حقًّا يصنع\""
           ],
           "reason": "The Hebrew doubles the verb for emphasis; Arabic has the same device (the absolute object), so Literal uses it rather than an adverb.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200230050022",
+            "o200230050031"
+          ],
+          "choice": "\"তোমার চোখ তার দিকে উড়তে দেবে\" (Literal); \"ধনের দিকে একবার চোখ ফেলো\" (Balanced)",
+          "alternatives": [],
+          "reason": "Letting the eyes fly to wealth, and finding it gone, means that wealth vanishes in a glance (m3); Literal keeps the Hebrew's flying eyes and Balanced names the wealth, as the English.",
           "uncertain": false,
           "footnote": false
         }
@@ -2216,6 +2321,11 @@
           "L": "Eet niet het brood [van wie een] boos oog [heeft], \\q en begeer zijn lekkernijen niet,",
           "B": "Eet niet aan de tafel van een gierige gastheer, \\q en verlang niet naar zijn fijne eten,",
           "R": "Eet niet aan de tafel van een gierig mens. \\q Verlang niet naar zijn chique eten."
+        },
+        "bn": {
+          "L": "খারাপ চোখের [লোকের] খাবার খেয়ো না, \\q আর তার সুস্বাদু খাবারের লালসা কোরো না,",
+          "B": "কৃপণ গৃহকর্তার টেবিলে খেয়ো না, \\q আর তার ভালো ভালো খাবারের জন্য লোভ কোরো না,",
+          "R": "কৃপণ লোকের টেবিলে খেয়ো না। \\q তার দামি খাবার চেয়ো না।"
         }
       },
       "decisions": [
@@ -2449,6 +2559,24 @@
             "a gender span naming both women and men"
           ],
           "reason": "Dutch generic wie, iemand and ieder take hij and zijn for anyone; naming both sexes here would be heavy and add nothing to the sense.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200230060051",
+            "o200230060061"
+          ],
+          "choice": "\"খারাপ চোখের [লোক]\"",
+          "alternatives": [],
+          "reason": "\"Evil of eye\" means stingy, grudging (m1), the opposite of the \"good eye\" of 22:9; Literal keeps the eye, and Balanced and Readable say \"কৃপণ\".",
           "uncertain": false,
           "footnote": false
         }
@@ -2702,6 +2830,11 @@
           "L": "Want zoals hij in zijn ziel berekent, zo [is] hij. \\q \"Eet en drink!\", zegt hij tegen je, \\q maar zijn hart [is] niet met je.",
           "B": "Zulke mensen rekenen altijd uit wat het kost. \\q \"Eet en drink!\", zeggen ze tegen je, \\q maar hun hart is niet bij je.",
           "R": "Zo iemand telt elke hap die je neemt. \\q Hij zegt tegen je: \"Eet en drink!\" \\q Maar hij meent het niet."
+        },
+        "bn": {
+          "L": "কারণ সে নিজের ভিতরে যেমন হিসাব কষে, সে তেমনই। \\q \"খাও আর পান করো,\" সে তোমাকে বলে, \\q কিন্তু তার হৃদয় তোমার সঙ্গে নেই।",
+          "B": "এমন লোক সবসময় খরচের হিসাব কষে। \\q \"খাও, পান করো!\" সে তোমাকে বলে, \\q কিন্তু তার মন তোমার সঙ্গে থাকে না।",
+          "R": "এমন লোক তোমার প্রতিটি গ্রাসের হিসাব রাখে। \\q সে তোমাকে বলে, \"খাও, পান করো!\" \\q কিন্তু সে মন থেকে তা বলে না।"
         }
       },
       "decisions": [
@@ -2973,6 +3106,26 @@
           "choice": "rekenen altijd uit wat het kost; telt elke hap",
           "alternatives": [],
           "reason": "Zoals in het Engels: verduidelijkt voor lezers van nu.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200230070031"
+          ],
+          "choice": "\"হিসাব কষে\"",
+          "alternatives": [
+            "\"ভাবে\" (thinks)"
+          ],
+          "reason": "The host reckons within himself, counting the cost of every bite (m1); \"হিসাব কষা\" says that, where \"ভাবা\" would lose it.",
           "uncertain": false,
           "footnote": false
         }
@@ -3277,6 +3430,11 @@
           "L": "De bete die je gegeten hebt, zul je uitspuwen, \\q en je vriendelijke woorden zul je verspillen.",
           "B": "Het beetje dat je gegeten hebt, zul je overgeven, \\q en je hoffelijke woorden verspillen.",
           "R": "Je wordt misselijk van wat je gegeten hebt. \\q Al je beleefde dank is verspild."
+        },
+        "bn": {
+          "L": "তুমি যে গ্রাস খেয়েছ, তা বমি করে ফেলবে, \\q আর তোমার মিষ্টি কথাগুলো নষ্ট করবে।",
+          "B": "যে সামান্য খেয়েছ, তা উগরে দেবে \\q আর তোমার ভদ্র কথাগুলো বৃথা খরচ করবে।",
+          "R": "যা খেয়েছ, তা ভেবে তোমার গা গুলিয়ে উঠবে। \\q তোমার সব ভদ্র ধন্যবাদ বৃথা যাবে।"
         }
       },
       "decisions": [
@@ -3528,6 +3686,11 @@
           "L": "Spreek niet in [de] oren van een dwaas, \\q want hij zal het verstand van je woorden verachten.",
           "B": "Praat niet tegen een dwaas; \\q hij zal je wijze woorden alleen maar bespotten.",
           "R": "Verspil je woorden niet aan een dwaas. \\q Een dwaas lacht om je goede raad."
+        },
+        "bn": {
+          "L": "মূর্খের কানে কথা বোলো না, \\q কারণ সে তোমার কথার বিচক্ষণতাকে তুচ্ছ করবে।",
+          "B": "মূর্খের সঙ্গে কথা বোলো না, \\q সে তোমার জ্ঞানের কথাকে শুধু অবজ্ঞাই করবে।",
+          "R": "বোকা লোকের পিছনে কথা খরচ কোরো না। \\q বোকা লোক তোমার ভালো পরামর্শ শুনে হাসবে।"
         }
       },
       "decisions": [
@@ -3982,6 +4145,11 @@
           "L": "Verleg geen eeuwenoude grens, \\q en dring niet binnen in [de] velden [van de] wezen,",
           "B": "Verzet geen oude grenspaal \\q en eigen je de velden van wezen niet toe,",
           "R": "Verplaats de oude stenen niet die aangeven waar een akker ophoudt. \\q Neem geen land dat van wezen is."
+        },
+        "bn": {
+          "L": "প্রাচীন সীমানার পাথর সরিয়ো না, \\q আর অনাথদের খেতে ঢুকো না,",
+          "B": "পুরোনো সীমানার পাথর সরিয়ো না, \\q আর অনাথদের জমি দখল কোরো না,",
+          "R": "খেতের সীমানা দেখানোর পুরোনো পাথরগুলো সরিয়ো না। \\q অনাথদের জমি নিয়ে নিয়ো না।"
         }
       },
       "decisions": [
@@ -4139,6 +4307,26 @@
             "a fresh wording"
           ],
           "reason": "The Hebrew of \"do not move an ancient boundary\" is the same as 22:28, so Literal and Balanced have the same Chinese in both places.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200230100031",
+            "o200230100061"
+          ],
+          "choice": "\"সীমানার পাথর\" as in 22:28; \"অনাথ\"",
+          "alternatives": [],
+          "reason": "The ancient boundary keeps the wording of 22:28 (m1); the fatherless are those with no one to defend their land (m2), and \"অনাথ\" is the glossary word (Terms §4).",
           "uncertain": false,
           "footnote": false
         }
@@ -4374,6 +4562,11 @@
           "L": "want hun Losser [is] sterk; \\q {{deity_pronoun:hij|Hij}} zal hun rechtszaak tegen je voeren.",
           "B": "want hun Verdediger is sterk, \\q en {{deity_pronoun:hij|Hij}} zal hun zaak tegen je bepleiten.",
           "R": "God is hun beschermer, en {{deity_pronoun:hij|Hij}} is sterk. \\q Hij zal het tegen jou voor hen opnemen."
+        },
+        "bn": {
+          "L": "কারণ তাদের মুক্তিদাতা শক্তিশালী; \\q তিনি তোমার বিরুদ্ধে তাদের মামলা লড়বেন।",
+          "B": "কারণ তাদের রক্ষাকর্তা শক্তিশালী, \\q আর তিনি তোমার বিরুদ্ধে তাদের পক্ষে লড়বেন।",
+          "R": "ঈশ্বরই তাদের রক্ষাকর্তা, আর তিনি শক্তিশালী। \\q তিনি তোমার বিরুদ্ধে তাদের পক্ষ নেবেন।"
         }
       },
       "decisions": [
@@ -4828,6 +5021,26 @@
           "reason": "Zoals in het Engels: verduidelijkt voor lezers van nu.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200230110021",
+            "o200230110022"
+          ],
+          "choice": "\"মুক্তিদাতা\" (Literal); \"রক্ষাকর্তা\" (Balanced, Readable); honorific forms",
+          "alternatives": [],
+          "reason": "The goel is the next of kin who redeems, here God standing as next of kin for the helpless (m1). Literal keeps the glossary's \"মুক্তিদাতা\" (Terms §1), Balanced says defender, as the English, and Readable names God; honorific \"তিনি\" carries the respect the English capital shows.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -5070,6 +5283,11 @@
           "L": "Breng je hart tot de tucht \\q en je oor tot woorden [van] kennis.",
           "B": "Richt je verstand op onderricht \\q en je oren op woorden van kennis.",
           "R": "Let op als je onderwezen wordt. \\q Luister goed naar wijze woorden."
+        },
+        "bn": {
+          "L": "শাসনের দিকে তোমার হৃদয় আনো, \\q আর জ্ঞানের কথার দিকে তোমার কান।",
+          "B": "শিক্ষায় মন দাও \\q আর জ্ঞানের কথায় কান দাও।",
+          "R": "তোমাকে যখন শেখানো হয়, মনোযোগ দাও। \\q জ্ঞানের কথা ভালো করে শোনো।"
         }
       },
       "decisions": [
@@ -5424,6 +5642,11 @@
           "L": "Onthoud de jongen geen tucht; \\q als je hem met de roede slaat, zal hij niet sterven.",
           "B": "Houd terechtwijzing niet achter voor een kind; \\q als je het met de roede straft, zal het niet sterven.",
           "R": "Wees niet bang een kind te corrigeren. \\q Het met de roede straffen zal het niet doden."
+        },
+        "bn": {
+          "L": "শিশুর কাছ থেকে শাসন সরিয়ে রেখো না; \\q যদি তুমি তাকে লাঠি দিয়ে মারো, সে মরবে না।",
+          "B": "শিশুকে সংশোধন করতে পিছিয়ে যেয়ো না; \\q লাঠি দিয়ে শাস্তি দিলে সে মরে যাবে না।",
+          "R": "শিশুকে শাসন করতে ভয় পেয়ো না। \\q লাঠি দিয়ে শাস্তি দিলে সে মরে যাবে না।"
         }
       },
       "decisions": [
@@ -5921,6 +6144,11 @@
           "L": "Jij slaat hem met de roede, \\q en je redt zijn ziel uit [het] graf.",
           "B": "Straf het zelf met de roede, \\q en je redt zijn leven uit het dodenrijk.",
           "R": "Als je het corrigeert, \\q bewaar je het voor een vroeg graf."
+        },
+        "bn": {
+          "L": "তুমি, লাঠি দিয়ে তাকে মারো, \\q আর তুমি পাতাল থেকে তার প্রাণ উদ্ধার করবে।",
+          "B": "তুমি নিজেই তাকে লাঠি দিয়ে শাস্তি দাও, \\q তাহলে পাতাল থেকে তার জীবন বাঁচাবে।",
+          "R": "তুমি যখন তাকে শাসন করো, \\q তখন তুমি তাকে অকালমৃত্যু থেকে বাঁচাচ্ছ।"
         }
       },
       "decisions": [
@@ -6268,6 +6496,25 @@
           "reason": "Dutch generic wie, iemand and ieder take hij and zijn for anyone; naming both sexes here would be heavy and add nothing to the sense.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200230140052"
+          ],
+          "choice": "Sheol \"পাতাল\" (Literal, Balanced); \"অকালমৃত্যু\" (Readable)",
+          "alternatives": [],
+          "reason": "Sheol is \"পাতাল\" at Literal and Balanced, as settled; the English Readable says \"an early grave\", since correction saves from death (m1).",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -6518,6 +6765,11 @@
           "L": "Mijn zoon, als je hart wijs is, \\q zal mijn hart zich verblijden, ja het mijne.",
           "B": "Mijn zoon, als je een wijs hart hebt, \\q dan zal ik zelf van harte blij zijn.",
           "R": "Mijn zoon, als je wijs wordt, \\q zal ik heel gelukkig zijn."
+        },
+        "bn": {
+          "L": "হে আমার পুত্র, যদি তোমার হৃদয় জ্ঞানী হয়, \\q তবে আমার হৃদয় আনন্দ করবে, হ্যাঁ, আমারই।",
+          "B": "হে আমার পুত্র, যদি তোমার মন জ্ঞানী হয়, \\q তবে আমি নিজেই মনে মনে আনন্দিত হব।",
+          "R": "বাছা, তুমি যদি জ্ঞানী হও, \\q তবে আমি খুব খুশি হব।"
         }
       },
       "decisions": [
@@ -6746,6 +6998,26 @@
             "\"我的儿子\""
           ],
           "reason": "The glossary's Proverbs forms, kept through chapters 21-31; the father's address to his child.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "register",
+          "tokens": [
+            "o200230150011",
+            "o200230150012"
+          ],
+          "choice": "\"হে আমার পুত্র\" (Literal, Balanced); \"বাছা\" (Readable); \"তুমি\"",
+          "alternatives": [],
+          "reason": "The teacher of \"the words of the wise\" speaks as a father, and his address keeps the shared Proverbs forms.",
           "uncertain": false,
           "footnote": false
         }
@@ -6989,6 +7261,11 @@
           "L": "En mijn nieren zullen juichen \\q als je lippen spreken wat recht is.",
           "B": "Ik zal blij zijn tot in mijn diepste binnenste \\q als ik je hoor zeggen wat recht is.",
           "R": "Ik zal vol vreugde zijn als ik je hoor zeggen wat goed is."
+        },
+        "bn": {
+          "L": "আর আমার অন্তরাত্মা উল্লসিত হবে, \\q যখন তোমার ঠোঁট ন্যায্য কথা বলবে।",
+          "B": "আমি আমার অন্তরের গভীর পর্যন্ত আনন্দিত হব, \\q যখন তোমাকে যা ঠিক তা বলতে শুনব।",
+          "R": "তোমাকে যখন ঠিক কথা বলতে শুনব, তখন আমি আনন্দে ভরে যাব।"
         }
       },
       "decisions": [
@@ -7140,6 +7417,25 @@
             "\"أعماقي\""
           ],
           "reason": "Literal keeps the Hebrew image (the kidneys as the seat of feeling), in the dual Arabic requires; Balanced gives its sense, \"من أعماق كياني\".",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200230160021"
+          ],
+          "choice": "\"অন্তরাত্মা\"",
+          "alternatives": [
+            "\"কিডনি\" or \"বৃক্ক\""
+          ],
+          "reason": "The kidneys stand for the inmost self (m1); as the English Literal, Bengali says \"inmost being\", since the organ would read as anatomy.",
           "uncertain": false,
           "footnote": false
         }
@@ -7363,6 +7659,11 @@
           "L": "Laat je hart de zondaars niet benijden, \\q maar [blijf] in de vreze van {{divine_name:de HEER|Jahwe}} de hele dag.",
           "B": "Laat je hart de zondaars niet benijden; \\q leef in plaats daarvan de hele dag in ontzag voor {{divine_name:de HEER|Jahwe}}.",
           "R": "Wees niet jaloers op mensen die verkeerd doen. \\q Eer in plaats daarvan altijd {{divine_name:de HEER|Jahwe}} met ontzag."
+        },
+        "bn": {
+          "L": "তোমার হৃদয়কে পাপীদের প্রতি ঈর্ষা করতে দিয়ো না, \\q বরং সারাদিন {{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} ভয়ে [থাকো]।",
+          "B": "তোমার মনকে পাপীদের হিংসা করতে দিয়ো না; \\q বরং সারাদিন {{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} ভয়ে জীবন কাটাও।",
+          "R": "যারা অন্যায় করে, তাদের হিংসা কোরো না। \\q বরং সবসময় ভক্তিভরে {{divine_name:সদাপ্রভুকে|ইয়াহ্‌ওয়েকে}} সম্মান করো।"
         }
       },
       "decisions": [
@@ -7808,6 +8109,11 @@
           "L": "Want zeker is er een toekomst, \\q en je hoop zal niet afgesneden worden.",
           "B": "Zeker is er een toekomst voor je, \\q en je hoop wordt niet de bodem ingeslagen.",
           "R": "Je hebt echt een toekomst. \\q Waar je op hoopt, zal gebeuren."
+        },
+        "bn": {
+          "L": "কারণ নিশ্চয়ই একটা ভবিষ্যৎ আছে, \\q আর তোমার আশা ছিন্ন হবে না।",
+          "B": "নিশ্চয়ই তোমার জন্য একটা ভবিষ্যৎ আছে, \\q আর তোমার আশা ছিন্ন হবে না।",
+          "R": "সত্যিই তোমার একটা ভবিষ্যৎ আছে। \\q তুমি যার আশা করো, তা ঘটবে।"
         }
       },
       "decisions": [
@@ -8099,6 +8405,11 @@
           "L": "Hoor jij, mijn zoon, en word wijs, \\q en richt je hart op de weg.",
           "B": "Luister, mijn zoon, en word wijs; \\q richt je hart recht op de weg.",
           "R": "Luister, mijn zoon, en wees wijs. \\q Houd je gedachten bij de goede manier van leven."
+        },
+        "bn": {
+          "L": "হে আমার পুত্র, তুমি শোনো আর জ্ঞানী হও, \\q আর পথে তোমার হৃদয় চালাও।",
+          "B": "হে আমার পুত্র, শোনো আর জ্ঞানী হও; \\q তোমার মনকে সঠিক পথে স্থির রাখো।",
+          "R": "বাছা, শোনো আর জ্ঞানী হও। \\q জীবনের সঠিক পথে মন দিয়ে চলো।"
         }
       },
       "decisions": [
@@ -8393,6 +8704,11 @@
           "L": "Wees niet onder wijnzuipers, \\q onder hen die zich volproppen met vlees,",
           "B": "Ga niet om met zware wijndrinkers \\q of met wie zich volproppen met vlees,",
           "R": "Breng geen tijd door met mensen die te veel drinken of te veel eten."
+        },
+        "bn": {
+          "L": "দ্রাক্ষারস পানকারীদের মধ্যে থেকো না, \\q যারা নিজেদের জন্য মাংস গোগ্রাসে খায়, তাদের মধ্যে,",
+          "B": "যারা খুব দ্রাক্ষারস পান করে, তাদের সঙ্গে মিশো না, \\q আর যারা মাংস খেয়ে পেট ঠাসে, তাদের সঙ্গেও না,",
+          "R": "যারা খুব বেশি মদ খায় বা খুব বেশি খায়, তাদের সঙ্গে সময় কাটিয়ো না।"
         }
       },
       "decisions": [
@@ -8428,6 +8744,27 @@
           "choice": "\"nagpapakabusog\"",
           "alternatives": [],
           "reason": "Gorge: glut themselves (m1).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200230200032"
+          ],
+          "choice": "\"দ্রাক্ষারস\" (Literal, Balanced); \"মদ\" (Readable)",
+          "alternatives": [
+            "\"আঙুরের রস\" (Readable)"
+          ],
+          "reason": "Drunkenness is in view (m1), so Readable says \"মদ\", as settled for wine that makes people drunk; this holds for the poem on wine in verses 29-35.",
           "uncertain": false,
           "footnote": false
         }
@@ -8648,6 +8985,11 @@
           "L": "Want [de] zuiper en [de] brasser verarmen, \\q en slaperigheid kleedt [in] lompen.",
           "B": "Want drinkers en vreetzakken eindigen in armoede, \\q en hun slaperigheid kleedt hen in lompen.",
           "R": "Mensen die te veel drinken en eten, worden arm. \\q Ze worden lui en eindigen in lompen."
+        },
+        "bn": {
+          "L": "কারণ মাতাল ও পেটুক গরিব হবে, \\q আর ঝিমুনি [তাদের] ছেঁড়া কাপড় পরাবে।",
+          "B": "কারণ মাতাল আর পেটুকেরা শেষে গরিব হয়, \\q আর তাদের ঝিমুনি তাদের ছেঁড়া কাপড় পরায়।",
+          "R": "যারা খুব বেশি মদ খায় আর খুব বেশি খায়, তারা গরিব হয়ে যাবে। \\q তারা অলস হয়ে পড়ে, আর শেষে ছেঁড়া কাপড় পরে বেড়ায়।"
         }
       },
       "decisions": [
@@ -8992,6 +9334,11 @@
           "L": "Luister naar je vader die je verwekt heeft, \\q en veracht je moeder niet als ze oud is.",
           "B": "Luister naar de vader die je het leven gaf, \\q en kijk niet neer op je moeder als ze oud is.",
           "R": "Luister naar je vader, die je het leven gaf. \\q Kijk niet neer op je moeder als ze oud wordt."
+        },
+        "bn": {
+          "L": "তোমার পিতার কথা শোনো, যিনি তোমাকে জীবন দিয়েছেন, \\q আর তোমার মাতা যখন বৃদ্ধা হন, তখন তাঁকে তুচ্ছ কোরো না।",
+          "B": "যে পিতা তোমাকে জীবন দিয়েছেন, তাঁর কথা শোনো, \\q আর তোমার মা বুড়ো হলে তাঁকে অবহেলা কোরো না।",
+          "R": "তোমার বাবার কথা শোনো, যিনি তোমাকে জীবন দিয়েছেন। \\q তোমার মা বুড়ো হলে তাঁকে তুচ্ছ কোরো না।"
         }
       },
       "decisions": [
@@ -9090,6 +9437,28 @@
             "\"اسمع لأبيك الذي ولدك\""
           ],
           "reason": "Literal keeps the Hebrew demonstrative (\"this one who begot you\") and the Hebrew \"for/when she is old\"; the plainest wording would repeat the Van Dyck line word for word.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "register",
+          "tokens": [
+            "o200230220021",
+            "o200230220091"
+          ],
+          "choice": "honorific \"যিনি\", \"তাঁকে\" for the father and the mother",
+          "alternatives": [
+            "plain \"যে\", \"তাকে\""
+          ],
+          "reason": "The verse echoes the command to honour father and mother (m1); a son speaks of his own parents with honorific forms in Bengali, as the Hindi does. A father spoken of in general (verse 24) stays plain.",
           "uncertain": false,
           "footnote": false
         }
@@ -9353,6 +9722,11 @@
           "L": "Koop waarheid en verkoop [haar] niet, \\q wijsheid en tucht en inzicht.",
           "B": "Koop de waarheid en verkoop haar nooit; \\q verwerf wijsheid, tucht en inzicht.",
           "R": "Waarheid is het waard ervoor te betalen, dus verwerf haar en geef haar nooit op. \\q Doe hetzelfde met wijsheid, correctie en inzicht."
+        },
+        "bn": {
+          "L": "সত্য কেনো আর [তা] বিক্রি কোরো না; \\q প্রজ্ঞা, শাসন ও বোধ [কেনো]।",
+          "B": "সত্য কিনে নাও আর কখনও তা বিক্রি কোরো না; \\q প্রজ্ঞা, শিক্ষা আর বোধ অর্জন করো।",
+          "R": "সত্যের জন্য দাম দেওয়াও ঠিক, তাই তা লাভ করো, আর কখনও ছেড়ে দিয়ো না। \\q জ্ঞান, সংশোধন আর বুদ্ধির বেলাতেও তা-ই করো।"
         }
       },
       "decisions": [
@@ -9785,6 +10159,11 @@
           "L": "Zeer verheugt zich [de] vader van een rechtvaardige, \\q en [wie] een wijze verwekt, is blij met hem.",
           "B": "De vader van een rechtvaardige zoon zal vol vreugde zijn; \\q een man met een wijze zoon zal blij met hem zijn.",
           "R": "Een vader is heel gelukkig als zijn zoon doet wat goed is. \\q Hij is trots als zijn zoon wijs is."
+        },
+        "bn": {
+          "L": "ধার্মিক [পুত্রের] পিতা খুব উল্লাস করবে, \\q আর যে জ্ঞানী [পুত্রের] জন্ম দেয়, সে তাকে নিয়ে আনন্দিত হবে।",
+          "B": "ধার্মিক পুত্রের পিতা আনন্দে ভরে যাবে; \\q যার পুত্র জ্ঞানী, সে তাকে নিয়ে খুশি থাকবে।",
+          "R": "ছেলে যখন ঠিক কাজ করে, তখন বাবা খুব খুশি হয়। \\q ছেলে যখন জ্ঞানী হয়, তখন বাবা তাকে নিয়ে গর্ব করে।"
         }
       },
       "decisions": [
@@ -10075,6 +10454,11 @@
           "L": "Laten je vader en je moeder blij zijn, \\q en laat zij die je gebaard heeft, juichen.",
           "B": "Laat je vader en moeder blij zijn; \\q laat haar juichen die je ter wereld bracht.",
           "R": "Maak dus je vader en moeder gelukkig. \\q Breng vreugde aan de moeder die je ter wereld bracht."
+        },
+        "bn": {
+          "L": "তোমার পিতা ও তোমার মাতা আনন্দিত হোন, \\q আর যিনি তোমাকে জন্ম দিয়েছেন, তিনি উল্লাস করুন।",
+          "B": "তোমার বাবা-মা খুশি হোন; \\q যিনি তোমাকে জন্ম দিয়েছেন, তিনি আনন্দ করুন।",
+          "R": "তাই তোমার বাবা-মাকে খুশি করো। \\q যে মা তোমাকে জন্ম দিয়েছেন, তাঁকে আনন্দ দাও।"
         }
       },
       "decisions": [
@@ -10363,6 +10747,11 @@
           "L": "Mijn zoon, geef mij je hart, \\q en laten je ogen mijn wegen in acht nemen.",
           "B": "Geef mij je hart, mijn zoon, \\q en laat je ogen letten op mijn wegen.",
           "R": "Mijn zoon, let goed op mij. \\q Kijk hoe ik leef en volg mijn voorbeeld."
+        },
+        "bn": {
+          "L": "হে আমার পুত্র, তোমার হৃদয় আমাকে দাও, \\q আর তোমার চোখ আমার পথগুলো লক্ষ করুক।",
+          "B": "হে আমার পুত্র, তোমার মন আমাকে দাও, \\q আর তোমার চোখ আমার পথের দিকে তাকিয়ে থাকুক।",
+          "R": "বাছা, আমার কথায় মন দাও। \\q আমি কীভাবে জীবন কাটাই, তা লক্ষ করো, আর আমার আদর্শ মেনে চলো।"
         }
       },
       "decisions": [
@@ -10724,6 +11113,11 @@
           "L": "Want een hoer [is] een diepe kuil, \\q en een vreemde vrouw [is] een nauwe put.",
           "B": "Een prostituee is een diepe kuil; \\q een vreemde vrouw is een nauwe put.",
           "R": "Een prostituee is als een diepe kuil waar je in valt. \\q Een vrouw die bij een andere man hoort, is als een nauwe put waar je niet uit kunt klimmen."
+        },
+        "bn": {
+          "L": "কারণ বেশ্যা গভীর গর্ত, \\q আর পর-নারী সরু কুয়ো।",
+          "B": "বেশ্যা এক গভীর গর্ত; \\q পর-নারী এক সরু কুয়ো।",
+          "R": "পতিতা এমন গভীর গর্তের মতো, যাতে তুমি পড়ে যাও। \\q যে নারী অন্য পুরুষের, সে এমন সরু কুয়োর মতো, যা থেকে তুমি উঠে আসতে পারবে না।"
         }
       },
       "decisions": [
@@ -11050,6 +11444,26 @@
           "reason": "Zoals in het Engels: verduidelijkt voor lezers van nu.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200230270041",
+            "o200230270071"
+          ],
+          "choice": "\"বেশ্যা\" (Literal, Balanced), \"পতিতা\" (Readable); \"পর-নারী\" (Literal, Balanced)",
+          "alternatives": [],
+          "reason": "These are the women of chapters 5-7 (m1); the glossary gives \"বেশ্যা\" at Literal and Balanced and \"পতিতা\" at Readable (Terms §12.1), the foreign woman is \"পর-নারী\" as in 22:14, and Readable follows the English. Plain forms for both.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -11249,6 +11663,11 @@
           "L": "Ja, zij ligt op de loer als een rover \\q en vermeerdert de trouwelozen onder [de] mensen.",
           "B": "Ze ligt op de loer als een rover \\q en maakt veel mannen ontrouw.",
           "R": "Ze wacht om mannen te vangen, als een rover. \\q Door haar breken veel mannen hun belofte aan hun vrouw."
+        },
+        "bn": {
+          "L": "সে-ও ডাকাতের মতো ওত পেতে থাকে, \\q আর মানুষের মধ্যে বিশ্বাসঘাতকদের সংখ্যা বাড়ায়।",
+          "B": "সে ডাকাতের মতো ওত পেতে বসে থাকে \\q আর অনেক পুরুষকে অবিশ্বস্ত করে তোলে।",
+          "R": "সে ডাকাতের মতো পুরুষদের ধরার জন্য অপেক্ষা করে। \\q তার জন্য অনেক পুরুষ নিজের স্ত্রীকে দেওয়া কথা ভেঙে ফেলে।"
         }
       },
       "decisions": [
@@ -11543,6 +11962,11 @@
           "L": "Wie heeft ach? Wie heeft wee? Wie heeft twist? Wie heeft klacht? \\q Wie heeft wonden zonder reden? \\q Wie heeft doffe ogen?",
           "B": "Wie heeft ellende? Wie heeft verdriet? Wie maakt altijd ruzie? Wie klaagt altijd? \\q Wie heeft blauwe plekken zonder reden? \\q Wie heeft bloeddoorlopen ogen?",
           "R": "Wie zit in de problemen? Wie is ellendig? Wie maakt altijd ruzie en klaagt? \\q Wie raakt zonder reden gewond? \\q Wiens ogen zijn rood en wazig?"
+        },
+        "bn": {
+          "L": "কার দুর্ভোগ? কার দুঃখ? কার ঝগড়া? কার নালিশ? \\q কার অকারণ ক্ষত? \\q কার চোখ ঘোলাটে?",
+          "B": "কার বিপদ? কে দুর্দশায়? কে সবসময় মারামারি করে? কে সবসময় নালিশ করে? \\q কার গায়ে অকারণে আঘাতের দাগ? \\q কার চোখ লাল?",
+          "R": "কে বিপদে আছে? কে দুঃখী? কে সবসময় মারামারি আর নালিশ করে? \\q কে অকারণে আঘাত পায়? \\q কার চোখ লাল আর ঝাপসা?"
         }
       },
       "decisions": [
@@ -11677,6 +12101,28 @@
           "alternatives": [],
           "reason": "Le-mi 'oy, le-mi 'avoy, cries of woe; chakhlilut 'enayim, dark or red eyes.",
           "uncertain": true,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200230290011",
+            "o200230290021",
+            "o200230290141",
+            "o200230290151"
+          ],
+          "choice": "a string of questions; \"ঘোলাটে\" (Literal), \"লাল\" (Balanced, Readable) eyes",
+          "alternatives": [],
+          "reason": "The poem on drunkenness opens with a riddle (m1), kept as a string of questions at every level. The dull eyes are dull or red from wine (m3).",
+          "uncertain": false,
           "footnote": false
         }
       ],
@@ -12036,6 +12482,11 @@
           "L": "Die laat bij de wijn blijven zitten, \\q die gaan om gemengde wijn te proeven.",
           "B": "Die tot laat bij de wijn zitten, \\q die op zoek gaan naar gekruide drank.",
           "R": "Het zijn mensen die tot diep in de nacht wijn drinken. \\q Ze proberen steeds andere soorten sterke drank."
+        },
+        "bn": {
+          "L": "যারা দ্রাক্ষারসের কাছে দেরি করে বসে থাকে, \\q যারা মেশানো দ্রাক্ষারস চেখে দেখতে যায়।",
+          "B": "যারা দ্রাক্ষারস নিয়ে অনেক রাত পর্যন্ত বসে থাকে, \\q যারা মশলা-মেশানো পানীয়ের খোঁজে যায়।",
+          "R": "এরা সেই লোক, যারা অনেক রাত পর্যন্ত মদ খায়। \\q তারা নানা রকম কড়া মদ চেখে দেখতে থাকে।"
         }
       },
       "decisions": [
@@ -12126,6 +12577,24 @@
             "\"النبيذ\""
           ],
           "reason": "\"الخمر\" is the general Arabic word for wine as a drink that intoxicates, which is the point of the poem; \"النبيذ\" is the modern word for the product. It is treated as feminine, as standard usage has it.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200230300061"
+          ],
+          "choice": "\"মেশানো দ্রাক্ষারস\" (Literal); \"মশলা-মেশানো পানীয়\" (Balanced)",
+          "alternatives": [],
+          "reason": "Mixed wine is wine blended with spices (m1); Literal keeps \"mixed\" and Balanced says \"spiced\", as the English.",
           "uncertain": false,
           "footnote": false
         }
@@ -12351,6 +12820,11 @@
           "L": "Kijk niet naar de wijn als hij rood is, \\q als hij in de beker fonkelt, \\q [als] hij soepel naar binnen glijdt.",
           "B": "Staar niet naar de rode wijn \\q zoals hij glanst in de beker \\q en zo makkelijk naar binnen glijdt.",
           "R": "Staar niet naar rode wijn die in een beker fonkelt. \\q Hij drinkt makkelijk weg."
+        },
+        "bn": {
+          "L": "দ্রাক্ষারস যখন লাল, তখন তার দিকে তাকিয়ো না, \\q যখন তা পানপাত্রে তার ঝিলিক দেয়, \\q [যখন] তা মসৃণভাবে নেমে যায়।",
+          "B": "লাল দ্রাক্ষারসের দিকে চেয়ে থেকো না, \\q যখন তা পাত্রে ঝকমক করে \\q আর এত সহজে গলা দিয়ে নেমে যায়।",
+          "R": "পেয়ালায় ঝকমক করা লাল মদের দিকে তাকিয়ে থেকো না। \\q তা সহজেই গলা দিয়ে নেমে যায়।"
         }
       },
       "decisions": [
@@ -12691,6 +13165,11 @@
           "L": "Op het eind bijt hij als een slang \\q en steekt als een adder.",
           "B": "Maar ten slotte bijt hij als een slang \\q en slaat toe als een adder.",
           "R": "Maar later doet hij je pijn als de beet van een giftige slang."
+        },
+        "bn": {
+          "L": "শেষে তা সাপের মতো কামড়ায় \\q আর কালসাপের মতো দংশন করে।",
+          "B": "কিন্তু শেষে তা সাপের মতো কামড়ায় \\q আর কালসাপের মতো ছোবল মারে।",
+          "R": "কিন্তু পরে তা বিষাক্ত সাপের কামড়ের মতো তোমাকে কষ্ট দেয়।"
         }
       },
       "decisions": [
@@ -12948,6 +13427,11 @@
           "L": "Je ogen zullen vreemde [dingen] zien, \\q en je hart zal verdraaide dingen spreken.",
           "B": "Je ogen zullen vreemde dingen zien, \\q en je hoofd zal warrige en verdraaide dingen zeggen.",
           "R": "Je ziet dingen die er niet zijn. \\q Je zegt dingen die nergens op slaan."
+        },
+        "bn": {
+          "L": "তোমার চোখ অদ্ভুত [জিনিস] দেখবে, \\q আর তোমার হৃদয় বিকৃত কথা বলবে।",
+          "B": "তোমার চোখ অদ্ভুত সব দৃশ্য দেখবে, \\q আর তোমার মন এলোমেলো, বাঁকা কথা বলবে।",
+          "R": "যা নেই, তুমি তা-ও দেখতে পাবে। \\q তুমি এমন কথা বলবে, যার কোনো মানে নেই।"
         }
       },
       "decisions": [
@@ -13225,6 +13709,11 @@
           "L": "En je zult zijn als [iemand die] midden in de zee ligt, \\q als [iemand die] boven op een mast ligt.",
           "B": "Je zult zijn als iemand die midden op zee slaapt, \\q als iemand die boven in de mast van een schip ligt.",
           "R": "Je wordt duizelig, alsof je op een schip ver op zee ligt \\q of boven in de hoge mast ervan."
+        },
+        "bn": {
+          "L": "আর তুমি তার মতো হবে, [যে] সমুদ্রের বুকে শুয়ে থাকে, \\q তার মতো, [যে] মাস্তুলের চূড়ায় শুয়ে থাকে।",
+          "B": "তুমি এমন লোকের মতো হবে, যে মাঝসমুদ্রে ঘুমিয়ে আছে, \\q যে জাহাজের মাস্তুলের মাথায় শুয়ে আছে।",
+          "R": "তোমার মাথা ঘুরবে, যেন তুমি মাঝসমুদ্রে কোনো জাহাজে শুয়ে আছ, \\q বা তার উঁচু খুঁটির মাথায়।"
         }
       },
       "decisions": [
@@ -13512,6 +14001,11 @@
           "L": "[Je zult zeggen:] \"Ze sloegen mij, [maar] ik had geen pijn; \\q ze ranselden mij, [maar] ik merkte [het] niet. \\q Wanneer word ik wakker? \\q Ik zal het weer doen; ik zal hem nog eens zoeken.\"",
           "B": "\"Ze hebben me geslagen\", zul je zeggen, \"maar ik had geen pijn; \\q ze hebben me afgeranseld, maar ik voelde het niet. \\q Wanneer word ik wakker? \\q Ik ga nog een borrel zoeken.\"",
           "R": "Je zult zeggen: \"Iemand heeft me geslagen, maar het deed geen pijn. \\q Ze hebben me afgeranseld, maar ik voelde niets. \\q Wanneer word ik wakker? Ik wil nog wat drinken!\""
+        },
+        "bn": {
+          "L": "[তুমি বলবে,] \"তারা আমাকে মারল, [কিন্তু] আমি ব্যথা পেলাম না; \\q তারা আমাকে পেটাল, [কিন্তু] আমি টের পেলাম না। \\q আমি কখন জাগব? \\q আমি আবার তা করব; আমি আবার তা খুঁজব।\"",
+          "B": "\"ওরা আমাকে মেরেছে,\" তুমি বলবে, \"কিন্তু আমার লাগেনি; \\q ওরা আমাকে পিটিয়েছে, কিন্তু আমি টের পাইনি। \\q আমি কখন জাগব? \\q আমি গিয়ে আরেক পাত্র খুঁজব।\"",
+          "R": "তুমি বলবে, \"কেউ আমাকে মেরেছে, কিন্তু ব্যথা লাগেনি। \\q ওরা আমাকে পিটিয়েছে, কিন্তু আমি কিছুই টের পাইনি। \\q আমি কখন জাগব? আমার আরেক পাত্র মদ চাই!\""
         }
       },
       "decisions": [
@@ -13761,6 +14255,26 @@
           "choice": "nog een borrel / nog wat drinken",
           "alternatives": [],
           "reason": "Zoals in het Engels: verduidelijkt voor lezers van nu.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "supplied_words",
+          "tokens": [
+            "o200230350011",
+            "o200230350111"
+          ],
+          "choice": "\"[তুমি বলবে,]\" (Literal); the drinker's words in quotation marks",
+          "alternatives": [],
+          "reason": "The drinker speaks in the last verse (m1); as in the English, Literal supplies \"you will say\" in brackets, and the quotation marks open and close where the English ones do.",
           "uncertain": false,
           "footnote": false
         }

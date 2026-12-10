@@ -122,6 +122,11 @@
           "L": "[De] overleggingen [van het] hart behoren de mens toe, \\q maar van {{divine_name:de HEER|Jahwe}} [komt het] antwoord [van de] tong.",
           "B": "Mensen maken plannen in hun hoofd, \\q maar het juiste antwoord komt van {{divine_name:de HEER|Jahwe}}.",
           "R": "Mensen kunnen plannen wat ze willen zeggen. \\q Maar {{divine_name:de HEER|Jahwe}} beslist wat ze werkelijk zeggen."
+        },
+        "bn": {
+          "L": "হৃদয়ের পরিকল্পনা মানুষের [নিজের], \\q কিন্তু জিভের উত্তর {{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} কাছ থেকে [আসে]।",
+          "B": "মানুষ মনে মনে পরিকল্পনা করে, \\q কিন্তু ঠিক উত্তরটি আসে {{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} কাছ থেকে।",
+          "R": "মানুষ আগে থেকে ভেবে রাখতে পারে কী বলবে। \\q কিন্তু সে আসলে কী বলবে, তা ঠিক করেন {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}}।"
         }
       },
       "decisions": [
@@ -326,6 +331,67 @@
           "choice": "\"ਜੀਭ ਦਾ ਉੱਤਰ\"",
           "alternatives": [],
           "reason": "Ma'aneh lashon, what the tongue actually answers.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "o200160010043"
+          ],
+          "choice": "no deity_pronoun span; honorific \"তিনি\", \"তাঁর\", \"তাঁকে\" for God",
+          "alternatives": [
+            "a deity_pronoun span"
+          ],
+          "reason": "The Bengali script has no capital letters, so the deity_pronoun setting has nothing to change and the Bengali has no deity_pronoun spans in chapter 16 (Style §4, §8). Respect for God is carried by the honorific pronoun and verb forms (\"তিনি ... করেন\").",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-2",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "o200160010012"
+          ],
+          "choice": "no gender spans on pronouns in chapter 16",
+          "alternatives": [
+            "a gender span on the pronoun"
+          ],
+          "reason": "Where the English Literal offers \"they\" or \"he\", \"their\" or \"his\", the Bengali \"সে\", \"তার\", \"তাকে\", \"নিজের\" are the same for a man or a woman, and \"মানুষ\", \"লোক\" are already inclusive, so Bengali needs no span (Style §8).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-3",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160010031"
+          ],
+          "choice": "heart: \"হৃদয়\" (Literal); \"মন\" (Balanced, Readable)",
+          "alternatives": [
+            "\"হৃদয়\" at every level"
+          ],
+          "reason": "The shared choice for Proverbs, as in Ecclesiastes (Terms §2): the Hebrew heart is the seat of thought and plans, which Bengali calls \"মন\"; Literal keeps the image.",
           "uncertain": false,
           "footnote": false
         }
@@ -567,6 +633,11 @@
           "L": "Alle wegen van een mens [zijn] zuiver in zijn eigen ogen, \\q maar {{divine_name:de HEER|Jahwe}} weegt [de] geesten.",
           "B": "Mensen vinden al hun wegen zuiver, \\q maar {{divine_name:de HEER|Jahwe}} weegt de beweegredenen.",
           "R": "Mensen denken altijd dat ze goed doen. \\q Maar {{divine_name:de HEER|Jahwe}} weet waarom ze de dingen echt doen."
+        },
+        "bn": {
+          "L": "মানুষের সব পথ তার নিজের চোখে শুদ্ধ, \\q কিন্তু {{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} আত্মাগুলিকে ওজন করেন।",
+          "B": "মানুষ ভাবে তার সব পথই শুদ্ধ, \\q কিন্তু {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} মনের উদ্দেশ্য ওজন করেন।",
+          "R": "মানুষ সবসময় ভাবে সে ঠিক কাজই করছে। \\q কিন্তু {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} জানেন, সে আসলে কেন সেসব করে।"
         }
       },
       "decisions": [
@@ -795,6 +866,25 @@
             "a gender span naming both women and men"
           ],
           "reason": "Dutch generic wie, iemand and ieder take hij and zijn for anyone; naming both sexes here would be heavy and add nothing to the sense.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160020062",
+            "o200160020071"
+          ],
+          "choice": "\"আত্মাগুলিকে ওজন করেন\" (Literal); \"মনের উদ্দেশ্য ওজন করেন\" (Balanced)",
+          "alternatives": [],
+          "reason": "Weighing the spirits means examining motives (meaning m1); Balanced says so, Literal keeps the image.",
           "uncertain": false,
           "footnote": false
         }
@@ -1052,6 +1142,11 @@
           "L": "Wentel je werken op {{divine_name:de HEER|Jahwe}}, \\q en je plannen zullen tot stand komen.",
           "B": "Vertrouw wat je doet toe aan {{divine_name:de HEER|Jahwe}}, \\q en je plannen zullen vaststaan.",
           "R": "Vertrouw {{divine_name:de HEER|Jahwe}} alles toe wat je doet, \\q en je plannen zullen slagen."
+        },
+        "bn": {
+          "L": "তোমার কাজগুলি {{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} উপরে গড়িয়ে দাও, \\q তাতে তোমার পরিকল্পনাগুলি স্থির হবে।",
+          "B": "তুমি যা কিছু করো, তা {{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} হাতে তুলে দাও, \\q তাহলে তোমার পরিকল্পনা দৃঢ় থাকবে।",
+          "R": "তুমি যা কিছু করো, সব বিষয়ে {{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} উপর ভরসা রাখো, \\q তাহলে তোমার পরিকল্পনা সফল হবে।"
         }
       },
       "decisions": [
@@ -1324,6 +1419,25 @@
           "reason": "Literal keeps the Hebrew picture of rolling a load onto another (m1); Balanced and Readable give the sense, \"hand over\", \"trust\".",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160030011"
+          ],
+          "choice": "\"গড়িয়ে দাও\"",
+          "alternatives": [
+            "\"সমর্পণ করো\""
+          ],
+          "reason": "Literal keeps the Hebrew image of rolling a load onto someone; Balanced and Readable say what it means, entrusting (meaning m1).",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -1564,6 +1678,11 @@
           "L": "{{divine_name:de HEER|Jahwe}} heeft alles gemaakt voor zijn doel, \\q ook [de] goddeloze voor [de] dag [van het] onheil.",
           "B": "{{divine_name:de HEER|Jahwe}} heeft alles gemaakt voor zijn eigen bestemming, \\q zelfs de goddeloze voor de dag van de ramp.",
           "R": "{{divine_name:de HEER|Jahwe}} heeft alles met een reden gemaakt. \\q Ook slechte mensen zullen een dag van onheil tegemoet gaan."
+        },
+        "bn": {
+          "L": "{{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} প্রত্যেকটি জিনিস তার উদ্দেশ্যের জন্য তৈরি করেছেন, \\q এমনকি দুষ্টকেও বিপদের দিনের জন্য।",
+          "B": "{{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} সবকিছু তার নিজের পরিণতির জন্য তৈরি করেছেন, \\q দুষ্টকেও দুর্যোগের দিনের জন্য।",
+          "R": "{{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} সবকিছু কোনো একটা কারণে তৈরি করেছেন। \\q দুষ্ট লোকদেরও একদিন বিপদের মুখে পড়তে হবে।"
         }
       },
       "decisions": [
@@ -1660,6 +1779,24 @@
             "奸恶的人"
           ],
           "reason": "The Psalter's forms, kept through these chapters (see 10:3).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160040042"
+          ],
+          "choice": "\"উদ্দেশ্য\" (Literal); \"পরিণতি\" (Balanced)",
+          "alternatives": [],
+          "reason": "The word means a thing's answer or end (meaning m1): Literal reads it as purpose, Balanced as the end it comes to, as the English does.",
           "uncertain": false,
           "footnote": false
         }
@@ -1920,6 +2057,11 @@
           "L": "Ieder die hoogmoedig van hart [is], [is] voor {{divine_name:de HEER|Jahwe}} een gruwel; \\q hand op hand: hij blijft niet ongestraft.",
           "B": "{{divine_name:de HEER|Jahwe}} verafschuwt alle hoogmoedigen van hart; \\q wees er zeker van: ze ontgaan hun straf niet.",
           "R": "{{divine_name:de HEER|Jahwe}} haat trotse mensen. \\q Je kunt er zeker van zijn dat ze gestraft worden."
+        },
+        "bn": {
+          "L": "যে কেউ হৃদয়ে অহংকারী, [সে] {{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} কাছে ঘৃণ্য; \\q নিশ্চিত জেনো, সে শাস্তি এড়াতে পারবে না।",
+          "B": "{{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} অহংকারী মনের সব লোককে ঘৃণা করেন; \\q নিশ্চিত জেনো, তারা শাস্তি থেকে রেহাই পাবে না।",
+          "R": "{{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} অহংকারী লোকদের ঘৃণা করেন। \\q নিশ্চিত জেনো, তারা শাস্তি পাবেই।"
         }
       },
       "decisions": [
@@ -2101,6 +2243,48 @@
             "a gender span naming both women and men"
           ],
           "reason": "Dutch generic wie, iemand and ieder take hij and zijn for anyone; naming both sexes here would be heavy and add nothing to the sense.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160050011"
+          ],
+          "choice": "abomination: \"ঘৃণ্য\" (Literal); \"ঘৃণা করেন\" (Balanced, Readable)",
+          "alternatives": [
+            "\"জঘন্য\""
+          ],
+          "reason": "The first \"abomination to the LORD\" in these chapters; the same wording is kept through chapters 16-20.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-2",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160050061",
+            "o200160050071",
+            "o200160050072"
+          ],
+          "choice": "\"নিশ্চিত জেনো\"",
+          "alternatives": [
+            "\"হাতে হাত দিয়ে\""
+          ],
+          "reason": "\"Hand to hand\" is an assurance, \"be sure\" (meaning m1); a literal \"hand to hand\" means nothing in Bengali.",
           "uncertain": false,
           "footnote": false
         }
@@ -2339,6 +2523,11 @@
           "L": "Door trouwe liefde en waarheid wordt ongerechtigheid verzoend, \\q en door [de] vreze van {{divine_name:de HEER|Jahwe}} wijkt [men] van het kwaad.",
           "B": "Trouwe liefde en waarheid maken onrecht goed, \\q en door ontzag voor {{divine_name:de HEER|Jahwe}} keren mensen zich af van het kwaad.",
           "R": "Trouwe liefde en waarheid nemen schuld weg. \\q {{divine_name:de HEER|Jahwe}} met ontzag eren houdt mensen ervan af kwaad te doen."
+        },
+        "bn": {
+          "L": "অটল প্রেম ও বিশ্বস্ততা দিয়ে অধর্মের প্রায়শ্চিত্ত হয়, \\q আর {{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} ভয় দিয়ে [মানুষ] মন্দ থেকে সরে যায়।",
+          "B": "অটল প্রেম ও বিশ্বস্ততায় অন্যায়ের প্রায়শ্চিত্ত হয়, \\q আর {{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} ভয়ে মানুষ মন্দ পথ থেকে দূরে থাকে।",
+          "R": "বিশ্বস্ত ভালোবাসা আর সততা দোষ মুছে দেয়। \\q {{divine_name:সদাপ্রভুকে|ইয়াহ্‌ওয়েকে}} ভক্তিভরে সম্মান করলে মানুষ মন্দ কাজ থেকে দূরে থাকে।"
         }
       },
       "decisions": [
@@ -2645,6 +2834,48 @@
           "reason": "In a saying about how people live, the word means that guilt is covered and dealt with, not a rite at the altar (as the English decision says); \"遮盖\" keeps the Hebrew picture without the sacrificial \"赎罪\" of the glossary.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160060012",
+            "o200160060022"
+          ],
+          "choice": "hesed and emet: \"অটল প্রেম ও বিশ্বস্ততা\" (Literal, Balanced); \"বিশ্বস্ত ভালোবাসা আর সততা\" (Readable)",
+          "alternatives": [
+            "\"দয়া ও সত্য\""
+          ],
+          "reason": "The shared Proverbs pair (Terms §2: hesed অটল প্রেম, faithfulness বিশ্বস্ততা); Readable uses everyday words, as the English \"faithful love and truth\".",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-2",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160060053",
+            "o200160060061"
+          ],
+          "choice": "fear of the LORD: \"ভয়\" (Literal, Balanced); \"ভক্তিভরে সম্মান করা\" (Readable)",
+          "alternatives": [],
+          "reason": "Terms §2: the fear of the LORD is \"সদাপ্রভুর ভয়\" at Literal and Balanced and an act of reverence at Readable, as the English \"honoring ... with awe\".",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -2934,6 +3165,11 @@
           "L": "Als {{divine_name:de HEER|Jahwe}} behagen heeft in de wegen van een mens, \\q laat {{deity_pronoun:hij|Hij}} zelfs zijn vijanden met hem in vrede leven.",
           "B": "Als {{divine_name:de HEER|Jahwe}} blij is met hoe iemand leeft, \\q laat {{deity_pronoun:hij|Hij}} zelfs diens vijanden vrede met hem sluiten.",
           "R": "Als {{divine_name:de HEER|Jahwe}} blij is met de manier waarop mensen leven, \\q kan {{deity_pronoun:hij|Hij}} zelfs hun vijanden tot vrienden maken."
+        },
+        "bn": {
+          "L": "যখন {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} কোনো মানুষের পথে সন্তুষ্ট হন, \\q তখন তিনি তার শত্রুদেরও তার সঙ্গে শান্তিতে রাখেন।",
+          "B": "যখন {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} কারও জীবনযাপনে সন্তুষ্ট হন, \\q তখন তিনি তার শত্রুদের সঙ্গেও তার মিলন ঘটিয়ে দেন।",
+          "R": "যখন {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} মানুষের চলাফেরায় খুশি হন, \\q তখন তিনি তাদের শত্রুদেরও তাদের বন্ধু করে দিতে পারেন।"
         }
       },
       "decisions": [
@@ -3064,6 +3300,27 @@
             "a gender span naming both women and men"
           ],
           "reason": "Dutch generic wie, iemand and ieder take hij and zijn for anyone; naming both sexes here would be heavy and add nothing to the sense.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160070071"
+          ],
+          "choice": "honorific \"তিনি\" as the subject of the second line",
+          "alternatives": [
+            "plain \"সে\" (the person)"
+          ],
+          "reason": "The subject of \"makes peace\" may be the LORD or the person (meaning m1); the honorific verb follows the English and Hindi in reading it as the LORD.",
           "uncertain": false,
           "footnote": false
         }
@@ -3330,6 +3587,11 @@
           "L": "Beter [is] weinig met gerechtigheid \\q dan grote inkomsten zonder recht.",
           "B": "Beter een beetje eerlijk verdiend \\q dan een fortuin gemaakt door onrecht.",
           "R": "Het is beter een beetje geld te hebben dat je eerlijk hebt gekregen \\q dan veel dat je door bedrog hebt gekregen."
+        },
+        "bn": {
+          "L": "ধার্মিকতার সঙ্গে অল্প [থাকা] ভালো, \\q ন্যায় ছাড়া বিপুল আয়ের চেয়ে।",
+          "B": "সৎভাবে উপার্জন করা অল্প \\q অন্যায়ভাবে গড়া বিপুল সম্পদের চেয়ে ভালো।",
+          "R": "সৎভাবে রোজগার করা অল্প টাকা \\q ঠকিয়ে রোজগার করা অনেক টাকার চেয়ে ভালো।"
         }
       },
       "decisions": [
@@ -3419,6 +3681,24 @@
           "choice": "as 15:16",
           "alternatives": [],
           "reason": "The same 'better a little' frame.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L"
+          ],
+          "category": "word_order",
+          "tokens": [
+            "o200160080011",
+            "o200160080041"
+          ],
+          "choice": "the comparison after the main clause",
+          "alternatives": [],
+          "reason": "Literal keeps the Hebrew's order of the two lines, \"better ... than ...\", by placing the \"-এর চেয়ে\" phrase after the main clause, a word order Bengali verse allows.",
           "uncertain": false,
           "footnote": false
         }
@@ -3654,6 +3934,11 @@
           "L": "Het hart van een mens bedenkt zijn weg, \\q maar {{divine_name:de HEER|Jahwe}} richt zijn schrede.",
           "B": "Mensen stippelen hun koers uit in hun hoofd, \\q maar het is {{divine_name:de HEER|Jahwe}} die hun stappen leidt.",
           "R": "Mensen maken plannen voor hun leven. \\q Maar {{divine_name:de HEER|Jahwe}} beslist waar ze heen gaan."
+        },
+        "bn": {
+          "L": "মানুষের হৃদয় তার পথের পরিকল্পনা করে, \\q কিন্তু {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} তার পদক্ষেপ স্থির করেন।",
+          "B": "মানুষ মনে মনে নিজের পথের ছক কষে, \\q কিন্তু তার পদক্ষেপ পরিচালনা করেন {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} নিজে।",
+          "R": "মানুষ নিজের জীবনের জন্য পরিকল্পনা করে। \\q কিন্তু সে কোথায় যাবে, তা ঠিক করেন {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}}।"
         }
       },
       "decisions": [
@@ -4010,6 +4295,11 @@
           "L": "Een godsspraak [is] op [de] lippen [van de] koning; \\q in het oordeel zal zijn mond [het recht] niet verraden.",
           "B": "De woorden van een koning zijn als een godsspraak; \\q als hij recht spreekt, mag zijn mond niet falen.",
           "R": "Als een koning een besluit neemt, is het alsof God spreekt. \\q Daarom moet hij altijd eerlijk zijn."
+        },
+        "bn": {
+          "L": "রাজার ঠোঁটে ঐশ্বরিক সিদ্ধান্ত [থাকে]; \\q বিচারে তাঁর মুখ বিশ্বাসঘাতকতা করবে না।",
+          "B": "রাজার কথা যেন ঐশ্বরিক বাণী; \\q বিচার করার সময় তাঁর মুখ যেন ভুল না করে।",
+          "R": "রাজা যখন কোনো সিদ্ধান্ত দেন, তখন মনে হয় যেন ঈশ্বর কথা বলছেন। \\q তাই তাঁকে সবসময় ন্যায্য হতে হবে।"
         }
       },
       "decisions": [
@@ -4260,6 +4550,67 @@
           "reason": "The meaning decision reads it in a good sense, a decision with divine authority; \"عرافة\" would say a forbidden practice, and \"وحي\" is avoided because of its Islamic technical sense.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "register",
+          "tokens": [
+            "o200160100041"
+          ],
+          "choice": "honorific \"তাঁর\", \"তাঁকে\", \"দেন\" for the king",
+          "alternatives": [
+            "plain \"তার\" as the Hindi"
+          ],
+          "reason": "Kings take honorific forms in Bengali (Style §5), also in the proverbs about kings in chapters 16-20.",
+          "uncertain": true,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-2",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160100011"
+          ],
+          "choice": "\"ঐশ্বরিক সিদ্ধান্ত\" (Literal); \"ঐশ্বরিক বাণী\" (Balanced)",
+          "alternatives": [
+            "\"দৈববাণী\"",
+            "\"মন্ত্র\""
+          ],
+          "reason": "The word is divination, here a decision with divine authority (meaning m1); \"দৈববাণী\" is kept for the prophets' oracle (massa), and \"মন্ত্র\" sounds like sorcery.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-3",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160100061",
+            "o200160100071"
+          ],
+          "choice": "\"বিশ্বাসঘাতকতা করবে না\" (Literal); \"যেন ভুল না করে\" (Balanced)",
+          "alternatives": [],
+          "reason": "The Hebrew can be a statement or an obligation (meaning m2); Literal keeps the future, Balanced and Readable read it as what a king must do, as the English.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -4487,6 +4838,11 @@
           "L": "Een zuivere balans en weegschaal behoren {{divine_name:de HEER|Jahwe}} toe; \\q alle gewichten in [de] zak [zijn] {{deity_pronoun:zijn|Zijn}} werk.",
           "B": "Eerlijke weegschalen en balansen zijn van {{divine_name:de HEER|Jahwe}}; \\q elk gewicht in de zak is {{deity_pronoun:zijn|Zijn}} zaak.",
           "R": "{{divine_name:de HEER|Jahwe}} wil dat mensen eerlijke weegschalen gebruiken. \\q Hij geeft om elk gewicht dat ze gebruiken."
+        },
+        "bn": {
+          "L": "ন্যায্য দাঁড়িপাল্লা ও তুলাদণ্ড {{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}}; \\q থলির সব বাটখারা তাঁর কাজ।",
+          "B": "সঠিক দাঁড়িপাল্লা ও নিক্তি {{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} জিনিস; \\q থলির প্রতিটি বাটখারার দিকে তাঁর নজর থাকে।",
+          "R": "{{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} চান, মানুষ যেন সৎ দাঁড়িপাল্লা ব্যবহার করে। \\q তারা যে বাটখারা ব্যবহার করে, তার প্রত্যেকটির খোঁজ তিনি রাখেন।"
         }
       },
       "decisions": [
@@ -4581,6 +4937,26 @@
             "{{deity_pronoun:他|祂}}在意"
           ],
           "reason": "The English Readable starts its second sentence with an unspanned \"He\"; Chinese carries the subject on, so the settings match the English.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160110011",
+            "o200160110071"
+          ],
+          "choice": "\"দাঁড়িপাল্লা\" (scales); \"বাটখারা\" (weights)",
+          "alternatives": [],
+          "reason": "The ordinary Bengali words for a merchant's balance and the stones weighed against it, kept in the other proverbs on honest weights.",
           "uncertain": false,
           "footnote": false
         }
@@ -4859,6 +5235,11 @@
           "L": "Goddeloosheid doen [is] koningen een gruwel, \\q want door gerechtigheid wordt een troon bevestigd.",
           "B": "Koningen verafschuwen onrecht, \\q want een troon wordt veilig door gerechtigheid.",
           "R": "Goede koningen haten het kwaad, \\q want een koning regeert goed als hij doet wat goed is."
+        },
+        "bn": {
+          "L": "দুষ্টতা করা রাজাদের কাছে ঘৃণ্য, \\q কারণ ধার্মিকতা দিয়ে সিংহাসন স্থির হয়।",
+          "B": "রাজারা অন্যায় কাজ ঘৃণা করেন, \\q কারণ ধার্মিকতায় সিংহাসন সুদৃঢ় থাকে।",
+          "R": "ভালো রাজারা মন্দ কাজ ঘৃণা করেন, \\q কারণ যে রাজা ঠিক কাজ করেন, তিনিই ভালোভাবে রাজত্ব করতে পারেন।"
         }
       },
       "decisions": [
@@ -5142,6 +5523,11 @@
           "L": "Rechtvaardige lippen [zijn het] welgevallen [van] koningen, \\q en hij heeft lief wie oprecht spreekt.",
           "B": "Koningen hebben behagen in eerlijke taal; \\q ze waarderen wie zegt wat juist is.",
           "R": "Koningen mogen mensen die eerlijk zijn. \\q Ze houden van mensen die de waarheid spreken."
+        },
+        "bn": {
+          "L": "ধার্মিক ঠোঁট রাজাদের আনন্দ, \\q আর যে ন্যায্য কথা বলে, তাকে তিনি ভালোবাসেন।",
+          "B": "রাজারা সৎ কথায় খুশি হন; \\q যে ঠিক কথা বলে, তাকে তাঁরা মূল্য দেন।",
+          "R": "রাজারা সৎ লোকদের পছন্দ করেন। \\q যারা সত্যি কথা বলে, তাদের তাঁরা ভালোবাসেন।"
         }
       },
       "decisions": [
@@ -5211,6 +5597,23 @@
           "choice": "\"ਉਹ\" (the king)",
           "alternatives": [],
           "reason": "The Hebrew shifts to the singular: each king.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160130071"
+          ],
+          "choice": "\"তিনি\" (the king)",
+          "alternatives": [],
+          "reason": "The Hebrew has a singular \"he loves\" after the plural \"kings\" (meaning m1): Literal keeps the singular, with the honorific for a king.",
           "uncertain": false,
           "footnote": false
         }
@@ -5439,6 +5842,11 @@
           "L": "[De] grimmigheid van een koning [is als] boden van de dood, \\q maar een wijs man zal haar verzoenen.",
           "B": "De woede van een koning is een bode van de dood, \\q maar een wijs mens zal haar bedaren.",
           "R": "Een boze koning kan mensen laten doden. \\q Een wijs mens weet hoe hij hem kan kalmeren."
+        },
+        "bn": {
+          "L": "রাজার ক্রোধ মৃত্যুর দূতদের [মতো], \\q কিন্তু জ্ঞানী মানুষ তা শান্ত করবে।",
+          "B": "রাজার ক্রোধ মৃত্যুর দূত, \\q কিন্তু জ্ঞানী মানুষ তা শান্ত করবে।",
+          "R": "রাজা রেগে গেলে কাউকে মৃত্যুদণ্ড দিতে পারেন। \\q জ্ঞানী লোক জানে কীভাবে তাঁকে শান্ত করতে হয়।"
         }
       },
       "decisions": [
@@ -5511,6 +5919,27 @@
           "choice": "\"ਸ਼ਾਂਤ ਕਰ ਦੇਵੇਗਾ\" (Literal), \"ਠੰਢਾ ਕਰ ਦੇਵੇਗਾ\" (Balanced)",
           "alternatives": [],
           "reason": "Yekhapperennah, to appease or cover.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160140061"
+          ],
+          "choice": "the wise person: \"জ্ঞানী\" at every level",
+          "alternatives": [
+            "\"প্রজ্ঞাবান\""
+          ],
+          "reason": "As in Ecclesiastes: \"জ্ঞানী\" is the everyday word for a wise person; the noun wisdom is \"প্রজ্ঞা\" (Literal, Balanced) and \"জ্ঞান\" (Readable).",
           "uncertain": false,
           "footnote": false
         }
@@ -5745,6 +6174,11 @@
           "L": "In [het] licht [van het] gezicht [van de] koning [is] leven, \\q en zijn gunst [is] als een wolk [van de] late regen.",
           "B": "Als het gezicht van de koning straalt van gunst, is er leven, \\q en zijn welwillendheid is als een regenwolk in de lente.",
           "R": "Als een koning blij met je is, is dat goed voor je. \\q Zijn vriendelijkheid is als regen die de oogst laat groeien."
+        },
+        "bn": {
+          "L": "রাজার মুখের আলোতে জীবন [থাকে], \\q আর তাঁর অনুগ্রহ শেষ বর্ষার মেঘের মতো।",
+          "B": "রাজার মুখ যখন প্রসন্নতায় উজ্জ্বল হয়, তখন জীবন মেলে, \\q আর তাঁর সদিচ্ছা বসন্তের বৃষ্টি-ভরা মেঘের মতো।",
+          "R": "রাজা তোমার উপর খুশি থাকলে তোমার মঙ্গল হয়। \\q তাঁর দয়া সেই বৃষ্টির মতো, যা ফসল বাড়িয়ে তোলে।"
         }
       },
       "decisions": [
@@ -5878,6 +6312,24 @@
           "choice": "\"ਪਿਛਲਾ ਮੀਂਹ\" (Literal); \"ਬਸੰਤ ਵਿੱਚ ਮੀਂਹ\" (Balanced)",
           "alternatives": [],
           "reason": "Malqosh, the late rain of spring that ripens the crop.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160150071"
+          ],
+          "choice": "\"শেষ বর্ষা\" (Literal); \"বসন্তের বৃষ্টি\" (Balanced)",
+          "alternatives": [],
+          "reason": "The spring rain is the last rain before the harvest (meaning m1); Literal names it as the late rain, Balanced by its season, Readable by what it does.",
           "uncertain": false,
           "footnote": false
         }
@@ -6116,6 +6568,11 @@
           "L": "Wijsheid verwerven, hoeveel beter [is dat] dan goud, \\q en inzicht verwerven [is] te verkiezen boven zilver.",
           "B": "Hoeveel beter is het wijsheid te verwerven dan goud, \\q inzicht te kiezen in plaats van zilver!",
           "R": "Het is veel beter wijs te worden dan goud te krijgen. \\q Het is beter inzicht te hebben dan zilver."
+        },
+        "bn": {
+          "L": "সোনার চেয়ে প্রজ্ঞা লাভ করা কত ভালো, \\q আর রুপোর চেয়ে বোধ লাভ করাই বেছে নেওয়ার যোগ্য।",
+          "B": "সোনার চেয়ে প্রজ্ঞা লাভ করা কত ভালো, \\q রুপোর বদলে বোধকে বেছে নেওয়া কত ভালো!",
+          "R": "সোনা পাওয়ার চেয়ে জ্ঞানী হওয়া অনেক ভালো। \\q রুপো পাওয়ার চেয়ে বুদ্ধিমান হওয়া ভালো।"
         }
       },
       "decisions": [
@@ -6188,6 +6645,28 @@
           "choice": "\"ਬੁੱਧ\"; \"ਸਮਝ\"; \"... ਨਾਲੋਂ\"",
           "alternatives": [],
           "reason": "As in 3:14 and 8:10.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160160021",
+            "o200160160071"
+          ],
+          "choice": "wisdom \"প্রজ্ঞা\" (Literal, Balanced), \"জ্ঞানী হওয়া\" (Readable); understanding \"বোধ\" (Literal, Balanced)",
+          "alternatives": [
+            "\"জ্ঞান\" at every level"
+          ],
+          "reason": "The shared Proverbs choice (Terms §2): wisdom is \"প্রজ্ঞা\" at Literal and Balanced and \"জ্ঞান\" at Readable; understanding (binah) is \"বোধ\", kept apart from it.",
           "uncertain": false,
           "footnote": false
         }
@@ -6432,6 +6911,11 @@
           "L": "[De] gebaande weg [van de] oprechten [is] van het kwaad te wijken; \\q wie zijn weg in acht neemt, bewaart zijn ziel.",
           "B": "De hoofdweg van de oprechten mijdt het kwaad; \\q wie op zijn stappen let, beschermt zijn leven.",
           "R": "Goede mensen blijven weg van het kwaad, zoals reizigers die op een veilige weg blijven. \\q Als je oplet hoe je leeft, blijf je veilig."
+        },
+        "bn": {
+          "L": "ন্যায়পরায়ণদের রাজপথ হল মন্দ থেকে সরে যাওয়া; \\q যে নিজের পথ পাহারা দেয়, সে নিজের প্রাণ রক্ষা করে।",
+          "B": "ন্যায়পরায়ণদের রাজপথ মন্দকে এড়িয়ে চলে; \\q যে নিজের পা ফেলার দিকে নজর রাখে, সে নিজের জীবন রক্ষা করে।",
+          "R": "ভালো লোকেরা মন্দ থেকে দূরে থাকে, যেমন পথিকেরা নিরাপদ রাস্তা ধরে চলে। \\q তুমি যদি সাবধানে জীবন কাটাও, তাহলে নিরাপদে থাকবে।"
         }
       },
       "decisions": [
@@ -6558,6 +7042,27 @@
             "a gender span naming both women and men"
           ],
           "reason": "Dutch generic wie, iemand and ieder take hij and zijn for anyone; naming both sexes here would be heavy and add nothing to the sense.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160170011",
+            "o200160170021"
+          ],
+          "choice": "\"রাজপথ\" (highway); the upright \"ন্যায়পরায়ণ\"",
+          "alternatives": [
+            "\"সরল লোক\""
+          ],
+          "reason": "\"সরল লোক\" is kept for the simple (peti) in Proverbs, so the upright (yashar) are \"ন্যায়পরায়ণ\" (Literal, Balanced) and good or honest people at Readable.",
           "uncertain": false,
           "footnote": false
         }
@@ -6809,6 +7314,11 @@
           "L": "Vóór de ondergang [gaat] hoogmoed, \\q en vóór het struikelen een trotse geest.",
           "B": "Eerst komt de trots, dan de klap; \\q eerst een hooghartige geest, dan de val.",
           "R": "Trotse mensen zullen snel te gronde gaan. \\q Mensen die denken dat ze beter zijn dan anderen, zullen snel vallen."
+        },
+        "bn": {
+          "L": "ভেঙে পড়ার আগে [আসে] অহংকার, \\q আর হোঁচট খাওয়ার আগে উদ্ধত আত্মা।",
+          "B": "আগে আসে অহংকার, তারপর সর্বনাশ; \\q আগে উদ্ধত মন, তারপর পতন।",
+          "R": "অহংকারী লোকেরা শীঘ্রই ধ্বংস হবে। \\q যারা নিজেদের অন্যদের চেয়ে ভালো মনে করে, তারা শীঘ্রই পড়ে যাবে।"
         }
       },
       "decisions": [
@@ -6924,6 +7434,24 @@
           "choice": "\"ਟੁੱਟਣ\"; \"ਠੇਡਾ ਖਾਣ\"",
           "alternatives": [],
           "reason": "Shever and kishshalon, breaking and stumbling.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160180021",
+            "o200160180051"
+          ],
+          "choice": "\"ভেঙে পড়া\"; \"হোঁচট খাওয়া\"",
+          "alternatives": [],
+          "reason": "Literal keeps the two images of ruin, a breaking and a stumble (meaning m1).",
           "uncertain": false,
           "footnote": false
         }
@@ -7151,6 +7679,11 @@
           "L": "Beter nederig van geest [te zijn] met [de] gebogenen \\q dan buit te delen met [de] hoogmoedigen.",
           "B": "Beter nederig zijn en tussen de geringen leven \\q dan de buit delen met de trotsen.",
           "R": "Het is beter nederig en arm te zijn \\q dan gestolen goederen te delen met trotse mensen."
+        },
+        "bn": {
+          "L": "নম্রদের সঙ্গে আত্মায় নত [থাকা] ভালো, \\q অহংকারীদের সঙ্গে লুটের মাল ভাগ করার চেয়ে।",
+          "B": "নম্র হয়ে দীন লোকদের মধ্যে থাকা ভালো, \\q অহংকারীদের সঙ্গে লুটের মাল ভাগ করে নেওয়ার চেয়ে।",
+          "R": "নম্র ও গরিব হয়ে থাকা ভালো, \\q অহংকারী লোকদের সঙ্গে চুরির মাল ভাগ করার চেয়ে।"
         }
       },
       "decisions": [
@@ -7224,6 +7757,24 @@
           "choice": "\"ਦੀਨਾਂ\"",
           "alternatives": [],
           "reason": "Following the written text, 'aniyyim, the poor.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160190061"
+          ],
+          "choice": "\"নম্রদের\" (Literal); \"দীন লোকদের\" (Balanced)",
+          "alternatives": [],
+          "reason": "The word read by the scribes is the humble (meaning m1); Balanced, like the English, sets the humble among the lowly.",
           "uncertain": false,
           "footnote": false
         }
@@ -7488,6 +8039,11 @@
           "L": "Wie op [het] woord let, zal het goede vinden, \\q en wie op {{divine_name:de HEER|Jahwe}} vertrouwt, hoe gelukkig [is] hij.",
           "B": "Wie let op onderricht, zal het goed gaan, \\q en hoe gelukkig is wie op {{divine_name:de HEER|Jahwe}} vertrouwt!",
           "R": "Als je luistert naar goed onderwijs, zal het je goed gaan. \\q Mensen die {{divine_name:de HEER|Jahwe}} vertrouwen, zijn echt gelukkig."
+        },
+        "bn": {
+          "L": "যে বাক্যে মনোযোগ দেয়, সে মঙ্গল পাবে, \\q আর যে {{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} উপর নির্ভর করে, সে কত ধন্য।",
+          "B": "যে শিক্ষায় মন দেয়, সে উন্নতি করবে, \\q আর যে {{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} উপর ভরসা রাখে, সে কত ধন্য!",
+          "R": "তুমি যদি ভালো শিক্ষা মন দিয়ে শোনো, তাহলে তোমার ভালো হবে। \\q যারা {{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} উপর ভরসা রাখে, তারা সত্যিই সুখী।"
         }
       },
       "decisions": [
@@ -7698,6 +8254,43 @@
             "a gender span naming both women and men"
           ],
           "reason": "Dutch generic wie, iemand and ieder take hij and zijn for anyone; naming both sexes here would be heavy and add nothing to the sense.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160200031"
+          ],
+          "choice": "\"বাক্য\" (Literal); \"শিক্ষা\" (Balanced)",
+          "alternatives": [],
+          "reason": "The word may be instruction or a matter (meaning m1); Balanced reads it as instruction, as the English.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-2",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160200081"
+          ],
+          "choice": "\"কত ধন্য\" (Literal, Balanced); \"সত্যিই সুখী\" (Readable)",
+          "alternatives": [],
+          "reason": "Terms §2: blessed is \"ধন্য\"; Readable says what the blessing is, as the English \"truly happy\".",
           "uncertain": false,
           "footnote": false
         }
@@ -7949,6 +8542,11 @@
           "L": "[Wie] wijs van hart [is], wordt verstandig genoemd, \\q en zoetheid [van] lippen vermeerdert [de] overtuigingskracht.",
           "B": "Wie wijs van hart zijn, staan bekend om hun inzicht, \\q en vriendelijke woorden maken onderwijs overtuigender.",
           "R": "Mensen die wijs zijn, staan bekend om hun inzicht. \\q Vriendelijke woorden helpen anderen te leren."
+        },
+        "bn": {
+          "L": "হৃদয়ে যে জ্ঞানী, তাকে বিচক্ষণ বলা হয়, \\q আর ঠোঁটের মধুরতা শিক্ষা বাড়ায়।",
+          "B": "মনে যারা জ্ঞানী, তারা বিচক্ষণ বলে পরিচিত হয়, \\q আর মিষ্টি কথা শিক্ষাকে আরও প্রভাবশালী করে।",
+          "R": "জ্ঞানী লোকেরা তাদের বোঝার ক্ষমতার জন্য পরিচিত। \\q দয়ার কথা অন্যদের শিখতে সাহায্য করে।"
         }
       },
       "decisions": [
@@ -8041,6 +8639,26 @@
           "choice": "\"ਸਿੱਖਿਆ\" (Literal); \"ਸਿੱਖਿਆ ... ਅਸਰਦਾਰ\" (Balanced)",
           "alternatives": [],
           "reason": "Leqach, learning or persuasiveness.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160210081"
+          ],
+          "choice": "\"শিক্ষা বাড়ায়\" (Literal); \"শিক্ষাকে আরও প্রভাবশালী করে\" (Balanced)",
+          "alternatives": [
+            "\"প্ররোচনা\""
+          ],
+          "reason": "The word (leqah) is learning or teaching, here its power to persuade (meaning m1); \"প্ররোচনা\" would suggest pressure to do wrong.",
           "uncertain": false,
           "footnote": false
         }
@@ -8275,6 +8893,11 @@
           "L": "Inzicht [is] een bron van leven voor wie het heeft, \\q maar [de] tucht [van de] dwazen [is] dwaasheid.",
           "B": "Gezond verstand is een bron van leven voor wie het heeft, \\q maar dwaasheid is de straf van de dwazen.",
           "R": "Gezond verstand geeft leven aan de mensen die het hebben. \\q Maar dwaze mensen worden gestraft door hun eigen dwaasheid."
+        },
+        "bn": {
+          "L": "যার কাছে বুদ্ধি আছে, তার কাছে তা জীবনের উৎস, \\q কিন্তু মূর্খদের শাসন [হল] মূর্খতা।",
+          "B": "সুবুদ্ধি তার অধিকারীর কাছে জীবনের ঝরনা, \\q কিন্তু মূর্খতাই মূর্খদের শাস্তি।",
+          "R": "সুবুদ্ধি যার আছে, তা তাকে জীবন দেয়। \\q কিন্তু বোকা লোকেরা নিজেদের বোকামির জন্যই শাস্তি পায়।"
         }
       },
       "decisions": [
@@ -8436,6 +9059,43 @@
             "愚妄人"
           ],
           "reason": "One fool word per level through these chapters, as set at 10:1.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160220061"
+          ],
+          "choice": "fool: \"মূর্খ\" (Literal, Balanced); \"বোকা\" (Readable)",
+          "alternatives": [],
+          "reason": "The shared Proverbs choice, as in Ecclesiastes: \"মূর্খ\" for the fool at Literal and Balanced, the everyday \"বোকা\" at Readable.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-2",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160220052"
+          ],
+          "choice": "\"শাসন\" (Literal); \"শাস্তি\" (Balanced)",
+          "alternatives": [],
+          "reason": "Folly is the fools' own discipline, that is, it punishes itself (meaning m1).",
           "uncertain": false,
           "footnote": false
         }
@@ -8684,6 +9344,11 @@
           "L": "[Het] hart [van de] wijze maakt zijn mond verstandig \\q en voegt aan zijn lippen overtuigingskracht toe.",
           "B": "Een wijs hart leidt de mond \\q en maakt de lippen overtuigender.",
           "R": "Wijze mensen denken na voordat ze spreken. \\q Daardoor zijn anderen eerder bereid te luisteren."
+        },
+        "bn": {
+          "L": "জ্ঞানীর হৃদয় তার মুখকে বিচক্ষণ করে, \\q আর তার ঠোঁটে শিক্ষা বাড়ায়।",
+          "B": "জ্ঞানী মন মুখকে পথ দেখায় \\q আর ঠোঁটের কথাকে আরও প্রভাবশালী করে।",
+          "R": "জ্ঞানী লোকেরা কথা বলার আগে চিন্তা করে। \\q তাই অন্যরা তাদের কথা শুনতে বেশি আগ্রহী হয়।"
         }
       },
       "decisions": [
@@ -9044,6 +9709,11 @@
           "L": "Vriendelijke woorden [zijn] een honingraat, \\q zoet voor [de] ziel en genezing voor [de] beenderen.",
           "B": "Vriendelijke woorden zijn een honingraat, \\q zoet om te proeven en gezond voor het lichaam.",
           "R": "Vriendelijke woorden zijn als honing. \\q Ze doen je goed en helpen je gezond te blijven."
+        },
+        "bn": {
+          "L": "দয়ার কথা মৌচাক, \\q প্রাণের কাছে মিষ্টি আর হাড়ের জন্য আরোগ্য।",
+          "B": "দয়ার কথা যেন মৌচাক, \\q স্বাদে মিষ্টি, আর শরীরের পক্ষে স্বাস্থ্যকর।",
+          "R": "দয়ার কথা মধুর মতো। \\q তা তোমার মন ভালো করে আর তোমাকে সুস্থ থাকতে সাহায্য করে।"
         }
       },
       "decisions": [
@@ -9113,6 +9783,23 @@
           "choice": "\"ਜਾਨ\"",
           "alternatives": [],
           "reason": "Nefesh, here the inner self or palate.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160240062"
+          ],
+          "choice": "\"প্রাণ\" (soul)",
+          "alternatives": [],
+          "reason": "Terms §2: nephesh is \"প্রাণ\"; Balanced and Readable say taste and feeling, as the English.",
           "uncertain": false,
           "footnote": false
         }
@@ -9357,6 +10044,11 @@
           "L": "Er is een weg [die] een mens recht [lijkt], \\q maar het einde ervan [zijn de] wegen [naar de] dood.",
           "B": "Er is een weg die iemand juist lijkt, \\q maar waar hij eindigt, is de dood.",
           "R": "Sommige manieren van leven lijken mensen juist, \\q maar ze leiden naar de dood."
+        },
+        "bn": {
+          "L": "এমন এক পথ আছে, [যা] মানুষের সামনে ঠিক [মনে হয়], \\q কিন্তু তার শেষ মৃত্যুর পথ।",
+          "B": "এমন একটা পথ আছে, যা মানুষের কাছে ঠিক মনে হয়, \\q কিন্তু তার শেষে আছে মৃত্যু।",
+          "R": "জীবন কাটানোর কোনো কোনো পথ মানুষের কাছে ঠিক মনে হয়, \\q কিন্তু তা মৃত্যুর দিকে নিয়ে যায়।"
         }
       },
       "decisions": [
@@ -9542,6 +10234,26 @@
           ],
           "reason": "The same saying as 14:12 (m1), with the same Hebrew, so the Chinese is the same.",
           "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160250021",
+            "o200160250081"
+          ],
+          "choice": "the same saying as 14:12",
+          "alternatives": [],
+          "reason": "The verse repeats 14:12 word for word in the Hebrew (meaning m1), so the Bengali should match 14:12; chapter 14 was drafted at the same time by another drafter, so a reviewer should make the two agree.",
+          "uncertain": true,
           "footnote": false
         }
       ],
@@ -9793,6 +10505,11 @@
           "L": "[De] honger [van de] werker werkt voor hem, \\q want zijn mond spoort hem aan.",
           "B": "De honger van een arbeider werkt voor hem; \\q zijn mond drijft hem voort.",
           "R": "Hongerige mensen werken hard omdat ze eten nodig hebben."
+        },
+        "bn": {
+          "L": "খেটে-খাওয়া লোকের খিদে তার জন্য খাটে, \\q কারণ তার মুখ তাকে তাড়া দেয়।",
+          "B": "মজুরের খিদে তার হয়ে খাটে; \\q তার মুখ তাকে সামনে ঠেলে দেয়।",
+          "R": "খিদে পায় বলেই মানুষ কঠোর পরিশ্রম করে, কারণ তার খাবার দরকার।"
         }
       },
       "decisions": [
@@ -9937,6 +10654,25 @@
             "a gender span naming both women and men"
           ],
           "reason": "Dutch generic wie, iemand and ieder take hij and zijn for anyone; naming both sexes here would be heavy and add nothing to the sense.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160260011"
+          ],
+          "choice": "\"খিদে\" (nephesh)",
+          "alternatives": [
+            "\"প্রাণ\""
+          ],
+          "reason": "Here nephesh is appetite, hunger (meaning m1), not the soul.",
           "uncertain": false,
           "footnote": false
         }
@@ -10173,6 +10909,11 @@
           "L": "Een nietswaardig mens graaft kwaad op, \\q en op zijn lippen [is het] als een verzengend vuur.",
           "B": "Een schurk graaft onheil op, \\q en zijn praat is als een verzengend vuur.",
           "R": "Waardeloze mensen zoeken manieren om onheil te stichten. \\q Hun woorden branden als vuur."
+        },
+        "bn": {
+          "L": "অপদার্থ মানুষ মন্দ খুঁড়ে তোলে, \\q আর তার ঠোঁটে যেন ঝলসানো আগুন [থাকে]।",
+          "B": "বদলোক বিপদ খুঁড়ে বের করে, \\q আর তার কথা ঝলসে-দেওয়া আগুনের মতো।",
+          "R": "অপদার্থ লোকেরা ঝামেলা বাধানোর উপায় খুঁজে বেড়ায়। \\q তাদের কথা আগুনের মতো পোড়ায়।"
         }
       },
       "decisions": [
@@ -10382,6 +11123,25 @@
             "man or mannen, with a gender span"
           ],
           "reason": "Dutch mens already covers anyone, so the English gender span is not needed.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160270021",
+            "o200160270031"
+          ],
+          "choice": "\"অপদার্থ মানুষ\" (Literal), \"বদলোক\" (Balanced); \"খুঁড়ে তোলে\"",
+          "alternatives": [],
+          "reason": "A man of worthlessness (as in 6:12, meaning m1) digs up evil as one digs a pit for others (m2).",
           "uncertain": false,
           "footnote": false
         }
@@ -10609,6 +11369,11 @@
           "L": "Een verdorven mens zaait twist, \\q en een kwaadspreker scheidt vertrouwelingen.",
           "B": "Een verdraaid mens stookt ruzie, \\q en een roddelaar drijft goede vrienden uit elkaar.",
           "R": "Oneerlijke mensen veroorzaken ruzie. \\q Roddelaars kunnen zelfs beste vrienden tegen elkaar opzetten."
+        },
+        "bn": {
+          "L": "কুটিল মানুষ বিবাদ ছড়ায়, \\q আর যে কানাঘুষো করে, সে ঘনিষ্ঠ বন্ধুদের আলাদা করে দেয়।",
+          "B": "বাঁকা স্বভাবের লোক ঝগড়া বাধায়, \\q আর কানাঘুষো-করা লোক প্রাণের বন্ধুদের মধ্যেও ফাটল ধরায়।",
+          "R": "অসৎ লোকেরা মারামারি বাধায়। \\q যারা কানাঘুষো করে, তারা খুব ভালো বন্ধুদেরও একে অন্যের শত্রু করে দিতে পারে।"
         }
       },
       "decisions": [
@@ -10723,6 +11488,27 @@
           "choice": "\"ਚੁਗ਼ਲਖ਼ੋਰ\" at every level",
           "alternatives": [],
           "reason": "Nirgan, a whisperer or gossip, as in 18:8 and 26:20.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160280052"
+          ],
+          "choice": "the gossip (whisperer): \"যে কানাঘুষো করে\", \"কানাঘুষো-করা লোক\"",
+          "alternatives": [
+            "\"পরনিন্দুক\""
+          ],
+          "reason": "The word is a whisperer (meaning m1), someone who spreads talk in secret; \"পরনিন্দুক\" is a slanderer in the open. The same wording is used for this word in 18:8.",
           "uncertain": false,
           "footnote": false
         }
@@ -10970,6 +11756,11 @@
           "L": "Een man van geweld verleidt zijn naaste \\q en leidt hem op een weg die niet goed is.",
           "B": "Een gewelddadig mens lokt een naaste \\q en leidt hem over een slechte weg.",
           "R": "Gewelddadige mensen verleiden hun naasten tot verkeerde dingen."
+        },
+        "bn": {
+          "L": "হিংস্র মানুষ তার প্রতিবেশীকে প্রলোভন দেখায়, \\q আর তাকে এমন পথে চালায় যা ভালো নয়।",
+          "B": "হিংস্র লোক প্রতিবেশীকে ভুলিয়ে নেয় \\q আর তাকে খারাপ পথে নিয়ে যায়।",
+          "R": "হিংস্র লোকেরা তাদের প্রতিবেশীদের ভুলিয়ে ভুল কাজ করায়।"
         }
       },
       "decisions": [
@@ -11094,6 +11885,24 @@
             "man or mannen, with a gender span"
           ],
           "reason": "Dutch mens already covers anyone, so the English gender span is not needed.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160290031"
+          ],
+          "choice": "\"প্রলোভন দেখায়\" (Literal); \"ভুলিয়ে নেয়\" (Balanced)",
+          "alternatives": [],
+          "reason": "The verb of 1:10, to entice (meaning m1).",
           "uncertain": false,
           "footnote": false
         }
@@ -11326,6 +12135,11 @@
           "L": "Wie zijn ogen dichtknijpt, [doet het] om verdorvenheid te beramen; \\q wie zijn lippen samenperst, heeft [al] kwaad volbracht.",
           "B": "Wie knipoogt, broedt iets kwaads uit; \\q wie de lippen op elkaar klemt, heeft al schade aangericht.",
           "R": "Pas op voor mensen die naar anderen knipogen of gezichten trekken. \\q Ze zijn van plan iets kwaads te doen."
+        },
+        "bn": {
+          "L": "যে নিজের চোখ বন্ধ করে, [সে তা করে] কুটিল ফন্দি আঁটার জন্য; \\q যে নিজের ঠোঁট চেপে ধরে, সে মন্দ [আগেই] ঘটিয়ে ফেলেছে।",
+          "B": "যে চোখ টেপে, সে কোনো বাঁকা ফন্দি আঁটছে; \\q যে ঠোঁট চাপে, সে ক্ষতি করেই ফেলেছে।",
+          "R": "যারা অন্যদের দিকে চোখ টেপে বা মুখ বাঁকায়, তাদের থেকে সাবধান থেকো। \\q তারা কোনো মন্দ কাজের মতলব আঁটছে।"
         }
       },
       "decisions": [
@@ -11478,6 +12292,25 @@
             "a gender span naming both women and men"
           ],
           "reason": "Dutch generic wie, iemand and ieder take hij and zijn for anyone; naming both sexes here would be heavy and add nothing to the sense.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160300011",
+            "o200160300051"
+          ],
+          "choice": "\"চোখ বন্ধ করে\" (Literal), \"চোখ টেপে\" (Balanced); \"ঠোঁট চেপে ধরে\"",
+          "alternatives": [],
+          "reason": "Shutting the eyes and pursing the lips are signals of a plot (meaning m1); Balanced uses the Bengali gesture for it, a wink.",
           "uncertain": false,
           "footnote": false
         }
@@ -11712,6 +12545,11 @@
           "L": "Grijs haar [is] een sierlijke kroon; \\q op [de] weg [van de] gerechtigheid wordt zij gevonden.",
           "B": "Grijs haar is een prachtige kroon, \\q verdiend door een rechtvaardig leven.",
           "R": "Grijs haar is als een mooie kroon. \\q Mensen krijgen het door te doen wat goed is."
+        },
+        "bn": {
+          "L": "পাকা চুল গৌরবের মুকুট; \\q ধার্মিকতার পথে তা পাওয়া যায়।",
+          "B": "পাকা চুল গৌরবের মুকুট, \\q ধার্মিক জীবন কাটিয়ে তা অর্জন করা যায়।",
+          "R": "পাকা চুল যেন এক সুন্দর মুকুট। \\q ঠিক পথে চলে মানুষ তা পায়।"
         }
       },
       "decisions": [
@@ -11799,6 +12637,26 @@
             "白发是荣耀的冠冕"
           ],
           "reason": "Literal keeps the Hebrew order, the crown first.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160310021"
+          ],
+          "choice": "\"গৌরবের মুকুট\"",
+          "alternatives": [
+            "\"মহিমার মুকুট\""
+          ],
+          "reason": "Style §7: \"মহিমা\" is kept for God's glory, \"গৌরব\" for human honour.",
           "uncertain": false,
           "footnote": false
         }
@@ -12003,6 +12861,11 @@
           "L": "Beter [is wie] traag tot toorn [is] dan een held, \\q en wie zijn geest beheerst, dan wie een stad inneemt.",
           "B": "Geduld is meer waard dan de kracht van een krijger, \\q en zelfbeheersing meer dan een stad veroveren.",
           "R": "Het is beter geduldig te zijn dan een groot soldaat te zijn. \\q Het is beter je drift te beheersen dan een stad in te nemen."
+        },
+        "bn": {
+          "L": "যে ক্রোধে ধীর, [সে] বীর যোদ্ধার চেয়ে ভালো, \\q আর যে নিজের আত্মাকে শাসন করে, [সে] নগর-জয়ীর চেয়ে [ভালো]।",
+          "B": "ধৈর্য যোদ্ধার শক্তির চেয়েও বেশি মূল্যবান, \\q আর আত্মসংযম নগর জয় করার চেয়েও।",
+          "R": "বড় সৈনিক হওয়ার চেয়ে ধৈর্য ধরা ভালো। \\q একটা শহর দখল করার চেয়ে নিজের রাগ সামলাতে পারা ভালো।"
         }
       },
       "decisions": [
@@ -12131,6 +12994,24 @@
             "a gender span naming both women and men"
           ],
           "reason": "Dutch generic wie, iemand and ieder take hij and zijn for anyone; naming both sexes here would be heavy and add nothing to the sense.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160320021",
+            "o200160320031"
+          ],
+          "choice": "\"ক্রোধে ধীর\"",
+          "alternatives": [],
+          "reason": "The phrase of Exodus 34:6, \"long of anger\", in the Bengali wording settled there.",
           "uncertain": false,
           "footnote": false
         }
@@ -12380,6 +13261,11 @@
           "L": "In de schoot wordt het lot geworpen, \\q maar elke beslissing ervan [komt] van {{divine_name:de HEER|Jahwe}}.",
           "B": "Het lot wordt in de schoot geworpen, \\q maar hoe het valt, wordt beslist door {{divine_name:de HEER|Jahwe}}.",
           "R": "Mensen werpen het lot om dingen te beslissen. \\q Maar {{divine_name:de HEER|Jahwe}} is degene die beslist hoe het lot valt."
+        },
+        "bn": {
+          "L": "কোলে গুলিবাঁটের গুটি ফেলা হয়, \\q কিন্তু তার প্রতিটি সিদ্ধান্ত {{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} কাছ থেকে [আসে]।",
+          "B": "গুলিবাঁটের গুটি কোলে ছোড়া হয়, \\q কিন্তু তা কীভাবে পড়বে, তা ঠিক করেন {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}}।",
+          "R": "লোকে কোনো কিছু ঠিক করার জন্য গুলিবাঁট করে। \\q কিন্তু গুটিগুলো কীভাবে পড়বে, তা {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} নিজেই ঠিক করেন।"
         }
       },
       "decisions": [
@@ -12468,6 +13354,25 @@
           "choice": "\"ਗੁਣਾ\"",
           "alternatives": [],
           "reason": "Goral, the lot, as in Joshua 18.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200160330042"
+          ],
+          "choice": "the lot: \"গুলিবাঁট\", \"গুলিবাঁটের গুটি\"",
+          "alternatives": [],
+          "reason": "The word for casting lots used in Joshua, Numbers and the Gospels in Bengali (Terms §12); the lot was stones or sticks used to make decisions (meaning m1).",
           "uncertain": false,
           "footnote": false
         }
