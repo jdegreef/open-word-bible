@@ -423,6 +423,16 @@ export function versePage({ meta, words: w, shell, shared, texts, notes, edition
   const topics = found.length
     ? `<p class="verse-pages">${w.topicsTitle}: ${found.map((x) => `<a href="${x.href}">${esc(x.name)}</a>`).join(" · ")}</p>`
     : "";
+  // The passages most read beside it (build_site.verse_crossrefs_html).
+  const targets = (shared.crossrefs || {})[vid] || [];
+  const crossrefs = targets.length
+    ? `<section class="verse-section"><h2>${w.crossrefs.title}</h2><p class="verse-pages">${targets.map((x) => {
+      const [first, last] = x.split("-");
+      const r = parseRef(first);
+      const label = `${w.books[r.book]} ${r.chapter}:${r.verse}` + (last ? `\u2013${last}` : "");
+      return `<a href="${url(lang, chapterUrl(r.book, r.chapter))}#v${r.verse}">${esc(label)}</a>`;
+    }).join(", ")}</p><p class="fine">${w.crossrefs.credit}</p></section>`
+    : "";
   // Logia's commentary on the verse (build_site.logia_verse_html).
   const voices = (meta.logia || {})[vid];
   const english = lang !== "en" ? ' hreflang="en"' : "";
@@ -450,6 +460,7 @@ ${gloss}
 ${why}
 ${compared}
 ${topics}
+${crossrefs}
 ${logia}
 <p class="actions"><a class="button" href="${chapterLink}">${cui.read}&nbsp;${w.forward}</a>
 <a class="button ghost" href="${url(lang, "/compare/")}?v=${vid}">${esc(cui.title.replace("{ref}", name))}</a></p>

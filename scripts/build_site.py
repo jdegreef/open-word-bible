@@ -3532,6 +3532,7 @@ def verse_page(vid, lang="en"):
 {why}
 {others}
 {verse_topics_html(vid, lang)}
+{verse_crossrefs_html(vid, lang)}
 {logia_verse_html(vid, lang)}
 <p class="actions"><a class="button" href="{chapter_link}">{cui["read"]}&nbsp;{forward(lang)}</a>
 <a class="button ghost" href="{url(lang, "/compare/")}?v={vid}">{esc(cui["title"].replace("{ref}", name))}</a></p>
@@ -3945,6 +3946,18 @@ def topics_page(lang="en"):
     have = tuple(code for code in LANGUAGES if topics_in(code))
     return page(lang, ui["title"], body, path=topic_url(), current="/read/", description=ui["index_dek"],
                 alternates=have, indexed=lang in have)
+
+
+def verse_crossrefs_html(vid, lang):
+    """On a verse page: the passages most read beside it (owb/crossrefs.py,
+    most voted first), each linked to its place in its chapter.
+    cloudflare/render.js versePage writes the same section."""
+    targets = crossrefs.load_reader(vid.split(".")[0]).get(vid)
+    if not targets:
+        return ""
+    links = ", ".join(crossref_link(x, lang) for x in targets)
+    return (f'<section class="verse-section"><h2>{t(lang, "reader.crossrefs")}</h2>'
+            f'<p class="verse-pages">{links}</p><p class="fine">{catalog(lang)["reader.ui"]["crossrefs_credit"]}</p></section>')
 
 
 def verse_topics_html(vid, lang):
@@ -5735,6 +5748,8 @@ def worker_language(lang):
             # The topics listed in this language, with the verses of their
             # passages, for a verse page's topic links (verse_topics_html).
             "topicsTitle": c["topics"]["title"],
+            # A verse page's cross-references (verse_crossrefs_html).
+            "crossrefs": {"title": c["reader.crossrefs"], "credit": c["reader.ui"]["crossrefs_credit"]},
             # A verse page's link to Logia's commentary (logia_verse_html).
             "logia": {"title": c["reader.logia"], "verse": c["reader.logia_verse"], "note": c["reader.logia_note"]},
             "topics": [{"href": url(lang, topic_url(x)), "name": topic_name(x, lang),
