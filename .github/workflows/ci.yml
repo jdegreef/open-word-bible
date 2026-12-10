@@ -52,9 +52,11 @@ jobs:
     runs-on: ubuntu-latest
     # About 2 hours on a busy day in November 2026 (the site build about
     # 60 minutes, the site tests another 40 or more): 120 cut passing runs
-    # short (#1393, #1396). A hang still shouldn't hold a runner for
-    # GitHub's default of six hours.
-    timeout-minutes: 180
+    # short (#1393, #1396). With German and Dutch through the whole Bible
+    # (December 2026) the site build alone took over 2 hours and 180 cut
+    # passing runs short in the unit tests (#1799, #1756, #1761). A hang
+    # still shouldn't hold a runner for GitHub's default of six hours.
+    timeout-minutes: 300
     env:
       OWB_VENDOR: ${{ github.workspace }}/vendor
       # The downloads are a release's (downloads.yml), not built here.
