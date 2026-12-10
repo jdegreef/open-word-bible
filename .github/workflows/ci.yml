@@ -109,6 +109,11 @@ jobs:
           (code=0; python3 scripts/run_tests.py --no-site -j 2 > no-site-tests.log 2>&1 || code=$?
            echo $code > no-site-tests.status) &
       - name: Build the site
+        env:
+          # On main, the build the Cloudflare step deploys fetches the full
+          # history for sitemap lastmod, dateModified and /whats-new/
+          # (build_site.ensure_history); pull requests skip the fetch.
+          OWB_FULL_HISTORY: ${{ github.event_name == 'push' && '1' || '' }}
         run: python3 scripts/build_site.py
       - name: Site size budgets
         run: python3 scripts/check_budgets.py site

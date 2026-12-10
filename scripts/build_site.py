@@ -22,6 +22,7 @@ import os
 import re
 import resource
 import shutil
+import struct
 import subprocess
 import sys
 import time
@@ -2275,12 +2276,46 @@ SOURCE_TEXTS = {
 CC0_URL = "https://creativecommons.org/publicdomain/zero/1.0/"
 
 
+# Render and CI clone the repository shallow (one commit), which leaves the
+# sitemap with no lastmod, pages with no dateModified and /whats-new/ empty
+# (all three were empty on the live site, 2026-12-10). On Render (which sets
+# RENDER) or with OWB_FULL_HISTORY=1 the build first fetches the rest of the
+# history: commits and trees only (blob:none), which is all `git log
+# --name-only` reads, in a minute or two.
+FULL_HISTORY = bool(os.environ.get("RENDER")) or os.environ.get("OWB_FULL_HISTORY") == "1"
+
+
+@functools.cache
+def ensure_history():
+    """Fetch the rest of a shallow clone's history, where FULL_HISTORY says
+    to. Says on stderr what happened; a failure leaves the clone as it was."""
+    if not FULL_HISTORY:
+        return
+    try:
+        shallow = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT,
+                                 capture_output=True, text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return
+    if shallow != "true":
+        return
+    for remote in ("origin", GITHUB_URL):
+        try:
+            subprocess.run(["git", "fetch", "--quiet", "--unshallow", "--filter=blob:none", remote, "HEAD"],
+                           cwd=ROOT, capture_output=True, text=True, check=True, timeout=900)
+            print(f"history: fetched the full history from {remote}", file=sys.stderr, flush=True)
+            return
+        except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as e:
+            print(f"history: could not fetch from {remote}: {getattr(e, 'stderr', '') or e}",
+                  file=sys.stderr, flush=True)
+
+
 @functools.cache
 def git_dates():
     """{path relative to the repository: the date of the last commit that
     changed it}, for the sitemap's lastmod and the linked data's
     dateModified. Empty in a shallow clone, whose history would give every
     file the date of its one commit, or where git is missing."""
+    ensure_history()
     try:
         shallow = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT,
                                  capture_output=True, text=True, check=True).stdout.strip()
@@ -7331,6 +7366,7 @@ WHATS_NEW_SKIP = re.compile(r"^(Merge |Bump |Revert \")")
 @functools.cache
 def whats_new():
     """[(date, subject, pull request number)], newest first."""
+    ensure_history()
     try:
         shallow = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT,
                                  capture_output=True, text=True, check=True).stdout.strip()
@@ -9682,6 +9718,17 @@ def address_books():
     return out
 
 
+def favicon_ico():
+    """/favicon.ico: crawlers and old browsers ask for it whatever the page
+    names, and each miss cost a 66 KB 404 page. An ICO file may hold a PNG,
+    so this wraps the 192 px app icon (a multiple of 48 px, as Google's
+    search results want) in the six-byte header and one directory entry."""
+    png = (ROOT / "web" / "icons" / "icon-192.png").read_bytes()
+    width, height = struct.unpack(">II", png[16:24])
+    return (struct.pack("<HHH", 0, 1, 1)
+            + struct.pack("<BBBBHHII", width % 256, height % 256, 0, 0, 1, 32, len(png), 6 + 16) + png)
+
+
 def not_found_page():
     """One 404 page serves every address, so it speaks each language. Its
     data names the books and languages, so web/site.js can send an address
@@ -9702,7 +9749,7 @@ def not_found_page():
 <a class="button ghost" href="/">{t(lang, "404.home")}</a></p>
 {others}
 </section>
-<script type="application/json" id="owb-lost">{data}</script>""")
+<script type="application/json" id="owb-lost">{data}</script>""", head='\n<meta name="robots" content="noindex">')
 
 
 # Memorizing (web/memorize.js): the reader's verses to learn, kept in this
@@ -10194,6 +10241,11 @@ SEO_TOOL_CRAWLERS = ("AhrefsBot", "SemrushBot", "MJ12bot", "DotBot", "BLEXBot", 
 WORKER_DISALLOW = f"Disallow: /{WORKER_DIR}/\n" if WORKER_PAGES else ""
 
 
+# Cloudflare's Content Signals line: says in a form crawlers read that the
+# CC0 text may be indexed for search, quoted in AI answers and trained on.
+CONTENT_SIGNAL = "Content-Signal: search=yes, ai-input=yes, ai-train=yes\n"
+
+
 def robots_txt():
     """/robots.txt: every crawler may read every page; the pages that are
     not worth listing say so with a robots meta tag. AI crawlers are named
@@ -10201,10 +10253,11 @@ def robots_txt():
     named = "".join(f"User-agent: {bot}\n" for bot in CRAWLERS)
     seo = "".join(f"User-agent: {bot}\n" for bot in SEO_TOOL_CRAWLERS)
     return (f"# {SITE_NAME} is in the public domain (CC0 1.0): read, quote, index and reuse it.\n"
-            f"# A guide for AI tools: {SITE_URL}/llms.txt\n\n"
-            f"{named}Allow: /\n\n"
+            f"# A guide for AI tools: {SITE_URL}/llms.txt\n"
+            f"# Content signals (https://contentsignals.org): search, AI answers and AI training are all welcome.\n\n"
+            f"{named}{CONTENT_SIGNAL}Allow: /\n\n"
             f"# SEO tools' crawlers bring no readers.\n{seo}Disallow: /\n\n"
-            f"User-agent: *\nAllow: /\n{WORKER_DISALLOW}\nSitemap: {SITE_URL}/sitemap.xml\n")
+            f"User-agent: *\n{CONTENT_SIGNAL}Allow: /\n{WORKER_DISALLOW}\nSitemap: {SITE_URL}/sitemap.xml\n")
 
 
 class SitemapEntry(NamedTuple):
@@ -10559,9 +10612,10 @@ def build(out):
             (out / name).write_text(served_web_file(name), encoding="utf-8")
         shutil.copytree(ROOT / "web" / "fonts", out / "fonts")
         shutil.copytree(ROOT / "web" / "icons", out / "icons")
+        (out / "favicon.ico").write_bytes(favicon_ico())
         shutil.copytree(OG, out / "og", ignore=shutil.ignore_patterns("*.digest"))
     stage.summary()
-    return sorted(set(written)) + sorted(blobs) + ["admin.css", "admin.js", "compare.js", "word.js", "markup.js", "memorize.js", "plans.js", "reader.js",
+    return sorted(set(written)) + sorted(blobs) + ["favicon.ico", "admin.css", "admin.js", "compare.js", "word.js", "markup.js", "memorize.js", "plans.js", "reader.js",
                             "saved.js", "groups.js", "search.js", "site.js", "style.css", "more.js"]
 
 
