@@ -118,6 +118,21 @@
           "L": "كيف خبا الذهب، تبدّل الذهب النقي الجيّد! \\q تُسكب حجارة القداسة عند رأس كل الشوارع.",
           "B": "كيف فقد الذهب بريقه، وتبدّل أنقى الذهب! \\q الحجارة المقدّسة مبعثرة عند ناصية كل شارع.",
           "R": "كيف فقد الذهب لمعانه! تغيّر أنقى الذهب. \\q الحجارة المقدّسة مبعثرة عند زاوية كل شارع."
+        },
+        "bn": {
+          "L": "হায়, সোনা কেমন ম্লান হয়ে গেছে, খাঁটি সোনা বদলে গেছে! \\q পবিত্রতার পাথরগুলো প্রত্যেক রাস্তার মাথায় ঢেলে ফেলা হয়েছে।",
+          "B": "হায়, সোনা কেমন তার উজ্জ্বলতা হারিয়েছে, সবচেয়ে খাঁটি সোনা বদলে গেছে! \\q পবিত্র পাথরগুলো প্রত্যেক রাস্তার মোড়ে ছড়িয়ে পড়ে আছে।",
+          "R": "হায়, সোনা কেমন তার চকচকে ভাব হারিয়েছে! সবচেয়ে খাঁটি সোনা বদলে গেছে। \\q পবিত্র পাথরগুলো প্রত্যেক রাস্তার মোড়ে ছড়িয়ে পড়ে আছে।"
+        },
+        "de": {
+          "L": "Wie ist das Gold glanzlos geworden, verändert das reine Gold! \\q Heilige Steine sind hingeschüttet an der Ecke jeder Gasse.",
+          "B": "Wie hat das Gold seinen Glanz verloren, wie hat sich das feinste Gold verändert! \\q Die heiligen Steine liegen verstreut an der Ecke jeder Straße.",
+          "R": "Wie hat das Gold seinen Glanz verloren! Das feinste Gold ist nicht mehr, was es war. \\q Die heiligen Steine liegen verstreut an jeder Straßenecke."
+        },
+        "nl": {
+          "L": "Hoe is het goud dof geworden, veranderd het zuivere goud! \\q Heilige stenen zijn uitgestort op de hoek van elke straat.",
+          "B": "Hoe heeft het goud zijn glans verloren, hoe is het fijnste goud veranderd! \\q De heilige stenen liggen verspreid op de hoek van elke straat.",
+          "R": "Hoe heeft het goud zijn glans verloren! Het fijnste goud is niet meer wat het was. \\q De heilige stenen liggen verspreid op elke straathoek."
         }
       },
       "decisions": [
@@ -508,6 +523,99 @@
           "reason": "\"الإبريز\" is the classical word and the familiar Van Dyck one, but few readers know it now.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040010011"
+          ],
+          "choice": "\"হায়, ... কেমন ...!\" for the opening cry, as in 1:1 and 2:1; God is honorific through the chapter, with no deity_pronoun spans",
+          "alternatives": [],
+          "reason": "The third poem opens with the same cry (m2); Style §4 for the pronouns.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040010071"
+          ],
+          "choice": "liegen verstreut",
+          "alternatives": [],
+          "reason": "Wie im Englischen.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-2",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040010011"
+          ],
+          "choice": "Wie ...!",
+          "alternatives": [],
+          "reason": "Wie im Englischen.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040010071"
+          ],
+          "choice": "liggen verspreid",
+          "alternatives": [],
+          "reason": "Zoals in het Engels.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-2",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040010011"
+          ],
+          "choice": "Hoe ...!",
+          "alternatives": [],
+          "reason": "Zoals in het Engels.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -782,6 +890,21 @@
           "L": "{{gender:أولاد|بنو}} صهيون الكرام، الموزونون بالذهب الخالص، \\q كيف حُسبوا جرار خزف، عمل يدَي خزّاف!",
           "B": "{{gender:أولاد|بنو}} صهيون الأعزّاء، الذين كانوا يساوون وزنهم ذهبًا خالصًا، \\q كيف صاروا يُعدّون أواني فخّار عادية، من صنع يدَي خزّاف!",
           "R": "كان أهل صهيون أعزّاء، قيمتهم مثل الذهب الخالص. \\q لكنهم الآن يُعاملون مثل أواني فخّار رخيصة يصنعها الخزّاف."
+        },
+        "bn": {
+          "L": "সিয়োনের {{gender:মূল্যবান সন্তানেরা|মূল্যবান পুত্রেরা}}, যারা খাঁটি সোনার সঙ্গে ওজনে তুল্য ছিল, \\q হায়, তারা কেমন মাটির কলসির মতো, কুমোরের হাতের কাজের মতো গণ্য হয়!",
+          "B": "সিয়োনের {{gender:মূল্যবান সন্তানেরা|মূল্যবান পুত্রেরা}}, যারা একসময় খাঁটি সোনার সমান মূল্যবান ছিল, \\q হায়, এখন তারা কেমন সাধারণ মাটির হাঁড়ির মতো গণ্য হয়, যা কুমোরের হাতে গড়া!",
+          "R": "সিয়োনের লোকেরা ছিল মূল্যবান, খাঁটি সোনার মতো দামি। \\q কিন্তু এখন তাদের সঙ্গে সস্তা মাটির হাঁড়ির মতো ব্যবহার করা হয়, যা কুমোর বানায়।"
+        },
+        "de": {
+          "L": "Die kostbaren {{gender:Kinder|Söhne}} Zions, aufgewogen mit Feingold, \\q wie sind sie Tonkrügen gleich geachtet, dem Werk von Töpferhänden!",
+          "B": "Zions kostbare {{gender:Kinder|Söhne}}, einst so viel wert wie Feingold, \\q wie gelten sie jetzt nur noch als gewöhnliche Tontöpfe, als Werk eines Töpfers!",
+          "R": "Die Menschen Zions waren kostbar, so wertvoll wie reines Gold. \\q Doch jetzt behandelt man sie wie billige Tontöpfe, die ein Töpfer macht."
+        },
+        "nl": {
+          "L": "De kostbare {{gender:kinderen|zonen}} van Sion, opgewogen tegen fijn goud, \\q hoe worden zij geacht als aarden kruiken, het werk van pottenbakkershanden!",
+          "B": "Sions kostbare {{gender:kinderen|zonen}}, ooit hun gewicht in fijn goud waard, \\q hoe gelden zij nu als gewone aarden potten, het werk van een pottenbakker!",
+          "R": "De mensen van Sion waren kostbaar, net zoveel waard als zuiver goud. \\q Maar nu worden ze behandeld als goedkope potten die een pottenbakker maakt."
         }
       },
       "decisions": [
@@ -1188,6 +1311,61 @@
           "reason": "The meaning decision says the people of Jerusalem are meant; \"بنو\" is heard as sons, and \"أولاد\" covers sons and daughters.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "o250040020011",
+            "o250040020021"
+          ],
+          "choice": "gender span with \"সন্তানেরা\" as the default and \"পুত্রেরা\" as the alternative, the adjective inside both options",
+          "alternatives": [],
+          "reason": "Style §8: \"sons\" meaning the people of Zion (m1) is one of the places where Bengali has two wordings (সন্তান, পুত্র), as Hindi keeps the span.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "supplied_words",
+          "tokens": [
+            "o250040020071"
+          ],
+          "choice": "einst ... jetzt",
+          "alternatives": [],
+          "reason": "Wie im Englischen: für heutige Leser verdeutlicht.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "supplied_words",
+          "tokens": [
+            "o250040020071"
+          ],
+          "choice": "ooit ... nu",
+          "alternatives": [],
+          "reason": "Zoals in het Engels: verduidelijkt voor lezers van nu.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -1450,6 +1628,21 @@
           "L": "حتى بنات آوى تُخرج الثدي؛ ترضع جراءها. \\q ابنة شعبي [صارت] قاسية، كالنعام في البرّيّة.",
           "B": "حتى بنات آوى تقدّم الثدي وترضع صغارها، \\q أمّا شعبي العزيز فقد صار قاسيًا، كالنعام في البرّيّة.",
           "R": "حتى بنات آوى ترضع صغارها من لبنها. \\q أمّا شعبي فصار قاسيًا، مثل النعام في البرّيّة الذي لا يهتمّ بصغاره."
+        },
+        "bn": {
+          "L": "এমনকি শিয়ালেরাও স্তন দেয়; তারা তাদের বাচ্চাদের দুধ খাওয়ায়। \\q আমার জাতির কন্যা নিষ্ঠুর [হয়েছে], প্রান্তরের উটপাখিদের মতো।",
+          "B": "এমনকি শিয়ালেরাও স্তন দিয়ে তাদের বাচ্চাদের দুধ খাওয়ায়, \\q কিন্তু আমার প্রিয় জাতি নিষ্ঠুর হয়ে গেছে, প্রান্তরের উটপাখির মতো।",
+          "R": "এমনকি বুনো শিয়ালেরাও নিজেদের দুধ খাইয়ে বাচ্চাদের বড় করে। \\q কিন্তু আমার লোকেরা নিষ্ঠুর হয়ে গেছে, মরুভূমির সেই উটপাখির মতো, যারা নিজেদের বাচ্চাদের যত্ন নেয় না।"
+        },
+        "de": {
+          "L": "Selbst Schakale reichen die Brust, sie säugen ihre Jungen; \\q grausam [ist] die Tochter meines Volkes [geworden], den Straußen in der Wüste gleich.",
+          "B": "Selbst Schakale reichen die Brust und säugen ihre Jungen, \\q doch mein liebes Volk ist grausam geworden wie Strauße in der Steppe.",
+          "R": "Sogar wilde Schakale nähren ihre Jungen mit ihrer eigenen Milch. \\q Doch mein Volk ist hartherzig geworden wie die Strauße in der Wüste, die sich nicht um ihre Jungen kümmern."
+        },
+        "nl": {
+          "L": "Zelfs jakhalzen bieden de borst, zij zogen hun jongen; \\q de dochter van mijn volk [is] wreed [geworden] als de struisvogels in de woestijn.",
+          "B": "Zelfs jakhalzen bieden de borst en zogen hun jongen, \\q maar mijn lieve volk is wreed geworden als struisvogels in de woestijn.",
+          "R": "Zelfs wilde jakhalzen voeden hun jongen met hun eigen melk. \\q Maar mijn volk is wreed geworden, als struisvogels in de woestijn die niet voor hun jongen zorgen."
         }
       },
       "decisions": [
@@ -1659,6 +1852,100 @@
           "choice": "\"anak na babae ng aking bayan\"",
           "alternatives": [],
           "reason": "My people, dear as a daughter (m3).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040030031",
+            "o250040030132"
+          ],
+          "choice": "\"শিয়াল\" for jackals, \"উটপাখি\" for ostriches",
+          "alternatives": [],
+          "reason": "The scribes' reading (m1); the ostrich as the bird thought to neglect its young (m2). Both are the ordinary Bengali names.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040030081",
+            "o250040030091",
+            "o250040030092"
+          ],
+          "choice": "mein liebes Volk (Ausgewogen); mein Volk (Lesbar)",
+          "alternatives": [],
+          "reason": "Wie im Englischen.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-2",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "R"
+          ],
+          "category": "supplied_words",
+          "tokens": [
+            "o250040030132"
+          ],
+          "choice": "die sich nicht um ihre Jungen kümmern",
+          "alternatives": [],
+          "reason": "Wie im Englischen: für heutige Leser verdeutlicht.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040030081",
+            "o250040030091",
+            "o250040030092"
+          ],
+          "choice": "mijn lieve volk (Evenwichtig); mijn volk (Leesbaar)",
+          "alternatives": [],
+          "reason": "Zoals in het Engels.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-2",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "R"
+          ],
+          "category": "supplied_words",
+          "tokens": [
+            "o250040030132"
+          ],
+          "choice": "die niet voor hun jongen zorgen",
+          "alternatives": [],
+          "reason": "Zoals in het Engels: verduidelijkt voor lezers van nu.",
           "uncertain": false,
           "footnote": false
         }
@@ -1950,6 +2237,21 @@
           "L": "التصق لسان الرضيع بسقف فمه من الظمأ؛ \\q الصغار طلبوا خبزًا؛ لا كاسر لهم.",
           "B": "لسان الرضيع يلتصق بسقف حلقه من العطش؛ \\q الصغار يستعطون خبزًا، ولا أحد يقسم لهم منه.",
           "R": "الرضّع عطاش حتى إن ألسنتهم تلتصق بسقوف أفواههم. \\q الأطفال الصغار يتوسّلون من أجل خبز، لكن لا أحد يعطيهم."
+        },
+        "bn": {
+          "L": "দুধের শিশুর জিভ তৃষ্ণায় তার তালুতে লেগে যায়; \\q ছোট শিশুরা রুটি চায়; তাদের জন্য [তা] ভেঙে দেওয়ার কেউ নেই।",
+          "B": "তৃষ্ণায় দুধের শিশুর জিভ তালুতে আটকে যায়; \\q ছোট ছেলেমেয়েরা রুটি চায়, কিন্তু কেউ তাদের একটুও ভাগ করে দেয় না।",
+          "R": "শিশুরা এত তৃষ্ণার্ত যে তাদের জিভ তালুতে আটকে যায়। \\q ছোট ছেলেমেয়েরা রুটি চায়, কিন্তু কেউ তাদের কিছুই দেয় না।"
+        },
+        "de": {
+          "L": "Vor Durst klebt die Zunge des Säuglings an seinem Gaumen; \\q kleine Kinder bitten um Brot, keiner bricht [es] ihnen.",
+          "B": "Dem Säugling klebt die Zunge vor Durst am Gaumen; \\q kleine Kinder betteln um Brot, doch niemand teilt etwas mit ihnen.",
+          "R": "Die Babys haben solchen Durst, dass ihnen die Zunge am Gaumen klebt. \\q Kleine Kinder betteln um Brot, aber niemand gibt ihnen etwas."
+        },
+        "nl": {
+          "L": "De tong van de zuigeling kleeft van dorst aan zijn gehemelte; \\q kleine kinderen vragen om brood, niemand breekt [het] voor hen.",
+          "B": "De tong van de zuigeling plakt van dorst aan zijn gehemelte; \\q kleine kinderen bedelen om brood, maar niemand deelt iets met hen.",
+          "R": "De baby’s hebben zo’n dorst dat hun tong aan hun gehemelte plakt. \\q Kleine kinderen bedelen om brood, maar niemand geeft hun iets."
         }
       },
       "decisions": [
@@ -2036,6 +2338,42 @@
           "choice": "\"walang naghahati nito para sa kanila\"",
           "alternatives": [],
           "reason": "No one gives them any (m1).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040040051"
+          ],
+          "choice": "Gaumen",
+          "alternatives": [],
+          "reason": "Wie im Englischen.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040040051"
+          ],
+          "choice": "gehemelte",
+          "alternatives": [],
+          "reason": "Zoals in het Engels.",
           "uncertain": false,
           "footnote": false
         }
@@ -2323,6 +2661,21 @@
           "L": "آكلو الأطايب موحشون في الشوارع؛ \\q المنشَّؤون على القرمز يعانقون أكوام الرماد.",
           "B": "الذين كانوا يأكلون أطيب الطعام مطروحون منهكين في الشوارع؛ \\q والذين نشأوا في ثياب القرمز يلتصقون اليوم بأكوام القمامة.",
           "R": "الذين كانوا يأكلون أفضل الطعام يموتون الآن جوعًا في الشوارع. \\q الذين كبروا وهم يلبسون ثيابًا حمراء فاخرة ينامون الآن على أكوام القمامة."
+        },
+        "bn": {
+          "L": "যারা সুস্বাদু খাবার খেত, তারা রাস্তায় রাস্তায় উৎসন্ন; \\q যারা টকটকে লাল কাপড়ে মানুষ হয়েছিল, তারা ছাইয়ের ঢিবি জড়িয়ে ধরে।",
+          "B": "যারা একসময় ভালো ভালো খাবার খেত, তারা রাস্তায় ধ্বংস হয়ে পড়ে আছে; \\q যারা দামি লাল কাপড়ে বড় হয়েছিল, তারা এখন আবর্জনার স্তূপ আঁকড়ে ধরে আছে।",
+          "R": "যারা সবচেয়ে ভালো খাবার খেত, তারা এখন না খেয়ে রাস্তায় পড়ে আছে। \\q যারা দামি লাল কাপড় পরে বড় হয়েছিল, তারা এখন আবর্জনার স্তূপে শুয়ে থাকে।"
+        },
+        "de": {
+          "L": "Die Leckerbissen aßen, verschmachten auf den Gassen; \\q die auf Karmesin getragen wurden, umarmen Aschenhaufen.",
+          "B": "Die einst feine Speisen aßen, liegen verkommen auf den Straßen; \\q die in Scharlach aufwuchsen, klammern sich nun an Müllhaufen.",
+          "R": "Menschen, die früher das beste Essen hatten, liegen jetzt hungernd auf den Straßen. \\q Wer in feinen roten Kleidern aufgewachsen ist, liegt jetzt auf Müllhaufen."
+        },
+        "nl": {
+          "L": "Wie lekkernijen aten, kwijnen weg op de straten; \\q wie in karmozijn werden gedragen, omarmen ashopen.",
+          "B": "Wie eens fijn voedsel aten, liggen verloren op de straten; \\q wie in scharlaken opgroeiden, klampen zich nu vast aan vuilnishopen.",
+          "R": "Mensen die vroeger het beste eten hadden, liggen nu uitgehongerd op straat. \\q Wie in mooie rode kleren is opgegroeid, ligt nu op vuilnishopen."
         }
       },
       "decisions": [
@@ -2426,6 +2779,44 @@
           "choice": "\"yumayakap sa mga tambak ng abo\"",
           "alternatives": [],
           "reason": "Lie on the refuse dumps (m3).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040050081",
+            "o250040050091"
+          ],
+          "choice": "klammern sich an Müllhaufen (Ausgewogen); liegen auf Müllhaufen (Lesbar)",
+          "alternatives": [],
+          "reason": "Wie im Englischen.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040050081",
+            "o250040050091"
+          ],
+          "choice": "klampen zich vast aan vuilnishopen (Evenwichtig); ligt op vuilnishopen (Leesbaar)",
+          "alternatives": [],
+          "reason": "Zoals in het Engels.",
           "uncertain": false,
           "footnote": false
         }
@@ -2687,6 +3078,21 @@
           "L": "وعظم إثم ابنة شعبي أكثر من خطيئة سدوم، \\q المنقلبة كما في لحظة، ولم تَدُر عليها أيدٍ.",
           "B": "عقاب شعبي العزيز أعظم من جزاء خطيئة سدوم؛ \\q فسدوم انقلبت في لحظة، ولم تمتدّ إليها يد بشر.",
           "R": "عوقب شعبي أكثر ممّا عوقبت سدوم على خطيئتها. \\q سدوم دُمّرت في لحظة، ولم تمتدّ إليها يد إنسان."
+        },
+        "bn": {
+          "L": "আর আমার জাতির কন্যার অধর্ম সদোমের পাপের চেয়েও বড়, \\q যা যেন এক মুহূর্তে উলটে দেওয়া হয়েছিল, আর কোনো হাত তার উপরে ঘোরেনি।",
+          "B": "সদোমের পাপের শাস্তির চেয়েও আমার প্রিয় জাতির শাস্তি বড়; \\q সদোম এক মুহূর্তে উলটে গিয়েছিল, আর কোনো মানুষের হাত তার বিরুদ্ধে ওঠেনি।",
+          "R": "সদোম তার পাপের জন্য যত শাস্তি পেয়েছিল, আমার লোকেরা তার চেয়েও বেশি শাস্তি পেয়েছে। \\q সদোম এক মুহূর্তে ধ্বংস হয়ে গিয়েছিল, আর কোনো মানুষের হাত তার বিরুদ্ধে ওঠেনি।"
+        },
+        "de": {
+          "L": "Und größer ist die Schuld der Tochter meines Volkes als die Sünde Sodoms, \\q das wie in einem Augenblick umgestürzt wurde, ohne dass Hände sich gegen sie regten.",
+          "B": "Die Strafe meines lieben Volkes ist größer als die Strafe für Sodoms Sünde; \\q Sodom wurde in einem Augenblick umgestürzt, und keine Menschenhand erhob sich gegen die Stadt.",
+          "R": "Mein Volk ist härter bestraft worden, als Sodom für seine Sünde bestraft wurde. \\q Sodom wurde in einem Augenblick zerstört, und keine Menschenhand wurde gegen die Stadt erhoben."
+        },
+        "nl": {
+          "L": "En groter is de schuld van de dochter van mijn volk dan de zonde van Sodom, \\q dat als in een ogenblik werd omgekeerd, zonder dat handen zich tegen haar roerden.",
+          "B": "De straf van mijn lieve volk is groter dan de straf voor de zonde van Sodom; \\q Sodom werd in een ogenblik omgekeerd, en geen mensenhand werd tegen de stad opgeheven.",
+          "R": "Mijn volk is zwaarder gestraft dan Sodom gestraft werd voor zijn zonde. \\q Sodom werd in een ogenblik verwoest, en geen mensenhand werd tegen de stad opgeheven."
         }
       },
       "decisions": [
@@ -2965,6 +3371,102 @@
           ],
           "reason": "The Hebrew words can mean the guilt or its penalty; the meaning decision takes the penalty and footnotes the other reading.",
           "uncertain": true,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040060021",
+            "o250040060052"
+          ],
+          "choice": "\"অধর্ম ... পাপ\" (L), \"শাস্তি\" (B, R)",
+          "alternatives": [],
+          "reason": "The words mean the punishment that iniquity brings (m1); Literal keeps the words, Balanced and Readable say punishment, as the English and Hindi do. Sodom is \"সদোম\" (Terms §9).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "supplied_words",
+          "tokens": [
+            "o250040060102",
+            "o250040060111",
+            "o250040060131"
+          ],
+          "choice": "keine Menschenhand",
+          "alternatives": [],
+          "reason": "Wie im Englischen: für heutige Leser verdeutlicht.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-2",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040060021"
+          ],
+          "choice": "Strafe (Ausgewogen); bestraft (Lesbar)",
+          "alternatives": [],
+          "reason": "Wie im Englischen.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "supplied_words",
+          "tokens": [
+            "o250040060102",
+            "o250040060111",
+            "o250040060131"
+          ],
+          "choice": "geen mensenhand",
+          "alternatives": [],
+          "reason": "Zoals in het Engels: verduidelijkt voor lezers van nu.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-2",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040060021"
+          ],
+          "choice": "straf (Evenwichtig); gestraft (Leesbaar)",
+          "alternatives": [],
+          "reason": "Zoals in het Engels.",
+          "uncertain": false,
           "footnote": false
         }
       ],
@@ -3280,6 +3782,21 @@
           "L": "كان نبلاؤها أنقى من الثلج، أبيض من الحليب؛ \\q أشدّ حمرة في الجسم من المرجان؛ قوامهم ياقوت أزرق.",
           "B": "كان نبلاؤها أنصع من الثلج وأشدّ بياضًا من الحليب؛ \\q أجسامهم تتوهّج حمرة أكثر من المرجان؛ ولهم جمال اللازورد.",
           "R": "كان نبلاء صهيون أنظف من الثلج وأبيض من الحليب. \\q كانت أجسامهم تتوهّج حمراء مثل المرجان، وكانوا يلمعون مثل حجارة زرقاء كريمة."
+        },
+        "bn": {
+          "L": "তার অধিপতিরা বরফের চেয়ে নির্মল, দুধের চেয়ে সাদা ছিল; \\q তাদের দেহ প্রবালের চেয়েও লাল, তাদের গড়ন নীলকান্তমণি।",
+          "B": "তার অধিপতিরা বরফের চেয়ে উজ্জ্বল, দুধের চেয়ে সাদা ছিল; \\q তাদের দেহ প্রবালের চেয়েও লাল আভায় ঝলমল করত; তাদের রূপ ছিল নীলকান্তমণির মতো।",
+          "R": "সিয়োনের নেতারা একসময় বরফের চেয়ে পরিষ্কার আর দুধের চেয়ে সাদা ছিল। \\q তাদের শরীর প্রবালের মতো লাল আভায় ঝলমল করত, আর তারা দামি নীল পাথরের মতো উজ্জ্বল ছিল।"
+        },
+        "de": {
+          "L": "Reiner als Schnee waren ihre Fürsten, weißer als Milch; \\q röter am Leib als Korallen, Saphir ihre Gestalt.",
+          "B": "Ihre Fürsten strahlten heller als Schnee und waren weißer als Milch; \\q ihre Leiber leuchteten röter als Korallen, ihre Schönheit war wie Lapislazuli.",
+          "R": "Zions Fürsten waren einst reiner als Schnee und weißer als Milch. \\q Ihre Körper leuchteten rot wie Korallen, und sie glänzten wie kostbare blaue Steine."
+        },
+        "nl": {
+          "L": "Reiner dan sneeuw waren haar vorsten, witter dan melk; \\q roder van lijf dan koralen, saffier hun gestalte.",
+          "B": "Haar vorsten waren stralender dan sneeuw en witter dan melk; \\q hun lichamen gloeiden roder dan koraal, hun schoonheid was als lapis lazuli.",
+          "R": "Sions vorsten waren eens reiner dan sneeuw en witter dan melk. \\q Hun lichamen gloeiden rood als koraal, en ze glansden als kostbare blauwe stenen."
         }
       },
       "decisions": [
@@ -3670,6 +4187,134 @@
           "reason": "The meaning decision reads the word as Zion's nobles and footnotes \"Nazirites\"; \"رؤساء\" is kept for the other Hebrew word (1:6; 2:2, 9), so the two stay apart in Arabic.",
           "uncertain": true,
           "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040070021",
+            "o250040070091"
+          ],
+          "choice": "\"অধিপতি\" (L, B), \"নেতা\" (R) for the princes; \"নীলকান্তমণি\" (L, B), \"দামি নীল পাথর\" (R) for sapphire",
+          "alternatives": [],
+          "reason": "Zion's nobles (m1), with the word used for the princes in 1:6; sapphire as Revelation 21:19 in Bengali. Balanced does not try a Bengali word for lapis lazuli, which has none in common use.",
+          "uncertain": true,
+          "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040070091"
+          ],
+          "choice": "Lapislazuli",
+          "alternatives": [],
+          "reason": "Wie im Englischen.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-2",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "R"
+          ],
+          "category": "supplied_words",
+          "tokens": [
+            "o250040070011"
+          ],
+          "choice": "einst",
+          "alternatives": [],
+          "reason": "Wie im Englischen: für heutige Leser verdeutlicht.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-3",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040070021",
+            "o250040070022"
+          ],
+          "choice": "Fürsten",
+          "alternatives": [],
+          "reason": "Wie im Englischen.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040070091"
+          ],
+          "choice": "lapis lazuli",
+          "alternatives": [],
+          "reason": "Zoals in het Engels.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-2",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "R"
+          ],
+          "category": "supplied_words",
+          "tokens": [
+            "o250040070011"
+          ],
+          "choice": "eens",
+          "alternatives": [],
+          "reason": "Zoals in het Engels: verduidelijkt voor lezers van nu.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-3",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040070021",
+            "o250040070022"
+          ],
+          "choice": "vorsten",
+          "alternatives": [],
+          "reason": "Zoals in het Engels.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -3968,6 +4613,21 @@
           "L": "منظرهم أظلم من السواد؛ لا يُعرفون في الطرقات؛ \\q تغضّن جلدهم على عظامهم؛ جفّ، صار كالعود.",
           "B": "الآن يبدون أشدّ سوادًا من السخام؛ لا أحد يعرفهم في الشوارع. \\q انكمش جلدهم على عظامهم وصار جافًّا كالعود.",
           "R": "الآن وجوههم أشدّ سوادًا من السخام، ولا أحد في الشوارع يعرف من هم. \\q انكمش جلدهم على عظامهم وصار جافًّا مثل الخشب."
+        },
+        "bn": {
+          "L": "তাদের চেহারা ঝুলকালির চেয়েও কালো; রাস্তায় তাদের চেনা যায় না; \\q তাদের চামড়া তাদের হাড়ের উপরে কুঁচকে গেছে; তা কাঠের মতো শুকনো হয়েছে।",
+          "B": "এখন তাদের দেখতে ঝুলকালির চেয়েও কালো; রাস্তায় কেউ তাদের চেনে না। \\q তাদের চামড়া হাড়ের সঙ্গে সেঁটে গেছে; তা শুকনো কাঠির মতো হয়েছে।",
+          "R": "এখন তাদের মুখ ঝুলকালির চেয়েও কালো, আর রাস্তায় কেউ তাদের চিনতে পারে না। \\q তাদের চামড়া হাড়ের উপরে কুঁচকে গিয়ে কাঠের মতো শুকনো হয়ে গেছে।"
+        },
+        "de": {
+          "L": "Ihr Aussehen ist dunkler als Schwärze, auf den Gassen erkennt man sie nicht; \\q ihre Haut ist auf ihren Knochen eingeschrumpft, trocken wie Holz ist sie geworden.",
+          "B": "Jetzt sehen sie schwärzer aus als Ruß; niemand kennt sie auf den Straßen. \\q Ihre Haut ist auf die Knochen geschrumpft, sie ist trocken geworden wie ein Stock.",
+          "R": "Jetzt sind ihre Gesichter schwärzer als Ruß, und niemand auf den Straßen weiß, wer sie sind. \\q Ihre Haut ist auf den Knochen eingeschrumpft und trocken wie Holz geworden."
+        },
+        "nl": {
+          "L": "Donkerder dan zwartheid is hun aanzien, men herkent hen niet op de straten; \\q hun huid is op hun beenderen gekrompen, droog als hout is zij geworden.",
+          "B": "Nu zien zij er zwarter uit dan roet; niemand kent hen op straat. \\q Hun huid is op hun botten gekrompen, zij is zo droog geworden als een stok.",
+          "R": "Nu zijn hun gezichten zwarter dan roet, en niemand op straat weet wie ze zijn. \\q Hun huid is op hun botten verschrompeld en droog als hout geworden."
         }
       },
       "decisions": [
@@ -4058,6 +4718,42 @@
           "choice": "\"kadiliman\"",
           "alternatives": [],
           "reason": "Soot; B and R say uling (m2).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "supplied_words",
+          "tokens": [
+            "o250040080011"
+          ],
+          "choice": "Jetzt",
+          "alternatives": [],
+          "reason": "Wie im Englischen: für heutige Leser verdeutlicht.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "supplied_words",
+          "tokens": [
+            "o250040080011"
+          ],
+          "choice": "Nu",
+          "alternatives": [],
+          "reason": "Zoals in het Engels: verduidelijkt voor lezers van nu.",
           "uncertain": false,
           "footnote": false
         }
@@ -4375,6 +5071,21 @@
           "L": "أفضل حالًا كان صرعى السيف من صرعى الجوع، \\q الذين يذبلون مطعونين، من [فقد] غلال الحقل.",
           "B": "الذين قتلهم السيف كانوا أحسن حالًا من الذين قتلهم الجوع، \\q فهؤلاء يذوون كأنهم طُعنوا، لانعدام غلال الحقول.",
           "R": "الموت في المعركة كان أفضل من الموت جوعًا. \\q الجائعون يذبلون ببطء، كأنهم طُعنوا، لأن لا طعام يأتي من الحقول."
+        },
+        "bn": {
+          "L": "ক্ষুধায় নিহতদের চেয়ে তলোয়ারে নিহতেরা ভালো ছিল, \\q যারা খেতের ফসলের অভাবে বিদ্ধ হয়ে ক্ষয়ে যায়।",
+          "B": "যারা তলোয়ারে মারা গেছে, তারা খিদেয় মারা যাওয়া লোকদের চেয়ে ভালো ছিল, \\q যারা খেতের খাবারের অভাবে যেন ছুরিবিদ্ধ হয়ে ক্ষয়ে যায়।",
+          "R": "খিদেয় মরার চেয়ে যুদ্ধে মারা যাওয়াই ভালো ছিল। \\q যারা না খেয়ে আছে, তারা ধীরে ধীরে ক্ষয়ে যায়, যেন কেউ তাদের ছুরি মেরেছে, কারণ খেত থেকে কোনো খাবার আসে না।"
+        },
+        "de": {
+          "L": "Besser dran waren die vom Schwert Erschlagenen als die vom Hunger Erschlagenen, \\q die dahinschwinden, durchbohrt, aus Mangel an den Erträgen des Feldes.",
+          "B": "Die das Schwert getötet hat, waren besser dran als die, welche der Hunger tötete, \\q die dahinsiechen wie Erstochene, weil es an Nahrung vom Feld fehlt.",
+          "R": "Es war besser, im Kampf getötet zu werden, als vor Hunger zu sterben. \\q Die Hungernden siechen langsam dahin, als wären sie erstochen worden, weil es nichts mehr von den Feldern zu essen gibt."
+        },
+        "nl": {
+          "L": "Beter af waren de door het zwaard verslagenen dan de door de honger verslagenen, \\q die wegkwijnen, doorstoken, door gebrek aan de opbrengst van het veld.",
+          "B": "Wie door het zwaard gedood werden, waren beter af dan wie de honger doodde, \\q die wegkwijnen als doorstoken, omdat het voedsel van de velden ontbreekt.",
+          "R": "Het was beter om in de strijd te sneuvelen dan van honger te sterven. \\q Wie honger lijdt, kwijnt langzaam weg, alsof hij doorstoken is, want er is geen eten meer van de velden."
         }
       },
       "decisions": [
@@ -4727,6 +5438,21 @@
           "L": "أيدي نساء حنونات سلقت أولادهنّ؛ \\q كانوا لهنّ غذاء عند انكسار ابنة شعبي.",
           "B": "بأيديهنّ طبخت نساء رقيقات القلب أولادهنّ؛ \\q فصاروا لهنّ طعامًا حين تحطّم شعبي العزيز.",
           "R": "نساء كنّ أمّهات حنونات طبخن أولادهنّ. \\q أكلنهم حين تحطّم شعبي."
+        },
+        "bn": {
+          "L": "করুণাময়ী নারীদের হাত তাদের নিজেদের সন্তানদের সেদ্ধ করেছে; \\q আমার জাতির কন্যার ধ্বংসের সময় তারা তাদের খাবার হয়েছিল।",
+          "B": "কোমল হৃদয়ের নারীরা নিজেদের হাতে তাদের সন্তানদের রান্না করেছে; \\q আমার প্রিয় জাতি যখন চূর্ণ হল, তখন সেই সন্তানেরাই তাদের খাবার হল।",
+          "R": "যে নারীরা একসময় দয়ালু আর স্নেহময়ী মা ছিল, তারা নিজেদের সন্তানদের রান্না করল। \\q আমার লোকেরা যখন ধ্বংস হল, তখন তারা তাদের খেল।"
+        },
+        "de": {
+          "L": "Hände barmherziger Frauen haben ihre eigenen Kinder gekocht; \\q sie wurden ihnen zur Speise beim Zusammenbruch der Tochter meines Volkes.",
+          "B": "Mit eigenen Händen haben weichherzige Frauen ihre Kinder gekocht; \\q sie wurden ihnen zur Nahrung, als mein liebes Volk zerschlagen wurde.",
+          "R": "Frauen, die einst gütige und liebevolle Mütter waren, haben ihre eigenen Kinder gekocht. \\q Sie aßen sie, als mein Volk zugrunde ging."
+        },
+        "nl": {
+          "L": "Handen van barmhartige vrouwen hebben hun eigen kinderen gekookt; \\q zij werden hun tot spijs bij de ondergang van de dochter van mijn volk.",
+          "B": "Met eigen handen hebben teerhartige vrouwen hun kinderen gekookt; \\q zij werden hun voedsel toen mijn lieve volk verbrijzeld werd.",
+          "R": "Vrouwen die eens goede en liefdevolle moeders waren, hebben hun eigen kinderen gekookt. \\q Ze aten hen op toen mijn volk te gronde ging."
         }
       },
       "decisions": [
@@ -4854,6 +5580,44 @@
           "choice": "\"mahabagin\"",
           "alternatives": [],
           "reason": "Loving by nature (m2).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040100061",
+            "o250040100072",
+            "o250040100082"
+          ],
+          "choice": "Sie aßen sie",
+          "alternatives": [],
+          "reason": "Wie im Englischen.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040100061",
+            "o250040100072",
+            "o250040100082"
+          ],
+          "choice": "Ze aten hen op",
+          "alternatives": [],
+          "reason": "Zoals in het Engels.",
           "uncertain": false,
           "footnote": false
         }
@@ -5141,6 +5905,21 @@
           "L": "استوفى {{divine_name:الرب|يهوه}} غيظه؛ صبّ اتّقاد غضبه، \\q وأضرم في صهيون نارًا فالتهمت أساساتها.",
           "B": "مضى {{divine_name:الرب|يهوه}} بغيظه إلى آخره؛ صبّ غضبه المتّقد. \\q أضرم نارًا في صهيون فالتهمتها حتى الأساسات.",
           "R": "أطلق {{divine_name:الرب|يهوه}} كل غضبه. صبّ غضبه المشتعل. \\q أشعل نارًا في صهيون أحرقتها حتى أساساتها."
+        },
+        "bn": {
+          "L": "{{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} তাঁর রোষ পূর্ণ করেছেন; তিনি তাঁর জ্বলন্ত ক্রোধ ঢেলে দিয়েছেন, \\q আর তিনি সিয়োনে আগুন জ্বেলেছেন, আর তা তার ভিত্তিগুলো গ্রাস করেছে।",
+          "B": "{{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} তাঁর রোষ শেষ পর্যন্ত বইয়ে দিয়েছেন; তিনি তাঁর জ্বলন্ত ক্রোধ ঢেলে দিয়েছেন। \\q তিনি সিয়োনে আগুন জ্বাললেন, আর তা তাকে ভিত্তি পর্যন্ত গ্রাস করল।",
+          "R": "{{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} তাঁর সমস্ত ক্রোধ ছেড়ে দিয়েছেন। তিনি তাঁর জ্বলন্ত ক্রোধ ঢেলে দিলেন। \\q তিনি সিয়োনে এমন আগুন জ্বাললেন, যা তাকে ভিত্তি পর্যন্ত পুড়িয়ে দিল।"
+        },
+        "de": {
+          "L": "Vollendet hat {{divine_name:der HERR|Jahwe}} {{deity_pronoun:seinen|Seinen}} Grimm, {{deity_pronoun:er|Er}} hat {{deity_pronoun:seine|Seine}} Zornglut ausgegossen \\q und in Zion ein Feuer angezündet, das ihre Fundamente verzehrt hat.",
+          "B": "{{divine_name:der HERR|Jahwe}} hat {{deity_pronoun:seinen|Seinen}} Grimm bis zum Ende ausgetobt; {{deity_pronoun:er|Er}} hat {{deity_pronoun:seinen|Seinen}} glühenden Zorn ausgegossen. \\q Er entfachte in Zion ein Feuer, und es fraß sie bis auf die Grundmauern.",
+          "R": "{{divine_name:der HERR|Jahwe}} hat {{deity_pronoun:seinem|Seinem}} ganzen Zorn freien Lauf gelassen. Er goss {{deity_pronoun:seinen|Seinen}} glühenden Zorn aus. \\q Er legte in Zion ein Feuer, das die Stadt bis auf die Grundmauern niederbrannte."
+        },
+        "nl": {
+          "L": "Voltooid heeft {{divine_name:de HEER|Jahwe}} {{deity_pronoun:zijn|Zijn}} grimmigheid, {{deity_pronoun:hij|Hij}} heeft {{deity_pronoun:zijn|Zijn}} brandende toorn uitgegoten \\q en in Sion een vuur ontstoken dat haar fundamenten heeft verteerd.",
+          "B": "{{divine_name:de HEER|Jahwe}} heeft {{deity_pronoun:zijn|Zijn}} woede tot het einde toe uitgeleefd; {{deity_pronoun:hij|Hij}} heeft {{deity_pronoun:zijn|Zijn}} brandende toorn uitgegoten. \\q Hij stak in Sion een vuur aan, en het verslond haar tot op de fundamenten.",
+          "R": "{{divine_name:de HEER|Jahwe}} heeft {{deity_pronoun:zijn|Zijn}} woede helemaal de vrije loop gelaten. Hij goot {{deity_pronoun:zijn|Zijn}} brandende toorn uit. \\q Hij stichtte in Sion een brand die de stad tot op de fundamenten afbrandde."
         }
       },
       "decisions": [
@@ -5532,6 +6311,21 @@
           "L": "لم يصدّق ملوك الأرض، ولا كل سكّان المسكونة، \\q أن خصمًا وعدوًّا يدخل أبواب أورشليم.",
           "B": "ما كان ملوك الأرض ليصدّقوا، ولا أحد من سكّان العالم، \\q أن خصمًا أو عدوًّا يمكن أن يدخل من أبواب أورشليم.",
           "R": "لم يصدّق أيّ ملك على الأرض، ولا أحد في العالم كله، \\q أن عدوًّا يمكن أن يدخل يومًا من أبواب أورشليم."
+        },
+        "bn": {
+          "L": "পৃথিবীর রাজারা বিশ্বাস করেননি, জগতের সব বাসিন্দাও করেনি, \\q যে বিপক্ষ আর শত্রু যেরুশালেমের দ্বারগুলো দিয়ে ঢুকবে।",
+          "B": "পৃথিবীর রাজারা তা বিশ্বাস করতেন না, জগতে বাস করে এমন কেউই করত না, \\q যে কোনো শত্রু বা আক্রমণকারী যেরুশালেমের দ্বার দিয়ে ঢুকে পড়তে পারে।",
+          "R": "পৃথিবীর রাজারা থেকে শুরু করে জগতের কোথাও কেউই বিশ্বাস করেনি \\q যে কোনো শত্রু কখনও যেরুশালেমের দ্বার দিয়ে ঢুকে পড়তে পারে।"
+        },
+        "de": {
+          "L": "Nicht geglaubt hätten es die Könige der Erde und alle Bewohner der Welt, \\q dass Gegner und Feind durch die Tore Jerusalems kämen.",
+          "B": "Die Könige der Erde hätten es nicht geglaubt, und niemand, der auf der Welt lebt, \\q dass ein Feind oder Angreifer durch die Tore Jerusalems einmarschieren könnte.",
+          "R": "Kein König auf der Erde und niemand sonst auf der Welt hat geglaubt, \\q dass jemals ein Feind durch die Tore Jerusalems einmarschieren könnte."
+        },
+        "nl": {
+          "L": "Niet geloofd hadden het de koningen van de aarde en al de bewoners van de wereld, \\q dat tegenstander en vijand de poorten van Jeruzalem zouden binnengaan.",
+          "B": "De koningen van de aarde zouden het niet geloofd hebben, en niemand die op de wereld woont, \\q dat een vijand of aanvaller door de poorten van Jeruzalem kon binnentrekken.",
+          "R": "Geen koning op aarde en niemand ergens op de wereld geloofde \\q dat er ooit een vijand door de poorten van Jeruzalem zou binnentrekken."
         }
       },
       "decisions": [
@@ -5606,6 +6400,59 @@
           "choice": "\"Hindi naniwala\"",
           "alternatives": [],
           "reason": "Jerusalem was thought unconquerable (m1).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "register",
+          "tokens": [
+            "o250040120011",
+            "o250040120021"
+          ],
+          "choice": "the kings of the earth honorific (\"করেননি\", \"করতেন না\"), the inhabitants plain",
+          "alternatives": [],
+          "reason": "Style §5: kings and rulers take honorific forms. Readable makes \"no one\" the subject, as the English Readable does, so the verb is plain.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040120021"
+          ],
+          "choice": "hätten es nicht geglaubt",
+          "alternatives": [],
+          "reason": "Wie im Englischen.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040120021"
+          ],
+          "choice": "zouden het niet geloofd hebben",
+          "alternatives": [],
+          "reason": "Zoals in het Engels.",
           "uncertain": false,
           "footnote": false
         }
@@ -5915,6 +6762,21 @@
           "L": "[كان ذلك] بسبب خطايا أنبيائها، آثام كهنتها، \\q الذين سفكوا في وسطها دم الأبرار.",
           "B": "كان ذلك بسبب خطايا أنبيائها وآثام كهنتها، \\q الذين سفكوا دم الأبرار في وسط المدينة.",
           "R": "حدث هذا لأن أنبياءها أخطأوا وكهنتها فعلوا الشرّ. \\q قتلوا أناسًا أبرياء داخل المدينة."
+        },
+        "bn": {
+          "L": "[এ হয়েছিল] তার ভাববাদীদের পাপের জন্য, তার যাজকদের অধর্মের জন্য, \\q যারা তার মধ্যে ধার্মিকদের রক্ত ঝরিয়েছে।",
+          "B": "এ হয়েছিল তার ভাববাদীদের পাপ আর যাজকদের দোষের জন্য, \\q কারণ তারা নগরের মধ্যে ধার্মিকদের রক্ত ঝরিয়েছে।",
+          "R": "এ ঘটেছে, কারণ তার ভাববাদীরা পাপ করেছিল আর তার যাজকেরা অন্যায় করেছিল। \\q তারা নগরের ভিতরে নির্দোষ লোকদের হত্যা করেছিল।"
+        },
+        "de": {
+          "L": "[Es geschah] wegen der Sünden ihrer Propheten, der Vergehen ihrer Priester, \\q die in ihrer Mitte das Blut der Gerechten vergossen.",
+          "B": "Es geschah um der Sünden ihrer Propheten und der Schuld ihrer Priester willen, \\q weil sie mitten in der Stadt das Blut der Gerechten vergossen.",
+          "R": "Das geschah, weil ihre Propheten sündigten und ihre Priester Unrecht taten. \\q Sie töteten unschuldige Menschen mitten in der Stadt."
+        },
+        "nl": {
+          "L": "[Het was] om de zonden van haar profeten, de ongerechtigheden van haar priesters, \\q die in haar midden het bloed van de rechtvaardigen vergoten.",
+          "B": "Het gebeurde om de zonden van haar profeten en de schuld van haar priesters, \\q omdat zij midden in de stad het bloed van de rechtvaardigen vergoten.",
+          "R": "Dit gebeurde omdat haar profeten zondigden en haar priesters onrecht deden. \\q Zij doodden onschuldige mensen midden in de stad."
         }
       },
       "decisions": [
@@ -6038,6 +6900,78 @@
           "choice": "\"nagbuhos ... ng dugo ng mga matuwid\"",
           "alternatives": [],
           "reason": "Killed innocent people (m3).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040130031"
+          ],
+          "choice": "Schuld (Ausgewogen); Unrecht taten (Lesbar)",
+          "alternatives": [],
+          "reason": "Wie im Englischen.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-2",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "supplied_words",
+          "tokens": [
+            "o250040130011"
+          ],
+          "choice": "Es geschah um ... willen (Ausgewogen); Das geschah, weil (Lesbar)",
+          "alternatives": [],
+          "reason": "Wie im Englischen: für heutige Leser verdeutlicht.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040130031"
+          ],
+          "choice": "schuld (Evenwichtig); onrecht deden (Leesbaar)",
+          "alternatives": [],
+          "reason": "Zoals in het Engels.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-2",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "supplied_words",
+          "tokens": [
+            "o250040130011"
+          ],
+          "choice": "Het gebeurde om (Evenwichtig); Dit gebeurde omdat (Leesbaar)",
+          "alternatives": [],
+          "reason": "Zoals in het Engels: verduidelijkt voor lezers van nu.",
           "uncertain": false,
           "footnote": false
         }
@@ -6296,6 +7230,21 @@
           "L": "ترنّحوا عميانًا في الطرقات؛ تنجّسوا بالدم، \\q حتى لا يُقدر على لمس ثيابهم.",
           "B": "هاموا كالعميان في الشوارع، وقد تنجّسوا بالدم \\q حتى لم يقدر أحد أن يلمس ثيابهم.",
           "R": "تعثّروا في الشوارع مثل العميان. تلطّخوا بالدم كثيرًا \\q حتى لم يقدر أحد أن يلمس ثيابهم."
+        },
+        "bn": {
+          "L": "তারা অন্ধ হয়ে রাস্তায় রাস্তায় ঘুরে বেড়াল; তারা রক্তে অশুচি হল, \\q যাতে [কেউ] তাদের পোশাক ছুঁতে পারত না।",
+          "B": "তারা অন্ধের মতো রাস্তায় রাস্তায় টলতে টলতে ঘুরল, রক্তে এমন অশুচি হল \\q যে কেউ তাদের কাপড় ছুঁতে পারত না।",
+          "R": "তারা অন্ধ লোকের মতো রাস্তায় হোঁচট খেতে খেতে চলল। তাদের গায়ে এত রক্ত লেগে ছিল \\q যে কেউ তাদের কাপড় ছুঁতে পারত না।"
+        },
+        "de": {
+          "L": "Blind irrten sie durch die Gassen, mit Blut besudelt, \\q sodass [niemand] ihre Kleider anrühren konnte.",
+          "B": "Blind taumelten sie durch die Straßen, so mit Blut befleckt, \\q dass niemand ihre Kleider berühren durfte.",
+          "R": "Sie stolperten durch die Straßen wie Blinde. Sie waren so voller Blut, \\q dass niemand ihre Kleider anfassen konnte."
+        },
+        "nl": {
+          "L": "Blind dwaalden zij door de straten, met bloed bezoedeld, \\q zodat [niemand] hun kleren kon aanraken.",
+          "B": "Blind strompelden zij door de straten, zo met bloed bevlekt \\q dat niemand hun kleren mocht aanraken.",
+          "R": "Ze strompelden door de straten als blinden. Ze zaten zo onder het bloed \\q dat niemand hun kleren kon aanraken."
         }
       },
       "decisions": [
@@ -6403,6 +7352,40 @@
           "choice": "\"bulag\"",
           "alternatives": [],
           "reason": "Groping, without direction (m3).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "R"
+          ],
+          "category": "supplied_words",
+          "tokens": [
+            "o250040140021"
+          ],
+          "choice": "wie Blinde",
+          "alternatives": [],
+          "reason": "Wie im Englischen: für heutige Leser verdeutlicht.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "R"
+          ],
+          "category": "supplied_words",
+          "tokens": [
+            "o250040140021"
+          ],
+          "choice": "als blinden",
+          "alternatives": [],
+          "reason": "Zoals in het Engels: verduidelijkt voor lezers van nu.",
           "uncertain": false,
           "footnote": false
         }
@@ -6681,6 +7664,21 @@
           "L": "«ابتعدوا! نجس!» نادوا لهم؛ «ابتعدوا! ابتعدوا! لا تلمسوا!» \\q لأنهم هربوا وتاهوا أيضًا؛ \\q قالوا بين الأمم: «لا يعودون يتغرّبون [هنا]».",
           "B": "«ابتعدوا! نجس!» كان الناس يصيحون بهم. «ابتعدوا! ابتعدوا! لا تلمسونا!» \\q فهربوا وهاموا من مكان إلى مكان، \\q وبين الأمم قال الناس: «لا يمكنهم أن يقيموا هنا بعد الآن».",
           "R": "صاح الناس بهم: «ابتعدوا! أنتم غير طاهرين! ابتعدوا! ابتعدوا! لا تلمسونا!» \\q فهربوا وتنقّلوا من مكان إلى مكان. \\q قال الناس في الأمم الأخرى: «لا يمكنهم أن يعيشوا هنا معنا»."
+        },
+        "bn": {
+          "L": "\"সরে যাও! অশুচি!\" তারা তাদের দিকে চেঁচিয়ে বলল; \"সরে যাও! সরে যাও! ছুঁয়ো না!\" \\q কারণ তারা পালিয়ে গেল আর ঘুরেও বেড়াল; \\q জাতিদের মধ্যে লোকে বলল, \"তারা আর [এখানে] প্রবাসী হয়ে থাকবে না।\"",
+          "B": "\"চলে যাও! অশুচি!\" লোকে তাদের দিকে চেঁচাল। \"চলে যাও! চলে যাও! আমাদের ছুঁয়ো না!\" \\q তাই তারা পালিয়ে এখানে-ওখানে ঘুরে বেড়াল, \\q আর জাতিদের মধ্যে লোকে বলল, \"তারা আর এখানে থাকতে পারবে না।\"",
+          "R": "লোকে তাদের দিকে চেঁচিয়ে বলল, \"দূর হও! তোমরা অশুচি! দূর হও! দূর হও! আমাদের ছুঁয়ো না!\" \\q তাই তারা পালিয়ে গিয়ে এখানে-ওখানে ঘুরে বেড়াল। \\q অন্য জাতির লোকেরা বলল, \"তারা আমাদের সঙ্গে এখানে থাকতে পারবে না।\""
+        },
+        "de": {
+          "L": "\"Weicht! Unrein!\", rief man ihnen zu, \"Weicht, weicht, rührt nicht an!\" \\q Denn sie flohen und irrten umher; \\q unter den Völkern sagte man: \"Sie sollen nicht länger als Fremde [hier] weilen.\"",
+          "B": "\"Weg mit euch! Unrein!\", schrien die Leute ihnen zu. \"Weg! Weg! Rührt uns nicht an!\" \\q So flohen sie und zogen von Ort zu Ort, \\q und unter den Völkern sagte man: \"Hier können sie nicht länger bleiben.\"",
+          "R": "Die Leute schrien ihnen zu: \"Haut ab! Ihr seid unrein! Haut ab! Haut ab! Fasst uns nicht an!\" \\q Da liefen sie davon und zogen von Ort zu Ort. \\q In anderen Völkern sagte man: \"Sie können nicht bei uns wohnen.\""
+        },
+        "nl": {
+          "L": "\"Wijk! Onrein!\", riep men hun toe, \"Wijk, wijk, raak niet aan!\" \\q Want zij vluchtten en zwierven rond; \\q onder de volken zei men: \"Zij zullen hier niet langer als vreemdelingen verblijven.\"",
+          "B": "\"Weg! Onrein!\", schreeuwden de mensen hun toe. \"Weg! Weg! Raak ons niet aan!\" \\q Zo vluchtten zij en zwierven van plaats naar plaats, \\q en onder de volken zei men: \"Hier kunnen zij niet langer blijven.\"",
+          "R": "De mensen schreeuwden hun toe: \"Ga weg! Jullie zijn onrein! Ga weg! Ga weg! Raak ons niet aan!\" \\q Toen liepen ze weg en zwierven van plaats naar plaats. \\q In andere volken zei men: \"Zij kunnen niet bij ons wonen.\""
         }
       },
       "decisions": [
@@ -6923,6 +7921,62 @@
             "\"حرام!\""
           ],
           "reason": "The glossary's words for ritual uncleanness; \"حرام\" belongs to another religious vocabulary (style guide, section 9).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "register",
+          "tokens": [
+            "o250040150011",
+            "o250040150081"
+          ],
+          "choice": "the crowd shouts at the defiled prophets and priests with তোমরা (\"সরে যাও\", \"দূর হও\"), not তুই",
+          "alternatives": [],
+          "reason": "The cry warns people away from the unclean (m1); it is harsh but not an insult in the Hebrew, so Style §5 keeps তুই out. \"প্রবাসী\" (L) for sojourn, as settled in Genesis.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "supplied_words",
+          "tokens": [
+            "o250040150081"
+          ],
+          "choice": "Rührt uns nicht an! / Fasst uns nicht an!",
+          "alternatives": [],
+          "reason": "Wie im Englischen: für heutige Leser verdeutlicht.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "supplied_words",
+          "tokens": [
+            "o250040150081"
+          ],
+          "choice": "Raak ons niet aan!",
+          "alternatives": [],
+          "reason": "Zoals in het Engels: verduidelijkt voor lezers van nu.",
           "uncertain": false,
           "footnote": false
         }
@@ -7301,6 +8355,21 @@
           "L": "وجه {{divine_name:الرب|يهوه}} شتّتهم؛ لن يعود يلتفت إليهم؛ \\q وجوه الكهنة لم يرفعوا، وعلى الشيوخ لم يتحنّنوا.",
           "B": "حضور {{divine_name:الرب|يهوه}} نفسه شتّتهم؛ لن يعود ينظر إليهم بعناية. \\q لم يُحترم الكهنة، ولم يُرحم الشيوخ.",
           "R": "{{divine_name:الرب|يهوه}} نفسه شتّتهم. لن يهتمّ بهم بعد الآن. \\q لم يحترم أحد الكهنة ولم يشفق أحد على الشيوخ."
+        },
+        "bn": {
+          "L": "{{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} মুখ তাদের ছড়িয়ে দিয়েছে; তিনি আর তাদের দিকে তাকাবেন না; \\q তারা যাজকদের মুখ তুলে ধরেনি, আর প্রাচীনদের প্রতি দয়া দেখায়নি।",
+          "B": "{{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} নিজের উপস্থিতি তাদের ছড়িয়ে দিয়েছে; তিনি আর যত্নের চোখে তাদের দিকে তাকাবেন না। \\q যাজকদের কোনো সম্মান দেখানো হয়নি, প্রাচীনদের প্রতি কোনো দয়াও নয়।",
+          "R": "{{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} নিজেই তাদের ছড়িয়ে দিয়েছেন। তিনি আর তাদের যত্ন নেবেন না। \\q কেউ যাজকদের সম্মান করল না, প্রবীণ নেতাদের প্রতি দয়াও দেখাল না।"
+        },
+        "de": {
+          "L": "Das Angesicht {{divine_name:des HERRN|Jahwes}} hat sie zerstreut, {{deity_pronoun:er|Er}} wird sie nicht mehr ansehen; \\q das Ansehen der Priester achteten sie nicht, die Ältesten begnadigten sie nicht.",
+          "B": "{{divine_name:der HERR|Jahwe}} selbst in {{deity_pronoun:seiner|Seiner}} Gegenwart hat sie zerstreut; {{deity_pronoun:er|Er}} wird nicht mehr fürsorglich auf sie blicken. \\q Den Priestern zollte man keine Achtung, den Ältesten keine Güte.",
+          "R": "{{divine_name:der HERR|Jahwe}} selbst hat sie zerstreut. Er wird sich nicht mehr um sie kümmern. \\q Niemand achtete die Priester oder war freundlich zu den Ältesten."
+        },
+        "nl": {
+          "L": "Het aangezicht van {{divine_name:de HEER|Jahwe}} heeft hen verstrooid, {{deity_pronoun:hij|Hij}} zal hen niet meer aanzien; \\q het aanzien van priesters eerbiedigden zij niet, oudsten bewezen zij geen genade.",
+          "B": "{{divine_name:de HEER|Jahwe}} zelf in {{deity_pronoun:zijn|Zijn}} aanwezigheid heeft hen verstrooid; {{deity_pronoun:hij|Hij}} zal niet langer met zorg naar hen omzien. \\q De priesters kregen geen respect, de oudsten geen vriendelijkheid.",
+          "R": "{{divine_name:de HEER|Jahwe}} zelf heeft hen verstrooid. Hij zal niet meer voor hen zorgen. \\q Niemand had respect voor de priesters of was vriendelijk voor de oudsten."
         }
       },
       "decisions": [
@@ -7525,6 +8594,63 @@
             "\"لم يكرموا الكهنة\""
           ],
           "reason": "The Hebrew repeats \"face\" in the two lines; Balanced and Readable say respect.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040160011",
+            "o250040160071",
+            "o250040160081"
+          ],
+          "choice": "the face of the LORD (\"মুখ\") kept at Literal; \"মুখ তুলে ধরা\" for lifting up the face",
+          "alternatives": [],
+          "reason": "Literal keeps both Hebrew pictures (m2, m3); Balanced and Readable say the LORD himself and showing honour, as the English does.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040160011",
+            "o250040160021"
+          ],
+          "choice": "der HERR selbst in seiner Gegenwart (Ausgewogen); der HERR selbst (Lesbar)",
+          "alternatives": [],
+          "reason": "Wie im Englischen.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040160011",
+            "o250040160021"
+          ],
+          "choice": "de HEER zelf in zijn aanwezigheid (Evenwichtig); de HEER zelf (Leesbaar)",
+          "alternatives": [],
+          "reason": "Zoals in het Engels.",
           "uncertain": false,
           "footnote": false
         }
@@ -7799,6 +8925,21 @@
           "L": "ما زالت عيوننا تكلّ [متطلّعة] إلى عوننا، باطلًا؛ \\q في ترقّبنا ترقّبنا أمّة لا تخلّص.",
           "B": "ظلّت عيوننا تجهد متطلّعة إلى عون لم يأتِ؛ \\q من برج مراقبتنا ترقّبنا أمّة لا تقدر أن تخلّصنا.",
           "R": "ظللنا ننتظر من يساعدنا حتى تعبت عيوننا، لكن بلا فائدة. \\q من أبراج المراقبة ترقّبنا أمّة تنقذنا، لكنها لم تقدر."
+        },
+        "bn": {
+          "L": "তখনও আমাদের চোখ ক্ষয়ে যাচ্ছিল, আমাদের সাহায্যের [খোঁজে], বৃথাই; \\q আমাদের পাহারায় আমরা এমন এক জাতির জন্য পাহারা দিলাম, যে উদ্ধার করতে পারত না।",
+          "B": "তখনও আমাদের চোখ সাহায্যের পথ চেয়ে চেয়ে ক্লান্ত হচ্ছিল, কিন্তু সে সাহায্য বৃথা হল; \\q আমাদের পাহারা-মিনার থেকে আমরা এমন এক জাতির অপেক্ষায় চেয়ে ছিলাম, যে আমাদের উদ্ধার করতে পারল না।",
+          "R": "কেউ আমাদের সাহায্য করবে, এই আশায় তাকিয়ে থাকতে থাকতে আমাদের চোখ ক্লান্ত হয়ে গেল, কিন্তু সবই বৃথা। \\q আমাদের পাহারা-মিনার থেকে আমরা এমন এক জাতির অপেক্ষায় ছিলাম, যে আমাদের রক্ষা করবে, কিন্তু তারা পারল না।"
+        },
+        "de": {
+          "L": "Noch immer schmachteten unsere Augen nach unserer Hilfe, vergeblich; \\q auf unserer Warte spähten wir aus nach einem Volk, das nicht retten konnte.",
+          "B": "Noch immer mühten sich unsere Augen nach Hilfe, die zu nichts wurde; \\q von unserem Wachturm hielten wir Ausschau nach einem Volk, das uns nicht retten konnte.",
+          "R": "Wir hielten nach jemandem Ausschau, der uns helfen würde, bis unsere Augen müde waren, doch es war umsonst. \\q Von unseren Wachtürmen hielten wir Ausschau nach einem Volk, das uns retten sollte, aber es konnte es nicht."
+        },
+        "nl": {
+          "L": "Nog steeds bezweken onze ogen [uitziend] naar onze hulp, tevergeefs; \\q op onze wachtpost wachtten wij op een volk dat niet kon redden.",
+          "B": "Nog altijd tuurden onze ogen naar hulp die op niets uitliep; \\q van onze wachttoren keken wij uit naar een volk dat ons niet kon redden.",
+          "R": "We bleven uitkijken naar iemand die ons zou helpen, tot onze ogen moe waren, maar het was zinloos. \\q Vanaf onze wachttorens keken we uit naar een volk dat ons zou redden, maar het kon het niet."
         }
       },
       "decisions": [
@@ -7975,6 +9116,42 @@
           "choice": "\"isang bansang hindi makapagliligtas\"",
           "alternatives": [],
           "reason": "Egypt (m3).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040170082"
+          ],
+          "choice": "von unserem Wachturm",
+          "alternatives": [],
+          "reason": "Wie im Englischen.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040170082"
+          ],
+          "choice": "van onze wachttoren",
+          "alternatives": [],
+          "reason": "Zoals in het Engels.",
           "uncertain": false,
           "footnote": false
         }
@@ -8271,6 +9448,21 @@
           "L": "اصطادوا خطواتنا، فلا نمشي في ساحاتنا؛ \\q اقتربت نهايتنا؛ تمّت أيامنا، لأن نهايتنا قد جاءت.",
           "B": "تعقّبوا خطواتنا فلم نقدر أن نسير في ساحاتنا؛ \\q دنت نهايتنا، انقضت أيامنا، فقد حلّت نهايتنا.",
           "R": "راقب أعداؤنا كل حركة منّا، فلم نقدر أن نمشي في ساحات مدينتنا. \\q اقتربت نهايتنا. انتهى وقتنا. جاءت نهايتنا."
+        },
+        "bn": {
+          "L": "তারা আমাদের পদক্ষেপ শিকার করল, যাতে আমরা আমাদের চকগুলোতে হাঁটতে না পারি; \\q আমাদের শেষ কাছে এল; আমাদের দিন পূর্ণ হল, কারণ আমাদের শেষ এসে গিয়েছিল।",
+          "B": "তারা আমাদের প্রতিটি পা অনুসরণ করত, তাই আমরা নিজেদের চকে হাঁটতে পারতাম না; \\q আমাদের শেষ কাছে এল, আমাদের দিন ফুরাল, কারণ আমাদের শেষ এসে গিয়েছিল।",
+          "R": "আমাদের শত্রুরা আমাদের প্রতিটি নড়াচড়ার উপরে নজর রাখত, তাই আমরা নগরের চকে হাঁটতে পারতাম না। \\q আমাদের শেষ কাছে ছিল। আমাদের সময় ফুরিয়ে গিয়েছিল। আমাদের শেষ এসে গিয়েছিল।"
+        },
+        "de": {
+          "L": "Sie stellten unseren Schritten nach, dass wir nicht gehen konnten auf unseren Plätzen; \\q nahe kam unser Ende, voll wurden unsere Tage, denn gekommen war unser Ende.",
+          "B": "Sie verfolgten unsere Schritte, sodass wir nicht auf unseren eigenen Plätzen gehen konnten; \\q unser Ende rückte näher, unsere Tage waren vorbei, denn unser Ende war gekommen.",
+          "R": "Unsere Feinde beobachteten jeden unserer Schritte, sodass wir nicht über die Plätze unserer Stadt gehen konnten. \\q Unser Ende war nahe. Unsere Zeit war abgelaufen. Unser Ende war gekommen."
+        },
+        "nl": {
+          "L": "Zij joegen op onze schreden, zodat wij niet konden lopen op onze pleinen; \\q nabij kwam ons einde, vol werden onze dagen, want ons einde was gekomen.",
+          "B": "Zij volgden onze stappen, zodat we niet over onze eigen pleinen konden lopen; \\q ons einde kwam naderbij, onze dagen waren voorbij, want ons einde was gekomen.",
+          "R": "Onze vijanden hielden elke stap die we zetten in de gaten, zodat we niet over de pleinen van onze stad konden lopen. \\q Ons einde was dichtbij. Onze tijd was om. Ons einde was gekomen."
         }
       },
       "decisions": [
@@ -8366,6 +9558,40 @@
           "choice": "\"dumating na ang aming wakas\"",
           "alternatives": [],
           "reason": "Our end has come (m2).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "R"
+          ],
+          "category": "supplied_words",
+          "tokens": [
+            "o250040180011"
+          ],
+          "choice": "Unsere Feinde",
+          "alternatives": [],
+          "reason": "Wie im Englischen: für heutige Leser verdeutlicht.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "R"
+          ],
+          "category": "supplied_words",
+          "tokens": [
+            "o250040180011"
+          ],
+          "choice": "Onze vijanden",
+          "alternatives": [],
+          "reason": "Zoals in het Engels: verduidelijkt voor lezers van nu.",
           "uncertain": false,
           "footnote": false
         }
@@ -8684,6 +9910,21 @@
           "L": "كان مطاردونا أسرع من نسور السماوات؛ \\q على الجبال تعقّبونا؛ في البرّيّة تربّصوا بنا.",
           "B": "الذين طاردونا كانوا أسرع من النسور في السماء؛ \\q لاحقونا فوق الجبال، ونصبوا لنا الكمائن في البرّيّة.",
           "R": "الأعداء الذين طاردونا كانوا أسرع من النسور الطائرة في السماء. \\q لاحقونا عبر الجبال واختبأوا في البرّيّة ليمسكوا بنا."
+        },
+        "bn": {
+          "L": "আমাদের তাড়াকারীরা আকাশের ঈগলের চেয়েও দ্রুত ছিল; \\q পাহাড়ে তারা আমাদের তীব্রভাবে তাড়া করল; প্রান্তরে তারা আমাদের জন্য ওত পেতে রইল।",
+          "B": "যারা আমাদের শিকার করছিল, তারা আকাশের ঈগলের চেয়েও দ্রুতগামী ছিল; \\q তারা পাহাড়ে পাহাড়ে আমাদের তাড়া করল, প্রান্তরে আমাদের জন্য ফাঁদ পেতে রইল।",
+          "R": "যে শত্রুরা আমাদের তাড়া করছিল, তারা আকাশে উড়ন্ত ঈগলের চেয়েও দ্রুত ছিল। \\q পাহাড়ের উপর দিয়ে তারা আমাদের তাড়া করল, আর আমাদের ধরার জন্য মরু এলাকায় লুকিয়ে রইল।"
+        },
+        "de": {
+          "L": "Schneller als die Adler des Himmels waren unsere Verfolger; \\q auf den Bergen jagten sie uns hitzig nach, in der Wüste lauerten sie uns auf.",
+          "B": "Die uns jagten, waren flinker als Adler am Himmel; \\q über die Berge hetzten sie uns, in der Wildnis legten sie uns Hinterhalte.",
+          "R": "Die Feinde, die uns verfolgten, waren schneller als Adler, die am Himmel fliegen. \\q Sie jagten uns über die Berge und versteckten sich in der Wüste, um uns zu fangen."
+        },
+        "nl": {
+          "L": "Sneller dan de arenden van de hemel waren onze vervolgers; \\q op de bergen zaten zij ons fel achterna, in de woestijn loerden zij op ons.",
+          "B": "Wie op ons joegen, waren vlugger dan arenden in de lucht; \\q zij achtervolgden ons over de bergen, in de wildernis legden zij ons hinderlagen.",
+          "R": "De vijanden die ons achternazaten, waren sneller dan arenden die in de lucht vliegen. \\q Ze joegen ons over de bergen en verstopten zich in de woestijn om ons te vangen."
         }
       },
       "decisions": [
@@ -9059,6 +10300,21 @@
           "L": "نسمة مناخرنا، مسيح {{divine_name:الرب|يهوه}}، وقع أسيرًا في حفائرهم، \\q الذي قلنا [عنه]: «في ظلّه نحيا بين الأمم».",
           "B": "نسمة حياتنا، مسيح {{divine_name:الرب|يهوه}}، وقع في فخاخهم، \\q وهو الذي كنّا نقول عنه: «في حمايته نعيش بين الأمم».",
           "R": "ملكنا، الذي مسحه {{divine_name:الرب|يهوه}}، كان عزيزًا علينا مثل نسمة الحياة. لكنه وقع في فخاخهم. \\q كنّا قد قلنا: «سيحمينا، وسنعيش آمنين بين الأمم»."
+        },
+        "bn": {
+          "L": "আমাদের নাকের নিঃশ্বাস, {{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} অভিষিক্ত, তাদের গর্তে ধরা পড়লেন, \\q [তিনি] যাঁর বিষয়ে আমরা বলেছিলাম, \"তাঁর ছায়ায় আমরা জাতিদের মধ্যে বাঁচব।\"",
+          "B": "আমাদের জীবনের নিঃশ্বাস, {{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} অভিষিক্ত, তাদের ফাঁদে ধরা পড়লেন, \\q যাঁর বিষয়ে আমরা বলেছিলাম, \"তাঁর আশ্রয়ে আমরা জাতিদের মধ্যে বাঁচব।\"",
+          "R": "আমাদের রাজা, যাঁকে {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} অভিষেক করেছিলেন, তিনি আমাদের কাছে জীবনের নিঃশ্বাসের মতো প্রিয় ছিলেন। কিন্তু তিনি তাদের ফাঁদে ধরা পড়লেন। \\q আমরা বলেছিলাম, \"তিনি আমাদের রক্ষা করবেন, আর আমরা জাতিদের মধ্যে নিরাপদে বাস করব।\""
+        },
+        "de": {
+          "L": "Der Atem unserer Nase, der Gesalbte {{divine_name:des HERRN|Jahwes}}, wurde in ihren Gruben gefangen, \\q [er,] von dem wir sagten: \"In seinem Schatten werden wir unter den Völkern leben.\"",
+          "B": "Unser Lebensatem selbst, der Gesalbte {{divine_name:des HERRN|Jahwes}}, wurde in ihren Fallen gefangen, \\q er, von dem wir gesagt hatten: \"Unter seinem Schutz werden wir unter den Völkern leben.\"",
+          "R": "Unser König, den {{divine_name:der HERR|Jahwe}} gesalbt hatte, war uns so kostbar wie der Atem des Lebens. Doch er wurde in ihren Fallen gefangen. \\q Wir hatten gesagt: \"Er wird uns beschützen, und wir werden sicher unter den Völkern leben.\""
+        },
+        "nl": {
+          "L": "De adem van onze neus, de gezalfde van {{divine_name:de HEER|Jahwe}}, werd gevangen in hun kuilen, \\q [hij] van wie wij zeiden: \"In zijn schaduw zullen wij leven onder de volken.\"",
+          "B": "Onze levensadem zelf, de gezalfde van {{divine_name:de HEER|Jahwe}}, werd gevangen in hun valkuilen, \\q hij van wie wij hadden gezegd: \"Onder zijn bescherming zullen wij leven onder de volken.\"",
+          "R": "Onze koning, die door {{divine_name:de HEER|Jahwe}} gezalfd was, was ons zo dierbaar als de adem van het leven. Maar hij werd in hun valkuilen gevangen. \\q We hadden gezegd: \"Hij zal ons beschermen, en we zullen veilig leven onder de volken.\""
         }
       },
       "decisions": [
@@ -9486,6 +10742,99 @@
           "reason": "The meaning decision says the anointed is King Zedekiah; in Arabic \"مسيح\" with the divine name after it reads as the king's title, and Readable says so outright.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "register",
+          "tokens": [
+            "o250040200031",
+            "o250040200041",
+            "o250040200092"
+          ],
+          "choice": "\"অভিষিক্ত\" with no christos span; the king is honorific (\"তিনি\", \"তাঁর\", \"ধরা পড়লেন\")",
+          "alternatives": [],
+          "reason": "Terms §1: the LORD's anointed has no christos span. Style §5 makes kings honorific in Bengali, where Hindi keeps the plain singular.",
+          "uncertain": true,
+          "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040200031",
+            "o250040200041"
+          ],
+          "choice": "Unser König, den der HERR gesalbt hatte",
+          "alternatives": [],
+          "reason": "Wie im Englischen.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-2",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040200092"
+          ],
+          "choice": "unter seinem Schutz",
+          "alternatives": [],
+          "reason": "Wie im Englischen.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040200031",
+            "o250040200041"
+          ],
+          "choice": "Onze koning, die door de HEER gezalfd was",
+          "alternatives": [],
+          "reason": "Zoals in het Engels.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-2",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040200092"
+          ],
+          "choice": "onder zijn bescherming",
+          "alternatives": [],
+          "reason": "Zoals in het Engels.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -9779,6 +11128,21 @@
           "L": "ابتهجي وافرحي يا ابنة أدوم، الساكنة في أرض عوص؛ \\q إليك أيضًا ستعبر الكأس؛ ستسكرين وتتجرّدين.",
           "B": "ابتهجي وافرحي يا ابنة أدوم، يا ساكنة أرض عوص! \\q لكن الكأس ستُدار عليك أنت أيضًا؛ ستسكرين وتتعرّين.",
           "R": "يا أدوم، يا من تسكنين في أرض عوص، افرحي الآن واحتفلي! \\q لكنك أنت أيضًا ستشربين من كأس غضب الله. ستسكرين وتُطرحين عارية في الخزي."
+        },
+        "bn": {
+          "L": "আনন্দ করো আর খুশি হও, হে ইদোম-কন্যা, তুমি যে ঊষ দেশে বাস করো; \\q তোমার কাছেও পানপাত্র আসবে; তুমি মত্ত হবে আর নিজেকে উলঙ্গ করবে।",
+          "B": "আনন্দ করো, খুশি হও, হে ইদোম-কন্যা, ঊষ দেশের বাসিন্দা! \\q কিন্তু পানপাত্র তোমার হাতেও যাবে; তুমি মাতাল হয়ে নিজেকে নগ্ন করবে।",
+          "R": "হে ইদোমের লোকেরা, তোমরা যারা ঊষ দেশে থাকো, এখন যত পারো আনন্দ করে নাও! \\q কিন্তু তোমাদেরও ঈশ্বরের ক্রোধের পেয়ালা থেকে পান করতে হবে। তোমরা মাতাল হয়ে লজ্জায় নগ্ন হয়ে পড়ে থাকবে।"
+        },
+        "de": {
+          "L": "Juble und freue dich, Tochter Edom, die du im Land Uz wohnst; \\q auch zu dir wird der Becher hinübergehen, du wirst trunken werden und dich entblößen.",
+          "B": "Juble und freu dich, Tochter Edom, die du im Land Uz wohnst! \\q Doch auch dir wird der Becher gereicht werden; du wirst betrunken sein und dich nackt ausziehen.",
+          "R": "Ihr Leute von Edom, die ihr im Land Uz wohnt, feiert nur jetzt! \\q Aber auch ihr werdet aus dem Becher des Zornes Gottes trinken müssen. Ihr werdet betrunken sein und beschämt nackt daliegen."
+        },
+        "nl": {
+          "L": "Juich en verheug je, dochter van Edom, die woont in het land Uz; \\q ook tot jou zal de beker overgaan, je zult dronken worden en je ontbloten.",
+          "B": "Juich en wees blij, dochter Edom, jij die in het land Uz woont! \\q Maar ook aan jou zal de beker worden doorgegeven; je zult dronken worden en je naakt uitkleden.",
+          "R": "Mensen van Edom, die in het land Uz wonen, vier nu maar feest! \\q Maar ook jullie zullen moeten drinken uit de beker van Gods toorn. Jullie zullen dronken worden en vol schaamte naakt neerliggen."
         }
       },
       "decisions": [
@@ -10163,6 +11527,61 @@
           "reason": "As at 2:13: the Hebrew speaks to one woman, and naming the land keeps the feminine address without the figure \"daughter\".",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040210031",
+            "o250040210081",
+            "o250040210121"
+          ],
+          "choice": "\"ইদোম-কন্যা\" (L, B), \"ইদোমের লোকেরা\" (R); Uz \"ঊষ\"; cup \"পানপাত্র\" (L, B), \"পেয়ালা\" (R)",
+          "alternatives": [],
+          "reason": "Edom ইদোম (Terms §9), with the daughter-of form as for Zion (1:6). Uz is not in the glossary: ঊষ is the traditional Bengali form, kept in modern spelling (Style §6); Job 1:1 should match. The cup as settled in the Gospels.",
+          "uncertain": true,
+          "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "R"
+          ],
+          "category": "supplied_words",
+          "tokens": [
+            "o250040210121"
+          ],
+          "choice": "den Becher des Zornes Gottes",
+          "alternatives": [],
+          "reason": "Wie im Englischen: für heutige Leser verdeutlicht.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "R"
+          ],
+          "category": "supplied_words",
+          "tokens": [
+            "o250040210121"
+          ],
+          "choice": "de beker van Gods toorn",
+          "alternatives": [],
+          "reason": "Zoals in het Engels: verduidelijkt voor lezers van nu.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -10491,6 +11910,21 @@
           "L": "اكتمل إثمك يا ابنة صهيون؛ لن يعود يسبيك؛ \\q سيعاقب إثمك يا ابنة أدوم؛ سيكشف عن خطاياك.",
           "B": "اكتمل عقابك يا ابنة صهيون؛ لن يبقيك في السبي بعد الآن. \\q أمّا أنت يا ابنة أدوم فسيعاقب إثمك؛ سيفضح خطاياك.",
           "R": "يا صهيون، انتهى عقابك. {{divine_name:الرب|يهوه}} لن يبقيك في المنفى بعد الآن. \\q أمّا أنت يا أدوم، فإن {{divine_name:الرب|يهوه}} سيعاقبك على خطيئتك. سيُظهر خطاياك للجميع."
+        },
+        "bn": {
+          "L": "হে সিয়োন-কন্যা, তোমার অধর্ম সম্পূর্ণ হয়েছে; তিনি তোমাকে আর নির্বাসনে রাখবেন না; \\q হে ইদোম-কন্যা, তিনি তোমার অধর্মের শাস্তি দেবেন; তিনি তোমার পাপ খুলে দেবেন।",
+          "B": "হে সিয়োন-কন্যা, তোমার শাস্তি সম্পূর্ণ হয়েছে; তিনি তোমাকে আর নির্বাসনে রাখবেন না। \\q কিন্তু হে ইদোম-কন্যা, তিনি তোমার দোষের শাস্তি দেবেন; তিনি তোমার পাপ প্রকাশ করে দেবেন।",
+          "R": "হে সিয়োনের লোকেরা, তোমাদের শাস্তি শেষ হয়েছে। {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} তোমাদের আর নির্বাসনে রাখবেন না। \\q কিন্তু হে ইদোমের লোকেরা, {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} তোমাদের পাপের জন্য তোমাদের শাস্তি দেবেন। তিনি সবার সামনে তোমাদের পাপ প্রকাশ করে দেবেন।"
+        },
+        "de": {
+          "L": "Deine Schuld ist zu Ende, Tochter Zion; nicht weiter wird {{deity_pronoun:er|Er}} dich in die Verbannung führen; \\q {{deity_pronoun:er|Er}} wird deine Schuld heimsuchen, Tochter Edom, {{deity_pronoun:er|Er}} wird deine Sünden aufdecken.",
+          "B": "Deine Strafe ist vollendet, Tochter Zion; {{deity_pronoun:er|Er}} wird dich nicht länger in der Verbannung lassen. \\q Doch {{deity_pronoun:er|Er}} wird deine Schuld ahnden, Tochter Edom; {{deity_pronoun:er|Er}} wird deine Sünden bloßlegen.",
+          "R": "Ihr Leute von Zion, eure Strafe ist vorüber. {{divine_name:der HERR|Jahwe}} wird euch nicht länger in der Verbannung lassen. \\q Aber ihr Leute von Edom, {{divine_name:der HERR|Jahwe}} wird euch für eure Sünde bestrafen. Er wird allen eure Sünden zeigen."
+        },
+        "nl": {
+          "L": "Ten einde is je schuld, dochter van Sion; {{deity_pronoun:hij|Hij}} zal je niet weer in ballingschap voeren; \\q {{deity_pronoun:hij|Hij}} zal je schuld bezoeken, dochter van Edom, {{deity_pronoun:hij|Hij}} zal je zonden blootleggen.",
+          "B": "Je straf is voltooid, dochter Sion; {{deity_pronoun:hij|Hij}} zal je niet langer in ballingschap houden. \\q Maar {{deity_pronoun:hij|Hij}} zal je schuld vergelden, dochter Edom; {{deity_pronoun:hij|Hij}} zal je zonden aan het licht brengen.",
+          "R": "Mensen van Sion, jullie straf is voorbij. {{divine_name:de HEER|Jahwe}} zal jullie niet langer in ballingschap houden. \\q Maar mensen van Edom, {{divine_name:de HEER|Jahwe}} zal jullie straffen voor je zonde. Hij zal iedereen jullie zonden laten zien."
         }
       },
       "decisions": [
@@ -10730,6 +12164,76 @@
             "\"لن يبقيك\" with no subject"
           ],
           "reason": "The Hebrew has only \"he\"; Arabic cannot mark the pronoun as God's, and the nearest noun would be the wrong one.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-1",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040220021"
+          ],
+          "choice": "Strafe (Zion); Schuld (Ausgewogen), Sünde (Lesbar) (Edom)",
+          "alternatives": [],
+          "reason": "Wie im Englischen.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-de-2",
+          "layer": "rendering",
+          "language": "de",
+          "levels": [
+            "R"
+          ],
+          "category": "supplied_words",
+          "tokens": [
+            "o250040220051"
+          ],
+          "choice": "der HERR",
+          "alternatives": [],
+          "reason": "Wie im Englischen: für heutige Leser verdeutlicht.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-1",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o250040220021"
+          ],
+          "choice": "straf (Sion); schuld (Evenwichtig), zonde (Leesbaar) (Edom)",
+          "alternatives": [],
+          "reason": "Zoals in het Engels.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-nl-2",
+          "layer": "rendering",
+          "language": "nl",
+          "levels": [
+            "R"
+          ],
+          "category": "supplied_words",
+          "tokens": [
+            "o250040220051"
+          ],
+          "choice": "de HEER",
+          "alternatives": [],
+          "reason": "Zoals in het Engels: verduidelijkt voor lezers van nu.",
           "uncertain": false,
           "footnote": false
         }
