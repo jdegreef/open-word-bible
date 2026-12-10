@@ -166,8 +166,10 @@ class PageTest(unittest.TestCase):
         self.assertIn('<a href="/ar/about/" hreflang="ar" data-lang="ar">'
                       '<span class="lang-native" lang="ar" dir="rtl">العربية</span> '
                       '<span class="lang-gloss" lang="en">(Arabic)</span>', self.page("en"))
-        # Arabic is still under way, so the link says how far it has got.
-        self.assertRegex(self.page("en"), r'\(Arabic\)</span> <span class="lang-where">\d+% drafted</span></a>')
+        # Arabic is complete, so its link says nothing more; Urdu is still
+        # under way, so its link says how far it has got.
+        self.assertIn('<span class="lang-gloss" lang="en">(Arabic)</span></a>', self.page("en"))
+        self.assertRegex(self.page("en"), r'\(Urdu\)</span> <span class="lang-where">\d+% drafted</span></a>')
 
 
 class StyleTest(unittest.TestCase):

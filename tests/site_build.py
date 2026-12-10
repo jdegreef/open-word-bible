@@ -29,7 +29,7 @@ def built_site():
     return out
 
 
-def stub_chapter(lang="ar", other="es"):
+def stub_chapter(lang="ur", other="es"):
     """(book, chapter) of the first chapter that has sentences in other but
     none in lang yet: lang's page there is a stub (build_site.chapter_stub).
     Found in the content, so drafting a book never breaks the tests that
