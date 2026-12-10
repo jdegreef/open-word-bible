@@ -137,6 +137,11 @@
           "L": "En Elisa zei: \"Hoor het woord van {{divine_name:de HEER|Jahwe}}. Zo zegt {{divine_name:de HEER|Jahwe}}: 'Morgen omstreeks [deze] tijd [kost] een sea meelbloem een sikkel, en twee sea gerst een sikkel, in de poort van Samaria.'\"",
           "B": "Elisa zei: \"Luister naar het woord van {{divine_name:de HEER|Jahwe}}. {{divine_name:de HEER|Jahwe}} zegt dit: 'Morgen rond deze tijd wordt in de poort van Samaria {{units:zo’n 7 liter|een sea}} meelbloem verkocht voor {{units:zo’n 11 gram zilver|een sikkel}}, en {{units:zo’n 15 liter|twee sea}} gerst voor {{units:zo’n 11 gram zilver|een sikkel}}.'\"",
           "R": "Elisa antwoordde: \"Luister naar de boodschap van {{divine_name:de HEER|Jahwe}}. Dit zegt {{divine_name:de HEER|Jahwe}}: 'Morgen om deze tijd kun je in de poort van Samaria {{units:zo’n 7 liter|een sea}} van het beste meel kopen voor {{units:zo’n 11 gram zilver|een sikkel}}. En {{units:zo’n 15 liter|twee sea}} gerst krijg je voor dezelfde prijs.'\""
+        },
+        "bn": {
+          "L": "আর ইলীশায় বললেন, \"{{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} বাক্য শুনুন। {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} এই কথা বলেন: 'কাল প্রায় এই সময়ে শমরিয়ার নগর-দ্বারে এক সাতা মিহি ময়দা এক শেকলে, আর দুই সাতা যব এক শেকলে [বিক্রি হবে]।'\"",
+          "B": "ইলীশায় বললেন, \"{{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} বাক্য শুনুন। {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} এই কথা বলেন: 'কাল প্রায় এই সময়ে শমরিয়ার নগর-দ্বারে {{units:প্রায় 7 লিটার|এক সাতা}} মিহি ময়দা {{units:প্রায় 11.5 গ্রাম রুপায়|এক শেকলে}}, আর {{units:প্রায় 15 লিটার|দুই সাতা}} যব {{units:প্রায় 11.5 গ্রাম রুপায়|এক শেকলে}} বিক্রি হবে।'\"",
+          "R": "ইলীশায় উত্তর দিলেন, \"{{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} বার্তা শুনুন। {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} বলছেন: 'কাল এই সময়ের মধ্যে শমরিয়ার নগর-দ্বারে আপনারা {{units:প্রায় 7 লিটার|এক সাতা}} সবচেয়ে ভালো ময়দা {{units:প্রায় 11.5 গ্রাম রুপায়|এক শেকলে}} কিনতে পারবেন। আর {{units:প্রায় 15 লিটার|দুই সাতা}} যবও একই দামে কিনতে পারবেন।'\""
         }
       },
       "decisions": [
@@ -791,6 +796,50 @@
           "reason": "The style guide gives metric units by default in Arabic and \"كيل\" for the seah; the figures convert the English ones.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "B",
+            "R"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "o120070010111",
+            "o120070010132",
+            "o120070010142"
+          ],
+          "choice": "units spans metric: seah \"প্রায় 7 লিটার\", two seahs \"প্রায় 15 লিটার\", shekel \"প্রায় 11.5 গ্রাম রুপা\"; Literal keeps \"সাতা\" and \"শেকল\" (also 7:16, 18)",
+          "alternatives": [
+            "the US units of the English spans"
+          ],
+          "reason": "Style §8, Terms §6 and the conventions: seah \"সাতা\", shekel \"শেকল\", metric spans with the Hindi figures.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-2",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "register",
+          "tokens": [
+            "o120070010021",
+            "o120070010031"
+          ],
+          "choice": "\"শুনুন\" and \"আপনারা\": Elisha addresses the king and those with him in the polite plural",
+          "alternatives": [
+            "\"শোনো\", \"তোমরা\", as the Hindi"
+          ],
+          "reason": "The Hebrew \"hear\" is plural and the king is among the hearers (7:17-18); Style §5 has subjects say \"আপনি\" to a king, so the plural that includes him is polite.",
+          "uncertain": true,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -1223,6 +1272,11 @@
           "L": "En de officier op wiens hand de koning leunde, antwoordde de man van God en zei: \"Zie, [zelfs als] {{divine_name:de HEER|Jahwe}} vensters in de hemel maakte, zou dit kunnen gebeuren?\" En hij zei: \"Zie, je zult [het] met je eigen ogen zien, maar je zult er niet van eten.\"",
           "B": "De officier op wiens arm de koning leunde, antwoordde de man van God: \"Zelfs als {{divine_name:de HEER|Jahwe}} sluizen in de hemel zou openen, zou dit echt kunnen gebeuren?\" Elisa antwoordde: \"Met je eigen ogen zul je het zien, maar je zult er niets van eten.\"",
           "R": "De persoonlijke officier van de koning, de man op wie de koning leunde, zei tegen de man van God: \"Zelfs als {{divine_name:de HEER|Jahwe}} vensters in de hemel opende, zou dit dan echt kunnen gebeuren?\" Elisa antwoordde: \"Je zult het met je eigen ogen zien. Maar je zult niets van dat eten krijgen.\""
+        },
+        "bn": {
+          "L": "আর যে কর্মকর্তার হাতে ভর দিয়ে রাজা চলতেন, সে ঈশ্বরের লোককে উত্তর দিয়ে বলল, \"দেখো, {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} যদি আকাশে জানালাও তৈরি করেন, তবু কি এ কথা হতে পারে?\" আর তিনি বললেন, \"দেখো, তুমি নিজের চোখে [তা] দেখবে, কিন্তু তার থেকে খেতে পাবে না।\"",
+          "B": "যে কর্মকর্তার বাহুতে রাজা ভর দিতেন, সে ঈশ্বরের লোককে উত্তর দিল, \"{{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} যদি আকাশের জলকপাটও খুলে দেন, তবু কি সত্যিই এমন হতে পারে?\" ইলীশায় উত্তর দিলেন, \"তুমি নিজের চোখেই তা ঘটতে দেখবে, কিন্তু তার কিছুই খেতে পাবে না।\"",
+          "R": "রাজার নিজের কর্মকর্তা, যার উপর রাজা ভর দিয়ে চলতেন, সে ঈশ্বরের ভাববাদীকে বলল, \"{{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} যদি আকাশে জানালা খুলেও দেন, তবু কি সত্যিই এমন হতে পারে?\" ইলীশায় উত্তর দিলেন, \"তুমি নিজের চোখেই তা ঘটতে দেখবে। কিন্তু সেই খাবারের কিছুই তুমি খেতে পাবে না।\""
         }
       },
       "decisions": [
@@ -1843,6 +1897,27 @@
           "reason": "As Genesis 7:11, so the link to the flood stays visible; Literal and Readable keep \"窗户\".",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "register",
+          "tokens": [
+            "o120070020022"
+          ],
+          "choice": "the officer is plain and speaks to Elisha without a pronoun of address, \"দেখো\" at L; Elisha says \"তুমি\" to him; \"জানালা\" (L, R), \"জলকপাট\" (B)",
+          "alternatives": [
+            "\"আপনি\" from the officer"
+          ],
+          "reason": "Style §5: officials and servants plain in the narrative; the officer scorns the prophet, and the prophet speaks to him as to an ordinary man. Meaning decision m3 and the English B \"floodgates\" for B.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -2297,6 +2372,11 @@
           "L": "En er waren vier melaatse mannen bij de ingang van de poort, en zij zeiden de een tegen de ander: \"Waarom zitten wij hier totdat wij sterven?\"",
           "B": "Bij de ingang van de stadspoort zaten vier mannen met een ernstige huidziekte. Ze zeiden tegen elkaar: \"Waarom zitten we hier te wachten op de dood?\"",
           "R": "Vier mannen met een ernstige huidziekte zaten vlak buiten de stadspoort. Ze zeiden tegen elkaar: \"Waarom zouden we hier blijven tot we sterven?\""
+        },
+        "bn": {
+          "L": "আর নগর-দ্বারের প্রবেশপথে কঠিন চর্মরোগে আক্রান্ত চারজন লোক ছিল; আর তারা প্রত্যেকে তার সঙ্গীকে বলল, \"আমরা মরা পর্যন্ত এখানে কেন বসে আছি?\"",
+          "B": "সেই সময় নগর-দ্বারের প্রবেশপথে চারজন লোক ছিল, যাদের কঠিন চর্মরোগ ছিল। তারা একে অন্যকে বলল, \"আমরা এখানে বসে বসে কেন মরার অপেক্ষা করছি?\"",
+          "R": "কঠিন চর্মরোগে ভোগা চারজন লোক শহরের দরজার ঠিক বাইরে বসে ছিল। তারা নিজেদের মধ্যে বলল, \"মরা পর্যন্ত আমরা এখানে কেন বসে থাকব?\""
         }
       },
       "decisions": [
@@ -2548,6 +2628,27 @@
             "麻风病人"
           ],
           "reason": "The New Testament's form for people with this disease (Matthew 8:2; Luke 4:27; 17:12), and Leviticus 13-14's \"严重的皮肤病\": not modern leprosy (meaning decision m1). The traditional \"麻风\" now means Hansen's disease.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o120070030041"
+          ],
+          "choice": "\"কঠিন চর্মরোগ\" for scale disease",
+          "alternatives": [
+            "\"কুষ্ঠ\""
+          ],
+          "reason": "Conventions (Exodus/Leviticus): scale disease \"কঠিন চর্মরোগ\", not \"কুষ্ঠ\"; meaning decision m1.",
           "uncertain": false,
           "footnote": false
         }
@@ -2920,6 +3021,11 @@
           "L": "\"Als wij zeggen: 'Wij gaan de stad in', dan [heerst] in de stad de hongersnood, en daar zullen wij sterven; en als wij hier blijven zitten, zullen wij sterven. Kom dan nu, laten wij overlopen naar het legerkamp van Aram. Als zij ons laten leven, zullen wij leven; en als zij ons doden, zullen wij sterven.\"",
           "B": "\"Als we zeggen: 'Laten we de stad in gaan', dan is daar de hongersnood en sterven we daar. Blijven we hier, dan sterven we ook. Kom, laten we naar het Arameese kamp gaan en ons overgeven. Als ze ons sparen, blijven we leven; als ze ons doden, dan sterven we.\"",
           "R": "\"Als we besluiten de stad in te gaan, sterven we daar, want er is in de stad niets te eten. Maar als we hier blijven, sterven we ook. Laten we dus naar het kamp van het Arameese leger gaan en ons overgeven. Als ze ons sparen, blijven we leven. En als ze ons doden, dan sterven we.\""
+        },
+        "bn": {
+          "L": "\"যদি আমরা বলি, 'আমরা নগরে ঢুকব,' তবে নগরে দুর্ভিক্ষ, আর আমরা সেখানে মরব; আর যদি এখানে বসে থাকি, তবুও মরব। তাই এখন এসো, আমরা অরামের শিবিরে গিয়ে পড়ি। তারা যদি আমাদের বাঁচিয়ে রাখে, আমরা বাঁচব; আর যদি আমাদের মেরে ফেলে, আমরা মরব।\"",
+          "B": "\"যদি আমরা বলি, 'চলো নগরে যাই,' তবে সেখানে তো দুর্ভিক্ষ, সেখানেই আমরা মরব। আর যদি এখানে থাকি, তবুও মরব। তাই এসো, আমরা অরামীয়দের শিবিরে গিয়ে আত্মসমর্পণ করি। ওরা যদি আমাদের প্রাণে বাঁচিয়ে রাখে, আমরা বাঁচব; যদি মেরে ফেলে, আমরা মরব।\"",
+          "R": "\"আমরা যদি শহরে ঢুকি, সেখানে মরব, কারণ শহরে খাবার নেই। আর যদি এখানে থাকি, তবুও মরব। তাই চলো, অরামীয় সৈন্যদের শিবিরে গিয়ে ওদের হাতে ধরা দিই। ওরা যদি আমাদের ছেড়ে দেয়, আমরা বেঁচে যাব। আর যদি মেরে ফেলে, তো মরবই।\""
         }
       },
       "decisions": [
@@ -3687,6 +3793,11 @@
           "L": "En zij stonden in de schemering op om naar het legerkamp van Aram te gaan. En zij kwamen aan de rand van het legerkamp van Aram, en zie, er was daar niemand.",
           "B": "Dus stonden ze in de avondschemering op en gingen op weg naar het Arameese kamp. Maar toen ze de rand van het kamp bereikten, was daar helemaal niemand.",
           "R": "Toen het donker werd, stonden ze op en liepen naar het Arameese kamp. Maar toen ze bij de rand van het kamp kwamen, was er niemand!"
+        },
+        "bn": {
+          "L": "আর তারা সন্ধ্যার আবছা আলোয় অরামের শিবিরে যাওয়ার জন্য উঠল; আর তারা অরামের শিবিরের কিনারায় এল, আর দেখো, সেখানে একজন লোকও ছিল না।",
+          "B": "তাই সন্ধ্যার মুখে তারা উঠে অরামীয়দের শিবিরের দিকে রওনা দিল। কিন্তু শিবিরের কিনারায় পৌঁছে তারা দেখল, সেখানে কেউই নেই।",
+          "R": "অন্ধকার নামতে শুরু করলে তারা উঠে অরামীয়দের শিবিরের দিকে গেল। কিন্তু শিবিরের কিনারায় এসে তারা দেখল, সেখানে কেউ নেই!"
         }
       },
       "decisions": [
@@ -4188,6 +4299,11 @@
           "L": "Want de Heer had het legerkamp van Aram een geluid van wagens laten horen, een geluid van paarden, een geluid van een groot leger, en zij zeiden de een tegen de ander: \"Zie, de koning van Israël heeft de koningen van de Hethieten en de koningen van Egypte tegen ons gehuurd om op ons af te komen.\"",
           "B": "De Heer had het Arameese leger het geluid van wagens en paarden laten horen, het geluid van een groot leger, en ze zeiden tegen elkaar: \"Kijk, de koning van Israël heeft de koningen van de Hethieten en de koningen van Egypte ingehuurd om ons aan te vallen!\"",
           "R": "Dat kwam doordat de Heer de Arameese soldaten het geluid van wagens en paarden en een enorm leger had laten horen. Ze zeiden tegen elkaar: \"De koning van Israël heeft de koningen van de Hethieten en de koningen van Egypte betaald om ons te komen aanvallen!\""
+        },
+        "bn": {
+          "L": "কারণ প্রভু অরামের শিবিরকে রথের শব্দ, ঘোড়ার শব্দ, এক বিশাল সৈন্যবাহিনীর শব্দ শুনিয়েছিলেন; আর তারা প্রত্যেকে তার ভাইকে বলেছিল, \"দেখো, ইস্রায়েলের রাজা আমাদের বিরুদ্ধে আসার জন্য হিত্তীয়দের রাজাদের আর মিসরের রাজাদের টাকা দিয়ে ভাড়া করেছে।\"",
+          "B": "প্রভু অরামীয় সৈন্যদের রথ আর ঘোড়ার শব্দ, এক বিশাল বাহিনীর শব্দ শুনিয়েছিলেন, আর তারা একে অন্যকে বলেছিল, \"দেখো, ইস্রায়েলের রাজা আমাদের আক্রমণ করার জন্য হিত্তীয়দের রাজাদের আর মিসরের রাজাদের ভাড়া করেছে!\"",
+          "R": "এর কারণ, প্রভু অরামীয় সৈন্যদের রথ, ঘোড়া আর এক বিরাট সৈন্যদলের শব্দ শুনিয়েছিলেন। তারা একে অন্যকে বলেছিল, \"ইস্রায়েলের রাজা টাকা দিয়ে হিত্তীয়দের রাজাদের আর মিসরের রাজাদের ডেকে এনেছে, যেন তারা এসে আমাদের আক্রমণ করে!\""
         }
       },
       "decisions": [
@@ -4706,6 +4822,26 @@
           "reason": "The Hebrew here has the title \"Lord\" (Adonai), not the name, as the English \"the Lord\" shows.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "o120070060011",
+            "o120070060021"
+          ],
+          "choice": "\"প্রভু\" with no divine_name span",
+          "alternatives": [],
+          "reason": "The Hebrew has Adonai here, not the divine name; Terms §1: Adonai is \"প্রভু\". Hittites \"হিত্তীয়\" as in Genesis in Bengali.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -5152,6 +5288,11 @@
           "L": "En zij stonden op en vluchtten in de schemering, en zij lieten hun tenten en hun paarden en hun ezels achter, het legerkamp zoals het [was], en zij vluchtten voor hun leven.",
           "B": "Daarom waren ze in de avondschemering opgestaan en gevlucht, en ze hadden hun tenten, hun paarden en hun ezels achtergelaten. Ze lieten het kamp achter zoals het was en vluchtten voor hun leven.",
           "R": "Daarom waren ze die avond opgestaan en weggerend. Ze lieten hun tenten, hun paarden en hun ezels achter. Ze lieten het hele kamp achter zoals het was en renden om hun leven te redden."
+        },
+        "bn": {
+          "L": "আর তারা সন্ধ্যার আবছা আলোয় উঠে পালিয়ে গিয়েছিল, আর তাদের তাঁবু, তাদের ঘোড়া আর তাদের গাধা, শিবিরটা যেমন ছিল তেমনই, ফেলে রেখে প্রাণ নিয়ে পালিয়েছিল।",
+          "B": "তাই সন্ধ্যার মুখে তারা উঠে পালিয়ে গিয়েছিল, তাদের তাঁবু, ঘোড়া আর গাধা ফেলে রেখে। শিবিরটা যেমন ছিল তেমনই ফেলে তারা প্রাণ নিয়ে পালিয়েছিল।",
+          "R": "তাই সেই সন্ধ্যায় তারা উঠে পালিয়ে গিয়েছিল। তারা তাদের তাঁবু, ঘোড়া আর গাধা পিছনে ফেলে গিয়েছিল। গোটা শিবিরটা যেমন ছিল তেমনই রেখে তারা প্রাণ বাঁচাতে পালিয়েছিল।"
         }
       },
       "decisions": [
@@ -5678,6 +5819,11 @@
           "L": "En deze melaatsen kwamen aan de rand van het legerkamp, en zij gingen één tent binnen en aten en dronken, en zij namen daar zilver en goud en kleren uit mee, en gingen [het] verbergen. En zij kwamen terug en gingen een andere tent binnen en namen daar [dingen] uit mee, en gingen [het] verbergen.",
           "B": "Toen deze mannen met de huidziekte de rand van het kamp bereikten, gingen ze een tent in en aten en dronken. Ze namen er zilver, goud en kleding uit mee en gingen dat verstoppen. Toen kwamen ze terug, gingen een andere tent in, namen ook daaruit spullen mee en gingen die verstoppen.",
           "R": "De vier mannen kwamen bij de rand van het kamp en gingen een van de tenten in. Ze aten en dronken. Toen namen ze zilver, goud en kleren uit de tent en verstopten die. Ze kwamen terug, gingen een andere tent in, namen nog meer spullen en verstopten die ook."
+        },
+        "bn": {
+          "L": "আর কঠিন চর্মরোগে আক্রান্ত এই লোকেরা শিবিরের কিনারায় এল, আর একটা তাঁবুর ভিতরে গিয়ে খেল আর পান করল, আর সেখান থেকে রুপা আর সোনা আর কাপড়চোপড় নিয়ে গিয়ে [সেগুলো] লুকিয়ে রাখল। আর তারা ফিরে এসে আর একটা তাঁবুর ভিতরে গেল, আর সেখান থেকে [জিনিস] নিয়ে গিয়ে লুকিয়ে রাখল।",
+          "B": "চর্মরোগে আক্রান্ত এই লোকেরা শিবিরের কিনারায় পৌঁছে একটা তাঁবুর ভিতরে গিয়ে খাওয়াদাওয়া করল। তারা সেখান থেকে রুপা, সোনা আর কাপড়চোপড় নিয়ে গিয়ে লুকিয়ে রাখল। তারপর ফিরে এসে আর একটা তাঁবুতে ঢুকে সেখান থেকেও জিনিসপত্র নিয়ে গিয়ে লুকিয়ে রাখল।",
+          "R": "সেই চারজন লোক শিবিরের কিনারায় এসে একটা তাঁবুর ভিতরে ঢুকল। তারা খাওয়াদাওয়া করল। তারপর সেই তাঁবু থেকে রুপা, সোনা আর কাপড়চোপড় নিয়ে গিয়ে লুকিয়ে রাখল। তারা ফিরে এসে আর একটা তাঁবুতে ঢুকল, আরও জিনিস নিল, আর সেগুলোও লুকিয়ে রাখল।"
         }
       },
       "decisions": [
@@ -6429,6 +6575,11 @@
           "L": "Toen zeiden zij de een tegen de ander: \"Wij doen niet goed. Deze dag is een dag van goed nieuws, en wij zwijgen. Als wij wachten tot het morgenlicht, zal schuld ons treffen. Kom dan nu, laten wij gaan en het aan het huis van de koning vertellen.\"",
           "B": "Toen zeiden ze tegen elkaar: \"Wat we hier doen, is niet goed. Dit is een dag van goed nieuws, en wij houden het voor onszelf. Als we wachten tot het licht wordt, zal de straf ons treffen. Kom, laten we het gaan melden aan het hof van de koning.\"",
           "R": "Toen zeiden ze tegen elkaar: \"We doen verkeerd. Vandaag is een dag van goed nieuws, en we vertellen het aan niemand! Als we tot morgenochtend wachten, worden we gestraft. Laten we nu meteen gaan en het aan de mensen in het paleis van de koning vertellen.\""
+        },
+        "bn": {
+          "L": "তখন তারা প্রত্যেকে তার সঙ্গীকে বলল, \"আমরা ঠিক করছি না। আজকের দিনটা সুসংবাদের দিন, আর আমরা চুপ করে আছি। যদি আমরা সকালের আলো পর্যন্ত অপেক্ষা করি, তবে দোষ আমাদের ধরবে। তাই এখন এসো, আমরা গিয়ে রাজার পরিবারকে জানাই।\"",
+          "B": "তখন তারা একে অন্যকে বলল, \"আমরা যা করছি, তা ঠিক নয়। আজ সুসংবাদের দিন, আর আমরা খবরটা নিজেদের কাছেই চেপে রাখছি। যদি সকাল হওয়া পর্যন্ত অপেক্ষা করি, তবে শাস্তি আমাদের ঘাড়ে এসে পড়বে। চলো, গিয়ে রাজবাড়ির লোকদের এই খবর দিই।\"",
+          "R": "তখন তারা নিজেদের মধ্যে বলল, \"আমরা অন্যায় করছি। আজ খুশির খবরের দিন, আর আমরা কাউকে বলছি না! যদি সকাল পর্যন্ত অপেক্ষা করি, তবে আমাদের শাস্তি হবে। চলো, এখনই গিয়ে রাজবাড়ির লোকদের খবরটা দিই।\""
         }
       },
       "decisions": [
@@ -6693,6 +6844,27 @@
           "choice": "\"sambahayan ng hari\"",
           "alternatives": [],
           "reason": "The people of the palace (m4).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o120070090121"
+          ],
+          "choice": "\"সুসংবাদ\" (L, B); \"খুশির খবর\" (R)",
+          "alternatives": [
+            "\"সুসমাচার\""
+          ],
+          "reason": "Meaning decision m1: a report that brings relief; \"সুসমাচার\" is kept for the gospel (Style §7).",
           "uncertain": false,
           "footnote": false
         }
@@ -7175,6 +7347,11 @@
           "L": "En zij kwamen en riepen de poortwachter van de stad, en zij vertelden het hun: \"Wij zijn naar het legerkamp van Aram gegaan, en zie, er was daar niemand, ook geen mensenstem, maar alleen de paarden vastgebonden en de ezels vastgebonden, en de tenten zoals ze [waren].\"",
           "B": "Dus gingen ze terug, riepen de poortwachters van de stad en vertelden hun: \"We zijn naar het Arameese kamp gegaan, en daar was niemand, er was geen mensenstem te horen. Er waren alleen vastgebonden paarden en vastgebonden ezels, en de tenten stonden er nog zoals ze waren.\"",
           "R": "Dus gingen ze terug naar de stad en riepen naar de mannen die de poort bewaakten. Ze zeiden tegen hen: \"We zijn naar het Arameese kamp gegaan, en er was niemand! We hoorden geen enkele stem. De paarden en ezels waren nog vastgebonden, en de tenten stonden er nog precies zoals de soldaten ze hadden achtergelaten.\""
+        },
+        "bn": {
+          "L": "আর তারা এসে নগরের দ্বাররক্ষীকে ডেকে তাদের বলল, \"আমরা অরামের শিবিরে গিয়েছিলাম, আর দেখো, সেখানে কোনো লোক ছিল না, মানুষের কোনো শব্দও না, শুধু ঘোড়াগুলো বাঁধা, আর গাধাগুলো বাঁধা, আর তাঁবুগুলো যেমন ছিল তেমনই।\"",
+          "B": "তাই তারা ফিরে এসে নগরের দ্বাররক্ষীদের ডেকে বলল, \"আমরা অরামীয়দের শিবিরে গিয়েছিলাম, কিন্তু সেখানে কেউ নেই, একটা মানুষের গলাও শোনা যায় না। শুধু ঘোড়া বাঁধা আছে, গাধা বাঁধা আছে, আর তাঁবুগুলো যেমন ছিল তেমনই পড়ে আছে।\"",
+          "R": "তাই তারা শহরে ফিরে গিয়ে দরজার পাহারাদারদের চিৎকার করে ডাকল। তারা তাদের বলল, \"আমরা অরামীয়দের শিবিরে গিয়েছিলাম, সেখানে কেউ নেই! একটা মানুষের আওয়াজও আমরা শুনিনি। ঘোড়া আর গাধাগুলো এখনও বাঁধা আছে, আর সৈন্যেরা তাঁবুগুলো যেমন রেখে গেছে, সেগুলো তেমনই দাঁড়িয়ে আছে।\""
         }
       },
       "decisions": [
@@ -7869,6 +8046,11 @@
           "L": "En de poortwachters riepen [het], en men vertelde [het] binnen in het huis van de koning.",
           "B": "De poortwachters riepen het nieuws door, en het werd binnen in het paleis van de koning gemeld.",
           "R": "De poortwachters riepen het nieuws door, en het werd doorgegeven aan de mensen binnen in het paleis van de koning."
+        },
+        "bn": {
+          "L": "আর দ্বাররক্ষীরা চিৎকার করে ডাকল, আর তারা ভিতরে রাজার পরিবারকে [তা] জানাল।",
+          "B": "দ্বাররক্ষীরা চিৎকার করে খবরটা জানাল, আর রাজবাড়ির ভিতরে সেই খবর পৌঁছে দেওয়া হল।",
+          "R": "দ্বাররক্ষীরা চিৎকার করে খবরটা জানাল, আর রাজবাড়ির ভিতরের লোকদের কাছে তা পৌঁছে দেওয়া হল।"
         }
       },
       "decisions": [
@@ -8225,6 +8407,11 @@
           "L": "En de koning stond ’s nachts op en zei tegen zijn dienaren: \"Laat mij jullie vertellen wat Aram ons gedaan heeft. Zij weten dat wij honger hebben, en zij zijn uit het legerkamp gegaan om zich in het veld te verbergen, terwijl zij zeggen: 'Als zij uit de stad komen, zullen wij hen levend grijpen en de stad binnengaan.'\"",
           "B": "De koning stond in de nacht op en zei tegen zijn hovelingen: \"Ik zal jullie uitleggen wat de Arameeërs met ons van plan zijn. Ze weten dat we honger lijden, en ze hebben hun kamp verlaten om zich buiten in het land te verstoppen. Ze denken: 'Als ze de stad uit komen, nemen we hen levend gevangen en dringen we de stad binnen.'\"",
           "R": "De koning stond midden in de nacht op. Hij zei tegen zijn hovelingen: \"Ik weet wat de Arameeërs met ons doen. Ze weten dat we honger lijden. Daarom hebben ze hun kamp verlaten en verstoppen ze zich in de velden. Ze denken: 'Als de mensen de stad uit komen, vangen we hen levend. Dan kunnen we de stad binnenkomen.'\""
+        },
+        "bn": {
+          "L": "আর রাজা রাতে উঠে তাঁর দাসদের বললেন, \"অরাম আমাদের প্রতি কী করেছে, তা আমি তোমাদের বলি। তারা জানে যে আমরা ক্ষুধার্ত, আর তারা খোলা মাঠে লুকিয়ে থাকার জন্য শিবির ছেড়ে বেরিয়ে গেছে, এই ভেবে, 'ওরা যখন নগর থেকে বেরিয়ে আসবে, তখন আমরা ওদের জীবন্ত ধরব আর নগরে ঢুকে পড়ব।'\"",
+          "B": "রাজা রাতে উঠে তাঁর কর্মকর্তাদের বললেন, \"অরামীয়েরা আমাদের সঙ্গে কী চাল চেলেছে, তা আমি তোমাদের বুঝিয়ে বলছি। তারা জানে যে আমরা না খেয়ে মরছি, তাই তারা শিবির ছেড়ে গিয়ে মাঠে-ঘাটে লুকিয়ে আছে। তারা ভাবছে, 'ওরা যখন নগর থেকে বের হবে, তখন আমরা ওদের জীবন্ত ধরে ফেলব আর নগরে ঢুকে পড়ব।'\"",
+          "R": "রাজা মাঝরাতে উঠলেন। তিনি তাঁর কর্মকর্তাদের বললেন, \"অরামীয়েরা আমাদের সঙ্গে কী করছে, আমি জানি। ওরা জানে, আমরা না খেয়ে মরছি। তাই ওরা শিবির ছেড়ে খেতের মধ্যে লুকিয়ে আছে। ওরা ভাবছে, 'লোকেরা যখন শহর থেকে বের হবে, তখন আমরা ওদের জীবন্ত ধরে ফেলব। তারপর আমরা শহরে ঢুকতে পারব।'\""
         }
       },
       "decisions": [
@@ -9067,6 +9254,11 @@
           "L": "En een van zijn dienaren antwoordde en zei: \"Laat men toch vijf van de overgebleven paarden nemen die daarin zijn overgebleven. Zie, zij zijn als heel de menigte van Israël die daarin is overgebleven; zie, zij zijn als heel de menigte van Israël die is omgekomen. En laten wij [hen] zenden en zien.\"",
           "B": "Een van zijn hovelingen antwoordde: \"Laat een paar mannen vijf van de paarden nemen die nog in de stad over zijn. Wat er ook met hen gebeurt, het vergaat hun niet anders dan de rest van het volk Israël dat hier nog over is, dan heel het volk Israël dat al is omgekomen. Laten we hen sturen en kijken.\"",
           "R": "Een van zijn hovelingen antwoordde: \"Laat een paar mannen vijf van de paarden nemen die nog in de stad over zijn. Als ze hier blijven, gaan ze net zo dood als iedereen in Israël die al gestorven is. Laten we hen dus naar buiten sturen en kijken wat er gebeurd is.\""
+        },
+        "bn": {
+          "L": "আর তাঁর দাসদের একজন উত্তর দিয়ে বলল, \"দয়া করে [কয়েকজন লোক] নগরে যে ঘোড়াগুলো বাকি রয়ে গেছে, তাদের মধ্য থেকে পাঁচটা নিক। দেখুন, এরা ইস্রায়েলের সেই সব লোকের মতো, যারা এখানে বাকি রয়ে গেছে; দেখুন, এরা ইস্রায়েলের সেই সব লোকের মতো, যারা শেষ হয়ে গেছে। আর আমরা লোক পাঠিয়ে দেখি।\"",
+          "B": "তাঁর কর্মকর্তাদের একজন উত্তর দিল, \"কয়েকজন লোক নগরে বাকি থাকা ঘোড়াগুলোর মধ্য থেকে পাঁচটা নিক। ওদের যা-ই হোক, ওরা তো এখানে বাকি থাকা ইস্রায়েলের অন্য সবার মতোই, ইস্রায়েলের যে সব লোক এর মধ্যেই শেষ হয়ে গেছে, তাদেরই মতো। আসুন, ওদের পাঠিয়ে দেখি।\"",
+          "R": "তাঁর কর্মকর্তাদের একজন উত্তর দিল, \"কয়েকজন লোক শহরে বাকি থাকা ঘোড়াগুলোর মধ্য থেকে পাঁচটা নিক। এখানে থাকলে তো ওদেরও সেই দশা হবে, ইস্রায়েলের যে সব লোক এর মধ্যেই মারা গেছে, তাদের যা হয়েছে। তাই আসুন, ওদের পাঠিয়ে দেখি কী হয়েছে।\""
         }
       },
       "decisions": [
@@ -9816,6 +10008,11 @@
           "L": "En zij namen twee wagens [met] paarden, en de koning zond [hen] achter het legerkamp van Aram aan en zei: \"Ga en zie.\"",
           "B": "Toen namen ze twee wagens met hun paarden, en de koning stuurde hen achter het Arameese leger aan met het bevel: \"Ga het uitzoeken.\"",
           "R": "Dus haalden ze twee wagens met paarden, en de koning stuurde hen achter het Arameese leger aan. Hij zei tegen de mannen: \"Ga uitzoeken wat er gebeurd is.\""
+        },
+        "bn": {
+          "L": "তাই তারা ঘোড়া সহ দুটো রথ নিল, আর রাজা [তাদের] অরামের শিবিরের পিছনে পাঠালেন, এই বলে, \"যাও আর দেখো।\"",
+          "B": "তাই তারা ঘোড়া সহ দুটো রথ নিল, আর রাজা তাদের অরামীয় বাহিনীর পিছনে পাঠালেন এই হুকুম দিয়ে: \"যাও, খোঁজ নিয়ে এসো।\"",
+          "R": "তাই তারা ঘোড়া সহ দুটো রথ নিয়ে এল, আর রাজা তাদের অরামীয় সৈন্যদের পিছু পিছু পাঠালেন। তিনি লোকদের বললেন, \"যাও, গিয়ে দেখো কী হয়েছে।\""
         }
       },
       "decisions": [
@@ -10259,6 +10456,11 @@
           "L": "En zij gingen hen achterna tot aan de Jordaan, en zie, heel de weg [was] vol kleren en voorwerpen die Aram in zijn haast weggeworpen had. En de boden keerden terug en vertelden het de koning.",
           "B": "Ze volgden hen tot aan de Jordaan, en de hele weg lag bezaaid met kleding en uitrusting die de Arameeërs in hun haastige vlucht hadden weggegooid. De boden kwamen terug en meldden het de koning.",
           "R": "Ze volgden de Arameeërs helemaal tot aan de Jordaan. De hele weg lag vol kleren en spullen die de Arameeërs op hun vlucht hadden weggegooid. De mannen kwamen terug en vertelden het de koning."
+        },
+        "bn": {
+          "L": "আর তারা যর্দন পর্যন্ত তাদের পিছনে গেল, আর দেখো, সমস্ত পথ কাপড়চোপড় আর জিনিসপত্রে ভরা, যা অরাম তাড়াহুড়োয় ফেলে দিয়েছিল। আর দূতেরা ফিরে এসে রাজাকে জানাল।",
+          "B": "তারা যর্দন পর্যন্ত তাদের পিছু পিছু গেল, আর দেখল সারা পথে কাপড়চোপড় আর জিনিসপত্র ছড়িয়ে আছে, যা অরামীয়েরা তাড়াহুড়ো করে পালানোর সময় ছুঁড়ে ফেলে দিয়েছিল। দূতেরা ফিরে এসে রাজাকে খবর দিল।",
+          "R": "তারা অরামীয়দের পিছু পিছু যর্দন নদী পর্যন্ত গেল। গোটা রাস্তা কাপড়চোপড় আর জিনিসপত্রে ঢাকা ছিল, যা অরামীয়েরা পালানোর সময় ফেলে দিয়েছিল। লোকেরা ফিরে এসে রাজাকে সব বলল।"
         }
       },
       "decisions": [
@@ -10803,6 +11005,11 @@
           "L": "En het volk ging naar buiten en plunderde het legerkamp van Aram; en een sea meelbloem [kostte] een sikkel, en twee sea gerst een sikkel, naar het woord van {{divine_name:de HEER|Jahwe}}.",
           "B": "Toen ging het volk naar buiten en plunderde het Arameese kamp. Zo werd {{units:zo’n 7 liter|een sea}} meelbloem verkocht voor {{units:zo’n 11 gram zilver|een sikkel}}, en {{units:zo’n 15 liter|twee sea}} gerst voor {{units:zo’n 11 gram zilver|een sikkel}}, zoals {{divine_name:de HEER|Jahwe}} gezegd had.",
           "R": "Toen gingen de mensen van de stad naar buiten en namen uit het Arameese kamp alles wat ze wilden. Zo werd {{units:zo’n 7 liter|een sea}} van het beste meel verkocht voor {{units:zo’n 11 gram zilver|een sikkel}}, en {{units:zo’n 15 liter|twee sea}} gerst voor dezelfde prijs. Het gebeurde precies zoals {{divine_name:de HEER|Jahwe}} gezegd had."
+        },
+        "bn": {
+          "L": "আর লোকেরা বেরিয়ে গিয়ে অরামের শিবির লুট করল; আর {{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} বাক্য অনুসারে এক সাতা মিহি ময়দা এক শেকলে, আর দুই সাতা যব এক শেকলে [বিক্রি হল]।",
+          "B": "তখন লোকেরা বেরিয়ে গিয়ে অরামীয়দের শিবির লুট করল। তাই, {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} যেমন বলেছিলেন, {{units:প্রায় 7 লিটার|এক সাতা}} মিহি ময়দা {{units:প্রায় 11.5 গ্রাম রুপায়|এক শেকলে}}, আর {{units:প্রায় 15 লিটার|দুই সাতা}} যব {{units:প্রায় 11.5 গ্রাম রুপায়|এক শেকলে}} বিক্রি হল।",
+          "R": "তখন শহরের লোকেরা বেরিয়ে গিয়ে অরামীয়দের শিবির থেকে যার যা ইচ্ছা নিয়ে এল। তাই {{units:প্রায় 7 লিটার|এক সাতা}} সবচেয়ে ভালো ময়দা {{units:প্রায় 11.5 গ্রাম রুপায়|এক শেকলে}} বিক্রি হল, আর {{units:প্রায় 15 লিটার|দুই সাতা}} যবও একই দামে বিক্রি হল। {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} যেমন বলেছিলেন, ঠিক তেমনই হল।"
         }
       },
       "decisions": [
@@ -11411,6 +11618,11 @@
           "L": "En de koning had de officier op wiens hand hij leunde, over de poort aangesteld; en het volk vertrapte hem in de poort, en hij stierf, zoals de man van God gesproken had, die gesproken had toen de koning naar hem toe kwam.",
           "B": "De koning had de officier op wiens arm hij leunde, het toezicht over de poort gegeven. In de poort vertrapte het volk hem, en hij stierf, zoals de man van God voorzegd had toen de koning naar hem toe gekomen was.",
           "R": "De koning had zijn persoonlijke officier, de man op wie hij leunde, het toezicht over de stadspoort gegeven. Maar de menigte liep hem in de poort onder de voet, en hij stierf. Het gebeurde precies zoals de man van God gezegd had toen de koning naar hem toe gekomen was."
+        },
+        "bn": {
+          "L": "আর রাজা যে কর্মকর্তার হাতে ভর দিতেন, তাকে নগর-দ্বারের দায়িত্বে নিযুক্ত করেছিলেন; আর লোকেরা নগর-দ্বারে তাকে পায়ের নিচে মাড়িয়ে দিল, আর সে মারা গেল, ঠিক যেমন ঈশ্বরের লোক বলেছিলেন, যা তিনি বলেছিলেন যখন রাজা তাঁর কাছে নেমে এসেছিলেন।",
+          "B": "রাজা যে কর্মকর্তার বাহুতে ভর দিতেন, তাকে তিনি নগর-দ্বারের ভার দিয়েছিলেন। নগর-দ্বারে লোকেরা তাকে পায়ের নিচে মাড়িয়ে দিল, আর সে মারা গেল, ঠিক যেমন রাজা তাঁর কাছে নেমে আসার সময় ঈশ্বরের লোক আগেই বলে দিয়েছিলেন।",
+          "R": "রাজা তাঁর নিজের কর্মকর্তাকে, যার উপর তিনি ভর দিয়ে চলতেন, শহরের দরজার দায়িত্ব দিয়েছিলেন। কিন্তু লোকদের ভিড় দরজার মুখে তাকে মাড়িয়ে চলে গেল, আর সে মারা গেল। রাজা যখন ঈশ্বরের ভাববাদীর সঙ্গে দেখা করতে এসেছিলেন, তখন তিনি ঠিক এই কথাই বলেছিলেন।"
         }
       },
       "decisions": [
@@ -12031,6 +12243,11 @@
           "L": "En het gebeurde, toen de man van God tot de koning sprak: \"Twee sea gerst voor een sikkel, en een sea meelbloem voor een sikkel, zal [men verkopen] morgen omstreeks [deze] tijd in de poort van Samaria\",",
           "B": "Want toen de man van God tegen de koning zei: \"{{units:Zo’n 15 liter|Twee sea}} gerst zal verkocht worden voor {{units:zo’n 11 gram zilver|een sikkel}}, en {{units:zo’n 7 liter|een sea}} meelbloem voor {{units:zo’n 11 gram zilver|een sikkel}}, morgen rond deze tijd in de poort van Samaria\",",
           "R": "De man van God had tegen de koning gezegd: \"Morgen om deze tijd kun je in de poort van Samaria {{units:zo’n 15 liter|twee sea}} gerst kopen voor {{units:zo’n 11 gram zilver|een sikkel}}, of {{units:zo’n 7 liter|een sea}} van het beste meel voor dezelfde prijs.\""
+        },
+        "bn": {
+          "L": "আর এমন হয়েছিল, ঈশ্বরের লোক যখন রাজাকে বলেছিলেন, \"কাল প্রায় এই সময়ে শমরিয়ার নগর-দ্বারে দুই সাতা যব এক শেকলে, আর এক সাতা মিহি ময়দা এক শেকলে [বিক্রি] হবে,\"",
+          "B": "কারণ ঈশ্বরের লোক যখন রাজাকে বলেছিলেন, \"কাল প্রায় এই সময়ে শমরিয়ার নগর-দ্বারে {{units:প্রায় 15 লিটার|দুই সাতা}} যব {{units:প্রায় 11.5 গ্রাম রুপায়|এক শেকলে}}, আর {{units:প্রায় 7 লিটার|এক সাতা}} মিহি ময়দা {{units:প্রায় 11.5 গ্রাম রুপায়|এক শেকলে}} বিক্রি হবে,\"",
+          "R": "ঈশ্বরের ভাববাদী রাজাকে বলেছিলেন, \"কাল এই সময়ের মধ্যে শমরিয়ার নগর-দ্বারে আপনারা {{units:প্রায় 15 লিটার|দুই সাতা}} যব {{units:প্রায় 11.5 গ্রাম রুপায়|এক শেকলে}} কিনতে পারবেন, কিংবা {{units:প্রায় 7 লিটার|এক সাতা}} সবচেয়ে ভালো ময়দা একই দামে কিনতে পারবেন।\""
         }
       },
       "decisions": [
@@ -12629,6 +12846,11 @@
           "L": "toen antwoordde de officier de man van God en zei: \"En zie, [zelfs als] {{divine_name:de HEER|Jahwe}} vensters in de hemel maakte, zou het naar dit woord kunnen gebeuren?\" En hij zei: \"Zie, je zult [het] met je eigen ogen zien, maar je zult er niet van eten.\"",
           "B": "had de officier de man van God geantwoord: \"Zelfs als {{divine_name:de HEER|Jahwe}} sluizen in de hemel zou openen, zou zoiets kunnen gebeuren?\" En Elisa had geantwoord: \"Met je eigen ogen zul je het zien, maar je zult er niets van eten.\"",
           "R": "De officier had geantwoord: \"Zelfs als {{divine_name:de HEER|Jahwe}} vensters in de hemel opende, zou dit dan echt kunnen gebeuren?\" En de man van God had gezegd: \"Je zult het met je eigen ogen zien. Maar je zult niets van dat eten krijgen.\""
+        },
+        "bn": {
+          "L": "তখন সেই কর্মকর্তা ঈশ্বরের লোককে উত্তর দিয়ে বলেছিল, \"দেখো, {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} যদি আকাশে জানালাও তৈরি করেন, তবু কি এই কথা অনুসারে হতে পারে?\" আর তিনি বলেছিলেন, \"দেখো, তুমি নিজের চোখে [তা] দেখবে, কিন্তু তার থেকে খেতে পাবে না।\"",
+          "B": "তখন সেই কর্মকর্তা ঈশ্বরের লোককে উত্তর দিয়েছিল, \"{{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} যদি আকাশের জলকপাটও খুলে দেন, তবু কি এমন কিছু হতে পারে?\" আর ইলীশায় উত্তর দিয়েছিলেন, \"তুমি নিজের চোখেই তা ঘটতে দেখবে, কিন্তু তার কিছুই খেতে পাবে না।\"",
+          "R": "সেই কর্মকর্তা উত্তর দিয়েছিল, \"{{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} যদি আকাশে জানালা খুলেও দেন, তবু কি সত্যিই এমন হতে পারে?\" আর ঈশ্বরের ভাববাদী বলেছিলেন, \"তুমি নিজের চোখেই তা ঘটতে দেখবে। কিন্তু সেই খাবারের কিছুই তুমি খেতে পাবে না।\""
         }
       },
       "decisions": [
@@ -13212,6 +13434,11 @@
           "L": "En zo gebeurde het hem: het volk vertrapte hem in de poort, en hij stierf.",
           "B": "En precies zo liep het met hem af: in de poort vertrapte het volk hem, en hij stierf.",
           "R": "Dat is precies wat er met hem gebeurde. De menigte bij de stadspoort vertrapte hem, en hij stierf."
+        },
+        "bn": {
+          "L": "আর তার প্রতি ঠিক তেমনই হল: লোকেরা নগর-দ্বারে তাকে পায়ের নিচে মাড়িয়ে দিল, আর সে মারা গেল।",
+          "B": "আর ঠিক এভাবেই তার শেষ হল: নগর-দ্বারে লোকেরা তাকে পায়ের নিচে মাড়িয়ে দিল, আর সে মারা গেল।",
+          "R": "তার ঠিক তা-ই হল। শহরের দরজায় লোকদের ভিড় তাকে মাড়িয়ে দিল, আর সে মারা গেল।"
         }
       },
       "decisions": [

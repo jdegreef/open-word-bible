@@ -122,6 +122,11 @@
           "L": "وتقول في ذلك اليوم: \\q أحمدك يا {{divine_name:رب|يهوه}}، لأنّك غضبت عليّ؛ \\q رجع غضبك وأنت تعزّيني.",
           "B": "في ذلك اليوم ستقول: \\q يا {{divine_name:رب|يهوه}}، أحمدك! كنت غاضبًا عليّ، \\q لكنّ غضبك انصرف، وها أنت تعزّيني.",
           "R": "في ذلك الوقت ستقول: \\q أشكرك يا {{divine_name:رب|يهوه}}! كنت غاضبًا عليّ. \\q لكنّ غضبك زال الآن، وأنت تعزّيني."
+        },
+        "bn": {
+          "L": "আর সেই দিন তুমি বলবে: \\q আমি তোমার ধন্যবাদ করব, হে {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}}, কারণ তুমি আমার উপর রেগে ছিলে; \\q তোমার ক্রোধ ফিরে গেছে, আর তুমি আমাকে সান্ত্বনা দিচ্ছ।",
+          "B": "সেই দিন তুমি বলবে: \\q হে {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}}, আমি তোমাকে ধন্যবাদ দিই! তুমি আমার উপর রেগে ছিলে, \\q কিন্তু তোমার ক্রোধ ফিরে গেছে, আর এখন তুমি আমাকে সান্ত্বনা দিচ্ছ।",
+          "R": "সেই সময় তুমি বলবে: \\q হে {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}}, আমি তোমাকে ধন্যবাদ দিই! তুমি আমার উপর রেগে ছিলে। \\q কিন্তু এখন তোমার রাগ চলে গেছে, আর তুমি আমাকে সান্ত্বনা দিচ্ছ।"
         }
       },
       "decisions": [
@@ -547,6 +552,29 @@
           "reason": "The verbs of the Arabic Psalms drafts for giving thanks. Arabic needs the vocative particle, and after it the default loses its article. The last line follows the meaning decision, which marks its mood uncertain.",
           "uncertain": true,
           "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "register",
+          "tokens": [
+            "o230120010041",
+            "o230120010042",
+            "o230120010051"
+          ],
+          "choice": "\"তুমি\" for Israel addressed as one person, and \"তুমি\" to God in the song",
+          "alternatives": [
+            "\"তোমরা\""
+          ],
+          "reason": "Israel is addressed as one person (meaning decision m1); people say তুমি to God (Style §5, §12).",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -844,6 +872,11 @@
           "L": "هوذا الله خلاصي؛ أثق ولا أرتعب، \\q لأنّ قوّتي ونشيدي ياه، {{divine_name:الرب|يهوه}}، \\q وقد صار لي خلاصًا.",
           "B": "ها إنّ الله خلاصي! عليه أتّكل ولا أخاف. \\q فإنّ ياه، {{divine_name:الرب|يهوه}}، هو قوّتي ونشيدي؛ \\q وقد صار خلاصي.",
           "R": "الله هو الذي يخلّصني! سأثق به ولا أخاف. \\q ياه، {{divine_name:الرب|يهوه}}، يقوّيني ويعطيني نشيدًا أنشده. \\q هو صار مخلّصي."
+        },
+        "bn": {
+          "L": "দেখো, ঈশ্বর [হলেন] আমার পরিত্রাণ; আমি ভরসা করব আর ভয় পাব না, \\q কারণ আমার শক্তি আর [আমার] গান ইয়াহ্, {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}}, \\q আর তিনি আমার পরিত্রাণ হয়েছেন।",
+          "B": "দেখো, ঈশ্বরই আমার পরিত্রাণ! আমি তাঁর উপর ভরসা রাখব, ভয় পাব না। \\q কারণ ইয়াহ্, {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}}, আমার শক্তি, আমার গান; \\q তিনিই আমার পরিত্রাণ হয়েছেন।",
+          "R": "ঈশ্বরই আমাকে উদ্ধার করেন! আমি তাঁর উপর ভরসা রাখব আর ভয় পাব না। \\q ইয়াহ্, {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}}, আমাকে শক্তি দেন আর আমাকে গাইবার মতো গান দেন। \\q তিনিই আমার উদ্ধারকর্তা হয়েছেন।"
         }
       },
       "decisions": [
@@ -1419,6 +1452,50 @@
           "reason": "Two spans would read \"الرب، الرب\" by default; the English also leaves \"Yah\" outside a span here. \"قوّتي ونشيدي\" is the wording of the Arabic Exodus 15:2 and Psalm 118:14 drafts, the same Hebrew line; \"song\" is marked uncertain in the meaning decision.",
           "uncertain": true,
           "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "o230120020101",
+            "o230120020111"
+          ],
+          "choice": "\"ইয়াহ্\" written plainly before the divine_name span",
+          "alternatives": [
+            "a second divine_name span for Yah"
+          ],
+          "reason": "The English writes Yah plainly here and puts only the full name under the setting; two spans would read সদাপ্রভু, সদাপ্রভু by default. Yah is written as the Yahweh option of Style §4 spells it (meaning decision m2).",
+          "uncertain": true,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-2",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o230120020081",
+            "o230120020091",
+            "o230120020141",
+            "o230120020142"
+          ],
+          "choice": "\"আমার শক্তি, আমার গান\"",
+          "alternatives": [],
+          "reason": "The words of the song of the sea (meaning decision m1), worded as Exodus 15:2 and Psalm 118:14 in Bengali.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -1752,6 +1829,11 @@
           "L": "فتستقون ماء بابتهاج \\q من ينابيع الخلاص.",
           "B": "مبتهجين تستقون الماء \\q من ينابيع الخلاص.",
           "R": "ستمتلئون فرحًا حين يخلّصكم الله. \\q سيكون ذلك مثل استقاء ماء عذب من نبع."
+        },
+        "bn": {
+          "L": "আর তোমরা আনন্দের সঙ্গে জল তুলবে \\q পরিত্রাণের ঝরনাগুলো থেকে।",
+          "B": "আনন্দ করতে করতে তোমরা জল তুলবে \\q পরিত্রাণের ঝরনাগুলো থেকে।",
+          "R": "ঈশ্বর যখন তোমাদের উদ্ধার করবেন, তখন তোমরা আনন্দে ভরে উঠবে। \\q তা হবে ঝরনা থেকে টাটকা জল তোলার মতো।"
         }
       },
       "decisions": [
@@ -1842,6 +1924,25 @@
             "\"你\""
           ],
           "reason": "\"You will draw\" is plural (m2), where verses 1-2 speak to Israel as one person.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "register",
+          "tokens": [
+            "o230120030012"
+          ],
+          "choice": "\"তোমরা\"",
+          "alternatives": [],
+          "reason": "The Hebrew verb is plural here (meaning decision m2), unlike verse 1.",
           "uncertain": false,
           "footnote": false
         }
@@ -2076,6 +2177,11 @@
           "L": "وتقولون في ذلك اليوم: \\q احمدوا {{divine_name:الرب|يهوه}}، نادوا باسمه؛ \\q أعلِموا في الشعوب بأفعاله؛ \\q ذكّروا بأنّ اسمه قد تعالى.",
           "B": "في ذلك اليوم ستقولون: \\q احمدوا {{divine_name:الرب|يهوه}}؛ ادعوا باسمه! \\q أخبروا الشعوب بأعماله؛ \\q ذكّروهم بأنّ اسمه مرفوع عاليًا.",
           "R": "في ذلك الوقت ستقولون: \\q اشكروا {{divine_name:الرب|يهوه}}! نادوه باسمه! \\q أخبروا الأمم بما عمله. \\q ذكّروهم بأنّ اسمه عظيم ومرفوع."
+        },
+        "bn": {
+          "L": "আর সেই দিন তোমরা বলবে: \\q {{divine_name:সদাপ্রভুকে|ইয়াহ্‌ওয়েকে}} ধন্যবাদ দাও, তাঁর নামে ডাকো; \\q জাতিদের মধ্যে তাঁর কাজগুলো জানিয়ে দাও; \\q [সবাইকে] মনে করিয়ে দাও যে তাঁর নাম উন্নত।",
+          "B": "সেই দিন তোমরা বলবে: \\q {{divine_name:সদাপ্রভুকে|ইয়াহ্‌ওয়েকে}} ধন্যবাদ দাও; তাঁর নামে ডাকো! \\q জাতিদের মধ্যে তাঁর কাজের কথা জানাও; \\q তাদের মনে করিয়ে দাও যে তাঁর নাম অনেক উঁচুতে।",
+          "R": "সেই সময় তোমরা বলবে: \\q {{divine_name:সদাপ্রভুকে|ইয়াহ্‌ওয়েকে}} ধন্যবাদ দাও! তাঁর নাম ধরে তাঁকে ডাকো! \\q তিনি যা করেছেন, তা জাতিদের জানাও। \\q তাদের মনে করিয়ে দাও যে তাঁর নাম মহান আর সবার উপরে।"
         }
       },
       "decisions": [
@@ -2706,6 +2812,11 @@
           "L": "رنّموا من أجل {{divine_name:الرب|يهوه}}، لأنّه صنع عظائم؛ \\q [ليكن] هذا معروفًا في كل الأرض.",
           "B": "اعزفوا تسبيحًا أمام {{divine_name:الرب|يهوه}}، فقد عمل بجلال؛ \\q ولتعلم بذلك الأرض كلها.",
           "R": "رنّموا تسبيحًا من أجل {{divine_name:الرب|يهوه}}! لقد صنع أمورًا عظيمة وعجيبة. \\q ليعرف بذلك كل من في العالم."
+        },
+        "bn": {
+          "L": "{{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} উদ্দেশে প্রশংসার গান গাও, কারণ তিনি মহিমাময় [কাজ] করেছেন; \\q সমস্ত পৃথিবীতে এ কথা জানানো [হোক]।",
+          "B": "{{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} উদ্দেশে গান বাজাও, কারণ তিনি মহিমার সঙ্গে কাজ করেছেন; \\q সারা পৃথিবী তা জানুক।",
+          "R": "{{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} প্রশংসায় গান গাও! তিনি মহান আর আশ্চর্য সব কাজ করেছেন। \\q পৃথিবীর সবাই তা জানুক।"
         }
       },
       "decisions": [
@@ -3039,6 +3150,11 @@
           "L": "اهتفي ورنّمي يا ساكنة صهيون، \\q لأنّ عظيمًا في وسطك قدّوس إسرائيل.",
           "B": "ارفعي الهتاف وأنشدي يا ساكنة صهيون، \\q فإنّ قدّوس إسرائيل، الذي هو في وسطك، عظيم.",
           "R": "يا أهل صهيون، اهتفوا ورنّموا فرحًا! \\q قدّوس إسرائيل معكم، وهو عظيم."
+        },
+        "bn": {
+          "L": "চিৎকার করো আর আনন্দে গান গাও, হে সিয়োনের বাসিন্দা, \\q কারণ তোমার মধ্যে ইস্রায়েলের পবিত্রতম জন মহান।",
+          "B": "জোরে ডাকো আর গান গেয়ে ওঠো, তোমরা যারা সিয়োনে বাস করো, \\q কারণ ইস্রায়েলের পবিত্রতম জন, যিনি তোমাদের মধ্যে আছেন, তিনি মহান।",
+          "R": "হে সিয়োনের লোকেরা, চিৎকার করো আর আনন্দে গান গাও! \\q ইস্রায়েলের পবিত্রতম জন তোমাদের সঙ্গে আছেন, আর তিনি মহান।"
         }
       },
       "decisions": [
@@ -3289,6 +3405,24 @@
             "\"你们\""
           ],
           "reason": "The inhabitant of Zion is the people pictured as one woman (m1): Literal keeps the singular, Balanced and Readable speak to the people, as the English does.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L"
+          ],
+          "category": "register",
+          "tokens": [
+            "o230120060031",
+            "o230120060041"
+          ],
+          "choice": "\"হে সিয়োনের বাসিন্দা\" with তুমি (L); তোমরা (B, R)",
+          "alternatives": [],
+          "reason": "The people of Zion are pictured as one woman (meaning decision m1); L keeps the singular, B and R speak to them as many, as the English does.",
           "uncertain": false,
           "footnote": false
         }
