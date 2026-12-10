@@ -244,12 +244,12 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(json.loads(script[script.index(">") + 1:-len("</script>")])["name"], title)
 
     def test_links_to_a_chapter_stub_are_not_followed(self):
-        # A chapter Arabic does not have yet: its page there is a stub (chapter_stub).
-        book, chapter = stub_chapter("ar", "es")
+        # A chapter Urdu does not have yet: its page there is a stub (chapter_stub).
+        book, chapter = stub_chapter("ur", "es")
         at = f"{book.lower()}/{chapter}"
-        self.assertFalse(build_site.chapter_has(book, chapter, "ar"))
+        self.assertFalse(build_site.chapter_has(book, chapter, "ur"))
         page = (self.out / book.lower() / str(chapter) / "index.html").read_text(encoding="utf-8")
-        self.assertIn(f'<a href="/ar/{at}/" hreflang="ar" data-lang="ar" rel="nofollow">', page)
+        self.assertIn(f'<a href="/ur/{at}/" hreflang="ur" data-lang="ur" rel="nofollow">', page)
         self.assertRegex(page, rf'<a href="/es/{at}/" hreflang="es" data-lang="es"[^>]*>')
         self.assertNotRegex(page, rf'<a href="/es/{at}/"[^>]*rel="nofollow"')
 
