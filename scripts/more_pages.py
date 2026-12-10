@@ -721,7 +721,6 @@ def debated_page(bs):
 {"".join(items)}
 <p class="fine">Our reasons come from each verse's translation decisions, which are drafts until a named reviewer approves them. Where a reading is marked uncertain, the other is a real possibility.</p>
 """
-    body += bs.collection_ld("en", "Debated passages", DEBATED_PATH, body)
     return bs.page("en", "Debated passages", body, path=DEBATED_PATH, current="/read/", translated=("en",),
                    description="The most debated verses of the Bible, from Isaiah 7:14 to 1 John 5:7: the "
                                "readings, and why the Open Word Bible reads as it does.")
