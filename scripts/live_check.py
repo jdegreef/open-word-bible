@@ -44,7 +44,8 @@ PAGES = (
 # Addresses people and answer engines build from a reference, and where
 # each must lead (render.yaml routes; on Cloudflare, cloudflare/worker.js).
 # On 2026-12-10 every one of these was a 404 on Render although render.yaml
-# had the rules: the Blueprint's routes were never applied.
+# had the rules: the routes added on 2026-12-03 (#1429) were never synced
+# from the Blueprint, while older ones (/lords-prayer/) worked.
 REDIRECTS = (
     ("/john/3/16/", "/jhn/3/16/"),
     ("/JHN/3/", "/jhn/3/"),
