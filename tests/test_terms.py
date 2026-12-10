@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_site  # noqa: E402
 from owb import refs, validate  # noqa: E402
-from tests.site_build import built_site, nav_menus_in, page_data, sitemap_text  # noqa: E402
+from tests.site_build import built_site, nav_menus_in, page_data, sitemap_text, every_language  # noqa: E402
 
 GRACE = ("grc", "5485")
 YHWH = ("hbo", "3068")
@@ -175,6 +175,7 @@ class TermPagesTest(unittest.TestCase):
         # A term with fewer uses has no book pages.
         self.assertFalse((self.out / "terms" / "grace" / "jhn").exists())
 
+    @every_language
     def test_term_pages_in_other_languages_keep_the_english(self):
         page = self.read("fr/terms/grace")
         self.assertIn('<a href="/fr/jhn/1/#v17">Jean 1:17</a>', page)

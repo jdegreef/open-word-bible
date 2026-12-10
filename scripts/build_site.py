@@ -47,7 +47,13 @@ import more_pages  # noqa: E402  (scripts/more_pages.py)
 import parallels  # noqa: E402  (scripts/parallels.py)
 
 # The interface languages, English first (data/languages.json; see catalog below).
-LANGUAGES = owb_languages.CODES
+# OWB_ONLY_LANGS="es,bn" builds English and those only: pull request CI sets
+# it to the languages a content pull request changed (scripts/changed_languages.py),
+# so a book in one language doesn't build and test all of them. The site
+# it makes is only for checking: its language lists name only those
+# languages. Unset or empty, every language is built (main, deploys).
+ONLY_LANGS = {code.strip() for code in os.environ.get("OWB_ONLY_LANGS", "").split(",") if code.strip()}
+LANGUAGES = tuple(code for code in owb_languages.CODES if not ONLY_LANGS or code == "en" or code in ONLY_LANGS)
 # Every book's name in each interface language and its number of chapters
 # (data/books.json). All 66 are listed, so adding a book needs no edit here.
 _BOOKS = json.loads((ROOT / "data" / "books.json").read_text(encoding="utf-8"))["books"]
@@ -1298,6 +1304,22 @@ def alignment_links(r):
     return links
 
 
+def built_languages_only(r):
+    """r with only the languages this build makes (ONLY_LANGS): the others'
+    renderings and decisions left out, as if they weren't drafted yet, so
+    nothing downstream meets a language with no catalog or pages."""
+    if not ONLY_LANGS:
+        return r
+
+    def kept(item):
+        return not isinstance(item, dict) or item.get("language") not in owb_languages.CODES or item["language"] in LANGUAGES
+
+    # Renderings by language; decisions, alignments and the like are lists
+    # of items each naming its language.
+    return {**{k: [i for i in v if kept(i)] if isinstance(v, list) else v for k, v in r.items()},
+            "renderings": {code: levels for code, levels in r["renderings"].items() if code in LANGUAGES}}
+
+
 def curl_record(r):
     """The record with curly quotes in every text a reader sees. content/
     stores straight ones; curling here, the one loader, covers the reader,
@@ -1591,7 +1613,7 @@ def _book_records(book):
         for r in json.loads(path.read_text(encoding="utf-8"))["records"]:
             # Search needs no links or red letters: only the texts it keeps
             # are curled.
-            r = mark_reader_verses(r)
+            r = mark_reader_verses(built_languages_only(r))
             r = reader_record(curl_texts(search_only(r)) if SEARCH_ONLY else curl_record(r))
             for ch in {refs.parse(v).chapter for v in r["refs"]}:
                 by_chapter.setdefault(ch, []).append(r)
@@ -7840,7 +7862,7 @@ def _download_records():
         for path in sorted((ROOT / "content" / book).glob("*.json")):
             for r in json.loads(path.read_text(encoding="utf-8"))["records"]:
                 seen.setdefault(r["id"], r)
-    return tuple(curl_record(r) for r in seen.values())
+    return tuple(curl_record(built_languages_only(r)) for r in seen.values())
 
 
 @functools.lru_cache(maxsize=None)

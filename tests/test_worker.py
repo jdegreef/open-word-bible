@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT))
 
 import build_site  # noqa: E402
-from tests.site_build import built_site, stub_chapter  # noqa: E402
+from tests.site_build import built_site, stub_chapter, every_language  # noqa: E402
 
 
 def worker(site, *paths):
@@ -32,6 +32,7 @@ class WorkerTest(unittest.TestCase):
     def setUpClass(cls):
         cls.out = built_site()
 
+    @every_language
     def test_verse_pages_are_the_pages_the_build_writes(self):
         # A Gospel, a psalm (poetry, numbered otherwise in Hebrew Bibles),
         # Malachi 4 (Hebrew Bibles' Malachi 3) and Romans 8, in each

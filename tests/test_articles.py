@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_site  # noqa: E402
-from tests.site_build import built_site, foot_data_in, sitemap_text  # noqa: E402
+from tests.site_build import built_site, foot_data_in, sitemap_text, every_language  # noqa: E402
 from owb import validate  # noqa: E402
 
 
@@ -229,6 +229,7 @@ class ArticlesTest(unittest.TestCase):
 
 
 class SiteChromeTest(unittest.TestCase):
+    @every_language
     def test_every_page_has_the_header_menu_skip_link_and_footer(self):
         out = built_site()
         first = json.loads((ROOT / "content" / "MAT" / "MAT.1.json").read_text(encoding="utf-8"))["records"][0]
@@ -293,6 +294,7 @@ class ColourModesTest(unittest.TestCase):
             for var in ("--read-font", "--read-scale", "--read-leading"):
                 self.assertIn(var, line)
 
+    @every_language
     def test_gear_menu_links_this_page_in_every_language(self):
         # The gear menu shows the header language menu's links (nav_script
         # copies them in), so a page carries them once.

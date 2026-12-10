@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_site  # noqa: E402
 from owb import languages, markup, morph  # noqa: E402
-from tests.site_build import built_site, page_data, reader_chapter, sitemap_text  # noqa: E402
+from tests.site_build import built_site, page_data, reader_chapter, sitemap_text, every_language  # noqa: E402
 
 
 def html_tag(lang):
@@ -136,6 +136,7 @@ class LanguagesTest(unittest.TestCase):
             self.assertEqual(list(names), list(languages.CODES), code)
             self.assertTrue(all(names.values()), code)
 
+    @every_language
     def test_footer_switches_to_the_same_page_in_each_language(self):
         en = self.read("jhn/1/index.html")
         es = self.read("es/jhn/1/index.html")
@@ -205,6 +206,7 @@ class LanguagesTest(unittest.TestCase):
             self.assertIn(f'href="/{lang}/read/"', home)
             self.assertNotIn('href="/read/"', home)
 
+    @every_language
     def test_reader_reads_in_the_page_language(self):
         def data(rel):
             return page_data(self.read(rel))
@@ -242,6 +244,7 @@ class LanguagesTest(unittest.TestCase):
             self.assertNotIn('data-setting="plural_you"', page)
             self.assertIn(f">{balanced}</button>", page)
 
+    @every_language
     def test_a_chapter_page_carries_only_its_own_rendering_decisions(self):
         # Its own language's renderings, with the others named for Parallel
         # to load, and only the meaning decisions and the page language's
@@ -282,6 +285,7 @@ class LanguagesTest(unittest.TestCase):
             self.assertIn(cat["plans.none_link"], plans)
             self.assertFalse(build_site.available_plans(lang))
 
+    @every_language
     def test_home_page_shows_nothing_in_english_where_it_need_not(self):
         # The verse of the day and the worked examples are taken from what
         # is translated into the page's language, and the examples' gloss
@@ -303,7 +307,7 @@ class LanguagesTest(unittest.TestCase):
             words = build_site.load_chapter(example[0], example[1])[1]
             ids = {w["id"] for ws in words.values() for w in ws}
             for lang, tr in build_site.HOME_EXAMPLES.get(example[2], {}).get(example[3], {}).items():
-                self.assertIn(lang, build_site.LANGUAGES)
+                self.assertIn(lang, build_site.owb_languages.CODES)
                 used = re.findall(r"\{[wl]:(\w+)\}", json.dumps(tr, ensure_ascii=False))
                 self.assertTrue(set(used) <= ids, (example, lang))
                 self.assertTrue(set(tr["words"]) <= ids, (example, lang))

@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build_site  # noqa: E402
 from owb import crossrefs  # noqa: E402
 from tests.site_build import (  # noqa: E402
+    every_language,
     built_site, foot_data_in, nav_menus_in, page_data, reader_chapter, sitemap_text, stub_chapter)
 
 
@@ -47,6 +48,7 @@ class SiteTest(unittest.TestCase):
         head = page.split("<body", 1)[0]
         self.assertNotIn("\\q", head)
 
+    @every_language
     def test_pronoun_control_only_where_the_language_marks_it(self):
         # Hindi has no capitals, so its text has no deity_pronoun spans and
         # the switch would change nothing; Russian and English mark them.
@@ -114,6 +116,7 @@ class SiteTest(unittest.TestCase):
         self.assertIn('<a class="pop-item admin-link" href="/admin/" hidden>',
                       (self.out / "es" / "index.html").read_text(encoding="utf-8"))
 
+    @every_language
     def test_chapter_has_every_verse_in_order(self):
         data = self.chapter_data()
         verses = list(dict.fromkeys(v for r in data["records"] for v in r["refs"]))
@@ -243,6 +246,7 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(script.count("</"), 1)
         self.assertEqual(json.loads(script[script.index(">") + 1:-len("</script>")])["name"], title)
 
+    @every_language
     def test_links_to_a_chapter_stub_are_not_followed(self):
         # A chapter Urdu does not have yet: its page there is a stub (chapter_stub).
         book, chapter = stub_chapter("ur", "es")
@@ -276,6 +280,7 @@ class SiteTest(unittest.TestCase):
         page = (self.out / path / "index.html").read_text(encoding="utf-8")
         return re.search(r'<section class="notes" id="notes"[^>]*>(.*?)</section>', page, re.S)[1]
 
+    @every_language
     def test_footnotes_are_in_the_page(self):
         # Without JavaScript (and for crawlers) the footnotes the text's
         # letters point to are listed under it, as the reader first lists them.
@@ -378,6 +383,7 @@ class SiteTest(unittest.TestCase):
                 text = (self.out / build_site.url(lang, page).strip("/") / "index.html").read_text(encoding="utf-8")
                 self.assertNotIn("/about/status/", text, (lang, page))
 
+    @every_language
     def test_downloads_are_built_for_every_language_and_level(self):
         records = build_site._all_records()
         languages = build_site.status_counts()["languages"]
@@ -447,6 +453,7 @@ class SiteTest(unittest.TestCase):
         found = [json.loads(m) for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page)]
         return next((d for d in found if d["@type"] == kind), None)
 
+    @every_language
     def test_articles_and_the_dataset_have_linked_data(self):
         article = self.ld("articles/showing-the-work", "Article")
         self.assertEqual(article["url"], build_site.SITE_URL + "/articles/showing-the-work/")
@@ -495,6 +502,7 @@ class SiteTest(unittest.TestCase):
             for script, (pattern, _) in build_site.validate._SCRIPTS.items():
                 self.assertEqual(pattern.findall(text), [], f"{path.name}: {script} typed by hand")
 
+    @every_language
     def test_chapters_have_a_breadcrumb_trail(self):
         def trail(path):
             return [(i["name"], i["item"]) for i in self.ld(path, "BreadcrumbList")["itemListElement"]]
@@ -620,6 +628,7 @@ class SiteTest(unittest.TestCase):
         self.assertIn("v16", ids)
         self.assertEqual(len(ids), len(set(ids)))
 
+    @every_language
     def test_words_have_pages_of_their_own_in_english(self):
         entries = build_site.word_entries()
         lemma = next(lm for lm, e in entries.items() if e["lang"] == "grc" and e["s"].lstrip("0") == "26")
@@ -689,6 +698,7 @@ class SiteTest(unittest.TestCase):
                   if p in marks or not build_site.worker_draws(p)}
         self.assertEqual(set(marks), listed)
 
+    @every_language
     def test_named_passages_have_pages_and_addresses_by_name(self):
         prayer = next(p for p in build_site.NAMED_PASSAGES if p["id"] == "lords-prayer")
         page = (self.out / "mat/6/9-13/index.html").read_text(encoding="utf-8")
@@ -1524,7 +1534,7 @@ class SiteTest(unittest.TestCase):
             self.assertIn(want, ids)
         for j in data["journeys"]:
             for field in ("name", "description"):
-                self.assertEqual(set(j[field]), set(build_site.LANGUAGES), (j["id"], field))
+                self.assertEqual(set(j[field]), set(build_site.owb_languages.CODES), (j["id"], field))
                 for text in j[field].values():
                     self.assertTrue(text.strip())
                     self.assertNotIn("{{", text)
@@ -1554,6 +1564,7 @@ class SiteTest(unittest.TestCase):
         self.assertIn("ACT.13.4", paul["verses"])
         self.assertTrue((self.out / "journeys.js").is_file())
 
+    @every_language
     def test_speaker_labels_where_the_voice_changes(self):
         # data/speakers/ (a pilot): Job 4 opens with the narrator, then Eliphaz.
         for lang, name in (("en", "Eliphaz"), ("es", "Elifaz"), ("ja", "エリファズ")):
@@ -1721,6 +1732,7 @@ class SiteTest(unittest.TestCase):
                 for path in data:
                     self.assertTrue(self.built(path).is_file(), path)
 
+    @every_language
     def test_a_page_loads_the_languages_it_shows(self):
         # Its own, and for a sentence not yet in it the language shown
         # instead: the first, in the site's order, that has it.
@@ -1822,7 +1834,7 @@ class SharedDataTest(unittest.TestCase):
         from owb import refs
         self.assertEqual(list(build_site.BOOK_NAMES), refs.BOOK_CODES)
         for code, names in build_site.BOOK_NAMES.items():
-            self.assertEqual(set(names), set(build_site.LANGUAGES), code)
+            self.assertEqual(set(names), set(build_site.owb_languages.CODES), code)
             self.assertEqual(names["en"], refs.BOOK_NAMES[code])
             self.assertGreater(build_site.BOOK_CHAPTERS[code], 0, code)
 
@@ -1843,7 +1855,7 @@ class SharedDataTest(unittest.TestCase):
                 self.assertIn((path.stem, int(chapter)), done, where)
                 self.assertIn("en", summary, where)
                 for lang, text in summary.items():
-                    self.assertIn(lang, build_site.LANGUAGES, where)
+                    self.assertIn(lang, build_site.owb_languages.CODES, where)
                     self.assertTrue(text.strip(), where)
                     # Shown as plain text under the title: no reader settings.
                     self.assertNotIn("{{", text, where)
@@ -1997,6 +2009,7 @@ class SearchMetadataTest(unittest.TestCase):
         self.assertTrue(lead.startswith(f"{term['lemma']} (Greek, Strong’s {build_site.term_strong(term)})"), lead)
         self.assertEqual(data["description"], lead)
 
+    @every_language
     def test_link_previews_name_a_locale(self):
         self.assertIn('<meta property="og:locale" content="en_US">', self.page("jhn/3"))
         self.assertIn('<meta property="og:locale" content="pt_BR">', self.page("pt/jhn/3"))
@@ -2144,6 +2157,7 @@ class LinkedPagesTest(unittest.TestCase):
             links = re.findall(r'<a href="(/[a-z0-9]+/\d+/#v\d+)">', row)
             self.assertTrue(1 <= len(links) <= build_site.STATIC_CROSSREFS, row)
 
+    @every_language
     def test_each_journey_has_a_page(self):
         ids = [j["id"] for j in build_site.journeys()]
         for lang in ("en", "ja"):
@@ -2211,6 +2225,7 @@ class EntityPagesTest(unittest.TestCase):
         cards = page_data(self.page("1sa/16"))["cards"]["list"]
         self.assertIn("/names/david/", {c.get("href") for c in cards})
 
+    @every_language
     def test_in_other_languages_where_we_know_the_name(self):
         """A page in each language that names the entity: Japanese from how
         its word-linked text renders the name, with the English note marked
