@@ -115,6 +115,11 @@
           "L": "الخمر مستهزئة، المسكر صخّاب، \\q وكل من يترنّح بهما لا يكون حكيمًا.",
           "B": "الخمر مستهزئة والمسكر عربيد، \\q ومن يترنّح بهما فليس بحكيم.",
           "R": "الخمر والمسكرات تجعل الناس وقحين وصاخبين. \\q وكل من يسكر ليس حكيمًا."
+        },
+        "bn": {
+          "L": "দ্রাক্ষারস বিদ্রূপকারী, সুরা হট্টগোলকারী, \\q আর যে কেউ তাতে টলে, সে জ্ঞানী হবে না।",
+          "B": "দ্রাক্ষারস মানুষকে বিদ্রূপকারী করে, আর সুরা করে উচ্ছৃঙ্খল; \\q যে তার নেশায় টলমল করে, সে জ্ঞানী নয়।",
+          "R": "আঙুরের মদ আর অন্য নেশার পানীয় মানুষকে অভদ্র আর হইচই-প্রিয় করে তোলে। \\q যে মাতাল হয়, সে জ্ঞানী নয়।"
         }
       },
       "decisions": [
@@ -432,6 +437,45 @@
           "reason": "The Hebrew word covers any fermented drink other than wine; the English Readable says \"beer\", but \"المسكر\" is the established Arabic word and does not narrow it.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200200010022",
+            "o200200010041"
+          ],
+          "choice": "wine \"দ্রাক্ষারস\" (Literal, Balanced), \"আঙুরের মদ\" (Readable); strong drink \"সুরা\" (Literal, Balanced), \"অন্য নেশার পানীয়\" (Readable)",
+          "alternatives": [
+            "\"আঙুরের রস\" at Readable"
+          ],
+          "reason": "The conventions for wine that makes people drunk: \"দ্রাক্ষারস\" at Literal and Balanced, \"মদ\" at Readable; strong drink is a fermented drink, often beer (meaning m1).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-2",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200200010061"
+          ],
+          "choice": "\"টলে\"",
+          "alternatives": [],
+          "reason": "The verb is to reel or go astray (meaning m2); Literal keeps the staggering of the drunk.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -693,6 +737,11 @@
           "L": "رهبة الملك كزمجرة الشبل؛ \\q من يُغضبه يخطئ إلى نفسه.",
           "B": "هيبة الملك مثل زئير الأسد؛ \\q من يثير غضبه يخاطر بحياته.",
           "R": "الملك الغاضب مخيف مثل أسد يزأر. \\q إن أغضبته فقد تخسر حياتك."
+        },
+        "bn": {
+          "L": "রাজার ভীতি সিংহের গর্জনের মতো; \\q যে তাঁকে রাগিয়ে তোলে, সে নিজের প্রাণ হারায়।",
+          "B": "রাজার ক্রোধ সিংহের গর্জনের মতো; \\q যে তাঁকে রাগায়, সে নিজের জীবন বিপন্ন করে।",
+          "R": "রাগী রাজা গর্জনরত সিংহের মতোই ভয়ংকর। \\q তুমি যদি তাঁকে রাগিয়ে দাও, তাহলে তোমার প্রাণ যেতে পারে।"
         }
       },
       "decisions": [
@@ -908,6 +957,46 @@
           "alternatives": [],
           "reason": "Persian خود carries no gender, so no setting span is needed.",
           "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "o200200020072"
+          ],
+          "choice": "no gender spans on pronouns in chapter 20",
+          "alternatives": [
+            "a gender span on the pronoun"
+          ],
+          "reason": "Where the English Literal offers \"they\" or \"he\", \"their\" or \"his\", the Bengali \"সে\", \"তার\", \"তাকে\", \"নিজের\" are the same for a man or a woman, and \"মানুষ\", \"লোক\" are already inclusive, so Bengali needs no span (Style §8).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-2",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "register",
+          "tokens": [
+            "o200200020041"
+          ],
+          "choice": "honorific \"তাঁকে\" for the king",
+          "alternatives": [
+            "plain \"তাকে\" as the Hindi"
+          ],
+          "reason": "Kings take honorific forms (Style §5), as in 16:10 and 19:12.",
+          "uncertain": true,
           "footnote": false
         }
       ],
@@ -1133,6 +1222,11 @@
           "L": "كرامة للإنسان أن يبتعد عن الخصام، \\q أما كل أحمق فينفجر.",
           "B": "من كرامة الإنسان أن يتجنّب الخصام، \\q أما كل أحمق فيندفع إليه.",
           "R": "من الكرامة أن تبقى خارج المشاجرات. \\q أما الحمقى فمستعدّون دائمًا لأن يبدأوا واحدة."
+        },
+        "bn": {
+          "L": "বিবাদ থেকে দূরে থাকা মানুষের পক্ষে সম্মান, \\q কিন্তু প্রত্যেক মূর্খ [ঝগড়ায়] ফেটে পড়ে।",
+          "B": "ঝগড়া থেকে দূরে থাকায় সম্মান আছে, \\q কিন্তু প্রত্যেক মূর্খ তাতে ঝাঁপিয়ে পড়তে প্রস্তুত।",
+          "R": "তর্ক থেকে দূরে থাকা সম্মানের কাজ। \\q বোকা লোকেরা সবসময় তর্ক বাধাতে প্রস্তুত।"
         }
       },
       "decisions": [
@@ -1447,6 +1541,11 @@
           "L": "بسبب الشتاء لا يحرث الكسلان؛ \\q يطلب في الحصاد ولا شيء.",
           "B": "الكسلان لا يحرث في برد الشتاء، \\q فيطلب غلّة وقت الحصاد ولا يجد شيئًا.",
           "R": "الكسالى لا يحرثون حقولهم حين يكون الطقس باردًا. \\q لذلك لا يكون عندهم شيء وقت الحصاد."
+        },
+        "bn": {
+          "L": "শীতের কারণে অলস চাষ করে না; \\q ফসল কাটার সময় সে [ফসল] খোঁজে, আর কিছুই [থাকে] না।",
+          "B": "অলস লোক শীতের মৌসুমে লাঙল দেয় না; \\q ফসল কাটার সময় সে ফসল খোঁজে, কিন্তু কিছুই পায় না।",
+          "R": "অলস লোকেরা শীতকালে তাদের জমি চাষ করে না। \\q তাই ফসল কাটার সময় তাদের কিছুই থাকে না।"
         }
       },
       "decisions": [
@@ -1617,6 +1716,25 @@
           "choice": "\"می‌جوید\" where English has {{gender:they look|he looks}}",
           "alternatives": [],
           "reason": "The Persian third-person verb carries no gender, so no setting span is needed.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200200040011",
+            "o200200040012"
+          ],
+          "choice": "\"শীতের কারণে\" (Literal); \"শীতের মৌসুমে\" (Balanced)",
+          "alternatives": [],
+          "reason": "Winter is the cold, rainy season when plowing is done (meaning m1).",
           "uncertain": false,
           "footnote": false
         }
@@ -1857,6 +1975,11 @@
           "L": "المشورة في قلب الإنسان مياه عميقة، \\q ورجل الفهم يستقيها.",
           "B": "ما في قلب الإنسان من مقاصد ماء عميق، \\q لكنّ صاحب الفهم يستخرجه.",
           "R": "ما يفكّر فيه الناس حقًّا مخبّأ في أعماقهم، مثل ماء في بئر عميقة. \\q لكنّ الحكيم يقدر أن يكتشفه."
+        },
+        "bn": {
+          "L": "মানুষের হৃদয়ের পরামর্শ গভীর জল, \\q কিন্তু বোধসম্পন্ন মানুষ তা তুলে আনে।",
+          "B": "মানুষের আসল উদ্দেশ্য কুয়োর জলের মতো গভীরে থাকে, \\q কিন্তু বোধসম্পন্ন মানুষ তা উপরে তুলে আনতে পারে।",
+          "R": "মানুষ আসলে কী ভাবে, তা গভীর কুয়োর জলের মতো তার ভিতরে লুকানো থাকে। \\q কিন্তু জ্ঞানী লোক তা জেনে নিতে পারে।"
         }
       },
       "decisions": [
@@ -1954,6 +2077,24 @@
           "choice": "\"ਖਿੱਚ ਕੱਢਦਾ ਹੈ\" (Literal); \"ਉਤਾਂਹ ਕੱਢ ਲਿਆਉਂਦਾ ਹੈ\" (Balanced)",
           "alternatives": [],
           "reason": "Dalah, to draw water from a well.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200200050081"
+          ],
+          "choice": "\"তুলে আনে\"",
+          "alternatives": [],
+          "reason": "Drawing out as one draws water from a well (meaning m1).",
           "uncertain": false,
           "footnote": false
         }
@@ -2182,6 +2323,11 @@
           "L": "كثيرون من الناس ينادي كل واحد بمحبته الثابتة، \\q أما الرجل الأمين فمن يجده؟",
           "B": "كثيرون يعلنون وفاءهم، \\q أما الإنسان الأمين حقًّا فمن يجده؟",
           "R": "كثيرون يقولون إنهم أصدقاء أوفياء. \\q لكن يصعب أن تجد من تقدر أن تثق به حقًّا."
+        },
+        "bn": {
+          "L": "অনেক মানুষ প্রত্যেকে নিজের অটল প্রেম ঘোষণা করে, \\q কিন্তু বিশ্বস্ত মানুষ, কে খুঁজে পায়?",
+          "B": "অনেকেই নিজের বিশ্বস্ত ভালোবাসার কথা বলে বেড়ায়, \\q কিন্তু সত্যিই বিশ্বস্ত মানুষ কে খুঁজে পেতে পারে?",
+          "R": "অনেকে বলে, তারা বিশ্বস্ত বন্ধু। \\q কিন্তু এমন কাউকে পাওয়া কঠিন, যাকে তুমি সত্যিই ভরসা করতে পারো।"
         }
       },
       "decisions": [
@@ -2299,6 +2445,25 @@
           "choice": "\"محبت وفادارانهٔ خود\" where English has {{gender:their|his}}",
           "alternatives": [],
           "reason": "Persian خود carries no gender, so no setting span is needed.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200200060051",
+            "o200200060071"
+          ],
+          "choice": "hesed \"অটল প্রেম\" (Literal), \"বিশ্বস্ত ভালোবাসা\" (Balanced); \"বিশ্বস্ত\"",
+          "alternatives": [],
+          "reason": "The claim of loyal love is set against the faithful person who is hard to find (meaning m1); Balanced uses the wording of 19:22.",
           "uncertain": false,
           "footnote": false
         }
@@ -2540,6 +2705,11 @@
           "L": "البارّ يسلك في كماله؛ \\q طوبى لبنيه بعده!",
           "B": "البارّ يعيش بنزاهة؛ \\q طوبى لأبنائه من بعده!",
           "R": "الصالحون يعيشون حياة أمينة. \\q وما أسعد أولادهم من بعدهم."
+        },
+        "bn": {
+          "L": "ধার্মিক নিজের সততায় চলে; \\q তার পরে তার {{gender:সন্তানেরা|পুত্রেরা}} কত ধন্য!",
+          "B": "ধার্মিকেরা সততার সঙ্গে জীবন কাটায়; \\q তাদের পরে তাদের সন্তানেরা কত ধন্য!",
+          "R": "ভালো লোকেরা সৎভাবে জীবন কাটায়। \\q তাদের পরে তাদের ছেলেমেয়েরা সত্যিই সুখী হবে।"
         }
       },
       "decisions": [
@@ -2737,6 +2907,23 @@
           "choice": "\"درستی خود ... او پس از او\" where English has {{gender:their|his}} twice and {{gender:them|him}}",
           "alternatives": [],
           "reason": "Persian خود and او carry no gender, so no setting span is needed.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "o200200070051"
+          ],
+          "choice": "a gender span: \"সন্তানেরা\" or \"পুত্রেরা\"",
+          "alternatives": [],
+          "reason": "Bengali has two real wordings, children or sons (Style §8), so Literal keeps the English span; the blessing passes on to them (meaning m1).",
           "uncertain": false,
           "footnote": false
         }
@@ -2963,6 +3150,11 @@
           "L": "الملك الجالس على كرسي القضاء \\q يذرّي بعينيه كل شرّ.",
           "B": "الملك الجالس على عرش القضاء \\q يغربل بنظره كل شرّ.",
           "R": "حين يجلس الملك على عرشه ليقضي، \\q يقدر أن يميّز كل شرّ ويزيله."
+        },
+        "bn": {
+          "L": "যে রাজা বিচারের সিংহাসনে বসেন, \\q তিনি নিজের চোখ দিয়ে সব মন্দকে ঝেড়ে ফেলেন।",
+          "B": "বিচারের সিংহাসনে বসা রাজা \\q এক নজরেই সব মন্দ ঝেড়ে আলাদা করেন।",
+          "R": "রাজা যখন বিচার করার জন্য সিংহাসনে বসেন, \\q তখন তিনি প্রতিটি মন্দ জিনিস চিনে নিয়ে তা দূর করতে পারেন।"
         }
       },
       "decisions": [
@@ -3054,6 +3246,24 @@
           "choice": "\"ਛੱਟ ਦਿੰਦਾ ਹੈ\" (Literal); \"ਛਾਂਟ ਕੇ ਵੱਖ ਕਰ ਦਿੰਦਾ ਹੈ\" (Balanced)",
           "alternatives": [],
           "reason": "Mezareh, winnowing, as with grain tossed in the wind.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200200080061"
+          ],
+          "choice": "\"ঝেড়ে ফেলেন\" (Literal); \"ঝেড়ে আলাদা করেন\" (Balanced)",
+          "alternatives": [],
+          "reason": "Winnowing, sifting out evil like chaff from grain (meaning m1); also in verse 26.",
           "uncertain": false,
           "footnote": false
         }
@@ -3287,6 +3497,11 @@
           "L": "من يقول: «زكّيت قلبي؛ \\q طهرت من خطيئتي»؟",
           "B": "من يقدر أن يقول: «نقّيت قلبي، \\q وأنا طاهر من خطيئتي»؟",
           "R": "لا أحد يقدر أن يقول بصدق: «قلبي نقيّ. \\q ليست فيّ خطيئة»."
+        },
+        "bn": {
+          "L": "কে বলতে পারে, \"আমি আমার হৃদয় শুচি রেখেছি; \\q আমি আমার পাপ থেকে শুচি\"?",
+          "B": "কে বলতে পারে, \"আমার মন শুদ্ধ; \\q আমি আমার পাপ থেকে শুচি হয়েছি\"?",
+          "R": "কেউই সৎভাবে বলতে পারে না, \"আমার মন শুদ্ধ। \\q আমার কোনো পাপ নেই।\""
         }
       },
       "decisions": [
@@ -3585,6 +3800,11 @@
           "L": "وزن ووزن، مكيال ومكيال، \\q كلاهما رجس عند {{divine_name:الرب|يهوه}}.",
           "B": "وزنان مختلفان ومكيالان مختلفان، \\q كلاهما مكروه عند {{divine_name:الرب|يهوه}}.",
           "R": "{{divine_name:الرب|يهوه}} يكره أن يغشّ الناس بأوزان ومكاييل كاذبة."
+        },
+        "bn": {
+          "L": "বাটখারা আর বাটখারা, মাপ আর মাপ, \\q দুটোই {{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} কাছে সমান ঘৃণ্য।",
+          "B": "দুই রকম বাটখারা, দুই রকম মাপের পাত্র: \\q {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} দুটোকেই ঘৃণা করেন।",
+          "R": "মানুষ যখন মিথ্যা বাটখারা আর মাপ দিয়ে ঠকায়, {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} তা ঘৃণা করেন।"
         }
       },
       "decisions": [
@@ -3776,6 +3996,27 @@
           "choice": "\"ਵੱਟਾ ਅਤੇ ਵੱਟਾ, ਮਾਪ ਅਤੇ ਮਾਪ\" (Literal); \"ਦੋ ਤਰ੍ਹਾਂ ਦੇ ਵੱਟੇ, ਦੋ ਤਰ੍ਹਾਂ ਦੇ ਪੈਮਾਨੇ\" (Balanced)",
           "alternatives": [],
           "reason": "'Even va'even, 'efah ve'efah: one weight for buying and another for selling.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200200100011",
+            "o200200100022",
+            "o200200100031",
+            "o200200100042"
+          ],
+          "choice": "\"বাটখারা আর বাটখারা, মাপ আর মাপ\" (Literal); \"দুই রকম বাটখারা, দুই রকম মাপের পাত্র\" (Balanced)",
+          "alternatives": [],
+          "reason": "Weight and weight means two different weights, one to buy with and one to sell with (meaning m1); the words are those of 16:11.",
           "uncertain": false,
           "footnote": false
         }
@@ -3992,6 +4233,11 @@
           "L": "حتى الصبي يُعرف بأفعاله، \\q هل عمله نقيّ وهل هو مستقيم.",
           "B": "حتى الصبي تدلّ عليه أفعاله، \\q إن كان سلوكه نقيًّا ومستقيمًا.",
           "R": "حتى الأولاد يُظهرون ما هم عليه بطريقة تصرّفهم. \\q فتعرف إن كانوا صالحين وأمناء."
+        },
+        "bn": {
+          "L": "একজন অল্পবয়সীও নিজের কাজ দিয়ে নিজেকে চিনিয়ে দেয়, \\q তার আচরণ শুদ্ধ আর ঠিক কি না।",
+          "B": "অল্পবয়সীরাও নিজেদের কাজ দিয়ে দেখিয়ে দেয় তারা কেমন, \\q তাদের আচরণ শুদ্ধ আর ন্যায্য কি না।",
+          "R": "ছোটরাও তাদের ব্যবহার দিয়ে দেখিয়ে দেয় তারা কেমন। \\q তুমি বুঝতে পারো তারা ভালো আর সৎ কি না।"
         }
       },
       "decisions": [
@@ -4309,6 +4555,11 @@
           "L": "الأذن السامعة والعين الباصرة، \\q {{divine_name:الرب|يهوه}} صنع كلتيهما.",
           "B": "الأذن التي تسمع والعين التي تبصر، \\q كلتاهما من صنع {{divine_name:الرب|يهوه}}.",
           "R": "صنع {{divine_name:الرب|يهوه}} آذاننا لتسمع وعيوننا لترى."
+        },
+        "bn": {
+          "L": "যে কান শোনে আর যে চোখ দেখে, \\q {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} সে দুটোকেই তৈরি করেছেন।",
+          "B": "শোনার কান আর দেখার চোখ: \\q দুটোরই নির্মাতা {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}}।",
+          "R": "{{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} আমাদের কান তৈরি করেছেন শোনার জন্য আর চোখ তৈরি করেছেন দেখার জন্য।"
         }
       },
       "decisions": [
@@ -4597,6 +4848,11 @@
           "L": "لا تحبّ النوم كي لا تفتقر؛ \\q افتح عينيك [و]اشبع خبزًا.",
           "B": "لا تحبّ النوم فتفتقر؛ \\q افتح عينيك تشبع خبزًا.",
           "R": "لا تنم كثيرًا وإلا صرت فقيرًا. \\q ابقَ مستيقظًا واعمل فيكون عندك طعام كثير."
+        },
+        "bn": {
+          "L": "ঘুমকে ভালোবেসো না, নইলে গরিব হয়ে যাবে; \\q তোমার চোখ খোলো, [আর] রুটিতে তৃপ্ত হও।",
+          "B": "ঘুম ভালোবেসো না, নইলে শেষে গরিব হবে; \\q চোখ খোলা রাখো, তাহলে তোমার প্রচুর খাবার থাকবে।",
+          "R": "বেশি ঘুমিয়ো না, নইলে গরিব হয়ে যাবে। \\q জেগে থেকে কাজ করো, তাহলে প্রচুর খেতে পাবে।"
         }
       },
       "decisions": [
@@ -4909,6 +5165,11 @@
           "L": "«رديء، رديء»، يقول المشتري، \\q وإذا مضى فحينئذ يفتخر.",
           "B": "يقول المشتري: «رديء، رديء»، \\q ثم يمضي ويتباهى بما اشتراه.",
           "R": "المشترون يقولون: «هذه بضاعة رديئة!» ليدفعوا سعرًا قليلًا. \\q ثم يذهبون ويتفاخرون بالصفقة الرابحة."
+        },
+        "bn": {
+          "L": "\"খারাপ, খারাপ,\" ক্রেতা বলে, \\q কিন্তু যখন সে চলে যায়, তখন বড়াই করে।",
+          "B": "\"ভালো না, ভালো না,\" ক্রেতা বলে, \\q তারপর চলে গিয়ে সস্তায় কেনার বড়াই করে।",
+          "R": "কম দামে কেনার জন্য ক্রেতারা বলে, \"এ তো একেবারে বাজে জিনিস!\" \\q তারপর চলে গিয়ে কত ভালো দর পেয়েছে, তা নিয়ে বড়াই করে।"
         }
       },
       "decisions": [
@@ -5213,6 +5474,11 @@
           "L": "يوجد ذهب وكثرة مرجان، \\q أما شفاه المعرفة فحلية ثمينة.",
           "B": "هناك الذهب والجواهر الكثيرة، \\q لكنّ الشفاه العارفة حلية نادرة.",
           "R": "الذهب والجواهر ثمينة. \\q لكنّ الكلام الحكيم أثمن منها."
+        },
+        "bn": {
+          "L": "সোনা আছে, আর প্রচুর প্রবাল আছে, \\q কিন্তু জ্ঞানের ঠোঁট [এক] মূল্যবান অলংকার।",
+          "B": "সোনা আছে, রত্নও আছে প্রচুর, \\q কিন্তু যে ঠোঁট জ্ঞানের কথা বলে, তা আরও দুর্লভ সম্পদ।",
+          "R": "সোনা আর রত্ন মূল্যবান। \\q কিন্তু জ্ঞানের কথা তার চেয়েও বেশি দামি।"
         }
       },
       "decisions": [
@@ -5307,6 +5573,25 @@
           "choice": "\"ਮੂੰਗੇ\"",
           "alternatives": [],
           "reason": "Peninim, as in 3:15 and 8:11, probably coral or pearls.",
+          "uncertain": true,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200200150041"
+          ],
+          "choice": "\"প্রবাল\"",
+          "alternatives": [
+            "\"মণিমুক্তা\""
+          ],
+          "reason": "The word is costly stones, read by many as corals; Literal follows the Hindi \"मूँगों\", Balanced and Readable say jewels, as the English.",
           "uncertain": true,
           "footnote": false
         }
@@ -5553,6 +5838,11 @@
           "L": "خذ ثوبه لأنه ضمن غريبًا؛ \\q ومن أجل أجنبية ارتهنه.",
           "B": "خذ ثوب من كفل غريبًا، \\q واحتفظ به رهنًا إن كفل امرأة غريبة.",
           "R": "إن وعد أحد بدفع ديون غريب فلا يُعتمد عليه. \\q خذ معطفه ضمانًا قبل أن تقرضه شيئًا."
+        },
+        "bn": {
+          "L": "তার কাপড় নিয়ে নাও, কারণ সে অপরিচিত লোকের জন্য জামিন হয়েছে; \\q আর বিদেশিনীর জন্য [হলে], তা বন্ধক রাখো।",
+          "B": "যে অচেনা লোকের জন্য জামিন হয়, তার চাদর নিয়ে নাও; \\q সে যদি কোনো বিদেশি স্ত্রীলোকের জন্য তা করে, তাহলে তা বন্ধক রেখে দাও।",
+          "R": "যারা অচেনা লোকের ঋণ শোধ করার প্রতিজ্ঞা করে, তাদের উপর ভরসা করা যায় না। \\q তাদের কিছু ধার দেওয়ার আগে তাদের চাদরটা বন্ধক রেখে নাও।"
         }
       },
       "decisions": [
@@ -5826,6 +6116,27 @@
           "reason": "Persian او and the third-person verb carry no gender, so no setting span is needed.",
           "uncertain": false,
           "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200200160011",
+            "o200200160041",
+            "o200200160091"
+          ],
+          "choice": "\"জামিন হয়েছে\"; \"বন্ধক রাখো\"",
+          "alternatives": [],
+          "reason": "Demand a pledge from a rash guarantor (meaning m1); \"জামিন\" as in 17:18.",
+          "uncertain": false,
+          "footnote": false
         }
       ],
       "status": "ai_draft",
@@ -6056,6 +6367,11 @@
           "L": "خبز الكذب عذب للإنسان، \\q وبعد ذلك يمتلئ فمه حصى.",
           "B": "الخبز المكتسب بالخداع لذيذ لصاحبه، \\q ثم يمتلئ فمه حصى.",
           "R": "ما تناله بالغشّ قد يبدو حسنًا في البداية. \\q لكنه يصير بعد ذلك مثل رمل يملأ فمك."
+        },
+        "bn": {
+          "L": "মিথ্যার রুটি মানুষের কাছে মিষ্টি, \\q কিন্তু পরে তার মুখ কাঁকরে ভরে যাবে।",
+          "B": "ছলনায় পাওয়া রুটি প্রথমে মিষ্টি লাগে, \\q কিন্তু পরে তা মুখ কাঁকরে ভরে দেয়।",
+          "R": "ঠকিয়ে পাওয়া জিনিস প্রথমে ভালো মনে হতে পারে। \\q কিন্তু পরে তা মুখভর্তি বালির মতো হবে।"
         }
       },
       "decisions": [
@@ -6363,6 +6679,11 @@
           "L": "المقاصد بالمشورة تثبت، \\q وبحسن الإرشاد اصنع حربًا.",
           "B": "الخطط تثبت بالمشورة، \\q فلا تخض حربًا إلا بقيادة حكيمة.",
           "R": "اطلب نصيحة حسنة قبل أن تضع الخطط. \\q ولا تبدأ حربًا بلا إرشاد حكيم."
+        },
+        "bn": {
+          "L": "পরামর্শ দিয়ে পরিকল্পনা স্থির হয়, \\q আর সুনির্দেশনা নিয়ে যুদ্ধ করো।",
+          "B": "পরামর্শ নিয়ে তোমার পরিকল্পনা পাকা করো, \\q আর বিজ্ঞ নির্দেশনা নিয়েই যুদ্ধ করো।",
+          "R": "পরিকল্পনা করার আগে ভালো পরামর্শ নাও। \\q বিজ্ঞ লোকের পরামর্শ ছাড়া যুদ্ধ শুরু কোরো না।"
         }
       },
       "decisions": [
@@ -6418,6 +6739,24 @@
           "choice": "\"patnubay\"",
           "alternatives": [],
           "reason": "Guidance: steering, direction (m1).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200200180043"
+          ],
+          "choice": "\"সুনির্দেশনা\" (Literal); \"বিজ্ঞ নির্দেশনা\" (Balanced)",
+          "alternatives": [],
+          "reason": "Tahbulot is skilful steering, strategy (meaning m1).",
           "uncertain": false,
           "footnote": false
         }
@@ -6656,6 +6995,11 @@
           "L": "الساعي بالنميمة يكشف الأسرار؛ \\q فلا تخالط من يفتح شفتيه.",
           "B": "النمّام يجول ويفشي الأسرار، \\q فلا تخالط من لا يمسك لسانه.",
           "R": "النمّامون يخبرون بأسرار الناس. \\q فابقَ بعيدًا عمّن يكثرون الكلام."
+        },
+        "bn": {
+          "L": "যে পরচর্চা করে বেড়ায়, সে গোপন কথা ফাঁস করে; \\q তাই যে নিজের ঠোঁট [বেশি] খোলে, তার সঙ্গে মিশো না।",
+          "B": "পরচর্চাকারী ঘুরে ঘুরে গোপন কথা ফাঁস করে, \\q তাই যে মুখ বন্ধ রাখতে পারে না, তার সঙ্গে মেলামেশা কোরো না।",
+          "R": "যারা পরচর্চা করে, তারা অন্যের গোপন কথা বলে দেয়। \\q তাই যারা বেশি কথা বলে, তাদের থেকে দূরে থাকো।"
         }
       },
       "decisions": [
@@ -6755,6 +7099,27 @@
           "choice": "\"لب‌های خود\" where English has {{gender:their|his}}",
           "alternatives": [],
           "reason": "Persian خود carries no gender, so no setting span is needed.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200200190041"
+          ],
+          "choice": "\"পরচর্চা করে বেড়ায়\", \"পরচর্চাকারী\"",
+          "alternatives": [
+            "\"কানাঘুষো করে\""
+          ],
+          "reason": "The word here is the talebearer who goes about (rakil), not the whisperer of 16:28 and 18:8, so it has its own Bengali word.",
           "uncertain": false,
           "footnote": false
         }
@@ -6991,6 +7356,11 @@
           "L": "من يلعن أباه أو أمه، \\q ينطفئ مصباحه في بؤبؤ الظلام.",
           "B": "من يلعن أباه أو أمه \\q ينطفئ سراجه في أحلك الظلام.",
           "R": "إن لعنت أباك أو أمك \\q فستنتهي حياتك في الظلام."
+        },
+        "bn": {
+          "L": "যে তার পিতাকে বা তার মাকে অভিশাপ দেয়, \\q অন্ধকারের সময়ে তার প্রদীপ নিভে যাবে।",
+          "B": "যারা নিজেদের বাবা বা মাকে অভিশাপ দেয়, \\q ঘোর অন্ধকারে তাদের প্রদীপ নিভে যাবে।",
+          "R": "তুমি যদি তোমার বাবা বা মাকে অভিশাপ দাও, \\q তাহলে অন্ধকারেই তোমার জীবন শেষ হবে।"
         }
       },
       "decisions": [
@@ -7101,6 +7471,25 @@
           "choice": "\"پدر یا مادر خود ... چراغش\" where English has {{gender:their|his}} three times",
           "alternatives": [],
           "reason": "Persian خود and ـش carry no gender, so no setting span is needed.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200200200041",
+            "o200200200051"
+          ],
+          "choice": "\"তার প্রদীপ নিভে যাবে\"",
+          "alternatives": [],
+          "reason": "The lamp going out is the end of his life and his line (meaning m2); Readable says so.",
           "uncertain": false,
           "footnote": false
         }
@@ -7343,6 +7732,11 @@
           "L": "ميراث يُنال بعجلة في البداية، \\q آخرته لا تُبارك.",
           "B": "الميراث الذي يُخطف على عجل في أوله \\q لا تُبارك آخرته.",
           "R": "إن استوليت على ميراث قبل أوانه \\q فلن يجلب لك خيرًا في النهاية."
+        },
+        "bn": {
+          "L": "শুরুতে তাড়াহুড়ো করে পাওয়া উত্তরাধিকার, \\q তার শেষ আশীর্বাদ পাবে না।",
+          "B": "সময়ের আগে ছিনিয়ে নেওয়া উত্তরাধিকার \\q শেষে আশীর্বাদ পাবে না।",
+          "R": "সময় হওয়ার আগে যদি উত্তরাধিকার হাতিয়ে নাও, \\q তাহলে শেষে তা তোমার কোনো ভালো করবে না।"
         }
       },
       "decisions": [
@@ -7602,6 +7996,11 @@
           "L": "لا تقل: «أجازي الشرّ»؛ \\q انتظر {{divine_name:الرب|يهوه}} فيخلّصك.",
           "B": "لا تقل: «سأردّ الشرّ بمثله»؛ \\q انتظر {{divine_name:الرب|يهوه}} وهو يخلّصك.",
           "R": "لا تقل: «سأنتقم!» \\q انتظر {{divine_name:الرب|يهوه}} ليساعدك. هو يخلّصك."
+        },
+        "bn": {
+          "L": "বোলো না, \"আমি মন্দের প্রতিশোধ নেব\"; \\q {{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} অপেক্ষায় থাকো, আর তিনি তোমাকে উদ্ধার করবেন।",
+          "B": "বোলো না, \"আমি এই অন্যায়ের শোধ নেব!\" \\q {{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} অপেক্ষায় থাকো, তিনি তোমাকে রক্ষা করবেন।",
+          "R": "বোলো না, \"আমি এর বদলা নেবই!\" \\q {{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} সাহায্যের অপেক্ষায় থাকো। তিনি তোমাকে উদ্ধার করবেন।"
         }
       },
       "decisions": [
@@ -7719,6 +8118,27 @@
             "{{deity_pronoun:他|祂}}会救你"
           ],
           "reason": "The English Readable starts its last sentence with an unspanned \"He\"; Chinese says it without a pronoun for God, so the settings match the English.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "o200200220072"
+          ],
+          "choice": "no deity_pronoun span; honorific \"তিনি\", \"তাঁর\", \"তাঁকে\" for God",
+          "alternatives": [
+            "a deity_pronoun span"
+          ],
+          "reason": "The Bengali script has no capital letters, so the deity_pronoun setting has nothing to change and the Bengali has no deity_pronoun spans in chapter 20 (Style §4, §8). Respect for God is carried by the honorific pronoun and verb forms (\"তিনি ... করেন\").",
           "uncertain": false,
           "footnote": false
         }
@@ -7988,6 +8408,11 @@
           "L": "وزن ووزن رجس عند {{divine_name:الرب|يهوه}}، \\q وموازين الغشّ ليست حسنة.",
           "B": "الأوزان المختلفة مكروهة عند {{divine_name:الرب|يهوه}}، \\q والموازين المغشوشة ليست حسنة.",
           "R": "{{divine_name:الرب|يهوه}} يكره أن يستخدم الناس أوزانًا كاذبة. \\q والغشّ في الموازين خطأ."
+        },
+        "bn": {
+          "L": "বাটখারা আর বাটখারা {{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} কাছে ঘৃণ্য, \\q আর ছলনার দাঁড়িপাল্লা ভালো নয়।",
+          "B": "{{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} দুই রকম বাটখারা ঘৃণা করেন; \\q ঠকানোর দাঁড়িপাল্লা অন্যায়।",
+          "R": "মানুষ যখন মিথ্যা বাটখারা ব্যবহার করে, {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} তা ঘৃণা করেন। \\q দাঁড়িপাল্লায় ঠকানো অন্যায়।"
         }
       },
       "decisions": [
@@ -8128,6 +8553,26 @@
             "a new wording"
           ],
           "reason": "The saying repeats verse 10 (m1) and the scales of 11:1, so their Chinese is kept.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200200230031",
+            "o200200230042"
+          ],
+          "choice": "verse 10's words for the weights",
+          "alternatives": [],
+          "reason": "The verse repeats verse 10 (meaning m1).",
           "uncertain": false,
           "footnote": false
         }
@@ -8337,6 +8782,11 @@
           "L": "من {{divine_name:الرب|يهوه}} خطوات الرجل؛ \\q فكيف يفهم الإنسان طريقه؟",
           "B": "خطوات الإنسان من {{divine_name:الرب|يهوه}}، \\q فكيف له أن يفهم طريقه؟",
           "R": "{{divine_name:الرب|يهوه}} يوجّه كل خطوة يخطوها الناس. \\q فكيف يقدرون أن يفهموا حياتهم تمامًا؟"
+        },
+        "bn": {
+          "L": "{{gender:মানুষের|পুরুষের}} পদক্ষেপ {{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} কাছ থেকে [আসে]; \\q তাহলে মানুষ নিজের পথ কীভাবে বুঝবে?",
+          "B": "{{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} প্রত্যেক মানুষের পদক্ষেপ পরিচালনা করেন, \\q তাহলে কেউ কীভাবে বুঝবে, সে কোথায় চলেছে?",
+          "R": "মানুষ যে প্রতিটি পা ফেলে, {{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} তা পরিচালনা করেন। \\q তাহলে তারা নিজেদের জীবন পুরোপুরি কীভাবে বুঝবে?"
         }
       },
       "decisions": [
@@ -8486,6 +8936,23 @@
           "choice": "\"راه خود\" where English has {{gender:their|his}}",
           "alternatives": [],
           "reason": "Persian خود carries no gender, so no setting span is needed.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L"
+          ],
+          "category": "setting_alternative",
+          "tokens": [
+            "o200200240031"
+          ],
+          "choice": "a gender span: \"মানুষের\" or \"পুরুষের\"",
+          "alternatives": [],
+          "reason": "The word (geber) is a man but means anyone here; Bengali has two real wordings, so Literal keeps the English span (Style §8).",
           "uncertain": false,
           "footnote": false
         }
@@ -8724,6 +9191,11 @@
           "L": "فخّ للإنسان أن يقول بتسرّع: «مقدَّس!» \\q وبعد النذور أن يتفكّر.",
           "B": "من الفخاخ أن يعلن الإنسان شيئًا مقدّسًا بلا تفكير، \\q ولا يراجع نفسه إلا بعد أن ينذر النذر.",
           "R": "لا تقطع وعودًا لله بلا تفكير. \\q فخّ أن تعد بشيء ثم تحاول أن تغيّر رأيك بعد ذلك."
+        },
+        "bn": {
+          "L": "মানুষের পক্ষে [এটা] ফাঁদ, হঠাৎ করে বলা, \"পবিত্র!\" \\q আর মানত [করার] পরে [তবেই] ভেবে দেখা।",
+          "B": "না ভেবে কোনো কিছু পবিত্র বলে ঘোষণা করা একটা ফাঁদ, \\q আর মানত করার পরে দ্বিতীয়বার ভাবা।",
+          "R": "না ভেবে ঈশ্বরের কাছে প্রতিজ্ঞা কোরো না। \\q কিছু দেওয়ার প্রতিজ্ঞা করে পরে মত বদলানোর চেষ্টা করা একটা ফাঁদ।"
         }
       },
       "decisions": [
@@ -8877,6 +9349,25 @@
             "神"
           ],
           "reason": "Every word naming the one God is written with the god_term setting: \"神\" by default, \"上帝\" if the reader chooses it.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200200250041",
+            "o200200250061"
+          ],
+          "choice": "\"পবিত্র\"; \"মানত\"",
+          "alternatives": [],
+          "reason": "Saying \"Holy!\" is dedicating something to God (meaning m1); a vow is \"মানত\" (Terms §15, Acts).",
           "uncertain": false,
           "footnote": false
         }
@@ -9121,6 +9612,11 @@
           "L": "الملك الحكيم يذرّي الأشرار \\q ويردّ عليهم عجلة [الدراس].",
           "B": "الملك الحكيم يغربل الأشرار \\q ويمرّ عليهم بعجلة الدراس.",
           "R": "الملك الحكيم يكتشف من هم الأشرار \\q ويعاقبهم بشدّة، مثل مزارع يدرس القمح."
+        },
+        "bn": {
+          "L": "জ্ঞানী রাজা দুষ্টদের ঝেড়ে ফেলেন \\q আর তাদের উপর [মাড়াইয়ের] চাকা চালিয়ে দেন।",
+          "B": "জ্ঞানী রাজা শস্যের মতো দুষ্টদের ঝেড়ে আলাদা করেন \\q আর তাদের উপর মাড়াইয়ের চাকা চালিয়ে দেন।",
+          "R": "জ্ঞানী রাজা খুঁজে বের করেন কে দুষ্ট, \\q আর চাষি যেমন শস্য মাড়াই করে, তেমনি তাদের কঠিন শাস্তি দেন।"
         }
       },
       "decisions": [
@@ -9219,6 +9715,26 @@
             "奸恶的人"
           ],
           "reason": "The Psalter's forms, kept through these chapters (see 10:3).",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200200260011",
+            "o200200260071"
+          ],
+          "choice": "\"ঝেড়ে ফেলেন\"; \"মাড়াইয়ের চাকা\"",
+          "alternatives": [],
+          "reason": "Winnowing and the threshing wheel, two pictures from the harvest (meaning m1).",
           "uncertain": false,
           "footnote": false
         }
@@ -9446,6 +9962,11 @@
           "L": "سراج {{divine_name:الرب|يهوه}} نسمة الإنسان، \\q يفتّش كل مخادع البطن.",
           "B": "نسمة الإنسان سراج {{divine_name:الرب|يهوه}}، \\q يفتّش كل خبايا أعماقه.",
           "R": "الروح التي أعطاها {{divine_name:الرب|يهوه}} لكل إنسان هي مثل مصباحه. \\q تضيء الأماكن المخفيّة في القلب."
+        },
+        "bn": {
+          "L": "মানুষের নিঃশ্বাস {{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} প্রদীপ, \\q [যা] পেটের সব কুঠুরি খুঁজে দেখে।",
+          "B": "মানুষের আত্মা {{divine_name:সদাপ্রভুর|ইয়াহ্‌ওয়ের}} প্রদীপ, \\q যা মানুষের ভিতরের প্রতিটি গোপন জায়গায় আলো ফেলে।",
+          "R": "{{divine_name:সদাপ্রভু|ইয়াহ্‌ওয়ে}} প্রত্যেক মানুষকে যে আত্মা দিয়েছেন, তা যেন তাঁর প্রদীপ। \\q তা মনের গোপন জায়গাগুলোতে আলো ফেলে।"
         }
       },
       "decisions": [
@@ -9642,6 +10163,27 @@
             "人的气息是{{divine_name:上主|雅威}}的灯"
           ],
           "reason": "Literal keeps the Hebrew order, the lamp first.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B",
+            "R"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200200270031",
+            "o200200270071",
+            "o200200270081"
+          ],
+          "choice": "\"নিঃশ্বাস\" (Literal), \"আত্মা\" (Balanced, Readable); \"পেটের সব কুঠুরি\" (Literal)",
+          "alternatives": [],
+          "reason": "The breath of a human is the life-breath God gives, the human spirit (meaning m1); the chambers of the belly are the innermost self (m3).",
           "uncertain": false,
           "footnote": false
         }
@@ -9871,6 +10413,11 @@
           "L": "المحبة الثابتة والأمانة تحرسان الملك، \\q وبالمحبة الثابتة يسند عرشه.",
           "B": "المحبة الثابتة والأمانة تحفظان الملك، \\q وبالمحبة الثابتة يدعم عرشه.",
           "R": "الملك الوفيّ والأمين يكون في أمان. \\q ومملكته تدوم لأنه لطيف ووفيّ."
+        },
+        "bn": {
+          "L": "অটল প্রেম ও বিশ্বস্ততা রাজাকে রক্ষা করে, \\q আর অটল প্রেম দিয়ে তিনি তাঁর সিংহাসন ধরে রাখেন।",
+          "B": "অটল প্রেম ও বিশ্বস্ততা রাজাকে নিরাপদ রাখে; \\q অটল প্রেম দিয়েই তিনি তাঁর সিংহাসন সুদৃঢ় করেন।",
+          "R": "যে রাজা বিশ্বস্ত আর ভরসার যোগ্য, তিনি নিরাপদে থাকবেন। \\q তাঁর রাজ্য টিকে থাকবে, কারণ তিনি দয়ালু আর বিশ্বস্ত।"
         }
       },
       "decisions": [
@@ -9973,6 +10520,25 @@
           "choice": "\"ਅਟੱਲ ਪਿਆਰ ਅਤੇ ਸਚਿਆਈ\" (Literal); \"ਅਟੱਲ ਪਿਆਰ ਅਤੇ ਵਫ਼ਾ\" (Balanced)",
           "alternatives": [],
           "reason": "Chesed ve'emet, as in 3:3.",
+          "uncertain": false,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L",
+            "B"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200200280011",
+            "o200200280022"
+          ],
+          "choice": "\"অটল প্রেম ও বিশ্বস্ততা\"",
+          "alternatives": [],
+          "reason": "The shared Proverbs pair, as in 3:3 and 16:6 (meaning m1).",
           "uncertain": false,
           "footnote": false
         }
@@ -10240,6 +10806,11 @@
           "L": "فخر الشبّان قوتهم، \\q وبهاء الشيوخ الشيب.",
           "B": "مجد الشبّان قوتهم، \\q وبهاء الشيوخ شيبهم.",
           "R": "الشباب يفتخرون بقوتهم. \\q والشيوخ يحقّ لهم أن يفتخروا بشعرهم الأبيض."
+        },
+        "bn": {
+          "L": "যুবকদের গৌরব তাদের শক্তি, \\q আর বৃদ্ধদের শোভা পাকা চুল।",
+          "B": "যুবকেরা নিজেদের শক্তি নিয়ে গর্ব করে; \\q বৃদ্ধেরা পাকা চুলকে নিজেদের সম্মান বলে মনে করে।",
+          "R": "অল্পবয়সীরা শক্তিশালী হওয়ার জন্য গর্ব করে। \\q বয়স্ক লোকেরা তাদের পাকা চুলের জন্য গর্ব করতে পারে।"
         }
       },
       "decisions": [
@@ -10494,6 +11065,11 @@
           "L": "جراح الرضوض جلاء للشرّ، \\q والضربات [تجلو] مخادع البطن.",
           "B": "الجراح الموجعة تطهّر من الشرّ، \\q والضربات تنقّي أعماق الإنسان.",
           "R": "العقاب المؤلم قد يغسل الشرّ. \\q وقد يجعل الإنسان صالحًا في داخله."
+        },
+        "bn": {
+          "L": "ক্ষতের আঘাত মন্দকে ঘষে তুলে দেয়, \\q আর প্রহার [ঘষে পরিষ্কার করে] পেটের কুঠুরিগুলি।",
+          "B": "ক্ষত-করা আঘাত মন্দকে ঘষে তুলে ফেলে, \\q আর মার মানুষের অন্তরকে শুচি করে।",
+          "R": "কষ্টদায়ক শাস্তি মন্দকে ধুয়ে ফেলতে পারে। \\q তা মানুষকে ভিতর থেকে ভালো করে তুলতে পারে।"
         }
       },
       "decisions": [
@@ -10587,6 +11163,24 @@
           "alternatives": [],
           "reason": "The written text has tamriq, the spoken tamruq, scouring; the verse is hard and its sense uncertain.",
           "uncertain": true,
+          "footnote": false
+        },
+        {
+          "id": "r-bn-1",
+          "layer": "rendering",
+          "language": "bn",
+          "levels": [
+            "L"
+          ],
+          "category": "word_choice",
+          "tokens": [
+            "o200200300041",
+            "o200200300081"
+          ],
+          "choice": "\"ঘষে তুলে দেয়\"; \"পেটের কুঠুরিগুলি\"",
+          "alternatives": [],
+          "reason": "Painful correction scours away evil (meaning m2); the chambers of the belly are the inner self, as in verse 27.",
+          "uncertain": false,
           "footnote": false
         }
       ],
