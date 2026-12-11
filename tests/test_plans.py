@@ -22,7 +22,7 @@ class PlanDataTest(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         for plan in build_site.load_plans():
             self.assertRegex(plan.id, r"^[a-z0-9]+(-[a-z0-9]+)*$")
-            self.assertEqual(set(plan.name), set(build_site.LANGUAGES), plan.id)
+            self.assertEqual(set(plan.name), set(build_site.owb_languages.CODES), plan.id)
             self.assertTrue(all(plan.name.values()), plan.id)
             self.assertTrue(plan.days, plan.id)
             for day in plan.days:

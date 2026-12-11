@@ -67,6 +67,10 @@ jobs:
       OWB_WORKER_PAGES: "1"
     steps:
       - uses: actions/checkout@v7
+        with:
+          # The pull request's merge commit and its base, for the languages
+          # it changed (scripts/changed_languages.py, below).
+          fetch-depth: 2
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
@@ -108,6 +112,22 @@ jobs:
         run: |
           (code=0; python3 scripts/run_tests.py --no-site -j 2 > no-site-tests.log 2>&1 || code=$?
            echo $code > no-site-tests.status) &
+      # A pull request that only changes text in some languages (a book
+      # drafted in Bengali) builds and tests English and those languages,
+      # not all of them (build_site.ONLY_LANGS): the build had passed two
+      # hours with 24 languages. Anything else (code, layout, English, a
+      # record's source) builds everything, as main always does. Set after
+      # the tests above started, which check every language's content.
+      - name: Languages this pull request changed
+        if: github.event_name == 'pull_request'
+        run: |
+          langs=$(python3 scripts/changed_languages.py HEAD^1 HEAD)
+          if [ -n "$langs" ]; then
+            echo "Building English and: $langs"
+            echo "OWB_ONLY_LANGS=$langs" >> "$GITHUB_ENV"
+          else
+            echo "Building every language"
+          fi
       - name: Build the site
         run: python3 scripts/build_site.py
       - name: Site size budgets

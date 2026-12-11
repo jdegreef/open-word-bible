@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_site  # noqa: E402
-from tests.site_build import built_site, sitemap_text  # noqa: E402
+from tests.site_build import built_site, sitemap_text, every_language  # noqa: E402
 
 
 class AudienceDataTest(unittest.TestCase):
@@ -79,6 +79,7 @@ class AudiencePageTest(unittest.TestCase):
         page = html.unescape(self.read("es/for/preachers"))
         self.assertIn('href="/es/jhn/1/?level=L"', page)
 
+    @every_language
     def test_home_page_leads_to_each_audience(self):
         for lang in ("en", "ko"):
             home = self.read(build_site.url(lang, "/").strip("/"))

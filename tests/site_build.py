@@ -10,12 +10,20 @@ import re
 import shutil
 import sys
 import tempfile
+import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_site  # noqa: E402
+
+
+def every_language(test):
+    """For a test that reads pages or data of languages a pull request's
+    build may leave out (build_site.ONLY_LANGS: English and the languages a
+    content pull request changed): it runs on main, which builds them all."""
+    return unittest.skipIf(build_site.ONLY_LANGS, "needs every language built (OWB_ONLY_LANGS)")(test)
 
 
 @functools.cache
