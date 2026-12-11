@@ -1887,10 +1887,14 @@ def passages():
     return tuple(out)
 
 
+@functools.lru_cache(maxsize=None)
 def passages_in(lang):
     """The chapters with sentences in lang, each holding only those
     sentences: a chapter is complete in lang only if every sentence of it
-    is in lang."""
+    is in lang. Cached for the language being built (release_language_caches):
+    every chapter page asks for it several times (reader_passages, books,
+    drafted_chapters), and each call went through all the records again,
+    about 46% of the English pages stage on 2026-11-29."""
     out = []
     for p in passages():
         records = [r for r in p.records if lang in r["renderings"]]
@@ -1899,7 +1903,7 @@ def passages_in(lang):
         elif records:
             out.append(p._replace(records=records, verses=len(own_verses(records, p.chapter)),
                                   complete=False))
-    return out
+    return tuple(out)
 
 
 def books(lang=None):
@@ -8956,11 +8960,18 @@ def load_articles(lang="en"):
     """The articles written in lang, newest first, then by their order
     number. An English article is articles/<slug>.md and its translation
     articles/<lang>/<slug>.md; a language shows only its own articles, never
-    the English of one not translated yet."""
+    the English of one not translated yet. A new list each call, of the
+    same article dicts (read once a build): every page's footer asks for
+    them, and reading the 100 or more files again took about 0.05 s a page."""
+    return list(_articles_in(lang))
+
+
+@functools.lru_cache(maxsize=None)
+def _articles_in(lang):
     folder = ARTICLES if lang == "en" else ARTICLES / lang
     articles = [{**_read_article(path), "lang": lang}
                 for path in sorted(folder.glob("*.md")) if (ARTICLES / path.name).is_file()]
-    return sorted(articles, key=lambda a: (a["date"], -a["order"]), reverse=True)
+    return tuple(sorted(articles, key=lambda a: (a["date"], -a["order"]), reverse=True))
 
 
 def article_languages(article):
@@ -10366,7 +10377,7 @@ class Stages:
 # the build by about 95 MB a language and took main to 7.6 GB of Render's 8 GB.
 def release_language_caches():
     for cached in (book_notes, card_translation, chapter_indexed, reader_shared, article_link,
-                   search_documents, owb_notes.load_notes, owb_notes.load_cards):
+                   search_documents, passages_in, owb_notes.load_notes, owb_notes.load_cards):
         cached.cache_clear()
     gc.collect()
 
@@ -10375,7 +10386,7 @@ def build(out):
     for cached in (_chapters, chapter_has, load_memory_plans, load_intro, book_languages, status_counts, _book_records, reader_verse_starts, _chapter_words, _reader_book_words, chapter_verses, versification_chapter_verses, book_reader_verses, _all_records, nav_menus, footer_links, passages, asset, served_web_file, translated_verses, catalog, book_refs, name_cards, term_uses,
                    search_documents, word_uses, series_numbers, chapter_articles, load_plans, plans_json, plans_json_url,
                    downloads, download_listing, chapter_shared, reader_shared, article_link, places, places_more, journeys, basemap_file, entries, entry_relations,
-                   book_notes, article_links, card_translation, owb_notes.load_notes, owb_notes.load_cards,
+                   book_notes, article_links, _articles_in, passages_in, card_translation, owb_notes.load_notes, owb_notes.load_cards,
                    owb_notes.book_records, owb_notes.book_decisions, owb_notes.english_cards, word_index, word_slugs):
         cached.cache_clear()
     stage = Stages()
