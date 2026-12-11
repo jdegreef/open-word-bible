@@ -4416,6 +4416,19 @@ def entity_mentions(verses, lang="en"):
     return f'<ul class="ent-mentions">{"".join(rows)}</ul>'
 
 
+@functools.cache
+def say_names():
+    """{English name: its respelling} from data/pronunciations.json (/say-it/)."""
+    return {n["name"]: n["say"] for n in more_pages.pronunciations(sys.modules[__name__])}
+
+
+def say_line(name):
+    """An English entity page's "Say it" line, where /say-it/ has the name."""
+    say = say_names().get(name)
+    return (f'<p class="fine say-line"><a href="{more_pages.SAY_PATH}">Say it</a>: '
+            f'<span class="say-respell">{html.escape(say)}</span></p>') if say else ""
+
+
 def entity_page(path, e, lang="en"):
     if lang != "en":
         return entity_local_page(path, e, lang)
@@ -4444,6 +4457,7 @@ def entity_page(path, e, lang="en"):
 <header class="page-head ent-head">
 <p class="eyebrow"><a href="{ENTITY_SECTIONS[section]}">{t(lang, f"entities.{section}_title")}</a> · {kind}</p>
 <h1>{html.escape(e["name"])}</h1>
+{say_line(e["name"])}
 <p class="dek ent-answer">{entry_text(words["answer"], lang)}</p>
 {entry_status_html(entry, lang)}
 </header>
@@ -4461,6 +4475,7 @@ def entity_page(path, e, lang="en"):
 <header class="page-head ent-head">
 <p class="eyebrow"><a href="{ENTITY_SECTIONS[section]}">{t(lang, f"entities.{section}_title")}</a> · {kind}</p>
 <h1>{html.escape(e["name"])}</h1>
+{say_line(e["name"])}
 <p class="dek">{html.escape(e["note"])}</p>
 </header>
 <dl class="ent-facts"><dt>{ui["original"]}</dt><dd>{original}</dd>{where}</dl>
