@@ -64,7 +64,7 @@ class LicensingTest(unittest.TestCase):
                 with zipfile.ZipFile(p) as z:
                     for name in z.namelist():
                         yield f"{p}/{name}", z.read(name).decode("utf-8")
-            elif p.is_file() and p.suffix not in (".woff2", ".jpg", ".png"):
+            elif p.is_file() and p.suffix not in (".woff2", ".jpg", ".png", ".ico"):
                 yield p, p.read_text(encoding="utf-8")
 
     def test_extracts_have_no_restricted_fields(self):

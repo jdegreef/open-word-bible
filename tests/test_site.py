@@ -606,7 +606,7 @@ class SiteTest(unittest.TestCase):
             self.assertNotIn(f"User-agent: {bot}\n", seo)
         for bot in ("GPTBot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot", "Google-Extended"):
             self.assertIn(f"User-agent: {bot}\n", robots)
-        self.assertIn("User-agent: *\nAllow: /\n", robots)
+        self.assertIn("User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\n", robots)
 
     def test_search_pages_are_not_listed(self):
         page = (self.out / "search" / "index.html").read_text(encoding="utf-8")

@@ -15,6 +15,7 @@ import argparse
 import datetime
 import json
 import os
+import re
 import subprocess
 import sys
 import urllib.error
@@ -40,6 +41,21 @@ PAGES = (
     ("/sitemap.xml", "<sitemapindex"),
     ("/robots.txt", "Sitemap:"),
 )
+# Addresses people and answer engines build from a reference, and where
+# each must lead (render.yaml routes; on Cloudflare, cloudflare/worker.js).
+# On 2026-12-10 every one of these was a 404 on Render although render.yaml
+# had the rules: the routes added on 2026-12-03 (#1429) were never synced
+# from the Blueprint, while older ones (/lords-prayer/) worked.
+REDIRECTS = (
+    ("/john/3/16/", "/jhn/3/16/"),
+    ("/JHN/3/", "/jhn/3/"),
+    ("/genesis/1/", "/gen/1/"),
+    ("/privacy/", "/about/privacy/"),
+)
+# Each sitemap kind must say when its pages last changed; on 2026-12-10
+# none of 58,961 rows did (Render's shallow clone; build_site.ensure_history).
+LASTMOD_SITEMAPS = ("/sitemap-en-chapters.xml", "/sitemap-en-articles.xml")
+
 # The pages a browser opens: their scripts must run without an error.
 BROWSER_PAGES = ("/", "/jhn/3/", "/jhn/3/16/", "/es/jhn/3/", "/fa/jhn/1/", "/articles/")
 
@@ -87,6 +103,38 @@ def check_pages(site):
             problems.append(f"{path}: HTTP {status}")
         elif marker not in text:
             problems.append(f"{path}: does not contain {marker!r}")
+    return problems
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def check_seo(site):
+    """Redirects from readable addresses, sitemap dates, and a sitemap
+    index that lists every language the home page offers."""
+    problems = []
+    opener = urllib.request.build_opener(NoRedirect)
+    for path, target in REDIRECTS:
+        request = urllib.request.Request(site + path, headers={"User-Agent": USER_AGENT})
+        try:
+            with opener.open(request, timeout=60) as response:
+                problems.append(f"{path}: HTTP {response.status}, not a redirect to {target}")
+        except urllib.error.HTTPError as e:
+            where = e.headers.get("Location", "")
+            if e.code not in (301, 308) or not where.endswith(target):
+                problems.append(f"{path}: HTTP {e.code} to {where or 'nowhere'}, not a redirect to {target}")
+    for path in LASTMOD_SITEMAPS:
+        status, text = fetch(site, path)
+        if status == 200 and "<lastmod>" not in text:
+            problems.append(f"{path}: no <lastmod> (was the build's git history shallow?)")
+    status, home = fetch(site, "/")
+    _, index = fetch(site, "/sitemap.xml")
+    if status == 200:
+        for code in sorted(set(re.findall(r'hreflang="([a-z]{2,3})"', home)) - {"en"}):
+            if f"/sitemap-{code}-" not in index:
+                problems.append(f"/sitemap.xml: lists no sitemap for {code} (a stale cached copy?)")
     return problems
 
 
@@ -146,7 +194,7 @@ def main():
     ap.add_argument("--axe", help="path to axe.min.js, to report accessibility findings")
     ap.add_argument("--max-behind-hours", type=float, default=36)
     args = ap.parse_args()
-    problems = check_pages(args.site)
+    problems = check_pages(args.site) + check_seo(args.site)
     stale, live = check_freshness(args.site, args.max_behind_hours)
     problems += stale
     findings = []
