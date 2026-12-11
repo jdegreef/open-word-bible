@@ -2023,6 +2023,21 @@ class SearchMetadataTest(unittest.TestCase):
         self.assertIn("**16** For God", (self.out / "jhn/3/index.md").read_text(encoding="utf-8"))
         self.assertFalse((self.out / "es/jhn/3/index.md").exists())
 
+    def test_topics_and_articles_have_markdown_copies(self):
+        for path in ("topics/anxiety", "articles/jerome-and-the-vulgate"):
+            page = (self.out / path / "index.html").read_text(encoding="utf-8")
+            self.assertIn(f'<link rel="alternate" type="text/markdown" href="/{path}/index.md">', page)
+            text = (self.out / path / "index.md").read_text(encoding="utf-8")
+            self.assertIn(f"Source: {build_site.SITE_URL}/{path}/", text)
+        self.assertIn("## Philippians 4:6\u20137", (self.out / "topics/anxiety/index.md").read_text(encoding="utf-8"))
+
+    def test_llms_full_txt_holds_the_english_text(self):
+        text = (self.out / "llms-full.txt").read_text(encoding="utf-8")
+        self.assertTrue(text.startswith(f"# {build_site.SITE_NAME}"))
+        self.assertIn("## John 3", text)
+        self.assertIn("**16** For God", text)
+        self.assertIn("/llms-full.txt", (self.out / "llms.txt").read_text(encoding="utf-8"))
+
 
 class VersePageTest(unittest.TestCase):
     def test_every_verse_of_the_day_with_records_has_a_page(self):

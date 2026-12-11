@@ -3629,6 +3629,42 @@ def chapter_markdown(book, chapter, lang="en"):
     return "\n".join(out)
 
 
+def topic_markdown(topic, lang="en"):
+    """A topic page as Markdown: what the Bible says about it, passage by
+    passage, in the Balanced text."""
+    name = topic["names"][lang]
+    out = [f"# {topic_text(lang, 'page_title', name)} ({SITE_NAME}, draft)", "",
+           topic_text(lang, "dek", name, n=len(topic["passages"])), ""]
+    for ref in topic["passages"]:
+        book, chapter, vids = topic_passage(ref)
+        label = verse_ref_name(vids[0], lang) + (f"\u2013{refs.parse(vids[-1]).verse}" if len(vids) > 1 else "")
+        text = " ".join(t_ for v in vids if (t_ := verse_levels(v, lang).get("B")))
+        out += [f"## {label}", "", text, "",
+                f"{SITE_URL}{url(lang, chapter_url(book, chapter))}#v{refs.parse(vids[0]).verse}", ""]
+    out += [f"Source: {SITE_URL}{url(lang, topic_url(topic))} · CC0 1.0 (public domain)", ""]
+    return "\n".join(out)
+
+
+def article_markdown(article, lang="en"):
+    """An article as Markdown: its title, summary and text as written."""
+    return (f"# {article['title']} ({SITE_NAME})\n\n> {article['summary']}\n\n{article['body'].strip()}\n\n"
+            f"Source: {SITE_URL}{url(lang, article_url(article))} · CC0 1.0 (public domain)\n")
+
+
+def llms_full_txt():
+    """/llms-full.txt: the whole English translation so far as one Markdown
+    file (each wholly translated chapter's Balanced text, as its index.md),
+    for AI tools that read a site's text in one fetch (https://llmstxt.org)."""
+    lang = "en"
+    out = [f"# {SITE_NAME}: the Balanced English text (draft)", "",
+           f"> {t(lang, 'meta.description')} Public domain (CC0 1.0). Every sentence is an AI-assisted draft until "
+           f"a named reviewer approves it. Guide: {SITE_URL}/llms.txt", ""]
+    for book, chapter in chapters():
+        if chapter_has(book, chapter, lang) and chapter_indexed(book, chapter, lang):
+            out.append(chapter_markdown(book, chapter, lang).replace("\n## ", "\n### ").replace("# ", "## ", 1))
+    return "\n".join(out)
+
+
 def verse_markdown(vid, lang="en"):
     """A verse page as Markdown: the verse at each level, its word-for-word
     gloss and the decisions behind it."""
@@ -3950,7 +3986,7 @@ def topic_page(topic, lang="en"):
 {breadcrumb_ld(lang, [(SITE_NAME, "/"), (ui["title"], topic_url()), (title, topic_url(topic))])}
 """
     first = verse_levels(topic_passage(topic["passages"][0])[2][0], lang).get("B", "")
-    return page(lang, title, body, path=topic_url(topic), current="/read/",
+    return page(lang, title, body, path=topic_url(topic), current="/read/", head=markdown_alternate(topic_url(topic), lang),
                 description=shorten(f'{topic_text(lang, "dek", name, n=len(topic["passages"]))} {first}'),
                 translated=topic_languages(topic["id"]), og=[("og:type", "article")])
 
@@ -8058,6 +8094,8 @@ At this build, {c["all"]:,} sentences are drafted and {c["approved"]:,} are revi
 - Old Testament verses are numbered as in the Hebrew text, so a psalm's title is verse 1.
 - {"Every verse has" if WORKER_PAGES else f"{len(verse_page_ids()):,} verses have"} a page of their own at {SITE_URL}/<book>/<chapter>/<verse>/ ({SITE_URL}/jhn/3/16/){", in each language it is translated into" if WORKER_PAGES else ""}: the verse at all three levels, the original words, a literal gloss and every decision behind it, with its alternatives and reason, as HTML. They are the best-known verses and every verse with a footnoted question of meaning.
 - {"Each English chapter page and the English page of each best-known verse have" if WORKER_PAGES else "Each English chapter and verse page has"} a plain Markdown copy beside it, named by its <link rel="alternate" type="text/markdown">: {SITE_URL}/jhn/3/index.md, {SITE_URL}/jhn/3/16/index.md.
+- Each English topic page ({SITE_URL}/topics/anxiety/) and article ({SITE_URL}/articles/jerome-and-the-vulgate/) has a Markdown copy too, at index.md beside it.
+- The whole English translation so far, chapter by chapter in the Balanced text, is one Markdown file: {SITE_URL}/llms-full.txt.
 - When you quote a verse, link its verse page where it has one ({SITE_URL}/jhn/3/16/), else its chapter with the verse's anchor ({SITE_URL}/jhn/3/#v16), and say it is the Open Word Bible, a draft unless the page says it is reviewed.
 - A Greek, Hebrew or Aramaic word found {WORD_PAGE_MIN} times or more has a page at {SITE_URL}/word/<Strong's number>-<transliteration>/ ({SITE_URL}/word/g26-agape/): its glosses, where it occurs and the decisions that name it. Every word is listed at {SITE_URL}/word/greek/, {SITE_URL}/word/hebrew/ and {SITE_URL}/word/aramaic/.
 
@@ -8074,6 +8112,8 @@ At this build, {c["all"]:,} sentences are drafted and {c["approved"]:,} are revi
 {articles}
 ## Data
 
+- Every chapter's text in every language, as JSON: {SITE_URL}/{VERSES_DIR}/<BOOK>/<chapter>.json, with the book's code in capitals ({SITE_URL}/{VERSES_DIR}/JHN/3.json). "v" maps each verse number to its languages, and each language to its levels: "L" Literal, "B" Balanced, "R" Readable. The text carries the reader's markup: a reader setting is written {{{{name:option|option}}}}, and the site shows the first option unless it is deity_pronoun, which shows the second ("{{{{deity_pronoun:him|Him}}}}" reads "Him"); "\\v 13" marks where verse 13 begins inside a sentence, and "\\q" a poetic line. The verse pages and Markdown copies show the text as read. Fetch the JSON to quote a verse's exact wording in any language.
+- [Downloads]({SITE_URL}/download/): each language and level as USFM, plain text and more, in zip files.
 - [Source code and data]({GITHUB_URL}): one JSON file of reasoning records per passage in content/.
 - The original-language words come from the SBL Greek New Testament, the Open Scriptures Hebrew Bible and the MACULA datasets, which keep their own licences: {SITE_URL}/about/#credits
 """
@@ -9286,7 +9326,7 @@ def article_page(article, articles, lang="en"):
 {verse_data}
 """
     return page(lang, article["title"], body, path=article_url(article), current="/articles/",
-                card=og_card_article(article),
+                head=markdown_alternate(article_url(article), lang), card=og_card_article(article),
                 card_alt=t(lang, "meta.article_card_alt", section=section,
                            title=article["title"], summary=article["summary"]),
                 description=article["summary"],
@@ -10528,6 +10568,8 @@ def build(out):
         add(topic_url(), topics_page(lang), index=bool(topics_in(lang)))
         for topic in topics_in(lang):
             add(topic_url(topic), topic_page(topic, lang))
+            if lang in MARKDOWN_LANGS:
+                write(page_file(url(lang, topic_url(topic))).replace(".html", ".md"), topic_markdown(topic, lang))
         for book, _ in books():
             add(edition_url(book), edition_page(book, lang), index=False)
         articles = load_articles(lang)
@@ -10537,6 +10579,8 @@ def build(out):
         write(votd_feed_url(lang).lstrip("/"), votd_feed(lang))
         for article in articles:
             add(article_url(article), article_page(article, articles, lang), sources=(article_source(article, lang),))
+            if lang in MARKDOWN_LANGS:
+                write(page_file(url(lang, article_url(article))).replace(".html", ".md"), article_markdown(article, lang))
         add("/account/", account_page(lang), index=False)
         add("/login/", login_page(lang), index=False)
         add("/reset-password/", reset_page(lang), index=False)
@@ -10574,6 +10618,7 @@ def build(out):
     files[f"{indexnow.KEY}.txt"] = indexnow.KEY
     files[indexnow.MANIFEST] = json.dumps(fingerprints, separators=(",", ":"), sort_keys=True)
     files["llms.txt"] = llms_txt()
+    files["llms-full.txt"] = llms_full_txt()
     files["favicon.svg"] = FAVICON
     files[WHATS_NEW_FEED.lstrip("/")] = whats_new_feed()
     files.update(brand_files())
