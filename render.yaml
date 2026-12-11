@@ -15,7 +15,11 @@ services:
   - type: web
     name: open-word-bible
     runtime: static
-    buildCommand: python3 scripts/build_site.py
+    # The site is built on GitHub (deploy.yml, about 2 hours for 24
+    # languages, past this build's 120 minutes and 8 GB) and fetched from
+    # the "site-build" release in a few minutes. A pull request preview, or
+    # a deploy with no GitHub build to fetch, builds here as before.
+    buildCommand: python3 scripts/fetch_built_site.py site || python3 scripts/build_site.py
     # The ready-made downloads are the "downloads" release's
     # (.github/workflows/downloads.yml), not made in every build.
     envVars:
