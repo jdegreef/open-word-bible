@@ -3061,6 +3061,28 @@ def breadcrumb_ld(lang, crumbs):
         for i, (name, path) in enumerate(crumbs, 1)]})
 
 
+def collection_ld(lang, name, path, body, within=None):
+    """schema.org data for an index page (topics, people and places, the
+    glossary, journeys, plans, the verses of the day): a CollectionPage
+    whose ItemList is the pages its body links to, in order, under within
+    (default: the index's own path), so search engines and answer engines
+    read it as a list of those pages rather than a page of links."""
+    own = url(lang, path)
+    prefix = url(lang, within or path)
+    seen = []
+    for href in re.findall(r'href="(/[^"#?]*)"', body):
+        if href.startswith(prefix) and href.endswith("/") and href != own and href not in seen:
+            seen.append(href)
+    if not seen:
+        return ""
+    return ld_script({"@context": "https://schema.org", "@type": "CollectionPage", "name": name,
+                      "url": SITE_URL + own, "inLanguage": lang,
+                      "isPartOf": {"@id": SITE_URL + url(lang, "/") + "#website"},
+                      "mainEntity": {"@type": "ItemList", "numberOfItems": len(seen), "itemListElement": [
+                          {"@type": "ListItem", "position": i, "url": SITE_URL + h}
+                          for i, h in enumerate(seen, 1)]}})
+
+
 def book_crumbs(book, lang):
     """The trail to a book: the home page, Read, then the book where it has
     a page."""
@@ -4041,6 +4063,7 @@ def topics_page(lang="en"):
 <ul class="data-cards">{rows}</ul>
 """
     have = tuple(code for code in LANGUAGES if topics_in(code))
+    body += collection_ld(lang, ui["title"], topic_url(), body)
     return page(lang, ui["title"], body, path=topic_url(), current="/read/", description=ui["index_dek"],
                 alternates=have, indexed=lang in have)
 
@@ -4518,9 +4541,10 @@ def entity_page(path, e, lang="en"):
 {entry_relations_html(path, lang)}
 <p class="fine">{t(lang, "entities.draft")}</p>
 {entity_ld(e, path)}
+{breadcrumb_ld(lang, [(SITE_NAME, "/"), (t(lang, f"entities.{section}_title"), ENTITY_SECTIONS[section]), (e["name"], path)])}
 """
-    return page(lang, e["name"], body, path=path, current="/read/", description=shorten(e["note"]),
-                translated=entity_languages(path))
+    return page(lang, t(lang, "entities.seo_title", name=e["name"]), body, path=path, current="/read/",
+                description=shorten(e["note"]), translated=entity_languages(path), og=[("og:type", "article")])
 
 
 def entity_original_html(e):
@@ -4567,8 +4591,8 @@ def entity_local_page(path, e, lang):
     lemmas = ", ".join(lemma for _, lemma in e["lemmas"])
     description = (local["note"] if not english
                    else " · ".join(x for x in (f"{local['name']} ({lemmas})", kind, count) if x))
-    return page(lang, local["name"], body, path=path, current="/read/", description=shorten(description),
-                translated=entity_languages(path), og=[("og:type", "article")])
+    return page(lang, t(lang, "entities.seo_title", name=local["name"]), body, path=path, current="/read/",
+                description=shorten(description), translated=entity_languages(path), og=[("og:type", "article")])
 
 
 def entity_index_languages(section):
@@ -4602,6 +4626,7 @@ def entity_index_page(section, lang="en"):
 <nav class="ent-letters">{nav}</nav>
 {lists}
 """
+    body += collection_ld(lang, t(lang, f"entities.{section}_title"), ENTITY_SECTIONS[section], body)
     return page(lang, t(lang, f"entities.{section}_title"), body, path=ENTITY_SECTIONS[section], current="/read/",
                 description=shorten(t(lang, f"entities.{section}_dek")), translated=entity_index_languages(section))
 
@@ -4631,6 +4656,7 @@ def entity_local_index_page(section, lang):
 {f'<nav class="ent-letters">{nav}</nav>' if len(letters) > 1 else ""}
 {lists}
 """
+    body += collection_ld(lang, title, ENTITY_SECTIONS[section], body)
     return page(lang, title, body, path=ENTITY_SECTIONS[section], current="/read/",
                 description=shorten(t(lang, f"entities.{section}_dek")), translated=entity_index_languages(section))
 
@@ -5023,6 +5049,7 @@ def journeys_page(lang="en"):
 <script src="{asset("map.js")}"></script>
 <script src="{asset("journeys.js")}" defer></script>
 """
+    body += collection_ld(lang, t(lang, "journeys.title"), "/journeys/", body)
     return page(lang, t(lang, "journeys.title"), body, path="/journeys/", current="/read/",
                 description=t(lang, "journeys.dek"))
 
@@ -5375,6 +5402,7 @@ def votd_archive_page(lang="en"):
 </header>
 <ol class="q-list votd-list">{items}</ol>
 """
+    body += collection_ld(lang, t(lang, "votd.title"), "/verse-of-the-day/", body, within="/")
     return page(lang, t(lang, "votd.title"), body, path="/verse-of-the-day/", current="/read/",
                 description=shorten(t(lang, "votd.dek", n=len(verses))))
 
@@ -6891,6 +6919,7 @@ def plans_page(lang="en", plans=None):
 </section>
 {plans_script()}
 """
+    body += collection_ld(lang, t(lang, "plans.title"), "/plans/", body)
     return page(lang, t(lang, "plans.title"), body, path="/plans/", current="/read/",
                 description=t(lang, "meta.plans_description"))
 
@@ -8657,7 +8686,7 @@ def term_page(term, lang="en"):
 """
     description = shorten(definition)
     body += term_ld(term, lang, sense, definition)
-    return page(lang, f'{sense} · {t(lang, "terms.title")}', body, path=term_path(term),
+    return page(lang, t(lang, "terms.seo_title", sense=sense, lemma=term["lemma"]), body, path=term_path(term),
                 current="/about/", description=description)
 
 
