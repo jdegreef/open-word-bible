@@ -359,15 +359,23 @@
   // with a single-use code the API puts in the link (backend/logia/views.py).
   function handoffPage(root) {
     var T = JSON.parse(document.getElementById("handoff-text").textContent);
+    var sites = JSON.parse(document.getElementById("handoff-sites").textContent);
     var q = new URLSearchParams(location.search);
     var site = q.get("site") || "";
     var to = q.get("to") || "/";
     var go = document.getElementById("handoff-go");
     var error = document.getElementById("handoff-error");
-    if (site !== root.getAttribute("data-site")) {
+    if (!Object.prototype.hasOwnProperty.call(sites, site)) {
       error.textContent = T.unknown_site;
       return;
     }
+    // The page is built naming the first partner; name the one asking.
+    var S = sites[site];
+    document.getElementById("handoff-title").textContent = S.title;
+    document.getElementById("handoff-dek").textContent = S.dek;
+    document.getElementById("handoff-shares").textContent = S.shares;
+    go.textContent = S["continue"];
+    document.title = document.title.replace(sites[Object.keys(sites)[0]].title, S.title);
     var account = saved();
     if (!account || !account.token) {
       location.replace(PREFIX + "/login/?redirect=" + encodeURIComponent(location.pathname + location.search));

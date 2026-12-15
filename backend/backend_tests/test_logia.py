@@ -130,3 +130,48 @@ class LogiaTest(TestCase):
         c.put("/api/logia/likes/calvin.JHN.1.14")
         self.user.delete()
         self.assertFalse(Saved.objects.exists() or Like.objects.exists() or Handoff.objects.exists())
+
+
+EVANGELIA = "https://evangelia.life"
+
+
+@override_settings(OWB_SITE_URL=SITE, CORS_ALLOWED_ORIGINS=[SITE, LOGIA, EVANGELIA],
+                   PARTNER_SITES={"logia": LOGIA, "evangelia": EVANGELIA},
+                   OWB_API_KEYS=["evangelia-server-key"], OWB_API_REQUIRE_ORIGIN=True)
+class EvangeliaTest(TestCase):
+    """Evangelia shares these accounts the way Logia does, and its server
+    asks /api/me who a token belongs to, with its key."""
+
+    def setUp(self):
+        self.user = get_user_model().objects.create(username="reader@example.org", email="reader@example.org",
+                                                    first_name="Reader")
+        _, owb_token = issue_token(self.user, "OWB browser")
+        self.owb = APIClient(HTTP_ORIGIN=SITE)
+        self.owb.credentials(HTTP_AUTHORIZATION=f"Bearer {owb_token}")
+
+    def code(self):
+        r = self.owb.post("/api/auth/handoff", {"site": "evangelia", "redirect": "/es/stories/"}, format="json")
+        self.assertEqual(r.status_code, 200, r.content)
+        url = r.json()["url"]
+        self.assertTrue(url.startswith(f"{EVANGELIA}/signed-in/#code="), url)
+        return dict(p.split("=", 1) for p in url.split("#", 1)[1].split("&"))["code"]
+
+    def test_a_handoff_gives_evangelia_a_token_only_evangelia_may_redeem(self):
+        code = self.code()
+        redeem = lambda origin: APIClient(HTTP_ORIGIN=origin).post(  # noqa: E731
+            "/api/auth/handoff/redeem", {"code": code}, format="json")
+        self.assertEqual(redeem(LOGIA).status_code, 403)
+        r = redeem(EVANGELIA)
+        self.assertEqual(r.status_code, 200, r.content)
+        self.assertEqual(r["Access-Control-Allow-Origin"], EVANGELIA)
+        self.assertTrue(ApiToken.objects.filter(user=self.user, label__startswith="Evangelia").exists())
+
+    def test_evangelias_server_reads_who_a_token_belongs_to_with_its_key(self):
+        token = APIClient(HTTP_ORIGIN=EVANGELIA).post(
+            "/api/auth/handoff/redeem", {"code": self.code()}, format="json").json()["token"]
+        server = APIClient()   # no Origin: a server, not a browser
+        server.credentials(HTTP_AUTHORIZATION=f"Bearer {token}")
+        self.assertEqual(server.get("/api/me").status_code, 403)   # no key: refused
+        r = server.get("/api/me", HTTP_X_OWB_KEY="evangelia-server-key")
+        self.assertEqual(r.status_code, 200, r.content)
+        self.assertEqual((r.json()["email"], r.json()["display_name"]), ("reader@example.org", "Reader"))

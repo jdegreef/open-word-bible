@@ -9609,39 +9609,44 @@ def login_page(lang="en"):
 
 
 # Sites that share Open Word Bible accounts (backend/logia/; PARTNER_SITES in
-# backend/config/settings.py): code and name.
-PARTNERS = {"logia": "Logia"}
+# backend/config/settings.py): code and name. The first is the one the page
+# names before web/account.js reads ?site=.
+PARTNERS = {"logia": "Logia", "evangelia": "Evangelia"}
 
 
 def handoff_page(lang="en"):
     """Handing a signed-in reader to a site that shares these accounts
     (/handoff/?site=logia&to=/jhn/1/). A reader not signed in is sent to sign
     in first and comes back here; a signed-in one sees who they are signed in
-    as and goes on only when they press Continue. web/account.js runs it, and
-    the API makes the link back (backend/logia/views.py). Not indexed."""
-    site, name = next(iter(PARTNERS.items()))
-
-    def h(key):
+    as and goes on only when they press Continue. web/account.js runs it,
+    naming the site ?site= asks for from `handoff-sites`, and the API makes
+    the link back (backend/logia/views.py). Not indexed."""
+    def h(key, name):
         return t(lang, "handoff." + key).replace("{site}", name)
 
+    sites = {code: {key: h(key, name) for key in ("title", "dek", "continue", "shares")}
+             for code, name in PARTNERS.items()}
+    first = next(iter(PARTNERS.values()))
+    sites_json = json.dumps(sites, ensure_ascii=False).replace("</", "<\\/")
     body = f"""
-<section class="auth" id="handoff" data-site="{site}">
+<section class="auth" id="handoff">
 <div class="auth-card auth-message">
 {MARK}
-<h1>{h("title")}</h1>
-<p class="auth-dek">{h("dek")}</p>
+<h1 id="handoff-title">{h("title", first)}</h1>
+<p class="auth-dek" id="handoff-dek">{h("dek", first)}</p>
 <p id="handoff-who" role="status"></p>
 <p class="form-error" id="handoff-error" role="alert"></p>
-<p><button class="button wide" type="button" id="handoff-go" disabled>{h("continue")}</button></p>
-<p class="fine">{h("shares")}</p>
-<p><button class="button ghost wide" type="button" id="handoff-other">{h("other")}</button></p>
-<p><a href="{url(lang, "/")}">{h("cancel")}</a></p>
+<p><button class="button wide" type="button" id="handoff-go" disabled>{h("continue", first)}</button></p>
+<p class="fine" id="handoff-shares">{h("shares", first)}</p>
+<p><button class="button ghost wide" type="button" id="handoff-other">{h("other", first)}</button></p>
+<p><a href="{url(lang, "/")}">{h("cancel", first)}</a></p>
 </div>
 </section>
 <script type="application/json" id="handoff-text">{_ui_json(lang, "handoff.ui")}</script>
+<script type="application/json" id="handoff-sites">{sites_json}</script>
 <script src="{asset("account.js")}" defer></script>
 """
-    return page(lang, h("title"), body, unlisted="/handoff/")
+    return page(lang, h("title", first), body, unlisted="/handoff/")
 
 
 def reset_page(lang="en"):
