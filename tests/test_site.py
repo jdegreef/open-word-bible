@@ -81,14 +81,18 @@ class SiteTest(unittest.TestCase):
             self.assertIn(f'<a class="sign-in-btn" href="{build_site.url(lang, "/login/")}" data-login>', text, path)
             self.assertIn(f'<a class="pop-item" href="{build_site.url(lang, "/account/")}">', text, path)
 
-    def test_handoff_page_hands_readers_to_logia_in_each_language(self):
-        # Logia shares these accounts: /handoff/?site=logia signs the reader in
-        # here and sends them back (backend/logia/).
+    def test_handoff_page_hands_readers_to_partner_sites_in_each_language(self):
+        # Logia and Evangelia share these accounts: /handoff/?site=<code> signs
+        # the reader in here and sends them back (backend/logia/).
         for lang in build_site.LANGUAGES:
             page = (self.out / build_site.url(lang, "/handoff/").strip("/") / "index.html").read_text(encoding="utf-8")
-            self.assertIn('<section class="auth" id="handoff" data-site="logia">', page)
+            self.assertIn('<section class="auth" id="handoff">', page)
             self.assertIn(build_site.t(lang, "handoff.continue").replace("{site}", "Logia"), page)
             self.assertIn('id="handoff-text"', page)
+            sites = json.loads(re.search(r'<script type="application/json" id="handoff-sites">(.*?)</script>', page)[1])
+            self.assertEqual(list(sites), ["logia", "evangelia"])
+            self.assertEqual(sites["evangelia"]["continue"],
+                             build_site.t(lang, "handoff.continue").replace("{site}", "Evangelia"))
 
     def test_account_page_lists_the_readers_messages(self):
         page = (self.out / "es" / "account" / "index.html").read_text(encoding="utf-8")
