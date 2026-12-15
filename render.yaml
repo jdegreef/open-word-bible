@@ -17,9 +17,11 @@ services:
     runtime: static
     # The site is built on GitHub (deploy.yml, about 2 hours for 24
     # languages, past this build's 120 minutes and 8 GB) and fetched from
-    # the "site-build" release in a few minutes. A pull request preview, or
-    # a deploy with no GitHub build to fetch, builds here as before.
-    buildCommand: python3 scripts/fetch_built_site.py site || python3 scripts/build_site.py
+    # the "site-build" release in a few minutes. Only a pull request preview
+    # builds here; a deploy with nothing to fetch fails at once rather than
+    # running out of time two hours later. This service is Blueprint
+    # managed: a change here reaches Render only after a Blueprint sync.
+    buildCommand: if [ "$IS_PULL_REQUEST" = true ]; then python3 scripts/build_site.py; else python3 scripts/fetch_built_site.py site; fi
     # The ready-made downloads are the "downloads" release's
     # (.github/workflows/downloads.yml), not made in every build.
     envVars:
