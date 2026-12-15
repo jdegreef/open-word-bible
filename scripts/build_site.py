@@ -336,7 +336,12 @@ BOOT_SCRIPT = ("try{var d=document.documentElement,t=localStorage.getItem('owb-t
                "for(var k in p){var v=localStorage.getItem('owb-'+k);"
                "if(p[k].indexOf(v)>=0)d.setAttribute('data-'+k,v)}"
                # Signed in (web/account.js): the header's "Sign in" stays hidden.
-               "if(localStorage.getItem('owb.account'))d.classList.add('signed-in')"
+               "if(localStorage.getItem('owb.account'))d.classList.add('signed-in');"
+               # A search in the address (/search/?q=...): its results take
+               # the place of the ways in from the first paint (web/search.js
+               # takes the class off once it runs), so nothing jumps while
+               # the answer comes.
+               "if(/[?&]q=[^&]/.test(location.search))d.classList.add('owb-q')"
                "}catch(e){}")
 
 # A reader who picked a language in the footer (web/site.js keeps it as

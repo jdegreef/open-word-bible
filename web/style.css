@@ -2415,6 +2415,12 @@ html.palette-open { overflow: hidden; }
 }
 .search-layout { margin-top: 18px; transition: opacity .15s; }
 .search-layout.is-loading { opacity: .55; }
+/* A search waiting for its answer keeps the page as tall as the window, so
+   the footer doesn't rise into view and jump away again; .owb-q is the boot
+   script's mark for a search in the address, until web/search.js runs. */
+.search-layout[aria-busy="true"], .owb-q #search-results { min-height: 100vh; }
+.owb-q #search-results { display: block !important; } /* over [hidden] */
+.owb-q #search-start { display: none; }
 .search-layout.has-facets { display: grid; grid-template-columns: minmax(11rem, auto) minmax(0, 1fr); gap: 40px; align-items: start; }
 .facets { position: sticky; top: calc(var(--header-h) + 90px); }
 .facet-list { display: grid; gap: 4px; }
