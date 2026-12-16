@@ -794,3 +794,23 @@ rebukes. The readers are plural تم.
   {{gender:لوگوں|آدمیوں}} (1:21 R, 3:7 R),
   {{gender:بے دین لوگوں|بے دین آدمیوں}} (3:7) and
   {{gender:بھائیو اور بہنو|بھائیو}} (1:10).
+
+### 1 John
+
+- Names: Cain قائن, Abel ہابل. Antichrist مخالف مسیح; the Holy One قدوس;
+  anointing مسح; atoning sacrifice کفارہ; advocate وکیل.
+- Little children بچو (L), عزیز بچو (B, R); fathers باپو at every level;
+  young men جوانو.
+- Christ مسیح with no span; the setting_alternative decision is on 1:1.
+- their brother or sister|his brother: {{gender:اپنے بھائی یا بہن|اپنے بھائی}};
+  a brother or sister: {{gender:کسی بھائی یا بہن|کسی بھائی}}, and
+  {{gender:کسی بھائی یا بہن|اپنے بھائی}} where the English alternative is
+  "his brother" (4:20-21 B). Readable's "fellow believer" is ہم ایمان.
+- they|he, them|him, their|his and themselves|himself take a
+  setting_alternative decision and no Urdu span (2:4-11, 2:15, 3:3, 3:9-24,
+  4:15-21, 5:10-18).
+- Other gender spans: {{gender:اس شخص|اس آدمی}} (2:4 L),
+  {{gender:بھائیو اور بہنو|بھائیو}} (3:13),
+  {{gender:بھائیوں اور بہنوں|بھائیوں}} (3:14, 3:16),
+  {{gender:انسانوں|آدمیوں}}, {{gender:لوگوں|آدمیوں}} and
+  {{gender:لوگ|آدمی}} (5:9).
