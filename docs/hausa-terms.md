@@ -697,3 +697,57 @@ form drafted as uncertain, with a rendering decision where it first appears.
 
 The other greeting names of Romans 16 are transliterated (a first P as b, an
 inner p as f, as in Bulus and Afolos), each with an uncertain decision.
+
+## 16. Added with 1 Corinthians
+
+Terms and names the 1 Corinthians drafts settled, beside those of §10-15
+(Paul's key terms are in §15). "?" marks a form drafted as uncertain, with a
+rendering decision where it first appears.
+
+### Terms
+
+| English | Hausa | Note |
+|---|---|---|
+| gift; gifts (of the Spirit) | baiwa; baye-baye (na Ruhu) | |
+| fellowship, sharing | tarayya | |
+| this age | zamanin nan (L); zamanin yanzu (B, R) | |
+| foolishness; fool; wisdom | wauta; wawa; hikima | |
+| natural person; spiritual | mutum na zahiri; mai ruhaniya, na ruhaniya | |
+| servants (διάκονοι); stewards | masu hidima; wakilai | "bawa" stays for slave |
+| the Day | Ranar (L, B); ranar shariʼa (R) | |
+| puffed up | kumbura | |
+| sexual immorality; the immoral | fasikanci; fasiki, fasikai | |
+| leaven; dough | yisti; kullu | |
+| judge (5:12-6:3) | shariʼanta | |
+| divorce (husband); separate (wife) | saki; rabu da | |
+| widows; virgin | gwauraye (L); budurwa | |
+| food offered to idols | abincin da aka miƙa wa gumaka | 10:28 "naman hadaya" (L) |
+| gods; lords | alloli; iyayengiji | |
+| right (ἐξουσία) | haƙƙi (ch. 9); ʼyanci (8:9) | by sense |
+| the Lord's Supper | Jibin Ubangiji | |
+| head covering; custom; tradition | lulluɓi; alʼada; koyarwar da aka danƙa | |
+| factions; divisions | ƙungiyoyi ?; rarrabuwa | |
+| members (of the body) | gaɓa, gaɓoɓi | |
+| healings; miracles | warkarwa; ayyukan iko (L), muʼujizai (B, R) | |
+| accursed (anathema) | laʼananne | |
+| love (ch. 13) | ƙauna | |
+| cymbal; flute; harp; trumpet | kuge ?; sarewa ?; garaya ?; kakaki (14:8), ƙaho (15:52) | |
+| build up, edification | gina, ginawa | |
+| outsider; foreigner | baƙo; bare (L) | |
+| fell asleep (died) | yi barci (L); rasu (B); mutu (R) | |
+| natural body; spiritual body | jiki na halitta; jiki na ruhaniya ? | |
+| imperishable; immortality | marar ruɓewa; rashin mutuwa | |
+| sting; victory | harbi ?; nasara | |
+| collection | gudummawa | |
+| holy kiss | sumba mai tsarki | |
+| Maranatha | Maranata (L); Ubangijinmu, zo! (B, R) | |
+
+### Names
+
+| English | Hausa |
+|---|---|
+| Cephas | Kefas (L, B); Bitrus (R, where the English says Peter) ? |
+| Chloe; Stephanas | Kulowi ?; Istifanas ? (kept apart from Istifanus, Stephen) |
+| Fortunatus; Achaicus | Fortunatus ?; Akaikus ? |
+| the Twelve | Goma Sha Biyun |
+| the Corinthians | Korintiyawa |
