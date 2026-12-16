@@ -390,3 +390,116 @@ units.
 after his first question and leaves the second unquoted; both sentences
 are his words, so the English and Urdu should be fixed together. In 16:27
 L uses عزیز رکھنا for phileō, where B and R keep محبت.
+
+### Acts
+
+**Terms.**
+- The Sanhedrin is صدر عدالت (L) and مجلس (B, R). Other meetings are
+  اجلاس or اجتماع, never مجلس.
+- The Way is طریق; Christians مسیحی (11:26); the Most High God خدا تعالیٰ
+  (16:17).
+- Officials: پلٹن کا سردار (tribune), صوبہ دار (centurion), صوبے کا حاکم
+  (proconsul), حاکم (governor), شہر کا محرر (town clerk, 19:35), قیصر
+  (Caesar), شہنشاہ (emperor, when R explains Caesar). To appeal is اپیل
+  کرنا.
+- The Fast (27:9) is روزے کا دن at L and B; R names the Day of Atonement.
+- Justice (28:4) is عدل at L and B; R says انصاف کی دیوی.
+
+**Names.** پولس، برنباس، سیلاس، تیمتھیس، اکولہ، پرسکلہ، اپلوس، فیلکس،
+فیستس، اگرپا، برنیکے، ترطلس، لوسیاس، یولیس، پبلیس؛ ارتمس. Places follow
+the customary Urdu Bible: افسس، کرنتھس، اتھینے، فلپی، تھسلنیکے، کریتے،
+ملتے (R adds that it is Malta today)، سرکوسہ، ریگیم، پتیلی، اپیس کا چوک،
+تین سرائے، روم.
+
+**Address.** Paul, Peter or an angel to one person: تو (L), تم (B, R);
+angels and the heavenly voice use تو at every level. Speakers to
+governors, kings, and polite strangers of standing: تو (L), آپ (B, R).
+Officials to prisoners: تو (L), تم (B, R). Kings spoken of in the third
+person take the honorific plural at B and R. "Your Majesty" is بادشاہ
+سلامت (B, R) and اے بادشاہ (L). "Men" addressing a crowd or ship's company
+is اے صاحبو (L) and صاحبو (B, R); "Men, brothers" keeps اے مردو، بھائیو at
+L, with plain بھائیو at B and R.
+
+**Gender settings.** Only where Urdu changes: {{gender:بھائی بہن|بھائی}},
+{{gender:بھائیوں اور بہنوں|بھائیوں}}, {{gender:باپ دادا|باپوں}} (B, R; L
+keeps باپ دادا plainly), {{gender:آپ سب|سب حضرات}} (25:24).
+
+**Units.**
+{{units:تقریباً ایک کلومیٹر|سبت کے دن کی منزل}} (1:12),
+{{units:تقریباً سینتیس میٹر|بیس پورسے}} and
+{{units:تقریباً ستائیس میٹر|پندرہ پورسے}} (27:28). L keeps the ancient
+units.
+
+### Romans
+
+**Terms.**
+- Righteousness راستبازی; to justify راستباز ٹھہرانا; righteous راستباز.
+- Flesh جسم at L and B (with a decision), گناہ آلود فطرت at R.
+- Slave: غلام at L, خادم at B and R, except where slavery itself is the
+  point (chapter 6), where غلام is used at every level.
+- "May it not be!" ہرگز نہیں! (L, B), بالکل نہیں! (R).
+- Lord of hosts رب الافواج (9:29); Abba ابا (8:15); the potter and the
+  clay کمہار اور مٹی.
+
+**Names.** فیبے، کنخریہ، پرسکہ، اکولہ، اندرنیکس، یونیاہ، ترتیس، گیس،
+اراستس؛ اسپانیہ.
+
+**Address.** Paul's imagined interlocutor is تو at L, and often at every level in
+rebukes. The readers are plural تم.
+
+**Gender settings.** {{gender:بھائیو اور بہنو|بھائیو}},
+{{gender:بھائیوں اور بہنوں|بھائیوں}}, {{gender:بھائی یا بہن|بھائی}},
+{{gender:انسان|آدمی}}, {{gender:انسانوں|آدمیوں}}, {{gender:لوگوں|آدمیوں}},
+{{gender:فرزند|بیٹے}}, {{gender:فرزندوں|بیٹوں}},
+{{gender:بنی اسرائیل|اسرائیل کے بیٹوں}},
+{{gender:بھائیوں اور بہنوں کی سی محبت|برادرانہ محبت}} (12:10).
+
+### 1 Corinthians
+
+**Terms.**
+- Tongues: زبانیں; at L, بیگانہ زبان where Paul means a tongue the
+  hearers do not know. The Lord's Supper عشائے ربانی.
+- Natural (person, body): نفسانی (2:14, 15:44); fleshly جسمانی (L, B).
+- Temple: مقدس (L, B), ہیکل (R) where the believers are the temple.
+- Demons: شیاطین (L), بدروحیں (B, R). Conscience: L sometimes keeps
+  دل or دینی امتیاز, B and R say ضمیر.
+- Slave: غلام at every level in 7:21-23, 9:19 and 12:13, where
+  slavery itself is the point.
+- Sexual immorality حرامکاری (L, B), جنسی گناہ (R). 6:9 follows the
+  English levels' sense at each level.
+- Death as sleep: سو جانا (L), مر جانا (B, R). Marana tha مارن اتا (L).
+
+**Names.** سوستھنیس، خلوئے، کیفا (R پطرس)، کرسپس، گیس، ستفناس، اپلوس،
+تیمتھیس، فرتوناتس، اخیکس، اکولہ، پرسکہ؛ گلتیہ، مکدنیہ، اخیہ، افسس.
+
+**Address.** Paul's singular asides (4:7, 7:16, 7:21, 7:27-28, 8:10-11,
+14:16-17, 15:36) are تو at L and تم at B and R.
+
+**Gender settings.** {{gender:بھائیو اور بہنو|بھائیو}},
+{{gender:بھائیوں اور بہنوں|بھائیوں}}, {{gender:بھائی یا بہن|بھائی}},
+{{gender:بھائی بہن|بھائی}}, {{gender:انسان|آدمی}},
+{{gender:انسانوں|آدمیوں}}, {{gender:لوگ|آدمی}}, {{gender:لوگوں|آدمیوں}},
+{{gender:سب لوگ|سب آدمی}}, {{gender:سب لوگوں|سب آدمیوں}},
+{{gender:نفسانی انسان|نفسانی آدمی}} (2:14), {{gender:دلیر بنو|مردانگی کرو}}
+(16:13).
+
+### 2 Corinthians
+
+**Terms.**
+- Ministry, service: خدمت. Covenant عہد; the veil نقاب (3:13-16).
+- Down payment of the Spirit: بیعانہ (1:22, 5:5).
+- Reconciliation: میل ملاپ (5:18-20).
+- Tablets of flesh گوشت کی تختیاں (3:3); mortal flesh فانی جسم
+  (4:11); thorn in the flesh جسم میں کانٹا at every level (12:7).
+- Super-apostles: افضل رسول (L), بڑے بڑے رسول (B), نام نہاد بڑے بڑے
+  رسول (R).
+- The collection, which Paul calls a grace or a blessing: خیرات or
+  بخشش (L), فضل کا عطیہ or فیاض عطیہ (B, R).
+- Passing or failing the test (13:5-7): مقبول، نامقبول (L).
+- A different spirit (11:4) takes feminine agreement; the Spirit of
+  faith (4:13) is the Holy Spirit and takes masculine agreement.
+
+**Names.** سلوانس، تیمتھیس، ططس، تروآس، مکدنیہ، اخیہ، یہودیہ، آسیہ، بلیعال، حوا، ارتاس، دمشق.
+
+**Gender settings.** As 1 Corinthians, with
+{{gender:بنی اسرائیل|اسرائیل کے بیٹے}} (nominative, 3:7, 3:13).
