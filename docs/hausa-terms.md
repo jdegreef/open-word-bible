@@ -646,3 +646,54 @@ in the same way, each with an uncertain decision where it first appears.
 | anchor; ship's boat; sandbanks | anga ?; ƙaramin jirgin; tudun yashi |
 | fathoms | `{{units:kimanin mita 37|orgiya 20}}` |
 | a Sabbath day's walk | `{{units:kimanin kilomita ɗaya|tafiyar ranar Asabar}}` |
+
+## 15. Added with Romans
+
+Terms and names the Romans drafts settled, beside those of §10-14. "?" marks a
+form drafted as uncertain, with a rendering decision where it first appears.
+
+### Key terms
+
+| English | Hausa | Note |
+|---|---|---|
+| the righteousness of God | adalcin Allah | R explains it |
+| justify; justification | baratar da; baratarwa ? | R "Allah ya ɗauke ... marasa laifi" |
+| the Law (of Moses); under the law | Attaura; ƙarƙashin Attaura | |
+| law as a principle or ruling power | shariʼa (L, B); ƙaʼida or iko (R) where the English says so | 3:27, 7:21-23, 8:2, 9:31 |
+| flesh | jiki (L), never "nama"; B and R by sense: halin mutuntaka, halin zunubi, mutum | |
+| may it not be | Allah ya kiyaye! (L, B); Ko kaɗan! (R) | as in Luke 20:16 |
+| under sin | ƙarƙashin ikon zunubi (B, R) | |
+| count / credit as righteousness | lissafta a matsayin adalci | |
+| atonement, mercy seat | hadayar kafara | |
+| reconcile; reconciliation | sulhunta; sulhu | |
+| trespass; transgression | laifi; keta umarni | |
+| free gift | kyautar alheri | |
+| condemnation | hukunci | |
+| adoption | ɗaukar ɗa (L); zama ʼyaʼyan Allah (B, R) | |
+| heirs; firstfruits | magada; nunan fari | |
+| foreknow; predestine | sani tun da farko; ƙaddara tun da farko | |
+| the elect; remnant | zaɓaɓɓu; ragowa | |
+| kindness; mercy; compassion | kirki; jinƙai; tausayi | "alheri" stays for grace |
+| vengeance; avenger | ramako; mai ramawa | "fansa" stays for redemption |
+| graft; wild olive | maƙala ?; zaitun na jeji | |
+| spiritual gifts | baye-baye | |
+| conscience | lamiri | |
+| authorities | hukumomi (R shugabanni) | |
+| boast | fahariya; taƙama (of wrongful pride) | by sense |
+| deacon (16:1) | diyakona ? | |
+| Lord Sabaoth | Ubangiji Sabayot (L); Ubangiji Mai Runduna (B) ? | |
+| Deliverer (11:26) | Mai Kuɓutarwa | kept apart from Mai Ceto |
+
+### Names
+
+| English | Hausa |
+|---|---|
+| a Jew; a Greek; barbarians | Bayahude; Bagirke; bare (L) ? |
+| Israelites; an Israelite | Israʼilawa; Baʼisraʼile |
+| Sarah; Rebekah; Esau | Saratu ?; Rifkatu ?; Isuwa ? |
+| Hosea; Baal | Hosiya ?; Baʼal ? |
+| Phoebe; Spain; Illyricum; Tertius | Fibi ?; Isbaniya ?; Illirikum ?; Tartiyus ? |
+| Junia (a woman) | Yuniya ? |
+
+The other greeting names of Romans 16 are transliterated (a first P as b, an
+inner p as f, as in Bulus and Afolos), each with an uncertain decision.
