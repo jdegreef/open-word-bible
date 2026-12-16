@@ -604,6 +604,12 @@
     var timer = null, links = [], active = -1, lastUrl = null;
     // The answer shown, and the request on its way (an AbortController).
     var answer = null, asking = null, failedKind = null;
+    // The first answer, when the page came with it (cloudflare/inline.js):
+    // used for the search in the address, once.
+    var given = (function () {
+      var s = document.getElementById("search-answer");
+      try { return s ? JSON.parse(s.textContent) : null; } catch (e) { return null; }
+    })();
 
     function readUrl() {
       var p = new URLSearchParams(location.search);
@@ -938,7 +944,9 @@
       // What is shown stays, dimmed, until the answer comes.
       if (!results.hidden) results.classList.add("is-loading");
       say(results.getAttribute("data-loading"));
-      Promise.all([loadUi(), ask(params(0), mine.signal), loadBehind(q)]).then(function (got) {
+      var first = given && given.query === q && state.type === "all" ? given : null;
+      given = null;
+      Promise.all([loadUi(), first ? Promise.resolve(first) : ask(params(0), mine.signal), loadBehind(q)]).then(function (got) {
         if (asking !== mine) return;
         asking = null;
         results.removeAttribute("aria-busy");

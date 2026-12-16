@@ -31,6 +31,39 @@
   setTimeout(load, 1000);
 })();
 
+// The next chapter, fetched quietly as the reader nears the end of this one
+// (its "Next" turn, build_site.chapter_turns, within two screens), with the
+// data scripts it will load: turning the page then needs nothing from the
+// network but a check that the page is current. Not on a connection the
+// reader asked to spare, or a slow one; once per page, and only after it
+// has loaded.
+(function () {
+  "use strict";
+  var next = document.querySelector('.turns a[rel~="next"]');
+  if (!next || !window.IntersectionObserver || !window.fetch) return;
+  var c = navigator.connection;
+  if (c && (c.saveData || /2g/.test(c.effectiveType || ""))) return;
+  function hint(href) {
+    var l = document.createElement("link");
+    l.rel = "prefetch";
+    l.href = href;
+    document.head.appendChild(l);
+  }
+  var seen = new IntersectionObserver(function (entries) {
+    if (!entries.some(function (e) { return e.isIntersecting; })) return;
+    seen.disconnect();
+    fetch(next.href, { credentials: "same-origin" }).then(function (r) {
+      return r.ok ? r.text() : "";
+    }).then(function (page) {
+      var re = /<script src="(\/chapter-data\/[^"]+)"><\/script>/g, m;
+      while ((m = re.exec(page))) hint(m[1]);
+    }).catch(function () { /* offline: the turn loads as usual */ });
+  }, { rootMargin: "0px 0px 200% 0px" });
+  // After this page has loaded, so a short chapter doesn't slow its own.
+  function start() { (window.requestIdleCallback || setTimeout)(function () { seen.observe(next); }); }
+  if (document.readyState === "complete") start(); else window.addEventListener("load", start);
+})();
+
 // Right to left (owb/languages.py; docs/adding-a-language.md). A page in a
 // language written right to left is <html dir="rtl">; while any reading
 // language is, each page names the codes written right to left in its
