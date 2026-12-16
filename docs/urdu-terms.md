@@ -545,3 +545,25 @@ rebukes. The readers are plural تم.
   ہیکل (R).
 
 **Names.** افسس، تخکس.
+
+### Philippians
+
+**Terms.**
+- Slaves of Christ (1:1) and the form of a slave (2:7): غلام (L),
+  خادم (B, R).
+- The flesh: جسم (L). Where it means bodily life (1:22-24) B says بدن
+  and R staying alive; where it means birth and achievements (3:3-4)
+  B says انسانی خوبیاں and R spells it out.
+- Overseers and deacons (1:1): نگہبان اور خادم.
+- Drink offering (2:17): تپاون (L, B); R explains it as wine poured out
+  with a sacrifice.
+- The mutilation (3:2): کاٹ ڈالنے والے (L), بدن کاٹنے والے (B).
+- Citizenship (3:20): وطن (L), شہریت (B).
+- Imperial guard (1:13): شاہی محافظ دستہ. Caesar's household (4:22):
+  قیصر کے گھر والے (L), شہنشاہ کا گھرانا (B, R).
+
+**Names.** فلپی، فلپیو (vocative)، اپفردتس، یودیہ، سنتخے، کلیمنس،
+بنیمین، مکدنیہ، تھسلنیکے.
+
+**Gender settings.** As Ephesians, with {{gender:سب لوگوں|سب آدمیوں}}
+(4:5) and {{gender:بھائی بہن|بھائی}} (4:21).
