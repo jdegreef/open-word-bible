@@ -59,6 +59,7 @@ class WorkerTest(unittest.TestCase):
                 self.assertEqual(got[path]["type"], "text/html; charset=utf-8")
                 self.assertEqual(got[path]["body"], build_site.verse_page(vid, lang))
 
+    @every_language
     def test_a_verse_not_in_a_language_and_a_verse_that_is_not_are_not_found(self):
         book, chapter = stub_chapter("ur", "es")
         missing = next(vid for vid, langs in build_site.chapter_verse_languages(book, chapter).items()
@@ -75,6 +76,7 @@ class WorkerTest(unittest.TestCase):
         self.assertEqual(got["/jhn/3/16"]["location"], "https://openwordbible.org/jhn/3/16/")
         self.assertEqual(got["/es/jhn/3/readable"]["location"], "https://openwordbible.org/es/jhn/3/readable/")
 
+    @every_language
     def test_a_chapter_at_each_level_has_a_page_of_its_own(self):
         got = worker(self.out, "/jhn/3/readable/", "/jhn/3/literal/", "/es/psa/23/readable/")
         page = got["/jhn/3/readable/"]["body"]
@@ -93,11 +95,13 @@ class WorkerTest(unittest.TestCase):
         # A psalm is set in lines.
         self.assertIn('<span class="ed-line">', got["/es/psa/23/readable/"]["body"])
 
+    @every_language
     def test_a_chapter_links_every_verse_and_its_other_levels(self):
         page = (self.out / "es" / "jhn" / "3" / "index.html").read_text(encoding="utf-8")
         self.assertIn('<a class="vn-link" href="/es/jhn/3/5/">5</a>', page)
         self.assertIn('<a href="/es/jhn/3/readable/">Sencilla</a>', page)
 
+    @every_language
     def test_the_sitemaps_list_every_verse_and_level_page(self):
         verses = (self.out / "sitemap-es-verses.xml").read_text(encoding="utf-8")
         self.assertIn("<loc>https://openwordbible.org/es/jhn/3/5/</loc>", verses)
