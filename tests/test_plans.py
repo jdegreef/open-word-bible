@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_site  # noqa: E402
-from tests.site_build import built_site, nav_menus_in, sitemap_text  # noqa: E402
+from tests.site_build import built_site, every_language, nav_menus_in, sitemap_text  # noqa: E402
 
 
 class PlanDataTest(unittest.TestCase):
@@ -97,6 +97,7 @@ class PlanSiteTest(unittest.TestCase):
             self.assertIn("data-plan-today", page)
             self.assertIn(build_site.asset("plans.js"), page)
 
+    @every_language
     def test_a_plan_page_lists_its_days_in_the_languages_that_offer_it(self):
         for plan in build_site.load_plans():
             for lang in build_site.LANGUAGES:
