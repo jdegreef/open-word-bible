@@ -390,3 +390,42 @@ units.
 after his first question and leaves the second unquoted; both sentences
 are his words, so the English and Urdu should be fixed together. In 16:27
 L uses عزیز رکھنا for phileō, where B and R keep محبت.
+
+### Acts
+
+**Terms.**
+- The Sanhedrin is صدر عدالت (L) and مجلس (B, R). Other meetings are
+  اجلاس or اجتماع, never مجلس.
+- The Way is طریق; Christians مسیحی (11:26); the Most High God خدا تعالیٰ
+  (16:17).
+- Officials: پلٹن کا سردار (tribune), صوبہ دار (centurion), صوبے کا حاکم
+  (proconsul), حاکم (governor), شہر کا محرر (town clerk, 19:35), قیصر
+  (Caesar), شہنشاہ (emperor, when R explains Caesar). To appeal is اپیل
+  کرنا.
+- The Fast (27:9) is روزے کا دن at L and B; R names the Day of Atonement.
+- Justice (28:4) is عدل at L and B; R says انصاف کی دیوی.
+
+**Names.** پولس، برنباس، سیلاس، تیمتھیس، اکولہ، پرسکلہ، اپلوس، فیلکس،
+فیستس، اگرپا، برنیکے، ترطلس، لوسیاس، یولیس، پبلیس؛ ارتمس. Places follow
+the customary Urdu Bible: افسس، کرنتھس، اتھینے، فلپی، تھسلنیکے، کریتے،
+ملتے (R adds that it is Malta today)، سرکوسہ، ریگیم، پتیلی، اپیس کا چوک،
+تین سرائے، روم.
+
+**Address.** Paul, Peter or an angel to one person: تو (L), تم (B, R);
+angels and the heavenly voice use تو at every level. Speakers to
+governors, kings, and polite strangers of standing: تو (L), آپ (B, R).
+Officials to prisoners: تو (L), تم (B, R). Kings spoken of in the third
+person take the honorific plural at B and R. "Your Majesty" is بادشاہ
+سلامت (B, R) and اے بادشاہ (L). "Men" addressing a crowd or ship's company
+is اے صاحبو (L) and صاحبو (B, R); "Men, brothers" keeps اے مردو، بھائیو at
+L, with plain بھائیو at B and R.
+
+**Gender settings.** Only where Urdu changes: {{gender:بھائی بہن|بھائی}},
+{{gender:بھائیوں اور بہنوں|بھائیوں}}, {{gender:باپ دادا|باپوں}} (B, R; L
+keeps باپ دادا plainly), {{gender:آپ سب|سب حضرات}} (25:24).
+
+**Units.**
+{{units:تقریباً ایک کلومیٹر|سبت کے دن کی منزل}} (1:12),
+{{units:تقریباً سینتیس میٹر|بیس پورسے}} and
+{{units:تقریباً ستائیس میٹر|پندرہ پورسے}} (27:28). L keeps the ancient
+units.
