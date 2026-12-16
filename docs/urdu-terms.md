@@ -732,3 +732,22 @@ rebukes. The readers are plural تم.
 {{gender:بھائی بہن|بھائی}}, {{gender:بھائیوں اور بہنوں|بھائیوں}},
 {{gender:بھائیو اور بہنو|بھائیو}} (2:11-17, 3:1, 3:12, 10:19, 13:1, 13:22),
 {{gender:بھائی یا بہن|بھائی}} (8:11) and {{gender:لوگ|آدمی}} (6:16).
+
+### James
+
+- Names: James یعقوب, Abraham ابرہام, Isaac اضحاق, Rahab راحب, Job ایوب,
+  Elijah ایلیاہ. Gehenna (3:6) جہنم.
+- Slave (1:1): غلام at Literal, خادم at Balanced and Readable.
+- Lord of Sabaoth (5:4): رب الافواج at Literal; Balanced and Readable
+  follow the English "Lord of Armies" with لشکروں کا خداوند.
+- they|he, them|him, their|his (1:5-8, 1:23-26, 2:14-16, 5:13-20) take a
+  setting_alternative decision and no Urdu span: وہ, اسے and اپنے do not
+  mark gender.
+- Rich and poor in the assembly (2:3): the usher says آپ to the rich man
+  and تم to the poor one, which is the point of the passage.
+- Gender spans: {{gender:بھائیو اور بہنو|بھائیو}} (1:2, 1:16, 2:1, 2:5,
+  5:7-19), {{gender:بھائی یا بہن|بھائی}} (1:9, 2:15, 4:11),
+  {{gender:شخص|آدمی}}, {{gender:ہر شخص|ہر آدمی}},
+  {{gender:دو دلا شخص|دو دلا آدمی}} (1:7-8), {{gender:انسان|آدمی}},
+  {{gender:انسانوں|آدمیوں}} and {{gender:انسان کا غصہ|آدمی کا غصہ}} (1:20,
+  3:2-9).
