@@ -349,7 +349,8 @@ class SiteTest(unittest.TestCase):
                                 continue
                             path = build_site.url(lang, p.url).strip("/")
                             english = html.escape(build_site.markup.render(d["choice"]), quote=False)
-                            self.assertIn(f'<span class="note-text"><span lang="en">{english}</span>',
+                            ltr = ' dir="ltr"' if lang in build_site.owb_languages.RTL else ""
+                            self.assertIn(f'<span class="note-text"><span lang="en"{ltr}>{english}</span>',
                                           self.notes_section(path), path)
                             return
         self.skipTest("every meaning note is translated on every page; "
