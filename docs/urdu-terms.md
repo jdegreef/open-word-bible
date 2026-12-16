@@ -453,3 +453,32 @@ rebukes. The readers are plural تم.
 {{gender:فرزند|بیٹے}}, {{gender:فرزندوں|بیٹوں}},
 {{gender:بنی اسرائیل|اسرائیل کے بیٹوں}},
 {{gender:بھائیوں اور بہنوں کی سی محبت|برادرانہ محبت}} (12:10).
+
+### 1 Corinthians
+
+**Terms.**
+- Tongues: زبانیں; at L, بیگانہ زبان where Paul means a tongue the
+  hearers do not know. The Lord's Supper عشائے ربانی.
+- Natural (person, body): نفسانی (2:14, 15:44); fleshly جسمانی (L, B).
+- Temple: مقدس (L, B), ہیکل (R) where the believers are the temple.
+- Demons: شیاطین (L), بدروحیں (B, R). Conscience: L sometimes keeps
+  دل or دینی امتیاز, B and R say ضمیر.
+- Slave: غلام at every level in 7:21-23, 9:19 and 12:13, where
+  slavery itself is the point.
+- Sexual immorality حرامکاری (L, B), جنسی گناہ (R). 6:9 follows the
+  English levels' sense at each level.
+- Death as sleep: سو جانا (L), مر جانا (B, R). Marana tha مارن اتا (L).
+
+**Names.** سوستھنیس، خلوئے، کیفا (R پطرس)، کرسپس، گیس، ستفناس، اپلوس،
+تیمتھیس، فرتوناتس، اخیکس، اکولہ، پرسکہ؛ گلتیہ، مکدنیہ، اخیہ، افسس.
+
+**Address.** Paul's singular asides (4:7, 7:16, 7:21, 7:27-28, 8:10-11,
+14:16-17, 15:36) are تو at L and تم at B and R.
+
+**Gender settings.** {{gender:بھائیو اور بہنو|بھائیو}},
+{{gender:بھائیوں اور بہنوں|بھائیوں}}, {{gender:بھائی یا بہن|بھائی}},
+{{gender:بھائی بہن|بھائی}}, {{gender:انسان|آدمی}},
+{{gender:انسانوں|آدمیوں}}, {{gender:لوگ|آدمی}}, {{gender:لوگوں|آدمیوں}},
+{{gender:سب لوگ|سب آدمی}}, {{gender:سب لوگوں|سب آدمیوں}},
+{{gender:نفسانی انسان|نفسانی آدمی}} (2:14), {{gender:دلیر بنو|مردانگی کرو}}
+(16:13).
