@@ -429,3 +429,27 @@ keeps باپ دادا plainly), {{gender:آپ سب|سب حضرات}} (25:24).
 {{units:تقریباً سینتیس میٹر|بیس پورسے}} and
 {{units:تقریباً ستائیس میٹر|پندرہ پورسے}} (27:28). L keeps the ancient
 units.
+
+### Romans
+
+**Terms.**
+- Righteousness راستبازی; to justify راستباز ٹھہرانا; righteous راستباز.
+- Flesh جسم at L and B (with a decision), گناہ آلود فطرت at R.
+- Slave: غلام at L, خادم at B and R, except where slavery itself is the
+  point (chapter 6), where غلام is used at every level.
+- "May it not be!" ہرگز نہیں! (L, B), بالکل نہیں! (R).
+- Lord of hosts رب الافواج (9:29); Abba ابا (8:15); the potter and the
+  clay کمہار اور مٹی.
+
+**Names.** فیبے، کنخریہ، پرسکہ، اکولہ، اندرنیکس، یونیاہ، ترتیس، گیس،
+اراستس؛ اسپانیہ.
+
+**Address.** Paul's imagined interlocutor is تو at L, and often at every level in
+rebukes. The readers are plural تم.
+
+**Gender settings.** {{gender:بھائیو اور بہنو|بھائیو}},
+{{gender:بھائیوں اور بہنوں|بھائیوں}}, {{gender:بھائی یا بہن|بھائی}},
+{{gender:انسان|آدمی}}, {{gender:انسانوں|آدمیوں}}, {{gender:لوگوں|آدمیوں}},
+{{gender:فرزند|بیٹے}}, {{gender:فرزندوں|بیٹوں}},
+{{gender:بنی اسرائیل|اسرائیل کے بیٹوں}},
+{{gender:بھائیوں اور بہنوں کی سی محبت|برادرانہ محبت}} (12:10).
