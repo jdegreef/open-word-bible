@@ -73,6 +73,7 @@ class AudiencePageTest(unittest.TestCase):
             self.assertNotIn("/articles/showing-the-work/", self.read("pt/for/preachers"))
             self.assertNotIn('id="audience-read-h"', self.read("pt/for/preachers"))
 
+    @every_language
     def test_steps_open_the_reader_at_a_level(self):
         page = html.unescape(self.read("for/seekers"))
         self.assertIn('href="/jhn/1/?level=R"', page)

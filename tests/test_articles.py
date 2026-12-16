@@ -167,6 +167,7 @@ class ArticlesTest(unittest.TestCase):
         self.assertIn('<h3>The Old Testament <span>1\u201310</span></h3>', history)
         self.assertIn('<ol class="a-rows series" start="11">', history)
 
+    @every_language
     def test_articles_page_filters_searches_and_has_a_feed(self):
         index = (self.out / "articles" / "index.html").read_text(encoding="utf-8")
         # The search box waits for web/site.js, which filters the list.
