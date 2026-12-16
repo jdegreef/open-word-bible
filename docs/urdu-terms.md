@@ -567,3 +567,27 @@ rebukes. The readers are plural تم.
 
 **Gender settings.** As Ephesians, with {{gender:سب لوگوں|سب آدمیوں}}
 (4:5) and {{gender:بھائی بہن|بھائی}} (4:21).
+
+### Colossians
+
+**Terms.**
+- Firstborn of all creation (1:15): ساری مخلوقات سے پہلے پیدا ہونے
+  والا (L); پہلوٹھا (B, R), with the sense of first rank. Firstborn from
+  the dead (1:18): پہلوٹھا (L).
+- Fullness (1:19, 2:9): معموری (L, B). Deity (2:9): الوہیت (L).
+- The flesh: جسم (L) where it means bodily presence (2:1, 2:5), B
+  بدن, R in person; جسم (L, B) where it means the sinful nature (2:11,
+  2:13, 2:23), R گناہ آلود فطرت or sinful desires.
+- Elements of the world (2:8, 2:20): as in Galatians, دنیوی ابتدائی
+  باتیں (L), بنیادی قوتیں (B), قوتیں اور قاعدے (R).
+- Bond of debt (2:14): دستاویز.
+- Old and new self (3:9-10): انسانیت (L), ذات (B), زندگی (R).
+- Slaves and masters (3:22-4:1): غلام at every level. Fellow slave
+  (1:7, 4:7) and slave of Christ (4:12): غلام (L), خادم or ہم خدمت (B, R).
+- Barbarian, Scythian (3:11): وحشی، سکوتی.
+
+**Names.** کلسے، لودیکیہ، ہیراپلس، اپفراس، تخکس، انیسمس، ارسترخس،
+مرقس، برنباس، یوستس، لوقا، دیماس، نمفاس، ارخپس.
+
+**Gender settings.** As Ephesians, with {{gender:ہر شخص|ہر آدمی}}
+(1:28) and {{gender:فرزندوں|بیٹوں}} of disobedience (3:6).
