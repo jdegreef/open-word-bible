@@ -591,3 +591,21 @@ rebukes. The readers are plural تم.
 
 **Gender settings.** As Ephesians, with {{gender:ہر شخص|ہر آدمی}}
 (1:28) and {{gender:فرزندوں|بیٹوں}} of disobedience (3:6).
+
+### 1 Thessalonians
+
+**Terms.**
+- Serve as slaves (1:9): غلامی کرنا (L); خادم (B, R).
+- Those who have fallen asleep (4:13-15): سو گئے (L, B); R says the
+  believers who have died.
+- His own vessel (4:4): اپنا ظرف (L); بدن (B, R).
+- Orphaned from you (2:17): تم سے یتیم ہو گئے (L), جدا کر دیے گئے (B).
+- Archangel (4:16): مقرب فرشتہ (L, B), بڑا فرشتہ (R). Trumpet: نرسنگا.
+- Breastplate and helmet (5:8): بکتر، خود.
+- The day of the Lord: خداوند کا دن.
+
+**Names.** سلوانس، تیمتھیس، تھسلنیکے، تھسلنیکیوں (oblique)، اتھینے،
+فلپی، مکدنیہ، اخیہ، یہودیہ.
+
+**Gender settings.** As Ephesians, with {{gender:بھائی یا بہن|بھائی}}
+(4:6) and {{gender:فرزند|بیٹے}} of light and of the day (5:5).
