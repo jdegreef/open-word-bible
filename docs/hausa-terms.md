@@ -751,3 +751,45 @@ rendering decision where it first appears.
 | Fortunatus; Achaicus | Fortunatus ?; Akaikus ? |
 | the Twelve | Goma Sha Biyun |
 | the Corinthians | Korintiyawa |
+
+## 17. Added with 2 Corinthians
+
+Terms and names the 2 Corinthians drafts settled, beside those of §10-16.
+"?" marks a form drafted as uncertain, with a rendering decision where it
+first appears.
+
+| English | Hausa | Note |
+|---|---|---|
+| comfort (noun; verb) | taʼaziyya; taʼazantar da | |
+| affliction; sufferings | ƙunci (R wahala); wahaloli | |
+| rescue | kuɓutar da | kept apart from ceci (save) |
+| yes; no | Ee; Aʼa ? | |
+| down payment (of the Spirit) | jingina ? | |
+| triumphal procession | jerin gwanon nasara (L, B) ? | |
+| letters of recommendation | wasiƙun shaida (L); wasiƙun gabatarwa (B, R) | |
+| new covenant; old covenant | sabon alkawari; tsohon alkawari | |
+| the letter (vs the Spirit) | harafi (L); rubutaccen harafi (B) | |
+| veil; image | lulluɓi; sura | |
+| god of this age | allahn zamanin nan (L) | R names Shaiɗan |
+| outer / inner person | mutuminmu na waje / na ciki | |
+| new creation | sabuwar halitta | |
+| ambassadors | jakadu | |
+| Lord Almighty | Ubangiji Mai Iko Duka | |
+| yoke | karkiya | |
+| apostles (envoys) of the churches | ʼyan saƙo (L); ʼyan aike (B) | 8:23, not manzanni |
+| the collection | kyauta ta alheri; taimako (B, R) | |
+| strongholds | kagara, kagarai | |
+| meekness; gentleness | tawaliʼu; sanyin hali | |
+| super-apostles; false apostles | manyan manzanni; manzannin ƙarya | |
+| ethnarch | hakimi (L, B); gwamna (R) ? | |
+| paradise | Aljanna ? | |
+| messenger of Satan | ɗan saƙon Shaiɗan | |
+| weakness; weak | rauni; rarrauna | |
+| approved; unapproved | ci jarrabawa; faɗi jarrabawa | |
+
+| English | Hausa |
+|---|---|
+| Silvanus; Titus | Silbanus ?; Titus ? |
+| Belial | Beliyal ? |
+| Aretas; Damascenes | Aretas ?; mutanen Dimashƙu |
+| Hebrews | Ibraniyawa |
