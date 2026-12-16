@@ -777,3 +777,108 @@ rebukes. The readers are plural تم.
   {{gender:بھائیوں اور بہنوں|برادری}} (2:17 L),
   {{gender:بھائیوں اور بہنوں کی برادری|برادری}} (5:9 L) and
   {{gender:بھائی بہن|بھائی}} (5:9 B, R).
+
+### 2 Peter
+
+- Names: Simeon Peter شمعون پطرس, Noah نوح, Lot لوط, Sodom سدوم, Gomorrah
+  عمورہ, Balaam بلعام, Bosor بصور, Paul پولس.
+- Slave (1:1): غلام at Literal, خادم at Balanced and Readable. Slaves of
+  corruption and enslaved (2:19): غلام at every level, since the point is
+  the contrast with freedom.
+- Tartarus (2:4) is طرطرس at every level, as the English keeps the name.
+- "Our God and Savior Jesus Christ" (1:1) is one person, as in Titus 2:13.
+- Brotherly affection (1:7, L): {{gender:بھائیوں اور بہنوں کی الفت|برادرانہ الفت}}.
+- they|he and their|his (1:9, 2:19) take a setting_alternative decision and
+  no Urdu span.
+- Gender spans: {{gender:انسان|آدمی}} and {{gender:لوگ|آدمی}} (1:21),
+  {{gender:لوگوں|آدمیوں}} (1:21 R, 3:7 R),
+  {{gender:بے دین لوگوں|بے دین آدمیوں}} (3:7) and
+  {{gender:بھائیو اور بہنو|بھائیو}} (1:10).
+
+### 1 John
+
+- Names: Cain قائن, Abel ہابل. Antichrist مخالف مسیح; the Holy One قدوس;
+  anointing مسح; atoning sacrifice کفارہ; advocate وکیل.
+- Little children بچو (L), عزیز بچو (B, R); fathers باپو at every level;
+  young men جوانو.
+- Christ مسیح with no span; the setting_alternative decision is on 1:1.
+- their brother or sister|his brother: {{gender:اپنے بھائی یا بہن|اپنے بھائی}};
+  a brother or sister: {{gender:کسی بھائی یا بہن|کسی بھائی}}, and
+  {{gender:کسی بھائی یا بہن|اپنے بھائی}} where the English alternative is
+  "his brother" (4:20-21 B). Readable's "fellow believer" is ہم ایمان.
+- they|he, them|him, their|his and themselves|himself take a
+  setting_alternative decision and no Urdu span (2:4-11, 2:15, 3:3, 3:9-24,
+  4:15-21, 5:10-18).
+- Other gender spans: {{gender:اس شخص|اس آدمی}} (2:4 L),
+  {{gender:بھائیو اور بہنو|بھائیو}} (3:13),
+  {{gender:بھائیوں اور بہنوں|بھائیوں}} (3:14, 3:16),
+  {{gender:انسانوں|آدمیوں}}, {{gender:لوگوں|آدمیوں}} and
+  {{gender:لوگ|آدمی}} (5:9).
+
+### 2 John
+
+- The elder بزرگ; the chosen lady برگزیدہ بی بی; deceiver گمراہ کرنے والا
+  (L), دھوکے باز (B, R); antichrist مخالف مسیح.
+- Address: where the Greek "you" is the lady alone (4, 5, 13), Literal says
+  تو and Balanced and Readable تم; the plural "you" is تم everywhere.
+- The greeting refused to false teachers (10-11) is سلام.
+- them|him and that person|him (10-11) take a setting_alternative decision
+  and no Urdu span.
+
+### 3 John
+
+- Names: Gaius گیس, Diotrephes دیترفیس, Demetrius دیمیتریس. The Name (7):
+  اس نام (L, B); Readable says یسوع کا نام as its English does.
+- Address: the elder to Gaius is تو at Literal, تم at Balanced and
+  Readable (decision on verse 1).
+- Gender spans: {{gender:بھائی بہن|بھائی}} (3) and
+  {{gender:بھائیوں اور بہنوں|بھائیوں}} (5, 10).
+
+### Jude
+
+- Names: Jude یہوداہ, James یعقوب, Michael the archangel مقرب فرشتہ
+  میکائیل (R سردار فرشتہ), Moses موسیٰ, Cain قائن, Balaam بلعام, Korah
+  قورح, Enoch حنوک, Adam آدم, Sodom سدوم, Gomorrah عمورہ, Egypt مصر.
+- Slave (1): غلام at Literal, خادم at Balanced and Readable.
+- Love feasts محبت کی ضیافتیں; the holy myriads (14) لاکھوں مقدس (L),
+  ہزاروں ہزار (B).
+- Michael's "The Lord rebuke you" (9) addresses the devil with تجھے.
+- Gender span: {{gender:لوگ|آدمی}} (4).
+
+### Revelation
+
+- Names: John یوحنا, Patmos پتمس; the seven churches افسس، سمرنہ، پرگمن،
+  تھواتیرہ، سردیس، فلدلفیہ، لودیکیہ; Antipas انتپاس, Balaam بلعام, Balak
+  بلق, Nicolaitans نیکلیوں, Jezebel ایزبل; Michael میکائیل, Abaddon
+  ابدون, Apollyon اپلیون, Euphrates فرات, Babylon بابل, Zion صیون,
+  Armageddon ارمجدون, Gog and Magog جوج اور ماجوج. The twelve tribes (7:5-8)
+  follow the Old Testament spellings (روبن، جد، آشر، نفتالی، منسی، شمعون،
+  لاوی، اشکار، زبولون، یوسف، بنیمین).
+- Terms: Alpha and Omega الفا اور اومیگا; son of man ابن آدم; scroll
+  طومار at every level; the Lamb برہ; living creatures جاندار; elders
+  بزرگ; the beast حیوان; the dragon اژدہا, the serpent سانپ, devil ابلیس,
+  Satan شیطان; abyss اتھاہ گڑھا; Hades عالم ارواح (L, B), مردوں کی جگہ (R);
+  the book of life کتاب حیات; image بت (L, B), مورت (R); censer عود سوز;
+  winepress حوض; prostitute کسبی; abominations مکروہات (L, B); Wormwood
+  ناگدونا; Hallelujah ہللویاہ (R adds خداوند کی حمد ہو where its English
+  adds Praise the Lord); resurrection قیامت.
+- The twelve stones (21:19-20): یشب، نیلم، شب چراغ، زمرد، عقیق سلیمانی،
+  عقیق احمر، زبرجد، فیروزہ، پکھراج، سبز عقیق، سنبل، جمست.
+- Address: the risen Jesus to each church, and the heavenly speakers and
+  angels to John, are تو at Literal and تم at Balanced and Readable.
+  Worship and prayer to God and the Lamb, and "Come, Lord Jesus" (22:20),
+  are تو at every level. The laments over Babylon (18) speak to the city
+  as تو at every level. The angel to the one like a son of man on the
+  cloud (14:15) is تو at Literal, آپ at Balanced and Readable.
+- Slave: غلام at Literal, خادم at Balanced and Readable, except the trade
+  in people (18:13) and the free and slave pairs, which keep غلام.
+- Units: {{units:ایک دن کی مزدوری|ایک دینار}}, {{units:ایک لیٹر|ایک
+  خوینکس}} (6:6); stadia {{units:تقریباً تین سو کلومیٹر|سولہ سو سٹادیئم}}
+  (14:20) and {{units:تقریباً دو ہزار دو سو کلومیٹر|بارہ ہزار سٹادیئم}}
+  (21:16); cubits {{units:تقریباً پینسٹھ میٹر|ایک سو چوالیس ہاتھ}}
+  (21:17); talent {{units:پینتیس کلو|ایک قنطار}} (16:21). Literal keeps
+  the ancient unit where its English has no span.
+- Gender spans: {{gender:لوگ|آدمی}}, {{gender:انسانوں|آدمیوں}},
+  {{gender:بنی اسرائیل|اسرائیل کے بیٹوں}}, {{gender:فرزند|بیٹا}} (21:7),
+  {{gender:بھائیوں اور بہنوں|بھائیوں}}. they|he spans take a
+  setting_alternative decision and no Urdu span.
