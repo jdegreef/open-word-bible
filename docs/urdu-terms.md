@@ -704,3 +704,31 @@ rebukes. The readers are plural تم.
 لوقا.
 
 **Address.** Paul to Philemon: تو at L, تم at B and R.
+
+### Hebrews
+
+**Terms.**
+- God speaking to the Son in quotations (1:5-13, 5:5-6): تو at every level.
+- Pioneer (2:10, 12:2): بانی (L), پیشوا (B, R).
+- Mediator (8:6, 9:15, 12:24): درمیانی.
+- Tent, tabernacle: خیمہ (L, B), مقدس خیمہ (R). Holy Place: پاک مکان.
+  Most Holy Place: پاک ترین مکان. Mercy seat: کفارہ گاہ. Ark of the
+  covenant: عہد کا صندوق. Cherubim: کروبی.
+- A tenth: دہ یکی (L), دسواں حصہ (B, R).
+- Will (9:16-17): وصیت, where the Greek word for covenant means a will;
+  elsewhere عہد.
+- Of the order of Melchizedek: ملک صدق کے طور کا (L), ملک صدق کے طریقے کا
+  (B); R says the kind of priest Melchizedek was.
+- Children of Israel (11:22): بنی اسرائیل, with no gender setting.
+- Their dead (11:35): مردوں, the plural of مردہ.
+
+**Names.** ملک صدق، سالم، ہارون، لاوی، یہوداہ، یشوع، ہابل، قائن، حنوک،
+نوح، سارہ، اضحاق، یعقوب، عیسو، یوسف، فرعون، بحر قلزم، یریحو، راحب، جدعون،
+برق، سمسون، افتاح، سموایل، کوہ سینا، کوہ صیون، اطالیہ.
+
+**Gender settings.** {{gender:آباواجداد|باپ دادا}} (B, R: 1:1, 3:9, 8:9),
+{{gender:انسان|آدمی}} (2:6, 8:2, 13:6), {{gender:انسانوں|آدمیوں}} (5:1,
+9:27), {{gender:فرزندوں|بیٹوں}} and {{gender:فرزند|بیٹا}} (2:10, 12:5-8),
+{{gender:بھائی بہن|بھائی}}, {{gender:بھائیوں اور بہنوں|بھائیوں}},
+{{gender:بھائیو اور بہنو|بھائیو}} (2:11-17, 3:1, 3:12, 10:19, 13:1, 13:22),
+{{gender:بھائی یا بہن|بھائی}} (8:11) and {{gender:لوگ|آدمی}} (6:16).
