@@ -18,14 +18,20 @@
 // edge, is answered there, and the site's pages ask here rather than the
 // API (build_site.search_source). A deploy starts afresh.
 //
+// /compare/ and /search/ (run_worker_first) are their built pages with the
+// data their scripts fetch first already in them (inline.js).
+//
 // Everything else, and a page that does not exist, goes on to the site's
 // 404 page as before. The verses with a page of their own built (the verses
 // of the day, and in English every verse with a footnoted question of
 // meaning) are files, so they never reach here.
+import { comparePage, searchPage } from "./inline.js";
 import { esc, levelPage, pageNotes, plain, render, scriptData, versePage } from "./render.js";
 
 const COMPARE = /^(\/(?:[a-z]{2,3}\/)?)compare\/([0-9a-z]{3})\/(\d+)\/(\d+)\/?$/;
 const BOOK_NAME = /^(\/(?:[a-z]{2,3}\/)?)?\/?([0-9A-Za-z-]+)\/(.*)$/;
+const COMPARE_PAGE = /^\/(?:[a-z]{2,3}\/)?compare\/$/;
+const SEARCH_PAGE = /^\/(?:[a-z]{2,3}\/)?search\/$/;
 const PAGE = /^\/(?:([a-z]{2,3})\/)?([0-9a-z]{3})\/(\d+)\/(?:(\d+)|(literal|readable))\/$/;
 
 // What is the same for every request of a deploy, kept while this copy of
@@ -177,10 +183,12 @@ export async function search(request, env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const path = new URL(request.url).pathname;
     if (path === "/oembed" || path === "/oembed/") return oembed(env, request);
     if (path === "/api/search/" && request.method === "GET") return search(request, env);
+    if (request.method === "GET" && COMPARE_PAGE.test(path)) return comparePage(request, env, asset);
+    if (request.method === "GET" && SEARCH_PAGE.test(path)) return searchPage(request, env, ctx, search);
     // /jhn/3/16 is /jhn/3/16/, as html_handling has it for files.
     if (!path.endsWith("/") && PAGE.test(`${path}/`)) {
       const to = new URL(request.url);
