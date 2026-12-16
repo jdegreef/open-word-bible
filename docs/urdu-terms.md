@@ -751,3 +751,29 @@ rebukes. The readers are plural تم.
   {{gender:دو دلا شخص|دو دلا آدمی}} (1:7-8), {{gender:انسان|آدمی}},
   {{gender:انسانوں|آدمیوں}} and {{gender:انسان کا غصہ|آدمی کا غصہ}} (1:20,
   3:2-9).
+
+### 1 Peter
+
+- Names: Peter پطرس, Sarah سارہ, Abraham ابرہام, Noah نوح, Silvanus سلوانس,
+  Mark مرقس, Babylon بابل, Zion صیون; provinces پنطس، گلتیہ، کپدکیہ، آسیہ،
+  بتھونیہ (as in Acts).
+- Christ مسیح with no span; the setting_alternative decision is on 1:1.
+- Slaves of God (2:16): غلام at Literal, خادم at Balanced and Readable.
+  Household slaves (2:18) are غلام at every level, since slavery is the
+  subject.
+- The tree (2:24): درخت at Literal, صلیب at Balanced and Readable.
+- Girding the loins of the mind (1:13): Literal keeps the picture with
+  کمر باندھنا. All flesh (1:24): ہر بشر at Literal.
+- Sarah's children (3:6): اولاد at Literal, بیٹیاں at Balanced and
+  Readable, as the English says daughters there.
+- Christian (4:16) مسیحی; the emperor (2:13-17) شہنشاہ at Balanced and
+  Readable, بادشاہ (king) at Literal.
+- they|he and that person|him (2:19, 3:10, 4:16) take a setting_alternative
+  decision and no Urdu span.
+- Gender spans: {{gender:لوگوں|آدمیوں}} (2:4, 2:15, 2:16),
+  {{gender:لوگ|آدمی}} (2:15 R), {{gender:انسانوں|آدمیوں}} (4:2, 4:6),
+  {{gender:بھائیوں اور بہنوں|بھائیوں}} (1:22, 3:8),
+  {{gender:بھائیوں اور بہنوں کی محبت|برادرانہ محبت}} (1:22 L),
+  {{gender:بھائیوں اور بہنوں|برادری}} (2:17 L),
+  {{gender:بھائیوں اور بہنوں کی برادری|برادری}} (5:9 L) and
+  {{gender:بھائی بہن|بھائی}} (5:9 B, R).
