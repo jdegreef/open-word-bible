@@ -24,6 +24,12 @@
   var input = document.getElementById("cmp-ref");
   var heading = document.getElementById("cmp-title");
   var VERSE_ID = /^([1-3]?[A-Z]{2,3})\.(\d+)\.(\d+)$/;
+  // What show() fetches first, for the verse the page opened on, when the
+  // page came with it (cloudflare/inline.js): drawn at once, used once.
+  var given = (function () {
+    var s = document.getElementById("cmp-inline");
+    try { return s ? JSON.parse(s.textContent) : null; } catch (e) { return null; }
+  })();
   var LINES = / ?\\q ?/g;
 
   var settings = OWBMarkup.defaults();
@@ -251,8 +257,12 @@
     status.textContent = UI.loading;
     // Our wording and the other Bibles first; the reasons, from the
     // chapter's records, under them when those come.
-    var ours = translated(code, chapter) ? chapterTextsDirect(code, chapter).then(sentences) : Promise.resolve(null);
-    var others = getJSON(DATA.editionsUrl + code + "/" + chapter + ".json").catch(function () { return {}; });
+    var inline = given && given.vid === vid ? given : null;
+    given = null;
+    var ours = !translated(code, chapter) ? Promise.resolve(null)
+      : inline ? Promise.resolve(sentences(inline.texts)) : chapterTextsDirect(code, chapter).then(sentences);
+    var others = inline ? Promise.resolve(inline.editions)
+      : getJSON(DATA.editionsUrl + code + "/" + chapter + ".json").catch(function () { return {}; });
     Promise.all([ours, others]).then(function (got) {
       var all = got[0], editions = got[1];
       var records = all ? all.filter(function (r) { return r.refs.indexOf(vid) >= 0; }) : [];
