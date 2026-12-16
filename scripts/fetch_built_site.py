@@ -16,13 +16,21 @@ If that commit has none (a Manual Deploy of a commit newer than the last
 GitHub build), it takes the newest build and says which commit it is of.
 It exits with status 1 when there is nothing to fetch, or on a pull
 request preview (IS_PULL_REQUEST), whose site must be its own; render.yaml
-then runs scripts/build_site.py as before.
+then runs scripts/build_site.py only for a preview, since a full build no
+longer fits in Render's 120 minutes.
+
+The commit's own build is fetched by its release download URLs, which
+need no GitHub API call: Render builds from shared addresses, and the
+API's 60 unauthenticated calls an hour per address can run out there.
+The API lists the release only when that commit has no build.
 """
 import json
 import os
 import re
 import sys
 import tarfile
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -34,10 +42,37 @@ PART = re.compile(r"^site-([0-9a-f]{40})\.tar\.gz\.part(\d+)$")
 DONE = re.compile(r"^site-([0-9a-f]{40})\.done$")
 
 
-def get(url):
+DOWNLOAD = f"https://github.com/{REPO}/releases/download/{RELEASE}/"
+
+
+def get(url, tries=4):
+    """The response for url, retrying a dropped connection or a 5xx (not
+    a 404, which means the asset isn't there)."""
     req = urllib.request.Request(url, headers={"User-Agent": "owb-render-build",
                                                "Accept": "application/vnd.github+json"})
-    return urllib.request.urlopen(req, timeout=120)
+    for n in range(tries):
+        try:
+            return urllib.request.urlopen(req, timeout=120)
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or n == tries - 1:
+                raise
+        except OSError:
+            if n == tries - 1:
+                raise
+        time.sleep(5 * (n + 1))
+
+
+def build_of(sha):
+    """[part URLs in order] of sha's complete build, read by download URL
+    with no API call, or None if it has none."""
+    try:
+        with get(f"{DOWNLOAD}site-{sha}.done") as r:
+            count = int(r.read().decode().strip())
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None
+        raise
+    return [f"{DOWNLOAD}site-{sha}.tar.gz.part{n:02d}" for n in range(count)]
 
 
 def builds():
@@ -87,21 +122,24 @@ def main():
     if os.environ.get("IS_PULL_REQUEST") == "true":
         print("A pull request preview builds its own site.")
         sys.exit(1)
+    want = os.environ.get("RENDER_GIT_COMMIT", "")
     try:
-        found = builds()
-    except OSError as e:
+        urls = build_of(want) if re.fullmatch(r"[0-9a-f]{40}", want) else None
+        sha = want
+        if urls is None:
+            found = builds()
+            if not found:
+                print(f"No complete build on the {RELEASE} release.")
+                sys.exit(1)
+            sha = max(found, key=lambda s: found[s][0])
+            urls = found[sha][1]
+            print(f"::warning:: no GitHub build of {want or 'this commit'}; deploying the newest, of {sha}")
+    except (OSError, ValueError) as e:
         print(f"Couldn't read the {RELEASE} release: {e}")
         sys.exit(1)
-    if not found:
-        print(f"No complete build on the {RELEASE} release.")
-        sys.exit(1)
-    want = os.environ.get("RENDER_GIT_COMMIT", "")
-    sha = want if want in found else max(found, key=lambda s: found[s][0])
-    if sha != want:
-        print(f"::warning:: no GitHub build of {want or 'this commit'}; deploying the newest, of {sha}")
-    print(f"Fetching the site built from {sha} ({len(found[sha][1])} parts)")
+    print(f"Fetching the site built from {sha} ({len(urls)} parts)")
     out.mkdir(parents=True, exist_ok=True)
-    with tarfile.open(fileobj=Parts(found[sha][1]), mode="r|gz") as tar:
+    with tarfile.open(fileobj=Parts(urls), mode="r|gz") as tar:
         if hasattr(tarfile, "data_filter"):
             tar.extractall(out, filter="data")
         else:

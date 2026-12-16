@@ -19,6 +19,7 @@ Configuration comes from the environment:
   OWB_API_REQUIRE_ORIGIN  "0" lets requests without an allowed Origin in
                         (default "1", or "0" with DJANGO_DEBUG=1)
   LOGIA_SITE_URL        Logia, which shares these accounts (default https://logia.faith)
+  EVANGELIA_SITE_URL    Evangelia, which shares them too (default https://evangelia.life)
   OWB_SUPER_ADMIN_EMAILS  comma-separated emails that are super admins (set
                         in the Render dashboard, so they are not published)
   EMAIL_HOST, EMAIL_PORT, EMAIL_HOST_USER, EMAIL_HOST_PASSWORD, DEFAULT_FROM_EMAIL
@@ -218,7 +219,10 @@ CORS_ALLOWED_ORIGINS = env_list("CORS_ALLOWED_ORIGINS", OWB_SITE_URL) + (
 # Sites that share these accounts (backend/logia/): a reader signs in here and
 # is handed back with a single-use code. They may call the API (CORS), but
 # not the sign-in endpoints (accounts.views.foreign).
-PARTNER_SITES = {"logia": os.environ.get("LOGIA_SITE_URL", "https://logia.faith").rstrip("/")}
+PARTNER_SITES = {
+    "logia": os.environ.get("LOGIA_SITE_URL", "https://logia.faith").rstrip("/"),
+    "evangelia": os.environ.get("EVANGELIA_SITE_URL", "https://evangelia.life").rstrip("/"),
+}
 CORS_ALLOWED_ORIGINS += list(PARTNER_SITES.values()) + (["http://localhost:8001"] if DEBUG else [])
 # Who may use the API (config/access.py): our own servers by key, our sites'
 # pages by Origin.

@@ -180,7 +180,7 @@ def search(request):
     sort = params.get("sort", "relevance")
     if sort not in ("relevance", "order"):
         raise ValidationError({"sort": "relevance or order"})
-    answer = site_search.search(
+    answer = site_search.kept_search(
         lang, params.get("q", ""), kind, sort=sort,
         offset=_number(params, "offset", 0, 0, 1000), limit=_number(params, "limit", 20, 1, 50),
         per=_number(params, "per", 8, 1, 20))

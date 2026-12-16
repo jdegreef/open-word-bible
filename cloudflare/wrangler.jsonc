@@ -23,7 +23,11 @@
     "binding": "ASSETS",
     // /jhn/3 and /jhn/3/ both serve jhn/3/index.html, as on Render.
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    // The comparison and search pages go to the Worker first, which sends
+    // them with their first data in them (inline.js); every other file is
+    // served without it.
+    "run_worker_first": ["/compare/*", "/*/compare/*", "/search/*", "/*/search/*"]
   },
   // Until the domains move (docs/cloudflare.md), the site answers at
   // open-word-bible.<account>.workers.dev only.

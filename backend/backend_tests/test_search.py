@@ -388,6 +388,20 @@ class SearchTest(TestCase):
         self.get(status=400, q="light", sort="newest")
         self.get(status=400, q="light", type="note", offset="two")
 
+    def test_answers_kept_until_the_entries_change(self):
+        first = self.get(q="light")
+        # Asked again, the answer comes from the cache: no query runs.
+        with mock.patch.object(search, "search", side_effect=AssertionError("searched again")):
+            self.assertEqual(self.get(q="light"), first)
+            # Another question, or the same one of another kind, is searched.
+            with self.assertRaises(AssertionError):
+                self.client.get("/api/search/", {"q": "light", "type": "note"})
+        # Once the entries change (rebuild), kept answers are retired.
+        search.forget_answers()
+        with mock.patch.object(search, "search", return_value={"query": "light", "fresh": True}) as fresh:
+            self.assertEqual(self.get(q="light"), {"query": "light", "fresh": True})
+            fresh.assert_called_once()
+
     def test_cached_and_throttled(self):
         response = self.client.get("/api/search/", {"q": "light"})
         self.assertEqual(response["Cache-Control"], "public, max-age=300")

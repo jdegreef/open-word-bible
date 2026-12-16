@@ -53,6 +53,21 @@ includes 10 million a month); files are still served free without it.
 The `assets_navigation_has_no_effect` flag in `wrangler.jsonc` is what
 lets a browser's visit to a missing file reach the Worker at all.
 
+
+## Comparison and search pages with their first data
+
+`/compare/` and `/search/` (in every language) go to the Worker before their
+files (`run_worker_first` in `cloudflare/wrangler.jsonc`). `cloudflare/inline.js`
+sends the built page with what its script would fetch first already in a
+`<script type="application/json">`: for a comparison, the verse's sentences in
+the page language and English and each Bible's verse (`cmp-inline`); for a
+search with `?q=`, the API's first answer through the edge cache
+(`search-answer`), if it comes within 1.5 s. `web/compare.js` and
+`web/search.js` draw from it at once and fetch as before when it is missing,
+so the Render copy of the site, which has no Worker, works unchanged. It
+saves the reader one round trip on each page, after the script, before
+anything is drawn.
+
 ## Setting it up
 
 1. A Cloudflare account on the **Workers Paid** plan ($5 a month). The site

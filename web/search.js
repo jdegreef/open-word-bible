@@ -604,6 +604,12 @@
     var timer = null, links = [], active = -1, lastUrl = null;
     // The answer shown, and the request on its way (an AbortController).
     var answer = null, asking = null, failedKind = null;
+    // The first answer, when the page came with it (cloudflare/inline.js):
+    // used for the search in the address, once.
+    var given = (function () {
+      var s = document.getElementById("search-answer");
+      try { return s ? JSON.parse(s.textContent) : null; } catch (e) { return null; }
+    })();
 
     function readUrl() {
       var p = new URLSearchParams(location.search);
@@ -844,36 +850,50 @@
 
     // The Hebrew, Aramaic and Greek words behind a one-word English query,
     // from the Balanced text's word links (build_site.behind_files), above
-    // the results: "love" is חֶסֶד, ἀγάπη, אָהֵב...
-    function behind(q, main) {
-      var word = q.toLowerCase();
-      if (LANG !== "en" || !/^[a-z]+(?:'[a-z]+)?$/.test(word)) return;
-      fetch("/behind/" + shard(word) + ".json", { credentials: "same-origin" }).then(function (r) {
+    // the results: "love" is חֶסֶד, ἀγάπη, אָהֵב... run() fetches them
+    // alongside the API's answer and draw() puts them in with the results,
+    // so they never arrive late and push the results down the page.
+    var behindRows = {};
+
+    function behindWord(q) {
+      var word = q.trim().toLowerCase();
+      return LANG === "en" && /^[a-z]+(?:'[a-z]+)?$/.test(word) ? word : null;
+    }
+
+    // Resolves when the words for q are known (or can't be had): never fails.
+    function loadBehind(q) {
+      var word = behindWord(q);
+      if (!word || word in behindRows) return Promise.resolve();
+      return fetch("/behind/" + shard(word) + ".json", { credentials: "same-origin" }).then(function (r) {
         if (!r.ok) throw new Error(r.status);
         return r.json();
       }).then(function (all) {
-        var rows = all[word];
-        if (!rows || !rows.length || !answer || answer.query.toLowerCase() !== word || !main.isConnected) return;
-        var box = el("section", "behind");
-        box.appendChild(el("h2", "section-label", fill(ui("behind"), { q: q })));
-        var ul = el("ul", "behind-list");
-        rows.forEach(function (row) {
-          var li = el("li");
-          var a = el("a", "behind-word");
-          a.href = ui("word_url") + "?w=" + encodeURIComponent(row[0]);
-          var w = el("span", "behind-lemma", row[0]);
-          w.lang = row[3] === "grc" ? "grc" : "he";
-          if (row[3] !== "grc") w.dir = "rtl";
-          a.appendChild(w);
-          a.appendChild(el("span", "behind-gloss", row[2]));
-          a.appendChild(el("span", "facet-n", String(row[1])));
-          li.appendChild(a);
-          ul.appendChild(li);
-        });
-        box.appendChild(ul);
-        box.appendChild(el("p", "fine", ui("behind_note")));
-        main.insertBefore(box, main.firstChild);
+        behindRows[word] = all[word] || null;
       }).catch(function () { /* the results stand alone */ });
+    }
+
+    function behind(q, main) {
+      var word = behindWord(q), rows = word && behindRows[word];
+      if (!rows || !rows.length) return;
+      var box = el("section", "behind");
+      box.appendChild(el("h2", "section-label", fill(ui("behind"), { q: q })));
+      var ul = el("ul", "behind-list");
+      rows.forEach(function (row) {
+        var li = el("li");
+        var a = el("a", "behind-word");
+        a.href = ui("word_url") + "?w=" + encodeURIComponent(row[0]);
+        var w = el("span", "behind-lemma", row[0]);
+        w.lang = row[3] === "grc" ? "grc" : "he";
+        if (row[3] !== "grc") w.dir = "rtl";
+        a.appendChild(w);
+        a.appendChild(el("span", "behind-gloss", row[2]));
+        a.appendChild(el("span", "facet-n", String(row[1])));
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+      box.appendChild(el("p", "fine", ui("behind_note")));
+      main.insertBefore(box, main.firstChild);
     }
 
     // The search's message when the API could not be asked: offline, or
@@ -924,7 +944,9 @@
       // What is shown stays, dimmed, until the answer comes.
       if (!results.hidden) results.classList.add("is-loading");
       say(results.getAttribute("data-loading"));
-      Promise.all([loadUi(), ask(params(0), mine.signal)]).then(function (got) {
+      var first = given && given.query === q && state.type === "all" ? given : null;
+      given = null;
+      Promise.all([loadUi(), first ? Promise.resolve(first) : ask(params(0), mine.signal), loadBehind(q)]).then(function (got) {
         if (asking !== mine) return;
         asking = null;
         results.removeAttribute("aria-busy");
@@ -1018,6 +1040,10 @@
 
     readUrl();
     input.value = state.q;
+    // The boot script hid the ways in for a search in the address; from
+    // here this script decides, starting where the first paint left off.
+    document.documentElement.classList.remove("owb-q");
+    if (longEnough(state.q.trim())) { results.hidden = false; start.hidden = true; }
     run();
     if (window.matchMedia && matchMedia("(pointer: fine)").matches) {
       requestAnimationFrame(function () { input.focus(); });

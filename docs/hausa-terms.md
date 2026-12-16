@@ -565,3 +565,189 @@ uncertain, with a rendering decision where it first appears.
 | 300 denarii | `{{units:albashin shekara guda|dinari 300}}` |
 | 100 litrai | `{{units:kimanin kilo 32|kimanin litra 100 na Romawa}}` ? |
 | 200 cubits | `{{units:mita 90|kamu 200}}` |
+
+## 14. Added with Acts
+
+Terms and names the Acts drafts settled, beside those of §10-13. "?" marks a
+form drafted as uncertain, with a rendering decision where it first appears.
+
+### Officers and offices
+
+| English | Hausa | Note |
+|---|---|---|
+| centurion | jarumi mai mutum ɗari; plural jarumawa masu mutum ɗari | as in the Gospels (§6) |
+| tribune | shugaban sojoji dubu (L, and B in 24-25); babban hafsa (B, R) | "hafsa" is kept for the tribune only |
+| cohort | rundunar soja; Rundunar Italiya; rundunar Augustus | |
+| proconsul | gwamna | |
+| magistrates (Philippi) | alƙalai (L, B); manyan jamiʼan birnin (R) | |
+| politarchs; town clerk | shugabannin birni; magatakardan birni | |
+| Asiarchs | shugabannin lardin Asiya (L); manyan jamiʼan lardin (B, R) | |
+| the Council (Sanhedrin) | Majalisa | |
+| advocate; appeal | lauya; ɗaukaka ƙara | |
+| His Majesty (the emperor) | Mai Martaba (L); sarkin Roma (B, R) | |
+
+### Church and worship
+
+| English | Hausa | Note |
+|---|---|---|
+| church; churches | ikilisiya; ikilisiyoyi | the civic assembly of 19:32-40 is "taro"; Israel in the wilderness (7:38) is "taron jamaʼa" |
+| apostles; apostleship | manzanni; manzanci | |
+| elders; overseers | dattawa; masu kula ? | |
+| the Way | Hanyar | capital H |
+| Christians | Kiristoci | |
+| Hellenists | Yahudawa masu jin Girkanci (6:1, 9:29); alʼummai masu jin Girkanci (11:20) | as the meaning decisions read them |
+| proselytes | masu shiga addinin Yahudawa | |
+| God-fearers; devout | masu tsoron Allah; masu ibada | |
+| lay hands on | ɗora hannu | |
+| tongues | harsuna | |
+| Pentecost | Fentikos ?; Idin Fentikos (B) | |
+| vow | bakance ? | |
+| sect | ƙungiya | |
+| the Lord's Supper (R, 20:7) | Jibin Ubangiji | |
+| saints | tsarkaka | |
+
+### Names and places
+
+| English | Hausa |
+|---|---|
+| Paul; Saul (Paul); King Saul | Bulus; Shawulu; Saul ? |
+| Barnabas; Silas; Timothy; Stephen; Philip | Barnaba; Sila; Timoti; Istifanus; Filibus |
+| Cornelius; Ananias; Sapphira; Gamaliel | Kornelius; Hananiya; Safira; Gamaliyel |
+| Lydia; Aquila; Priscilla; Apollos | Lidiya; Akila; Biriskila; Afolos |
+| Felix; Festus; Agrippa; Bernice; Drusilla | Filikus; Borkiyus Festus; Agiribas; Barniki; Durusila |
+| Claudius; Claudius Lysias; Tertullus | Kalaudiyus ?; Kalaudiyus Lisiyas ?; Tartulus ? |
+| Tabitha (Dorcas); Matthias; John Mark | Tabita (Dokas); Matiyas; Yohanna Markus |
+| Zeus; Hermes; Artemis | Zafsa ?; Hamisa ?; Artimis ? |
+| Antioch; Damascus; Caesarea; Joppa; Lydda | Antakiya; Dimashƙu; Kaisariya; Yafa; Lidda |
+| Ephesus; Corinth; Athens; Philippi; Thessalonica; Berea | Afisa; Korinti; Atina; Filibi; Tasalonika; Biriya |
+| Macedonia; Achaia; Asia (province); Galatia; Phrygia | Makidoniya; Akaya; lardin Asiya; Galatiya; Firijiya |
+| Pamphylia; Pisidia; Lycaonia; Cilicia; Tarsus | Bamfiliya ?; Bisidiya ?; Likoniya ?; Kilikiya ?; Tarsus |
+| Cyprus; Crete; Malta; Rome; Italy | Kubrus; Karita; Malita; Roma; Italiya |
+| Iconium; Lystra; Derbe; Troas | Ikoniya; Listira; Darbe; Taruwasa |
+| Ethiopia; Candace; eunuch | Habasha; Kandake ?; babani ? |
+| the Areopagus | Areyopagus ? (B, R majalisar Areyopagus) |
+| the Beautiful Gate; Solomon's Porch | Ƙofa Mai Kyau ?; Shirayin Sulemanu |
+| the Sicarii | ʼYan Wuƙa ? |
+
+The other names of the journeys and the voyage (Acts 13-28) are transliterated
+in the same way, each with an uncertain decision where it first appears.
+
+### Other terms
+
+| English | Hausa |
+|---|---|
+| Roman citizen; citizenship | ɗan ƙasar Roma; zama ɗan ƙasa |
+| Roman colony | mazaunar Romawa (L) |
+| magic; magician | sihiri; mai sihiri |
+| exorcists | masu korar aljanu |
+| jailer; stocks | mai gadin kurkuku; turu |
+| judgment seat | kujerar shariʼa (L); dakali (B, R) |
+| theater | gidan wasanni ? |
+| anchor; ship's boat; sandbanks | anga ?; ƙaramin jirgin; tudun yashi |
+| fathoms | `{{units:kimanin mita 37|orgiya 20}}` |
+| a Sabbath day's walk | `{{units:kimanin kilomita ɗaya|tafiyar ranar Asabar}}` |
+
+## 15. Added with Romans
+
+Terms and names the Romans drafts settled, beside those of §10-14. "?" marks a
+form drafted as uncertain, with a rendering decision where it first appears.
+
+### Key terms
+
+| English | Hausa | Note |
+|---|---|---|
+| the righteousness of God | adalcin Allah | R explains it |
+| justify; justification | baratar da; baratarwa ? | R "Allah ya ɗauke ... marasa laifi" |
+| the Law (of Moses); under the law | Attaura; ƙarƙashin Attaura | |
+| law as a principle or ruling power | shariʼa (L, B); ƙaʼida or iko (R) where the English says so | 3:27, 7:21-23, 8:2, 9:31 |
+| flesh | jiki (L), never "nama"; B and R by sense: halin mutuntaka, halin zunubi, mutum | |
+| may it not be | Allah ya kiyaye! (L, B); Ko kaɗan! (R) | as in Luke 20:16 |
+| under sin | ƙarƙashin ikon zunubi (B, R) | |
+| count / credit as righteousness | lissafta a matsayin adalci | |
+| atonement, mercy seat | hadayar kafara | |
+| reconcile; reconciliation | sulhunta; sulhu | |
+| trespass; transgression | laifi; keta umarni | |
+| free gift | kyautar alheri | |
+| condemnation | hukunci | |
+| adoption | ɗaukar ɗa (L); zama ʼyaʼyan Allah (B, R) | |
+| heirs; firstfruits | magada; nunan fari | |
+| foreknow; predestine | sani tun da farko; ƙaddara tun da farko | |
+| the elect; remnant | zaɓaɓɓu; ragowa | |
+| kindness; mercy; compassion | kirki; jinƙai; tausayi | "alheri" stays for grace |
+| vengeance; avenger | ramako; mai ramawa | "fansa" stays for redemption |
+| graft; wild olive | maƙala ?; zaitun na jeji | |
+| spiritual gifts | baye-baye | |
+| conscience | lamiri | |
+| authorities | hukumomi (R shugabanni) | |
+| boast | fahariya; taƙama (of wrongful pride) | by sense |
+| deacon (16:1) | diyakona ? | |
+| Lord Sabaoth | Ubangiji Sabayot (L); Ubangiji Mai Runduna (B) ? | |
+| Deliverer (11:26) | Mai Kuɓutarwa | kept apart from Mai Ceto |
+
+### Names
+
+| English | Hausa |
+|---|---|
+| a Jew; a Greek; barbarians | Bayahude; Bagirke; bare (L) ? |
+| Israelites; an Israelite | Israʼilawa; Baʼisraʼile |
+| Sarah; Rebekah; Esau | Saratu ?; Rifkatu ?; Isuwa ? |
+| Hosea; Baal | Hosiya ?; Baʼal ? |
+| Phoebe; Spain; Illyricum; Tertius | Fibi ?; Isbaniya ?; Illirikum ?; Tartiyus ? |
+| Junia (a woman) | Yuniya ? |
+
+The other greeting names of Romans 16 are transliterated (a first P as b, an
+inner p as f, as in Bulus and Afolos), each with an uncertain decision.
+
+## 16. Added with 1 Corinthians
+
+Terms and names the 1 Corinthians drafts settled, beside those of §10-15
+(Paul's key terms are in §15). "?" marks a form drafted as uncertain, with a
+rendering decision where it first appears.
+
+### Terms
+
+| English | Hausa | Note |
+|---|---|---|
+| gift; gifts (of the Spirit) | baiwa; baye-baye (na Ruhu) | |
+| fellowship, sharing | tarayya | |
+| this age | zamanin nan (L); zamanin yanzu (B, R) | |
+| foolishness; fool; wisdom | wauta; wawa; hikima | |
+| natural person; spiritual | mutum na zahiri; mai ruhaniya, na ruhaniya | |
+| servants (διάκονοι); stewards | masu hidima; wakilai | "bawa" stays for slave |
+| the Day | Ranar (L, B); ranar shariʼa (R) | |
+| puffed up | kumbura | |
+| sexual immorality; the immoral | fasikanci; fasiki, fasikai | |
+| leaven; dough | yisti; kullu | |
+| judge (5:12-6:3) | shariʼanta | |
+| divorce (husband); separate (wife) | saki; rabu da | |
+| widows; virgin | gwauraye (L); budurwa | |
+| food offered to idols | abincin da aka miƙa wa gumaka | 10:28 "naman hadaya" (L) |
+| gods; lords | alloli; iyayengiji | |
+| right (ἐξουσία) | haƙƙi (ch. 9); ʼyanci (8:9) | by sense |
+| the Lord's Supper | Jibin Ubangiji | |
+| head covering; custom; tradition | lulluɓi; alʼada; koyarwar da aka danƙa | |
+| factions; divisions | ƙungiyoyi ?; rarrabuwa | |
+| members (of the body) | gaɓa, gaɓoɓi | |
+| healings; miracles | warkarwa; ayyukan iko (L), muʼujizai (B, R) | |
+| accursed (anathema) | laʼananne | |
+| love (ch. 13) | ƙauna | |
+| cymbal; flute; harp; trumpet | kuge ?; sarewa ?; garaya ?; kakaki (14:8), ƙaho (15:52) | |
+| build up, edification | gina, ginawa | |
+| outsider; foreigner | baƙo; bare (L) | |
+| fell asleep (died) | yi barci (L); rasu (B); mutu (R) | |
+| natural body; spiritual body | jiki na halitta; jiki na ruhaniya ? | |
+| imperishable; immortality | marar ruɓewa; rashin mutuwa | |
+| sting; victory | harbi ?; nasara | |
+| collection | gudummawa | |
+| holy kiss | sumba mai tsarki | |
+| Maranatha | Maranata (L); Ubangijinmu, zo! (B, R) | |
+
+### Names
+
+| English | Hausa |
+|---|---|
+| Cephas | Kefas (L, B); Bitrus (R, where the English says Peter) ? |
+| Chloe; Stephanas | Kulowi ?; Istifanas ? (kept apart from Istifanus, Stephen) |
+| Fortunatus; Achaicus | Fortunatus ?; Akaikus ? |
+| the Twelve | Goma Sha Biyun |
+| the Corinthians | Korintiyawa |

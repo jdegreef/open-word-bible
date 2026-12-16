@@ -4,11 +4,11 @@
 //
 // The verse comes from the address (?v=JHN.3.16, or ?ref=John 3:16 from the
 // form). Our text and its decisions are read from the verse's chapter
-// data, the scripts its chapter page loads (found in the page, so with the
-// page's versions: the chapter's records and the page language's text),
-// which the reader caches for offline use anyway: our wording from the
-// language's text as soon as it comes, the decisions from the records
-// after it; the other Bibles from /editions/<BOOK>/<chapter>.json. Reader
+// data, the scripts its chapter page loads: our wording from the
+// language's text, fetched straight from its file as soon as the page runs
+// (chapterTextsDirect), the decisions from the records after it (found in
+// the chapter's page, so with the page's versions, which the reader caches
+// for offline use anyway); the other Bibles from /editions/<BOOK>/<chapter>.json. Reader
 // settings (inclusive language, Christ or Messiah, ...) are the reader's
 // own, from owb.settings.
 (function () {
@@ -24,6 +24,12 @@
   var input = document.getElementById("cmp-ref");
   var heading = document.getElementById("cmp-title");
   var VERSE_ID = /^([1-3]?[A-Z]{2,3})\.(\d+)\.(\d+)$/;
+  // What show() fetches first, for the verse the page opened on, when the
+  // page came with it (cloudflare/inline.js): drawn at once, used once.
+  var given = (function () {
+    var s = document.getElementById("cmp-inline");
+    try { return s ? JSON.parse(s.textContent) : null; } catch (e) { return null; }
+  })();
   var LINES = / ?\\q ?/g;
 
   var settings = OWBMarkup.defaults();
@@ -100,6 +106,35 @@
       return out;
     });
   }
+  // The same texts fetched straight from their files, without first reading
+  // the chapter's page for their addresses: one round trip less before our
+  // wording shows. The page names each file with its version (?v=); here it
+  // is asked for without one and revalidated (no-cache), so a deploy's new
+  // text is never hidden behind an old copy. The page's language, and
+  // English, which fills in sentences not yet in it. Offline, or anything
+  // amiss, falls back to chapterTexts, whose versioned files the service
+  // worker keeps.
+  function chapterTextsDirect(code, chapter) {
+    var base = "/chapter-data/" + code.toLowerCase() + "/" + chapter;
+    var langs = DATA.lang === "en" ? ["en"] : [DATA.lang, "en"];
+    if (cache[base]) return cache[base];
+    cache[base] = Promise.all(langs.map(function (lang) {
+      return fetch(base + "." + lang + ".js", { cache: "no-cache" }).then(function (r) {
+        return r.ok ? r.text() : null;
+      });
+    })).then(function (scripts) {
+      var out = {};
+      scripts.forEach(function (script) {
+        if (!script) return;
+        var m = /window\.OWB_TEXTS\["([a-z]+)"\]=/.exec(script);
+        out[m[1]] = json(script, m.index + m[0].length);
+      });
+      if (!out.en && !out[DATA.lang]) throw new Error("no text");
+      return out;
+    }).catch(function () { return chapterTexts(code, chapter); });
+    cache[base].catch(function () { delete cache[base]; });
+    return cache[base];
+  }
   // The chapter's sentences with their verses and their renderings in each
   // language loaded, from the texts alone: enough for our wording, which
   // so comes before the records (the larger script, chapterData), needed
@@ -125,7 +160,7 @@
     var url = chapterPage(code, chapter);
     if (!cache[url]) {
       cache[url] = chapterScripts(code, chapter).then(function (srcs) {
-        return Promise.all([getText(srcs[0]), chapterTexts(code, chapter)]);
+        return Promise.all([getText(srcs[0]), chapterTextsDirect(code, chapter)]);
       }).then(function (got) {
         var data = json(got[0], got[0].indexOf("=") + 1);
         data.records.forEach(function (r) { r.renderings = {}; });
@@ -222,8 +257,12 @@
     status.textContent = UI.loading;
     // Our wording and the other Bibles first; the reasons, from the
     // chapter's records, under them when those come.
-    var ours = translated(code, chapter) ? chapterTexts(code, chapter).then(sentences) : Promise.resolve(null);
-    var others = getJSON(DATA.editionsUrl + code + "/" + chapter + ".json").catch(function () { return {}; });
+    var inline = given && given.vid === vid ? given : null;
+    given = null;
+    var ours = !translated(code, chapter) ? Promise.resolve(null)
+      : inline ? Promise.resolve(sentences(inline.texts)) : chapterTextsDirect(code, chapter).then(sentences);
+    var others = inline ? Promise.resolve(inline.editions)
+      : getJSON(DATA.editionsUrl + code + "/" + chapter + ".json").catch(function () { return {}; });
     Promise.all([ours, others]).then(function (got) {
       var all = got[0], editions = got[1];
       var records = all ? all.filter(function (r) { return r.refs.indexOf(vid) >= 0; }) : [];
