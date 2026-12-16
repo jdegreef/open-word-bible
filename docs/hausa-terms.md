@@ -793,3 +793,39 @@ first appears.
 | Belial | Beliyal ? |
 | Aretas; Damascenes | Aretas ?; mutanen Dimashƙu |
 | Hebrews | Ibraniyawa |
+
+## 18. Added with Galatians
+
+Terms and names the Galatians drafts settled, beside those of §10-17 (Paul's
+key terms are in §15). "?" marks a form drafted as uncertain, with a rendering
+decision where it first appears.
+
+| English | Hausa | Note |
+|---|---|---|
+| works of the law | ayyukan Attaura | |
+| the truth of the gospel | gaskiyar bishara | |
+| the circumcision party | masu kaciya | |
+| Judaism | addinin Yahudawa ? | |
+| hypocrisy | munafunci (L, B); riya (R) | |
+| curse; accursed | laʼana; laʼananne | |
+| mediator | mai shiga tsakani | |
+| covenant / will (3:15) | alkawari (L); wasiyya (B, R) | |
+| seed; seeds (3:16) | zuriya; zuriyoyi ? | |
+| guardian (3:24-25) | mai renon yara ? | |
+| guardians; managers (4:2) | masu riƙo; wakilai | |
+| elemental principles (4:3, 4:9) | ƙaʼidodin farko na duniya (L, B) ? | |
+| put on Christ | yafa | |
+| slave woman; free woman | baiwa; ʼyantacciya | |
+| allegory | kwatanci | kept apart from misali |
+| yoke of slavery | karkiyar bauta | |
+| works of the flesh | ayyukan jiki (L); ayyukan halin mutuntaka (B) | |
+| fruit of the Spirit | ʼyaʼyan Ruhu | |
+| the law of Christ | shariʼar Almasihu | not Attaura |
+| the Israel of God | Israʼilan Allah | |
+| marks of Jesus (6:17) | alamun Yesu (L); tabbai (R) ? | |
+
+| English | Hausa |
+|---|---|
+| Galatians | Galatiyawa (R mutanen Galatiya) |
+| Hagar | Hajaratu ? |
+| Arabia; Mount Sinai | Arabiya; Dutsen Sinaʼi |
