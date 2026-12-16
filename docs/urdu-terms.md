@@ -844,3 +844,41 @@ rebukes. The readers are plural تم.
   ہزاروں ہزار (B).
 - Michael's "The Lord rebuke you" (9) addresses the devil with تجھے.
 - Gender span: {{gender:لوگ|آدمی}} (4).
+
+### Revelation
+
+- Names: John یوحنا, Patmos پتمس; the seven churches افسس، سمرنہ، پرگمن،
+  تھواتیرہ، سردیس، فلدلفیہ، لودیکیہ; Antipas انتپاس, Balaam بلعام, Balak
+  بلق, Nicolaitans نیکلیوں, Jezebel ایزبل; Michael میکائیل, Abaddon
+  ابدون, Apollyon اپلیون, Euphrates فرات, Babylon بابل, Zion صیون,
+  Armageddon ارمجدون, Gog and Magog جوج اور ماجوج. The twelve tribes (7:5-8)
+  follow the Old Testament spellings (روبن، جد، آشر، نفتالی، منسی، شمعون،
+  لاوی، اشکار، زبولون، یوسف، بنیمین).
+- Terms: Alpha and Omega الفا اور اومیگا; son of man ابن آدم; scroll
+  طومار at every level; the Lamb برہ; living creatures جاندار; elders
+  بزرگ; the beast حیوان; the dragon اژدہا, the serpent سانپ, devil ابلیس,
+  Satan شیطان; abyss اتھاہ گڑھا; Hades عالم ارواح (L, B), مردوں کی جگہ (R);
+  the book of life کتاب حیات; image بت (L, B), مورت (R); censer عود سوز;
+  winepress حوض; prostitute کسبی; abominations مکروہات (L, B); Wormwood
+  ناگدونا; Hallelujah ہللویاہ (R adds خداوند کی حمد ہو where its English
+  adds Praise the Lord); resurrection قیامت.
+- The twelve stones (21:19-20): یشب، نیلم، شب چراغ، زمرد، عقیق سلیمانی،
+  عقیق احمر، زبرجد، فیروزہ، پکھراج، سبز عقیق، سنبل، جمست.
+- Address: the risen Jesus to each church, and the heavenly speakers and
+  angels to John, are تو at Literal and تم at Balanced and Readable.
+  Worship and prayer to God and the Lamb, and "Come, Lord Jesus" (22:20),
+  are تو at every level. The laments over Babylon (18) speak to the city
+  as تو at every level. The angel to the one like a son of man on the
+  cloud (14:15) is تو at Literal, آپ at Balanced and Readable.
+- Slave: غلام at Literal, خادم at Balanced and Readable, except the trade
+  in people (18:13) and the free and slave pairs, which keep غلام.
+- Units: {{units:ایک دن کی مزدوری|ایک دینار}}, {{units:ایک لیٹر|ایک
+  خوینکس}} (6:6); stadia {{units:تقریباً تین سو کلومیٹر|سولہ سو سٹادیئم}}
+  (14:20) and {{units:تقریباً دو ہزار دو سو کلومیٹر|بارہ ہزار سٹادیئم}}
+  (21:16); cubits {{units:تقریباً پینسٹھ میٹر|ایک سو چوالیس ہاتھ}}
+  (21:17); talent {{units:پینتیس کلو|ایک قنطار}} (16:21). Literal keeps
+  the ancient unit where its English has no span.
+- Gender spans: {{gender:لوگ|آدمی}}, {{gender:انسانوں|آدمیوں}},
+  {{gender:بنی اسرائیل|اسرائیل کے بیٹوں}}, {{gender:فرزند|بیٹا}} (21:7),
+  {{gender:بھائیوں اور بہنوں|بھائیوں}}. they|he spans take a
+  setting_alternative decision and no Urdu span.
