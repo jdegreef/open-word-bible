@@ -777,3 +777,20 @@ rebukes. The readers are plural تم.
   {{gender:بھائیوں اور بہنوں|برادری}} (2:17 L),
   {{gender:بھائیوں اور بہنوں کی برادری|برادری}} (5:9 L) and
   {{gender:بھائی بہن|بھائی}} (5:9 B, R).
+
+### 2 Peter
+
+- Names: Simeon Peter شمعون پطرس, Noah نوح, Lot لوط, Sodom سدوم, Gomorrah
+  عمورہ, Balaam بلعام, Bosor بصور, Paul پولس.
+- Slave (1:1): غلام at Literal, خادم at Balanced and Readable. Slaves of
+  corruption and enslaved (2:19): غلام at every level, since the point is
+  the contrast with freedom.
+- Tartarus (2:4) is طرطرس at every level, as the English keeps the name.
+- "Our God and Savior Jesus Christ" (1:1) is one person, as in Titus 2:13.
+- Brotherly affection (1:7, L): {{gender:بھائیوں اور بہنوں کی الفت|برادرانہ الفت}}.
+- they|he and their|his (1:9, 2:19) take a setting_alternative decision and
+  no Urdu span.
+- Gender spans: {{gender:انسان|آدمی}} and {{gender:لوگ|آدمی}} (1:21),
+  {{gender:لوگوں|آدمیوں}} (1:21 R, 3:7 R),
+  {{gender:بے دین لوگوں|بے دین آدمیوں}} (3:7) and
+  {{gender:بھائیو اور بہنو|بھائیو}} (1:10).
