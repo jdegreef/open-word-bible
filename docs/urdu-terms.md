@@ -390,3 +390,282 @@ units.
 after his first question and leaves the second unquoted; both sentences
 are his words, so the English and Urdu should be fixed together. In 16:27
 L uses عزیز رکھنا for phileō, where B and R keep محبت.
+
+### Acts
+
+**Terms.**
+- The Sanhedrin is صدر عدالت (L) and مجلس (B, R). Other meetings are
+  اجلاس or اجتماع, never مجلس.
+- The Way is طریق; Christians مسیحی (11:26); the Most High God خدا تعالیٰ
+  (16:17).
+- Officials: پلٹن کا سردار (tribune), صوبہ دار (centurion), صوبے کا حاکم
+  (proconsul), حاکم (governor), شہر کا محرر (town clerk, 19:35), قیصر
+  (Caesar), شہنشاہ (emperor, when R explains Caesar). To appeal is اپیل
+  کرنا.
+- The Fast (27:9) is روزے کا دن at L and B; R names the Day of Atonement.
+- Justice (28:4) is عدل at L and B; R says انصاف کی دیوی.
+
+**Names.** پولس، برنباس، سیلاس، تیمتھیس، اکولہ، پرسکلہ، اپلوس، فیلکس،
+فیستس، اگرپا، برنیکے، ترطلس، لوسیاس، یولیس، پبلیس؛ ارتمس. Places follow
+the customary Urdu Bible: افسس، کرنتھس، اتھینے، فلپی، تھسلنیکے، کریتے،
+ملتے (R adds that it is Malta today)، سرکوسہ، ریگیم، پتیلی، اپیس کا چوک،
+تین سرائے، روم.
+
+**Address.** Paul, Peter or an angel to one person: تو (L), تم (B, R);
+angels and the heavenly voice use تو at every level. Speakers to
+governors, kings, and polite strangers of standing: تو (L), آپ (B, R).
+Officials to prisoners: تو (L), تم (B, R). Kings spoken of in the third
+person take the honorific plural at B and R. "Your Majesty" is بادشاہ
+سلامت (B, R) and اے بادشاہ (L). "Men" addressing a crowd or ship's company
+is اے صاحبو (L) and صاحبو (B, R); "Men, brothers" keeps اے مردو، بھائیو at
+L, with plain بھائیو at B and R.
+
+**Gender settings.** Only where Urdu changes: {{gender:بھائی بہن|بھائی}},
+{{gender:بھائیوں اور بہنوں|بھائیوں}}, {{gender:باپ دادا|باپوں}} (B, R; L
+keeps باپ دادا plainly), {{gender:آپ سب|سب حضرات}} (25:24).
+
+**Units.**
+{{units:تقریباً ایک کلومیٹر|سبت کے دن کی منزل}} (1:12),
+{{units:تقریباً سینتیس میٹر|بیس پورسے}} and
+{{units:تقریباً ستائیس میٹر|پندرہ پورسے}} (27:28). L keeps the ancient
+units.
+
+### Romans
+
+**Terms.**
+- Righteousness راستبازی; to justify راستباز ٹھہرانا; righteous راستباز.
+- Flesh جسم at L and B (with a decision), گناہ آلود فطرت at R.
+- Slave: غلام at L, خادم at B and R, except where slavery itself is the
+  point (chapter 6), where غلام is used at every level.
+- "May it not be!" ہرگز نہیں! (L, B), بالکل نہیں! (R).
+- Lord of hosts رب الافواج (9:29); Abba ابا (8:15); the potter and the
+  clay کمہار اور مٹی.
+
+**Names.** فیبے، کنخریہ، پرسکہ، اکولہ، اندرنیکس، یونیاہ، ترتیس، گیس،
+اراستس؛ اسپانیہ.
+
+**Address.** Paul's imagined interlocutor is تو at L, and often at every level in
+rebukes. The readers are plural تم.
+
+**Gender settings.** {{gender:بھائیو اور بہنو|بھائیو}},
+{{gender:بھائیوں اور بہنوں|بھائیوں}}, {{gender:بھائی یا بہن|بھائی}},
+{{gender:انسان|آدمی}}, {{gender:انسانوں|آدمیوں}}, {{gender:لوگوں|آدمیوں}},
+{{gender:فرزند|بیٹے}}, {{gender:فرزندوں|بیٹوں}},
+{{gender:بنی اسرائیل|اسرائیل کے بیٹوں}},
+{{gender:بھائیوں اور بہنوں کی سی محبت|برادرانہ محبت}} (12:10).
+
+### 1 Corinthians
+
+**Terms.**
+- Tongues: زبانیں; at L, بیگانہ زبان where Paul means a tongue the
+  hearers do not know. The Lord's Supper عشائے ربانی.
+- Natural (person, body): نفسانی (2:14, 15:44); fleshly جسمانی (L, B).
+- Temple: مقدس (L, B), ہیکل (R) where the believers are the temple.
+- Demons: شیاطین (L), بدروحیں (B, R). Conscience: L sometimes keeps
+  دل or دینی امتیاز, B and R say ضمیر.
+- Slave: غلام at every level in 7:21-23, 9:19 and 12:13, where
+  slavery itself is the point.
+- Sexual immorality حرامکاری (L, B), جنسی گناہ (R). 6:9 follows the
+  English levels' sense at each level.
+- Death as sleep: سو جانا (L), مر جانا (B, R). Marana tha مارن اتا (L).
+
+**Names.** سوستھنیس، خلوئے، کیفا (R پطرس)، کرسپس، گیس، ستفناس، اپلوس،
+تیمتھیس، فرتوناتس، اخیکس، اکولہ، پرسکہ؛ گلتیہ، مکدنیہ، اخیہ، افسس.
+
+**Address.** Paul's singular asides (4:7, 7:16, 7:21, 7:27-28, 8:10-11,
+14:16-17, 15:36) are تو at L and تم at B and R.
+
+**Gender settings.** {{gender:بھائیو اور بہنو|بھائیو}},
+{{gender:بھائیوں اور بہنوں|بھائیوں}}, {{gender:بھائی یا بہن|بھائی}},
+{{gender:بھائی بہن|بھائی}}, {{gender:انسان|آدمی}},
+{{gender:انسانوں|آدمیوں}}, {{gender:لوگ|آدمی}}, {{gender:لوگوں|آدمیوں}},
+{{gender:سب لوگ|سب آدمی}}, {{gender:سب لوگوں|سب آدمیوں}},
+{{gender:نفسانی انسان|نفسانی آدمی}} (2:14), {{gender:دلیر بنو|مردانگی کرو}}
+(16:13).
+
+### 2 Corinthians
+
+**Terms.**
+- Ministry, service: خدمت. Covenant عہد; the veil نقاب (3:13-16).
+- Down payment of the Spirit: بیعانہ (1:22, 5:5).
+- Reconciliation: میل ملاپ (5:18-20).
+- Tablets of flesh گوشت کی تختیاں (3:3); mortal flesh فانی جسم
+  (4:11); thorn in the flesh جسم میں کانٹا at every level (12:7).
+- Super-apostles: افضل رسول (L), بڑے بڑے رسول (B), نام نہاد بڑے بڑے
+  رسول (R).
+- The collection, which Paul calls a grace or a blessing: خیرات or
+  بخشش (L), فضل کا عطیہ or فیاض عطیہ (B, R).
+- Passing or failing the test (13:5-7): مقبول، نامقبول (L).
+- A different spirit (11:4) takes feminine agreement; the Spirit of
+  faith (4:13) is the Holy Spirit and takes masculine agreement.
+
+**Names.** سلوانس، تیمتھیس، ططس، تروآس، مکدنیہ، اخیہ، یہودیہ، آسیہ، بلیعال، حوا، ارتاس، دمشق.
+
+**Gender settings.** As 1 Corinthians, with
+{{gender:بنی اسرائیل|اسرائیل کے بیٹے}} (nominative, 3:7, 3:13).
+
+### Galatians
+
+**Terms.**
+- Children|sons of God and of Abraham: {{gender:فرزند|بیٹے}}, singular
+  {{gender:فرزند|بیٹا}} (3:7, 3:26, 4:5-7). Adoption: لے پالک.
+- Slave and slavery: غلام at every level in 3:28 and 4:1-9, where the
+  contrast with heir and free is the point. Slave woman لونڈی (4:22-31).
+- The flesh: جسم (L, B); R says گناہ آلود فطرت where the sinful
+  nature is meant (5:13-24, 6:8) and the body where circumcision is
+  meant (6:12-13). No flesh (2:16): کوئی بشر (L).
+- Elements of the world: دنیوی ابتدائی باتیں (L), بنیادی قوتیں (B),
+  قوتیں اور قاعدے (R).
+- Guardian (3:24-25): استاد (L), نگران (B, R).
+- Seed, descendant: نسل at every level (3:16, 3:29).
+- Abba: ابا (4:6). Judaism: یہودی طریق (L), یہودی مذہب (B, R).
+
+**Names.** کیفا (R پطرس)، یعقوب، یوحنا، برنباس، ططس، گلتیہ، عرب،
+دمشق، سوریہ، کلکیہ، یہودیہ، انطاکیہ، ہاجرہ، سارہ، اضحاق، کوہ سینا.
+
+**Address.** Paul to Peter (2:14) and to each reader (4:7): تو at L,
+تم at B and R.
+
+### Ephesians
+
+**Terms.**
+- Sons and daughters by adoption (1:5): {{gender:بیٹے بیٹیاں|بیٹے}}.
+- The heavenly places: آسمانی مقام (L, B); R says the heavenly world
+  (1:3, 1:20, 2:6, 3:10, 6:12).
+- Mystery: بھید at every level (1:9, 3:3-9, 5:32, 6:19).
+- Fellow heirs (3:6): ساتھی وارث.
+- The old and new self (4:22-24): پرانی/نئی انسانیت (L), ذات (B, R).
+  The one new humanity of 2:15 is نئی انسانیت.
+- Mature adult (4:13): {{gender:پختہ انسان|پختہ مرد}}.
+- The flesh: جسم (L, B) as in Galatians; R گناہ آلود فطرت (2:3).
+- Slaves (6:5-9): غلام at every level, where slavery is the point;
+  servant of the gospel (3:7) and Tychicus (6:21) خادم.
+- The devil: ابلیس. Armor (6:11-17): ہتھیار (L), زرہ بکتر (B).
+- God's holy people: مقدس لوگ; the holy temple (2:21): مقدس (L, B),
+  ہیکل (R).
+
+**Names.** افسس، تخکس.
+
+### Philippians
+
+**Terms.**
+- Slaves of Christ (1:1) and the form of a slave (2:7): غلام (L),
+  خادم (B, R).
+- The flesh: جسم (L). Where it means bodily life (1:22-24) B says بدن
+  and R staying alive; where it means birth and achievements (3:3-4)
+  B says انسانی خوبیاں and R spells it out.
+- Overseers and deacons (1:1): نگہبان اور خادم.
+- Drink offering (2:17): تپاون (L, B); R explains it as wine poured out
+  with a sacrifice.
+- The mutilation (3:2): کاٹ ڈالنے والے (L), بدن کاٹنے والے (B).
+- Citizenship (3:20): وطن (L), شہریت (B).
+- Imperial guard (1:13): شاہی محافظ دستہ. Caesar's household (4:22):
+  قیصر کے گھر والے (L), شہنشاہ کا گھرانا (B, R).
+
+**Names.** فلپی، فلپیو (vocative)، اپفردتس، یودیہ، سنتخے، کلیمنس،
+بنیمین، مکدنیہ، تھسلنیکے.
+
+**Gender settings.** As Ephesians, with {{gender:سب لوگوں|سب آدمیوں}}
+(4:5) and {{gender:بھائی بہن|بھائی}} (4:21).
+
+### Colossians
+
+**Terms.**
+- Firstborn of all creation (1:15): ساری مخلوقات سے پہلے پیدا ہونے
+  والا (L); پہلوٹھا (B, R), with the sense of first rank. Firstborn from
+  the dead (1:18): پہلوٹھا (L).
+- Fullness (1:19, 2:9): معموری (L, B). Deity (2:9): الوہیت (L).
+- The flesh: جسم (L) where it means bodily presence (2:1, 2:5), B
+  بدن, R in person; جسم (L, B) where it means the sinful nature (2:11,
+  2:13, 2:23), R گناہ آلود فطرت or sinful desires.
+- Elements of the world (2:8, 2:20): as in Galatians, دنیوی ابتدائی
+  باتیں (L), بنیادی قوتیں (B), قوتیں اور قاعدے (R).
+- Bond of debt (2:14): دستاویز.
+- Old and new self (3:9-10): انسانیت (L), ذات (B), زندگی (R).
+- Slaves and masters (3:22-4:1): غلام at every level. Fellow slave
+  (1:7, 4:7) and slave of Christ (4:12): غلام (L), خادم or ہم خدمت (B, R).
+- Barbarian, Scythian (3:11): وحشی، سکوتی.
+
+**Names.** کلسے، لودیکیہ، ہیراپلس، اپفراس، تخکس، انیسمس، ارسترخس،
+مرقس، برنباس، یوستس، لوقا، دیماس، نمفاس، ارخپس.
+
+**Gender settings.** As Ephesians, with {{gender:ہر شخص|ہر آدمی}}
+(1:28) and {{gender:فرزندوں|بیٹوں}} of disobedience (3:6).
+
+### 1 Thessalonians
+
+**Terms.**
+- Serve as slaves (1:9): غلامی کرنا (L); خادم (B, R).
+- Those who have fallen asleep (4:13-15): سو گئے (L, B); R says the
+  believers who have died.
+- His own vessel (4:4): اپنا ظرف (L); بدن (B, R).
+- Orphaned from you (2:17): تم سے یتیم ہو گئے (L), جدا کر دیے گئے (B).
+- Archangel (4:16): مقرب فرشتہ (L, B), بڑا فرشتہ (R). Trumpet: نرسنگا.
+- Breastplate and helmet (5:8): بکتر، خود.
+- The day of the Lord: خداوند کا دن.
+
+**Names.** سلوانس، تیمتھیس، تھسلنیکے، تھسلنیکیوں (oblique)، اتھینے،
+فلپی، مکدنیہ، اخیہ، یہودیہ.
+
+**Gender settings.** As Ephesians, with {{gender:بھائی یا بہن|بھائی}}
+(4:6) and {{gender:فرزند|بیٹے}} of light and of the day (5:5).
+
+### 2 Thessalonians
+
+**Terms.**
+- The man of lawlessness (2:3): بے شرعی کا آدمی (L, B); R spells it
+  out as the man who rebels against all God's laws. The lawless one
+  (2:8): بے شرع. Mystery of lawlessness (2:7): بے شرعی کا بھید.
+- Son of destruction (2:3): ہلاکت کا فرزند (L); B and R say he is
+  bound for destruction.
+- The rebellion (2:3): برگشتگی (L), بڑی بغاوت (B, R).
+- Firstfruits (2:13): پہلا پھل.
+- Disorderly (3:6-11): بے قاعدہ (L), بے ضابطہ (B); R says those who
+  refuse to work.
+
+**Gender settings.** As 1 Thessalonians.
+
+### 1 Timothy
+
+**Terms.**
+- Overseer (3:1-7): نگہبان; R says a leader who watches over the church.
+  Deacons (3:8-13): خادم. Elders (4:14, 5:17-19): بزرگ.
+- Husband of one wife (3:2, 3:12): ایک بیوی کا شوہر (L); B says
+  faithful to his one wife, R only one wife. Wife of one husband (5:9):
+  ایک شوہر کی بیوی (L), شوہر کی وفادار (B, R).
+- Godliness: دین داری (L, B); R says living to please or honor God.
+- Mediator (2:5): درمیانی. Ransom (2:6): فدیہ.
+- Revealed in the flesh (3:16): جسم (L), انسانی بدن (B), انسان بن کر (R).
+- Slaves under the yoke (6:1-2): غلام at every level.
+- Slave traders (1:10): بردہ فروش (L, B).
+- Man of God (6:11): مرد خدا (L, B).
+- The deposit (6:20): امانت (L).
+
+**Names.** تیمتھیس، افسس، مکدنیہ، ہمنیس، سکندر، آدم، حوا، پنطیس
+پیلاطس.
+
+**Address.** Paul to Timothy: تو at L, تم at B and R.
+
+**Gender settings.** {{gender:سب لوگوں|سب آدمیوں}} and
+{{gender:سب لوگ|سب آدمی}} (2:1-4), {{gender:انسانوں|آدمیوں}} (2:5),
+{{gender:سب انسانوں|سب آدمیوں}} (4:10), {{gender:بھائی بہن|بھائی}} (6:2).
+
+### 2 Timothy
+
+**Terms.**
+- Grandmother (1:5): نانی.
+- The deposit (1:12, 1:14): امانت.
+- The Lord's slave (2:24): غلام (L), خادم (B, R).
+- Breathed out by God (3:16): خدا کے الہام سے (L), خدا کا پھونکا ہوا (B).
+- Man of God (3:17): مرد خدا (L).
+- Poured out as a drink offering (4:6): تپاون.
+
+**Names.** لوئس، یونیکے، فوگلس، ہرمگنیس، انیسفرس، ہمنیس، فلیتس، ینیس،
+یمبریس، موسیٰ، انطاکیہ، اکنیم، لسترہ، دیماس، کریسکینس، ططس، دلمتیہ،
+لوقا، مرقس، تخکس، کرپس، تروآس، سکندر، پرسکہ، اکولہ، ارستس، ترفمس،
+میلیتس، یوبولس، پودینس، لینس، کلودیہ.
+
+**Address.** Paul to Timothy: تو at L, تم at B and R.
+
+**Gender settings.** {{gender:لوگوں|آدمیوں}} (2:2, 3:8),
+{{gender:لوگ|آدمی}} (3:2, 3:13), {{gender:بھائی بہن|بھائی}} (4:21).
