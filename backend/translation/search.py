@@ -44,6 +44,7 @@ from collections import Counter
 from typing import NamedTuple
 
 from django.conf import settings
+from django.core.cache import cache
 from django.db import connection, transaction
 from django.utils import timezone
 
@@ -395,6 +396,8 @@ def rebuild(full=False, until=None, separate=False, stop=None):
                              else _rebuild_language(site_build(build_language(lang)), lang, full, stop))
         return changes
     finally:
+        if changes:
+            forget_answers()
         # Records that hold one language's renderings must not outlive the
         # rebuild: anything else reading build_site would find the others empty.
         site_build()
@@ -770,6 +773,47 @@ def suggest(lang, query_terms):
 
 
 # ---- The search ------------------------------------------------------------
+
+# Answers are kept in the cache (settings.CACHES: Redis on Render) until the
+# entries change: a search someone made before, "love" or "John 3:16", is
+# then one cache read instead of the full-text queries. Every key carries
+# the answers' version, which rebuild() replaces whenever it worked on a
+# language, so no answer outlives the entries it came from; the old keys
+# expire or are evicted (the Key Value instance evicts the least recently
+# used). A cache that fails to answer or to keep one only costs the search.
+ANSWER_KEEP = 2 * 86400
+ANSWERS_VERSION = "search.answers"
+
+
+def forget_answers():
+    """Retire every kept answer: the entries changed."""
+    try:
+        cache.set(ANSWERS_VERSION, time.time_ns(), None)
+    except Exception:   # a cache outage must not stop an import
+        pass
+
+
+def kept_search(lang, q, kind=None, offset=0, limit=20, sort="relevance", per=8):
+    """search(), answered from the cache when the same question was asked
+    since the entries last changed."""
+    args = [lang, q, kind, offset, limit, sort, per]
+    try:
+        version = cache.get(ANSWERS_VERSION)
+        if version is None:
+            cache.add(ANSWERS_VERSION, time.time_ns(), None)
+            version = cache.get(ANSWERS_VERSION)
+        key = f"search.a.{version}." + hashlib.sha256(json.dumps(args).encode()).hexdigest()[:32]
+        answer = cache.get(key)
+    except Exception:
+        return search(*args)
+    if answer is None:
+        answer = search(*args)
+        try:
+            cache.set(key, answer, ANSWER_KEEP)
+        except Exception:
+            pass
+    return answer
+
 
 def search(lang, q, kind=None, offset=0, limit=20, sort="relevance", per=8):
     """The API's answer to q on lang's pages. With no kind: the reference
