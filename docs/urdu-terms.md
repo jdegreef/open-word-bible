@@ -499,7 +499,7 @@ rebukes. The readers are plural تم.
 - A different spirit (11:4) takes feminine agreement; the Spirit of
   faith (4:13) is the Holy Spirit and takes masculine agreement.
 
-**Names.** ططس، تروآس، مکدنیہ، اخیہ، آسیہ، بلیعال، حوا، ارتاس، دمشق.
+**Names.** سلوانس، تیمتھیس، ططس، تروآس، مکدنیہ، اخیہ، یہودیہ، آسیہ، بلیعال، حوا، ارتاس، دمشق.
 
 **Gender settings.** As 1 Corinthians, with
 {{gender:بنی اسرائیل|اسرائیل کے بیٹے}} (nominative, 3:7, 3:13).
