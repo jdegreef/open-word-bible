@@ -94,6 +94,7 @@ class SiteTest(unittest.TestCase):
             self.assertEqual(sites["evangelia"]["continue"],
                              build_site.t(lang, "handoff.continue").replace("{site}", "Evangelia"))
 
+    @every_language
     def test_account_page_lists_the_readers_messages(self):
         page = (self.out / "es" / "account" / "index.html").read_text(encoding="utf-8")
         self.assertIn('<section class="set-block" id="my-messages" hidden', page)
@@ -101,6 +102,7 @@ class SiteTest(unittest.TestCase):
         # Book names in the page's language, for the verse links.
         self.assertIn("&quot;JHN&quot;: &quot;Juan&quot;", page)
 
+    @every_language
     def test_admin_page_is_built_in_english_only_and_not_indexed(self):
         page = (self.out / "admin" / "index.html").read_text(encoding="utf-8")
         self.assertIn('<meta name="robots" content="noindex">', page)
@@ -226,6 +228,7 @@ class SiteTest(unittest.TestCase):
         data = self.chapter_data("mrk/16")
         self.assertEqual(data["variants"]["url"], "/articles/when-manuscripts-disagree/")
 
+    @every_language
     def test_chapter_pages_carry_linked_data(self):
         for path, source in (("1ti/5", "SBLGNT"), ("gen/1", "Open Scriptures Hebrew Bible"),
                              ("es/jhn/1", "SBLGNT")):
@@ -726,6 +729,7 @@ class SiteTest(unittest.TestCase):
         self.assertIn("Hebrew interlinear", (self.out / "gen/1/interlinear/index.html").read_text(encoding="utf-8"))
         self.assertFalse((self.out / "es/jhn/1/interlinear").exists())
 
+    @every_language
     def test_topics_have_pages_in_the_languages_that_name_them(self):
         page = (self.out / "topics/anxiety/index.html").read_text(encoding="utf-8")
         self.assertIn("<title>What the Bible says about anxiety · Open Word Bible</title>", page)
@@ -752,6 +756,7 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(build_site.page_fingerprint(a), build_site.page_fingerprint(b))
         self.assertNotEqual(build_site.page_fingerprint(a), build_site.page_fingerprint(a.replace("Text", "Other")))
 
+    @every_language
     def test_404_page_knows_the_books_for_verse_addresses(self):
         lost = (self.out / "404.html").read_text(encoding="utf-8")
         data = json.loads(re.search(r'<script type="application/json" id="owb-lost">(.*?)</script>', lost)[1])
@@ -840,6 +845,7 @@ class SiteTest(unittest.TestCase):
         self.assertIn('href="/about/beliefs/"', nav_menus_in(self.out, "en"))
         self.assertIn('href="/about/beliefs/"', re.search(r"<footer.*?</footer>", page, re.S)[0])
 
+    @every_language
     def test_privacy_and_terms_of_use_pages(self):
         privacy = (self.out / "about" / "privacy" / "index.html").read_text(encoding="utf-8")
         self.assertIn("<h1>Privacy</h1>", privacy)
@@ -951,6 +957,7 @@ class SiteTest(unittest.TestCase):
         self.assertNotIn('data-setting="units"', gen1)
         self.assertIn("{{units:450 feet|300 cubits}}", json.dumps(self.chapter_data("gen/6")["records"]))
 
+    @every_language
     def test_every_book_has_a_readers_edition(self):
         # /<book>/read/ in every language: a section for each chapter, which
         # web/edition.js fills from the verse files; not indexed, since its
@@ -1217,6 +1224,7 @@ class SiteTest(unittest.TestCase):
             self.assertIn(rid, data["paragraphs"], rid)
             self.assertEqual(data["headings"][rid], heading)
 
+    @every_language
     def test_chapter_pages_carry_their_cross_references(self):
         # Every verse on the page with references has them, and only those,
         # in reader numbering: Psalm 3's title is verse 0 and has none.
@@ -1274,6 +1282,7 @@ class SiteTest(unittest.TestCase):
             self.assertIn('type="application/atom+xml"', home)
             self.assertIn(f'href="{build_site.votd_feed_url(lang)}"', home)
 
+    @every_language
     def test_compare_page_and_its_editions(self):
         # One page per language takes the verse from its address; the other
         # Bibles come from a file per chapter, in our verse numbering.
@@ -1315,6 +1324,7 @@ class SiteTest(unittest.TestCase):
             self.assertIn('id="word-data"', page)
         self.assertEqual(self.chapter_data("jhn/3")["word_url"], "/word/")
 
+    @every_language
     def test_every_chapter_has_a_preview_file(self):
         # Cross-reference previews fetch /verses/<BOOK>/<chapter>.json: one
         # for every chapter of the Bible, ours where translated, otherwise
@@ -1746,6 +1756,7 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(build_site.page_texts(records, "fr"), ["en", "fr"])
         self.assertEqual(build_site.page_texts(records[:1], "es"), ["es"])
 
+    @every_language
     def test_chapter_pages_share_what_is_the_same(self):
         # The records and source words are the same on every language's page
         # of a chapter, each language's text on every page that shows it,
@@ -1954,6 +1965,7 @@ class SearchMetadataTest(unittest.TestCase):
         english = self.page(build_site.chapter_url(book, chapter).strip("/"))
         self.assertNotIn(f'hreflang="{lang}" href', english)
 
+    @every_language
     def test_sitemaps_list_each_language_and_its_alternates(self):
         index = (self.out / "sitemap.xml").read_text(encoding="utf-8")
         self.assertIn("<sitemapindex", index)
@@ -1980,6 +1992,7 @@ class SearchMetadataTest(unittest.TestCase):
         for path, kind in kinds.items():
             self.assertEqual(build_site.sitemap_kind(path), kind, path)
 
+    @every_language
     def test_article_is_marked_as_an_article(self):
         article = next(a for a in build_site.load_articles("en") if a["slug"] == "how-reliable-is-the-text")
         page = self.page("articles/how-reliable-is-the-text")
@@ -1991,6 +2004,7 @@ class SearchMetadataTest(unittest.TestCase):
         es = self.ld(self.page("es/articles/how-reliable-is-the-text"), "Article")
         self.assertEqual(es["translationOfWork"]["url"], f"{build_site.SITE_URL}/articles/how-reliable-is-the-text/")
 
+    @every_language
     def test_book_intro_answers_its_questions(self):
         # Each introduction's sections open with the answer, so its page
         # names the questions and gives those opening paragraphs.
@@ -2059,6 +2073,7 @@ class VersePageTest(unittest.TestCase):
         self.assertIn("<h2>What does John 3:16 mean?</h2>", verse)
         self.assertRegex(verse, r'<a class="button ghost" href="/jhn/3/\d+/" rel="prev">')
 
+    @every_language
     def test_a_verse_page_shows_public_domain_bibles_for_comparison(self):
         page = build_site.verse_page("JHN.3.16", "en")
         self.assertIn("<h2>John 3:16 in other translations</h2>", page)

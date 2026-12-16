@@ -115,6 +115,7 @@ class TermPagesTest(unittest.TestCase):
     def read(self, rel):
         return (self.out / rel / "index.html").read_text(encoding="utf-8")
 
+    @every_language
     def test_index_lists_every_term_by_source_language(self):
         for lang in build_site.LANGUAGES:
             prefix = "" if lang == "en" else f"{lang}/"
@@ -154,6 +155,7 @@ class TermPagesTest(unittest.TestCase):
         page = self.read(build_site.term_path(few).strip("/"))
         self.assertRegex(page, r'<details class="term-book" id="[a-z0-9]+" open>')
 
+    @every_language
     def test_many_uses_split_into_a_page_per_book(self):
         term = validate.KEY_TERMS[YHWH]
         self.assertTrue(build_site.term_split(term))
@@ -192,6 +194,7 @@ class TermPagesTest(unittest.TestCase):
             self.assertIn(f'href="{href}"', header)
             self.assertIn(f'href="{href}"', footer)
 
+    @every_language
     def test_reader_cards_link_key_terms(self):
         page = (self.out / "jhn" / "1" / "index.html").read_text(encoding="utf-8")
         data = page_data(page)

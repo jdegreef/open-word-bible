@@ -116,6 +116,7 @@ class LanguagesTest(unittest.TestCase):
         for rel in pages:
             self.assertIn('<html lang="en">', self.read(rel), rel)
 
+    @every_language
     def test_pages_name_each_other_with_hreflang(self):
         home = self.read("es/index.html")
         for lang in build_site.LANGUAGES:
@@ -344,6 +345,7 @@ class LanguagesTest(unittest.TestCase):
                 self.assertTrue(target.is_file() or (target / "index.html").is_file()
                                 or build_site.worker_draws(href), (path, href))
 
+    @every_language
     def test_account_page_speaks_the_page_language(self):
         page = self.read("es/account/index.html")
         m = re.search(r'id="account-text">(.*?)</script>', page, re.S)
@@ -359,6 +361,7 @@ class LanguagesTest(unittest.TestCase):
         self.assertIn(build_site.langs_meta(build_site.LANGUAGES), page)
         self.assertNotIn("/account/", sitemap_text(self.out))
 
+    @every_language
     def test_chapter_strip_and_turns_stay_in_the_language(self):
         page = self.read("es/php/2/index.html")
         strip = re.search(r'<nav class="chapstrip"(.*?)</nav>', page, re.S)[1]
