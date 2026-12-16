@@ -565,3 +565,84 @@ uncertain, with a rendering decision where it first appears.
 | 300 denarii | `{{units:albashin shekara guda|dinari 300}}` |
 | 100 litrai | `{{units:kimanin kilo 32|kimanin litra 100 na Romawa}}` ? |
 | 200 cubits | `{{units:mita 90|kamu 200}}` |
+
+## 14. Added with Acts
+
+Terms and names the Acts drafts settled, beside those of §10-13. "?" marks a
+form drafted as uncertain, with a rendering decision where it first appears.
+
+### Officers and offices
+
+| English | Hausa | Note |
+|---|---|---|
+| centurion | jarumi mai mutum ɗari; plural jarumawa masu mutum ɗari | as in the Gospels (§6) |
+| tribune | shugaban sojoji dubu (L, and B in 24-25); babban hafsa (B, R) | "hafsa" is kept for the tribune only |
+| cohort | rundunar soja; Rundunar Italiya; rundunar Augustus | |
+| proconsul | gwamna | |
+| magistrates (Philippi) | alƙalai (L, B); manyan jamiʼan birnin (R) | |
+| politarchs; town clerk | shugabannin birni; magatakardan birni | |
+| Asiarchs | shugabannin lardin Asiya (L); manyan jamiʼan lardin (B, R) | |
+| the Council (Sanhedrin) | Majalisa | |
+| advocate; appeal | lauya; ɗaukaka ƙara | |
+| His Majesty (the emperor) | Mai Martaba (L); sarkin Roma (B, R) | |
+
+### Church and worship
+
+| English | Hausa | Note |
+|---|---|---|
+| church; churches | ikilisiya; ikilisiyoyi | the civic assembly of 19:32-40 is "taro"; Israel in the wilderness (7:38) is "taron jamaʼa" |
+| apostles; apostleship | manzanni; manzanci | |
+| elders; overseers | dattawa; masu kula ? | |
+| the Way | Hanyar | capital H |
+| Christians | Kiristoci | |
+| Hellenists | Yahudawa masu jin Girkanci (6:1, 9:29); alʼummai masu jin Girkanci (11:20) | as the meaning decisions read them |
+| proselytes | masu shiga addinin Yahudawa | |
+| God-fearers; devout | masu tsoron Allah; masu ibada | |
+| lay hands on | ɗora hannu | |
+| tongues | harsuna | |
+| Pentecost | Fentikos ?; Idin Fentikos (B) | |
+| vow | bakance ? | |
+| sect | ƙungiya | |
+| the Lord's Supper (R, 20:7) | Jibin Ubangiji | |
+| saints | tsarkaka | |
+
+### Names and places
+
+| English | Hausa |
+|---|---|
+| Paul; Saul (Paul); King Saul | Bulus; Shawulu; Saul ? |
+| Barnabas; Silas; Timothy; Stephen; Philip | Barnaba; Sila; Timoti; Istifanus; Filibus |
+| Cornelius; Ananias; Sapphira; Gamaliel | Kornelius; Hananiya; Safira; Gamaliyel |
+| Lydia; Aquila; Priscilla; Apollos | Lidiya; Akila; Biriskila; Afolos |
+| Felix; Festus; Agrippa; Bernice; Drusilla | Filikus; Borkiyus Festus; Agiribas; Barniki; Durusila |
+| Claudius; Claudius Lysias; Tertullus | Kalaudiyus ?; Kalaudiyus Lisiyas ?; Tartulus ? |
+| Tabitha (Dorcas); Matthias; John Mark | Tabita (Dokas); Matiyas; Yohanna Markus |
+| Zeus; Hermes; Artemis | Zafsa ?; Hamisa ?; Artimis ? |
+| Antioch; Damascus; Caesarea; Joppa; Lydda | Antakiya; Dimashƙu; Kaisariya; Yafa; Lidda |
+| Ephesus; Corinth; Athens; Philippi; Thessalonica; Berea | Afisa; Korinti; Atina; Filibi; Tasalonika; Biriya |
+| Macedonia; Achaia; Asia (province); Galatia; Phrygia | Makidoniya; Akaya; lardin Asiya; Galatiya; Firijiya |
+| Pamphylia; Pisidia; Lycaonia; Cilicia; Tarsus | Bamfiliya ?; Bisidiya ?; Likoniya ?; Kilikiya ?; Tarsus |
+| Cyprus; Crete; Malta; Rome; Italy | Kubrus; Karita; Malita; Roma; Italiya |
+| Iconium; Lystra; Derbe; Troas | Ikoniya; Listira; Darbe; Taruwasa |
+| Ethiopia; Candace; eunuch | Habasha; Kandake ?; babani ? |
+| the Areopagus | Areyopagus ? (B, R majalisar Areyopagus) |
+| the Beautiful Gate; Solomon's Porch | Ƙofa Mai Kyau ?; Shirayin Sulemanu |
+| the Sicarii | ʼYan Wuƙa ? |
+
+The other names of the journeys and the voyage (Acts 13-28) are transliterated
+in the same way, each with an uncertain decision where it first appears.
+
+### Other terms
+
+| English | Hausa |
+|---|---|
+| Roman citizen; citizenship | ɗan ƙasar Roma; zama ɗan ƙasa |
+| Roman colony | mazaunar Romawa (L) |
+| magic; magician | sihiri; mai sihiri |
+| exorcists | masu korar aljanu |
+| jailer; stocks | mai gadin kurkuku; turu |
+| judgment seat | kujerar shariʼa (L); dakali (B, R) |
+| theater | gidan wasanni ? |
+| anchor; ship's boat; sandbanks | anga ?; ƙaramin jirgin; tudun yashi |
+| fathoms | `{{units:kimanin mita 37|orgiya 20}}` |
+| a Sabbath day's walk | `{{units:kimanin kilomita ɗaya|tafiyar ranar Asabar}}` |
