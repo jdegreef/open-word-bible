@@ -503,3 +503,25 @@ rebukes. The readers are plural تم.
 
 **Gender settings.** As 1 Corinthians, with
 {{gender:بنی اسرائیل|اسرائیل کے بیٹے}} (nominative, 3:7, 3:13).
+
+### Galatians
+
+**Terms.**
+- Children|sons of God and of Abraham: {{gender:فرزند|بیٹے}}, singular
+  {{gender:فرزند|بیٹا}} (3:7, 3:26, 4:5-7). Adoption: لے پالک.
+- Slave and slavery: غلام at every level in 3:28 and 4:1-9, where the
+  contrast with heir and free is the point. Slave woman لونڈی (4:22-31).
+- The flesh: جسم (L, B); R says گناہ آلود فطرت where the sinful
+  nature is meant (5:13-24, 6:8) and the body where circumcision is
+  meant (6:12-13). No flesh (2:16): کوئی بشر (L).
+- Elements of the world: دنیوی ابتدائی باتیں (L), بنیادی قوتیں (B),
+  قوتیں اور قاعدے (R).
+- Guardian (3:24-25): استاد (L), نگران (B, R).
+- Seed, descendant: نسل at every level (3:16, 3:29).
+- Abba: ابا (4:6). Judaism: یہودی طریق (L), یہودی مذہب (B, R).
+
+**Names.** کیفا (R پطرس)، یعقوب، یوحنا، برنباس، ططس، گلتیہ، عرب،
+دمشق، سوریہ، کلکیہ، یہودیہ، انطاکیہ، ہاجرہ، سارہ، اضحاق، کوہ سینا.
+
+**Address.** Paul to Peter (2:14) and to each reader (4:7): تو at L,
+تم at B and R.
