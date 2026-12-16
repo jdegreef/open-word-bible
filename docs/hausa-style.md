@@ -455,4 +455,5 @@ chapters, with headings and summaries); John drafted 2026-12-03 (all 21
 chapters, with headings and summaries); Acts drafted 2026-12-16 (all 28
 chapters, with headings and summaries); Romans drafted 2026-12-16 (all 16
 chapters, with headings and summaries); 1 Corinthians drafted 2026-12-16
-(all 16 chapters, with headings and summaries). One book per pull request.
+(all 16 chapters, with headings and summaries); 2 Corinthians drafted 2026-12-16 (all
+13 chapters, with headings and summaries). One book per pull request.
