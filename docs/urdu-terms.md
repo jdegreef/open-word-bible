@@ -669,3 +669,22 @@ rebukes. The readers are plural تم.
 
 **Gender settings.** {{gender:لوگوں|آدمیوں}} (2:2, 3:8),
 {{gender:لوگ|آدمی}} (3:2, 3:13), {{gender:بھائی بہن|بھائی}} (4:21).
+
+### Titus
+
+**Terms.**
+- Slave of God (1:1): غلام (L), خادم (B, R). Slaves and masters (2:9-10):
+  غلام at every level.
+- Savior: منجی (L); B and R say نجات دینے والا.
+- Elders (1:5): بزرگ; R says church leaders. Overseer (1:7): نگہبان (L, B).
+- Our great God and Savior Jesus Christ (2:13): one person at every level;
+  بزرگ خدا (L), عظیم خدا (B, R).
+- Washing of regeneration (3:5): نئی پیدائش کا غسل.
+- Lawyer (3:13): عالم شرع.
+
+**Names.** ططس، کریتے، کریتی، ارتماس، تخکس، نیکپلس، زیناس، اپلوس.
+
+**Address.** Paul to Titus: تو at L, تم at B and R.
+
+**Gender settings.** {{gender:لوگوں|آدمیوں}} (1:14, 3:8),
+{{gender:سب لوگوں|سب آدمیوں}} (2:11, 3:2).
