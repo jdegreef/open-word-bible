@@ -624,3 +624,28 @@ rebukes. The readers are plural تم.
   refuse to work.
 
 **Gender settings.** As 1 Thessalonians.
+
+### 1 Timothy
+
+**Terms.**
+- Overseer (3:1-7): نگہبان; R says a leader who watches over the church.
+  Deacons (3:8-13): خادم. Elders (4:14, 5:17-19): بزرگ.
+- Husband of one wife (3:2, 3:12): ایک بیوی کا شوہر (L); B says
+  faithful to his one wife, R only one wife. Wife of one husband (5:9):
+  ایک شوہر کی بیوی (L), شوہر کی وفادار (B, R).
+- Godliness: دین داری (L, B); R says living to please or honor God.
+- Mediator (2:5): درمیانی. Ransom (2:6): فدیہ.
+- Revealed in the flesh (3:16): جسم (L), انسانی بدن (B), انسان بن کر (R).
+- Slaves under the yoke (6:1-2): غلام at every level.
+- Slave traders (1:10): بردہ فروش (L, B).
+- Man of God (6:11): مرد خدا (L, B).
+- The deposit (6:20): امانت (L).
+
+**Names.** تیمتھیس، افسس، مکدنیہ، ہمنیس، سکندر، آدم، حوا، پنطیس
+پیلاطس.
+
+**Address.** Paul to Timothy: تو at L, تم at B and R.
+
+**Gender settings.** {{gender:سب لوگوں|سب آدمیوں}} and
+{{gender:سب لوگ|سب آدمی}} (2:1-4), {{gender:انسانوں|آدمیوں}} (2:5),
+{{gender:سب انسانوں|سب آدمیوں}} (4:10), {{gender:بھائی بہن|بھائی}} (6:2).
