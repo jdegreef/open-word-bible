@@ -482,3 +482,24 @@ rebukes. The readers are plural تم.
 {{gender:سب لوگ|سب آدمی}}, {{gender:سب لوگوں|سب آدمیوں}},
 {{gender:نفسانی انسان|نفسانی آدمی}} (2:14), {{gender:دلیر بنو|مردانگی کرو}}
 (16:13).
+
+### 2 Corinthians
+
+**Terms.**
+- Ministry, service: خدمت. Covenant عہد; the veil نقاب (3:13-16).
+- Down payment of the Spirit: بیعانہ (1:22, 5:5).
+- Reconciliation: میل ملاپ (5:18-20).
+- Tablets of flesh گوشت کی تختیاں (3:3); mortal flesh فانی جسم
+  (4:11); thorn in the flesh جسم میں کانٹا at every level (12:7).
+- Super-apostles: افضل رسول (L), بڑے بڑے رسول (B), نام نہاد بڑے بڑے
+  رسول (R).
+- The collection, which Paul calls a grace or a blessing: خیرات or
+  بخشش (L), فضل کا عطیہ or فیاض عطیہ (B, R).
+- Passing or failing the test (13:5-7): مقبول، نامقبول (L).
+- A different spirit (11:4) takes feminine agreement; the Spirit of
+  faith (4:13) is the Holy Spirit and takes masculine agreement.
+
+**Names.** ططس، تروآس، مکدنیہ، اخیہ، آسیہ، بلیعال، حوا، ارتاس، دمشق.
+
+**Gender settings.** As 1 Corinthians, with
+{{gender:بنی اسرائیل|اسرائیل کے بیٹے}} (nominative, 3:7, 3:13).
