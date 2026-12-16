@@ -6529,8 +6529,8 @@ def compare_page(lang="en"):
 <div class="cmp" id="cmp"></div>
 <p class="fine">{t(lang, "compare.licences")}</p>
 <script type="application/json" id="cmp-data">{blob}</script>
-<script src="{asset("markup.js")}"></script>
-<script src="{asset("compare.js")}"></script>
+<script src="{asset("markup.js")}" defer></script>
+<script src="{asset("compare.js")}" defer></script>
 """
     return page(lang, t(lang, "compare.title"), body, path="/compare/", current="/read/",
                 description=t(lang, "compare.dek"))
