@@ -296,16 +296,28 @@
       status.textContent = "";
       box.removeAttribute("aria-busy");
       if (!records.length) return;
-      chapterData(code, chapter).then(function (data) {
-        // Unless another verse has been asked for since.
-        if (turn.parentNode === box) box.insertBefore(reasons(data, vid), turn);
-      }).catch(function () { /* the wording stands without its reasons */ });
+      // The reasons' files (the chapter's page and records, some 80 KB) are
+      // asked for once the wording is on screen, so they don't share the
+      // connection with what the reader is waiting to see.
+      afterPaint(function () {
+        if (turn.parentNode !== box) return;
+        chapterData(code, chapter).then(function (data) {
+          // Unless another verse has been asked for since.
+          if (turn.parentNode === box) box.insertBefore(reasons(data, vid), turn);
+        }).catch(function () { /* the wording stands without its reasons */ });
+      });
     }).catch(function () {
       box.textContent = "";
       box.appendChild(el("p", "notice", UI.failed));
       status.textContent = UI.failed;
       box.removeAttribute("aria-busy");
     });
+  }
+
+  // fn, once the next frame has been painted.
+  function afterPaint(fn) {
+    if (!window.requestAnimationFrame || document.visibilityState !== "visible") return setTimeout(fn, 0);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(fn, 0); }); });
   }
 
   // The decisions behind our wording of a verse (vid).
