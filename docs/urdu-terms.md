@@ -525,3 +525,23 @@ rebukes. The readers are plural تم.
 
 **Address.** Paul to Peter (2:14) and to each reader (4:7): تو at L,
 تم at B and R.
+
+### Ephesians
+
+**Terms.**
+- Sons and daughters by adoption (1:5): {{gender:بیٹے بیٹیاں|بیٹے}}.
+- The heavenly places: آسمانی مقام (L, B); R says the heavenly world
+  (1:3, 1:20, 2:6, 3:10, 6:12).
+- Mystery: بھید at every level (1:9, 3:3-9, 5:32, 6:19).
+- Fellow heirs (3:6): ساتھی وارث.
+- The old and new self (4:22-24): پرانی/نئی انسانیت (L), ذات (B, R).
+  The one new humanity of 2:15 is نئی انسانیت.
+- Mature adult (4:13): {{gender:پختہ انسان|پختہ مرد}}.
+- The flesh: جسم (L, B) as in Galatians; R گناہ آلود فطرت (2:3).
+- Slaves (6:5-9): غلام at every level, where slavery is the point;
+  servant of the gospel (3:7) and Tychicus (6:21) خادم.
+- The devil: ابلیس. Armor (6:11-17): ہتھیار (L), زرہ بکتر (B).
+- God's holy people: مقدس لوگ; the holy temple (2:21): مقدس (L, B),
+  ہیکل (R).
+
+**Names.** افسس، تخکس.
