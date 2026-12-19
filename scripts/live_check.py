@@ -178,7 +178,9 @@ def check_browser(site, axe_path):
                 if wide > 1:
                     problems.append(f"{path} at {width}px: the page scrolls sideways by {wide}px")
                 if axe and width == 1280:
-                    page.add_script_tag(content=axe)
+                    # Evaluated, not added as a <script> tag: the site's
+                    # Content-Security-Policy refuses inline scripts.
+                    page.evaluate(axe)
                     result = page.evaluate("axe.run({resultTypes: ['violations']})")
                     for v in result["violations"]:
                         findings.append((path, v["impact"] or "", v["id"], len(v["nodes"])))
