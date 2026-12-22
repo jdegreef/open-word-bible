@@ -114,7 +114,11 @@ class PlanSiteTest(unittest.TestCase):
         self.assertIn(f"<title>{mark.name['en']} · {build_site.SITE_NAME}</title>", page)
         # A plan page links only to the languages it is offered in.
         langs = [lang for lang in build_site.LANGUAGES if mark in build_site.available_plans(lang)]
+        # (By its language links: the page is not indexed, so it names no
+        # hreflang alternates, build_site.in_core; English is the page's own.)
         for lang in build_site.LANGUAGES:
+            if lang == "en":
+                continue
             href = build_site.url(lang, "/plans/mark/")
             self.assertEqual(f'href="{href}" hreflang="{lang}"' in page, lang in langs, lang)
         if "es" not in langs:
