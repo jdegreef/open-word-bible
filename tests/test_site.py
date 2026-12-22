@@ -1932,6 +1932,15 @@ class SearchMetadataTest(unittest.TestCase):
         self.assertIn('<section class="popular"', home)
         self.assertIn('href="/jhn/3/"', home)
 
+    def test_one_person_has_one_page(self):
+        for old, new in build_site.MOVED_ENTITY_PAGES.items():
+            moved = self.page(old.strip("/"))
+            self.assertIn(f'<meta http-equiv="refresh" content="0; url={new}">', moved)
+            self.assertNotIn("og:title", moved)
+            self.assertTrue((self.out / new.strip("/") / "index.html").is_file())
+        # King Saul's page is the king's; Saul of Tarsus is on his own page.
+        self.assertNotIn("/act/9/", self.page("names/saul"))
+
     def test_chapter_description_is_its_summary(self):
         summary = build_site.summaries()[("JHN", 3)]["en"]
         description = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', self.page("jhn/3"))[1])

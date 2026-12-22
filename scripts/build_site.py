@@ -4587,6 +4587,25 @@ def link_entities(fragment, lang, seen=None, skip=()):
     return "".join(out)
 
 
+# Pages that were one entity under two names and are now one page: the old
+# address stays as a page that sends readers and crawlers to the new one.
+MOVED_ENTITY_PAGES = {"/names/mary-mother-of-jesus/": "/names/mary-the-mother-of-jesus/",
+                      "/names/john-mark/": "/names/mark/",
+                      "/names/pontius-pilate/": "/names/pilate/"}
+
+
+def moved_page(lang, to):
+    """A page that has moved: a canonical link and an immediate refresh to
+    its new address, which search engines treat as a permanent redirect
+    (the static host has no per-page redirects), and a plain link."""
+    href = html.escape(url(lang, to))
+    full = html.escape(SITE_URL + url(lang, to))
+    return (f'<!DOCTYPE html>\n<html lang="{lang}"><head><meta charset="utf-8"><title>{SITE_NAME}</title>'
+            f'<link rel="canonical" href="{full}">'
+            f'<meta http-equiv="refresh" content="0; url={href}"></head>'
+            f'<body><p><a href="{href}">{full}</a></p></body></html>\n')
+
+
 def entity_languages(path):
     """The languages an entity has a page in (entity_local)."""
     return tuple(lang for lang in LANGUAGES if entity_local(path, lang))
@@ -10832,6 +10851,9 @@ def build(out):
         for path, e in entities()[0].items():
             if lang in entity_languages(path):
                 add(path, entity_page(path, e, lang), sources=entry_sources(path) if lang == "en" else ())
+        for old, new in MOVED_ENTITY_PAGES.items():
+            if lang in entity_languages(new):
+                add(old, moved_page(lang, new), index=False)
         if lang == "en":
             for path, entry in disambiguations().items():
                 add(path, disambiguation_page(path, entry), sources=entry_sources(path))
