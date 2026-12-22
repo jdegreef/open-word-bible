@@ -900,3 +900,34 @@ appears.
 | Euodia; Syntyche; Clement | Yuwodiya ?; Sintike ?; Kilemen ? |
 | Caesar's household | iyalin Kaisar |
 | a Hebrew of Hebrews | Baʼibrane na Ibraniyawa |
+
+## 21. Added with Colossians
+
+Terms and names the Colossians drafts settled, beside those of §10-20; where
+Colossians runs parallel to Ephesians it keeps the §19 wording. "?" marks a
+form drafted as uncertain, with a rendering decision where it first appears.
+
+| English | Hausa | Note |
+|---|---|---|
+| image of the invisible God | surar Allah marar ganuwa (L) | B "surar Allah wanda ba a iya gani" |
+| firstborn of all creation | ɗan fari na dukan halitta | |
+| thrones, dominions, rulers, authorities | kursiyai, sarautai, masu mulki, masu iko | |
+| deity (2:9) | Allahntaka (L) | |
+| philosophy | ilimin falsafa ? | |
+| record of debt | takardar bashi | |
+| elemental principles | ƙaʼidodin farko na duniya (L, B) | as in Galatians 4:3 |
+| joints and ligaments | mahaɗai da jijiyoyi | |
+| self-made worship | bautar da mutum ya zaɓa wa kansa (L) | |
+| fellow slave; fellow prisoner | abokin bauta; abokin ɗauri | |
+| bond (3:14) | ɗauri | |
+| obscene talk; complaint | zancen batsa; korafi | |
+| cousin (4:10) | ɗan ʼyanʼuwan iyaye ? | |
+
+| English | Hausa |
+|---|---|
+| Colossae | Kolosi ? |
+| Epaphras; Onesimus; Demas | Abafaras ?; Unisimus ?; Dimas ? |
+| Nympha; Archippus | Nimfa ?; Arkibus ? |
+| Laodicea; Hierapolis | Lawudikiya ?; Hiyarabolis ? |
+| Scythian | Basikite ? |
+| Jesus called Justus | Yesu wanda ake kira Yustus |
