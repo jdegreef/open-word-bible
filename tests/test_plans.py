@@ -93,7 +93,7 @@ class PlanSiteTest(unittest.TestCase):
                 length = build_site.t(lang, "plans.length", n=len(plan.days))
                 self.assertIn(build_site.localize_digits(length, lang), page)
             self.assertEqual(f"<loc>{build_site.SITE_URL}{build_site.url(lang, '/plans/')}</loc>" in sitemap,
-                             bool(offered), lang)
+                             bool(offered) and build_site.in_core(lang, "/plans/"), lang)
             self.assertIn("data-plan-today", page)
             self.assertIn(build_site.asset("plans.js"), page)
 

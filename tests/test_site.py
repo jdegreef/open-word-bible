@@ -700,12 +700,36 @@ class SiteTest(unittest.TestCase):
         page = (self.out / path / "index.html").read_text(encoding="utf-8")
         self.assertIn('class="verse-decisions"', page)
 
+    def test_google_is_asked_to_index_a_small_core(self):
+        # About 730 English pages and about 120 in each other language
+        # (build_site.in_core); every other page is built, noindex and
+        # names no hreflang links.
+        listed = re.findall(r"<loc>https://openwordbible\.org([^<]*)</loc>", sitemap_text(self.out))
+        english = [p for p in listed if not re.match(r"/[a-z]{2}/", p)]
+        self.assertLess(len(english), 800)
+        self.assertGreater(len(english), 650)
+        self.assertNotIn("/word/g26-agape/", listed)
+        self.assertNotIn("/jhn/3/literal/", listed)
+        self.assertIn("/psa/23/", listed)
+        self.assertNotIn("/oba/1/", listed)
+        page = (self.out / "oba" / "1" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<meta name="robots" content="noindex, follow">', page)
+        self.assertNotIn('<link rel="alternate" hreflang=', page)
+        page = (self.out / "psa" / "23" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<link rel="canonical" href="https://openwordbible.org/psa/23/">', page)
+        if "es" in build_site.LANGUAGES:
+            self.assertIn("/es/psa/23/", listed)
+            self.assertIn('<link rel="alternate" hreflang="es" href="https://openwordbible.org/es/psa/23/">', page)
+            spanish = [p for p in listed if p.startswith("/es/")]
+            self.assertLess(len(spanish), 130)
+
     def test_indexnow_key_and_page_fingerprints(self):
         from indexnow import KEY, MANIFEST
         self.assertEqual((self.out / f"{KEY}.txt").read_text(encoding="utf-8"), KEY)
         marks = json.loads((self.out / MANIFEST).read_text(encoding="utf-8"))
         self.assertIn("/jhn/3/", marks)
-        self.assertIn("/word/g26-agape/", marks)
+        # A word's page is built but not indexed (build_site.in_core).
+        self.assertNotIn("/word/g26-agape/", marks)
         self.assertNotIn("/search/", marks)
         # Every page the sitemaps list, and nothing else: but the pages the
         # Worker draws, which are not files (build_site.WORKER_PAGES).
@@ -2263,7 +2287,11 @@ class EntityPagesTest(unittest.TestCase):
         self.assertIn('href="/names/david/"', self.page("names"))
 
     def test_in_the_sitemap_and_linked_from_the_cards(self):
-        self.assertIn("/names/david/", sitemap_text(self.out))
+        # Only people and places with a full entry are in the sitemap
+        # (build_site.in_core); every name page is still linked.
+        sitemap = sitemap_text(self.out)
+        self.assertIn("/names/simon-peter/", sitemap)
+        self.assertEqual("/names/david/" in sitemap, "/names/david/" in build_site.entries())
         cards = page_data(self.page("1sa/16"))["cards"]["list"]
         self.assertIn("/names/david/", {c.get("href") for c in cards})
 

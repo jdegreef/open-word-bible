@@ -10404,20 +10404,18 @@ def sitemap_kind(path):
     return "pages"
 
 
-# The pages Google is asked to index: about 2,000 in all, while the
+# The pages Google is asked to index, while the
 # translation is an unreviewed AI draft and the site is young. Every other
 # page is still built, linked and readable, but says noindex, names no
 # hreflang alternates and stays out of the sitemaps, so the site is judged
 # by its strongest pages rather than by tens of thousands of look-alike ones
 # (Google's scaled-content policy). English has the deepest core (about
-# 730 pages); every other language its home, Read, the most-read books and
-# the best-known chapters (about 55 pages each).
+# 730 pages); every other language its home, Read, its book pages and the
+# best-known chapters (about 120 pages each): some 3,500 pages in all.
 CORE_HUBS = frozenset({"/", "/read/", "/about/", "/articles/", "/topics/", "/names/", "/glossary/",
                        "/terms/", "/stories/", "/debated/", "/journeys/", "/verse-of-the-day/", "/plans/"})
 CORE_HUBS_OTHER = frozenset({"/", "/read/"})
-CORE_BOOKS_OTHER = frozenset({"GEN", "EXO", "PSA", "PRO", "ISA", "MAT", "MRK", "LUK", "JHN", "ACT", "ROM",
-                              "1CO", "REV"})
-CORE_CHAPTERS_OTHER = 40
+CORE_CHAPTERS_OTHER = 52
 
 
 @functools.cache
@@ -10451,7 +10449,7 @@ def in_core(lang, path):
     if kind == "chapters":
         return path in _core_chapters(english)
     if kind == "books":
-        return english or path.strip("/").upper() in CORE_BOOKS_OTHER
+        return True
     if not english:
         return path in CORE_HUBS_OTHER
     if kind == "articles":
