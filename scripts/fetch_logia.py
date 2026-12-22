@@ -3,7 +3,7 @@ commentary on Logia (logia.faith), so the chapter and verse pages can link
 to what the church has said about them.
 
     python3 scripts/fetch_logia.py                 from logia.faith
-    python3 scripts/fetch_logia.py PATH            from a Logia build's site/api/v1/coverage.json
+    python3 scripts/fetch_logia.py PATH            from a Logia build's site/coverage.json
 
 Logia is a separate site (github.com/jdegreef/logia) whose Bible text is
 this translation, numbered as this translation numbers it. The snapshot is
@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "logia_coverage.json"
-SOURCE = "https://logia.faith/api/v1/coverage.json"
+SOURCE = "https://logia.faith/coverage.json"
 
 
 def main(argv):
