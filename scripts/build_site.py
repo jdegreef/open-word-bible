@@ -7014,21 +7014,36 @@ def resume_link(lang, cls="button"):
             f'{icon(ICONS["book"])}<span>{t(lang, "nav.read")}</span></a>')
 
 
+def offline_book_path(lang):
+    """Where a language's book files list is (offline_book_files), with a
+    version so a changed list is fetched afresh."""
+    digest = hashlib.sha256(offline_book_files(lang).encode()).hexdigest()[:10]
+    return f"/offline-books/{lang}.json?v={digest}"
+
+
+@functools.lru_cache(maxsize=None)
+def offline_book_files(lang):
+    """For each book in lang, the chapters' shared reader data that its pages
+    load (chapter_shared, and chapter_language_data for the languages each
+    page shows), as JSON: web/site.js fetches it when a book is saved. In
+    the Read page's buttons it was 170 KB of every visit."""
+    return json.dumps({book: [u for p in chaps for u in [chapter_shared(p.book, p.chapter)[1]]
+                              + [chapter_language_data(p.book, p.chapter, code)[1]
+                                 for code in page_texts(load_chapter(p.book, p.chapter)[0], lang)]]
+                       for book, chaps in books(lang)}, separators=(",", ":"))
+
+
 def save_button(book, chaps, lang):
     """A book's "Save for offline" button on the Read page: web/site.js
     stores the pages it names in the owb-books cache, which web/sw.js reads
     when there is no connection, and the chapters' shared reader data
-    (chapter_shared, and chapter_language_data for the languages each page
-    loads). Hidden where the browser cannot."""
+    (offline_book_files). Hidden where the browser cannot."""
     pages = json.dumps([url(lang, chapter_url(p.book, p.chapter)) for p in chaps])
-    data = json.dumps([u for p in chaps for u in [chapter_shared(p.book, p.chapter)[1]]
-                       + [chapter_language_data(p.book, p.chapter, code)[1]
-                          for code in page_texts(load_chapter(p.book, p.chapter)[0], lang)]])
     labels = "".join(f' data-{k}="{html.escape(t(lang, "offline." + k))}"'
                      for k in ("save", "saving", "saved", "failed"))
     return (f'<button type="button" class="save-book" hidden data-book="{book}" '
             f'data-name="{html.escape(BOOK_NAMES[book][lang])}" data-pages="{html.escape(pages)}" '
-            f'data-files="{html.escape(data)}"{labels}>'
+            f'data-files-src="{offline_book_path(lang)}"{labels}>'
             f'{icon(ICONS["download"], 16)}<span>{t(lang, "offline.save")}</span></button>')
 
 
@@ -7044,8 +7059,8 @@ def offline_files(lang):
 def read_page(lang="en"):
     """Every book translated so far, a tile each under its testament. A tile
     opens in place (/read/#jhn opens it too, web/site.js): a pill per
-    chapter, the book's page, saving it for offline reading and, folded
-    away, a card per chapter with its opening verse."""
+    chapter, the book's page and saving it for offline reading. (A card per
+    chapter made the page 1.2 MB; the book pages outline the chapters.)"""
     tiles = {"old_testament": [], "new_testament": []}
     for book, chaps in books(lang):
         done, total, progress = book_progress(book, chaps, lang)
@@ -7062,9 +7077,7 @@ def read_page(lang="en"):
             f'{meter(done, total)}</summary>'
             f'<div class="book-open"><div class="chap-pills"{read_label(lang)}>{chapter_pills(chaps, lang, total=total)}</div>'
             f'<p class="book-open-links">{page_link}{save_button(book, chaps, lang)}</p>'
-            f'<details class="previews"><summary>{t(lang, "read.previews")}</summary>'
-            f'<ul class="a-grid">{"".join(passage_card(p.book, p.chapter, lang) for p in chaps)}</ul>'
-            f'</details></div></details></li>')
+            f'</div></details></li>')
     index = "".join(
         f'<section class="book-index-group" aria-labelledby="ix-{key}"><h2 class="label" id="ix-{key}">'
         f'<a href="{url(lang, book_group_url(key.replace("_", "-")))}">{t(lang, "footer." + key)}</a></h2>'
@@ -8948,44 +8961,71 @@ def footnoted_variants():
     return list(by_book.items())
 
 
+VARIANTS_PATH = "/variants/"
+
+
+def variants_book_url(book):
+    return f"{VARIANTS_PATH}{book.lower()}/"
+
+
 def variants_page(lang="en"):
-    """The footnoted text variants, book by book: each verse's reference
-    (linked to the reader), the reading followed and the others."""
-    ui = catalog(lang)
-    groups, jump = [], []
-    english = False  # a note shown in English because it has no current translation
+    """The footnoted text variants: a book a line with its count, each
+    linking to the book's page of them (variants_book_page). One page of
+    every note was over 400 KB."""
+    jump = []
     for book, found in footnoted_variants():
-        name = html.escape(book_name(book, lang))
-        items = []
-        notes = book_notes(book, lang)
-        for r, d in found:
-            ref = refs.parse(r["refs"][0])
-            label = html.escape(verse_name(book, ref.chapter, ref.verse, lang))
-            href = verse_link(book, ref.chapter, ref.verse, lang)
-            where = f'<a href="{href}">{label}</a>' if href else label
-            tr = notes.get(r["id"], {}).get(d["id"])
-            english = english or (lang != "en" and not tr)
-            items.append(f'<li class="variant"><span class="variant-ref">{where}</span> '
-                         f'<span class="variant-note">{note_html(d, lang, tr)}</span></li>')
         count = t(lang, "variants.count_one") if len(found) == 1 else t(lang, "variants.count", n=len(found))
-        code = book.lower()
-        jump.append(f'<li><a href="#{code}">{name}</a></li>')
-        groups.append(f'<section class="variant-book" id="{code}" aria-labelledby="{code}-h">'
-                      f'<h2 id="{code}-h">{name} <span class="fine">{html.escape(count)}</span></h2>'
-                      f'<ul class="variant-list">{"".join(items)}</ul></section>')
-    note = f'<p class="fine">{ui["notes_in_english"]}</p>' if english else ""
+        jump.append(f'<li><a href="{url(lang, variants_book_url(book))}">{html.escape(book_name(book, lang))}</a> '
+                    f'<span class="fine">{html.escape(count)}</span></li>')
+    title = t(lang, "variants.title")
     body = f"""
 <header class="page-head">
-<p class="eyebrow">{t(lang, "variants.title")}</p>
+<p class="eyebrow">{title}</p>
 <h1>{t(lang, "variants.heading")}</h1>
 <p class="dek">{t(lang, "variants.dek")}</p>
 </header>
-<nav class="a-jump" aria-label="{t(lang, "variants.title")}"><ul>{"".join(jump)}</ul></nav>
-{note}
-{"".join(groups)}
+<ul class="variant-books">{"".join(jump)}</ul>
+{breadcrumb_ld(lang, [(SITE_NAME, "/"), (title, VARIANTS_PATH)])}
 """
-    return page(lang, t(lang, "variants.title"), body, path="/variants/", current="/about/",
+    body += collection_ld(lang, title, VARIANTS_PATH, body, within="/")
+    return page(lang, title, body, path=VARIANTS_PATH, current="/about/",
                 description=t(lang, "meta.variants_description"))
+
+
+def variants_book_page(book, found, lang="en"):
+    """One book's footnoted variants: each verse's reference (linked to the
+    reader), the reading followed and the others."""
+    ui = catalog(lang)
+    name = html.escape(book_name(book, lang))
+    items = []
+    english = False  # a note shown in English because it has no current translation
+    notes = book_notes(book, lang)
+    for r, d in found:
+        ref = refs.parse(r["refs"][0])
+        label = html.escape(verse_name(book, ref.chapter, ref.verse, lang))
+        href = verse_link(book, ref.chapter, ref.verse, lang)
+        where = f'<a href="{href}">{label}</a>' if href else label
+        tr = notes.get(r["id"], {}).get(d["id"])
+        english = english or (lang != "en" and not tr)
+        items.append(f'<li class="variant"><span class="variant-ref">{where}</span> '
+                     f'<span class="variant-note">{note_html(d, lang, tr)}</span></li>')
+    count = t(lang, "variants.count_one") if len(found) == 1 else t(lang, "variants.count", n=len(found))
+    note = f'<p class="fine">{ui["notes_in_english"]}</p>' if english else ""
+    title = t(lang, "variants.book_title", book=book_name(book, lang))
+    path = variants_book_url(book)
+    body = f"""
+<header class="page-head">
+<p class="eyebrow"><a href="{url(lang, VARIANTS_PATH)}">{t(lang, "variants.title")}</a></p>
+<h1>{html.escape(title)}</h1>
+<p class="dek">{html.escape(count)}</p>
+</header>
+{note}
+<section class="variant-book" id="{book.lower()}"><ul class="variant-list">{"".join(items)}</ul></section>
+<p class="verse-pages"><a href="{url(lang, VARIANTS_PATH)}">{t(lang, "variants.heading")}</a> ·
+<a href="{book_href(book, lang)}">{name}</a></p>
+{breadcrumb_ld(lang, [(SITE_NAME, "/"), (t(lang, "variants.title"), VARIANTS_PATH), (title, path)])}
+"""
+    return page(lang, title, body, path=path, current="/about/", description=t(lang, "variants.dek"))
 
 
 # A term with more uses than this has each book's list folded away.
@@ -11007,8 +11047,8 @@ class Stages:
 # what these hold for a finished language is never read again; kept, they grew
 # the build by about 95 MB a language and took main to 7.6 GB of Render's 8 GB.
 def release_language_caches():
-    for cached in (book_notes, card_translation, chapter_indexed, reader_shared, article_link, entity_link_table,
-                   topics_by_chapter,
+    for cached in (book_notes, offline_book_files, card_translation, chapter_indexed, reader_shared, article_link,
+                   entity_link_table, topics_by_chapter,
                    search_documents, passages_in, owb_notes.load_notes, owb_notes.load_cards):
         cached.cache_clear()
     gc.collect()
@@ -11055,6 +11095,7 @@ def build(out):
 
         add("/", home_page(lang))
         add("/read/", read_page(lang))
+        write(f"offline-books/{lang}.json", offline_book_files(lang))
         add("/about/", about_page(lang))
         add("/about/beliefs/", beliefs_page(lang))
         if lang == "en":
@@ -11106,7 +11147,9 @@ def build(out):
         plans = available_plans(lang)
         add("/plans/", plans_page(lang, plans), index=bool(plans))
         add("/terms/", terms_page(lang))
-        add("/variants/", variants_page(lang))
+        add(VARIANTS_PATH, variants_page(lang))
+        for book, found in footnoted_variants():
+            add(variants_book_url(book), variants_book_page(book, found, lang))
         for term in validate.KEY_TERMS.values():
             add(term_path(term), term_page(term, lang))
             if term_split(term):
