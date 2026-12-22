@@ -979,3 +979,27 @@ form drafted as uncertain, with a rendering decision where it first appears.
 | strengthen, establish | tabbatar da | kept apart from ƙarfafa (urge) |
 | busybodies | katsalandan (L) ?; shiga harkokin wasu (B, R) | |
 | Lord of peace | Ubangijin salama | |
+
+## 24. Added with 1 Timothy
+
+Terms the 1 Timothy drafts settled, beside those of §10-23. "?" marks a form
+drafted as uncertain, with a rendering decision where it first appears.
+
+| English | Hausa | Note |
+|---|---|---|
+| Timothy; Hymenaeus; Pontius Pilate | Timoti; Hamenayus ?; Buntus Bilatus | |
+| godliness | ibada (L, B) | R follows the English ("girmama Allah") |
+| sound teaching | sahihiyar koyarwa (L, B); koyarwa ta gaskiya (R) | |
+| myths and genealogies | tatsuniyoyi da asalin zuriya | |
+| the saying is trustworthy | maganar nan amintacciya ce | |
+| overseer | mai lura (L); mai kula da ikilisiya (B) ? | |
+| deacons | masu hidimar ikilisiya (L); masu hidima (B) ? | |
+| elders; council of elders | dattawa (sg. dattijo); majalisar dattawa (L) | |
+| widows | gwauraye (sg. gwauruwa) | |
+| mediator; ransom | matsakanci; fansa | |
+| pillar and foundation | ginshiƙi da harsashi | |
+| purity | tsabta | kept apart from tsarki (holiness) |
+| the love of money | son kuɗi | |
+| fight the good fight | fafata kyakkyawar fafatawa (L) | |
+| confess, confession; appearing | furta, furci; bayyanuwa | |
+| the deposit | amana (L); abin da aka danƙa maka (B) | |
