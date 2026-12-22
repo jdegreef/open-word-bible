@@ -4606,6 +4606,12 @@ def moved_page(lang, to):
             f'<body><p><a href="{href}">{full}</a></p></body></html>\n')
 
 
+def is_moved_page(text):
+    """Whether a built page is a moved page's stub (moved_page): a canonical
+    link and an instant refresh, with none of the site's header or footer."""
+    return '<meta http-equiv="refresh" content="0; url=' in text[:600]
+
+
 def entity_languages(path):
     """The languages an entity has a page in (entity_local)."""
     return tuple(lang for lang in LANGUAGES if entity_local(path, lang))
