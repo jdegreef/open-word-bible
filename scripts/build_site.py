@@ -149,12 +149,17 @@ def analytics_tag():
 # The Django API (backend/), for accounts and search. OWB_API_URL points a
 # local build at a local API.
 API_URL = os.environ.get("OWB_API_URL", "https://api.openwordbible.org").rstrip("/")
-# Take Root, the memorization app that carries our text: the address its
-# "Open in Take Root" links go to, with the verse as learned in the query
-# (ref, name, text, lang, level, wording, status, source, back; see
-# takeRootUrl in web/memorize.js). Empty, the site offers no Take Root links
-# and memorizing stays on the site (practice, review, the phone handoff).
-TAKE_ROOT_URL = os.environ.get("OWB_TAKE_ROOT_URL", "").strip()
+# Take Root, the app for learning verses by heart, which carries our text:
+# Open Word Bible is for reading and study, and sends readers there to
+# memorize. Its "Memorize in Take Root" links open Take Root's add-a-verse
+# form filled in (/memorize?translation=&book=&chapter=&verse=; see
+# OWBTakeRoot in web/site.js). Empty, the site offers no Take Root links (the
+# memorize page still names the app).
+TAKE_ROOT_URL = os.environ.get("OWB_TAKE_ROOT_URL", "https://takeroot.bible").strip().rstrip("/")
+# The languages Take Root has our text in, as its translation owb-<lang>
+# (take-root's backend/data/bibles/open-word-bible.json). In another language
+# the link leaves the translation to Take Root (its default for the reader).
+TAKE_ROOT_LANGS = ("en", "es", "fr", "sw", "vi", "ko", "pt", "am", "hi", "ru", "uk", "ja")
 
 # The open-book mark: the favicon, and the logo in the header and footer
 # (where style.css colours it from the current colour mode).
@@ -722,7 +727,8 @@ def page(lang, title, body, path=None, current="", description="", card="site", 
 <meta property="og:image:alt" content="{html.escape(card_alt)}">
 <meta name="twitter:card" content="summary_large_image">{more_og}"""
     here = path if path is not None else unlisted
-    takeroot = f'\n<meta name="owb-takeroot" content="{html.escape(TAKE_ROOT_URL)}">' if TAKE_ROOT_URL else ""
+    takeroot = (f'\n<meta name="owb-takeroot" content="{html.escape(TAKE_ROOT_URL)}" data-langs="{" ".join(TAKE_ROOT_LANGS)}">'
+                if TAKE_ROOT_URL else "")
     if unlisted is not None:
         meta += '\n<meta name="robots" content="noindex">'
     if here is not None:
@@ -819,7 +825,6 @@ def nav_menus(lang):
                               f'<div class="dd-books">{"".join(rows)}</div></div>')
     read = (f'{resume_link(lang, "dd-resume")}<div class="dd-testaments">{"".join(testaments)}</div>'
             f'<div class="dd-alls">{all_link(url(lang, "/plans/"), t(lang, "nav.plans"))}'
-            f'{all_link(url(lang, MEMORIZE_PATH), t(lang, "nav.memorize"))}'
             f'{all_link(url(lang, "/read/"), t(lang, "nav.all_books"))}</div>')
 
     # The first few articles of each section, by their short menu titles;
@@ -2658,10 +2663,8 @@ def reader_shared(lang):
     chapter number. As a script, and its URL."""
     text, digest = shared_script("OWB_LANG", {
         "ui": catalog(lang)["reader.ui"],
-        # Memorizing (web/memorize.js): its text, and the page of the
-        # reader's verses.
+        # The Take Root link (OWBTakeRoot in web/site.js): its text.
         "memory": catalog(lang)["memory.ui"],
-        "memorize_url": url(lang, MEMORIZE_PATH),
         # The levels' names, for Parallel's level of the other language.
         "levelNames": catalog(lang)["levels"],
         "bookRefs": book_refs(lang),
@@ -2937,8 +2940,7 @@ def chapter_page(book, chapter, lang="en"):
   </div>
   </div>
   {control("view", "view", [("0", t(lang, "reader.study")), ("1", t(lang, "reader.reading")),
-                            ("2", t(lang, "reader.parallel")), ("3", t(lang, "reader.interlinear")),
-                            ("4", t(lang, "reader.recall"))], " view-control")}
+                            ("2", t(lang, "reader.parallel")), ("3", t(lang, "reader.interlinear"))], " view-control")}
   {control("verse_numbers", "verse_numbers", [("1", t(lang, "reader.show")), ("0", t(lang, "reader.hide"))], " numbers-control")}
 </div>
 <p class="hint"><span id="hint-presets"></span> <span id="hint-level"></span> <span id="hint-gender"></span> {title_hint} <span id="hint-deity_pronoun"></span> <span id="hint-units"></span> <span id="hint-plural_you"></span> <span id="hint-god_term"></span> <span id="hint-headings"></span> <span id="hint-crossrefs"></span> <span id="hint-red_letter"></span> <span id="hint-view"></span> <span id="hint-verse_numbers"></span></p>
@@ -2980,7 +2982,6 @@ def chapter_page(book, chapter, lang="en"):
 <script src="{reader_shared(lang)[1]}"></script>
 <script src="{chapter_shared(book, chapter)[1]}"></script>
 {own_texts}<script src="{asset("markup.js")}"></script>
-<script src="{asset("memorize.js")}"></script>
 <script src="{asset("reader.js")}"></script>
 </template>
 """
@@ -7205,7 +7206,6 @@ def home_plans(lang="en"):
 def plans_mine_link(lang):
     return (f'<p class="plans-mine-link actions"><a class="button ghost" href="{url(lang, MY_PLANS_PATH)}">'
             f'{icon(ICONS["calendar"], 16)}{t(lang, "plans.make")}</a> '
-            f'<a class="button ghost" href="{url(lang, MEMORIZE_PATH)}#memo-plans-h">{t(lang, "memory.plans_heading")}</a> '
             f'<a class="button ghost" href="{url(lang, "/groups/")}">{t(lang, "plans.together")}</a></p>')
 
 
@@ -8054,7 +8054,6 @@ def home_page(lang="en"):
 <p class="hero-sub">{t(lang, "home.sub")}</p>
 {hero_demo(lang)}
 {plan_today(lang)}
-{home_memory(lang)}
 <p class="actions">{resume_link(lang)}<a class="button" href="{url(lang, "/read/")}">{icon(ICONS["book"])}{t(lang, "home.start")}</a>
 <a class="button ghost hero-how" href="#example-h">{t(lang, "home.how")}</a></p>
 {hero_search(lang)}
@@ -8094,7 +8093,6 @@ def home_page(lang="en"):
 </ul>
 </section>
 {plans_script()}
-<script src="{asset("memorize.js")}" defer></script>
 """
     feed = (f'\n<link rel="alternate" type="application/atom+xml" '
             f'title="{html.escape(SITE_NAME + " · " + t(lang, "home.votd"))}" href="{votd_feed_url(lang)}">')
@@ -10280,111 +10278,38 @@ def lost_books():
     return json.dumps(address_books(), ensure_ascii=False, separators=(",", ":"))
 
 
-# Memorizing (web/memorize.js): the reader's verses to learn, kept in this
-# browser as owb.memory and with their account; what is due for review;
-# and memory plans, a verse or passage a week (data/memory_plans.json).
+# Memorizing is not on this site: Open Word Bible is for reading and study,
+# and Take Root (TAKE_ROOT_URL) is the app for learning verses by heart.
+# /memorize/ stays, so old links and bookmarks still land somewhere useful:
+# it introduces Take Root, and hands over the verses a reader saved here
+# before (owb.memory; web/memorize.js lists them, each with its link).
 MEMORIZE_PATH = "/memorize/"
-MEMORY_PLAN_DATA = ROOT / "data" / "memory_plans.json"
-
-
-@functools.cache
-def load_memory_plans():
-    """Every memory plan in data/memory_plans.json, in its order, each
-    {id, name, verses}."""
-    return [{**p, "verses": [reader_span(v) for v in p["verses"]]}
-            for p in json.loads(MEMORY_PLAN_DATA.read_text(encoding="utf-8"))["plans"]]
-
-
-def reader_span(span):
-    """"PSA.51.3-5" (a verse or a range in one chapter, as content/ numbers
-    them) in reader numbering: "PSA.51.1-3"."""
-    first, _, last = span.partition("-")
-    a = refs.parse(versification.reader_ids(first)[0])
-    if not last:
-        return str(a)
-    b = refs.parse(versification.reader_ids(f"{a.book}.{refs.parse(first).chapter}.{last}")[-1])
-    return f"{a}-{b.verse}" if b.chapter == a.chapter else str(a)
-
-
-def memory_plan_readable(plan, drafted):
-    """Whether every verse of plan is in a chapter drafted whole."""
-    return all((refs.parse(v.split("-")[0]).book, refs.parse(v.split("-")[0]).chapter) in drafted
-               for v in plan["verses"])
-
-
-def memory_plans(lang):
-    drafted = drafted_chapters(lang)
-    return [p for p in load_memory_plans() if memory_plan_readable(p, drafted)]
-
-
-def memory_ref(vid, lang):
-    """"Galatians 5:22–23" for GAL.5.22-23."""
-    first, _, last = vid.partition("-")
-    ref = refs.parse(first)
-    return f"{chapter_book(ref.book, lang)} {ref.chapter}:{ref.verse}" + (f"\u2013{last}" if last else "")
-
-
-def memory_plan_card(plan, lang):
-    weeks = "".join(
-        f'<li class="memo-week" data-week="{html.escape(v)}"><span class="memo-week-n">{t(lang, "memory.week", n=i)}</span>'
-        f'<span class="memo-week-ref">{html.escape(memory_ref(v, lang))}</span></li>'
-        for i, v in enumerate(plan["verses"], 1))
-    return (f'<li class="memo-plan" data-memo-plan="{plan["id"]}" data-verses="{html.escape(json.dumps(plan["verses"]))}">'
-            f'<div class="memo-head"><h3>{html.escape(plan["name"][lang])}</h3>'
-            f'<span class="memo-plan-status hint" aria-live="polite"></span></div>'
-            f'<ol class="memo-weeks">{weeks}</ol>'
-            f'<p class="memo-actions"><button type="button" class="button memo-plan-start">{t(lang, "memory.ui")["plan_start"]}'
-            f'</button></p></li>')
 
 
 def memorize_page(lang="en"):
-    """The reader's verses to memorize (web/memorize.js draws them from
-    owb.memory), what is due for review, and the memory plans offered in
-    lang. A link with ?add=<verse> (the reader's QR code) adds that verse."""
+    """Take Root, for learning verses by heart, and the verses the reader
+    saved to memorize here before, each to open there."""
     order = [b for b, _ in books()]
-    plans = memory_plans(lang)
     data = {"names": {b: chapter_book(b, lang) for b in order},
             "chapters": {b: url(lang, chapter_url(b, 0)).replace("/0/", "/{c}/") for b in order},
-            "source": {b: source_language(b) for b in order},
-            "verses": f"/{VERSES_DIR}/",
-            "levels": {code: catalog(lang)["levels"][code] for code in "LBR"},
-            "plans": {p["id"]: p["name"][lang] for p in plans}}
-    plan_list = (f'<ul class="memo-plans">{"".join(memory_plan_card(p, lang) for p in plans)}</ul>' if plans else
-                 f'<p class="empty">{t(lang, "memory.plans_none")}</p>')
+            "levels": {code: catalog(lang)["levels"][code] for code in "LBR"}}
+    go = (f'<p class="actions"><a class="button" href="{html.escape(TAKE_ROOT_URL)}" rel="noopener">'
+          f'{t(lang, "memory.go")} ↗</a></p>' if TAKE_ROOT_URL else "")
     return page(lang, t(lang, "memory.title"), f"""
 <header class="page-head">
 <p class="eyebrow">{t(lang, "memory.title")}</p>
 <h1>{t(lang, "memory.heading")}</h1>
 <p class="dek">{t(lang, "memory.dek")}</p>
+{go}
 </header>
-<noscript><p class="notice">{t(lang, "memory.noscript")}</p></noscript>
-<section class="memorize" id="memorize" data-memorize="{html.escape(json.dumps(data, ensure_ascii=False))}">
-<p class="notice memo-note" role="status" hidden></p>
-<div class="memo-review" id="review"></div>
-<div class="memo-list"></div>
-<section class="memo-plans-wrap" aria-labelledby="memo-plans-h">
-<h2 id="memo-plans-h">{t(lang, "memory.plans_heading")}</h2>
-<p class="hint">{t(lang, "memory.plans_dek")}</p>
-{plan_list}
-</section>
-<p class="hint memo-kept">{t(lang, "memory.kept")}</p>
+<section class="memorize" id="memorize" data-memorize="{html.escape(json.dumps(data, ensure_ascii=False))}" aria-labelledby="memo-saved-h" hidden>
+<h2 id="memo-saved-h">{t(lang, "memory.saved_heading")}</h2>
+<p class="hint">{t(lang, "memory.saved_dek")}</p>
+<ul class="memo-items"></ul>
 </section>
 <script type="application/json" id="memory-ui">{_ui_json(lang, "memory.ui")}</script>
-<script src="{asset("markup.js")}" defer></script>
 <script src="{asset("memorize.js")}" defer></script>""", path=MEMORIZE_PATH, current="/read/",
                 description=t(lang, "memory.dek"))
-
-
-def home_memory(lang="en"):
-    """The home page's card for verses due for review today (web/memorize.js
-    shows it only when some are)."""
-    ui = {k: catalog(lang)["memory.ui"][k] for k in ("due_count",)}
-    return (f'<section class="memo-due" data-memo-due data-ui="{html.escape(json.dumps(ui, ensure_ascii=False))}" hidden '
-            f'aria-labelledby="memo-due-h"><div class="memo-head"><h2 id="memo-due-h">{t(lang, "memory.home_heading")}</h2>'
-            f'<span class="memo-pill memo-learning memo-due-count"></span></div>'
-            f'<p class="memo-due-ref"></p><p class="memo-due-text"></p>'
-            f'<p class="actions"><a class="button" href="{url(lang, MEMORIZE_PATH)}#review">{t(lang, "memory.home_review")}</a></p>'
-            '</section>')
 
 
 def saved_page(lang="en"):
@@ -10466,10 +10391,10 @@ def service_worker():
     """web/sw.js with the files to keep from the start (the styles, the
     scripts and each language's offline page). Its version is a hash of the
     whole, so a deploy that changes any of them installs a new worker."""
-    shell = [asset(n) for n in ("style.css", "site.js", "search.js", "markup.js", "memorize.js", "reader.js", "plans.js")]
+    shell = [asset(n) for n in ("style.css", "site.js", "search.js", "markup.js", "reader.js", "plans.js")]
     shell += ["/favicon.svg", sprite()[1], "/manifest.webmanifest"] + [url(lang, "/offline/") for lang in LANGUAGES]
     offline = {("" if lang == "en" else lang): url(lang, "/offline/") for lang in LANGUAGES}
-    current = [asset(n) for n in ("style.css", "site.js", "search.js", "markup.js", "memorize.js", "reader.js", "account.js", "plans.js",
+    current = [asset(n) for n in ("style.css", "site.js", "search.js", "markup.js", "reader.js", "account.js", "plans.js",
                                   "compare.js", "word.js", "saved.js", "groups.js", "edition.js")]
     current += [word_uses()[1]] + [search_ui_url(lang) for lang in LANGUAGES]
     current += [plans_json_url(lang) for lang in LANGUAGES]
@@ -10939,7 +10864,7 @@ def release_language_caches():
 
 
 def build(out):
-    for cached in (_chapters, chapter_has, load_memory_plans, load_intro, book_languages, status_counts, _book_records, reader_verse_starts, _chapter_words, _reader_book_words, chapter_verses, versification_chapter_verses, book_reader_verses, _all_records, nav_menus, footer_links, passages, asset, served_web_file, translated_verses, catalog, book_refs, name_cards, term_uses,
+    for cached in (_chapters, chapter_has, load_intro, book_languages, status_counts, _book_records, reader_verse_starts, _chapter_words, _reader_book_words, chapter_verses, versification_chapter_verses, book_reader_verses, _all_records, nav_menus, footer_links, passages, asset, served_web_file, translated_verses, catalog, book_refs, name_cards, term_uses,
                    search_documents, word_uses, series_numbers, chapter_articles, load_plans, plans_json, plans_json_url,
                    downloads, download_listing, chapter_shared, reader_shared, article_link, places, places_more, journeys, basemap_file, entries, entry_relations,
                    book_notes, article_links, _articles_in, passages_in, card_translation, owb_notes.load_notes, owb_notes.load_cards,

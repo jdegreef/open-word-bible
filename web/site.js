@@ -1106,11 +1106,37 @@ window.OWBRenumber = (function () {
   return { ready: ready, copy: copy };
 })();
 
+// Take Root, the app for learning verses by heart (TAKE_ROOT_URL in
+// scripts/build_site.py, as <meta name="owb-takeroot">). Open Word Bible
+// is for reading and study; memorizing happens there. url() opens Take
+// Root's add-a-verse form filled in with the verse (a range: its first
+// verse), in our translation where Take Root has the language; "" where the
+// page names no address.
+window.OWBTakeRoot = (function () {
+  "use strict";
+  function meta() { return document.querySelector('meta[name="owb-takeroot"]'); }
+  function base() {
+    var m = meta();
+    return m && m.content ? m.content : "";
+  }
+  // id is "GAL.6.14" or "GAL.6.14-16"; lang the language read.
+  function url(id, lang) {
+    var root = base(), m = /^([1-4A-Z]{3})\.(\d{1,3})\.(\d{1,3})(?:-\d{1,3})?$/.exec(id || "");
+    if (!root || !m) return "";
+    var q = new URLSearchParams(), langs = (meta().getAttribute("data-langs") || "").split(" ");
+    if (langs.indexOf(lang) >= 0) q.set("translation", "owb-" + lang);
+    q.set("book", m[1]);
+    q.set("chapter", String(+m[2]));
+    q.set("verse", String(+m[3]));
+    return root + "/memorize?" + q.toString();
+  }
+  return { base: base, url: url };
+})();
+
 // Sync for a signed-in reader (backend accounts/reading.py): bookmarks,
 // highlights, notes and collections (owb.marks), passage notes (owb.notes),
 // the word list (owb.words), the reading place (owb.place), reading-plan
 // progress (owb.plans, web/plans.js), the reader's own plans (owb.myplans),
-// the verses they are memorizing (owb.memory, web/memorize.js)
 // and the reader's settings (owb.settings, web/reader.js) go to the account
 // and come back merged, the latest change to each verse, note, word and plan
 // winning, and the latest copy of the settings, so they follow the reader
@@ -1120,6 +1146,9 @@ window.OWBRenumber = (function () {
 // after a mark, a plan or a setting changes, on signing in, and, as best it
 // can, when the page is hidden.
 // Offline, or signed out, everything stays in this browser as before.
+// Verses saved to memorize before memorizing moved to Take Root
+// (owb.memory) are no longer sent, but still come back from the account,
+// so the memorize page (web/memorize.js) can hand them over on any device.
 (function () {
   "use strict";
   var meta = document.querySelector('meta[name="owb-api"]');
@@ -1149,7 +1178,7 @@ window.OWBRenumber = (function () {
     return JSON.stringify({ marks: read("owb.marks", {}), place: read("owb.place", null),
                             plans: read("owb.plans", null), settings: settings(),
                             notes: read("owb.notes", {}), words: read("owb.words", {}),
-                            myplans: read("owb.myplans", {}), memory: read("owb.memory", {}),
+                            myplans: read("owb.myplans", {}),
                             // Moved to NIV numbers (OWBRenumber above), or not yet.
                             numbering: moved() ? "niv" : undefined });
   }
@@ -1237,7 +1266,7 @@ window.OWBRenumber = (function () {
   }
 
   function soon() { clearTimeout(timer); timer = setTimeout(sync, 1500); }
-  ["owb:marks", "owb:notes", "owb:words", "owb:myplans", "owb:memory"].forEach(function (e) { document.addEventListener(e, soon); });
+  ["owb:marks", "owb:notes", "owb:words", "owb:myplans"].forEach(function (e) { document.addEventListener(e, soon); });
   document.addEventListener("owb:plans-change", soon);
   document.addEventListener("owb:settings", soon);
   document.addEventListener("owb:account", function () { stopped = false; sync(); });
