@@ -2378,7 +2378,9 @@ def last_modified(paths):
 def chapter_sources(book, chapter):
     """The files a chapter page is made from that change with its text: its
     passages' records, and the book's headings and summaries."""
-    return tuple(book_chapter_files(book).get(chapter, []) + [f"data/headings/{book}.json", f"data/summaries/{book}.json"])
+    study = [f"data/study/{book}.json"] if (ROOT / "data" / "study" / f"{book}.json").is_file() else []
+    return tuple(book_chapter_files(book).get(chapter, []) + [f"data/headings/{book}.json", f"data/summaries/{book}.json"]
+                 + study)
 
 
 @functools.cache
@@ -2781,6 +2783,9 @@ def chapter_page(book, chapter, lang="en"):
             # Who speaks, where the voice changes (data/speakers/, a pilot: Job, Jeremiah).
             "speakers": speakers.labels(book, [r["id"] for r in records], lang),
             "questions": chapter_questions(book, chapter) if lang == "en" else [],
+            # Study notes (data/study/; English pages), drawn under their
+            # paragraphs in the Study view (reader.js drawStudy).
+            "study": chapter_study(book, chapter) if lang == "en" else [],
             # Roughly when (data/timeline.json; English pages, as the timeline is).
             "when": ({**chapter_when(book, chapter), "href": f"{TIMELINE_PATH}#{chapter_when(book, chapter)['era_id']}"}
                      if lang == "en" and chapter_when(book, chapter) else None),
@@ -2872,6 +2877,10 @@ def chapter_page(book, chapter, lang="en"):
     red_letter = ("\n  " + control("words_of_jesus", "red_letter", [("0", t(lang, "reader.black")),
                                                                      ("1", t(lang, "reader.red"))])
                   if any("wj" in r for r in records) else "")
+    # Study notes only where the chapter has them (English pages).
+    study_control = ("\n  " + control("study_notes", "study_notes", [("0", t(lang, "reader.show")),
+                                                                     ("1", t(lang, "reader.hide"))])
+                     if lang == "en" and chapter_study(book, chapter) else "")
     # Presets set several choices at once (web/reader.js PRESETS); the
     # reader's own saved presets are drawn under them by reader.js.
     preset_buttons = "".join(f'<button type="button" data-preset="{name}">{t(lang, "reader.preset_" + name)}</button>'
@@ -2896,7 +2905,7 @@ def chapter_page(book, chapter, lang="en"):
   {title_control}
   {pronouns}{god}{units}{plural}
   {control("headings", "headings", [("0", t(lang, "reader.show")), ("1", t(lang, "reader.hide"))])}
-  {control("crossrefs", "crossrefs", [("0", t(lang, "reader.show")), ("1", t(lang, "reader.hide"))])}{red_letter}
+  {control("crossrefs", "crossrefs", [("0", t(lang, "reader.show")), ("1", t(lang, "reader.hide"))])}{red_letter}{study_control}
   </div>
   </div>
   {control("view", "view", [("0", t(lang, "reader.study")), ("1", t(lang, "reader.reading")),
@@ -2919,6 +2928,7 @@ def chapter_page(book, chapter, lang="en"):
     <div class="xr-margin" id="xr-margin"></div>
     {reader_bars(records, lang, source, data)}
     <div class="text" id="text">{text}</div>
+    {chapter_study_html(book, chapter, lang)}
     {chapter_notes(records, chapter, lang, words)}
     {chapter_crossrefs_html(records, chapter, lang)}
     {plan_bar(book, chapter, lang)}
@@ -3139,6 +3149,7 @@ def book_page(book, lang="en"):
 <div class="article-body">
 {article_html(intro["body"], None, lang, lang)}
 </div>
+{book_study_outline(book, lang)}
 <section aria-labelledby="book-chapters-h">
 <h2 id="book-chapters-h">{ui["chapters"]}</h2>
 <ol class="book-outline">{"".join(outline)}</ol>
@@ -6785,6 +6796,64 @@ def plan_dek(plan, lang="en"):
     books_ = {b for day in plan.days for b, _ in day}
     lead = f"{plan_books(plan, lang)} &middot; " if len(books_) > 1 else ""
     return lead + plan_length(plan, lang)
+
+
+@functools.cache
+def study_book(book):
+    """A book's study notes and outline (data/study/<BOOK>.json), or None.
+    English only, and AI drafts until a named reviewer approves them
+    (docs/study-notes.md)."""
+    path = ROOT / "data" / "study" / f"{book}.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+
+
+def chapter_study(book, chapter):
+    """A chapter's study notes, in verse order: [{"start", "end", "title",
+    "text"}], or []."""
+    data = study_book(book)
+    return [{**n, "title": smart_quotes(n["title"]), "text": smart_quotes(n["text"])}
+            for n in (data["notes"].get(str(chapter), []) if data else [])]
+
+
+def chapter_study_html(book, chapter, lang):
+    """The chapter's study notes as a block under the text, for readers
+    without JavaScript and for search engines. reader.js hides it and draws
+    each note under its paragraph instead."""
+    notes = chapter_study(book, chapter) if lang == "en" else []
+    if not notes:
+        return ""
+    ui = catalog(lang)["reader.ui"]
+    rows = []
+    for n in notes:
+        span = str(n["start"]) if n["start"] == n["end"] else f'{n["start"]}\u2013{n["end"]}'
+        rows.append(f'<div class="study-note" id="study-{chapter}-{n["start"]}-{n["end"]}"><p class="study-head">'
+                    f'<a class="study-ref" href="#v{n["start"]}">{chapter}:{span}</a> '
+                    f'<strong>{html.escape(n["title"])}</strong></p><p>{html.escape(n["text"])}</p></div>')
+    return (f'<section class="study-static" id="study-static" aria-labelledby="study-static-h">'
+            f'<h2 id="study-static-h">{html.escape(ui["study_title"])}</h2>{"".join(rows)}'
+            f'<p class="fine">{html.escape(ui["study_draft"])}</p></section>')
+
+
+def book_study_outline(book, lang):
+    """On a book page: the outline of the book from its study notes
+    (data/study/), English only, each part linked to where it starts."""
+    data = study_book(book) if lang == "en" else None
+    if not data or not data.get("outline"):
+        return ""
+    ui = catalog(lang)["book_page"]
+    name = BOOK_NAMES[book][lang]
+
+    def item(part):
+        c1, v1 = part["start"].split(".")
+        c2, v2 = part["end"].split(".")
+        span = f"{c1}:{v1}\u2013{v2}" if c1 == c2 else f"{c1}:{v1}\u2013{c2}:{v2}"
+        href = f'{url(lang, chapter_url(book, int(c1)))}#v{v1}'
+        inner = "".join(item(p) for p in part.get("parts", []))
+        return (f'<li><a href="{href}">{html.escape(smart_quotes(part["title"]))}</a> <span class="outline-span">{name} {span}</span>'
+                f'{f"<ol>{inner}</ol>" if inner else ""}</li>')
+    return (f'<section aria-labelledby="book-structure-h"><h2 id="book-structure-h">{ui["outline"]}</h2>'
+            f'<ol class="study-outline">{"".join(item(p) for p in data["outline"])}</ol>'
+            f'<p class="fine">{ui["outline_note"]}</p></section>')
 
 
 def chapter_questions(book, chapter):
