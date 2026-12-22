@@ -979,3 +979,53 @@ form drafted as uncertain, with a rendering decision where it first appears.
 | strengthen, establish | tabbatar da | kept apart from ƙarfafa (urge) |
 | busybodies | katsalandan (L) ?; shiga harkokin wasu (B, R) | |
 | Lord of peace | Ubangijin salama | |
+<<<<<<< HEAD
+=======
+
+## 24. Added with 1 Timothy
+
+Terms the 1 Timothy drafts settled, beside those of §10-23. "?" marks a form
+drafted as uncertain, with a rendering decision where it first appears.
+
+| English | Hausa | Note |
+|---|---|---|
+| Timothy; Hymenaeus; Pontius Pilate | Timoti; Hamenayus ?; Buntus Bilatus | |
+| godliness | ibada (L, B) | R follows the English ("girmama Allah") |
+| sound teaching | sahihiyar koyarwa (L, B); koyarwa ta gaskiya (R) | |
+| myths and genealogies | tatsuniyoyi da asalin zuriya | |
+| the saying is trustworthy | maganar nan amintacciya ce | |
+| overseer | mai lura (L); mai kula da ikilisiya (B) ? | |
+| deacons | masu hidimar ikilisiya (L); masu hidima (B) ? | |
+| elders; council of elders | dattawa (sg. dattijo); majalisar dattawa (L) | |
+| widows | gwauraye (sg. gwauruwa) | |
+| mediator; ransom | matsakanci; fansa | |
+| pillar and foundation | ginshiƙi da harsashi | |
+| purity | tsabta | kept apart from tsarki (holiness) |
+| the love of money | son kuɗi | |
+| fight the good fight | fafata kyakkyawar fafatawa (L) | |
+| confess, confession; appearing | furta, furci; bayyanuwa | |
+| the deposit | amana (L); abin da aka danƙa maka (B) | |
+>>>>>>> f3a62f88d9a71134afb9d73678954e7fb196d42c
+
+## 25. Added with 2 Timothy
+
+Terms the 2 Timothy drafts settled, beside those of §10-24. "?" marks a form
+drafted as uncertain, with a rendering decision where it first appears.
+
+| English | Hausa | Note |
+|---|---|---|
+| Lois; Eunice; Phygelus; Hermogenes; Philetus | Loyis ?; Afiniki ?; Fijelus ?; Hamojenis ?; Filitus ? | |
+| Onesiphorus; Jannes and Jambres | Onisiforus ?; Yannis da Yambiris ? | |
+| Crescens; Dalmatia; Carpus | Kiresens ?; Dalmatiya ?; Karbus ? | |
+| Eubulus; Pudens; Linus; Claudia | Yubulus ?; Budes ?; Linus ?; Kalaudiya ? | |
+| Troas; Miletus; Prisca; Erastus | Taruwasa; Miletus; Biriskila; Irastus | as in Acts and Romans |
+| God-breathed | Allah ne ya hura shi (L); daga numfashin Allah ya fito (B, R) | |
+| sacred writings | rubuce-rubuce masu tsarki (L); littattafai masu tsarki (B) | |
+| sound words | sahihan maganganu (L) | |
+| fan into flame | ka hura ... ta ci wuta (L); ka rura wutar baiwa (B) | |
+| spirit of fear; self-control | ruhun tsoro; kamun kai | |
+| crown (of righteousness) | rawani (rawanin adalci) ? | alternative kambi |
+| evangelist; impostors | mai shelar bishara; mayaudara | |
+| itching ears | kunnuwansu suna ƙaiƙayi | |
+| drink offering; departure (death) | hadaya ta sha; tafiya | |
+| cloak; parchments | alkyabba; takardun fata | |
