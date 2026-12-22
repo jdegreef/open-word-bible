@@ -76,6 +76,8 @@ class SiteTest(unittest.TestCase):
         # Every page knows the API and has the header's account menu.
         for path in self.out.rglob("index.html"):
             text = path.read_text(encoding="utf-8")
+            if build_site.is_moved_page(text):
+                continue   # a moved page's stub only sends the reader on
             self.assertIn(f'<meta name="owb-api" content="{build_site.API_URL}">', text, path)
             lang = re.search(r'<html lang="([a-z]+)"[ >]', text)[1]
             self.assertIn(f'<a class="sign-in-btn" href="{build_site.url(lang, "/login/")}" data-login>', text, path)
@@ -1948,6 +1950,15 @@ class SearchMetadataTest(unittest.TestCase):
         home = (self.out / "index.html").read_text(encoding="utf-8")
         self.assertIn('<section class="popular"', home)
         self.assertIn('href="/jhn/3/"', home)
+
+    def test_one_person_has_one_page(self):
+        for old, new in build_site.MOVED_ENTITY_PAGES.items():
+            moved = self.page(old.strip("/"))
+            self.assertIn(f'<meta http-equiv="refresh" content="0; url={new}">', moved)
+            self.assertNotIn("og:title", moved)
+            self.assertTrue((self.out / new.strip("/") / "index.html").is_file())
+        # King Saul's page is the king's; Saul of Tarsus is on his own page.
+        self.assertNotIn("/act/9/", self.page("names/saul"))
 
     def test_chapter_description_is_its_summary(self):
         summary = build_site.summaries()[("JHN", 3)]["en"]
