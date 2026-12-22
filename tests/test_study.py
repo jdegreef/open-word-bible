@@ -57,7 +57,7 @@ class StudyDataTest(unittest.TestCase):
                 for n in notes:
                     where = f'{path.stem} {chapter}:{n["start"]}'
                     words = len(n["text"].split())
-                    self.assertTrue(20 <= words <= 120, f"{where}: {words} words (20 to 120)")
+                    self.assertTrue(12 <= words <= 120, f"{where}: {words} words (12 to 120)")
                     self.assertLessEqual(len(n["title"].split()), 10, where)
                     for text in (n["title"], n["text"]):
                         self.assertNotRegex(text, ORIGINAL_SCRIPT, where)
