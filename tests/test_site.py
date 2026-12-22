@@ -1391,6 +1391,7 @@ class SiteTest(unittest.TestCase):
 
     def test_summary_stands_under_the_title(self):
         page = (self.out / "1ti" / "5" / "index.html").read_text(encoding="utf-8")
+        page = re.sub(r'<a class="ent-link"[^>]*>([^<]*)</a>', r"\1", page)
         summary = html.escape(build_site.summaries()[("1TI", 5)]["en"])
         self.assertRegex(page, r'<h1 id="title"><span id="title-name">[^<]*</span>'
                                r'(<span class="title-story">[^<]*</span>)?</h1>\s*<p class="chapter-summary">'
@@ -1926,6 +1927,17 @@ class SearchMetadataTest(unittest.TestCase):
         self.assertIn("<title>Song of Songs (Song of Solomon): summary", self.page("sng"))
         self.assertIn("<title>Hesed meaning: loyal love in the Bible", self.page("terms/hesed"))
         self.assertIn("<title>Who was Nicodemus in the Bible?", self.page("names/nicodemus"))
+
+    def test_text_links_the_people_it_names(self):
+        page = self.page("jhn/3")
+        self.assertRegex(page, r'<p class="chapter-summary">[^<]*'
+                               r'<a class="ent-link" href="/names/nicodemus/">Nicodemus</a>')
+        self.assertIn('class="verse-pages chapter-topics"', page)
+        # The book of Matthew is not Matthew the apostle.
+        self.assertNotIn('class="ent-link" href="/names/matthew/"', self.page("rut"))
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<section class="popular"', home)
+        self.assertIn('href="/jhn/3/"', home)
 
     def test_chapter_description_is_its_summary(self):
         summary = build_site.summaries()[("JHN", 3)]["en"]
