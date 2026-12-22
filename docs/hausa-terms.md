@@ -829,3 +829,74 @@ decision where it first appears.
 | Galatians | Galatiyawa (R mutanen Galatiya) |
 | Hagar | Hajaratu ? |
 | Arabia; Mount Sinai | Arabiya; Dutsen Sinaʼi |
+
+## 19. Added with Ephesians
+
+Terms the Ephesians drafts settled, beside those of §10-18. "?" marks a form
+drafted as uncertain, with a rendering decision where it first appears.
+
+| English | Hausa | Note |
+|---|---|---|
+| in the heavenly places | a sammai (L, B); duniyar sama (R) | |
+| the Beloved | Ƙaunataccen | |
+| seal; down payment | sa hatimi; jingina (L, B), kuɗin gaba (R) | |
+| rulers, authorities, powers, dominions (1:21) | masu mulki, masu iko, ikoki, masu sarauta | |
+| head (of the body) | kai | |
+| the fullness | cikar | |
+| walk (way of life) | yi tafiya (L); yi rayuwa (B, R) | |
+| prince of the power of the air | mai mulkin ikon sararin sama (L) | |
+| the dividing wall | katangar da ta raba | |
+| one new man | sabon mutum ɗaya | |
+| resident aliens; household | masu zaman baƙunci (L); iyali | |
+| stewardship | wakilci | |
+| prisoner | ɗan kurkuku | |
+| humility | ƙasƙantar da kai | |
+| evangelists; shepherds | masu shelar bishara; makiyaya | |
+| old self; new self | tsohon mutum, sabon mutum (L); tsohon hali, sabon hali (B, R) | |
+| put off; put on | tuɓe; yafa | |
+| grieve the Spirit | ɓata wa Ruhu rai | |
+| coarse joking | barkwancin batsa ? | |
+| psalms, hymns, spiritual songs | zabura, waƙoƙin yabo, waƙoƙi na ruhaniya | |
+| submit, obey | yi biyayya ga | |
+| wives; husbands | mata; mazaje | |
+| wrinkle | yamutsi ? | |
+| masters | iyayengiji | lower case |
+| the armour of God | makaman yaƙi na Allah (L); sulken Allah (B, R) | |
+| breastplate; belt; shield; helmet | sulken ƙirji; ɗamara; garkuwa ?; hular kwano | |
+| world-rulers of this darkness | masu mulkin duniyar duhun nan | |
+| ambassador | jakada | |
+
+## 20. Added with Philippians
+
+Terms and names the Philippians drafts settled, beside those of §10-19. "?"
+marks a form drafted as uncertain, with a rendering decision where it first
+appears.
+
+| English | Hausa | Note |
+|---|---|---|
+| overseers; deacons | masu kula; masu hidima | |
+| partnership | tarayya | |
+| the praetorium (guard) | masu tsaron fada ? | |
+| live as citizens; citizenship | zama na ʼyan ƙasa; zama ʼyan ƙasa | |
+| form of God; form of a slave | surar Allah; surar bawa | |
+| emptied himself | ya wofintar da kansa | |
+| every knee | kowace gwiwa | |
+| messenger (2:25) | ɗan saƙo (L); ɗan aike (B) | as in 2 Corinthians 8:23 |
+| drink offering | hadaya ta sha | |
+| full knowledge | cikakken sani | kept apart from ilimi |
+| dogs; mutilation | karnuka; yankan jiki (L) | |
+| dung | taki | |
+| goal; prize; upward call | manufa; kyauta; kiran Allah na sama (L) | |
+| book of life | littafin rai | |
+| true yokefellow | amintaccen abokin karkiya (L); abokin aiki (B, R) ? | |
+| virtue | nagarta | |
+| contentment | wadar zuci | |
+| for ever and ever | har abada abadin | |
+
+| English | Hausa |
+|---|---|
+| Philippians | Filibiyawa (R mutanen Filibi) |
+| Epaphroditus | Abafaroditus ? |
+| Euodia; Syntyche; Clement | Yuwodiya ?; Sintike ?; Kilemen ? |
+| Caesar's household | iyalin Kaisar |
+| a Hebrew of Hebrews | Baʼibrane na Ibraniyawa |
