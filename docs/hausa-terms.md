@@ -829,3 +829,153 @@ decision where it first appears.
 | Galatians | Galatiyawa (R mutanen Galatiya) |
 | Hagar | Hajaratu ? |
 | Arabia; Mount Sinai | Arabiya; Dutsen Sinaʼi |
+
+## 19. Added with Ephesians
+
+Terms the Ephesians drafts settled, beside those of §10-18. "?" marks a form
+drafted as uncertain, with a rendering decision where it first appears.
+
+| English | Hausa | Note |
+|---|---|---|
+| in the heavenly places | a sammai (L, B); duniyar sama (R) | |
+| the Beloved | Ƙaunataccen | |
+| seal; down payment | sa hatimi; jingina (L, B), kuɗin gaba (R) | |
+| rulers, authorities, powers, dominions (1:21) | masu mulki, masu iko, ikoki, masu sarauta | |
+| head (of the body) | kai | |
+| the fullness | cikar | |
+| walk (way of life) | yi tafiya (L); yi rayuwa (B, R) | |
+| prince of the power of the air | mai mulkin ikon sararin sama (L) | |
+| the dividing wall | katangar da ta raba | |
+| one new man | sabon mutum ɗaya | |
+| resident aliens; household | masu zaman baƙunci (L); iyali | |
+| stewardship | wakilci | |
+| prisoner | ɗan kurkuku | |
+| humility | ƙasƙantar da kai | |
+| evangelists; shepherds | masu shelar bishara; makiyaya | |
+| old self; new self | tsohon mutum, sabon mutum (L); tsohon hali, sabon hali (B, R) | |
+| put off; put on | tuɓe; yafa | |
+| grieve the Spirit | ɓata wa Ruhu rai | |
+| coarse joking | barkwancin batsa ? | |
+| psalms, hymns, spiritual songs | zabura, waƙoƙin yabo, waƙoƙi na ruhaniya | |
+| submit, obey | yi biyayya ga | |
+| wives; husbands | mata; mazaje | |
+| wrinkle | yamutsi ? | |
+| masters | iyayengiji | lower case |
+| the armour of God | makaman yaƙi na Allah (L); sulken Allah (B, R) | |
+| breastplate; belt; shield; helmet | sulken ƙirji; ɗamara; garkuwa ?; hular kwano | |
+| world-rulers of this darkness | masu mulkin duniyar duhun nan | |
+| ambassador | jakada | |
+
+## 20. Added with Philippians
+
+Terms and names the Philippians drafts settled, beside those of §10-19. "?"
+marks a form drafted as uncertain, with a rendering decision where it first
+appears.
+
+| English | Hausa | Note |
+|---|---|---|
+| overseers; deacons | masu kula; masu hidima | |
+| partnership | tarayya | |
+| the praetorium (guard) | masu tsaron fada ? | |
+| live as citizens; citizenship | zama na ʼyan ƙasa; zama ʼyan ƙasa | |
+| form of God; form of a slave | surar Allah; surar bawa | |
+| emptied himself | ya wofintar da kansa | |
+| every knee | kowace gwiwa | |
+| messenger (2:25) | ɗan saƙo (L); ɗan aike (B) | as in 2 Corinthians 8:23 |
+| drink offering | hadaya ta sha | |
+| full knowledge | cikakken sani | kept apart from ilimi |
+| dogs; mutilation | karnuka; yankan jiki (L) | |
+| dung | taki | |
+| goal; prize; upward call | manufa; kyauta; kiran Allah na sama (L) | |
+| book of life | littafin rai | |
+| true yokefellow | amintaccen abokin karkiya (L); abokin aiki (B, R) ? | |
+| virtue | nagarta | |
+| contentment | wadar zuci | |
+| for ever and ever | har abada abadin | |
+
+| English | Hausa |
+|---|---|
+| Philippians | Filibiyawa (R mutanen Filibi) |
+| Epaphroditus | Abafaroditus ? |
+| Euodia; Syntyche; Clement | Yuwodiya ?; Sintike ?; Kilemen ? |
+| Caesar's household | iyalin Kaisar |
+| a Hebrew of Hebrews | Baʼibrane na Ibraniyawa |
+
+## 21. Added with Colossians
+
+Terms and names the Colossians drafts settled, beside those of §10-20; where
+Colossians runs parallel to Ephesians it keeps the §19 wording. "?" marks a
+form drafted as uncertain, with a rendering decision where it first appears.
+
+| English | Hausa | Note |
+|---|---|---|
+| image of the invisible God | surar Allah marar ganuwa (L) | B "surar Allah wanda ba a iya gani" |
+| firstborn of all creation | ɗan fari na dukan halitta | |
+| thrones, dominions, rulers, authorities | kursiyai, sarautai, masu mulki, masu iko | |
+| deity (2:9) | Allahntaka (L) | |
+| philosophy | ilimin falsafa ? | |
+| record of debt | takardar bashi | |
+| elemental principles | ƙaʼidodin farko na duniya (L, B) | as in Galatians 4:3 |
+| joints and ligaments | mahaɗai da jijiyoyi | |
+| self-made worship | bautar da mutum ya zaɓa wa kansa (L) | |
+| fellow slave; fellow prisoner | abokin bauta; abokin ɗauri | |
+| bond (3:14) | ɗauri | |
+| obscene talk; complaint | zancen batsa; korafi | |
+| cousin (4:10) | ɗan ʼyanʼuwan iyaye ? | |
+
+| English | Hausa |
+|---|---|
+| Colossae | Kolosi ? |
+| Epaphras; Onesimus; Demas | Abafaras ?; Unisimus ?; Dimas ? |
+| Nympha; Archippus | Nimfa ?; Arkibus ? |
+| Laodicea; Hierapolis | Lawudikiya ?; Hiyarabolis ? |
+| Scythian | Basikite ? |
+| Jesus called Justus | Yesu wanda ake kira Yustus |
+
+## 22. Added with 1 Thessalonians
+
+Terms and names the 1 Thessalonians drafts settled, beside those of §10-21.
+"?" marks a form drafted as uncertain, with a rendering decision where it
+first appears.
+
+| English | Hausa | Note |
+|---|---|---|
+| the coming (of the Lord) | zuwan Ubangiji | |
+| the day of the Lord | ranar Ubangiji | |
+| like a thief in the night | kamar ɓarawo da dare | |
+| those who have fallen asleep | waɗanda suke barci (L); suka rasu (B) | as in 1 Corinthians 15 |
+| the archangel; trumpet of God | babban malaʼika; ƙahon Allah | |
+| caught up | fyauce (L, B); ɗauke (R) | |
+| the wrath to come | fushin da yake zuwa | |
+| tempter | mai jarrabawa | as in Matthew 4:3 |
+| urge, encourage; admonish | ƙarfafa; gargaɗi | |
+| holiness; sanctification | tsarki; tsarkakewa | |
+| his holy ones (3:13) | tsarkakansa ? | angels or saints |
+| vessel (4:4) | kwaryarsa (L) ?; jikinsa (B, R) | |
+| quench the Spirit | bice [wutar] Ruhu (L) | |
+| the disorderly | marasa ƙaʼida (L) ? | |
+| spirit, soul and body | ruhu, rai, jiki | |
+| God of peace | Allahn salama | |
+
+| English | Hausa |
+|---|---|
+| Thessalonians | Tasalonikawa ? |
+
+## 23. Added with 2 Thessalonians
+
+Terms the 2 Thessalonians drafts settled, beside those of §10-22. "?" marks a
+form drafted as uncertain, with a rendering decision where it first appears.
+
+| English | Hausa | Note |
+|---|---|---|
+| the man of lawlessness | mutumin rashin bin doka (L); mutumin nan mai tawaye (B) ? | |
+| the rebellion | tawayen nan | |
+| son of destruction | ɗan hallaka (L) | |
+| the lawless one; mystery of lawlessness | marar bin doka; asirin rashin bin doka | |
+| the restrainer | abin da yake hana (2:6); wanda yake hana (2:7) | |
+| breath of his mouth | numfashin bakinsa | |
+| strong delusion | aikin ruɗi (L); ruɗi mai ƙarfi (B) | |
+| flaming fire; eternal destruction | harshen wuta; hallaka ta har abada | |
+| strengthen, establish | tabbatar da | kept apart from ƙarfafa (urge) |
+| busybodies | katsalandan (L) ?; shiga harkokin wasu (B, R) | |
+| Lord of peace | Ubangijin salama | |

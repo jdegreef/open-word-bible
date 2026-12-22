@@ -457,4 +457,9 @@ chapters, with headings and summaries); Romans drafted 2026-12-16 (all 16
 chapters, with headings and summaries); 1 Corinthians drafted 2026-12-16
 (all 16 chapters, with headings and summaries); 2 Corinthians drafted 2026-12-16 (all
 13 chapters, with headings and summaries); Galatians drafted 2026-12-16 (all 6
-chapters, with headings and summaries). One book per pull request.
+chapters, with headings and summaries); Ephesians drafted 2026-12-16 (all 6
+chapters, with headings and summaries); Philippians drafted 2026-12-22 (all 4
+chapters, with headings and summaries); Colossians drafted 2026-12-22 (all 4
+chapters, with headings and summaries); 1 Thessalonians drafted 2026-12-22
+(all 5 chapters, with headings and summaries); 2 Thessalonians drafted 2026-12-22
+(all 3 chapters, with headings and summaries). One book per pull request.
