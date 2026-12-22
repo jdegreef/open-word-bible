@@ -646,23 +646,23 @@ class SiteTest(unittest.TestCase):
         self.assertIn(f'<h1 id="word-title" lang="grc">{lemma}</h1>', page)
         self.assertIn("G26", page)
         self.assertIn('<a class="use" href="/', page)
-        self.assertIn(f'<link rel="canonical" href="{build_site.SITE_URL}{path}">', page)
+        self.assertIn('<meta name="robots" content="noindex, follow">', page)
         self.assertIn('"@type":"DefinedTerm"', page)
         # web/word.js adds the word list to it, and the ?w= page leads to it.
         data = json.loads(re.search(r'id="word-data">(.*?)</script>', page)[1])
         self.assertEqual(data["lemma"], lemma)
         shard = json.loads((self.out / "words" / f"{build_site.word_shard(lemma)}.json").read_text(encoding="utf-8"))
         self.assertEqual(shard[lemma]["p"], path)
+        # Built and linked, but not indexed (build_site.in_core).
         sitemap = sitemap_text(self.out)
-        self.assertIn(f"<loc>{build_site.SITE_URL}{path}</loc>", sitemap)
+        self.assertNotIn(f"<loc>{build_site.SITE_URL}{path}</loc>", sitemap)
         # In a word-linked language (Japanese) it has a page saying how that
         # text renders it; elsewhere, none (build_site.word_page_languages).
         self.assertFalse((self.out / "es" / path.strip("/") / "index.html").exists())
         ja = (self.out / "ja" / path.strip("/") / "index.html").read_text(encoding="utf-8")
         top = entries[lemma]["r"]["ja"][0][0]
         self.assertIn(f'>{html.escape(top)}</a>', ja)
-        self.assertIn(f'<link rel="alternate" hreflang="ja" href="{build_site.SITE_URL}/ja{path}">', page)
-        self.assertIn(f"<loc>{build_site.SITE_URL}/ja{path}</loc>", sitemap)
+        self.assertNotIn(f"<loc>{build_site.SITE_URL}/ja{path}</loc>", sitemap)
         greek = (self.out / "ja" / "word" / "greek" / "index.html").read_text(encoding="utf-8")
         self.assertIn(f'href="/ja{path}"', greek)
         # A word found fewer than WORD_INDEX_MIN times has a page, but not one
@@ -2024,7 +2024,9 @@ class SearchMetadataTest(unittest.TestCase):
         index = (self.out / "sitemap.xml").read_text(encoding="utf-8")
         self.assertIn("<sitemapindex", index)
         self.assertIn(f"<loc>{build_site.SITE_URL}/sitemap-en-chapters.xml</loc>", index)
-        self.assertIn(f"<loc>{build_site.SITE_URL}/sitemap-en-verses.xml</loc>", index)
+        # No verse page is among the pages Google is asked to index
+        # (build_site.in_core), so there is no verse sitemap.
+        self.assertNotIn(f"<loc>{build_site.SITE_URL}/sitemap-en-verses.xml</loc>", index)
         en = (self.out / "sitemap-en-chapters.xml").read_text(encoding="utf-8")
         row = re.search(rf"<url><loc>{build_site.SITE_URL}/jhn/3/</loc>.*?</url>", en)[0]
         self.assertIn(f'hreflang="es" href="{build_site.SITE_URL}/es/jhn/3/"', row)
@@ -2257,7 +2259,10 @@ class LinkedPagesTest(unittest.TestCase):
         stops = re.search(r'<ol class="jr-stops">(.*?)</ol>', page, re.S)[1]
         self.assertIn('href="/act/13/#v4"', stops)
         self.assertIn('"single":true', page)
-        self.assertIn("journeys/paul-1/", sitemap_text(self.out))
+        # The journeys page is indexed, each journey's own page not
+        # (build_site.in_core).
+        self.assertIn("/journeys/</loc>", sitemap_text(self.out))
+        self.assertNotIn("journeys/paul-1/", sitemap_text(self.out))
 
     def test_quotations_page(self):
         page = self.page("quotations")
@@ -2334,10 +2339,11 @@ class EntityPagesTest(unittest.TestCase):
         self.assertIn('<p class="dek" lang="en">Israel', page)
         self.assertIn('<a href="/ja/1sa/16/#v13">16</a>', page)
         # Its note is still English, so the Japanese page is not offered to
-        # Google (build_site.entity_indexed); the Spanish one, translated, is.
+        # Google (build_site.entity_indexed), and nor are names in other
+        # languages at all (build_site.in_core).
         self.assertIn('<meta name="robots" content="noindex, follow">', page)
         self.assertNotIn('<link rel="alternate" hreflang="ja"', self.page("names/david"))
-        self.assertIn('hreflang="es" href="https://openwordbible.org/es/names/david/"', self.page("names/david"))
+        self.assertNotIn('hreflang="es" href="https://openwordbible.org/es/names/david/"', self.page("names/david"))
         self.assertNotIn("/ja/names/david/", sitemap_text(self.out))
         # A name found in only a verse or two, with no full entry, has its
         # page but is left out of the index.

@@ -127,9 +127,10 @@ class LanguagesTest(unittest.TestCase):
         sitemap = sitemap_text(self.out)
         for path in ("es/", "es/read/", "es/jhn/1/"):
             self.assertIn(f"<loc>{build_site.SITE_URL}/{path}</loc>", sitemap)
-        # A language's articles page is listed once it has articles.
+        # A language's articles page is listed once it has articles and is
+        # among the pages Google is asked to index (build_site.in_core).
         listed = f"<loc>{build_site.SITE_URL}/es/articles/</loc>" in sitemap
-        self.assertEqual(listed, bool(build_site.load_articles("es")))
+        self.assertEqual(listed, bool(build_site.load_articles("es")) and build_site.in_core("es", "/articles/"))
 
     def test_every_catalog_names_every_language(self):
         for code in languages.CODES:

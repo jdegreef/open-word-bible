@@ -115,8 +115,8 @@ class PlanSiteTest(unittest.TestCase):
         # A plan page links only to the languages it is offered in.
         langs = [lang for lang in build_site.LANGUAGES if mark in build_site.available_plans(lang)]
         for lang in build_site.LANGUAGES:
-            href = build_site.SITE_URL + build_site.url(lang, "/plans/mark/")
-            self.assertEqual(f'hreflang="{lang}" href="{href}"' in page, lang in langs, lang)
+            href = build_site.url(lang, "/plans/mark/")
+            self.assertEqual(f'href="{href}" hreflang="{lang}"' in page, lang in langs, lang)
         if "es" not in langs:
             self.assertIn('<a href="/es/plans/" hreflang="es"', page)
 

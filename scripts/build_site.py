@@ -10525,6 +10525,11 @@ def best_known_chapters():
 
 
 @functools.cache
+def _named_passage_paths():
+    return frozenset(passage_url(p) for p in NAMED_PASSAGES)
+
+
+@functools.cache
 def _core_chapters(english):
     known = best_known_chapters() if english else best_known_chapters()[:CORE_CHAPTERS_OTHER]
     return frozenset(chapter_url(book, chapter) for book, chapter in known)
@@ -10533,7 +10538,8 @@ def _core_chapters(english):
 def in_core(lang, path):
     """Whether the page at path in lang is one Google is asked to index (see
     above). Never a chapter's Literal, Readable or interlinear page (the
-    chapter is the one to find), a verse's or a word's page."""
+    chapter is the one to find), a verse's or a word's page. English also
+    has its named passages (the Lord's Prayer)."""
     if path.endswith(tuple(f"/{name}/" for name in (*LEVEL_PATHS.values(), "interlinear"))):
         return False
     english = lang == "en"
@@ -10548,7 +10554,7 @@ def in_core(lang, path):
         return True
     if kind in ("verses", "words"):
         return False
-    if path in CORE_HUBS:
+    if path in CORE_HUBS or path in _named_passage_paths():
         return True
     if path.startswith(("/names/", "/glossary/")):
         return path in entries()
