@@ -6048,6 +6048,10 @@ def worker_language(lang):
             "crossrefs": {"title": c["reader.crossrefs"], "credit": c["reader.ui"]["crossrefs_credit"]},
             # A verse page's link to Logia's commentary (logia_verse_html).
             "logia": {"title": c["reader.logia"], "verse": c["reader.logia_verse"], "note": c["reader.logia_note"]},
+            # A verse page's Updated line (updated_line): the message, and
+            # each date the chapters were last changed on, written out.
+            "updated": t(lang, "meta.updated", date="{date}"),
+            "dates": {m: _date(m, lang) for m in sorted(set(chapter_dates().values()))},
             "topics": [{"href": url(lang, topic_url(x)), "name": topic_name(x, lang),
                         "verses": [v for ref in x["passages"] for v in topic_passage(ref)[2]]}
                        for x in topics_in(lang)]}
@@ -6083,6 +6087,17 @@ def wide_ranges():
     return out
 
 
+@functools.cache
+def chapter_dates():
+    """{"BOOK.chapter": when its files last changed}, where git knows."""
+    out = {}
+    for b, ch in chapters():
+        modified = last_modified(chapter_sources(b, ch))
+        if modified:
+            out[f"{b}.{ch}"] = modified
+    return out
+
+
 def worker_meta():
     """What is the same in every language."""
     return {"siteUrl": SITE_URL, "siteName": SITE_NAME, "cc0": CC0_URL, "sources": SOURCE_TEXTS,
@@ -6107,7 +6122,10 @@ def worker_meta():
             # Characters a search result shows twice as wide (text_width).
             "wide": wide_ranges(),
             "cards": sorted(og_card_chapter(b, ch) for b, ch in chapters()
-                            if (OG / f"{og_card_chapter(b, ch)}.jpg").is_file())}
+                            if (OG / f"{og_card_chapter(b, ch)}.jpg").is_file()),
+            # {"BOOK.chapter": the last change to its files}, for a verse
+            # page's dateModified and Updated line (updated_line).
+            "modified": chapter_dates()}
 
 
 def worker_files():
