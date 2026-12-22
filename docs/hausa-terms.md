@@ -960,3 +960,22 @@ first appears.
 | English | Hausa |
 |---|---|
 | Thessalonians | Tasalonikawa ? |
+
+## 23. Added with 2 Thessalonians
+
+Terms the 2 Thessalonians drafts settled, beside those of §10-22. "?" marks a
+form drafted as uncertain, with a rendering decision where it first appears.
+
+| English | Hausa | Note |
+|---|---|---|
+| the man of lawlessness | mutumin rashin bin doka (L); mutumin nan mai tawaye (B) ? | |
+| the rebellion | tawayen nan | |
+| son of destruction | ɗan hallaka (L) | |
+| the lawless one; mystery of lawlessness | marar bin doka; asirin rashin bin doka | |
+| the restrainer | abin da yake hana (2:6); wanda yake hana (2:7) | |
+| breath of his mouth | numfashin bakinsa | |
+| strong delusion | aikin ruɗi (L); ruɗi mai ƙarfi (B) | |
+| flaming fire; eternal destruction | harshen wuta; hallaka ta har abada | |
+| strengthen, establish | tabbatar da | kept apart from ƙarfafa (urge) |
+| busybodies | katsalandan (L) ?; shiga harkokin wasu (B, R) | |
+| Lord of peace | Ubangijin salama | |
