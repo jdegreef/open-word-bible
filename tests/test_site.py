@@ -76,6 +76,8 @@ class SiteTest(unittest.TestCase):
         # Every page knows the API and has the header's account menu.
         for path in self.out.rglob("index.html"):
             text = path.read_text(encoding="utf-8")
+            if build_site.is_moved_page(text):
+                continue   # a moved page's stub only sends the reader on
             self.assertIn(f'<meta name="owb-api" content="{build_site.API_URL}">', text, path)
             lang = re.search(r'<html lang="([a-z]+)"[ >]', text)[1]
             self.assertIn(f'<a class="sign-in-btn" href="{build_site.url(lang, "/login/")}" data-login>', text, path)
@@ -1413,6 +1415,16 @@ class SiteTest(unittest.TestCase):
         acts = {r["id"]: r["refs"] for r in self.chapter_data("act/19")["records"]}
         self.assertEqual(acts["ACT.19.40.s2"], ["ACT.19.41"])
 
+    def test_chapter_says_it_is_an_unreviewed_draft(self):
+        # Readers, and search engines judging AI-assisted pages, are told on
+        # the page itself, with a link to how the text is made.
+        page = (self.out / "jhn" / "3" / "index.html").read_text(encoding="utf-8")
+        notice = re.search(r'<p class="fine draft-notice">(.*?)</p>', page)[1]
+        self.assertIn(build_site.t("en", "footer.review"), notice)
+        self.assertIn(f'href="{build_site.ai_article_href("en")}"', notice)
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        self.assertIn('"publishingPrinciples":"https://openwordbible.org/articles/', home)
+
     def test_summary_stands_under_the_title(self):
         page = (self.out / "1ti" / "5" / "index.html").read_text(encoding="utf-8")
         page = re.sub(r'<a class="ent-link"[^>]*>([^<]*)</a>', r"\1", page)
@@ -1962,6 +1974,15 @@ class SearchMetadataTest(unittest.TestCase):
         home = (self.out / "index.html").read_text(encoding="utf-8")
         self.assertIn('<section class="popular"', home)
         self.assertIn('href="/jhn/3/"', home)
+
+    def test_one_person_has_one_page(self):
+        for old, new in build_site.MOVED_ENTITY_PAGES.items():
+            moved = self.page(old.strip("/"))
+            self.assertIn(f'<meta http-equiv="refresh" content="0; url={new}">', moved)
+            self.assertNotIn("og:title", moved)
+            self.assertTrue((self.out / new.strip("/") / "index.html").is_file())
+        # King Saul's page is the king's; Saul of Tarsus is on his own page.
+        self.assertNotIn("/act/9/", self.page("names/saul"))
 
     def test_chapter_description_is_its_summary(self):
         summary = build_site.summaries()[("JHN", 3)]["en"]

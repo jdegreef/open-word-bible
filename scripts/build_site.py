@@ -1143,6 +1143,22 @@ def review_share(lang):
 AI_ARTICLE = "ai-assisted-translation-and-human-review"
 
 
+def ai_article_href(lang):
+    """The AI article (AI_ARTICLE) in lang where it is translated, else in
+    English: how the text is drafted and what review means."""
+    ai = next(a for a in load_articles("en") if a["slug"] == AI_ARTICLE)
+    return url(lang, article_url(ai)) if lang in article_languages(ai) else article_url(ai)
+
+
+def draft_notice(lang):
+    """A chapter's line saying it is an AI-assisted draft that no named
+    reviewer has approved yet, with the article on how the text is made:
+    what readers, and search engines judging AI-assisted pages, should know
+    before they rely on it. Gone once the chapter is reviewed."""
+    return (f'<p class="fine draft-notice">{t(lang, "footer.review")} '
+            f'<a href="{ai_article_href(lang)}">{t(lang, "footer.ai_how")}</a></p>')
+
+
 def review_status(lang):
     """The footer's review line: what review means, the share of lang's
     sentences a named reviewer has approved as a bar and a count, and an
@@ -1154,8 +1170,7 @@ def review_status(lang):
     pct = max(pct, 1) if approved else pct
     meter = (f'<p class="foot-meter"><span class="foot-bar" aria-hidden="true"><i style="width:{pct}%"></i></span>'
              f'<span>{t(lang, "footer.reviewed", pct=pct)}</span></p>') if approved else ""
-    ai = next(a for a in load_articles("en") if a["slug"] == AI_ARTICLE)
-    ai_href = url(lang, article_url(ai)) if lang in article_languages(ai) else article_url(ai)
+    ai_href = ai_article_href(lang)
     return (f'<div class="foot-review"><p>{t(lang, "footer.review")} <a href="{ai_href}">{t(lang, "footer.ai_how")}</a></p>'
             f'{meter}<p><a class="foot-reviewer" href="{url(lang, "/#help")}">{t(lang, "footer.reviewer_ask")}'
             f'{icon(ICONS["arrow"], 15)}</a></p></div>')
@@ -2401,7 +2416,9 @@ def last_modified(paths):
 def chapter_sources(book, chapter):
     """The files a chapter page is made from that change with its text: its
     passages' records, and the book's headings and summaries."""
-    return tuple(book_chapter_files(book).get(chapter, []) + [f"data/headings/{book}.json", f"data/summaries/{book}.json"])
+    study = [f"data/study/{book}.json"] if (ROOT / "data" / "study" / f"{book}.json").is_file() else []
+    return tuple(book_chapter_files(book).get(chapter, []) + [f"data/headings/{book}.json", f"data/summaries/{book}.json"]
+                 + study)
 
 
 @functools.cache
@@ -2816,6 +2833,9 @@ def chapter_page(book, chapter, lang="en"):
             "notes": page_notes(records, lang),
             # The article a note's words link to (data/article_links.json).
             "noteArticles": note_articles(records, words, lang),
+            # The verses Logia has a page on, with how many commentators,
+            # for the verse panel's link (reader.js logiaNote).
+            "logia": logia_reader(book, chapter, lang),
             "headings": {r["id"]: headings()[r["id"]] for r in records if r["id"] in headings()},
             # Famous older English wordings the text does not use, with the
             # decision that says why (English pages only).
@@ -2824,6 +2844,9 @@ def chapter_page(book, chapter, lang="en"):
             # Who speaks, where the voice changes (data/speakers/, a pilot: Job, Jeremiah).
             "speakers": speakers.labels(book, [r["id"] for r in records], lang),
             "questions": chapter_questions(book, chapter) if lang == "en" else [],
+            # Study notes (data/study/; English pages), drawn under their
+            # paragraphs in the Study view (reader.js drawStudy).
+            "study": chapter_study(book, chapter) if lang == "en" else [],
             # Roughly when (data/timeline.json; English pages, as the timeline is).
             "when": ({**chapter_when(book, chapter), "href": f"{TIMELINE_PATH}#{chapter_when(book, chapter)['era_id']}"}
                      if lang == "en" and chapter_when(book, chapter) else None),
@@ -2915,6 +2938,10 @@ def chapter_page(book, chapter, lang="en"):
     red_letter = ("\n  " + control("words_of_jesus", "red_letter", [("0", t(lang, "reader.black")),
                                                                      ("1", t(lang, "reader.red"))])
                   if any("wj" in r for r in records) else "")
+    # Study notes only where the chapter has them (English pages).
+    study_control = ("\n  " + control("study_notes", "study_notes", [("0", t(lang, "reader.show")),
+                                                                     ("1", t(lang, "reader.hide"))])
+                     if lang == "en" and chapter_study(book, chapter) else "")
     # Presets set several choices at once (web/reader.js PRESETS); the
     # reader's own saved presets are drawn under them by reader.js.
     preset_buttons = "".join(f'<button type="button" data-preset="{name}">{t(lang, "reader.preset_" + name)}</button>'
@@ -2939,7 +2966,7 @@ def chapter_page(book, chapter, lang="en"):
   {title_control}
   {pronouns}{god}{units}{plural}
   {control("headings", "headings", [("0", t(lang, "reader.show")), ("1", t(lang, "reader.hide"))])}
-  {control("crossrefs", "crossrefs", [("0", t(lang, "reader.show")), ("1", t(lang, "reader.hide"))])}{red_letter}
+  {control("crossrefs", "crossrefs", [("0", t(lang, "reader.show")), ("1", t(lang, "reader.hide"))])}{red_letter}{study_control}
   </div>
   </div>
   {control("view", "view", [("0", t(lang, "reader.study")), ("1", t(lang, "reader.reading")),
@@ -2956,12 +2983,14 @@ def chapter_page(book, chapter, lang="en"):
     {chapter_book_link(book, lang)}
     <p class="print-only print-head" id="print-head"></p>
     <p class="sub">{t(lang, "reader.sub" + suffix)}</p>
+    {draft_notice(lang) if any(r["status"] not in APPROVED for r in records) else ""}
     <p class="notice" id="partial"{"" if partial else " hidden"}>{html.escape(catalog(lang)["reader.ui"]["partial"]) if partial else ""}</p>
     <noscript><p class="notice">{t(lang, "reader.noscript", level=levels["B"])}</p><style>{NOSCRIPT_STYLE}</style></noscript>
     <div class="xr-margin" id="xr-margin"></div>
     {reader_bars(records, lang, source, data)}
     <div class="text" id="text">{text}</div>
     {chapter_notes(records, chapter, lang, words)}
+    {chapter_study_html(book, chapter, lang)}
     {chapter_crossrefs_html(records, chapter, lang)}
     {plan_bar(book, chapter, lang)}
     {chapter_turns(book, chapter, lang)}
@@ -3183,6 +3212,7 @@ def book_page(book, lang="en"):
 <div class="article-body">
 {link_entities(article_html(intro["body"], None, lang, lang), lang)}
 </div>
+{book_study_outline(book, lang)}
 <section aria-labelledby="book-chapters-h">
 <h2 id="book-chapters-h">{ui["chapters"]}</h2>
 <ol class="book-outline">{"".join(outline)}</ol>
@@ -4589,6 +4619,31 @@ def link_entities(fragment, lang, seen=None, skip=()):
             return f'<a class="ent-link" href="{url(lang, path)}">{m[0]}</a>'
         out.append(pattern.sub(one, part))
     return "".join(out)
+
+
+# Pages that were one entity under two names and are now one page: the old
+# address stays as a page that sends readers and crawlers to the new one.
+MOVED_ENTITY_PAGES = {"/names/mary-mother-of-jesus/": "/names/mary-the-mother-of-jesus/",
+                      "/names/john-mark/": "/names/mark/",
+                      "/names/pontius-pilate/": "/names/pilate/"}
+
+
+def moved_page(lang, to):
+    """A page that has moved: a canonical link and an immediate refresh to
+    its new address, which search engines treat as a permanent redirect
+    (the static host has no per-page redirects), and a plain link."""
+    href = html.escape(url(lang, to))
+    full = html.escape(SITE_URL + url(lang, to))
+    return (f'<!DOCTYPE html>\n<html lang="{lang}"><head><meta charset="utf-8"><title>{SITE_NAME}</title>'
+            f'<link rel="canonical" href="{full}">'
+            f'<meta http-equiv="refresh" content="0; url={href}"></head>'
+            f'<body><p><a href="{href}">{full}</a></p></body></html>\n')
+
+
+def is_moved_page(text):
+    """Whether a built page is a moved page's stub (moved_page): a canonical
+    link and an instant refresh, with none of the site's header or footer."""
+    return '<meta http-equiv="refresh" content="0; url=' in text[:600]
 
 
 def entity_languages(path):
@@ -6991,6 +7046,64 @@ def plan_dek(plan, lang="en"):
     return lead + plan_length(plan, lang)
 
 
+@functools.cache
+def study_book(book):
+    """A book's study notes and outline (data/study/<BOOK>.json), or None.
+    English only, and AI drafts until a named reviewer approves them
+    (docs/study-notes.md)."""
+    path = ROOT / "data" / "study" / f"{book}.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+
+
+def chapter_study(book, chapter):
+    """A chapter's study notes, in verse order: [{"start", "end", "title",
+    "text"}], or []."""
+    data = study_book(book)
+    return [{**n, "title": smart_quotes(n["title"]), "text": smart_quotes(n["text"])}
+            for n in (data["notes"].get(str(chapter), []) if data else [])]
+
+
+def chapter_study_html(book, chapter, lang):
+    """The chapter's study notes as a block under the text, for readers
+    without JavaScript and for search engines. reader.js hides it and draws
+    each note under its paragraph instead."""
+    notes = chapter_study(book, chapter) if lang == "en" else []
+    if not notes:
+        return ""
+    ui = catalog(lang)["reader.ui"]
+    rows = []
+    for n in notes:
+        span = str(n["start"]) if n["start"] == n["end"] else f'{n["start"]}\u2013{n["end"]}'
+        rows.append(f'<div class="study-note" id="study-{chapter}-{n["start"]}-{n["end"]}"><p class="study-head">'
+                    f'<a class="study-ref" href="#v{n["start"]}">{chapter}:{span}</a> '
+                    f'<strong>{html.escape(n["title"])}</strong></p><p>{html.escape(n["text"])}</p></div>')
+    return (f'<section class="study-static" id="study-static" aria-labelledby="study-static-h">'
+            f'<h2 id="study-static-h">{html.escape(ui["study_title"])}</h2>{"".join(rows)}'
+            f'<p class="fine">{html.escape(ui["study_draft"])}</p></section>')
+
+
+def book_study_outline(book, lang):
+    """On a book page: the outline of the book from its study notes
+    (data/study/), English only, each part linked to where it starts."""
+    data = study_book(book) if lang == "en" else None
+    if not data or not data.get("outline"):
+        return ""
+    ui = catalog(lang)["book_page"]
+    name = BOOK_NAMES[book][lang]
+
+    def item(part):
+        c1, v1 = part["start"].split(".")
+        c2, v2 = part["end"].split(".")
+        span = f"{c1}:{v1}\u2013{v2}" if c1 == c2 else f"{c1}:{v1}\u2013{c2}:{v2}"
+        href = f'{url(lang, chapter_url(book, int(c1)))}#v{v1}'
+        inner = "".join(item(p) for p in part.get("parts", []))
+        return (f'<li><a href="{href}">{html.escape(smart_quotes(part["title"]))}</a> <span class="outline-span">{name} {span}</span>'
+                f'{f"<ol>{inner}</ol>" if inner else ""}</li>')
+    return (f'<section aria-labelledby="book-structure-h"><h2 id="book-structure-h">{ui["outline"]}</h2>'
+            f'<ol class="study-outline">{"".join(item(p) for p in data["outline"])}</ol>'
+            f'<p class="fine">{ui["outline_note"]}</p></section>')
+
+
 def chapter_questions(book, chapter):
     """Three questions for groups on a chapter (data/questions/<BOOK>.json),
     or []. English only."""
@@ -8002,7 +8115,11 @@ def website_ld(lang):
         # chapter page's data is part of (bible_id).
         "mainEntity": {"@type": "Book", "@id": bible_id(lang), "name": SITE_NAME, "license": CC0_URL},
         "description": t(lang, "meta.description"), "license": CC0_URL,
-        "publisher": {**ORGANIZATION, "sameAs": [GITHUB_URL]},
+        # How the text is made and checked, and where to report a mistake.
+        "publisher": {**ORGANIZATION, "sameAs": [GITHUB_URL],
+                      "publishingPrinciples": SITE_URL + ai_article_href(lang),
+                      "contactPoint": {"@type": "ContactPoint", "contactType": "corrections",
+                                       "url": f"{GITHUB_URL}/issues"}},
         "potentialAction": {"@type": "SearchAction",
                             "target": {"@type": "EntryPoint",
                                        "urlTemplate": SITE_URL + url(lang, "/search/") + "?q={search_term_string}"},
@@ -9745,6 +9862,17 @@ def logia_chapter_html(book, chapter, lang="en"):
             + (f'<p>{t(lang, "reader.logia_most")} {most}</p>' if len(top) > 1 else "") + "</aside>")
 
 
+def logia_reader(book, chapter, lang="en"):
+    """For the reader's verse panel: where Logia's chapter is, the line to
+    show ({n} commentators, {ref}) and {verse: commentators} for the verses
+    it has a page on; None for a chapter it has nothing on."""
+    here = logia_coverage().get(f"{book}.{chapter}")
+    if not here:
+        return None
+    return {"url": LOGIA_URL + chapter_url(book, chapter), "text": t(lang, "reader.logia_verse"),
+            "note": t(lang, "reader.logia_note"), "verses": here["verses"]}
+
+
 def logia_verse_html(vid, lang="en"):
     """On a verse page: the link to what Logia's commentators say on it."""
     book, chapter, verse = vid.split(".")
@@ -10875,6 +11003,9 @@ def build(out):
             if lang in entity_languages(path):
                 add(path, entity_page(path, e, lang), index=entity_indexed(path, lang),
                     sources=entry_sources(path) if lang == "en" else ())
+        for old, new in MOVED_ENTITY_PAGES.items():
+            if lang in entity_languages(new):
+                add(old, moved_page(lang, new), index=False)
         if lang == "en":
             for path, entry in disambiguations().items():
                 add(path, disambiguation_page(path, entry), sources=entry_sources(path))

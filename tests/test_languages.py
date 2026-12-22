@@ -89,7 +89,7 @@ class LanguagesTest(unittest.TestCase):
         glossary pages and the dictionary words' own pages and lists, which
         are in English only, as is any other page that names English alone
         as its languages (page(translated=("en",)): the brand kit, the
-        review board)."""
+        review board), and moved pages' stubs (build_site.moved_page)."""
         langs = set(OTHERS)
         books = {p.stem.lower() for p in build_site.INTROS.glob("*.md")}
         rels = (p.relative_to(self.out) for p in self.out.rglob("index.html"))
@@ -97,7 +97,8 @@ class LanguagesTest(unittest.TestCase):
                 and (rel.parts[0] not in ("articles", "plans", "topics") or len(rel.parts) == 2)
                 and not (rel.parts[0] == "word" and len(rel.parts) > 2)
                 and not (rel.parts[0] in books and len(rel.parts) in (2, 4))
-                and (rel.parts[0] in books or not self.english_only(rel))]
+                and (rel.parts[0] in books or not self.english_only(rel))
+                and not build_site.is_moved_page(self.read(rel))]
 
     def english_only(self, rel):
         # Not its hreflang links: a page Google isn't asked to index

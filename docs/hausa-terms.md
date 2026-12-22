@@ -900,3 +900,82 @@ appears.
 | Euodia; Syntyche; Clement | Yuwodiya ?; Sintike ?; Kilemen ? |
 | Caesar's household | iyalin Kaisar |
 | a Hebrew of Hebrews | Baʼibrane na Ibraniyawa |
+
+## 21. Added with Colossians
+
+Terms and names the Colossians drafts settled, beside those of §10-20; where
+Colossians runs parallel to Ephesians it keeps the §19 wording. "?" marks a
+form drafted as uncertain, with a rendering decision where it first appears.
+
+| English | Hausa | Note |
+|---|---|---|
+| image of the invisible God | surar Allah marar ganuwa (L) | B "surar Allah wanda ba a iya gani" |
+| firstborn of all creation | ɗan fari na dukan halitta | |
+| thrones, dominions, rulers, authorities | kursiyai, sarautai, masu mulki, masu iko | |
+| deity (2:9) | Allahntaka (L) | |
+| philosophy | ilimin falsafa ? | |
+| record of debt | takardar bashi | |
+| elemental principles | ƙaʼidodin farko na duniya (L, B) | as in Galatians 4:3 |
+| joints and ligaments | mahaɗai da jijiyoyi | |
+| self-made worship | bautar da mutum ya zaɓa wa kansa (L) | |
+| fellow slave; fellow prisoner | abokin bauta; abokin ɗauri | |
+| bond (3:14) | ɗauri | |
+| obscene talk; complaint | zancen batsa; korafi | |
+| cousin (4:10) | ɗan ʼyanʼuwan iyaye ? | |
+
+| English | Hausa |
+|---|---|
+| Colossae | Kolosi ? |
+| Epaphras; Onesimus; Demas | Abafaras ?; Unisimus ?; Dimas ? |
+| Nympha; Archippus | Nimfa ?; Arkibus ? |
+| Laodicea; Hierapolis | Lawudikiya ?; Hiyarabolis ? |
+| Scythian | Basikite ? |
+| Jesus called Justus | Yesu wanda ake kira Yustus |
+
+## 22. Added with 1 Thessalonians
+
+Terms and names the 1 Thessalonians drafts settled, beside those of §10-21.
+"?" marks a form drafted as uncertain, with a rendering decision where it
+first appears.
+
+| English | Hausa | Note |
+|---|---|---|
+| the coming (of the Lord) | zuwan Ubangiji | |
+| the day of the Lord | ranar Ubangiji | |
+| like a thief in the night | kamar ɓarawo da dare | |
+| those who have fallen asleep | waɗanda suke barci (L); suka rasu (B) | as in 1 Corinthians 15 |
+| the archangel; trumpet of God | babban malaʼika; ƙahon Allah | |
+| caught up | fyauce (L, B); ɗauke (R) | |
+| the wrath to come | fushin da yake zuwa | |
+| tempter | mai jarrabawa | as in Matthew 4:3 |
+| urge, encourage; admonish | ƙarfafa; gargaɗi | |
+| holiness; sanctification | tsarki; tsarkakewa | |
+| his holy ones (3:13) | tsarkakansa ? | angels or saints |
+| vessel (4:4) | kwaryarsa (L) ?; jikinsa (B, R) | |
+| quench the Spirit | bice [wutar] Ruhu (L) | |
+| the disorderly | marasa ƙaʼida (L) ? | |
+| spirit, soul and body | ruhu, rai, jiki | |
+| God of peace | Allahn salama | |
+
+| English | Hausa |
+|---|---|
+| Thessalonians | Tasalonikawa ? |
+
+## 23. Added with 2 Thessalonians
+
+Terms the 2 Thessalonians drafts settled, beside those of §10-22. "?" marks a
+form drafted as uncertain, with a rendering decision where it first appears.
+
+| English | Hausa | Note |
+|---|---|---|
+| the man of lawlessness | mutumin rashin bin doka (L); mutumin nan mai tawaye (B) ? | |
+| the rebellion | tawayen nan | |
+| son of destruction | ɗan hallaka (L) | |
+| the lawless one; mystery of lawlessness | marar bin doka; asirin rashin bin doka | |
+| the restrainer | abin da yake hana (2:6); wanda yake hana (2:7) | |
+| breath of his mouth | numfashin bakinsa | |
+| strong delusion | aikin ruɗi (L); ruɗi mai ƙarfi (B) | |
+| flaming fire; eternal destruction | harshen wuta; hallaka ta har abada | |
+| strengthen, establish | tabbatar da | kept apart from ƙarfafa (urge) |
+| busybodies | katsalandan (L) ?; shiga harkokin wasu (B, R) | |
+| Lord of peace | Ubangijin salama | |
