@@ -14,8 +14,8 @@ The pilot is John (`data/study/JHN.json`, 22 December 2026). English only.
 
 - **About one note per paragraph**, usually one per section heading and a
   second where a section needs it. John has 173 notes for 879 verses.
-- **20 to 120 words**, most 50 to 90. A title of a few words, then plain
-  prose.
+- **12 to 120 words**, most 40 to 90; a short passage can have a short
+  note. A title of a few words, then plain prose.
 - **Written for readers, not translators.** It says what a passage means
   in its setting: customs, places, people, festivals, the Old Testament
   passages it echoes, and how it fits the book. It never quotes Greek or
