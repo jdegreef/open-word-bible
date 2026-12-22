@@ -2287,8 +2287,11 @@ class EntityPagesTest(unittest.TestCase):
         """A page in each language that names the entity: Japanese from how
         its word-linked text renders the name, with the English note marked
         as English; the glossary also from its translated cards. No name,
-        no page (build_site.entity_local)."""
-        self.assertFalse((self.out / "es" / "names" / "david").exists())
+        no page (build_site.entity_local). The most-named people and places
+        have translated name cards (data/cards/es/names.json), so David has a
+        Spanish page and Boaz, whose card is not translated, has none."""
+        self.assertFalse((self.out / "es" / "names" / "boaz").exists())
+        self.assertIn("<h1>David</h1>", self.page("es/names/david"))
         name = build_site.entity_local("/names/david/", "ja")["name"]
         self.assertFalse(name.isascii())
         page = self.page("ja/names/david")
