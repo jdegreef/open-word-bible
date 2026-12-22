@@ -31,8 +31,10 @@ class TimelineTest(unittest.TestCase):
         self.assertEqual(build_site.years_label(-37, -4), "37–4 BC")
         self.assertEqual(build_site.years_label(-6, 30), "6 BC – AD 30")
         self.assertEqual(build_site.years_label(46, 48), "AD 46–48")
-        self.assertIn('<link rel="alternate" hreflang="en"', text)
-        self.assertNotIn('<link rel="alternate" hreflang="es"', text)
+        # Not among the pages Google is asked to index (build_site.in_core):
+        # noindex, and no hreflang links.
+        self.assertIn('<meta name="robots" content="noindex, follow">', text)
+        self.assertNotIn('<link rel="alternate" hreflang=', text)
 
 
 if __name__ == "__main__":

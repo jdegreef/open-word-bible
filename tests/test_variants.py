@@ -81,7 +81,9 @@ class PageTest(unittest.TestCase):
             self.assertIn(f'href="/{lang}/psa/105/#v22"', page)
         about = self.read("about")
         self.assertIn('href="/variants/"', about)
-        self.assertIn("/variants/", sitemap_text(self.out))
+        # Built and linked, but not among the pages Google is asked to
+        # index (build_site.in_core).
+        self.assertNotIn("/variants/", sitemap_text(self.out))
 
 
 if __name__ == "__main__":
