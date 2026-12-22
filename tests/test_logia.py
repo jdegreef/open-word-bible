@@ -37,6 +37,14 @@ class LogiaLinkTest(unittest.TestCase):
         self.assertIn('href="https://logia.faith/jhn/3/16/"', text)
         self.assertIn("What 12 commentators said about John 3:16", text)
 
+    def test_the_reader_gets_the_verses_and_its_line(self):
+        data = build_site.logia_reader("JHN", 3, "es")
+        self.assertEqual(data["url"], "https://logia.faith/jhn/3/")
+        self.assertEqual(data["verses"]["16"], 12)
+        self.assertIn("{n}", data["text"])
+        self.assertIn("{ref}", data["text"])
+        self.assertIsNone(build_site.logia_reader("ACT", 1))
+
 
 class SnapshotTest(unittest.TestCase):
     def test_the_snapshot_is_well_formed(self):

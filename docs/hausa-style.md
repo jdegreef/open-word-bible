@@ -447,14 +447,33 @@ Hausa stemmer: Hausa uses `owb_simple`.
 
 ## 16. Status
 
-Registered 2026-12-03 with the interface catalog, book names, grammar
-words and this brief. Matthew drafted 2026-12-03 (all 1,083 records, with
-headings and chapter summaries); Mark drafted 2026-12-03 (all 16
-chapters, with headings and summaries); Luke drafted 2026-12-03 (all 24
-chapters, with headings and summaries); John drafted 2026-12-03 (all 21
-chapters, with headings and summaries); Acts drafted 2026-12-16 (all 28
-chapters, with headings and summaries); Romans drafted 2026-12-16 (all 16
-chapters, with headings and summaries); 1 Corinthians drafted 2026-12-16
-(all 16 chapters, with headings and summaries); 2 Corinthians drafted 2026-12-16 (all
-13 chapters, with headings and summaries); Galatians drafted 2026-12-16 (all 6
-chapters, with headings and summaries). One book per pull request.
+Registered 2026-12-03 with the interface catalog, book names, grammar words and
+this brief. Matthew drafted 2026-12-03 (all 1,083 records, with headings and
+chapter summaries); Mark drafted 2026-12-03 (all 16 chapters, with headings and
+summaries); Luke drafted 2026-12-03 (all 24 chapters, with headings and
+summaries); John drafted 2026-12-03 (all 21 chapters, with headings and
+summaries); Acts drafted 2026-12-16 (all 28 chapters, with headings and
+summaries); Romans drafted 2026-12-16 (all 16 chapters, with headings and
+summaries); 1 Corinthians drafted 2026-12-16 (all 16 chapters, with headings
+and summaries); 2 Corinthians drafted 2026-12-16 (all 13 chapters, with
+headings and summaries); Galatians drafted 2026-12-16 (all 6 chapters, with
+headings and summaries); Ephesians drafted 2026-12-16 (all 6 chapters, with
+headings and summaries); Philippians drafted 2026-12-22 (all 4 chapters, with
+headings and summaries); Colossians drafted 2026-12-22 (all 4 chapters, with
+headings and summaries); 1 Thessalonians drafted 2026-12-22 (all 5 chapters,
+with headings and summaries); 2 Thessalonians drafted 2026-12-22 (all 3
+chapters, with headings and summaries); 1 Timothy drafted 2026-12-22 (all 6
+chapters, with headings and summaries); 2 Timothy drafted 2026-12-22 (all 4
+chapters, with headings and summaries); Titus drafted 2026-12-22 (all 3
+chapters, with headings and summaries); Philemon drafted 2026-12-22 (all 1
+chapter, with headings and summaries); Hebrews drafted 2026-12-22 (all 13
+chapters, with headings and summaries); James drafted 2026-12-22 (all 5
+chapters, with headings and summaries); 1 Peter drafted 2026-12-22 (all 5
+chapters, with headings and summaries); 2 Peter drafted 2026-12-22 (all 3
+chapters, with headings and summaries); 1 John drafted 2026-12-22 (all 5
+chapters, with headings and summaries); 2 John drafted 2026-12-22 (all 1
+chapter, with headings and summaries); 3 John drafted 2026-12-22 (all 1
+chapter, with headings and summaries); Jude drafted 2026-12-22 (all 1 chapter,
+with headings and summaries); Revelation drafted 2026-12-22 (all 22 chapters,
+with headings and summaries). The New Testament is complete in draft. One book
+per pull request.
