@@ -1026,3 +1026,134 @@ drafted as uncertain, with a rendering decision where it first appears.
 | itching ears | kunnuwansu suna ƙaiƙayi | |
 | drink offering; departure (death) | hadaya ta sha; tafiya | |
 | cloak; parchments | alkyabba; takardun fata | |
+
+## 26. Added with Titus
+
+Terms the Titus drafts settled, beside those of §10-25. "?" marks a form
+drafted as uncertain, with a rendering decision where it first appears.
+
+| English | Hausa | Note |
+|---|---|---|
+| Crete; Cretans | Karita; Karitawa (R mutanen Karita) | as in Acts 2:11 |
+| Artemas; Nicopolis; Zenas | Artimas ?; Nikobolis ?; Zenas ? | |
+| lawyer (3:13) | masanin shariʼa ? | not masanin Attaura: Jewish or Roman law is open |
+| older men, older women | tsofaffin maza, tsofaffin mata | |
+| young women, young men | matasan mata, samari | not ʼyanmata (unmarried girls) |
+| purify | tsabtace | kept apart from tsarkake (sanctify) |
+| regeneration; renewal | sabuwar haihuwa; sabuntawa | |
+| kindness | kirki | |
+| divisive person | mutum mai haddasa rarrabuwa | |
+| to winter | zaman lokacin sanyi | |
+
+## 27. Added with Philemon
+
+| English | Hausa | Note |
+|---|---|---|
+| Philemon; Apphia | Filimon ?; Afiya ? | |
+| Archippus; Onesimus | Arkibus ?; Unisimus ? | as in Colossians 4 |
+| fellow prisoner; partner | abokin ɗauri; abokin tarayya | |
+| refresh | wartsake, wartsakar da | |
+| useless / useful | marar amfani / mai amfani | keeps the play on Onesimus |
+| guest room | masaukin baƙi (L); ɗaki (B, R) | |
+
+## 28. Added with Hebrews
+
+Terms the Hebrews drafts settled. "?" marks a form drafted as uncertain.
+
+| English | Hausa | Note |
+|---|---|---|
+| high priest; great priest (10:21) | babban firist; firist mai girma | |
+| Melchizedek; Salem; Levi | Malkisadak ?; Salem ?; Lawi ? | |
+| covenant | alkawari | also "promise": B, R reword the promises |
+| mediator | matsakanci | Galatians 3:19 has mai shiga tsakani: to reconcile |
+| tabernacle; Holy Place; Most Holy Place | alfarwa; Wuri Mai Tsarki; Wuri Mafi Tsarki | tents (11:9) tantuna |
+| curtain; ark of the covenant | labule; akwatin alkawari | |
+| mercy seat; cherubim; lampstand | murfin kafara ?; kerubobi ?; maɗorin fitila ? | |
+| sacrifice; offering; burnt offerings | hadaya; baiko; hadayun ƙonawa | |
+| once for all | sau ɗaya tak har abada | |
+| make perfect; pioneer | kammala; wanda ya fara (L), shugaba (B) ? | |
+| rest; Sabbath rest | hutu; hutun Asabar | |
+| assurance, confidence; confession | tabbaci; furci | |
+| purification, purify | tsabtacewa, tsabtace | kept apart from tsarkake |
+| the Majesty | Mai Girma | Maɗaukaki is "Most High" |
+| tithe | kashi ɗaya bisa goma | not zakka (Islamic alms) |
+| will (testament, 9:16-17) | wasiyya | |
+| discipline; cloud of witnesses | horo; taron shaidu masu yawa kamar gajimare | |
+| Mount Zion; heavenly Jerusalem | Dutsen Sihiyona; Urushalima ta sama | |
+| Joshua; Gideon, Barak, Samson, Jephthah | Yoshuwa ?; Gidiyon ?, Barak ?, Samson ?, Yefta ? | Acts 7:45 has Joshuwa |
+| hospitality | ƙaunar baƙi (L); karɓar baƙi (B, R) | |
+
+## 29. Added with James
+
+| English | Hausa | Note |
+|---|---|---|
+| James; Job; Rahab | Yakubu; Ayuba ?; Rahab | |
+| trials; testing; endurance; patience | gwaje-gwaje; gwadawa; jimiri; haƙuri | |
+| tempt | jarraba | kept apart from gwaji (trial) |
+| double-minded | mai zuciya biyu | |
+| doers / hearers of the word | masu aikata maganar / masu ji | |
+| law of liberty; royal law | cikakkiyar dokar ʼyanci ?; doka ta sarauta (L) | doka for these; Attaura for the Mosaic code |
+| religion | addini | ibada stays for godliness |
+| partiality | nuna bambanci | |
+| crown of life | kambin rai | the Pastorals and 1 Pet 5:4 use rawani |
+| meekness | tawaliʼu | |
+| Lord of hosts | Ubangiji Sabayot (L); Ubangiji Mai Runduna (B, R) ? | |
+| Lawgiver; Judge | Mai ba da doka; Alƙali | |
+
+## 30. Added with 1 Peter
+
+| English | Hausa | Note |
+|---|---|---|
+| Pontus; Cappadocia; Bithynia | Fontus ?; Kafadokiya ?; Bitiniya ? | as in Acts; Buntus is Pontius |
+| exiles of the Dispersion | baƙi masu warwatse (L); masu zaman baƙunci (B) | |
+| living hope; inheritance | rayayyen bege; gado | |
+| living stone(s) | dutse mai rai, duwatsu masu rai | |
+| chosen race; royal priesthood; holy nation | zaɓaɓɓiyar ƙabila; firistoci na sarauta; alʼumma mai tsarki | |
+| Shepherd and Overseer; Chief Shepherd | Makiyayi da Mai lura; Babban Makiyayi | |
+| weaker vessel | kwarya mafi rauni ? | |
+| Christian; Creator | Kirista; Mahalicci | |
+| roaring lion; opponent | zaki mai ruri; abokin hamayya | |
+
+## 31. Added with 2 Peter, John's letters and Jude
+
+| English | Hausa | Note |
+|---|---|---|
+| Simeon Peter | Saminu Bitrus | |
+| Balaam; Bosor; Korah | Balʼamu ?; Bosor ?; Kora ? | |
+| Tartarus | Tartarus ? (R kurkuku mafi zurfi) | |
+| divine nature; full knowledge | halin Allah ?; cikakken sani | |
+| heresies; scoffers | bidiʼoʼi (L); masu baʼa | |
+| morning star; elements | tauraron asuba; abubuwan asali | |
+| word of life | maganar rai | |
+| fellowship | zumunci | |
+| Advocate | Mai Taimako ? | as John 14:16 |
+| antichrist(s) | magabcin Almasihu, magabtan Almasihu ? | |
+| anointing; last hour | shafewa; saʼa ta ƙarshe | |
+| little children; beloved | ʼyaʼyana ƙanana; ƙaunatattu | |
+| spirit of error | ruhun ruɗi (L) | |
+| elder; chosen lady | dattijo; zaɓaɓɓiyar uwargida ? | |
+| Gaius; Diotrephes; Demetrius | Gayus; Diyotarefis ?; Damatiriyus ? | |
+| Jude; Michael; archangel | Yahuza ?; Mikaʼilu ?; babban malaʼika | |
+| contend for the faith | yi fama domin ? | |
+| love feasts; wandering stars | liyafofin ƙauna; taurari masu yawo | |
+
+## 32. Added with Revelation
+
+| English | Hausa | Note |
+|---|---|---|
+| revelation; the Lord's day | wahayi; ranar Ubangiji | Sunday, not the day of judgment |
+| Patmos; the seven churches | Batmos ?; Afisa, Simirna ?, Birgamas ?, Tayatira ?, Sardisu ?, Filadelfiya ?, Lawudikiya | |
+| Nicolaitans; Antipas; Balak; Jezebel | Nikolawiyawa ?; Antibas ?; Balak ?; Yezebel ? | |
+| Alpha and Omega; the Almighty | Alfa da Omega; Mai Iko Duka | |
+| the Lamb; throne; living creatures | Ɗan Rago; kursiyi; halittu masu rai | |
+| scroll; seal; trumpet; bowl | littafi (L takarda mai naɗi at first use); hatimi; ƙaho; kwano | |
+| crown; diadem | kambi; rawanin sarauta | |
+| the dragon; the beast; the image | dodo ?; dabba (feminine); sura (R mutum-mutumi) | |
+| mark of the beast; Babylon the great; prostitute | alamar dabbar; Babila babba; karuwa | |
+| fury; wrath | hasala; fushi | |
+| abyss; Hades; lake of fire; second death | rami marar iyaka; Lahira (R wurin matattu); tafkin wuta; mutuwa ta biyu | |
+| Abaddon; Apollyon; Euphrates; Armageddon | Abaddon ?; Afoliyon ?; Yufiretis ?; Armagedon ? | |
+| Wormwood | Maɗaci ? | |
+| temple in heaven | haikali (lower case) | |
+| the thousand years; new Jerusalem | shekara dubu; sabuwar Urushalima | |
+| Hallelujah | Halleluya | |
