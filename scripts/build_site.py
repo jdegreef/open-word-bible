@@ -2773,6 +2773,9 @@ def chapter_page(book, chapter, lang="en"):
             "notes": page_notes(records, lang),
             # The article a note's words link to (data/article_links.json).
             "noteArticles": note_articles(records, words, lang),
+            # The verses Logia has a page on, with how many commentators,
+            # for the verse panel's link (reader.js logiaNote).
+            "logia": logia_reader(book, chapter, lang),
             "headings": {r["id"]: headings()[r["id"]] for r in records if r["id"] in headings()},
             # Famous older English wordings the text does not use, with the
             # decision that says why (English pages only).
@@ -9472,7 +9475,7 @@ LOGIA_URL = "https://logia.faith"
 def logia_coverage():
     """Logia's commentary by chapter ({"JHN.3": {"voices": 12, "verses":
     {"16": 12}}}: how many works comment on the chapter and on each verse
-    with a page there), a snapshot of logia.faith/api/v1/coverage.json (scripts/fetch_logia.py)."""
+    with a page there), worked out from Logia's library by scripts/fetch_logia.py."""
     if not LOGIA_COVERAGE.exists():
         return {}
     return json.loads(LOGIA_COVERAGE.read_text(encoding="utf-8"))["chapters"]
@@ -9494,6 +9497,17 @@ def logia_chapter_html(book, chapter, lang="en"):
             f'<p><a href="{LOGIA_URL}{chapter_url(book, chapter)}"{english}>{esc(t(lang, "reader.logia_chapter", n=here["voices"], title=name))}</a>. '
             f'{t(lang, "reader.logia_note")}</p>'
             + (f'<p>{t(lang, "reader.logia_most")} {most}</p>' if len(top) > 1 else "") + "</aside>")
+
+
+def logia_reader(book, chapter, lang="en"):
+    """For the reader's verse panel: where Logia's chapter is, the line to
+    show ({n} commentators, {ref}) and {verse: commentators} for the verses
+    it has a page on; None for a chapter it has nothing on."""
+    here = logia_coverage().get(f"{book}.{chapter}")
+    if not here:
+        return None
+    return {"url": LOGIA_URL + chapter_url(book, chapter), "text": t(lang, "reader.logia_verse"),
+            "note": t(lang, "reader.logia_note"), "verses": here["verses"]}
 
 
 def logia_verse_html(vid, lang="en"):

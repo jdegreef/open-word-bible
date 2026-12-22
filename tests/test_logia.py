@@ -37,6 +37,31 @@ class LogiaLinkTest(unittest.TestCase):
         self.assertIn('href="https://logia.faith/jhn/3/16/"', text)
         self.assertIn("What 12 commentators said about John 3:16", text)
 
+    def test_the_reader_gets_the_verses_and_its_line(self):
+        data = build_site.logia_reader("JHN", 3, "es")
+        self.assertEqual(data["url"], "https://logia.faith/jhn/3/")
+        self.assertEqual(data["verses"]["16"], 12)
+        self.assertIn("{n}", data["text"])
+        self.assertIn("{ref}", data["text"])
+        self.assertIsNone(build_site.logia_reader("ACT", 1))
+
+
+class CountTest(unittest.TestCase):
+    """scripts/fetch_logia.py counts as Logia's own site does."""
+
+    def test_counts(self):
+        import fetch_logia
+        rows = [("calvin", "JHN.3.16", "JHN.3.16"), ("henry", "JHN.3.14", "JHN.3.21"),
+                ("henry", "JHN.3.16", "JHN.3.17"),   # one work counts once
+                ("catena", "JHN.2.23", "JHN.3.21")]  # across chapters: no page of its own
+        got = fetch_logia.coverage(rows)
+        self.assertEqual(got["JHN.3"]["voices"], 3)
+        self.assertEqual(got["JHN.3"]["verses"]["16"], 3)
+        self.assertEqual(got["JHN.3"]["verses"]["14"], 2)
+        self.assertNotIn("1", got["JHN.3"]["verses"])
+        # A chapter only a cross-chapter excerpt touches has no verse pages.
+        self.assertNotIn("JHN.2", got)
+
 
 class SnapshotTest(unittest.TestCase):
     def test_the_snapshot_is_well_formed(self):
