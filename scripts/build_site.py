@@ -9562,7 +9562,7 @@ LOGIA_URL = "https://logia.faith"
 def logia_coverage():
     """Logia's commentary by chapter ({"JHN.3": {"voices": 12, "verses":
     {"16": 12}}}: how many works comment on the chapter and on each verse
-    with a page there), a snapshot of logia.faith/api/v1/coverage.json (scripts/fetch_logia.py)."""
+    with a page there), a snapshot of logia.faith/coverage.json (scripts/fetch_logia.py)."""
     if not LOGIA_COVERAGE.exists():
         return {}
     return json.loads(LOGIA_COVERAGE.read_text(encoding="utf-8"))["chapters"]
