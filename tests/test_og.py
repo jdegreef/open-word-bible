@@ -22,8 +22,8 @@ class ShareCardTest(unittest.TestCase):
         out = built_site()
         for path in out.rglob("index.html"):
             text = path.read_text(encoding="utf-8")
-            if '<link rel="canonical"' not in text:
-                continue   # unlisted pages (the account page) have no preview
+            if '<link rel="canonical"' not in text or build_site.is_moved_page(text):
+                continue   # unlisted pages (the account page) and moved pages' stubs have no preview
             image = re.search(r'<meta property="og:image" content="([^"]+)"', text)
             self.assertTrue(image, path)
             name = image[1].removeprefix(build_site.SITE_URL + "/og/")
