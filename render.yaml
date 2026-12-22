@@ -38,6 +38,10 @@ services:
       # Set it in the dashboard; unset, no beacon is written.
       - key: OWB_CF_ANALYTICS_TOKEN
         sync: false
+      # Take Root's address, where Memorize in Take Root links go
+      # (build_site.TAKE_ROOT_URL). Unset, no Take Root links are written.
+      - key: OWB_TAKE_ROOT_URL
+        sync: false
     staticPublishPath: site
     # Pipeline minutes are most of the Render bill, and a full site build
     # takes about 29 minutes. Previews used to build for every pull request

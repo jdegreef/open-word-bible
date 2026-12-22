@@ -127,6 +127,7 @@ jobs:
           OWB_GOOGLE_SITE_VERIFICATION: ${{ vars.OWB_GOOGLE_SITE_VERIFICATION }}
           OWB_BING_SITE_VERIFICATION: ${{ vars.OWB_BING_SITE_VERIFICATION }}
           OWB_CF_ANALYTICS_TOKEN: ${{ vars.OWB_CF_ANALYTICS_TOKEN }}
+          OWB_TAKE_ROOT_URL: ${{ vars.OWB_TAKE_ROOT_URL }}
         run: python3 scripts/build_site.py
       # Parts under GitHub's 2 GiB a release asset; the .done file, holding
       # the count of parts, goes last so Render never takes half a build.
