@@ -3480,13 +3480,41 @@ def verse_of_the_day_ids():
 @functools.cache
 def verse_page_ids():
     """The verses that have a page, once each, in Bible order: the verses
-    of the day, and the verses with a footnoted meaning decision."""
-    found = set(verse_of_the_day_ids())
+    of the day, the verses with a footnoted meaning decision, the verses of
+    the named passages and the most cited verses (famous_verse_ids)."""
+    found = set(verse_of_the_day_ids()) | famous_verse_ids()
     for book, chapter in chapters():
         for r in chapter_records(book, chapter):
             if any(d["layer"] == "meaning" and d.get("footnote") for d in r["decisions"]):
                 found.update(vid for vid in r["refs"] if refs.parse(vid).chapter == chapter)
     return sorted(found, key=lambda vid: refs.parse(vid).sort_key())
+
+
+# How many of the verses other verses point to most (data/crossrefs) get a
+# page of their own: the cross-reference count stands in for how often a
+# verse is looked up (Matthew 5:3, Luke 15:11 had no page).
+FAMOUS_VERSES = 1500
+_XREF_START = re.compile(r"([1-3A-Z][A-Z0-9]{2})\.(\d+)\.(\d+)")
+
+
+@functools.cache
+def famous_verse_ids():
+    """The verses of the named passages and the FAMOUS_VERSES verses most
+    pointed to by cross-references, that have records."""
+    have = chapter_set()
+    counts = {}
+    for path in sorted((ROOT / "data" / "crossrefs").glob("*.json")):
+        for targets in json.loads(path.read_text(encoding="utf-8"))["refs"].values():
+            for target in targets:
+                m = _XREF_START.match(target)
+                if m:
+                    vid = f"{m[1]}.{int(m[2])}.{int(m[3])}"
+                    counts[vid] = counts.get(vid, 0) + 1
+    have_chapter = [vid for vid in sorted(counts, key=lambda v: (-counts[v], refs.parse(v).sort_key()))
+                    if (refs.parse(vid).book, refs.parse(vid).chapter) in have]
+    found = set(have_chapter[:FAMOUS_VERSES])
+    found.update(vid for p in NAMED_PASSAGES for vid in passage_vids(p) if (p["book"], p["chapter"]) in have)
+    return frozenset(vid for vid in found if verse_records(vid))
 
 
 def verse_page_url(vid):
@@ -3506,9 +3534,102 @@ def level_page_url(book, chapter, level):
     return f"{chapter_url(book, chapter)}{LEVEL_PATHS[level]}/"
 
 
+def has_level_pages(book, chapter, lang):
+    """Whether a chapter has Literal and Readable pages in lang: every
+    chapter wholly in lang where the Worker draws them, else the most cited
+    English chapters, built here (static_level_page)."""
+    if WORKER_PAGES:
+        return chapter_indexed(book, chapter, lang)
+    return lang == "en" and (book, chapter) in static_level_chapters()
+
+
+# Without the Worker, this many of the chapters other verses point to most
+# get static Literal and Readable pages: "John 3 word for word" and "Psalm 23
+# in easy English" are searches of their own.
+STATIC_LEVEL_CHAPTERS = 100
+
+
+@functools.cache
+def static_level_chapters():
+    have = chapter_set()
+    counts = {}
+    for path in sorted((ROOT / "data" / "crossrefs").glob("*.json")):
+        for targets in json.loads(path.read_text(encoding="utf-8"))["refs"].values():
+            for target in targets:
+                m = _XREF_START.match(target)
+                if m and (m[1], int(m[2])) in have:
+                    counts[(m[1], int(m[2]))] = counts.get((m[1], int(m[2])), 0) + 1
+    ranked = sorted(counts, key=lambda c: (-counts[c], refs.BOOK_CODES.index(c[0]), c[1]))
+    return frozenset([c for c in ranked if chapter_indexed(c[0], c[1], "en")][:STATIC_LEVEL_CHAPTERS])
+
+
+def static_level_page(book, chapter, level, lang="en"):
+    """A chapter at its Literal or Readable level as a page of its own, for
+    builds without the Worker: its sections' headings and its verses,
+    numbered, at that level with the default settings. The same page as
+    cloudflare/render.js levelPage, in a plainer setting."""
+    records, _ = load_chapter(book, chapter)
+    name = chapter_name(records, book, chapter, lang)
+    lp = catalog(lang)["level_page"]
+    names = catalog(lang)["levels"]
+    title = lp[f"title_{level}"].replace("{chapter}", name)
+    path = level_page_url(book, chapter, level)
+    heads = {r["id"]: markup.render(headings()[r["id"]][lang]) for r in records
+             if headings().get(r["id"], {}).get(lang)}
+    done, parts, para, first = set(), [], [], ""
+    for r in records:
+        if r["id"] in heads:
+            if para:
+                parts.append(f'<p>{" ".join(para)}</p>')
+                para = []
+            parts.append(f'<h2>{html.escape(heads[r["id"]])}</h2>')
+        for vid in r["refs"]:
+            if vid in done or refs.parse(vid).chapter != chapter:
+                continue
+            done.add(vid)
+            text = verse_levels(vid, lang).get(level)
+            if not text:
+                continue
+            n = refs.parse(vid).verse
+            number = (f'<a class="vn-link" href="{url(lang, verse_page_url(vid))}">{n}</a>'
+                      if vid in verse_page_ids() and lang in verse_page_languages(vid) else str(n))
+            para.append(f"<sup>{number}</sup>{html.escape(text, quote=False)}")
+            first = first or text
+    if para:
+        parts.append(f'<p>{" ".join(para)}</p>')
+    other = [f'<a href="{url(lang, level_page_url(book, chapter, c))}">{html.escape(names[c])}</a>'
+             for c in LEVEL_PATHS if c != level]
+    other.append(f'<a href="{url(lang, chapter_url(book, chapter))}">{html.escape(names["B"])}</a>')
+    source = SOURCE_TEXTS[source_language(book)]
+    ld = ld_script({"@context": "https://schema.org", "@type": "Chapter", "@id": f"{SITE_URL}{url(lang, path)}#chapter",
+                    "name": title, "url": SITE_URL + url(lang, path), "inLanguage": lang, "license": CC0_URL,
+                    "creativeWorkStatus": "Draft", "version": names[level],
+                    "workExample": {"@id": chapter_id(book, chapter, lang)},
+                    "translationOfWork": source, "isBasedOn": source})
+    body = f"""
+<article class="edition level-page" lang="{lang}">
+<header class="edition-head">
+<p class="eyebrow"><a href="{url(lang, chapter_url(book, chapter))}">{html.escape(name)}</a></p>
+<h1>{html.escape(title)}</h1>
+<p class="dek">{html.escape(lp[f"dek_{level}"], quote=False)}</p>
+<p class="notice">{catalog(lang)["verse_page"]["draft"]}</p>
+<p class="level-pages">{lp["links"]} {" ".join(other)}</p>
+</header>
+<div class="edition-text"><div class="ed-body">
+{"".join(parts)}
+</div></div>
+<p class="actions"><a class="button" href="{url(lang, chapter_url(book, chapter))}?level={level}">{lp["study"]}&nbsp;{forward(lang)}</a></p>
+</article>
+{ld}
+{breadcrumb_ld(lang, book_crumbs(book, lang) + [(name, chapter_url(book, chapter)), (title, path)])}
+"""
+    return page(lang, title, body, path=path, current="/read/", translated=(lang,),
+                description=shorten(f"{title}: {first}"), card=og_card_chapter(book, chapter))
+
+
 def level_page_links(book, chapter, lang):
     """Under a chapter wholly in lang: links to it at the other levels."""
-    if not WORKER_PAGES or not chapter_indexed(book, chapter, lang):
+    if not has_level_pages(book, chapter, lang):
         return ""
     names = catalog(lang)["levels"]
     links = " ".join(f'<a href="{url(lang, level_page_url(book, chapter, code))}">{html.escape(names[code])}</a>'
@@ -3594,11 +3715,12 @@ def verse_page_links(book, chapter, lang):
     if WORKER_PAGES:
         return level_page_links(book, chapter, lang)
     vids = chapter_verse_pages(book, chapter, lang)
+    levels = level_page_links(book, chapter, lang)
     if not vids:
-        return ""
+        return levels
     links = " ".join(f'<a href="{url(lang, verse_page_url(vid))}">{html.escape(verse_ref_name(vid, lang))}</a>'
                      for vid in vids)
-    return f'<p class="verse-pages">{catalog(lang)["verse_page"]["in_chapter"]} {links}</p>'
+    return f'<p class="verse-pages">{catalog(lang)["verse_page"]["in_chapter"]} {links}</p>{levels}'
 
 
 def verse_decision_html(d, own, lang, tag="h3"):
@@ -11041,6 +11163,11 @@ def build(out):
                 add(verse_page_url(vid), verse_page(vid, lang), sources=chapter_sources(ref.book, ref.chapter))
                 if lang in MARKDOWN_LANGS:
                     write(page_file(url(lang, verse_page_url(vid))).replace(".html", ".md"), verse_markdown(vid, lang))
+        if not WORKER_PAGES and lang == "en":
+            for book, chapter in sorted(static_level_chapters()):
+                for level in LEVEL_PATHS:
+                    add(level_page_url(book, chapter, level), static_level_page(book, chapter, level, lang),
+                        sources=chapter_sources(book, chapter))
         for p in NAMED_PASSAGES:
             if lang in passage_page_languages(p["id"]):
                 add(passage_url(p), passage_page(p, lang), sources=chapter_sources(p["book"], p["chapter"]))
