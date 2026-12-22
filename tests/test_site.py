@@ -2285,7 +2285,10 @@ class LinkedPagesTest(unittest.TestCase):
         self.assertIn("<h1>Paul&#x27;s first journey</h1>", page)
         stops = re.search(r'<ol class="jr-stops">(.*?)</ol>', page, re.S)[1]
         self.assertIn('href="/act/13/#v4"', stops)
-        self.assertIn('"single":true', page)
+        # The route is a map image (static_maps.journey_svg), not a script.
+        self.assertIn('<img src="/maps/journeys/paul-1.svg"', page)
+        self.assertTrue((self.out / "maps" / "journeys" / "paul-1.svg").is_file())
+        self.assertNotIn('id="jr-data"', page)
         self.assertIn("journeys/paul-1/", sitemap_text(self.out))
 
     def test_quotations_page(self):
