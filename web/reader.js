@@ -2729,6 +2729,27 @@
     return box;
   }
 
+  // What the church has said on the verse, on Logia (logia.faith), the
+  // commentary site built on this translation: a line linking its page
+  // there, where Logia has one (DATA.logia, scripts/fetch_logia.py). The
+  // study notes are ours; this is the commentators' own words.
+  function logiaNote() {
+    var L = DATA.logia;
+    var v = currentVerse || (current && verseOf(current.refs[0]));
+    var n = L && /^\d+$/.test(v) ? L.verses[v] : 0;
+    if (!n) return null;
+    var name = DATA.title.replace(/[\d:\u2013\s]+$/, "") + " " + DATA.chapter + ":" + v;
+    var box = el("p", "logia-note");
+    var a = el("a", null, L.text.replace("{n}", n).replace("{ref}", name) + " \u2197");
+    a.href = L.url + v + "/";
+    a.target = "_blank";
+    a.rel = "noopener";
+    if (DATA.lang !== "en") a.hreflang = "en";
+    box.appendChild(a);
+    box.appendChild(document.createTextNode(" " + L.note));
+    return box;
+  }
+
   function drawPanel() {
     var panel = panelEl;
     panel.textContent = "";
@@ -2772,6 +2793,8 @@
     panel.appendChild(actions);
     panel.appendChild(citeBox(currentVerse));
     panel.appendChild(moreBox(currentVerse));
+    var logia = logiaNote();
+    if (logia) panel.appendChild(logia);
     var known = familiarFor(current);
     if (known) panel.appendChild(familiarNote(known));
     var mine = myNoteBox(currentVerse);
