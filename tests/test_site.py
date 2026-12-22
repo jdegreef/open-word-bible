@@ -76,6 +76,8 @@ class SiteTest(unittest.TestCase):
         # Every page knows the API and has the header's account menu.
         for path in self.out.rglob("index.html"):
             text = path.read_text(encoding="utf-8")
+            if build_site.is_moved_page(text):
+                continue   # a moved page's stub only sends the reader on
             self.assertIn(f'<meta name="owb-api" content="{build_site.API_URL}">', text, path)
             lang = re.search(r'<html lang="([a-z]+)"[ >]', text)[1]
             self.assertIn(f'<a class="sign-in-btn" href="{build_site.url(lang, "/login/")}" data-login>', text, path)
@@ -568,10 +570,13 @@ class SiteTest(unittest.TestCase):
         read = (self.out / "read" / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="/jhn/1/"', read)
         self.assertIn('href="/php/4/"', read)
-        # Each card opens with its passage's first verse, from the content.
-        self.assertEqual(read.count('class="a-card p-card"'), len(build_site.chapters()))
-        first = build_site.load_chapter("JHN", 1)[0][0]
-        self.assertIn(build_site.plain(first["renderings"]["en"]["B"]), read)
+        # Every chapter has its pill; the chapters' cards and first verses
+        # are on the book pages, which kept /read/ from weighing 1.2 MB.
+        for _book, chaps in build_site.books():
+            for p in chaps:
+                self.assertIn(f'href="{p.url}"', read)
+        self.assertNotIn('class="a-card p-card"', read)
+        self.assertLess(len(read.encode()), 400_000)
 
     def test_a_sentence_across_a_chapter_break_is_on_both_pages(self):
         # John 7:53-8:1 is one sentence. It opens the bracketed, disputed
@@ -1677,7 +1682,7 @@ class SiteTest(unittest.TestCase):
     def test_read_page_groups_chapters_by_book(self):
         read = (self.out / "read" / "index.html").read_text(encoding="utf-8")
         for book, chaps in build_site.books():
-            section = re.search(rf'<details id="{book.lower()}">(.*?)</details></div></details></li>', read, re.S)[1]
+            section = re.search(rf'<details id="{book.lower()}">(.*?)</details></li>', read, re.S)[1]
             for p in chaps:
                 self.assertIn(f'href="{p.url}"', section)
         self.assertIn("All 4 chapters translated", read)
