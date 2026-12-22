@@ -1941,6 +1941,15 @@ class SearchMetadataTest(unittest.TestCase):
         # King Saul's page is the king's; Saul of Tarsus is on his own page.
         self.assertNotIn("/act/9/", self.page("names/saul"))
 
+    def test_famous_verses_and_chapters_have_pages(self):
+        for rel in ("mat/5/3", "mat/6/9", "luk/15/11"):
+            self.assertIn("<title>", self.page(rel))
+        if not build_site.WORKER_PAGES:
+            book, chapter = sorted(build_site.static_level_chapters())[0]
+            readable = self.page(f"{book.lower()}/{chapter}/readable")
+            self.assertIn('<article class="edition level-page"', readable)
+            self.assertIn(f'href="/{book.lower()}/{chapter}/literal/"', self.page(f"{book.lower()}/{chapter}"))
+
     def test_chapter_description_is_its_summary(self):
         summary = build_site.summaries()[("JHN", 3)]["en"]
         description = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', self.page("jhn/3"))[1])
