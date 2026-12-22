@@ -268,7 +268,7 @@
   // ---- Word review (/words/review/) ---------------------------------------
   // A deck is the reader's saved words (owb.words, web/site.js) or a starter
   // deck; each word's progress ({iv, n, due, at}) is kept as owb.wordreview
-  // and scheduled by OWBMemoryCore.review, as memory verses are.
+  // and scheduled by OWBMemoryCore.review (web/memorize.js).
   (function () {
     var DATA = json("wr-data");
     if (!DATA || !window.OWBMemoryCore) return;
