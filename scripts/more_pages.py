@@ -770,7 +770,7 @@ def debated_item_pages(bs):
 # --- Word review (/words/review/) ----------------------------------------------
 #
 # Spaced review of the reader's word list (owb.words, web/site.js) on the
-# schedule Memorize uses for verses (OWBMemoryCore.review in web/memorize.js),
+# schedule in OWBMemoryCore.review (web/memorize.js),
 # with starter decks: the most common content words of the New Testament
 # and of the Hebrew Bible. Progress is kept in this browser (owb.wordreview).
 
@@ -810,7 +810,7 @@ def word_review_page(bs):
 <header class="page-head">
 <p class="eyebrow"><a href="{bs.url("en", "/saved/")}#words">Your word list</a></p>
 <h1>Word review</h1>
-<p class="dek">Learn the Greek and Hebrew words you have saved, or start with the most common ones, a few minutes a day. Words come back on the same schedule as memory verses: sooner when you miss one, later each time you know it.</p>
+<p class="dek">Learn the Greek and Hebrew words you have saved, or start with the most common ones, a few minutes a day. Words come back on a spaced schedule: sooner when you miss one, later each time you know it.</p>
 </header>
 <div class="wr" id="word-review">
 <div class="wr-decks" id="wr-decks" role="group" aria-label="Words to review"></div>
@@ -1511,7 +1511,7 @@ def tool_groups(bs):
             (FIND_PATH, "Grammar search", "Every verse where a word occurs in a given form."),
             (REVIEW_WORDS_PATH, "Word review", "Spaced review of the words you saved, and starter decks."),
             (SAY_PATH, "How to say it", "Names respelled and read aloud."),
-            (bs.MEMORIZE_PATH, "Memorize", "Learn verses by heart, a few words at a time."),
+            (bs.MEMORIZE_PATH, "Memorize with Take Root", "Learning verses by heart happens in Take Root, an app made for it."),
         ]),
         ("How we translated", [
             (DEBATED_PATH, "Debated passages", "The verses where translations differ most, and why we chose as we did."),
