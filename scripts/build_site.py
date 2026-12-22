@@ -44,6 +44,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import book_redirects  # noqa: E402  (scripts/book_redirects.py)
 import indexnow  # noqa: E402  (scripts/indexnow.py)
 import minify  # noqa: E402  (scripts/minify.py)
+import static_maps  # noqa: E402  (scripts/static_maps.py)
 import more_pages  # noqa: E402  (scripts/more_pages.py)
 import parallels  # noqa: E402  (scripts/parallels.py)
 
@@ -4844,6 +4845,8 @@ def entity_ld(e, path, lang="en"):
     if kind == "Place" and e["where"]:
         lon, lat = e["where"]["at"]
         data["geo"] = {"@type": "GeoCoordinates", "latitude": lat, "longitude": lon}
+        if place_map_path(path, e):
+            data["hasMap"] = SITE_URL + place_map_path(path, e)
     return ld_script(data)
 
 
@@ -4907,7 +4910,7 @@ def entity_page(path, e, lang="en"):
 {entry_status_html(entry, lang)}
 </header>
 {entry_body(path, e, entry, lang)}
-<section class="ent-section"><h2>{ui["original"]}</h2><dl class="ent-facts"><dt>{ui["lemmas"]}</dt><dd>{original}</dd>{where}</dl></section>
+<section class="ent-section"><h2>{ui["original"]}</h2><dl class="ent-facts"><dt>{ui["lemmas"]}</dt><dd>{original}</dd>{where}</dl>{place_map_html(path, e, lang)}</section>
 <section class="ent-section">{mentions}</section>
 </article>
 {entry_ld(path, e, entry, lang)}
@@ -4924,6 +4927,7 @@ def entity_page(path, e, lang="en"):
 <p class="dek">{html.escape(e["note"])}</p>
 </header>
 <dl class="ent-facts"><dt>{ui["original"]}</dt><dd>{original}</dd>{where}</dl>
+{place_map_html(path, e, lang)}
 {mentions}
 {entry_relations_html(path, lang)}
 <p class="fine">{t(lang, "entities.draft")}</p>
@@ -4977,6 +4981,7 @@ def entity_local_page(path, e, lang):
 {f'<p class="fine">{catalog(lang)["reader.ui"]["notes_language"]}</p>' if english and catalog(lang)["reader.ui"].get("notes_language") else ""}
 </header>
 <dl class="ent-facts"><dt>{ui["original"]}</dt><dd>{entity_original_html(e)}</dd>{where}</dl>
+{place_map_html(path, e, lang)}
 <h2>{count}</h2>
 {entity_mentions(e["verses"], lang)}
 <p class="fine">{t(lang, "entities.draft")}</p>
@@ -5225,6 +5230,8 @@ def entry_ld(path, e, entry, lang="en"):
     if kind == "Place" and e["where"]:
         lon, lat = e["where"]["at"]
         data["geo"] = {"@type": "GeoCoordinates", "latitude": lat, "longitude": lon}
+        if place_map_path(path, e):
+            data["hasMap"] = SITE_URL + place_map_path(path, e)
     props = {"Person": {"parent": "parent", "child": "children", "spouse": "spouse", "sibling": "sibling",
                         "relative": "relatedTo", "mentor": "knows", "student": "knows", "companion": "knows",
                         "born_in": "birthPlace", "died_in": "deathPlace", "lived_in": "homeLocation"},
@@ -5372,6 +5379,16 @@ def journeys():
             for j in found]
 
 
+def journey_map_path(jid):
+    return f"/maps/journeys/{jid}.svg"
+
+
+def journey_map_svg(j):
+    one = journey_data(j, "en")
+    return static_maps.journey_svg(basemap(), one["stops"], one["uncertain"], one["name"],
+                                   catalog("en")["reader.ui"]["map_credit"])
+
+
 def journey_path(jid):
     return f"/journeys/{jid}/"
 
@@ -5451,13 +5468,11 @@ def journeys_page(lang="en"):
 
 def journey_page(j, lang="en"):
     """/journeys/<id>/: one journey, its stops listed in the page as served
-    with links to their verses, and drawn on the map (web/journeys.js in
-    its single mode), so each journey can be found and linked on its own."""
+    with links to their verses, and its map as an image (journey_map_svg),
+    so each journey can be found and linked on its own."""
     reader = catalog(lang)["reader.ui"]
     ui = {**catalog(lang)["journeys.ui"], **{k: reader[k] for k in ("map_sure", "map_unsure", "map_credit")}}
     one = journey_data(j, lang)
-    data = {"ui": ui, "map": {"base": basemap_file()[1]}, "journeys": [one], "single": True}
-    blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     stops = "".join(f'<li>{html.escape(s["title"])} <a href="{s["href"]}">{html.escape(s["ref"])}</a></li>'
                     for s in one["stops"])
     uncertain = f'<p class="notice">{html.escape(ui["uncertain"])}</p>' if one["uncertain"] else ""
@@ -5470,14 +5485,11 @@ def journey_page(j, lang="en"):
 <p class="dek">{html.escape(one["description"])}</p>
 </header>
 {uncertain}
-<section class="jr-show" id="jr-show"></section>
+<section class="jr-show" id="jr-show">{map_figure(journey_map_path(j["id"]), ui["map_label"].replace("{name}", one["name"]), lang)}</section>
 <h2>{html.escape(ui["stops"])}</h2>
 <ol class="jr-stops">{stops}</ol>
 <nav class="jr-more" aria-label="{html.escape(ui["choose"])}"><h2>{html.escape(ui["choose"])}</h2>
 <ul class="jr-list">{others}</ul></nav>
-<script type="application/json" id="jr-data">{blob}</script>
-<script src="{asset("map.js")}"></script>
-<script src="{asset("journeys.js")}" defer></script>
 """
     return page(lang, one["name"], body, path=journey_path(j["id"]), current="/read/",
                 description=shorten(one["description"]))
@@ -5913,6 +5925,49 @@ def basemap_file():
     map."""
     text = (ROOT / "data" / "basemap.json").read_text(encoding="utf-8")
     return text, f"/basemap.json?v={hashlib.sha256(text.encode()).hexdigest()[:10]}"
+
+
+@functools.lru_cache(maxsize=None)
+def basemap():
+    return json.loads(basemap_file()[0])
+
+
+def place_map_path(path, e):
+    """A place's map image (static_maps.place_svg), where it has a site to
+    mark (a region, river or sea has none), or None."""
+    if e["kind"] != "place" or not e["where"] or e["where"]["area"]:
+        return None
+    return f"/maps/places/{path.rstrip('/').rsplit('/', 1)[1]}.svg"
+
+
+@functools.lru_cache(maxsize=None)
+def located_sites():
+    """Every place page's known site, for the faint marks around a place's
+    own on its map."""
+    return tuple({"title": e["name"], "at": e["where"]["at"], "sure": True}
+                 for p, e in entities()[0].items() if place_map_path(p, e) and e["where"]["sure"])
+
+
+def place_map_svg(e):
+    place = {"title": e["name"], "at": e["where"]["at"], "sure": e["where"]["sure"]}
+    return static_maps.place_svg(basemap(), place, located_sites(), e["name"],
+                                 catalog("en")["reader.ui"]["map_credit"])
+
+
+def map_figure(src, alt, lang):
+    """A map as an image in the page: indexed as an image, shown before any
+    script, with its size reserved."""
+    return (f'<figure class="static-map"><img src="{src}" alt="{html.escape(alt)}" width="{static_maps.W}" '
+            f'height="{static_maps.H}" loading="lazy" decoding="async">'
+            f'<figcaption class="fine">{html.escape(catalog(lang)["reader.ui"]["map_credit"])}</figcaption></figure>')
+
+
+def place_map_html(path, e, lang):
+    src = place_map_path(path, e)
+    if not src:
+        return ""
+    name = e["name"] if lang == "en" else entity_local(path, lang)["name"]
+    return map_figure(src, f'{catalog(lang)["entities.ui"]["where"]}: {name}', lang)
 
 
 def word_strong(word):
@@ -11243,6 +11298,13 @@ def build(out):
     files[LOST_BOOKS_PATH.lstrip("/")] = lost_books()
     files.update(sitemaps(indexed))
     files["robots.txt"] = robots_txt()
+    # Maps as images, one per place with a site and per journey, shared by
+    # every language's page.
+    for path, e in entities()[0].items():
+        if place_map_path(path, e):
+            files[place_map_path(path, e).lstrip("/")] = place_map_svg(e)
+    for j in journeys():
+        files[journey_map_path(j["id"]).lstrip("/")] = journey_map_svg(j)
     files["speculation-rules.json"] = json.dumps(SPECULATION_RULES)
     files["build.json"] = json.dumps({"commit": BUILD_COMMIT,
                                       "built": datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")})

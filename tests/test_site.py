@@ -2309,6 +2309,18 @@ class EntityPagesTest(unittest.TestCase):
     def ld(self, page):
         return [json.loads(m) for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)]
 
+    def test_places_and_journeys_have_map_images(self):
+        page = self.page("names/capernaum")
+        self.assertIn('<img src="/maps/places/capernaum.svg" alt="Where it is: Capernaum" width="400"', page)
+        svg = (self.out / "maps" / "places" / "capernaum.svg").read_text(encoding="utf-8")
+        self.assertTrue(svg.startswith('<svg xmlns="http://www.w3.org/2000/svg"'))
+        self.assertIn("<title>Capernaum</title>", svg)
+        place = next(d for d in self.ld(page) if d.get("@type") == "Place")
+        self.assertEqual(place["hasMap"], build_site.SITE_URL + "/maps/places/capernaum.svg")
+        for j in build_site.journeys():
+            self.assertTrue((self.out / "maps" / "journeys" / f"{j['id']}.svg").is_file(), j["id"])
+        self.assertIn('<img src="/maps/journeys/paul-2.svg"', self.page("es/journeys/paul-2"))
+
     def test_person(self):
         page = self.page("names/david")
         self.assertIn("<h1>David</h1>", page)
