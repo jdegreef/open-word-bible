@@ -931,3 +931,32 @@ form drafted as uncertain, with a rendering decision where it first appears.
 | Laodicea; Hierapolis | Lawudikiya ?; Hiyarabolis ? |
 | Scythian | Basikite ? |
 | Jesus called Justus | Yesu wanda ake kira Yustus |
+
+## 22. Added with 1 Thessalonians
+
+Terms and names the 1 Thessalonians drafts settled, beside those of §10-21.
+"?" marks a form drafted as uncertain, with a rendering decision where it
+first appears.
+
+| English | Hausa | Note |
+|---|---|---|
+| the coming (of the Lord) | zuwan Ubangiji | |
+| the day of the Lord | ranar Ubangiji | |
+| like a thief in the night | kamar ɓarawo da dare | |
+| those who have fallen asleep | waɗanda suke barci (L); suka rasu (B) | as in 1 Corinthians 15 |
+| the archangel; trumpet of God | babban malaʼika; ƙahon Allah | |
+| caught up | fyauce (L, B); ɗauke (R) | |
+| the wrath to come | fushin da yake zuwa | |
+| tempter | mai jarrabawa | as in Matthew 4:3 |
+| urge, encourage; admonish | ƙarfafa; gargaɗi | |
+| holiness; sanctification | tsarki; tsarkakewa | |
+| his holy ones (3:13) | tsarkakansa ? | angels or saints |
+| vessel (4:4) | kwaryarsa (L) ?; jikinsa (B, R) | |
+| quench the Spirit | bice [wutar] Ruhu (L) | |
+| the disorderly | marasa ƙaʼida (L) ? | |
+| spirit, soul and body | ruhu, rai, jiki | |
+| God of peace | Allahn salama | |
+
+| English | Hausa |
+|---|---|
+| Thessalonians | Tasalonikawa ? |
