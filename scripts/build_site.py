@@ -10404,50 +10404,65 @@ def sitemap_kind(path):
     return "pages"
 
 
-# The pages Google is asked to index: a small core, while the translation
-# is an unreviewed AI draft and the site is young. Every other page is still
-# built, linked and readable, but says noindex, names no hreflang
-# alternates and stays out of the sitemaps, so the site is judged by its
-# strongest pages rather than by tens of thousands of look-alike ones
-# (Google's scaled-content policy). A language joins INDEX_LANGS once
-# reviewers have approved enough of it.
-INDEX_LANGS = ("en",)
-# Hubs and sections worth a search result of their own; a section's pages
-# under its prefix are core too (people and places only with a full entry).
-CORE_PAGES = frozenset({
-    "/", "/read/", "/about/", "/about/beliefs/", "/articles/", "/topics/", "/names/", "/glossary/",
-    "/terms/", "/stories/", "/debated/", "/journeys/", "/quotations/", "/verse-of-the-day/",
-    "/timeline/", "/family-trees/", "/people/", "/plans/", "/sayings/", "/told-twice/", "/uncertain/",
-    "/variants/", "/passages/"})
-CORE_PREFIXES = ("/articles/", "/topics/", "/glossary/", "/terms/", "/stories/", "/debated/",
-                 "/journeys/", "/plans/")
+# The pages Google is asked to index: about 2,000 in all, while the
+# translation is an unreviewed AI draft and the site is young. Every other
+# page is still built, linked and readable, but says noindex, names no
+# hreflang alternates and stays out of the sitemaps, so the site is judged
+# by its strongest pages rather than by tens of thousands of look-alike ones
+# (Google's scaled-content policy). English has the deepest core (about
+# 730 pages); every other language its home, Read, the most-read books and
+# the best-known chapters (about 55 pages each).
+CORE_HUBS = frozenset({"/", "/read/", "/about/", "/articles/", "/topics/", "/names/", "/glossary/",
+                       "/terms/", "/stories/", "/debated/", "/journeys/", "/verse-of-the-day/", "/plans/"})
+CORE_HUBS_OTHER = frozenset({"/", "/read/"})
+CORE_BOOKS_OTHER = frozenset({"GEN", "EXO", "PSA", "PRO", "ISA", "MAT", "MRK", "LUK", "JHN", "ACT", "ROM",
+                              "1CO", "REV"})
+CORE_CHAPTERS_OTHER = 40
 
 
 @functools.cache
-def _core_verses():
-    return frozenset(verse_page_url(vid) for vid in verse_of_the_day_ids())
+def best_known_chapters():
+    """Chapters in the order readers know them best: by how many verses of
+    the day they hold, then by how many their book holds, then in Bible
+    order."""
+    per_chapter, per_book = {}, {}
+    for vid in verse_of_the_day_ids():
+        ref = refs.parse(vid)
+        per_chapter[ref.book, ref.chapter] = per_chapter.get((ref.book, ref.chapter), 0) + 1
+        per_book[ref.book] = per_book.get(ref.book, 0) + 1
+    order = {key: i for i, key in enumerate(chapters())}
+    return tuple(sorted(per_chapter, key=lambda key: (-per_chapter[key], -per_book[key[0]], order[key])))
+
+
+@functools.cache
+def _core_chapters(english):
+    known = best_known_chapters() if english else best_known_chapters()[:CORE_CHAPTERS_OTHER]
+    return frozenset(chapter_url(book, chapter) for book, chapter in known)
 
 
 def in_core(lang, path):
-    """Whether the page at path in lang is one Google is asked to index:
-    chapters, books and articles; the verses of the day; people and places
-    with a full entry; and the hubs and sections above. Not a chapter's
-    Literal, Readable or interlinear page (the chapter is the one to find),
-    a word's page, or a page in a language not yet in INDEX_LANGS."""
-    if lang not in INDEX_LANGS:
-        return False
+    """Whether the page at path in lang is one Google is asked to index (see
+    above). Never a chapter's Literal, Readable or interlinear page (the
+    chapter is the one to find), a verse's or a word's page."""
     if path.endswith(tuple(f"/{name}/" for name in (*LEVEL_PATHS.values(), "interlinear"))):
         return False
+    english = lang == "en"
     kind = sitemap_kind(path)
-    if kind in ("chapters", "books", "articles"):
+    if kind == "chapters":
+        return path in _core_chapters(english)
+    if kind == "books":
+        return english or path.strip("/").upper() in CORE_BOOKS_OTHER
+    if not english:
+        return path in CORE_HUBS_OTHER
+    if kind == "articles":
         return True
-    if kind == "verses":
-        return path in _core_verses()
-    if kind == "words":
+    if kind in ("verses", "words"):
         return False
-    if path.startswith("/names/") and path != "/names/":
+    if path in CORE_HUBS:
+        return True
+    if path.startswith(("/names/", "/glossary/")):
         return path in entries()
-    return path in CORE_PAGES or path.startswith(CORE_PREFIXES)
+    return path.startswith("/topics/")
 
 
 def sitemaps(entries):
