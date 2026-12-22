@@ -1954,6 +1954,12 @@ class SearchMetadataTest(unittest.TestCase):
             self.assertIn('<article class="edition level-page"', readable)
             self.assertIn(f'href="/{book.lower()}/{chapter}/literal/"', self.page(f"{book.lower()}/{chapter}"))
 
+    def test_famous_passages_have_a_hub(self):
+        hub = self.page("passages")
+        self.assertIn('href="/jhn/10/1-18/"', hub)
+        self.assertIn('"@type":"CollectionPage"', hub)
+        self.assertIn('url=/jhn/10/1-18/"', self.page("good-shepherd"))
+
     def test_chapter_description_is_its_summary(self):
         summary = build_site.summaries()[("JHN", 3)]["en"]
         description = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', self.page("jhn/3"))[1])

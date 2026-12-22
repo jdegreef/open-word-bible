@@ -3974,6 +3974,43 @@ def passage_ref_name(p, lang):
     return f"{chapter_book(p['book'], lang)} {p['chapter']}:{p['first']}\u2013{p['last']}"
 
 
+PASSAGES_PATH = "/passages/"
+
+
+def passages_index_languages():
+    return tuple(lang for lang in LANGUAGES if any(lang in passage_page_languages(p["id"]) for p in NAMED_PASSAGES))
+
+
+def passages_index_page(lang="en"):
+    """/passages/: every named passage with a page in lang, by testament
+    and in Bible order, each with its reference."""
+    esc = html.escape
+    order = {code: i for i, code in enumerate(refs.BOOK_CODES)}
+    found = sorted((p for p in NAMED_PASSAGES if lang in passage_page_languages(p["id"])),
+                   key=lambda p: (order[p["book"]], p["chapter"], p["first"]))
+    groups = []
+    for key, codes in (("old_testament", set(refs.OT_CODES)), ("new_testament", set(refs.BOOK_CODES[39:]))):
+        items = "".join(f'<li><a href="{url(lang, passage_url(p))}">{esc(p["names"].get(lang) or passage_ref_name(p, lang))}</a>'
+                        f' <span class="say-ref">{esc(passage_ref_name(p, lang))}</span></li>'
+                        for p in found if p["book"] in codes)
+        if items:
+            groups.append(f'<section><h2>{t(lang, "footer." + key)}</h2><ul class="passage-list">{items}</ul></section>')
+    title = t(lang, "passages.title")
+    body = f"""
+<article class="article">
+<header class="article-head">
+<h1>{title}</h1>
+<p class="dek">{t(lang, "passages.dek")}</p>
+</header>
+{"".join(groups)}
+</article>
+{breadcrumb_ld(lang, [(SITE_NAME, "/"), (title, PASSAGES_PATH)])}
+"""
+    body += collection_ld(lang, title, PASSAGES_PATH, body, within="/")
+    return page(lang, title, body, path=PASSAGES_PATH, current="/read/", description=t(lang, "passages.dek"),
+                translated=passages_index_languages())
+
+
 def passage_page(p, lang="en"):
     """A named passage's page: at each level, with its verses' numbers
     linking to their pages where they have one, the original words, and
@@ -7415,7 +7452,8 @@ def home_popular(lang):
     passages_ = [f'<a href="{url(lang, passage_url(p))}">{html.escape(p["names"][lang])}</a>'
                  for p in NAMED_PASSAGES if p["names"].get(lang) and lang in passage_page_languages(p["id"])]
     if passages_:
-        rows.append((t(lang, "home.popular_passages"), passages_))
+        more = f'<a href="{url(lang, PASSAGES_PATH)}">{t(lang, "passages.all")}&nbsp;{forward(lang)}</a>'
+        rows.append((t(lang, "home.popular_passages"), passages_[:24] + [more]))
     chapters_ = [f'<a href="{url(lang, chapter_url(b, c))}">{html.escape(chapter_book(b, lang))} {c}</a>'
                  for b, c in POPULAR_CHAPTERS if (b, c) in have]
     rows.append((t(lang, "home.popular_chapters"), chapters_))
@@ -11041,6 +11079,12 @@ def build(out):
         for p in NAMED_PASSAGES:
             if lang in passage_page_languages(p["id"]):
                 add(passage_url(p), passage_page(p, lang), sources=chapter_sources(p["book"], p["chapter"]))
+                if lang == "en":
+                    # Its address by name (/good-shepherd/), as a file, which
+                    # works whether or not the host's routes are synced.
+                    add(f"/{p['id']}/", moved_page(lang, passage_url(p)), index=False)
+        if lang in passages_index_languages():
+            add(PASSAGES_PATH, passages_index_page(lang))
         # Like Articles, Topics is in every language, and indexed once it
         # lists a topic there; a topic's own page waits for its translation.
         add(topic_url(), topics_page(lang), index=bool(topics_in(lang)))

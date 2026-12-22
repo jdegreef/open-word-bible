@@ -30,7 +30,8 @@ END = "      # END book redirects\n"
 RESERVED = {"about", "account", "admin", "api", "archive", "articles", "church", "classroom", "compare", "debated",
             "developers", "download", "embed", "family-trees", "fonts", "for", "glossary", "grammar", "groups",
             "handoff", "icons", "journeys", "languages", "lectionary", "login", "memorize", "names", "offline",
-            "people", "plans", "quotations", "read", "readability", "reset-password", "review", "saved", "say-it",
+            "passages", "people", "plans", "quotations", "read", "readability", "reset-password", "review", "saved",
+            "say-it",
             "sayings", "search", "stories", "terms", "timeline", "told-twice", "tools", "topics", "uncertain",
             "variants", "verse-of-the-day", "verses", "whats-new", "word", "words", "your-bible", "your-year"}
 
