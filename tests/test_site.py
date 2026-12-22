@@ -2266,7 +2266,9 @@ class EntityPagesTest(unittest.TestCase):
         its word-linked text renders the name, with the English note marked
         as English; the glossary also from its translated cards. No name,
         no page (build_site.entity_local)."""
-        self.assertFalse((self.out / "es" / "names" / "david").exists())
+        # Swahili has no name cards (Spanish has had them since #1870).
+        self.assertIsNone(build_site.entity_local("/names/david/", "sw"))
+        self.assertFalse((self.out / "sw" / "names" / "david").exists())
         name = build_site.entity_local("/names/david/", "ja")["name"]
         self.assertFalse(name.isascii())
         page = self.page("ja/names/david")
