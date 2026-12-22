@@ -238,6 +238,8 @@ class SiteChromeTest(unittest.TestCase):
         self.assertIn("am", matthew)
         for path in out.rglob("*.html"):
             text = path.read_text(encoding="utf-8")
+            if build_site.is_moved_page(text):
+                continue
             self.assertIn('<a class="skip" href="#main">', text, path)
             self.assertIn('id="main"', text, path)
             self.assertIn('class="tool-btn menu-btn"', text, path)
@@ -332,6 +334,8 @@ class ColourModesTest(unittest.TestCase):
         self.assertIn("am", matthew)
         for path in out.rglob("*.html"):
             text = path.read_text(encoding="utf-8")
+            if build_site.is_moved_page(text):
+                continue
             self.assertIn('class="tool-btn prefs-btn"', text, path)
             self.assertIn("localStorage.getItem('owb-theme')", text, path)
         self.assertTrue((out / "site.js").is_file())
