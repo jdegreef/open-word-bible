@@ -651,6 +651,14 @@ def og_locale(lang):
     return OG_LOCALES.get(lang, lang)
 
 
+# Index pages whose body is a list of pages but which had no structured data
+# of their own: page() adds a CollectionPage of the pages they link to, under
+# the given path ("/" for any page of the site, as a list of quotations links
+# chapters).
+HUB_LD = {"/articles/": "/articles/", "/terms/": "/terms/", "/stories/": "/stories/", "/told-twice/": "/",
+          "/quotations/": "/", "/sayings/": "/", "/timeline/": "/", "/lectionary/": "/"}
+
+
 def page(lang, title, body, path=None, current="", description="", card="site", card_alt=None,
          translated=LANGUAGES, unlisted=None, head="", alternates=None, indexed=True, og=None, foot="",
          slim_footer=False):
@@ -674,6 +682,12 @@ def page(lang, title, body, path=None, current="", description="", card="site", 
     with og:type among them for a page that is not a website's page (an
     article). foot goes at the top of the footer (a chapter's other
     languages, chapter_in_languages)."""
+    if path is not None and path in catalog(lang)["seo_titles"]:
+        # An index page's <title> says what people search for ("Free Bible
+        # reading plans"), where its heading stays the short name.
+        if path in HUB_LD and "CollectionPage" not in body:
+            body += collection_ld(lang, title, path, body, within=HUB_LD[path])
+        title = catalog(lang)["seo_titles"][path]
     full_title = f"{title} · {SITE_NAME}" if title != SITE_NAME else SITE_NAME
     description = description or t(lang, "meta.description")
     meta = ""
@@ -2434,6 +2448,16 @@ def chapter_ld(records, book, chapter, title, lang="en", summary=None):
     return ld_script(data)
 
 
+def updated_line(paths, lang):
+    """A visible "Updated 9 December 2026" from the last change to the
+    files a page is made from, matching its dateModified; "" where git
+    knows none."""
+    modified = last_modified(paths)
+    if not modified:
+        return ""
+    return f'<p class="fine page-updated"><time datetime="{modified}">{t(lang, "meta.updated", date=_date(modified, lang))}</time></p>'
+
+
 def ld_script(data):
     """schema.org data as a script element. Every "<" is written as an
     escape, so nothing in it can close the element."""
@@ -2558,6 +2582,18 @@ def chapter_heads(records, lang):
     """A passage's section headings in lang, as plain text, in order."""
     return [markup.render(headings()[r["id"]][lang]) for r in records
             if r["id"] in headings() and headings()[r["id"]].get(lang)]
+
+
+def chapter_h1(records, title, lang):
+    """A chapter's heading: its name and, quieter, its first story ("John 3:
+    Jesus and Nicodemus"), as its <title> has; the name alone where the
+    chapter has no heading in lang. reader.js redraws only the name."""
+    heads = chapter_heads(records, lang) if all(lang in r["renderings"] for r in records) else []
+    name = f'<span id="title-name">{html.escape(title)}</span>'
+    if not heads:
+        return name
+    story = t(lang, "meta.chapter_title", title="\x00", headings=heads[0]).split("\x00", 1)[1]
+    return f'{name}<span class="title-story">{html.escape(story)}</span>'
 
 
 # A page title at most this long (without " · Open Word Bible") is shown
@@ -2909,7 +2945,7 @@ def chapter_page(book, chapter, lang="en"):
 <div class="reader">
   <article class="passage"{part_attr(book)}>
     {chapter_strip(book, chapter, lang)}
-    <h1 id="title">{html.escape(title)}</h1>
+    <h1 id="title">{chapter_h1(records, title, lang)}</h1>
     {chapter_summary(book, chapter, records, lang)}
     {chapter_book_link(book, lang)}
     <p class="print-only print-head" id="print-head"></p>
@@ -2930,6 +2966,7 @@ def chapter_page(book, chapter, lang="en"):
     {chapter_terms_html(book, chapter, lang)}
     {chapter_articles_html(book, chapter, lang)}
     {logia_chapter_html(book, chapter, lang)}
+    {updated_line(chapter_sources(book, chapter), lang) if not partial else ""}
   </article>
   <aside class="panel" id="panel" aria-live="polite" tabindex="-1"></aside>
 </div>
@@ -3075,8 +3112,9 @@ def collection_ld(lang, name, path, body, within=None):
     own = url(lang, path)
     prefix = url(lang, within or path)
     seen = []
-    for href in re.findall(r'href="(/[^"#?]*)"', body):
-        if href.startswith(prefix) and href.endswith("/") and href != own and href not in seen:
+    for href in re.findall(r'href="(/[^"#?]*)[#?"]', body):
+        if (href.startswith(prefix) and href.endswith("/") and href not in (own, url(lang, "/"))
+                and href not in seen):
             seen.append(href)
     if not seen:
         return ""
@@ -3151,7 +3189,7 @@ def book_page(book, lang="en"):
 {intro_faq_ld(book, lang, intro)}
 {breadcrumb_ld(lang, book_crumbs(book, lang))}
 """
-    return page(lang, ui["title"].replace("{book}", name), body, path=book_url(book), current="/read/",
+    return page(lang, ui["title"].replace("{book}", book_title_name(book, lang)), body, path=book_url(book), current="/read/",
                 description=intro["summary"], translated=book_languages(book))
 
 
@@ -3307,6 +3345,19 @@ def book_overview(book, chaps, lang):
             f'<h2 class="label" id="book-glance-h">{ui["glance"]} · <span class="glance-time">{time}</span></h2>'
             f'<nav class="chapter-band{" dense" if len(chaps) > 30 else " mid" if len(chaps) > 12 else ""}" aria-label="{ui["chapters"]}">{"".join(band)}</nav>'
             f'<div class="glance-grid">{terms}{named}</div></section>')
+
+
+# Other English names a book is searched by, as on its redirects
+# (scripts/book_redirects.py ALSO): in its page's <title> and alternateName.
+BOOK_OTHER_NAMES = {"SNG": "Song of Solomon", "REV": "Apocalypse", "ECC": "Qoheleth"}
+
+
+def book_title_name(book, lang):
+    """A book's name for its page's <title>, with the other name it is
+    searched by in English ("Song of Songs (Song of Solomon)")."""
+    name = BOOK_NAMES[book][lang]
+    other = BOOK_OTHER_NAMES.get(book) if lang == "en" else None
+    return f"{name} ({other})" if other else name
 
 
 def book_ld(book, lang, intro, chaps):
@@ -3625,6 +3676,7 @@ def verse_page(vid, lang="en"):
 <p class="actions"><a class="button" href="{chapter_link}">{cui["read"]}&nbsp;{forward(lang)}</a>
 <a class="button ghost" href="{url(lang, "/compare/")}?v={vid}">{esc(cui["title"].replace("{ref}", name))}</a></p>
 {f'<p class="actions verse-turns">{turns}</p>' if turns else ""}
+{updated_line(chapter_sources(book, chapter), lang)}
 </article>
 {verse_ld(vid, lang, name, levels, rs)}
 {breadcrumb_ld(lang, book_crumbs(book, lang) + [(chapter_name(records, book, chapter, lang), chapter_url(book, chapter)), (name, verse_page_url(vid))])}
@@ -4107,6 +4159,9 @@ def verse_ld(vid, lang, name, levels, rs):
                          "name": f"{chapter_book(ref.book, lang)} {ref.chapter}",
                          "url": SITE_URL + url(lang, chapter_url(ref.book, ref.chapter))},
             "translationOfWork": source, "isBasedOn": source}
+    modified = last_modified(chapter_sources(ref.book, ref.chapter))
+    if modified:
+        data["dateModified"] = modified
     return ld_script(data)
 
 
@@ -4548,8 +4603,16 @@ def entity_page(path, e, lang="en"):
 {entity_ld(e, path)}
 {breadcrumb_ld(lang, [(SITE_NAME, "/"), (t(lang, f"entities.{section}_title"), ENTITY_SECTIONS[section]), (e["name"], path)])}
 """
-    return page(lang, t(lang, "entities.seo_title", name=e["name"]), body, path=path, current="/read/",
+    return page(lang, entity_title(lang, e["name"], e["kind"]), body, path=path, current="/read/",
                 description=shorten(e["note"]), translated=entity_languages(path), og=[("og:type", "article")])
+
+
+def entity_title(lang, name, kind):
+    """A person or place page's <title> as the question people search
+    ("Who was Nicodemus in the Bible?"); peoples and gods, whose names come
+    with and without "the", keep "X in the Bible"."""
+    key = {"person": "entities.seo_title_person", "place": "entities.seo_title_place"}.get(kind, "entities.seo_title")
+    return t(lang, key, name=name)
 
 
 def entity_original_html(e):
@@ -4596,7 +4659,7 @@ def entity_local_page(path, e, lang):
     lemmas = ", ".join(lemma for _, lemma in e["lemmas"])
     description = (local["note"] if not english
                    else " · ".join(x for x in (f"{local['name']} ({lemmas})", kind, count) if x))
-    return page(lang, t(lang, "entities.seo_title", name=local["name"]), body, path=path, current="/read/",
+    return page(lang, entity_title(lang, local["name"], e["kind"]), body, path=path, current="/read/",
                 description=shorten(description), translated=entity_languages(path), og=[("og:type", "article")])
 
 
@@ -8691,8 +8754,19 @@ def term_page(term, lang="en"):
 """
     description = shorten(definition)
     body += term_ld(term, lang, sense, definition)
-    return page(lang, t(lang, "terms.seo_title", sense=sense, lemma=term["lemma"]), body, path=term_path(term),
+    return page(lang, term_title(lang, sense, term["lemma"]), body, path=term_path(term),
                 current="/about/", description=description)
+
+
+def term_title(lang, sense, lemma):
+    """A key term's <title>, led by the word people search: a sense that
+    names its transliteration ("loyal love (hesed)") puts that first
+    ("Hesed meaning: loyal love in the Bible (חֶסֶד)")."""
+    m = re.fullmatch(r"(.+?) \(([^()]+)\)", sense)
+    if m:
+        named = m[2][:1].upper() + m[2][1:]
+        return t(lang, "terms.seo_title_named", name=named, sense=m[1], lemma=lemma)
+    return t(lang, "terms.seo_title", sense=sense, lemma=lemma)
 
 
 def term_definition(term, lang, sense):
