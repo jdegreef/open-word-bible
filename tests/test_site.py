@@ -548,6 +548,18 @@ class SiteTest(unittest.TestCase):
         self.assertIn('class="part-tag" href="/books/gospels/"', page("jhn"))
         self.assertIn('<a href="/books/old-testament/">', page("read"))
 
+    def test_readable_book_addresses_are_files(self):
+        def page(rel):
+            return (self.out / rel / "index.html").read_text(encoding="utf-8")
+
+        if build_site.WORKER_PAGES:
+            self.skipTest("the Worker answers these")
+        for rel, to in (("john/3", "/jhn/3/"), ("1-corinthians/13", "/1co/13/"), ("psalm/23", "/psa/23/"),
+                        ("john", "/jhn/")):
+            self.assertIn(f'<meta http-equiv="refresh" content="0; url={to}">', page(rel), rel)
+        self.assertFalse((self.out / "1corinthians").exists())
+        self.assertNotIn("/john/3/", sitemap_text(self.out))
+
     def test_llms_txt_describes_the_site(self):
         text = (self.out / "llms.txt").read_text(encoding="utf-8")
         counts = build_site.status_counts()

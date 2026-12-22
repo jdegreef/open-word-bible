@@ -4827,6 +4827,23 @@ def moved_page(lang, to):
             f'<body><p><a href="{href}">{full}</a></p></body></html>\n')
 
 
+def readable_book_paths():
+    """[(readable path, its page)]: each book and chapter at the lower-case
+    English names people type (/john/, /john/3/, /psalm/23/,
+    /1-corinthians/13/), from book_redirects.sources(); the joined forms
+    (/1corinthians/) are left to the host's routes."""
+    out = []
+    chapters = dict(books("en"))
+    found = book_redirects.sources()
+    joined = {s.replace("-", "") for s in found if "-" in s}
+    for slug, code in found.items():
+        if slug != slug.lower() or code not in chapters or slug in joined:
+            continue
+        out.append((f"/{slug}/", book_url(code) if "en" in book_languages(code) else chapter_url(code, 1)))
+        out += [(f"/{slug}/{p.chapter}/", chapter_url(code, p.chapter)) for p in chapters[code]]
+    return out
+
+
 def entity_languages(path):
     """The languages an entity has a page in (entity_local)."""
     return tuple(lang for lang in LANGUAGES if entity_local(path, lang))
@@ -11194,6 +11211,11 @@ def build(out):
         for old, new in MOVED_ENTITY_PAGES.items():
             if lang in entity_languages(new):
                 add(old, moved_page(lang, new), index=False)
+        if lang == "en" and not WORKER_PAGES:
+            # /john/3/ and /1-corinthians/13/ as files, so they work whether
+            # or not the host's routes (scripts/book_redirects.py) are synced.
+            for path, to in readable_book_paths():
+                add(path, moved_page(lang, to), index=False)
         if lang == "en":
             for path, entry in disambiguations().items():
                 add(path, disambiguation_page(path, entry), sources=entry_sources(path))
