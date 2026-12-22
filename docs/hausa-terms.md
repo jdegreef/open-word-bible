@@ -865,3 +865,38 @@ drafted as uncertain, with a rendering decision where it first appears.
 | breastplate; belt; shield; helmet | sulken ƙirji; ɗamara; garkuwa ?; hular kwano | |
 | world-rulers of this darkness | masu mulkin duniyar duhun nan | |
 | ambassador | jakada | |
+
+## 20. Added with Philippians
+
+Terms and names the Philippians drafts settled, beside those of §10-19. "?"
+marks a form drafted as uncertain, with a rendering decision where it first
+appears.
+
+| English | Hausa | Note |
+|---|---|---|
+| overseers; deacons | masu kula; masu hidima | |
+| partnership | tarayya | |
+| the praetorium (guard) | masu tsaron fada ? | |
+| live as citizens; citizenship | zama na ʼyan ƙasa; zama ʼyan ƙasa | |
+| form of God; form of a slave | surar Allah; surar bawa | |
+| emptied himself | ya wofintar da kansa | |
+| every knee | kowace gwiwa | |
+| messenger (2:25) | ɗan saƙo (L); ɗan aike (B) | as in 2 Corinthians 8:23 |
+| drink offering | hadaya ta sha | |
+| full knowledge | cikakken sani | kept apart from ilimi |
+| dogs; mutilation | karnuka; yankan jiki (L) | |
+| dung | taki | |
+| goal; prize; upward call | manufa; kyauta; kiran Allah na sama (L) | |
+| book of life | littafin rai | |
+| true yokefellow | amintaccen abokin karkiya (L); abokin aiki (B, R) ? | |
+| virtue | nagarta | |
+| contentment | wadar zuci | |
+| for ever and ever | har abada abadin | |
+
+| English | Hausa |
+|---|---|
+| Philippians | Filibiyawa (R mutanen Filibi) |
+| Epaphroditus | Abafaroditus ? |
+| Euodia; Syntyche; Clement | Yuwodiya ?; Sintike ?; Kilemen ? |
+| Caesar's household | iyalin Kaisar |
+| a Hebrew of Hebrews | Baʼibrane na Ibraniyawa |
