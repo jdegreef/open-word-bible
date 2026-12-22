@@ -463,4 +463,5 @@ chapters, with headings and summaries); Colossians drafted 2026-12-22 (all 4
 chapters, with headings and summaries); 1 Thessalonians drafted 2026-12-22
 (all 5 chapters, with headings and summaries); 2 Thessalonians drafted 2026-12-22
 (all 3 chapters, with headings and summaries); 1 Timothy drafted 2026-12-22
-(all 6 chapters, with headings and summaries). One book per pull request.
+(all 6 chapters, with headings and summaries); 2 Timothy drafted 2026-12-22
+(all 4 chapters, with headings and summaries). One book per pull request.
