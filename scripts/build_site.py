@@ -4550,7 +4550,8 @@ def entity_page(path, e, lang="en"):
 {breadcrumb_ld(lang, [(SITE_NAME, "/"), (t(lang, f"entities.{section}_title"), ENTITY_SECTIONS[section]), (e["name"], path)])}
 """
     return page(lang, t(lang, "entities.seo_title", name=e["name"]), body, path=path, current="/read/",
-                description=shorten(e["note"]), translated=entity_languages(path), og=[("og:type", "article")])
+                description=shorten(e["note"]), translated=entity_languages(path), og=[("og:type", "article")],
+                alternates=entity_indexed_languages(path), indexed=entity_indexed(path, lang))
 
 
 def entity_original_html(e):
@@ -4598,7 +4599,8 @@ def entity_local_page(path, e, lang):
     description = (local["note"] if not english
                    else " · ".join(x for x in (f"{local['name']} ({lemmas})", kind, count) if x))
     return page(lang, t(lang, "entities.seo_title", name=local["name"]), body, path=path, current="/read/",
-                description=shorten(description), translated=entity_languages(path), og=[("og:type", "article")])
+                description=shorten(description), translated=entity_languages(path), og=[("og:type", "article")],
+                alternates=entity_indexed_languages(path), indexed=entity_indexed(path, lang))
 
 
 def entity_index_languages(section):
@@ -4712,6 +4714,35 @@ def entry_sources(path):
     """The file a page's full entry is in, for its lastmod, if it has one."""
     entry = entries().get(path)
     return (f"data/entries/{entry['file']}",) if entry else ()
+
+
+# Which people, places and words Google is asked to index. Every page is
+# built and linked, but a page that says little is marked noindex and left
+# out of the sitemap, so a young site isn't judged by thousands of thin,
+# look-alike pages (Google's scaled-content policy): a name page needs a
+# full entry, or a note in the page's own language and a few verses; a
+# word's page needs the word to be common enough to have a story.
+ENTITY_INDEX_MIN_VERSES = 3
+WORD_INDEX_MIN = 20
+
+
+def entity_indexed(path, lang):
+    """Whether an entity's page in lang is worth indexing (see above)."""
+    if lang == "en" and path in entries():
+        return True
+    local = entity_local(path, lang)
+    if not local or local["note_lang"] != lang:
+        return False
+    return len(entities()[0][path]["verses"]) >= ENTITY_INDEX_MIN_VERSES
+
+
+def entity_indexed_languages(path):
+    return tuple(lang for lang in entity_languages(path) if entity_indexed(path, lang))
+
+
+def word_indexed(entry):
+    """Whether a word's own page is worth indexing (see above)."""
+    return entry["n"] >= WORD_INDEX_MIN
 
 
 def entry_ref_vids(ref):
@@ -6399,7 +6430,7 @@ def word_static_page(lemma, e, lang="en"):
 {crumbs}
 """
     return page(lang, title, body, path=path, current="/read/", description=shorten(description),
-                translated=word_page_languages(e), og=[("og:type", "article")])
+                translated=word_page_languages(e), og=[("og:type", "article")], indexed=word_indexed(e))
 
 
 def word_index_pages(lang="en"):
@@ -10535,7 +10566,7 @@ def build(out):
                 add(path, text)
             for lemma, e in word_entries().items():
                 if word_has_page(e) and lang in word_page_languages(e):
-                    add(word_path(lemma), word_static_page(lemma, e, lang))
+                    add(word_path(lemma), word_static_page(lemma, e, lang), index=word_indexed(e))
         add("/journeys/", journeys_page(lang))
         for j in journeys():
             add(journey_path(j["id"]), journey_page(j, lang))
@@ -10556,7 +10587,8 @@ def build(out):
                 add(ENTITY_SECTIONS[section], entity_index_page(section, lang))
         for path, e in entities()[0].items():
             if lang in entity_languages(path):
-                add(path, entity_page(path, e, lang), sources=entry_sources(path) if lang == "en" else ())
+                add(path, entity_page(path, e, lang), index=entity_indexed(path, lang),
+                    sources=entry_sources(path) if lang == "en" else ())
         if lang == "en":
             for path, entry in disambiguations().items():
                 add(path, disambiguation_page(path, entry), sources=entry_sources(path))
