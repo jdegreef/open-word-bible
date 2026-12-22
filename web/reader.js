@@ -1047,7 +1047,7 @@
     // How many sentences are still in English, so the reader knows how much.
     var missing = DATA.records.filter(function (r) { return !r.renderings[settings.lang]; }).length;
     note.textContent = partial ? t("partial") + " (" + missing + "/" + DATA.records.length + ")" : "";
-    document.getElementById("title").textContent = DATA.title;
+    (document.getElementById("title-name") || document.getElementById("title")).textContent = DATA.title;
     if (parallel()) { drawParallel(box); drawUnsureToggle(0); drawViewTools(); drawNotes([]); drawMargin(); return; }
     drawViewTools();
     drawWhenWhere();

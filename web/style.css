@@ -1522,6 +1522,9 @@ body.plain .xr-static { display: none; }
 .reader { display: grid; grid-template-columns: minmax(0, 1fr) clamp(340px, 34vw, 460px); gap: 40px; align-items: start; }
 .passage { max-width: 680px; position: relative; }
 .passage h1 { font-family: var(--display); font-weight: 600; font-size: clamp(30px, 4vw, 40px); letter-spacing: -.02em; margin: 36px 0 6px; }
+/* The first story beside the chapter's name (chapter_h1): part of the heading for search, quieter to the eye. */
+.passage h1 .title-story { font-weight: 400; color: var(--muted); font-size: .62em; letter-spacing: -.01em; }
+.page-updated { margin-top: 1.5em; }
 .passage .sub { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
 /* What the chapter is about, under its title (data/summaries/): an
    editorial aid like a heading, so quieter than the text. */
