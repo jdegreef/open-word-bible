@@ -2928,8 +2928,8 @@ def chapter_page(book, chapter, lang="en"):
     <div class="xr-margin" id="xr-margin"></div>
     {reader_bars(records, lang, source, data)}
     <div class="text" id="text">{text}</div>
-    {chapter_study_html(book, chapter, lang)}
     {chapter_notes(records, chapter, lang, words)}
+    {chapter_study_html(book, chapter, lang)}
     {chapter_crossrefs_html(records, chapter, lang)}
     {plan_bar(book, chapter, lang)}
     {chapter_turns(book, chapter, lang)}
