@@ -698,7 +698,10 @@ def page(lang, title, body, path=None, current="", description="", card="site", 
     meta = ""
     if path is not None:
         own = html.escape(SITE_URL + url(lang, path))
-        same = translated if alternates is None else alternates
+        indexed = indexed and in_core(lang, path)
+        same = [code for code in (translated if alternates is None else alternates) if in_core(code, path)]
+        if not indexed:
+            same = []
         links = "".join(
             f'\n<link rel="alternate" hreflang="{code}" href="{html.escape(SITE_URL + url(code, path))}">'
             for code in same)
@@ -10746,6 +10749,71 @@ def sitemap_kind(path):
     return "pages"
 
 
+# The pages Google is asked to index, while the
+# translation is an unreviewed AI draft and the site is young. Every other
+# page is still built, linked and readable, but says noindex, names no
+# hreflang alternates and stays out of the sitemaps, so the site is judged
+# by its strongest pages rather than by tens of thousands of look-alike ones
+# (Google's scaled-content policy). English has the deepest core (about
+# 730 pages); every other language its home, Read, its book pages and the
+# best-known chapters (about 120 pages each): some 3,500 pages in all.
+CORE_HUBS = frozenset({"/", "/read/", "/about/", "/articles/", "/topics/", "/names/", "/glossary/",
+                       "/terms/", "/stories/", "/debated/", "/journeys/", "/verse-of-the-day/", "/plans/"})
+CORE_HUBS_OTHER = frozenset({"/", "/read/"})
+CORE_CHAPTERS_OTHER = 52
+
+
+@functools.cache
+def best_known_chapters():
+    """Chapters in the order readers know them best: by how many verses of
+    the day they hold, then by how many their book holds, then in Bible
+    order."""
+    per_chapter, per_book = {}, {}
+    for vid in verse_of_the_day_ids():
+        ref = refs.parse(vid)
+        per_chapter[ref.book, ref.chapter] = per_chapter.get((ref.book, ref.chapter), 0) + 1
+        per_book[ref.book] = per_book.get(ref.book, 0) + 1
+    order = {key: i for i, key in enumerate(chapters())}
+    return tuple(sorted(per_chapter, key=lambda key: (-per_chapter[key], -per_book[key[0]], order[key])))
+
+
+@functools.cache
+def _named_passage_paths():
+    return frozenset(passage_url(p) for p in NAMED_PASSAGES)
+
+
+@functools.cache
+def _core_chapters(english):
+    known = best_known_chapters() if english else best_known_chapters()[:CORE_CHAPTERS_OTHER]
+    return frozenset(chapter_url(book, chapter) for book, chapter in known)
+
+
+def in_core(lang, path):
+    """Whether the page at path in lang is one Google is asked to index (see
+    above). Never a chapter's Literal, Readable or interlinear page (the
+    chapter is the one to find), a verse's or a word's page. English also
+    has its named passages (the Lord's Prayer)."""
+    if path.endswith(tuple(f"/{name}/" for name in (*LEVEL_PATHS.values(), "interlinear"))):
+        return False
+    english = lang == "en"
+    kind = sitemap_kind(path)
+    if kind == "chapters":
+        return path in _core_chapters(english)
+    if kind == "books":
+        return True
+    if not english:
+        return path in CORE_HUBS_OTHER
+    if kind == "articles":
+        return True
+    if kind in ("verses", "words"):
+        return False
+    if path in CORE_HUBS or path in _named_passage_paths():
+        return True
+    if path.startswith(("/names/", "/glossary/")):
+        return path in entries()
+    return path.startswith("/topics/")
+
+
 def sitemaps(entries):
     """{file: text}: sitemap.xml, an index of a sitemap for each language
     and kind of page (sitemap_kind), and those sitemaps. Each page lists the same page in the other languages it
@@ -10888,7 +10956,7 @@ def build(out):
 
         def add(path, text, index=True, sources=()):
             write(page_file(url(lang, path)), text)
-            if index:
+            if index and in_core(lang, path):
                 indexed.append(SitemapEntry(lang, path, sources))
                 fingerprints[url(lang, path)] = page_fingerprint(text)
 
@@ -11016,11 +11084,13 @@ def build(out):
             path = plan_url(plan)
             text = plan_page(plan, code, langs)
             write(page_file(url(code, path)), text)
-            indexed.append(SitemapEntry(code, path))
-            fingerprints[url(code, path)] = page_fingerprint(text)
+            if in_core(code, path):
+                indexed.append(SitemapEntry(code, path))
+                fingerprints[url(code, path)] = page_fingerprint(text)
     stage.end()
     if WORKER_PAGES:
-        indexed += worker_sitemap_entries({(e.lang, e.path) for e in indexed})
+        indexed += [e for e in worker_sitemap_entries({(e.lang, e.path) for e in indexed})
+                    if in_core(e.lang, e.path)]
     files = {}
     files["404.html"] = not_found_page()
     files.update(sitemaps(indexed))
