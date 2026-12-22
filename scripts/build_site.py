@@ -684,7 +684,10 @@ def page(lang, title, body, path=None, current="", description="", card="site", 
     meta = ""
     if path is not None:
         own = html.escape(SITE_URL + url(lang, path))
-        same = translated if alternates is None else alternates
+        indexed = indexed and in_core(lang, path)
+        same = [code for code in (translated if alternates is None else alternates) if in_core(code, path)]
+        if not indexed:
+            same = []
         links = "".join(
             f'\n<link rel="alternate" hreflang="{code}" href="{html.escape(SITE_URL + url(code, path))}">'
             for code in same)
@@ -10401,6 +10404,52 @@ def sitemap_kind(path):
     return "pages"
 
 
+# The pages Google is asked to index: a small core, while the translation
+# is an unreviewed AI draft and the site is young. Every other page is still
+# built, linked and readable, but says noindex, names no hreflang
+# alternates and stays out of the sitemaps, so the site is judged by its
+# strongest pages rather than by tens of thousands of look-alike ones
+# (Google's scaled-content policy). A language joins INDEX_LANGS once
+# reviewers have approved enough of it.
+INDEX_LANGS = ("en",)
+# Hubs and sections worth a search result of their own; a section's pages
+# under its prefix are core too (people and places only with a full entry).
+CORE_PAGES = frozenset({
+    "/", "/read/", "/about/", "/about/beliefs/", "/articles/", "/topics/", "/names/", "/glossary/",
+    "/terms/", "/stories/", "/debated/", "/journeys/", "/quotations/", "/verse-of-the-day/",
+    "/timeline/", "/family-trees/", "/people/", "/plans/", "/sayings/", "/told-twice/", "/uncertain/",
+    "/variants/", "/passages/"})
+CORE_PREFIXES = ("/articles/", "/topics/", "/glossary/", "/terms/", "/stories/", "/debated/",
+                 "/journeys/", "/plans/")
+
+
+@functools.cache
+def _core_verses():
+    return frozenset(verse_page_url(vid) for vid in verse_of_the_day_ids())
+
+
+def in_core(lang, path):
+    """Whether the page at path in lang is one Google is asked to index:
+    chapters, books and articles; the verses of the day; people and places
+    with a full entry; and the hubs and sections above. Not a chapter's
+    Literal, Readable or interlinear page (the chapter is the one to find),
+    a word's page, or a page in a language not yet in INDEX_LANGS."""
+    if lang not in INDEX_LANGS:
+        return False
+    if path.endswith(tuple(f"/{name}/" for name in (*LEVEL_PATHS.values(), "interlinear"))):
+        return False
+    kind = sitemap_kind(path)
+    if kind in ("chapters", "books", "articles"):
+        return True
+    if kind == "verses":
+        return path in _core_verses()
+    if kind == "words":
+        return False
+    if path.startswith("/names/") and path != "/names/":
+        return path in entries()
+    return path in CORE_PAGES or path.startswith(CORE_PREFIXES)
+
+
 def sitemaps(entries):
     """{file: text}: sitemap.xml, an index of a sitemap for each language
     and kind of page (sitemap_kind), and those sitemaps. Each page lists the same page in the other languages it
@@ -10542,7 +10591,7 @@ def build(out):
 
         def add(path, text, index=True, sources=()):
             write(page_file(url(lang, path)), text)
-            if index:
+            if index and in_core(lang, path):
                 indexed.append(SitemapEntry(lang, path, sources))
                 fingerprints[url(lang, path)] = page_fingerprint(text)
 
@@ -10667,11 +10716,13 @@ def build(out):
             path = plan_url(plan)
             text = plan_page(plan, code, langs)
             write(page_file(url(code, path)), text)
-            indexed.append(SitemapEntry(code, path))
-            fingerprints[url(code, path)] = page_fingerprint(text)
+            if in_core(code, path):
+                indexed.append(SitemapEntry(code, path))
+                fingerprints[url(code, path)] = page_fingerprint(text)
     stage.end()
     if WORKER_PAGES:
-        indexed += worker_sitemap_entries({(e.lang, e.path) for e in indexed})
+        indexed += [e for e in worker_sitemap_entries({(e.lang, e.path) for e in indexed})
+                    if in_core(e.lang, e.path)]
     files = {}
     files["404.html"] = not_found_page()
     files.update(sitemaps(indexed))
