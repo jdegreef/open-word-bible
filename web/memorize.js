@@ -9,13 +9,12 @@
 // The memorize page (memorize_page in scripts/build_site.py): the verses a
 // reader saved to memorize here before memorizing moved to Take Root
 // (owb.memory, in this browser and with their account), each to open in
-// Take Root in the wording they chose, or to take out of the list.
+// Take Root's add-a-verse form, or to take out of the list.
 //
 //   {"GAL.6.14": {"t": "But far be it from me ...",  the words as learned
 //                 "lang": "en", "lv": "B",           language and level
 //                 "r": "Galatians 6:14",               its name, as added
 //                 "w": "Inclusive · Christ",          the wording, as named
-//                 "st": "ai_draft",                   its review status
 //                 "add": 1791760739987, ...,           when it was added
 //                 "at": 1791760739987}}                the last change
 //
@@ -100,7 +99,7 @@ var OWBMemoryCore = (function () {
 
   function draw() {
     var mine = all();
-    var ids = Object.keys(mine).filter(function (id) { return mine[id] && mine[id].add && mine[id].t && C.parse(id); })
+    var ids = Object.keys(mine).filter(function (id) { return mine[id] && mine[id].add && C.parse(id); })
       .sort(function (a, b) { return mine[a].add - mine[b].add; });
     box.hidden = !ids.length;
     list.textContent = "";
@@ -109,16 +108,17 @@ var OWBMemoryCore = (function () {
       var ref = el("a", "memo-ref", name(id));
       ref.href = href(id, e);
       li.appendChild(ref);
-      var text = el("p", "memo-item-text", e.t);
-      text.lang = e.lang || LANG;
-      li.appendChild(text);
+      if (e.t) {
+        var text = el("p", "memo-item-text", e.t);
+        text.lang = e.lang || LANG;
+        li.appendChild(text);
+      }
       var facts = [];
       if (e.lv) facts.push(data.levels[e.lv] || e.lv);
       if (e.w) facts.push(e.w);
       if (facts.length) li.appendChild(el("p", "hint", facts.join(" · ")));
       var row = el("div", "memo-actions");
-      var link = window.OWBTakeRoot && OWBTakeRoot.url(id, { text: e.t, name: name(id), lang: e.lang, level: e.lv,
-                                                             wording: e.w, status: e.st }, location.origin + href(id, e));
+      var link = window.OWBTakeRoot && OWBTakeRoot.url(id, e.lang || LANG);
       if (link) {
         var a = el("a", "copy-link memo-takeroot", ui.take_root + " ↗");
         a.href = link;

@@ -151,11 +151,15 @@ def analytics_tag():
 API_URL = os.environ.get("OWB_API_URL", "https://api.openwordbible.org").rstrip("/")
 # Take Root, the app for learning verses by heart, which carries our text:
 # Open Word Bible is for reading and study, and sends readers there to
-# memorize. The address its "Memorize in Take Root" links go to, with the
-# verse as the reader reads it in the query (ref, name, text, lang, level,
-# wording, status, source, back; see OWBTakeRoot in web/site.js). Empty, the
-# site offers no Take Root links (the memorize page still names the app).
-TAKE_ROOT_URL = os.environ.get("OWB_TAKE_ROOT_URL", "").strip()
+# memorize. Its "Memorize in Take Root" links open Take Root's add-a-verse
+# form filled in (/memorize?translation=&book=&chapter=&verse=; see
+# OWBTakeRoot in web/site.js). Empty, the site offers no Take Root links (the
+# memorize page still names the app).
+TAKE_ROOT_URL = os.environ.get("OWB_TAKE_ROOT_URL", "https://takeroot.bible").strip().rstrip("/")
+# The languages Take Root has our text in, as its translation owb-<lang>
+# (take-root's backend/data/bibles/open-word-bible.json). In another language
+# the link leaves the translation to Take Root (its default for the reader).
+TAKE_ROOT_LANGS = ("en", "es", "fr", "sw", "vi", "ko", "pt", "am", "hi", "ru", "uk", "ja")
 
 # The open-book mark: the favicon, and the logo in the header and footer
 # (where style.css colours it from the current colour mode).
@@ -709,7 +713,8 @@ def page(lang, title, body, path=None, current="", description="", card="site", 
 <meta property="og:image:alt" content="{html.escape(card_alt)}">
 <meta name="twitter:card" content="summary_large_image">{more_og}"""
     here = path if path is not None else unlisted
-    takeroot = f'\n<meta name="owb-takeroot" content="{html.escape(TAKE_ROOT_URL)}">' if TAKE_ROOT_URL else ""
+    takeroot = (f'\n<meta name="owb-takeroot" content="{html.escape(TAKE_ROOT_URL)}" data-langs="{" ".join(TAKE_ROOT_LANGS)}">'
+                if TAKE_ROOT_URL else "")
     if unlisted is not None:
         meta += '\n<meta name="robots" content="noindex">'
     if here is not None:

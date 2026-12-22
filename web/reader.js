@@ -3582,48 +3582,12 @@
 
   // ---- Memorize, in Take Root ----
   // Learning verses by heart is not on this site: the panel's link (and the
-  // selection bar's) opens the verse, or a range of this chapter's verses,
-  // in Take Root, in the words the reader is reading: this level, with the
-  // wording settings resolved, so what they learn is what they read.
-  function memoId(range) {
-    if (range[0] === range[1]) return verseId(range[0]);
-    return DATA.book + "." + DATA.chapter + "." + range[0] + "-" + range[1];
-  }
-  function memoName(range) {
-    return verseName(range[0]) + (range[0] === range[1] ? "" : "–" + range[1]);
-  }
-  // The verses' words at a level: {text, lang, status}.
-  function memoText(range, level) {
-    var text = "", lang = null, status = null;
-    function add(s) {
-      s = s.replace(/\s+/g, " ");
-      if (!text || / $/.test(text)) s = s.replace(/^ /, "");
-      text += s;
-    }
-    var inRange = function (v) {
-      if (range[0] === range[1]) return v === range[0];
-      return /^\d+$/.test(v) && +v >= +range[0] && +v <= +range[1];
-    };
-    DATA.records.forEach(function (r) {
-      if (!r.refs.some(function (vid) { return inRange(verseOf(vid)); })) return;
-      var l = textLang(r);
-      lang = lang || l;
-      if (r.status === "ai_draft" || !status) status = r.status;
-      if (!r.renderings[l] || !r.renderings[l][level]) return;
-      versePieces(r, l, level).forEach(function (part) {
-        if (!inRange(part[0])) return;
-        add(" ");
-        part[1].forEach(function (piece) { add(piece[0] === null ? " " : render(piece[0])); });
-      });
-    });
-    return { text: text.trim(), lang: lang || settings.lang, status: status || "ai_draft" };
-  }
+  // selection bar's) opens Take Root's add-a-verse form with the verse
+  // filled in, in the language read where Take Root has our text in it.
   function memoUrl(range) {
     if (!window.OWBTakeRoot) return "";
-    var m = memoText(range, settings.level);
-    var ws = document.getElementById("wording-summary");
-    return OWBTakeRoot.url(memoId(range), { text: m.text, name: memoName(range), lang: m.lang, level: settings.level,
-                                           wording: ws ? ws.textContent : "", status: m.status }, pageLink(range[0]));
+    var id = range[0] === range[1] ? verseId(range[0]) : DATA.book + "." + DATA.chapter + "." + range[0] + "-" + range[1];
+    return OWBTakeRoot.url(id, settings.lang);
   }
   function memoLink() {
     var v = currentVerse || verseOf(current.refs[0]);

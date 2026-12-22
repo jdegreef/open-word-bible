@@ -1108,31 +1108,27 @@ window.OWBRenumber = (function () {
 
 // Take Root, the app for learning verses by heart (TAKE_ROOT_URL in
 // scripts/build_site.py, as <meta name="owb-takeroot">). Open Word Bible
-// is for reading and study; memorizing happens there. A link carries the
-// verse as the reader reads it, so the app never has to apply the reader's
-// settings itself. url() is "" where the page names no address.
+// is for reading and study; memorizing happens there. url() opens Take
+// Root's add-a-verse form filled in with the verse (a range: its first
+// verse), in our translation where Take Root has the language; "" where the
+// page names no address.
 window.OWBTakeRoot = (function () {
   "use strict";
+  function meta() { return document.querySelector('meta[name="owb-takeroot"]'); }
   function base() {
-    var m = document.querySelector('meta[name="owb-takeroot"]');
+    var m = meta();
     return m && m.content ? m.content : "";
   }
-  // id is "GAL.6.14" or "GAL.6.14-16"; v is {text, name, lang, level,
-  // wording, status}; back is the address of the verse here.
-  function url(id, v, back) {
-    var root = base();
-    if (!root || !v.text) return "";
-    var q = new URLSearchParams();
-    q.set("ref", id);
-    q.set("name", v.name || id);
-    q.set("text", v.text);
-    q.set("lang", v.lang || document.documentElement.lang);
-    q.set("level", v.level || "B");
-    if (v.wording) q.set("wording", v.wording);
-    if (v.status) q.set("status", v.status);
-    q.set("source", "openwordbible");
-    if (back) q.set("back", back);
-    return root + (root.indexOf("?") >= 0 ? "&" : "?") + q.toString();
+  // id is "GAL.6.14" or "GAL.6.14-16"; lang the language read.
+  function url(id, lang) {
+    var root = base(), m = /^([1-4A-Z]{3})\.(\d{1,3})\.(\d{1,3})(?:-\d{1,3})?$/.exec(id || "");
+    if (!root || !m) return "";
+    var q = new URLSearchParams(), langs = (meta().getAttribute("data-langs") || "").split(" ");
+    if (langs.indexOf(lang) >= 0) q.set("translation", "owb-" + lang);
+    q.set("book", m[1]);
+    q.set("chapter", String(+m[2]));
+    q.set("verse", String(+m[3]));
+    return root + "/memorize?" + q.toString();
   }
   return { base: base, url: url };
 })();
