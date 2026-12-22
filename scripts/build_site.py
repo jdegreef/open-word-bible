@@ -1846,7 +1846,8 @@ def chapter_summary(book, chapter, records, lang):
     shown = lang if any(lang in r["renderings"] for r in records) else "en"
     if shown not in summary:
         return ""
-    return f'<p class="chapter-summary"{lang_attr(shown, lang)}>{html.escape(summary[shown])}</p>'
+    text = link_entities(html.escape(summary[shown]), shown) if shown == lang else html.escape(summary[shown])
+    return f'<p class="chapter-summary"{lang_attr(shown, lang)}>{text}</p>'
 
 
 # The parts of the Bible, each with its own tint and emblem (web/style.css,
@@ -2976,6 +2977,7 @@ def chapter_page(book, chapter, lang="en"):
     {interlinear_link(book, chapter, lang) if not partial else ""}
     {chapter_told_twice(book, chapter, lang)}
     {chapter_terms_html(book, chapter, lang)}
+    {chapter_topics_html(book, chapter, lang)}
     {chapter_articles_html(book, chapter, lang)}
     {logia_chapter_html(book, chapter, lang)}
     {updated_line(chapter_sources(book, chapter), lang) if not partial else ""}
@@ -3186,7 +3188,7 @@ def book_page(book, lang="en"):
 </header>
 {book_overview(book, chaps, lang)}
 <div class="article-body">
-{article_html(intro["body"], None, lang, lang)}
+{link_entities(article_html(intro["body"], None, lang, lang), lang)}
 </div>
 {book_study_outline(book, lang)}
 <section aria-labelledby="book-chapters-h">
@@ -4158,6 +4160,29 @@ def verse_topics_html(vid, lang):
     return f'<p class="verse-pages">{catalog(lang)["topics"]["title"]}: {links}</p>'
 
 
+@functools.lru_cache(maxsize=None)
+def topics_by_chapter(lang):
+    """{(book, chapter): [topics in lang with a passage in it]}."""
+    out = {}
+    for x in topics_in(lang):
+        for ref in x["passages"]:
+            book, chapter, _ = topic_passage(ref)
+            found = out.setdefault((book, chapter), [])
+            if x not in found:
+                found.append(x)
+    return out
+
+
+def chapter_topics_html(book, chapter, lang):
+    """Under a chapter: the topics that quote it, so a topic page is linked
+    from the text it quotes as well as to it."""
+    found = topics_by_chapter(lang).get((book, chapter))
+    if not found:
+        return ""
+    links = " · ".join(f'<a href="{url(lang, topic_url(x))}">{html.escape(topic_name(x, lang))}</a>' for x in found)
+    return f'<p class="verse-pages chapter-topics">{catalog(lang)["topics"]["title"]}: {links}</p>'
+
+
 def verse_ld(vid, lang, name, levels, rs):
     """schema.org data for a verse's page: the verse as a work, its
     Balanced text, part of its chapter, translated from the source text."""
@@ -4511,6 +4536,69 @@ def entity_rendering(path, lang):
 
 
 @functools.lru_cache(maxsize=None)
+@functools.lru_cache(maxsize=None)
+def entity_link_table(lang):
+    """(pattern, {escaped name: path}) for linking the people, places and
+    glossary words that have a page in lang where a text names them
+    (link_entities), or None. Only names that are one entity's alone, start
+    with a capital (so a common word is never taken for a name, and scripts
+    without capitals are left out), are four letters or more and are not a
+    book's name."""
+    found = {}
+    # A book's name ("Matthew", "Ruth") in an intro or article is usually
+    # the book, not the person.
+    books_ = {names.get(lang) for names in BOOK_NAMES.values()}
+    for path, e in entities()[0].items():
+        if e["kind"] not in ("person", "place", "concept") or e.get("same_name"):
+            continue
+        local = entity_local(path, lang)
+        name = local and local["name"]
+        if name and len(name) >= 4 and name[0].isupper() and not name.isupper() and name not in books_:
+            found.setdefault(name, []).append(path)
+    table = {html.escape(n, quote=False): ps[0] for n, ps in found.items() if len(ps) == 1}
+    if not table:
+        return None
+    alt = "|".join(re.escape(n) for n in sorted(table, key=len, reverse=True))
+    return re.compile(rf"(?<![\w&-])({alt})(?![\w-])"), table
+
+
+_ANY_TAG = re.compile(r"(<[^>]+>)")
+
+
+def link_entities(fragment, lang, seen=None, skip=()):
+    """HTML with the first mention of each person, place and glossary word
+    that has a page in lang linked to it, so the pages people search
+    ("Who was Nicodemus?") are linked from the text that names them. Text
+    already in a link or a heading is left alone. seen is the set of pages
+    already linked on this page (shared across calls); skip names pages
+    not to link (the page itself)."""
+    found = entity_link_table(lang)
+    if not found:
+        return fragment
+    pattern, table = found
+    seen = set(skip) if seen is None else seen
+    out, inside = [], 0
+    for part in _ANY_TAG.split(fragment):
+        if part.startswith("<"):
+            tag = re.match(r"</?\s*([a-zA-Z0-9]+)", part)
+            if tag and tag[1].lower() in ("a", "h1", "h2", "h3", "h4", "h5", "h6", "script", "style", "code"):
+                inside += -1 if part.startswith("</") else (0 if part.endswith("/>") else 1)
+            out.append(part)
+            continue
+        if inside > 0 or not part.strip():
+            out.append(part)
+            continue
+
+        def one(m):
+            path = table[m[1]]
+            if path in seen:
+                return m[0]
+            seen.add(path)
+            return f'<a class="ent-link" href="{url(lang, path)}">{m[0]}</a>'
+        out.append(pattern.sub(one, part))
+    return "".join(out)
+
+
 def entity_languages(path):
     """The languages an entity has a page in (entity_local)."""
     return tuple(lang for lang in LANGUAGES if entity_local(path, lang))
@@ -4616,7 +4704,8 @@ def entity_page(path, e, lang="en"):
 {breadcrumb_ld(lang, [(SITE_NAME, "/"), (t(lang, f"entities.{section}_title"), ENTITY_SECTIONS[section]), (e["name"], path)])}
 """
     return page(lang, entity_title(lang, e["name"], e["kind"]), body, path=path, current="/read/",
-                description=shorten(e["note"]), translated=entity_languages(path), og=[("og:type", "article")])
+                description=shorten(e["note"]), translated=entity_languages(path), og=[("og:type", "article")],
+                alternates=entity_indexed_languages(path), indexed=entity_indexed(path, lang))
 
 
 def entity_title(lang, name, kind):
@@ -4672,7 +4761,8 @@ def entity_local_page(path, e, lang):
     description = (local["note"] if not english
                    else " · ".join(x for x in (f"{local['name']} ({lemmas})", kind, count) if x))
     return page(lang, entity_title(lang, local["name"], e["kind"]), body, path=path, current="/read/",
-                description=shorten(description), translated=entity_languages(path), og=[("og:type", "article")])
+                description=shorten(description), translated=entity_languages(path), og=[("og:type", "article")],
+                alternates=entity_indexed_languages(path), indexed=entity_indexed(path, lang))
 
 
 def entity_index_languages(section):
@@ -4786,6 +4876,35 @@ def entry_sources(path):
     """The file a page's full entry is in, for its lastmod, if it has one."""
     entry = entries().get(path)
     return (f"data/entries/{entry['file']}",) if entry else ()
+
+
+# Which people, places and words Google is asked to index. Every page is
+# built and linked, but a page that says little is marked noindex and left
+# out of the sitemap, so a young site isn't judged by thousands of thin,
+# look-alike pages (Google's scaled-content policy): a name page needs a
+# full entry, or a note in the page's own language and a few verses; a
+# word's page needs the word to be common enough to have a story.
+ENTITY_INDEX_MIN_VERSES = 3
+WORD_INDEX_MIN = 20
+
+
+def entity_indexed(path, lang):
+    """Whether an entity's page in lang is worth indexing (see above)."""
+    if lang == "en" and path in entries():
+        return True
+    local = entity_local(path, lang)
+    if not local or local["note_lang"] != lang:
+        return False
+    return len(entities()[0][path]["verses"]) >= ENTITY_INDEX_MIN_VERSES
+
+
+def entity_indexed_languages(path):
+    return tuple(lang for lang in entity_languages(path) if entity_indexed(path, lang))
+
+
+def word_indexed(entry):
+    """Whether a word's own page is worth indexing (see above)."""
+    return entry["n"] >= WORD_INDEX_MIN
 
 
 def entry_ref_vids(ref):
@@ -6491,7 +6610,7 @@ def word_static_page(lemma, e, lang="en"):
 {crumbs}
 """
     return page(lang, title, body, path=path, current="/read/", description=shorten(description),
-                translated=word_page_languages(e), og=[("og:type", "article")])
+                translated=word_page_languages(e), og=[("og:type", "article")], indexed=word_indexed(e))
 
 
 def word_index_pages(lang="en"):
@@ -7256,6 +7375,42 @@ EXAMPLE_SETTINGS = {"divine_name": ("reader.name", ("reader.lord", "reader.yahwe
                     "christos": ("reader.title", ("reader.christ", "reader.messiah"))}
 
 
+# The chapters and topics most people come to the Bible for: the home page
+# links them first, so its standing flows to the pages most often searched.
+POPULAR_CHAPTERS = (("GEN", 1), ("PSA", 23), ("PSA", 91), ("ISA", 53), ("MAT", 5), ("JHN", 1), ("JHN", 3),
+                    ("ROM", 8), ("1CO", 13), ("PHP", 4), ("HEB", 11), ("REV", 21))
+POPULAR_TOPICS = ("love", "anxiety", "forgiveness", "fear", "hope", "strength", "faith", "prayer", "grief",
+                  "marriage", "money", "heaven")
+
+
+def home_popular(lang):
+    """The home page's links to the best-known passages, chapters, topics
+    and (in English) people: plain links crawlers follow from the page with
+    the most standing."""
+    have = chapter_set()
+    rows = []
+    passages_ = [f'<a href="{url(lang, passage_url(p))}">{html.escape(p["names"][lang])}</a>'
+                 for p in NAMED_PASSAGES if p["names"].get(lang) and lang in passage_page_languages(p["id"])]
+    if passages_:
+        rows.append((t(lang, "home.popular_passages"), passages_))
+    chapters_ = [f'<a href="{url(lang, chapter_url(b, c))}">{html.escape(chapter_book(b, lang))} {c}</a>'
+                 for b, c in POPULAR_CHAPTERS if (b, c) in have]
+    rows.append((t(lang, "home.popular_chapters"), chapters_))
+    by_id = {x["id"]: x for x in topics_in(lang)}
+    topics_ = [f'<a href="{url(lang, topic_url(by_id[i]))}">{html.escape(topic_name(by_id[i], lang))}</a>'
+               for i in POPULAR_TOPICS if i in by_id]
+    if topics_:
+        rows.append((catalog(lang)["topics"]["title"], topics_))
+    people = sorted(((len(e["verses"]), path, entity_local(path, lang)["name"]) for path, e in entities()[0].items()
+                     if path in entries() and e["kind"] == "person" and entity_local(path, lang)), reverse=True)[:12]
+    if people:
+        rows.append((t(lang, "entities.names_title"),
+                     [f'<a href="{url(lang, path)}">{html.escape(name)}</a>' for _, path, name in people]))
+    items = "".join(f'<div class="popular-row"><h3>{head}</h3><p>{" · ".join(links)}</p></div>' for head, links in rows if links)
+    return (f'<section class="popular" aria-labelledby="popular-h">{sec_head("popular-h", "book", t(lang, "home.popular"))}'
+            f'{items}</section>')
+
+
 def sec_head(hid, ico, title, href=None, more=None):
     """A home-page section heading: icon and title, with an "all" link on
     the right (the Ochorus shelf heading)."""
@@ -7863,6 +8018,7 @@ def home_page(lang="en"):
 </section>
 {example_html(lang)}
 {verse_of_the_day(lang)}
+{home_popular(lang)}
 {home_plans(lang)}
 <section class="points-wrap" aria-labelledby="points-h">
 {sec_head("points-h", "info", t(lang, "home.points"))}
@@ -9525,7 +9681,7 @@ def series_nav(article, articles, lang="en"):
 def article_page(article, articles, lang="en"):
     """An article on a page in its own language, lang."""
     toc, cited = [], {}
-    content = article_html(article["body"], toc, lang, lang, cited)
+    content = link_entities(article_html(article["body"], toc, lang, lang, cited), lang)
     verses = article_verses(cited, lang)
     verse_data = (f'<script type="application/json" id="owb-verses">'
                   f'{json.dumps({"verses": verses, "read": t(lang, "article.read_verse")}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}'
@@ -9631,7 +9787,7 @@ LOGIA_URL = "https://logia.faith"
 def logia_coverage():
     """Logia's commentary by chapter ({"JHN.3": {"voices": 12, "verses":
     {"16": 12}}}: how many works comment on the chapter and on each verse
-    with a page there), a snapshot of logia.faith/api/v1/coverage.json (scripts/fetch_logia.py)."""
+    with a page there), a snapshot of logia.faith/coverage.json (scripts/fetch_logia.py)."""
     if not LOGIA_COVERAGE.exists():
         return {}
     return json.loads(LOGIA_COVERAGE.read_text(encoding="utf-8"))["chapters"]
@@ -10631,7 +10787,8 @@ class Stages:
 # what these hold for a finished language is never read again; kept, they grew
 # the build by about 95 MB a language and took main to 7.6 GB of Render's 8 GB.
 def release_language_caches():
-    for cached in (book_notes, card_translation, chapter_indexed, reader_shared, article_link,
+    for cached in (book_notes, card_translation, chapter_indexed, reader_shared, article_link, entity_link_table,
+                   topics_by_chapter,
                    search_documents, passages_in, owb_notes.load_notes, owb_notes.load_cards):
         cached.cache_clear()
     gc.collect()
@@ -10696,7 +10853,7 @@ def build(out):
                 add(path, text)
             for lemma, e in word_entries().items():
                 if word_has_page(e) and lang in word_page_languages(e):
-                    add(word_path(lemma), word_static_page(lemma, e, lang))
+                    add(word_path(lemma), word_static_page(lemma, e, lang), index=word_indexed(e))
         add("/journeys/", journeys_page(lang))
         for j in journeys():
             add(journey_path(j["id"]), journey_page(j, lang))
@@ -10717,7 +10874,8 @@ def build(out):
                 add(ENTITY_SECTIONS[section], entity_index_page(section, lang))
         for path, e in entities()[0].items():
             if lang in entity_languages(path):
-                add(path, entity_page(path, e, lang), sources=entry_sources(path) if lang == "en" else ())
+                add(path, entity_page(path, e, lang), index=entity_indexed(path, lang),
+                    sources=entry_sources(path) if lang == "en" else ())
         if lang == "en":
             for path, entry in disambiguations().items():
                 add(path, disambiguation_page(path, entry), sources=entry_sources(path))

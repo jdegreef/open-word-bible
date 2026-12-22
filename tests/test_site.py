@@ -665,6 +665,13 @@ class SiteTest(unittest.TestCase):
         self.assertIn(f"<loc>{build_site.SITE_URL}/ja{path}</loc>", sitemap)
         greek = (self.out / "ja" / "word" / "greek" / "index.html").read_text(encoding="utf-8")
         self.assertIn(f'href="/ja{path}"', greek)
+        # A word found fewer than WORD_INDEX_MIN times has a page, but not one
+        # Google is asked to index.
+        uncommon = next(lm for lm, e in entries.items()
+                        if build_site.word_has_page(e) and not build_site.word_indexed(e))
+        page = (self.out / build_site.word_path(uncommon).strip("/") / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<meta name="robots" content="noindex, follow">', page)
+        self.assertNotIn(f"<loc>{build_site.SITE_URL}{build_site.word_path(uncommon)}</loc>", sitemap)
         # A rare word has no page; its list links its ?w= page.
         rare = next(lm for lm, e in entries.items() if not build_site.word_has_page(e))
         self.assertNotIn("p", json.loads((self.out / "words" / f"{build_site.word_shard(rare)}.json")
@@ -1384,6 +1391,7 @@ class SiteTest(unittest.TestCase):
 
     def test_summary_stands_under_the_title(self):
         page = (self.out / "1ti" / "5" / "index.html").read_text(encoding="utf-8")
+        page = re.sub(r'<a class="ent-link"[^>]*>([^<]*)</a>', r"\1", page)
         summary = html.escape(build_site.summaries()[("1TI", 5)]["en"])
         self.assertRegex(page, r'<h1 id="title"><span id="title-name">[^<]*</span>'
                                r'(<span class="title-story">[^<]*</span>)?</h1>\s*<p class="chapter-summary">'
@@ -1920,6 +1928,17 @@ class SearchMetadataTest(unittest.TestCase):
         self.assertIn("<title>Hesed meaning: loyal love in the Bible", self.page("terms/hesed"))
         self.assertIn("<title>Who was Nicodemus in the Bible?", self.page("names/nicodemus"))
 
+    def test_text_links_the_people_it_names(self):
+        page = self.page("jhn/3")
+        self.assertRegex(page, r'<p class="chapter-summary">[^<]*'
+                               r'<a class="ent-link" href="/names/nicodemus/">Nicodemus</a>')
+        self.assertIn('class="verse-pages chapter-topics"', page)
+        # The book of Matthew is not Matthew the apostle.
+        self.assertNotIn('class="ent-link" href="/names/matthew/"', self.page("rut"))
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<section class="popular"', home)
+        self.assertIn('href="/jhn/3/"', home)
+
     def test_chapter_description_is_its_summary(self):
         summary = build_site.summaries()[("JHN", 3)]["en"]
         description = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', self.page("jhn/3"))[1])
@@ -2298,7 +2317,16 @@ class EntityPagesTest(unittest.TestCase):
         self.assertIn(f"<h1>{html.escape(name)}</h1>", page)
         self.assertIn('<p class="dek" lang="en">Israel', page)
         self.assertIn('<a href="/ja/1sa/16/#v13">16</a>', page)
-        self.assertIn('hreflang="ja" href="https://openwordbible.org/ja/names/david/"', self.page("names/david"))
+        # Its note is still English, so the Japanese page is not offered to
+        # Google (build_site.entity_indexed); the Spanish one, translated, is.
+        self.assertIn('<meta name="robots" content="noindex, follow">', page)
+        self.assertNotIn('<link rel="alternate" hreflang="ja"', self.page("names/david"))
+        self.assertIn('hreflang="es" href="https://openwordbible.org/es/names/david/"', self.page("names/david"))
+        self.assertNotIn("/ja/names/david/", sitemap_text(self.out))
+        # A name found in only a verse or two, with no full entry, has its
+        # page but is left out of the index.
+        self.assertIn('<meta name="robots" content="noindex, follow">', self.page("names/boaz"))
+        self.assertNotIn("/names/boaz/", sitemap_text(self.out))
         self.assertIn('href="/ja/names/david/"', self.page("ja/names"))
         cards = page_data(self.page("ja/1sa/16"))["cards"]["list"]
         self.assertIn("/ja/names/david/", {c.get("href") for c in cards})
