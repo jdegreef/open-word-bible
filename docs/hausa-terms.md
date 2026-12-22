@@ -979,8 +979,6 @@ form drafted as uncertain, with a rendering decision where it first appears.
 | strengthen, establish | tabbatar da | kept apart from ƙarfafa (urge) |
 | busybodies | katsalandan (L) ?; shiga harkokin wasu (B, R) | |
 | Lord of peace | Ubangijin salama | |
-<<<<<<< HEAD
-=======
 
 ## 24. Added with 1 Timothy
 
@@ -1005,7 +1003,6 @@ drafted as uncertain, with a rendering decision where it first appears.
 | fight the good fight | fafata kyakkyawar fafatawa (L) | |
 | confess, confession; appearing | furta, furci; bayyanuwa | |
 | the deposit | amana (L); abin da aka danƙa maka (B) | |
->>>>>>> f3a62f88d9a71134afb9d73678954e7fb196d42c
 
 ## 25. Added with 2 Timothy
 
