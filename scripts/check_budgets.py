@@ -90,10 +90,13 @@ BUDGETS = {
     # its folder about as big as Tagalog's before its first books, with room
     # for the Gospels; +200 MB each the same day for German and Dutch,
     # registered together, as Bengali; +200 MB on 2026-12-05 for Thai, with
-    # room for the Gospels].
+    # room for the Gospels; +320 MB on 2026-12-22 for the on-site SEO work:
+    # 113 more named-passage pages in every language (about 190 MB), the
+    # famous verses' and top chapters' level pages, book-group hubs, map
+    # images and the readable-address stubs].
     # Grows with each book translated and each language added. Languages
     # added at the same time each add their own increment.
-    "site_total": 6280 * MB,
+    "site_total": 6600 * MB,
     # Everything a first visit to John 3 in English downloads before a verse
     # is tapped: the page, each script and style sheet it names, the reader
     # data and the fonts it preloads (first_visit_gz). Not the fonts that
