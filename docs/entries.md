@@ -87,6 +87,33 @@ Gamaliel was Paul's mentor. Types and their inverses are
 `entities.ui.relations` in every catalog. `same_person` links two pages
 for one referent (Peter and Cephas) until they are merged.
 
+## What to write next
+
+Write entries in order of how often people search for the name, not in
+Bible order: a full entry on a name people look up starts earning visits
+sooner. Wave 1 (the New Testament, 154 entries) is done. From batch 13 on,
+take the next twelve from this list, skipping any that already have a file
+in `data/entries/`. The order is a judgement of search interest; once
+Search Console has a few weeks of data, re-rank by its impressions.
+
+1. Moses, David, Abraham, Noah, Adam, Eve, Elijah, Solomon, Jacob,
+   Joseph (`/names/joseph/`), Isaac, Sarah.
+2. Esther, Job, Jonah, Cain, Abel, Isaiah, Saul (the king), Samuel, Aaron, Joshua, Rebekah, Rachel.
+3. Leah, Bathsheba, Absalom, Miriam, Hagar, Ishmael, Esau, Laban,
+   Mordecai, Haman, Nebuchadnezzar, Cyrus.
+4. Places: Babylon, Zion, Sinai, the Jordan (`/names/jordan/`), Sodom,
+   Gomorrah, Canaan, Eden, Nineveh, Bethel, Hebron, Beersheba.
+5. Methuselah, Enoch, Rahab, Deborah, Hezekiah, Josiah, Nehemiah, Ezra,
+   Balaam, Benjamin, Judah, Levi.
+6. Darius I, Herod (a disambiguation page), Lazarus (both), Carmel,
+   Shiloh, the Nile, Moab, Edom, Assyria, Lebanon, Gilead, Bashan.
+
+These famous names have no page yet: Ruth, Naomi, Daniel the prophet,
+Samson, Delilah, Goliath, Gideon, Elisha, Jezebel, Ahab, Hannah, Jonathan
+son of Saul, Caleb, Ezekiel, Hosea, Micah and the Red Sea. Several have
+only a Greek card in `data/names.json` (for their New Testament mentions)
+and no Hebrew one. Giving them pages is worth doing before batch 13.
+
 ## Checks
 
 `tests/test_entries.py` checks the shape, the lengths, that every
