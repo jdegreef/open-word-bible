@@ -405,12 +405,18 @@ export function versePage({ meta, words: w, shell, shared, texts, notes, edition
   const chapterName = w.chapters[`${book}.${chapter}`];
   const site = meta.siteUrl;
   const sourceText = meta.sources[source];
+  const modified = (meta.modified || {})[`${book}.${chapter}`];
   const verseLd = ld({ "@context": "https://schema.org", "@type": "CreativeWork", "@id": `${site}${url(lang, path)}#verse`,
     name, url: site + url(lang, path), inLanguage: lang, text: levels.B || "", license: meta.cc0,
     creativeWorkStatus: rs.some((r) => r.status === "ai_draft") ? "Draft" : "Published",
     isPartOf: { "@type": "Chapter", "@id": `${site}${url(lang, chapterUrl(book, chapter))}#chapter`,
                 name: `${w.books[book]} ${chapter}`, url: site + url(lang, chapterUrl(book, chapter)) },
-    translationOfWork: sourceText, isBasedOn: sourceText });
+    translationOfWork: sourceText, isBasedOn: sourceText,
+    ...(modified ? { dateModified: modified } : {}) });
+  // When the chapter's files last changed (build_site.updated_line).
+  const updated = modified
+    ? `<p class="fine page-updated"><time datetime="${modified}">${w.updated.replace("{date}", w.dates[modified])}</time></p>`
+    : "";
   const crumbs = breadcrumbLd(meta, lang, [...w.crumbs[book], [chapterName, chapterUrl(book, chapter)], [name, path]]);
   // The verse in the public-domain Bibles in the page's language
   // (build_site.verse_comparison_html), for comparison only.
@@ -465,6 +471,7 @@ ${logia}
 <p class="actions"><a class="button" href="${chapterLink}">${cui.read}&nbsp;${w.forward}</a>
 <a class="button ghost" href="${url(lang, "/compare/")}?v=${vid}">${esc(cui.title.replace("{ref}", name))}</a></p>
 ${turns ? `<p class="actions verse-turns">${turns}</p>` : ""}
+${updated}
 </article>
 ${verseLd}
 ${crumbs}
