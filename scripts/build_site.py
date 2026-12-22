@@ -149,12 +149,17 @@ def analytics_tag():
 # The Django API (backend/), for accounts and search. OWB_API_URL points a
 # local build at a local API.
 API_URL = os.environ.get("OWB_API_URL", "https://api.openwordbible.org").rstrip("/")
-# Take Root, the memorization app that carries our text: the address its
-# "Open in Take Root" links go to, with the verse as learned in the query
-# (ref, name, text, lang, level, wording, status, source, back; see
-# takeRootUrl in web/memorize.js). Empty, the site offers no Take Root links
-# and memorizing stays on the site (practice, review, the phone handoff).
-TAKE_ROOT_URL = os.environ.get("OWB_TAKE_ROOT_URL", "").strip()
+# Take Root, the app for learning verses by heart, which carries our text:
+# Open Word Bible is for reading and study, and sends readers there to
+# memorize. Its "Memorize in Take Root" links open Take Root's add-a-verse
+# form filled in (/memorize?translation=&book=&chapter=&verse=; see
+# OWBTakeRoot in web/site.js). Empty, the site offers no Take Root links (the
+# memorize page still names the app).
+TAKE_ROOT_URL = os.environ.get("OWB_TAKE_ROOT_URL", "https://takeroot.bible").strip().rstrip("/")
+# The languages Take Root has our text in, as its translation owb-<lang>
+# (take-root's backend/data/bibles/open-word-bible.json). In another language
+# the link leaves the translation to Take Root (its default for the reader).
+TAKE_ROOT_LANGS = ("en", "es", "fr", "sw", "vi", "ko", "pt", "am", "hi", "ru", "uk", "ja")
 
 # The open-book mark: the favicon, and the logo in the header and footer
 # (where style.css colours it from the current colour mode).
@@ -651,6 +656,14 @@ def og_locale(lang):
     return OG_LOCALES.get(lang, lang)
 
 
+# Index pages whose body is a list of pages but which had no structured data
+# of their own: page() adds a CollectionPage of the pages they link to, under
+# the given path ("/" for any page of the site, as a list of quotations links
+# chapters).
+HUB_LD = {"/articles/": "/articles/", "/terms/": "/terms/", "/stories/": "/stories/", "/told-twice/": "/",
+          "/quotations/": "/", "/sayings/": "/", "/timeline/": "/", "/lectionary/": "/"}
+
+
 def page(lang, title, body, path=None, current="", description="", card="site", card_alt=None,
          translated=LANGUAGES, unlisted=None, head="", alternates=None, indexed=True, og=None, foot="",
          slim_footer=False):
@@ -674,6 +687,12 @@ def page(lang, title, body, path=None, current="", description="", card="site", 
     with og:type among them for a page that is not a website's page (an
     article). foot goes at the top of the footer (a chapter's other
     languages, chapter_in_languages)."""
+    if path is not None and path in catalog(lang)["seo_titles"]:
+        # An index page's <title> says what people search for ("Free Bible
+        # reading plans"), where its heading stays the short name.
+        if path in HUB_LD and "CollectionPage" not in body:
+            body += collection_ld(lang, title, path, body, within=HUB_LD[path])
+        title = catalog(lang)["seo_titles"][path]
     full_title = f"{title} · {SITE_NAME}" if title != SITE_NAME else SITE_NAME
     description = description or t(lang, "meta.description")
     meta = ""
@@ -708,7 +727,8 @@ def page(lang, title, body, path=None, current="", description="", card="site", 
 <meta property="og:image:alt" content="{html.escape(card_alt)}">
 <meta name="twitter:card" content="summary_large_image">{more_og}"""
     here = path if path is not None else unlisted
-    takeroot = f'\n<meta name="owb-takeroot" content="{html.escape(TAKE_ROOT_URL)}">' if TAKE_ROOT_URL else ""
+    takeroot = (f'\n<meta name="owb-takeroot" content="{html.escape(TAKE_ROOT_URL)}" data-langs="{" ".join(TAKE_ROOT_LANGS)}">'
+                if TAKE_ROOT_URL else "")
     if unlisted is not None:
         meta += '\n<meta name="robots" content="noindex">'
     if here is not None:
@@ -805,7 +825,6 @@ def nav_menus(lang):
                               f'<div class="dd-books">{"".join(rows)}</div></div>')
     read = (f'{resume_link(lang, "dd-resume")}<div class="dd-testaments">{"".join(testaments)}</div>'
             f'<div class="dd-alls">{all_link(url(lang, "/plans/"), t(lang, "nav.plans"))}'
-            f'{all_link(url(lang, MEMORIZE_PATH), t(lang, "nav.memorize"))}'
             f'{all_link(url(lang, "/read/"), t(lang, "nav.all_books"))}</div>')
 
     # The first few articles of each section, by their short menu titles;
@@ -2434,6 +2453,16 @@ def chapter_ld(records, book, chapter, title, lang="en", summary=None):
     return ld_script(data)
 
 
+def updated_line(paths, lang):
+    """A visible "Updated 9 December 2026" from the last change to the
+    files a page is made from, matching its dateModified; "" where git
+    knows none."""
+    modified = last_modified(paths)
+    if not modified:
+        return ""
+    return f'<p class="fine page-updated"><time datetime="{modified}">{t(lang, "meta.updated", date=_date(modified, lang))}</time></p>'
+
+
 def ld_script(data):
     """schema.org data as a script element. Every "<" is written as an
     escape, so nothing in it can close the element."""
@@ -2560,6 +2589,18 @@ def chapter_heads(records, lang):
             if r["id"] in headings() and headings()[r["id"]].get(lang)]
 
 
+def chapter_h1(records, title, lang):
+    """A chapter's heading: its name and, quieter, its first story ("John 3:
+    Jesus and Nicodemus"), as its <title> has; the name alone where the
+    chapter has no heading in lang. reader.js redraws only the name."""
+    heads = chapter_heads(records, lang) if all(lang in r["renderings"] for r in records) else []
+    name = f'<span id="title-name">{html.escape(title)}</span>'
+    if not heads:
+        return name
+    story = t(lang, "meta.chapter_title", title="\x00", headings=heads[0]).split("\x00", 1)[1]
+    return f'{name}<span class="title-story">{html.escape(story)}</span>'
+
+
 # A page title at most this long (without " · Open Word Bible") is shown
 # whole in search results.
 TITLE_LIMIT = 60
@@ -2621,10 +2662,8 @@ def reader_shared(lang):
     chapter number. As a script, and its URL."""
     text, digest = shared_script("OWB_LANG", {
         "ui": catalog(lang)["reader.ui"],
-        # Memorizing (web/memorize.js): its text, and the page of the
-        # reader's verses.
+        # The Take Root link (OWBTakeRoot in web/site.js): its text.
         "memory": catalog(lang)["memory.ui"],
-        "memorize_url": url(lang, MEMORIZE_PATH),
         # The levels' names, for Parallel's level of the other language.
         "levelNames": catalog(lang)["levels"],
         "bookRefs": book_refs(lang),
@@ -2900,8 +2939,7 @@ def chapter_page(book, chapter, lang="en"):
   </div>
   </div>
   {control("view", "view", [("0", t(lang, "reader.study")), ("1", t(lang, "reader.reading")),
-                            ("2", t(lang, "reader.parallel")), ("3", t(lang, "reader.interlinear")),
-                            ("4", t(lang, "reader.recall"))], " view-control")}
+                            ("2", t(lang, "reader.parallel")), ("3", t(lang, "reader.interlinear"))], " view-control")}
   {control("verse_numbers", "verse_numbers", [("1", t(lang, "reader.show")), ("0", t(lang, "reader.hide"))], " numbers-control")}
 </div>
 <p class="hint"><span id="hint-presets"></span> <span id="hint-level"></span> <span id="hint-gender"></span> {title_hint} <span id="hint-deity_pronoun"></span> <span id="hint-units"></span> <span id="hint-plural_you"></span> <span id="hint-god_term"></span> <span id="hint-headings"></span> <span id="hint-crossrefs"></span> <span id="hint-red_letter"></span> <span id="hint-view"></span> <span id="hint-verse_numbers"></span></p>
@@ -2909,7 +2947,7 @@ def chapter_page(book, chapter, lang="en"):
 <div class="reader">
   <article class="passage"{part_attr(book)}>
     {chapter_strip(book, chapter, lang)}
-    <h1 id="title">{html.escape(title)}</h1>
+    <h1 id="title">{chapter_h1(records, title, lang)}</h1>
     {chapter_summary(book, chapter, records, lang)}
     {chapter_book_link(book, lang)}
     <p class="print-only print-head" id="print-head"></p>
@@ -2930,6 +2968,7 @@ def chapter_page(book, chapter, lang="en"):
     {chapter_terms_html(book, chapter, lang)}
     {chapter_articles_html(book, chapter, lang)}
     {logia_chapter_html(book, chapter, lang)}
+    {updated_line(chapter_sources(book, chapter), lang) if not partial else ""}
   </article>
   <aside class="panel" id="panel" aria-live="polite" tabindex="-1"></aside>
 </div>
@@ -2941,7 +2980,6 @@ def chapter_page(book, chapter, lang="en"):
 <script src="{reader_shared(lang)[1]}"></script>
 <script src="{chapter_shared(book, chapter)[1]}"></script>
 {own_texts}<script src="{asset("markup.js")}"></script>
-<script src="{asset("memorize.js")}"></script>
 <script src="{asset("reader.js")}"></script>
 </template>
 """
@@ -3075,8 +3113,9 @@ def collection_ld(lang, name, path, body, within=None):
     own = url(lang, path)
     prefix = url(lang, within or path)
     seen = []
-    for href in re.findall(r'href="(/[^"#?]*)"', body):
-        if href.startswith(prefix) and href.endswith("/") and href != own and href not in seen:
+    for href in re.findall(r'href="(/[^"#?]*)[#?"]', body):
+        if (href.startswith(prefix) and href.endswith("/") and href not in (own, url(lang, "/"))
+                and href not in seen):
             seen.append(href)
     if not seen:
         return ""
@@ -3151,7 +3190,7 @@ def book_page(book, lang="en"):
 {intro_faq_ld(book, lang, intro)}
 {breadcrumb_ld(lang, book_crumbs(book, lang))}
 """
-    return page(lang, ui["title"].replace("{book}", name), body, path=book_url(book), current="/read/",
+    return page(lang, ui["title"].replace("{book}", book_title_name(book, lang)), body, path=book_url(book), current="/read/",
                 description=intro["summary"], translated=book_languages(book))
 
 
@@ -3307,6 +3346,19 @@ def book_overview(book, chaps, lang):
             f'<h2 class="label" id="book-glance-h">{ui["glance"]} · <span class="glance-time">{time}</span></h2>'
             f'<nav class="chapter-band{" dense" if len(chaps) > 30 else " mid" if len(chaps) > 12 else ""}" aria-label="{ui["chapters"]}">{"".join(band)}</nav>'
             f'<div class="glance-grid">{terms}{named}</div></section>')
+
+
+# Other English names a book is searched by, as on its redirects
+# (scripts/book_redirects.py ALSO): in its page's <title> and alternateName.
+BOOK_OTHER_NAMES = {"SNG": "Song of Solomon", "REV": "Apocalypse", "ECC": "Qoheleth"}
+
+
+def book_title_name(book, lang):
+    """A book's name for its page's <title>, with the other name it is
+    searched by in English ("Song of Songs (Song of Solomon)")."""
+    name = BOOK_NAMES[book][lang]
+    other = BOOK_OTHER_NAMES.get(book) if lang == "en" else None
+    return f"{name} ({other})" if other else name
 
 
 def book_ld(book, lang, intro, chaps):
@@ -3625,6 +3677,7 @@ def verse_page(vid, lang="en"):
 <p class="actions"><a class="button" href="{chapter_link}">{cui["read"]}&nbsp;{forward(lang)}</a>
 <a class="button ghost" href="{url(lang, "/compare/")}?v={vid}">{esc(cui["title"].replace("{ref}", name))}</a></p>
 {f'<p class="actions verse-turns">{turns}</p>' if turns else ""}
+{updated_line(chapter_sources(book, chapter), lang)}
 </article>
 {verse_ld(vid, lang, name, levels, rs)}
 {breadcrumb_ld(lang, book_crumbs(book, lang) + [(chapter_name(records, book, chapter, lang), chapter_url(book, chapter)), (name, verse_page_url(vid))])}
@@ -4107,6 +4160,9 @@ def verse_ld(vid, lang, name, levels, rs):
                          "name": f"{chapter_book(ref.book, lang)} {ref.chapter}",
                          "url": SITE_URL + url(lang, chapter_url(ref.book, ref.chapter))},
             "translationOfWork": source, "isBasedOn": source}
+    modified = last_modified(chapter_sources(ref.book, ref.chapter))
+    if modified:
+        data["dateModified"] = modified
     return ld_script(data)
 
 
@@ -4548,8 +4604,16 @@ def entity_page(path, e, lang="en"):
 {entity_ld(e, path)}
 {breadcrumb_ld(lang, [(SITE_NAME, "/"), (t(lang, f"entities.{section}_title"), ENTITY_SECTIONS[section]), (e["name"], path)])}
 """
-    return page(lang, t(lang, "entities.seo_title", name=e["name"]), body, path=path, current="/read/",
+    return page(lang, entity_title(lang, e["name"], e["kind"]), body, path=path, current="/read/",
                 description=shorten(e["note"]), translated=entity_languages(path), og=[("og:type", "article")])
+
+
+def entity_title(lang, name, kind):
+    """A person or place page's <title> as the question people search
+    ("Who was Nicodemus in the Bible?"); peoples and gods, whose names come
+    with and without "the", keep "X in the Bible"."""
+    key = {"person": "entities.seo_title_person", "place": "entities.seo_title_place"}.get(kind, "entities.seo_title")
+    return t(lang, key, name=name)
 
 
 def entity_original_html(e):
@@ -4596,7 +4660,7 @@ def entity_local_page(path, e, lang):
     lemmas = ", ".join(lemma for _, lemma in e["lemmas"])
     description = (local["note"] if not english
                    else " · ".join(x for x in (f"{local['name']} ({lemmas})", kind, count) if x))
-    return page(lang, t(lang, "entities.seo_title", name=local["name"]), body, path=path, current="/read/",
+    return page(lang, entity_title(lang, local["name"], e["kind"]), body, path=path, current="/read/",
                 description=shorten(description), translated=entity_languages(path), og=[("og:type", "article")])
 
 
@@ -5897,6 +5961,10 @@ def worker_language(lang):
             "crossrefs": {"title": c["reader.crossrefs"], "credit": c["reader.ui"]["crossrefs_credit"]},
             # A verse page's link to Logia's commentary (logia_verse_html).
             "logia": {"title": c["reader.logia"], "verse": c["reader.logia_verse"], "note": c["reader.logia_note"]},
+            # A verse page's Updated line (updated_line): the message, and
+            # each date the chapters were last changed on, written out.
+            "updated": t(lang, "meta.updated", date="{date}"),
+            "dates": {m: _date(m, lang) for m in sorted(set(chapter_dates().values()))},
             "topics": [{"href": url(lang, topic_url(x)), "name": topic_name(x, lang),
                         "verses": [v for ref in x["passages"] for v in topic_passage(ref)[2]]}
                        for x in topics_in(lang)]}
@@ -5932,6 +6000,17 @@ def wide_ranges():
     return out
 
 
+@functools.cache
+def chapter_dates():
+    """{"BOOK.chapter": when its files last changed}, where git knows."""
+    out = {}
+    for b, ch in chapters():
+        modified = last_modified(chapter_sources(b, ch))
+        if modified:
+            out[f"{b}.{ch}"] = modified
+    return out
+
+
 def worker_meta():
     """What is the same in every language."""
     return {"siteUrl": SITE_URL, "siteName": SITE_NAME, "cc0": CC0_URL, "sources": SOURCE_TEXTS,
@@ -5956,7 +6035,10 @@ def worker_meta():
             # Characters a search result shows twice as wide (text_width).
             "wide": wide_ranges(),
             "cards": sorted(og_card_chapter(b, ch) for b, ch in chapters()
-                            if (OG / f"{og_card_chapter(b, ch)}.jpg").is_file())}
+                            if (OG / f"{og_card_chapter(b, ch)}.jpg").is_file()),
+            # {"BOOK.chapter": the last change to its files}, for a verse
+            # page's dateModified and Updated line (updated_line).
+            "modified": chapter_dates()}
 
 
 def worker_files():
@@ -6529,8 +6611,8 @@ def compare_page(lang="en"):
 <div class="cmp" id="cmp"></div>
 <p class="fine">{t(lang, "compare.licences")}</p>
 <script type="application/json" id="cmp-data">{blob}</script>
-<script src="{asset("markup.js")}"></script>
-<script src="{asset("compare.js")}"></script>
+<script src="{asset("markup.js")}" defer></script>
+<script src="{asset("compare.js")}" defer></script>
 """
     return page(lang, t(lang, "compare.title"), body, path="/compare/", current="/read/",
                 description=t(lang, "compare.dek"))
@@ -6889,7 +6971,6 @@ def home_plans(lang="en"):
 def plans_mine_link(lang):
     return (f'<p class="plans-mine-link actions"><a class="button ghost" href="{url(lang, MY_PLANS_PATH)}">'
             f'{icon(ICONS["calendar"], 16)}{t(lang, "plans.make")}</a> '
-            f'<a class="button ghost" href="{url(lang, MEMORIZE_PATH)}#memo-plans-h">{t(lang, "memory.plans_heading")}</a> '
             f'<a class="button ghost" href="{url(lang, "/groups/")}">{t(lang, "plans.together")}</a></p>')
 
 
@@ -7702,7 +7783,6 @@ def home_page(lang="en"):
 <p class="hero-sub">{t(lang, "home.sub")}</p>
 {hero_demo(lang)}
 {plan_today(lang)}
-{home_memory(lang)}
 <p class="actions">{resume_link(lang)}<a class="button" href="{url(lang, "/read/")}">{icon(ICONS["book"])}{t(lang, "home.start")}</a>
 <a class="button ghost hero-how" href="#example-h">{t(lang, "home.how")}</a></p>
 {hero_search(lang)}
@@ -7741,7 +7821,6 @@ def home_page(lang="en"):
 </ul>
 </section>
 {plans_script()}
-<script src="{asset("memorize.js")}" defer></script>
 """
     feed = (f'\n<link rel="alternate" type="application/atom+xml" '
             f'title="{html.escape(SITE_NAME + " · " + t(lang, "home.votd"))}" href="{votd_feed_url(lang)}">')
@@ -8691,8 +8770,19 @@ def term_page(term, lang="en"):
 """
     description = shorten(definition)
     body += term_ld(term, lang, sense, definition)
-    return page(lang, t(lang, "terms.seo_title", sense=sense, lemma=term["lemma"]), body, path=term_path(term),
+    return page(lang, term_title(lang, sense, term["lemma"]), body, path=term_path(term),
                 current="/about/", description=description)
+
+
+def term_title(lang, sense, lemma):
+    """A key term's <title>, led by the word people search: a sense that
+    names its transliteration ("loyal love (hesed)") puts that first
+    ("Hesed meaning: loyal love in the Bible (חֶסֶד)")."""
+    m = re.fullmatch(r"(.+?) \(([^()]+)\)", sense)
+    if m:
+        named = m[2][:1].upper() + m[2][1:]
+        return t(lang, "terms.seo_title_named", name=named, sense=m[1], lemma=lemma)
+    return t(lang, "terms.seo_title", sense=sense, lemma=lemma)
 
 
 def term_definition(term, lang, sense):
@@ -9472,7 +9562,7 @@ LOGIA_URL = "https://logia.faith"
 def logia_coverage():
     """Logia's commentary by chapter ({"JHN.3": {"voices": 12, "verses":
     {"16": 12}}}: how many works comment on the chapter and on each verse
-    with a page there), a snapshot of logia.faith/api/v1/coverage.json (scripts/fetch_logia.py)."""
+    with a page there), a snapshot of logia.faith/coverage.json (scripts/fetch_logia.py)."""
     if not LOGIA_COVERAGE.exists():
         return {}
     return json.loads(LOGIA_COVERAGE.read_text(encoding="utf-8"))["chapters"]
@@ -9894,111 +9984,38 @@ def not_found_page():
 <script type="application/json" id="owb-lost">{data}</script>""", head='\n<meta name="robots" content="noindex">')
 
 
-# Memorizing (web/memorize.js): the reader's verses to learn, kept in this
-# browser as owb.memory and with their account; what is due for review;
-# and memory plans, a verse or passage a week (data/memory_plans.json).
+# Memorizing is not on this site: Open Word Bible is for reading and study,
+# and Take Root (TAKE_ROOT_URL) is the app for learning verses by heart.
+# /memorize/ stays, so old links and bookmarks still land somewhere useful:
+# it introduces Take Root, and hands over the verses a reader saved here
+# before (owb.memory; web/memorize.js lists them, each with its link).
 MEMORIZE_PATH = "/memorize/"
-MEMORY_PLAN_DATA = ROOT / "data" / "memory_plans.json"
-
-
-@functools.cache
-def load_memory_plans():
-    """Every memory plan in data/memory_plans.json, in its order, each
-    {id, name, verses}."""
-    return [{**p, "verses": [reader_span(v) for v in p["verses"]]}
-            for p in json.loads(MEMORY_PLAN_DATA.read_text(encoding="utf-8"))["plans"]]
-
-
-def reader_span(span):
-    """"PSA.51.3-5" (a verse or a range in one chapter, as content/ numbers
-    them) in reader numbering: "PSA.51.1-3"."""
-    first, _, last = span.partition("-")
-    a = refs.parse(versification.reader_ids(first)[0])
-    if not last:
-        return str(a)
-    b = refs.parse(versification.reader_ids(f"{a.book}.{refs.parse(first).chapter}.{last}")[-1])
-    return f"{a}-{b.verse}" if b.chapter == a.chapter else str(a)
-
-
-def memory_plan_readable(plan, drafted):
-    """Whether every verse of plan is in a chapter drafted whole."""
-    return all((refs.parse(v.split("-")[0]).book, refs.parse(v.split("-")[0]).chapter) in drafted
-               for v in plan["verses"])
-
-
-def memory_plans(lang):
-    drafted = drafted_chapters(lang)
-    return [p for p in load_memory_plans() if memory_plan_readable(p, drafted)]
-
-
-def memory_ref(vid, lang):
-    """"Galatians 5:22–23" for GAL.5.22-23."""
-    first, _, last = vid.partition("-")
-    ref = refs.parse(first)
-    return f"{chapter_book(ref.book, lang)} {ref.chapter}:{ref.verse}" + (f"\u2013{last}" if last else "")
-
-
-def memory_plan_card(plan, lang):
-    weeks = "".join(
-        f'<li class="memo-week" data-week="{html.escape(v)}"><span class="memo-week-n">{t(lang, "memory.week", n=i)}</span>'
-        f'<span class="memo-week-ref">{html.escape(memory_ref(v, lang))}</span></li>'
-        for i, v in enumerate(plan["verses"], 1))
-    return (f'<li class="memo-plan" data-memo-plan="{plan["id"]}" data-verses="{html.escape(json.dumps(plan["verses"]))}">'
-            f'<div class="memo-head"><h3>{html.escape(plan["name"][lang])}</h3>'
-            f'<span class="memo-plan-status hint" aria-live="polite"></span></div>'
-            f'<ol class="memo-weeks">{weeks}</ol>'
-            f'<p class="memo-actions"><button type="button" class="button memo-plan-start">{t(lang, "memory.ui")["plan_start"]}'
-            f'</button></p></li>')
 
 
 def memorize_page(lang="en"):
-    """The reader's verses to memorize (web/memorize.js draws them from
-    owb.memory), what is due for review, and the memory plans offered in
-    lang. A link with ?add=<verse> (the reader's QR code) adds that verse."""
+    """Take Root, for learning verses by heart, and the verses the reader
+    saved to memorize here before, each to open there."""
     order = [b for b, _ in books()]
-    plans = memory_plans(lang)
     data = {"names": {b: chapter_book(b, lang) for b in order},
             "chapters": {b: url(lang, chapter_url(b, 0)).replace("/0/", "/{c}/") for b in order},
-            "source": {b: source_language(b) for b in order},
-            "verses": f"/{VERSES_DIR}/",
-            "levels": {code: catalog(lang)["levels"][code] for code in "LBR"},
-            "plans": {p["id"]: p["name"][lang] for p in plans}}
-    plan_list = (f'<ul class="memo-plans">{"".join(memory_plan_card(p, lang) for p in plans)}</ul>' if plans else
-                 f'<p class="empty">{t(lang, "memory.plans_none")}</p>')
+            "levels": {code: catalog(lang)["levels"][code] for code in "LBR"}}
+    go = (f'<p class="actions"><a class="button" href="{html.escape(TAKE_ROOT_URL)}" rel="noopener">'
+          f'{t(lang, "memory.go")} ↗</a></p>' if TAKE_ROOT_URL else "")
     return page(lang, t(lang, "memory.title"), f"""
 <header class="page-head">
 <p class="eyebrow">{t(lang, "memory.title")}</p>
 <h1>{t(lang, "memory.heading")}</h1>
 <p class="dek">{t(lang, "memory.dek")}</p>
+{go}
 </header>
-<noscript><p class="notice">{t(lang, "memory.noscript")}</p></noscript>
-<section class="memorize" id="memorize" data-memorize="{html.escape(json.dumps(data, ensure_ascii=False))}">
-<p class="notice memo-note" role="status" hidden></p>
-<div class="memo-review" id="review"></div>
-<div class="memo-list"></div>
-<section class="memo-plans-wrap" aria-labelledby="memo-plans-h">
-<h2 id="memo-plans-h">{t(lang, "memory.plans_heading")}</h2>
-<p class="hint">{t(lang, "memory.plans_dek")}</p>
-{plan_list}
-</section>
-<p class="hint memo-kept">{t(lang, "memory.kept")}</p>
+<section class="memorize" id="memorize" data-memorize="{html.escape(json.dumps(data, ensure_ascii=False))}" aria-labelledby="memo-saved-h" hidden>
+<h2 id="memo-saved-h">{t(lang, "memory.saved_heading")}</h2>
+<p class="hint">{t(lang, "memory.saved_dek")}</p>
+<ul class="memo-items"></ul>
 </section>
 <script type="application/json" id="memory-ui">{_ui_json(lang, "memory.ui")}</script>
-<script src="{asset("markup.js")}" defer></script>
 <script src="{asset("memorize.js")}" defer></script>""", path=MEMORIZE_PATH, current="/read/",
                 description=t(lang, "memory.dek"))
-
-
-def home_memory(lang="en"):
-    """The home page's card for verses due for review today (web/memorize.js
-    shows it only when some are)."""
-    ui = {k: catalog(lang)["memory.ui"][k] for k in ("due_count",)}
-    return (f'<section class="memo-due" data-memo-due data-ui="{html.escape(json.dumps(ui, ensure_ascii=False))}" hidden '
-            f'aria-labelledby="memo-due-h"><div class="memo-head"><h2 id="memo-due-h">{t(lang, "memory.home_heading")}</h2>'
-            f'<span class="memo-pill memo-learning memo-due-count"></span></div>'
-            f'<p class="memo-due-ref"></p><p class="memo-due-text"></p>'
-            f'<p class="actions"><a class="button" href="{url(lang, MEMORIZE_PATH)}#review">{t(lang, "memory.home_review")}</a></p>'
-            '</section>')
 
 
 def saved_page(lang="en"):
@@ -10080,10 +10097,10 @@ def service_worker():
     """web/sw.js with the files to keep from the start (the styles, the
     scripts and each language's offline page). Its version is a hash of the
     whole, so a deploy that changes any of them installs a new worker."""
-    shell = [asset(n) for n in ("style.css", "site.js", "search.js", "markup.js", "memorize.js", "reader.js", "plans.js")]
+    shell = [asset(n) for n in ("style.css", "site.js", "search.js", "markup.js", "reader.js", "plans.js")]
     shell += ["/favicon.svg", sprite()[1], "/manifest.webmanifest"] + [url(lang, "/offline/") for lang in LANGUAGES]
     offline = {("" if lang == "en" else lang): url(lang, "/offline/") for lang in LANGUAGES}
-    current = [asset(n) for n in ("style.css", "site.js", "search.js", "markup.js", "memorize.js", "reader.js", "account.js", "plans.js",
+    current = [asset(n) for n in ("style.css", "site.js", "search.js", "markup.js", "reader.js", "account.js", "plans.js",
                                   "compare.js", "word.js", "saved.js", "groups.js", "edition.js")]
     current += [word_uses()[1]] + [search_ui_url(lang) for lang in LANGUAGES]
     current += [plans_json_url(lang) for lang in LANGUAGES]
@@ -10552,7 +10569,7 @@ def release_language_caches():
 
 
 def build(out):
-    for cached in (_chapters, chapter_has, load_memory_plans, load_intro, book_languages, status_counts, _book_records, reader_verse_starts, _chapter_words, _reader_book_words, chapter_verses, versification_chapter_verses, book_reader_verses, _all_records, nav_menus, footer_links, passages, asset, served_web_file, translated_verses, catalog, book_refs, name_cards, term_uses,
+    for cached in (_chapters, chapter_has, load_intro, book_languages, status_counts, _book_records, reader_verse_starts, _chapter_words, _reader_book_words, chapter_verses, versification_chapter_verses, book_reader_verses, _all_records, nav_menus, footer_links, passages, asset, served_web_file, translated_verses, catalog, book_refs, name_cards, term_uses,
                    search_documents, word_uses, series_numbers, chapter_articles, load_plans, plans_json, plans_json_url,
                    downloads, download_listing, chapter_shared, reader_shared, article_link, places, places_more, journeys, basemap_file, entries, entry_relations,
                    book_notes, article_links, _articles_in, passages_in, card_translation, owb_notes.load_notes, owb_notes.load_cards,

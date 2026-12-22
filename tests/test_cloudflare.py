@@ -32,6 +32,15 @@ class CloudflareConfigTest(unittest.TestCase):
         self.assertIn(("/about/status/", "/about/"), self.routes)
         self.assertFalse([s for s, _d in self.routes if s.endswith("/*")])
 
+    def test_joel_4_redirects_in_every_language(self):
+        # The Hebrew numbering's Joel 4 is the NIV's Joel 3, in every language
+        # the site has, including ones added later.
+        from owb import languages
+        for code in languages.CODES:
+            prefix = "" if code == "en" else f"/{code}"
+            for suffix in ("", "/"):
+                self.assertIn((f"{prefix}/jol/4{suffix}", f"{prefix}/jol/3/"), self.routes, code)
+
     def test_book_redirects_are_current(self):
         import book_redirects
         text = (ROOT / "render.yaml").read_text(encoding="utf-8")

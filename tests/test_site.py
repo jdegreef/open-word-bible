@@ -349,7 +349,8 @@ class SiteTest(unittest.TestCase):
                                 continue
                             path = build_site.url(lang, p.url).strip("/")
                             english = html.escape(build_site.markup.render(d["choice"]), quote=False)
-                            self.assertIn(f'<span class="note-text"><span lang="en">{english}</span>',
+                            ltr = ' dir="ltr"' if lang in build_site.owb_languages.RTL else ""
+                            self.assertIn(f'<span class="note-text"><span lang="en"{ltr}>{english}</span>',
                                           self.notes_section(path), path)
                             return
         self.skipTest("every meaning note is translated on every page; "
@@ -732,7 +733,7 @@ class SiteTest(unittest.TestCase):
     @every_language
     def test_topics_have_pages_in_the_languages_that_name_them(self):
         page = (self.out / "topics/anxiety/index.html").read_text(encoding="utf-8")
-        self.assertIn("<title>What the Bible says about anxiety · Open Word Bible</title>", page)
+        self.assertIn("<title>Bible verses about anxiety: what the Bible says · Open Word Bible</title>", page)
         self.assertIn('<link rel="canonical" href="https://openwordbible.org/topics/anxiety/">', page)
         self.assertIn(html.escape(build_site.verse_levels("PHP.4.6", "en")["B"], quote=False), page)
         self.assertIn(build_site.catalog("en")["topics"]["draft"], page)
@@ -1384,7 +1385,9 @@ class SiteTest(unittest.TestCase):
     def test_summary_stands_under_the_title(self):
         page = (self.out / "1ti" / "5" / "index.html").read_text(encoding="utf-8")
         summary = html.escape(build_site.summaries()[("1TI", 5)]["en"])
-        self.assertRegex(page, r'<h1 id="title">[^<]*</h1>\s*<p class="chapter-summary">' + re.escape(summary))
+        self.assertRegex(page, r'<h1 id="title"><span id="title-name">[^<]*</span>'
+                               r'(<span class="title-story">[^<]*</span>)?</h1>\s*<p class="chapter-summary">'
+                               + re.escape(summary))
         # A page in another language shows the English summary only where the
         # chapter itself reads in English, and marks it so.
         records = build_site.load_chapter("1TI", 5)[0]
@@ -1897,6 +1900,26 @@ class SearchMetadataTest(unittest.TestCase):
         title = re.search(r"<title>(.*?) · Open Word Bible</title>", page)[1]
         self.assertLessEqual(build_site.text_width(html.unescape(title)), build_site.TITLE_LIMIT)
 
+    def test_chapter_heading_names_its_first_story(self):
+        page = self.page("jhn/3")
+        self.assertIn('<h1 id="title"><span id="title-name">John 3</span>'
+                      '<span class="title-story">: Jesus and Nicodemus</span></h1>', page)
+        if build_site.git_dates():
+            self.assertIn('class="fine page-updated"', page)
+
+    def test_index_pages_are_titled_as_searched(self):
+        for path, title in build_site.catalog("en")["seo_titles"].items():
+            index = self.out / path.strip("/") / "index.html"
+            if index.is_file():
+                self.assertIn(f"<title>{html.escape(title)} · Open Word Bible</title>",
+                              index.read_text(encoding="utf-8"))
+        self.assertIn('"@type":"CollectionPage"', (self.out / "articles" / "index.html").read_text(encoding="utf-8"))
+
+    def test_search_words_lead_titles(self):
+        self.assertIn("<title>Song of Songs (Song of Solomon): summary", self.page("sng"))
+        self.assertIn("<title>Hesed meaning: loyal love in the Bible", self.page("terms/hesed"))
+        self.assertIn("<title>Who was Nicodemus in the Bible?", self.page("names/nicodemus"))
+
     def test_chapter_description_is_its_summary(self):
         summary = build_site.summaries()[("JHN", 3)]["en"]
         description = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', self.page("jhn/3"))[1])
@@ -2264,8 +2287,11 @@ class EntityPagesTest(unittest.TestCase):
         """A page in each language that names the entity: Japanese from how
         its word-linked text renders the name, with the English note marked
         as English; the glossary also from its translated cards. No name,
-        no page (build_site.entity_local)."""
-        self.assertFalse((self.out / "es" / "names" / "david").exists())
+        no page (build_site.entity_local). The most-named people and places
+        have translated name cards (data/cards/es/names.json), so David has a
+        Spanish page and Boaz, whose card is not translated, has none."""
+        self.assertFalse((self.out / "es" / "names" / "boaz").exists())
+        self.assertIn("<h1>David</h1>", self.page("es/names/david"))
         name = build_site.entity_local("/names/david/", "ja")["name"]
         self.assertFalse(name.isascii())
         page = self.page("ja/names/david")
