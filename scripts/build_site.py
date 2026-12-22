@@ -3128,10 +3128,71 @@ def collection_ld(lang, name, path, body, within=None):
                           for i, h in enumerate(seen, 1)]}})
 
 
+# Hubs for each testament and each part of the Bible (/books/gospels/):
+# what people search for ("books of the New Testament") and a level in
+# the trail between Read and a book.
+BOOK_GROUPS = (("old-testament", "ot", tuple(refs.OT_CODES)), ("new-testament", "nt", tuple(refs.BOOK_CODES[39:])),
+               *((key, key, tuple(code for code, part in PART_OF.items() if part == key))
+                 for key in ("law", "history", "wisdom", "prophets", "gospels", "letters")))
+
+
+def group_name(lang, key):
+    return catalog(lang)["book_groups"][key]
+
+
+def book_group_url(slug):
+    return f"/books/{slug}/"
+
+
+def book_group_of(book):
+    """The part a book's trail goes through: its part, or for Acts and
+    Revelation (parts of their own) the New Testament."""
+    return next((g for g in BOOK_GROUPS[2:] if book in g[2]), BOOK_GROUPS[1])
+
+
+def book_group_languages(slug):
+    codes = next(g[2] for g in BOOK_GROUPS if g[0] == slug)
+    return tuple(lang for lang in LANGUAGES if any(b in codes for b, _ in books(lang)))
+
+
+def book_group_page(slug, lang="en"):
+    """A testament or part of the Bible: its books in order, each with the
+    summary from its introduction, and the other groups."""
+    esc = html.escape
+    _, key, codes = next(g for g in BOOK_GROUPS if g[0] == slug)
+    title = group_name(lang, key)
+    items = []
+    for book, _ in books(lang):
+        if book not in codes:
+            continue
+        intro = load_intro(book, lang) if lang in book_languages(book) else None
+        about = f'<span class="outline-summary">{esc(intro["summary"])}</span>' if intro else ""
+        items.append(f'<li{part_attr(book)}><a href="{book_href(book, lang)}">{esc(BOOK_NAMES[book][lang])}</a>{about}</li>')
+    others = " · ".join(f'<a href="{url(lang, book_group_url(s))}">{esc(group_name(lang, k))}</a>'
+                        for s, k, _ in BOOK_GROUPS if s != slug and lang in book_group_languages(s))
+    path = book_group_url(slug)
+    body = f"""
+<article class="article">
+<header class="article-head">
+<p class="eyebrow"><a href="{url(lang, "/read/")}">{t(lang, "read.title")}</a></p>
+<h1>{esc(title)}</h1>
+<p class="dek">{group_name(lang, "dek").replace("{n}", str(len(items)))}</p>
+</header>
+<ol class="book-outline book-group">{"".join(items)}</ol>
+<p class="verse-pages">{others}</p>
+</article>
+{breadcrumb_ld(lang, [(SITE_NAME, "/"), (t(lang, "read.title"), "/read/"), (title, path)])}
+"""
+    body += collection_ld(lang, title, path, body, within="/")
+    return page(lang, title, body, path=path, current="/read/", description=group_name(lang, "dek").replace("{n}", str(len(items))),
+                translated=book_group_languages(slug))
+
+
 def book_crumbs(book, lang):
-    """The trail to a book: the home page, Read, then the book where it has
-    a page."""
-    crumbs = [(SITE_NAME, "/"), (t(lang, "read.title"), "/read/")]
+    """The trail to a book: the home page, Read, its part of the Bible, then
+    the book where it has a page."""
+    slug, key, _ = book_group_of(book)
+    crumbs = [(SITE_NAME, "/"), (t(lang, "read.title"), "/read/"), (group_name(lang, key), book_group_url(slug))]
     if lang in book_languages(book):
         crumbs.append((BOOK_NAMES[book][lang], book_url(book)))
     return crumbs
@@ -3168,7 +3229,7 @@ def book_page(book, lang="en"):
 <div class="book-layout"{part_attr(book)}>
 <article class="article book-intro">
 <header class="article-head">
-<p class="eyebrow"><a href="{url(lang, "/read/")}">{t(lang, "read.title")}</a> · <span class="part-tag">{html.escape(part_name(book, lang))}</span></p>
+<p class="eyebrow"><a href="{url(lang, "/read/")}">{t(lang, "read.title")}</a> · <a class="part-tag" href="{url(lang, book_group_url(book_group_of(book)[0]))}">{html.escape(part_name(book, lang))}</a></p>
 <h1>{html.escape(name)}</h1>
 <p class="dek">{display(intro["summary"])}</p>
 <p class="notice">{ui["draft"]}</p>
@@ -7006,7 +7067,8 @@ def read_page(lang="en"):
             f'</details></div></details></li>')
     index = "".join(
         f'<section class="book-index-group" aria-labelledby="ix-{key}"><h2 class="label" id="ix-{key}">'
-        f'{t(lang, "footer." + key)}</h2><ul class="book-tiles">{"".join(items)}</ul></section>'
+        f'<a href="{url(lang, book_group_url(key.replace("_", "-")))}">{t(lang, "footer." + key)}</a></h2>'
+        f'<ul class="book-tiles">{"".join(items)}</ul></section>'
         for key, items in tiles.items() if items)
     cards = f'<nav class="book-index" aria-label="{t(lang, "read.books")}">{index}</nav>\n'
     body = f"""
@@ -11085,6 +11147,9 @@ def build(out):
                     add(f"/{p['id']}/", moved_page(lang, passage_url(p)), index=False)
         if lang in passages_index_languages():
             add(PASSAGES_PATH, passages_index_page(lang))
+        for slug, _, _ in BOOK_GROUPS:
+            if lang in book_group_languages(slug):
+                add(book_group_url(slug), book_group_page(slug, lang))
         # Like Articles, Topics is in every language, and indexed once it
         # lists a topic there; a topic's own page waits for its translation.
         add(topic_url(), topics_page(lang), index=bool(topics_in(lang)))

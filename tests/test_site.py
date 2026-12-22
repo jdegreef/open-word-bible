@@ -517,6 +517,7 @@ class SiteTest(unittest.TestCase):
 
         site = build_site.SITE_URL
         self.assertEqual(trail("php/2"), [("Open Word Bible", site + "/"), ("Read", site + "/read/"),
+                                          ("The letters of the New Testament", site + "/books/letters/"),
                                           ("Philippians", site + "/php/"), ("Philippians 2", site + "/php/2/")])
         self.assertEqual(trail("fr/php/2")[-1][1], site + "/fr/php/2/")
         # A book without a page in a language goes straight from Read to the
@@ -529,10 +530,23 @@ class SiteTest(unittest.TestCase):
             code, first = book.lower(), chaps[0].chapter
             path = f"{code}/{first}" if lang == "en" else f"{lang}/{code}/{first}"
             title = build_site.chapter_name(chaps[0].records, book, first, lang)
-            self.assertEqual(len(trail(path)), 3)
+            self.assertEqual(len(trail(path)), 4)
             self.assertEqual(trail(path)[-1], (title, f"{site}/{path}/"))
             page = (self.out / path / "index.html").read_text(encoding="utf-8")
             self.assertIn(f'class="chap-book" href="{build_site.url(lang, "/read/#" + code)}"', page)
+
+    def test_testaments_and_parts_have_hubs(self):
+        def page(rel):
+            return (self.out / rel / "index.html").read_text(encoding="utf-8")
+
+        gospels = page("books/gospels")
+        self.assertIn("<title>The four Gospels · Open Word Bible</title>", gospels)
+        for book in ("mat", "mrk", "luk", "jhn"):
+            self.assertIn(f'href="/{book}/"', gospels)
+        self.assertIn('"@type":"CollectionPage"', gospels)
+        self.assertIn('href="/books/new-testament/"', gospels)
+        self.assertIn('class="part-tag" href="/books/gospels/"', page("jhn"))
+        self.assertIn('<a href="/books/old-testament/">', page("read"))
 
     def test_llms_txt_describes_the_site(self):
         text = (self.out / "llms.txt").read_text(encoding="utf-8")
