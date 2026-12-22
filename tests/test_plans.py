@@ -93,7 +93,7 @@ class PlanSiteTest(unittest.TestCase):
                 length = build_site.t(lang, "plans.length", n=len(plan.days))
                 self.assertIn(build_site.localize_digits(length, lang), page)
             self.assertEqual(f"<loc>{build_site.SITE_URL}{build_site.url(lang, '/plans/')}</loc>" in sitemap,
-                             bool(offered), lang)
+                             bool(offered) and build_site.in_core(lang, "/plans/"), lang)
             self.assertIn("data-plan-today", page)
             self.assertIn(build_site.asset("plans.js"), page)
 
@@ -114,9 +114,13 @@ class PlanSiteTest(unittest.TestCase):
         self.assertIn(f"<title>{mark.name['en']} · {build_site.SITE_NAME}</title>", page)
         # A plan page links only to the languages it is offered in.
         langs = [lang for lang in build_site.LANGUAGES if mark in build_site.available_plans(lang)]
+        # (By its language links: the page is not indexed, so it names no
+        # hreflang alternates, build_site.in_core; English is the page's own.)
         for lang in build_site.LANGUAGES:
-            href = build_site.SITE_URL + build_site.url(lang, "/plans/mark/")
-            self.assertEqual(f'hreflang="{lang}" href="{href}"' in page, lang in langs, lang)
+            if lang == "en":
+                continue
+            href = build_site.url(lang, "/plans/mark/")
+            self.assertEqual(f'href="{href}" hreflang="{lang}"' in page, lang in langs, lang)
         if "es" not in langs:
             self.assertIn('<a href="/es/plans/" hreflang="es"', page)
 

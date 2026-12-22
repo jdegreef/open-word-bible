@@ -127,8 +127,10 @@ class TermPagesTest(unittest.TestCase):
                 self.assertRegex(page, f'lang="{key[0]}"( dir="(rtl|ltr)")?>' + re.escape(term["lemma"]) + "<")
             self.assertLess(page.index('id="grc"'), page.index('id="hbo"'))
         sitemap = sitemap_text(self.out)
-        self.assertIn("/terms/grace/", sitemap)
-        self.assertIn("/es/terms/grace/", sitemap)
+        # Built and linked, but only the index is among the pages Google is
+        # asked to index (build_site.in_core).
+        self.assertIn("/terms/</loc>", sitemap)
+        self.assertNotIn("/terms/grace/", sitemap)
 
     def test_term_page_links_every_use_to_the_reader(self):
         page = self.read("terms/grace")
@@ -168,9 +170,9 @@ class TermPagesTest(unittest.TestCase):
             rel = f"terms/the-divine-name-yhwh/{book.lower()}"
             page = self.read(rel)
             self.assertEqual(page.count('<li class="term-use'), len(uses))
-            self.assertIn(f'<link rel="alternate" hreflang="es" href="https://openwordbible.org/es/{rel}/">', page)
-            self.assertIn(f"/{rel}/</loc>", sitemap)
-            self.assertIn(f"/es/{rel}/</loc>", sitemap)
+            # Not indexed (build_site.in_core): noindex, no hreflang links.
+            self.assertIn('<meta name="robots" content="noindex, follow">', page)
+            self.assertNotIn(f"/{rel}/</loc>", sitemap)
         gen = self.read("terms/the-divine-name-yhwh/gen")
         self.assertIn('href="/terms/the-divine-name-yhwh/gen/" aria-current=page', gen)
         self.assertIn('<mark class="term-hit">LORD</mark>', gen)
