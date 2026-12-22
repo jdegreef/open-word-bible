@@ -1389,6 +1389,16 @@ class SiteTest(unittest.TestCase):
         acts = {r["id"]: r["refs"] for r in self.chapter_data("act/19")["records"]}
         self.assertEqual(acts["ACT.19.40.s2"], ["ACT.19.41"])
 
+    def test_chapter_says_it_is_an_unreviewed_draft(self):
+        # Readers, and search engines judging AI-assisted pages, are told on
+        # the page itself, with a link to how the text is made.
+        page = (self.out / "jhn" / "3" / "index.html").read_text(encoding="utf-8")
+        notice = re.search(r'<p class="fine draft-notice">(.*?)</p>', page)[1]
+        self.assertIn(build_site.t("en", "footer.review"), notice)
+        self.assertIn(f'href="{build_site.ai_article_href("en")}"', notice)
+        home = (self.out / "index.html").read_text(encoding="utf-8")
+        self.assertIn('"publishingPrinciples":"https://openwordbible.org/articles/', home)
+
     def test_summary_stands_under_the_title(self):
         page = (self.out / "1ti" / "5" / "index.html").read_text(encoding="utf-8")
         page = re.sub(r'<a class="ent-link"[^>]*>([^<]*)</a>', r"\1", page)

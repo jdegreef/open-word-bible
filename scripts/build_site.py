@@ -1140,6 +1140,22 @@ def review_share(lang):
 AI_ARTICLE = "ai-assisted-translation-and-human-review"
 
 
+def ai_article_href(lang):
+    """The AI article (AI_ARTICLE) in lang where it is translated, else in
+    English: how the text is drafted and what review means."""
+    ai = next(a for a in load_articles("en") if a["slug"] == AI_ARTICLE)
+    return url(lang, article_url(ai)) if lang in article_languages(ai) else article_url(ai)
+
+
+def draft_notice(lang):
+    """A chapter's line saying it is an AI-assisted draft that no named
+    reviewer has approved yet, with the article on how the text is made:
+    what readers, and search engines judging AI-assisted pages, should know
+    before they rely on it. Gone once the chapter is reviewed."""
+    return (f'<p class="fine draft-notice">{t(lang, "footer.review")} '
+            f'<a href="{ai_article_href(lang)}">{t(lang, "footer.ai_how")}</a></p>')
+
+
 def review_status(lang):
     """The footer's review line: what review means, the share of lang's
     sentences a named reviewer has approved as a bar and a count, and an
@@ -1151,8 +1167,7 @@ def review_status(lang):
     pct = max(pct, 1) if approved else pct
     meter = (f'<p class="foot-meter"><span class="foot-bar" aria-hidden="true"><i style="width:{pct}%"></i></span>'
              f'<span>{t(lang, "footer.reviewed", pct=pct)}</span></p>') if approved else ""
-    ai = next(a for a in load_articles("en") if a["slug"] == AI_ARTICLE)
-    ai_href = url(lang, article_url(ai)) if lang in article_languages(ai) else article_url(ai)
+    ai_href = ai_article_href(lang)
     return (f'<div class="foot-review"><p>{t(lang, "footer.review")} <a href="{ai_href}">{t(lang, "footer.ai_how")}</a></p>'
             f'{meter}<p><a class="foot-reviewer" href="{url(lang, "/#help")}">{t(lang, "footer.reviewer_ask")}'
             f'{icon(ICONS["arrow"], 15)}</a></p></div>')
@@ -2953,6 +2968,7 @@ def chapter_page(book, chapter, lang="en"):
     {chapter_book_link(book, lang)}
     <p class="print-only print-head" id="print-head"></p>
     <p class="sub">{t(lang, "reader.sub" + suffix)}</p>
+    {draft_notice(lang) if any(r["status"] not in APPROVED for r in records) else ""}
     <p class="notice" id="partial"{"" if partial else " hidden"}>{html.escape(catalog(lang)["reader.ui"]["partial"]) if partial else ""}</p>
     <noscript><p class="notice">{t(lang, "reader.noscript", level=levels["B"])}</p><style>{NOSCRIPT_STYLE}</style></noscript>
     <div class="xr-margin" id="xr-margin"></div>
@@ -7999,7 +8015,11 @@ def website_ld(lang):
         # chapter page's data is part of (bible_id).
         "mainEntity": {"@type": "Book", "@id": bible_id(lang), "name": SITE_NAME, "license": CC0_URL},
         "description": t(lang, "meta.description"), "license": CC0_URL,
-        "publisher": {**ORGANIZATION, "sameAs": [GITHUB_URL]},
+        # How the text is made and checked, and where to report a mistake.
+        "publisher": {**ORGANIZATION, "sameAs": [GITHUB_URL],
+                      "publishingPrinciples": SITE_URL + ai_article_href(lang),
+                      "contactPoint": {"@type": "ContactPoint", "contactType": "corrections",
+                                       "url": f"{GITHUB_URL}/issues"}},
         "potentialAction": {"@type": "SearchAction",
                             "target": {"@type": "EntryPoint",
                                        "urlTemplate": SITE_URL + url(lang, "/search/") + "?q={search_term_string}"},
