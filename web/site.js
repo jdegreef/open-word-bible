@@ -588,8 +588,16 @@
   document.querySelectorAll(".save-book").forEach(function (b) {
     var key = lang + ":" + b.getAttribute("data-book");
     var pages = JSON.parse(b.getAttribute("data-pages"));
-    // Each chapter's shared reader data, which its page loads.
-    var data = JSON.parse(b.getAttribute("data-files") || "[]");
+    // Each chapter's shared reader data, which its page loads: listed in
+    // one file per language, fetched when a book is saved or removed.
+    var src = b.getAttribute("data-files-src");
+    function bookData() {
+      if (!src) return Promise.resolve([]);
+      return fetch(src, { credentials: "same-origin" }).then(function (res) {
+        if (!res.ok) throw new Error(src + ": " + res.status);
+        return res.json();
+      }).then(function (all) { return all[b.getAttribute("data-book")] || []; });
+    }
     var label = b.querySelector("span");
     function show(state, n) {
       b.setAttribute("aria-pressed", state === "saved" ? "true" : "false");
@@ -600,7 +608,11 @@
 
     function save() {
       show("saving", 0);
-      caches.open("owb-books").then(function (cache) {
+      var data;
+      bookData().then(function (list) {
+        data = list;
+        return caches.open("owb-books");
+      }).then(function (cache) {
         var done = 0;
         // One at a time, so a slow connection is not swamped.
         return pages.concat(data, files).reduce(function (chain, u) {
@@ -630,8 +642,11 @@
       remember(list);
       // The shared files go with the language's last saved book.
       var more = Object.keys(list).some(function (k) { return k.indexOf(lang + ":") === 0; });
-      var gone = (more ? pages : pages.concat(files)).concat(data);
-      caches.open("owb-books").then(function (cache) {
+      var gone = more ? pages : pages.concat(files);
+      bookData().catch(function () { return []; }).then(function (data) {
+        gone = gone.concat(data);
+        return caches.open("owb-books");
+      }).then(function (cache) {
         return Promise.all(gone.map(function (u) { return cache.delete(u); }));
       }).then(function () { show("save"); });
     }

@@ -519,6 +519,7 @@ class SiteTest(unittest.TestCase):
 
         site = build_site.SITE_URL
         self.assertEqual(trail("php/2"), [("Open Word Bible", site + "/"), ("Read", site + "/read/"),
+                                          ("The letters of the New Testament", site + "/books/letters/"),
                                           ("Philippians", site + "/php/"), ("Philippians 2", site + "/php/2/")])
         self.assertEqual(trail("fr/php/2")[-1][1], site + "/fr/php/2/")
         # A book without a page in a language goes straight from Read to the
@@ -531,10 +532,35 @@ class SiteTest(unittest.TestCase):
             code, first = book.lower(), chaps[0].chapter
             path = f"{code}/{first}" if lang == "en" else f"{lang}/{code}/{first}"
             title = build_site.chapter_name(chaps[0].records, book, first, lang)
-            self.assertEqual(len(trail(path)), 3)
+            self.assertEqual(len(trail(path)), 4)
             self.assertEqual(trail(path)[-1], (title, f"{site}/{path}/"))
             page = (self.out / path / "index.html").read_text(encoding="utf-8")
             self.assertIn(f'class="chap-book" href="{build_site.url(lang, "/read/#" + code)}"', page)
+
+    def test_testaments_and_parts_have_hubs(self):
+        def page(rel):
+            return (self.out / rel / "index.html").read_text(encoding="utf-8")
+
+        gospels = page("books/gospels")
+        self.assertIn("<title>The four Gospels · Open Word Bible</title>", gospels)
+        for book in ("mat", "mrk", "luk", "jhn"):
+            self.assertIn(f'href="/{book}/"', gospels)
+        self.assertIn('"@type":"CollectionPage"', gospels)
+        self.assertIn('href="/books/new-testament/"', gospels)
+        self.assertIn('class="part-tag" href="/books/gospels/"', page("jhn"))
+        self.assertIn('<a href="/books/old-testament/">', page("read"))
+
+    def test_readable_book_addresses_are_files(self):
+        def page(rel):
+            return (self.out / rel / "index.html").read_text(encoding="utf-8")
+
+        if build_site.WORKER_PAGES:
+            self.skipTest("the Worker answers these")
+        for rel, to in (("john/3", "/jhn/3/"), ("1-corinthians/13", "/1co/13/"), ("psalm/23", "/psa/23/"),
+                        ("john", "/jhn/")):
+            self.assertIn(f'<meta http-equiv="refresh" content="0; url={to}">', page(rel), rel)
+        self.assertFalse((self.out / "1corinthians").exists())
+        self.assertNotIn("/john/3/", sitemap_text(self.out))
 
     def test_llms_txt_describes_the_site(self):
         text = (self.out / "llms.txt").read_text(encoding="utf-8")
@@ -556,10 +582,13 @@ class SiteTest(unittest.TestCase):
         read = (self.out / "read" / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="/jhn/1/"', read)
         self.assertIn('href="/php/4/"', read)
-        # Each card opens with its passage's first verse, from the content.
-        self.assertEqual(read.count('class="a-card p-card"'), len(build_site.chapters()))
-        first = build_site.load_chapter("JHN", 1)[0][0]
-        self.assertIn(build_site.plain(first["renderings"]["en"]["B"]), read)
+        # Every chapter has its pill; the chapters' cards and first verses
+        # are on the book pages, which kept /read/ from weighing 1.2 MB.
+        for _book, chaps in build_site.books():
+            for p in chaps:
+                self.assertIn(f'href="{p.url}"', read)
+        self.assertNotIn('class="a-card p-card"', read)
+        self.assertLess(len(read.encode()), 400_000)
 
     def test_a_sentence_across_a_chapter_break_is_on_both_pages(self):
         # John 7:53-8:1 is one sentence. It opens the bracketed, disputed
@@ -708,7 +737,7 @@ class SiteTest(unittest.TestCase):
         # names no hreflang links.
         listed = re.findall(r"<loc>https://openwordbible\.org([^<]*)</loc>", sitemap_text(self.out))
         english = [p for p in listed if not re.match(r"/[a-z]{2}/", p)]
-        self.assertLess(len(english), 800)
+        self.assertLess(len(english), 950)
         self.assertGreater(len(english), 650)
         self.assertNotIn("/word/g26-agape/", listed)
         self.assertNotIn("/jhn/3/literal/", listed)
@@ -1706,7 +1735,7 @@ class SiteTest(unittest.TestCase):
     def test_read_page_groups_chapters_by_book(self):
         read = (self.out / "read" / "index.html").read_text(encoding="utf-8")
         for book, chaps in build_site.books():
-            section = re.search(rf'<details id="{book.lower()}">(.*?)</details></div></details></li>', read, re.S)[1]
+            section = re.search(rf'<details id="{book.lower()}">(.*?)</details></li>', read, re.S)[1]
             for p in chaps:
                 self.assertIn(f'href="{p.url}"', section)
         self.assertIn("All 4 chapters translated", read)
@@ -1780,10 +1809,11 @@ class SiteTest(unittest.TestCase):
                 self.assertTrue(self.built(path).is_file(), path)
             self.assertIn(build_site.reader_shared(code)[1].split("?")[0], [f.split("?")[0] for f in files])
             buttons = re.findall(r'class="save-book" hidden data-book="([A-Z0-9]+)"[^>]*data-pages="([^"]*)" '
-                                 r'data-files="([^"]*)"', read)
+                                 r'data-files-src="([^"]*)"', read)
             self.assertEqual([b for b, _, _ in buttons], [b for b, _ in build_site.books(code)])
-            for _, pages, data in buttons:
-                pages, data = json.loads(html.unescape(pages)), json.loads(html.unescape(data))
+            for book, pages, src in buttons:
+                listed = json.loads(self.built(src.split("?")[0]).read_text(encoding="utf-8"))
+                pages, data = json.loads(html.unescape(pages)), listed[book]
                 for path in pages:
                     self.assertTrue(path.startswith(build_site.url(code, "/")), path)
                     self.assertTrue(self.built(path).is_file(), path)
@@ -1996,6 +2026,12 @@ class SearchMetadataTest(unittest.TestCase):
             readable = self.page(f"{book.lower()}/{chapter}/readable")
             self.assertIn('<article class="edition level-page"', readable)
             self.assertIn(f'href="/{book.lower()}/{chapter}/literal/"', self.page(f"{book.lower()}/{chapter}"))
+
+    def test_famous_passages_have_a_hub(self):
+        hub = self.page("passages")
+        self.assertIn('href="/jhn/10/1-18/"', hub)
+        self.assertIn('"@type":"CollectionPage"', hub)
+        self.assertIn('url=/jhn/10/1-18/"', self.page("good-shepherd"))
 
     def test_chapter_description_is_its_summary(self):
         summary = build_site.summaries()[("JHN", 3)]["en"]
@@ -2304,7 +2340,10 @@ class LinkedPagesTest(unittest.TestCase):
         self.assertIn("<h1>Paul&#x27;s first journey</h1>", page)
         stops = re.search(r'<ol class="jr-stops">(.*?)</ol>', page, re.S)[1]
         self.assertIn('href="/act/13/#v4"', stops)
-        self.assertIn('"single":true', page)
+        # The route is a map image (static_maps.journey_svg), not a script.
+        self.assertIn('<img src="/maps/journeys/paul-1.svg"', page)
+        self.assertTrue((self.out / "maps" / "journeys" / "paul-1.svg").is_file())
+        self.assertNotIn('id="jr-data"', page)
         # The journeys page is indexed, each journey's own page not
         # (build_site.in_core).
         self.assertIn("/journeys/</loc>", sitemap_text(self.out))
@@ -2335,6 +2374,18 @@ class EntityPagesTest(unittest.TestCase):
 
     def ld(self, page):
         return [json.loads(m) for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)]
+
+    def test_places_and_journeys_have_map_images(self):
+        page = self.page("names/capernaum")
+        self.assertIn('<img src="/maps/places/capernaum.svg" alt="Where it is: Capernaum" width="400"', page)
+        svg = (self.out / "maps" / "places" / "capernaum.svg").read_text(encoding="utf-8")
+        self.assertTrue(svg.startswith('<svg xmlns="http://www.w3.org/2000/svg"'))
+        self.assertIn("<title>Capernaum</title>", svg)
+        place = next(d for d in self.ld(page) if d.get("@type") == "Place")
+        self.assertEqual(place["hasMap"], build_site.SITE_URL + "/maps/places/capernaum.svg")
+        for j in build_site.journeys():
+            self.assertTrue((self.out / "maps" / "journeys" / f"{j['id']}.svg").is_file(), j["id"])
+        self.assertIn('<img src="/maps/journeys/paul-2.svg"', self.page("es/journeys/paul-2"))
 
     def test_person(self):
         page = self.page("names/david")

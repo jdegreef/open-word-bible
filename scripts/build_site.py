@@ -44,6 +44,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import book_redirects  # noqa: E402  (scripts/book_redirects.py)
 import indexnow  # noqa: E402  (scripts/indexnow.py)
 import minify  # noqa: E402  (scripts/minify.py)
+import static_maps  # noqa: E402  (scripts/static_maps.py)
 import more_pages  # noqa: E402  (scripts/more_pages.py)
 import parallels  # noqa: E402  (scripts/parallels.py)
 
@@ -3161,10 +3162,71 @@ def collection_ld(lang, name, path, body, within=None):
                           for i, h in enumerate(seen, 1)]}})
 
 
+# Hubs for each testament and each part of the Bible (/books/gospels/):
+# what people search for ("books of the New Testament") and a level in
+# the trail between Read and a book.
+BOOK_GROUPS = (("old-testament", "ot", tuple(refs.OT_CODES)), ("new-testament", "nt", tuple(refs.BOOK_CODES[39:])),
+               *((key, key, tuple(code for code, part in PART_OF.items() if part == key))
+                 for key in ("law", "history", "wisdom", "prophets", "gospels", "letters")))
+
+
+def group_name(lang, key):
+    return catalog(lang)["book_groups"][key]
+
+
+def book_group_url(slug):
+    return f"/books/{slug}/"
+
+
+def book_group_of(book):
+    """The part a book's trail goes through: its part, or for Acts and
+    Revelation (parts of their own) the New Testament."""
+    return next((g for g in BOOK_GROUPS[2:] if book in g[2]), BOOK_GROUPS[1])
+
+
+def book_group_languages(slug):
+    codes = next(g[2] for g in BOOK_GROUPS if g[0] == slug)
+    return tuple(lang for lang in LANGUAGES if any(b in codes for b, _ in books(lang)))
+
+
+def book_group_page(slug, lang="en"):
+    """A testament or part of the Bible: its books in order, each with the
+    summary from its introduction, and the other groups."""
+    esc = html.escape
+    _, key, codes = next(g for g in BOOK_GROUPS if g[0] == slug)
+    title = group_name(lang, key)
+    items = []
+    for book, _ in books(lang):
+        if book not in codes:
+            continue
+        intro = load_intro(book, lang) if lang in book_languages(book) else None
+        about = f'<span class="outline-summary">{esc(intro["summary"])}</span>' if intro else ""
+        items.append(f'<li{part_attr(book)}><a href="{book_href(book, lang)}">{esc(BOOK_NAMES[book][lang])}</a>{about}</li>')
+    others = " · ".join(f'<a href="{url(lang, book_group_url(s))}">{esc(group_name(lang, k))}</a>'
+                        for s, k, _ in BOOK_GROUPS if s != slug and lang in book_group_languages(s))
+    path = book_group_url(slug)
+    body = f"""
+<article class="article">
+<header class="article-head">
+<p class="eyebrow"><a href="{url(lang, "/read/")}">{t(lang, "read.title")}</a></p>
+<h1>{esc(title)}</h1>
+<p class="dek">{group_name(lang, "dek").replace("{n}", str(len(items)))}</p>
+</header>
+<ol class="book-outline book-group">{"".join(items)}</ol>
+<p class="verse-pages">{others}</p>
+</article>
+{breadcrumb_ld(lang, [(SITE_NAME, "/"), (t(lang, "read.title"), "/read/"), (title, path)])}
+"""
+    body += collection_ld(lang, title, path, body, within="/")
+    return page(lang, title, body, path=path, current="/read/", description=group_name(lang, "dek").replace("{n}", str(len(items))),
+                translated=book_group_languages(slug))
+
+
 def book_crumbs(book, lang):
-    """The trail to a book: the home page, Read, then the book where it has
-    a page."""
-    crumbs = [(SITE_NAME, "/"), (t(lang, "read.title"), "/read/")]
+    """The trail to a book: the home page, Read, its part of the Bible, then
+    the book where it has a page."""
+    slug, key, _ = book_group_of(book)
+    crumbs = [(SITE_NAME, "/"), (t(lang, "read.title"), "/read/"), (group_name(lang, key), book_group_url(slug))]
     if lang in book_languages(book):
         crumbs.append((BOOK_NAMES[book][lang], book_url(book)))
     return crumbs
@@ -3201,7 +3263,7 @@ def book_page(book, lang="en"):
 <div class="book-layout"{part_attr(book)}>
 <article class="article book-intro">
 <header class="article-head">
-<p class="eyebrow"><a href="{url(lang, "/read/")}">{t(lang, "read.title")}</a> · <span class="part-tag">{html.escape(part_name(book, lang))}</span></p>
+<p class="eyebrow"><a href="{url(lang, "/read/")}">{t(lang, "read.title")}</a> · <a class="part-tag" href="{url(lang, book_group_url(book_group_of(book)[0]))}">{html.escape(part_name(book, lang))}</a></p>
 <h1>{html.escape(name)}</h1>
 <p class="dek">{display(intro["summary"])}</p>
 <p class="notice">{ui["draft"]}</p>
@@ -4008,6 +4070,43 @@ def passage_ref_name(p, lang):
     return f"{chapter_book(p['book'], lang)} {p['chapter']}:{p['first']}\u2013{p['last']}"
 
 
+PASSAGES_PATH = "/passages/"
+
+
+def passages_index_languages():
+    return tuple(lang for lang in LANGUAGES if any(lang in passage_page_languages(p["id"]) for p in NAMED_PASSAGES))
+
+
+def passages_index_page(lang="en"):
+    """/passages/: every named passage with a page in lang, by testament
+    and in Bible order, each with its reference."""
+    esc = html.escape
+    order = {code: i for i, code in enumerate(refs.BOOK_CODES)}
+    found = sorted((p for p in NAMED_PASSAGES if lang in passage_page_languages(p["id"])),
+                   key=lambda p: (order[p["book"]], p["chapter"], p["first"]))
+    groups = []
+    for key, codes in (("old_testament", set(refs.OT_CODES)), ("new_testament", set(refs.BOOK_CODES[39:]))):
+        items = "".join(f'<li><a href="{url(lang, passage_url(p))}">{esc(p["names"].get(lang) or passage_ref_name(p, lang))}</a>'
+                        f' <span class="say-ref">{esc(passage_ref_name(p, lang))}</span></li>'
+                        for p in found if p["book"] in codes)
+        if items:
+            groups.append(f'<section><h2>{t(lang, "footer." + key)}</h2><ul class="passage-list">{items}</ul></section>')
+    title = t(lang, "passages.title")
+    body = f"""
+<article class="article">
+<header class="article-head">
+<h1>{title}</h1>
+<p class="dek">{t(lang, "passages.dek")}</p>
+</header>
+{"".join(groups)}
+</article>
+{breadcrumb_ld(lang, [(SITE_NAME, "/"), (title, PASSAGES_PATH)])}
+"""
+    body += collection_ld(lang, title, PASSAGES_PATH, body, within="/")
+    return page(lang, title, body, path=PASSAGES_PATH, current="/read/", description=t(lang, "passages.dek"),
+                translated=passages_index_languages())
+
+
 def passage_page(p, lang="en"):
     """A named passage's page: at each level, with its verses' numbers
     linking to their pages where they have one, the original words, and
@@ -4762,6 +4861,23 @@ def moved_page(lang, to):
             f'<body><p><a href="{href}">{full}</a></p></body></html>\n')
 
 
+def readable_book_paths():
+    """[(readable path, its page)]: each book and chapter at the lower-case
+    English names people type (/john/, /john/3/, /psalm/23/,
+    /1-corinthians/13/), from book_redirects.sources(); the joined forms
+    (/1corinthians/) are left to the host's routes."""
+    out = []
+    chapters = dict(books("en"))
+    found = book_redirects.sources()
+    joined = {s.replace("-", "") for s in found if "-" in s}
+    for slug, code in found.items():
+        if slug != slug.lower() or code not in chapters or slug in joined:
+            continue
+        out.append((f"/{slug}/", book_url(code) if "en" in book_languages(code) else chapter_url(code, 1)))
+        out += [(f"/{slug}/{p.chapter}/", chapter_url(code, p.chapter)) for p in chapters[code]]
+    return out
+
+
 def is_moved_page(text):
     """Whether a built page is a moved page's stub (moved_page): a canonical
     link and an instant refresh, with none of the site's header or footer."""
@@ -4786,6 +4902,8 @@ def entity_ld(e, path, lang="en"):
     if kind == "Place" and e["where"]:
         lon, lat = e["where"]["at"]
         data["geo"] = {"@type": "GeoCoordinates", "latitude": lat, "longitude": lon}
+        if place_map_path(path, e):
+            data["hasMap"] = SITE_URL + place_map_path(path, e)
     return ld_script(data)
 
 
@@ -4849,7 +4967,7 @@ def entity_page(path, e, lang="en"):
 {entry_status_html(entry, lang)}
 </header>
 {entry_body(path, e, entry, lang)}
-<section class="ent-section"><h2>{ui["original"]}</h2><dl class="ent-facts"><dt>{ui["lemmas"]}</dt><dd>{original}</dd>{where}</dl></section>
+<section class="ent-section"><h2>{ui["original"]}</h2><dl class="ent-facts"><dt>{ui["lemmas"]}</dt><dd>{original}</dd>{where}</dl>{place_map_html(path, e, lang)}</section>
 <section class="ent-section">{mentions}</section>
 </article>
 {entry_ld(path, e, entry, lang)}
@@ -4866,6 +4984,7 @@ def entity_page(path, e, lang="en"):
 <p class="dek">{html.escape(e["note"])}</p>
 </header>
 <dl class="ent-facts"><dt>{ui["original"]}</dt><dd>{original}</dd>{where}</dl>
+{place_map_html(path, e, lang)}
 {mentions}
 {entry_relations_html(path, lang)}
 <p class="fine">{t(lang, "entities.draft")}</p>
@@ -4920,6 +5039,7 @@ def entity_local_page(path, e, lang):
 {f'<p class="fine">{catalog(lang)["reader.ui"]["notes_language"]}</p>' if english and catalog(lang)["reader.ui"].get("notes_language") else ""}
 </header>
 <dl class="ent-facts"><dt>{ui["original"]}</dt><dd>{entity_original_html(e)}</dd>{where}</dl>
+{place_map_html(path, e, lang)}
 <h2>{count}</h2>
 {entity_mentions(e["verses"], lang)}
 <p class="fine">{t(lang, "entities.draft")}</p>
@@ -5198,6 +5318,8 @@ def entry_ld(path, e, entry, lang="en"):
     if kind == "Place" and e["where"]:
         lon, lat = e["where"]["at"]
         data["geo"] = {"@type": "GeoCoordinates", "latitude": lat, "longitude": lon}
+        if place_map_path(path, e):
+            data["hasMap"] = SITE_URL + place_map_path(path, e)
     props = {"Person": {"parent": "parent", "child": "children", "spouse": "spouse", "sibling": "sibling",
                         "relative": "relatedTo", "mentor": "knows", "student": "knows", "companion": "knows",
                         "born_in": "birthPlace", "died_in": "deathPlace", "lived_in": "homeLocation"},
@@ -5345,6 +5467,16 @@ def journeys():
             for j in found]
 
 
+def journey_map_path(jid):
+    return f"/maps/journeys/{jid}.svg"
+
+
+def journey_map_svg(j):
+    one = journey_data(j, "en")
+    return static_maps.journey_svg(basemap(), one["stops"], one["uncertain"], one["name"],
+                                   catalog("en")["reader.ui"]["map_credit"])
+
+
 def journey_path(jid):
     return f"/journeys/{jid}/"
 
@@ -5424,13 +5556,11 @@ def journeys_page(lang="en"):
 
 def journey_page(j, lang="en"):
     """/journeys/<id>/: one journey, its stops listed in the page as served
-    with links to their verses, and drawn on the map (web/journeys.js in
-    its single mode), so each journey can be found and linked on its own."""
+    with links to their verses, and its map as an image (journey_map_svg),
+    so each journey can be found and linked on its own."""
     reader = catalog(lang)["reader.ui"]
     ui = {**catalog(lang)["journeys.ui"], **{k: reader[k] for k in ("map_sure", "map_unsure", "map_credit")}}
     one = journey_data(j, lang)
-    data = {"ui": ui, "map": {"base": basemap_file()[1]}, "journeys": [one], "single": True}
-    blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     stops = "".join(f'<li>{html.escape(s["title"])} <a href="{s["href"]}">{html.escape(s["ref"])}</a></li>'
                     for s in one["stops"])
     uncertain = f'<p class="notice">{html.escape(ui["uncertain"])}</p>' if one["uncertain"] else ""
@@ -5443,14 +5573,11 @@ def journey_page(j, lang="en"):
 <p class="dek">{html.escape(one["description"])}</p>
 </header>
 {uncertain}
-<section class="jr-show" id="jr-show"></section>
+<section class="jr-show" id="jr-show">{map_figure(journey_map_path(j["id"]), ui["map_label"].replace("{name}", one["name"]), lang)}</section>
 <h2>{html.escape(ui["stops"])}</h2>
 <ol class="jr-stops">{stops}</ol>
 <nav class="jr-more" aria-label="{html.escape(ui["choose"])}"><h2>{html.escape(ui["choose"])}</h2>
 <ul class="jr-list">{others}</ul></nav>
-<script type="application/json" id="jr-data">{blob}</script>
-<script src="{asset("map.js")}"></script>
-<script src="{asset("journeys.js")}" defer></script>
 """
     return page(lang, one["name"], body, path=journey_path(j["id"]), current="/read/",
                 description=shorten(one["description"]))
@@ -5886,6 +6013,49 @@ def basemap_file():
     map."""
     text = (ROOT / "data" / "basemap.json").read_text(encoding="utf-8")
     return text, f"/basemap.json?v={hashlib.sha256(text.encode()).hexdigest()[:10]}"
+
+
+@functools.lru_cache(maxsize=None)
+def basemap():
+    return json.loads(basemap_file()[0])
+
+
+def place_map_path(path, e):
+    """A place's map image (static_maps.place_svg), where it has a site to
+    mark (a region, river or sea has none), or None."""
+    if e["kind"] != "place" or not e["where"] or e["where"]["area"]:
+        return None
+    return f"/maps/places/{path.rstrip('/').rsplit('/', 1)[1]}.svg"
+
+
+@functools.lru_cache(maxsize=None)
+def located_sites():
+    """Every place page's known site, for the faint marks around a place's
+    own on its map."""
+    return tuple({"title": e["name"], "at": e["where"]["at"], "sure": True}
+                 for p, e in entities()[0].items() if place_map_path(p, e) and e["where"]["sure"])
+
+
+def place_map_svg(e):
+    place = {"title": e["name"], "at": e["where"]["at"], "sure": e["where"]["sure"]}
+    return static_maps.place_svg(basemap(), place, located_sites(), e["name"],
+                                 catalog("en")["reader.ui"]["map_credit"])
+
+
+def map_figure(src, alt, lang):
+    """A map as an image in the page: indexed as an image, shown before any
+    script, with its size reserved."""
+    return (f'<figure class="static-map"><img src="{src}" alt="{html.escape(alt)}" width="{static_maps.W}" '
+            f'height="{static_maps.H}" loading="lazy" decoding="async">'
+            f'<figcaption class="fine">{html.escape(catalog(lang)["reader.ui"]["map_credit"])}</figcaption></figure>')
+
+
+def place_map_html(path, e, lang):
+    src = place_map_path(path, e)
+    if not src:
+        return ""
+    name = e["name"] if lang == "en" else entity_local(path, lang)["name"]
+    return map_figure(src, f'{catalog(lang)["entities.ui"]["where"]}: {name}', lang)
 
 
 def word_strong(word):
@@ -7005,21 +7175,36 @@ def resume_link(lang, cls="button"):
             f'{icon(ICONS["book"])}<span>{t(lang, "nav.read")}</span></a>')
 
 
+def offline_book_path(lang):
+    """Where a language's book files list is (offline_book_files), with a
+    version so a changed list is fetched afresh."""
+    digest = hashlib.sha256(offline_book_files(lang).encode()).hexdigest()[:10]
+    return f"/offline-books/{lang}.json?v={digest}"
+
+
+@functools.lru_cache(maxsize=None)
+def offline_book_files(lang):
+    """For each book in lang, the chapters' shared reader data that its pages
+    load (chapter_shared, and chapter_language_data for the languages each
+    page shows), as JSON: web/site.js fetches it when a book is saved. In
+    the Read page's buttons it was 170 KB of every visit."""
+    return json.dumps({book: [u for p in chaps for u in [chapter_shared(p.book, p.chapter)[1]]
+                              + [chapter_language_data(p.book, p.chapter, code)[1]
+                                 for code in page_texts(load_chapter(p.book, p.chapter)[0], lang)]]
+                       for book, chaps in books(lang)}, separators=(",", ":"))
+
+
 def save_button(book, chaps, lang):
     """A book's "Save for offline" button on the Read page: web/site.js
     stores the pages it names in the owb-books cache, which web/sw.js reads
     when there is no connection, and the chapters' shared reader data
-    (chapter_shared, and chapter_language_data for the languages each page
-    loads). Hidden where the browser cannot."""
+    (offline_book_files). Hidden where the browser cannot."""
     pages = json.dumps([url(lang, chapter_url(p.book, p.chapter)) for p in chaps])
-    data = json.dumps([u for p in chaps for u in [chapter_shared(p.book, p.chapter)[1]]
-                       + [chapter_language_data(p.book, p.chapter, code)[1]
-                          for code in page_texts(load_chapter(p.book, p.chapter)[0], lang)]])
     labels = "".join(f' data-{k}="{html.escape(t(lang, "offline." + k))}"'
                      for k in ("save", "saving", "saved", "failed"))
     return (f'<button type="button" class="save-book" hidden data-book="{book}" '
             f'data-name="{html.escape(BOOK_NAMES[book][lang])}" data-pages="{html.escape(pages)}" '
-            f'data-files="{html.escape(data)}"{labels}>'
+            f'data-files-src="{offline_book_path(lang)}"{labels}>'
             f'{icon(ICONS["download"], 16)}<span>{t(lang, "offline.save")}</span></button>')
 
 
@@ -7035,8 +7220,8 @@ def offline_files(lang):
 def read_page(lang="en"):
     """Every book translated so far, a tile each under its testament. A tile
     opens in place (/read/#jhn opens it too, web/site.js): a pill per
-    chapter, the book's page, saving it for offline reading and, folded
-    away, a card per chapter with its opening verse."""
+    chapter, the book's page and saving it for offline reading. (A card per
+    chapter made the page 1.2 MB; the book pages outline the chapters.)"""
     tiles = {"old_testament": [], "new_testament": []}
     for book, chaps in books(lang):
         done, total, progress = book_progress(book, chaps, lang)
@@ -7053,12 +7238,11 @@ def read_page(lang="en"):
             f'{meter(done, total)}</summary>'
             f'<div class="book-open"><div class="chap-pills"{read_label(lang)}>{chapter_pills(chaps, lang, total=total)}</div>'
             f'<p class="book-open-links">{page_link}{save_button(book, chaps, lang)}</p>'
-            f'<details class="previews"><summary>{t(lang, "read.previews")}</summary>'
-            f'<ul class="a-grid">{"".join(passage_card(p.book, p.chapter, lang) for p in chaps)}</ul>'
-            f'</details></div></details></li>')
+            f'</div></details></li>')
     index = "".join(
         f'<section class="book-index-group" aria-labelledby="ix-{key}"><h2 class="label" id="ix-{key}">'
-        f'{t(lang, "footer." + key)}</h2><ul class="book-tiles">{"".join(items)}</ul></section>'
+        f'<a href="{url(lang, book_group_url(key.replace("_", "-")))}">{t(lang, "footer." + key)}</a></h2>'
+        f'<ul class="book-tiles">{"".join(items)}</ul></section>'
         for key, items in tiles.items() if items)
     cards = f'<nav class="book-index" aria-label="{t(lang, "read.books")}">{index}</nav>\n'
     body = f"""
@@ -7561,7 +7745,8 @@ def home_popular(lang):
     passages_ = [f'<a href="{url(lang, passage_url(p))}">{html.escape(p["names"][lang])}</a>'
                  for p in NAMED_PASSAGES if p["names"].get(lang) and lang in passage_page_languages(p["id"])]
     if passages_:
-        rows.append((t(lang, "home.popular_passages"), passages_))
+        more = f'<a href="{url(lang, PASSAGES_PATH)}">{t(lang, "passages.all")}&nbsp;{forward(lang)}</a>'
+        rows.append((t(lang, "home.popular_passages"), passages_[:24] + [more]))
     chapters_ = [f'<a href="{url(lang, chapter_url(b, c))}">{html.escape(chapter_book(b, lang))} {c}</a>'
                  for b, c in POPULAR_CHAPTERS if (b, c) in have]
     rows.append((t(lang, "home.popular_chapters"), chapters_))
@@ -8996,44 +9181,71 @@ def footnoted_variants():
     return list(by_book.items())
 
 
+VARIANTS_PATH = "/variants/"
+
+
+def variants_book_url(book):
+    return f"{VARIANTS_PATH}{book.lower()}/"
+
+
 def variants_page(lang="en"):
-    """The footnoted text variants, book by book: each verse's reference
-    (linked to the reader), the reading followed and the others."""
-    ui = catalog(lang)
-    groups, jump = [], []
-    english = False  # a note shown in English because it has no current translation
+    """The footnoted text variants: a book a line with its count, each
+    linking to the book's page of them (variants_book_page). One page of
+    every note was over 400 KB."""
+    jump = []
     for book, found in footnoted_variants():
-        name = html.escape(book_name(book, lang))
-        items = []
-        notes = book_notes(book, lang)
-        for r, d in found:
-            ref = refs.parse(r["refs"][0])
-            label = html.escape(verse_name(book, ref.chapter, ref.verse, lang))
-            href = verse_link(book, ref.chapter, ref.verse, lang)
-            where = f'<a href="{href}">{label}</a>' if href else label
-            tr = notes.get(r["id"], {}).get(d["id"])
-            english = english or (lang != "en" and not tr)
-            items.append(f'<li class="variant"><span class="variant-ref">{where}</span> '
-                         f'<span class="variant-note">{note_html(d, lang, tr)}</span></li>')
         count = t(lang, "variants.count_one") if len(found) == 1 else t(lang, "variants.count", n=len(found))
-        code = book.lower()
-        jump.append(f'<li><a href="#{code}">{name}</a></li>')
-        groups.append(f'<section class="variant-book" id="{code}" aria-labelledby="{code}-h">'
-                      f'<h2 id="{code}-h">{name} <span class="fine">{html.escape(count)}</span></h2>'
-                      f'<ul class="variant-list">{"".join(items)}</ul></section>')
-    note = f'<p class="fine">{ui["notes_in_english"]}</p>' if english else ""
+        jump.append(f'<li><a href="{url(lang, variants_book_url(book))}">{html.escape(book_name(book, lang))}</a> '
+                    f'<span class="fine">{html.escape(count)}</span></li>')
+    title = t(lang, "variants.title")
     body = f"""
 <header class="page-head">
-<p class="eyebrow">{t(lang, "variants.title")}</p>
+<p class="eyebrow">{title}</p>
 <h1>{t(lang, "variants.heading")}</h1>
 <p class="dek">{t(lang, "variants.dek")}</p>
 </header>
-<nav class="a-jump" aria-label="{t(lang, "variants.title")}"><ul>{"".join(jump)}</ul></nav>
-{note}
-{"".join(groups)}
+<ul class="variant-books">{"".join(jump)}</ul>
+{breadcrumb_ld(lang, [(SITE_NAME, "/"), (title, VARIANTS_PATH)])}
 """
-    return page(lang, t(lang, "variants.title"), body, path="/variants/", current="/about/",
+    body += collection_ld(lang, title, VARIANTS_PATH, body, within="/")
+    return page(lang, title, body, path=VARIANTS_PATH, current="/about/",
                 description=t(lang, "meta.variants_description"))
+
+
+def variants_book_page(book, found, lang="en"):
+    """One book's footnoted variants: each verse's reference (linked to the
+    reader), the reading followed and the others."""
+    ui = catalog(lang)
+    name = html.escape(book_name(book, lang))
+    items = []
+    english = False  # a note shown in English because it has no current translation
+    notes = book_notes(book, lang)
+    for r, d in found:
+        ref = refs.parse(r["refs"][0])
+        label = html.escape(verse_name(book, ref.chapter, ref.verse, lang))
+        href = verse_link(book, ref.chapter, ref.verse, lang)
+        where = f'<a href="{href}">{label}</a>' if href else label
+        tr = notes.get(r["id"], {}).get(d["id"])
+        english = english or (lang != "en" and not tr)
+        items.append(f'<li class="variant"><span class="variant-ref">{where}</span> '
+                     f'<span class="variant-note">{note_html(d, lang, tr)}</span></li>')
+    count = t(lang, "variants.count_one") if len(found) == 1 else t(lang, "variants.count", n=len(found))
+    note = f'<p class="fine">{ui["notes_in_english"]}</p>' if english else ""
+    title = t(lang, "variants.book_title", book=book_name(book, lang))
+    path = variants_book_url(book)
+    body = f"""
+<header class="page-head">
+<p class="eyebrow"><a href="{url(lang, VARIANTS_PATH)}">{t(lang, "variants.title")}</a></p>
+<h1>{html.escape(title)}</h1>
+<p class="dek">{html.escape(count)}</p>
+</header>
+{note}
+<section class="variant-book" id="{book.lower()}"><ul class="variant-list">{"".join(items)}</ul></section>
+<p class="verse-pages"><a href="{url(lang, VARIANTS_PATH)}">{t(lang, "variants.heading")}</a> ·
+<a href="{book_href(book, lang)}">{name}</a></p>
+{breadcrumb_ld(lang, [(SITE_NAME, "/"), (t(lang, "variants.title"), VARIANTS_PATH), (title, path)])}
+"""
+    return page(lang, title, body, path=path, current="/about/", description=t(lang, "variants.dek"))
 
 
 # A term with more uses than this has each book's list folded away.
@@ -10899,10 +11111,11 @@ def sitemap_kind(path):
 # hreflang alternates and stays out of the sitemaps, so the site is judged
 # by its strongest pages rather than by tens of thousands of look-alike ones
 # (Google's scaled-content policy). English has the deepest core (about
-# 730 pages); every other language its home, Read, its book pages and the
+# 870 pages, with the named passages); every other language its home, Read, its book pages and the
 # best-known chapters (about 120 pages each): some 3,500 pages in all.
 CORE_HUBS = frozenset({"/", "/read/", "/about/", "/articles/", "/topics/", "/names/", "/glossary/",
-                       "/terms/", "/stories/", "/debated/", "/journeys/", "/verse-of-the-day/", "/plans/"})
+                       "/terms/", "/stories/", "/debated/", "/journeys/", "/verse-of-the-day/", "/plans/",
+                       "/passages/"})
 CORE_HUBS_OTHER = frozenset({"/", "/read/"})
 CORE_CHAPTERS_OTHER = 52
 
@@ -11058,8 +11271,8 @@ class Stages:
 # what these hold for a finished language is never read again; kept, they grew
 # the build by about 95 MB a language and took main to 7.6 GB of Render's 8 GB.
 def release_language_caches():
-    for cached in (book_notes, card_translation, chapter_indexed, reader_shared, article_link, entity_link_table,
-                   topics_by_chapter,
+    for cached in (book_notes, offline_book_files, card_translation, chapter_indexed, reader_shared, article_link,
+                   entity_link_table, topics_by_chapter,
                    search_documents, passages_in, owb_notes.load_notes, owb_notes.load_cards):
         cached.cache_clear()
     gc.collect()
@@ -11106,6 +11319,7 @@ def build(out):
 
         add("/", home_page(lang))
         add("/read/", read_page(lang))
+        write(f"offline-books/{lang}.json", offline_book_files(lang))
         add("/about/", about_page(lang))
         add("/about/beliefs/", beliefs_page(lang))
         if lang == "en":
@@ -11150,6 +11364,11 @@ def build(out):
         for old, new in MOVED_ENTITY_PAGES.items():
             if lang in entity_languages(new):
                 add(old, moved_page(lang, new), index=False)
+        if lang == "en" and not WORKER_PAGES:
+            # /john/3/ and /1-corinthians/13/ as files, so they work whether
+            # or not the host's routes (scripts/book_redirects.py) are synced.
+            for path, to in readable_book_paths():
+                add(path, moved_page(lang, to), index=False)
         if lang == "en":
             for path, entry in disambiguations().items():
                 add(path, disambiguation_page(path, entry), sources=entry_sources(path))
@@ -11158,7 +11377,9 @@ def build(out):
         plans = available_plans(lang)
         add("/plans/", plans_page(lang, plans), index=bool(plans))
         add("/terms/", terms_page(lang))
-        add("/variants/", variants_page(lang))
+        add(VARIANTS_PATH, variants_page(lang))
+        for book, found in footnoted_variants():
+            add(variants_book_url(book), variants_book_page(book, found, lang))
         for term in validate.KEY_TERMS.values():
             add(term_path(term), term_page(term, lang))
             if term_split(term):
@@ -11193,6 +11414,15 @@ def build(out):
         for p in NAMED_PASSAGES:
             if lang in passage_page_languages(p["id"]):
                 add(passage_url(p), passage_page(p, lang), sources=chapter_sources(p["book"], p["chapter"]))
+                if lang == "en":
+                    # Its address by name (/good-shepherd/), as a file, which
+                    # works whether or not the host's routes are synced.
+                    add(f"/{p['id']}/", moved_page(lang, passage_url(p)), index=False)
+        if lang in passages_index_languages():
+            add(PASSAGES_PATH, passages_index_page(lang))
+        for slug, _, _ in BOOK_GROUPS:
+            if lang in book_group_languages(slug):
+                add(book_group_url(slug), book_group_page(slug, lang))
         # Like Articles, Topics is in every language, and indexed once it
         # lists a topic there; a topic's own page waits for its translation.
         add(topic_url(), topics_page(lang), index=bool(topics_in(lang)))
@@ -11245,6 +11475,13 @@ def build(out):
     files[LOST_BOOKS_PATH.lstrip("/")] = lost_books()
     files.update(sitemaps(indexed))
     files["robots.txt"] = robots_txt()
+    # Maps as images, one per place with a site and per journey, shared by
+    # every language's page.
+    for path, e in entities()[0].items():
+        if place_map_path(path, e):
+            files[place_map_path(path, e).lstrip("/")] = place_map_svg(e)
+    for j in journeys():
+        files[journey_map_path(j["id"]).lstrip("/")] = journey_map_svg(j)
     files["speculation-rules.json"] = json.dumps(SPECULATION_RULES)
     files["build.json"] = json.dumps({"commit": BUILD_COMMIT,
                                       "built": datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")})

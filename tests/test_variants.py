@@ -67,10 +67,14 @@ class PageTest(unittest.TestCase):
     def test_page_lists_every_footnoted_variant_with_a_link(self):
         page = self.read("variants")
         found = build_site.footnoted_variants()
-        self.assertEqual(page.count('<li class="variant">'), sum(len(v) for _, v in found))
-        self.assertIn('<a href="/psa/105/#v22">', page)
-        self.assertIn('id="gen"', page)
         self.assertIn(build_site.t("en", "variants.heading"), page)
+        self.assertIn('href="/variants/gen/"', page)
+        # Each book's notes are on a page of their own.
+        listed = sum(self.read(f"variants/{book.lower()}").count('<li class="variant">') for book, _ in found)
+        self.assertEqual(listed, sum(len(v) for _, v in found))
+        psalms = self.read("variants/psa")
+        self.assertIn('<a href="/psa/105/#v22">', psalms)
+        self.assertIn("<title>Psalms: where the manuscripts differ · Open Word Bible</title>", psalms)
 
     def test_every_language_has_the_page(self):
         for lang in build_site.LANGUAGES:
@@ -78,7 +82,7 @@ class PageTest(unittest.TestCase):
                 continue
             page = self.read(f"{lang}/variants")
             self.assertIn(build_site.t(lang, "variants.heading"), page)
-            self.assertIn(f'href="/{lang}/psa/105/#v22"', page)
+            self.assertIn(f'href="/{lang}/psa/105/#v22"', self.read(f"{lang}/variants/psa"))
         about = self.read("about")
         self.assertIn('href="/variants/"', about)
         # Built and linked, but not among the pages Google is asked to
