@@ -81,8 +81,9 @@ class WorkerTest(unittest.TestCase):
         got = worker(self.out, "/jhn/3/readable/", "/jhn/3/literal/", "/es/psa/23/readable/")
         page = got["/jhn/3/readable/"]["body"]
         self.assertIn("<title>John 3 in easy-to-read English · Open Word Bible</title>", page)
-        self.assertIn('<link rel="canonical" href="https://openwordbible.org/jhn/3/readable/">', page)
-        self.assertIn('<link rel="alternate" hreflang="es" href="https://openwordbible.org/es/jhn/3/readable/">', page)
+        # Not indexed (build_site.in_core): the chapter is the page to find.
+        self.assertIn('<meta name="robots" content="noindex, follow">', page)
+        self.assertNotIn('<link rel="alternate" hreflang=', page)
         # The Readable text, verse by verse, each number a link to its page.
         readable = build_site.verse_levels("JHN.3.16", "en")["R"]
         self.assertIn(build_site.html.escape(readable, quote=False), page)
@@ -103,15 +104,13 @@ class WorkerTest(unittest.TestCase):
 
     @every_language
     def test_the_sitemaps_list_every_verse_and_level_page(self):
-        verses = (self.out / "sitemap-es-verses.xml").read_text(encoding="utf-8")
-        self.assertIn("<loc>https://openwordbible.org/es/jhn/3/5/</loc>", verses)
+        # The Worker's verse and level pages are drawn for every verse and
+        # chapter, but none is among the pages Google is asked to index
+        # (build_site.in_core): the chapter is the page to find.
+        self.assertFalse((self.out / "sitemap-es-verses.xml").exists())
         chapters = (self.out / "sitemap-es-chapters.xml").read_text(encoding="utf-8")
-        self.assertIn("<loc>https://openwordbible.org/es/jhn/3/literal/</loc>", chapters)
-        total = sum(len(langs) for book, chapter in build_site.chapters()
-                    for langs in build_site.chapter_verse_languages(book, chapter).values())
-        listed = sum((self.out / f"sitemap-{lang}-verses.xml").read_text(encoding="utf-8").count("<url>")
-                     for lang in build_site.LANGUAGES if (self.out / f"sitemap-{lang}-verses.xml").exists())
-        self.assertEqual(listed, total)
+        self.assertIn("<loc>https://openwordbible.org/es/jhn/3/</loc>", chapters)
+        self.assertNotIn("/literal/</loc>", chapters)
 
     def test_the_worker_data_is_not_for_search_engines(self):
         self.assertIn("Disallow: /_worker/", (self.out / "robots.txt").read_text(encoding="utf-8"))

@@ -3431,6 +3431,8 @@ html[dir="rtl"] .term-book:not([open]) summary::before { transform: translateY(-
 }
 .familiar-note { margin: 12px 0; padding: 10px 14px; border-inline-start: 3px solid var(--gold); background: var(--warn-bg); border-radius: 0 6px 6px 0; }
 .familiar-note p { margin: 0 0 4px; }
+.logia-note { margin: 12px 0; font-size: .92em; color: var(--muted); }
+.logia-note a { font-weight: 600; }
 .familiar-note .link-button { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
 .verse.familiar sup:first-child::after, .verse.familiar .line:first-child > sup:first-child::after { content: "\2022"; color: var(--gold); margin-inline-start: 1px; }
 @media print { .chap-levels { display: none !important; } }
@@ -3987,6 +3989,20 @@ a.unc-sq:hover, a.unc-sq:focus-visible { outline: 2px solid var(--text); outline
 .tool-list a { font-weight: 600; }
 .tool-what { display: block; color: var(--muted, #6b6258); font-size: .92em; }
 
+/* Study notes (data/study/): under their paragraphs in the Study view
+   (reader.js drawStudy), or as one block under the text without script. */
+.study-note { margin: 6px 0 14px; padding: 8px 12px; border-inline-start: 3px solid var(--accent-soft-border); background: var(--surface); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-family: var(--sans); font-size: 14.5px; line-height: 1.55; color: var(--text); }
+.study-note p { margin: 0; }
+.study-note .study-head { margin-bottom: 2px; }
+.study-ref { font: inherit; font-weight: 600; color: var(--accent); background: none; border: 0; padding: 0; margin-inline-end: 6px; cursor: pointer; text-decoration: none; }
+.study-ref:hover { text-decoration: underline; }
+.study-static { margin: 24px 0 0; }
+.study-static h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-family: var(--sans); }
+body.plain .study-static, body.plain .study-note { display: none; }
+.study-outline { padding-inline-start: 1.3em; display: grid; gap: 6px; }
+.study-outline ol { margin: 6px 0 2px; padding-inline-start: 1.3em; display: grid; gap: 4px; }
+.study-outline .outline-span { color: var(--muted); font-size: .9em; white-space: nowrap; }
+@media print { .study-note { break-inside: avoid; } }
 /* Home: links to the best-known passages, chapters, topics and people (home_popular). */
 .popular { margin: 48px 0; }
 .popular-row { margin: 14px 0 0; }
