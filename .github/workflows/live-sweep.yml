@@ -1,0 +1,39 @@
+# Temporary: one-off sweep of the live site for a bug review. Not for main.
+name: Live sweep
+on:
+  push:
+    branches: [claude/live-sweep]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sweep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            scripts/live_check.py
+            .github/live-sweep
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: |
+          pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+          npm install --no-save --prefix "$RUNNER_TEMP/axe" axe-core@4.10.3
+      - name: live_check (no axe)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/live_check.py --browser || true
+      - name: crawl
+        run: python3 .github/live-sweep/crawl.py
+      - name: browser
+        run: python3 .github/live-sweep/browser.py "$RUNNER_TEMP/axe/node_modules/axe-core/axe.min.js" || true
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: sweep
+          path: "*.json"
