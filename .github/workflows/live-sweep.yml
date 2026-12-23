@@ -24,15 +24,16 @@ jobs:
           pip install playwright==1.55.0
           python -m playwright install --with-deps chromium
           npm install --no-save --prefix "$RUNNER_TEMP/axe" axe-core@4.10.3
-      - name: live_check (no axe)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/live_check.py --browser || true
       - name: crawl
         run: python3 .github/live-sweep/crawl.py
       - name: browser
         run: python3 .github/live-sweep/browser.py "$RUNNER_TEMP/axe/node_modules/axe-core/axe.min.js" || true
-      - uses: actions/upload-artifact@v5
+      - name: analyze
+        if: always()
+        run: |
+          python3 .github/live-sweep/analyze.py || true
+          python3 .github/live-sweep/analyze_browser.py || true
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: sweep
