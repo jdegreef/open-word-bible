@@ -10375,8 +10375,17 @@ def not_found_page():
     data names the books and languages, so web/site.js can send an address
     that names a verse, or a book by name, to its chapter page."""
     lang = "en"
-    data = json.dumps({"books": address_books(), "langs": [c for c in LANGUAGES if c != "en"]},
+    # The book names (some 44 KB) are a file of their own, fetched only when
+    # an address looks like a reference: every miss, crawlers' included, used
+    # to download them (lost_books).
+    data = json.dumps({"books": LOST_BOOKS_PATH + "?v=" + hashlib.sha256(lost_books().encode()).hexdigest()[:10],
+                       "langs": [c for c in LANGUAGES if c != "en"]},
                       ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    have = chapter_set()
+    popular = " · ".join(f'<a href="{chapter_url(b, c)}">{html.escape(chapter_book(b, lang))} {c}</a>'
+                         for b, c in POPULAR_CHAPTERS if (b, c) in have)
+    books_ = " · ".join(f'<a href="{book_url(b)}">{html.escape(BOOK_NAMES[b][lang])}</a>'
+                        for b, _ in books(lang) if lang in book_languages(b))
     others = "".join(
         f'<p class="hero-sub" lang="{code}">{t(code, "404.heading")} '
         f'<a href="{url(code, "/")}">{t(code, "404.home")}</a></p>'
@@ -10388,9 +10397,22 @@ def not_found_page():
 <p class="hero-sub">{t(lang, "404.sub")}</p>
 <p class="actions"><a class="button" href="/read/">{icon(ICONS["book"])}{t(lang, "404.passages")}</a>
 <a class="button ghost" href="/">{t(lang, "404.home")}</a></p>
+<p class="lost-links">{popular}</p>
+<p class="lost-links">{books_}</p>
 {others}
 </section>
-<script type="application/json" id="owb-lost">{data}</script>""", head='\n<meta name="robots" content="noindex">')
+<script type="application/json" id="owb-lost">{data}</script>""", head='\n<meta name="robots" content="noindex">',
+                slim_footer=True)
+
+
+LOST_BOOKS_PATH = "/lost-books.json"
+
+
+@functools.cache
+def lost_books():
+    """/lost-books.json: every way an address may name a book
+    (address_books), for the 404 page's script."""
+    return json.dumps(address_books(), ensure_ascii=False, separators=(",", ":"))
 
 
 # Memorizing is not on this site: Open Word Bible is for reading and study,
@@ -11220,6 +11242,7 @@ def build(out):
                     if in_core(e.lang, e.path)]
     files = {}
     files["404.html"] = not_found_page()
+    files[LOST_BOOKS_PATH.lstrip("/")] = lost_books()
     files.update(sitemaps(indexed))
     files["robots.txt"] = robots_txt()
     files["speculation-rules.json"] = json.dumps(SPECULATION_RULES)

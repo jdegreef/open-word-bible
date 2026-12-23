@@ -1468,10 +1468,19 @@ window.OWBTakeRoot = (function () {
   // no spaces, hyphens or dots.
   var name = m[1].toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC")
     .replace(/\u0111/g, "d").replace(/[\s.\-_]+/g, "");
-  var book = data.books[name];
-  if (!book) return;
-  var to = lang + "/" + book + "/" + (m[2] ? m[2] + "/" : "") + (m[3] ? "#v" + m[3] : "");
-  if (to !== location.pathname + location.hash) location.replace(to);
+  function go(books) {
+    var book = books[name];
+    if (!book) return;
+    var to = lang + "/" + book + "/" + (m[2] ? m[2] + "/" : "") + (m[3] ? "#v" + m[3] : "");
+    if (to !== location.pathname + location.hash) location.replace(to);
+  }
+  // The book names are a file of their own (build_site lost_books), fetched
+  // only for an address that looks like a reference.
+  if (typeof data.books === "string") {
+    fetch(data.books).then(function (r) { return r.ok ? r.json() : {}; }).then(go, function () {});
+  } else {
+    go(data.books);
+  }
 })();
 
 // An article's verse references (build_site link_article_refs): hovering

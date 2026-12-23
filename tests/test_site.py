@@ -794,9 +794,13 @@ class SiteTest(unittest.TestCase):
     def test_404_page_knows_the_books_for_verse_addresses(self):
         lost = (self.out / "404.html").read_text(encoding="utf-8")
         data = json.loads(re.search(r'<script type="application/json" id="owb-lost">(.*?)</script>', lost)[1])
-        self.assertEqual(data["books"]["john"], "jhn")
-        self.assertEqual(data["books"]["1john"], "1jn")
-        self.assertEqual(data["books"]["juan"], "jhn")
+        self.assertTrue(data["books"].startswith("/lost-books.json?v="))
+        books = json.loads((self.out / "lost-books.json").read_text(encoding="utf-8"))
+        self.assertEqual(books["john"], "jhn")
+        self.assertEqual(books["1john"], "1jn")
+        self.assertEqual(books["juan"], "jhn")
+        self.assertLess(len(lost.encode()), 40_000)
+        self.assertIn('href="/jhn/3/"', lost)
         self.assertIn("es", data["langs"])
         self.assertNotIn("en", data["langs"])
 
