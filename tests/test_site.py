@@ -559,6 +559,7 @@ class SiteTest(unittest.TestCase):
         for rel, to in (("john/3", "/jhn/3/"), ("1-corinthians/13", "/1co/13/"), ("psalm/23", "/psa/23/"),
                         ("john", "/jhn/")):
             self.assertIn(f'<meta http-equiv="refresh" content="0; url={to}">', page(rel), rel)
+        self.assertIn("<title>John 3 · Open Word Bible</title>", page("john/3"))
         self.assertFalse((self.out / "1corinthians").exists())
         self.assertNotIn("/john/3/", sitemap_text(self.out))
 
@@ -861,7 +862,7 @@ class SiteTest(unittest.TestCase):
         self.assertIn(build_site.t("en", "home.tab_uncertain"), example)
         self.assertIn(build_site.t("en", "home.example_uncertain"), example)
         self.assertIn(f'<p class="alts">{build_site.catalog("en")["reader.ui"]["fn_or"]}', example)
-        self.assertIn(f"<b>{len(build_site.all_records())}</b>", home)
+        self.assertIn(f"<b>{build_site.number(len(build_site.all_records()), 'en')}</b>", home)
 
     def test_fonts_are_self_hosted_with_their_licences(self):
         css = (self.out / "style.css").read_text(encoding="utf-8")
@@ -1225,8 +1226,9 @@ class SiteTest(unittest.TestCase):
             records = [r for r in every if lang in r["renderings"]]
             decisions = sum(d["language"] in (None, lang) for r in records for d in r["decisions"])
             # Counts show in the page language's own digits (Persian ۰-۹).
-            self.assertIn(build_site.localize_digits(f"<b>{len(records)}</b>", lang), progress)
-            self.assertIn(build_site.localize_digits(f"<b>{decisions}</b>", lang), progress)
+            # With the language's thousands separator (30,637).
+            self.assertIn(build_site.localize_digits(f"<b>{build_site.number(len(records), lang)}</b>", lang), progress)
+            self.assertIn(build_site.localize_digits(f"<b>{build_site.number(decisions, lang)}</b>", lang), progress)
             for p in passages:
                 self.assertNotIn(f'href="{build_site.url(lang, p.url)}"', progress, (lang, p.url))
 

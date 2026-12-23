@@ -4849,20 +4849,23 @@ MOVED_ENTITY_PAGES = {"/names/mary-mother-of-jesus/": "/names/mary-the-mother-of
                       "/names/pontius-pilate/": "/names/pilate/"}
 
 
-def moved_page(lang, to):
+def moved_page(lang, to, name=None):
     """A page that has moved: a canonical link and an immediate refresh to
     its new address, which search engines treat as a permanent redirect
-    (the static host has no per-page redirects), and a plain link."""
+    (the static host has no per-page redirects), and a plain link. name,
+    the new page's name ("John 3"), titles it and the link, so a crawler or
+    reader that stops here sees what the page is, not only the site's name."""
     href = html.escape(url(lang, to))
     full = html.escape(SITE_URL + url(lang, to))
-    return (f'<!DOCTYPE html>\n<html lang="{lang}"><head><meta charset="utf-8"><title>{SITE_NAME}</title>'
+    title = f"{html.escape(name)} · {SITE_NAME}" if name else SITE_NAME
+    return (f'<!DOCTYPE html>\n<html lang="{lang}"><head><meta charset="utf-8"><title>{title}</title>'
             f'<link rel="canonical" href="{full}">'
             f'<meta http-equiv="refresh" content="0; url={href}"></head>'
-            f'<body><p><a href="{href}">{full}</a></p></body></html>\n')
+            f'<body><p><a href="{href}">{html.escape(name) if name else full}</a></p></body></html>\n')
 
 
 def readable_book_paths():
-    """[(readable path, its page)]: each book and chapter at the lower-case
+    """[(readable path, its page, its name)]: each book and chapter at the lower-case
     English names people type (/john/, /john/3/, /psalm/23/,
     /1-corinthians/13/), from book_redirects.sources(); the joined forms
     (/1corinthians/) are left to the host's routes."""
@@ -4873,8 +4876,10 @@ def readable_book_paths():
     for slug, code in found.items():
         if slug != slug.lower() or code not in chapters or slug in joined:
             continue
-        out.append((f"/{slug}/", book_url(code) if "en" in book_languages(code) else chapter_url(code, 1)))
-        out += [(f"/{slug}/{p.chapter}/", chapter_url(code, p.chapter)) for p in chapters[code]]
+        out.append((f"/{slug}/", book_url(code) if "en" in book_languages(code) else chapter_url(code, 1),
+                    chapter_book(code)))
+        out += [(f"/{slug}/{p.chapter}/", chapter_url(code, p.chapter), f"{chapter_book(code)} {p.chapter}")
+                for p in chapters[code]]
     return out
 
 
@@ -5663,7 +5668,9 @@ def timeline_page():
 
     def width(y0, y1, a, b):
         return f"{100 * (y1 - y0) / (b - a):.2f}%"
-    band = "".join(f'<a class="tl-era-band" href="#{e["id"]}" style="left:{pct(e["from"], first, last)};'
+    # The band is hidden from screen readers (the eras' headings say the
+    # same), so its links stay out of the Tab order too.
+    band = "".join(f'<a class="tl-era-band" href="#{e["id"]}" tabindex="-1" style="left:{pct(e["from"], first, last)};'
                    f'width:{width(e["from"], e["to"], first, last)}" title="{esc(e["name"])}">'
                    f'<span>{esc(e["name"])}</span></a>' for e in data["eras"])
     ticks = "".join(f'<span class="tl-tick" style="left:{pct(y, first, last)}">{year_label(y) if y else "BC | AD"}</span>'
@@ -8006,9 +8013,9 @@ def progress_html(lang="en"):
 <section class="progress" aria-labelledby="progress-h">
 {sec_head("progress-h", "check", t(lang, "home.progress"), url(lang, "/read/"), t(lang, "home.all_books"))}
 <div class="stats">
-<div><b>{len(records)}</b><span>{t(lang, "home.stat_sentences")}</span></div>
-<div><b>{decisions}</b><span>{t(lang, "home.stat_decisions")}</span></div>
-<div><b>{len(LANGUAGES)}</b><span>{t(lang, "home.stat_languages")}</span></div>
+<div><b>{number(len(records), lang)}</b><span>{t(lang, "home.stat_sentences")}</span></div>
+<div><b>{number(decisions, lang)}</b><span>{t(lang, "home.stat_decisions")}</span></div>
+<div><b>{number(len(LANGUAGES), lang)}</b><span>{t(lang, "home.stat_languages")}</span></div>
 </div>
 <p>{progress_text(lang)}</p>
 </section>
@@ -8770,7 +8777,10 @@ def download_page(lang="en"):
     d = catalog(lang)["download"]
     levels = catalog(lang)["levels"]
     files, _ = download_listing()
-    langs = sorted({code for code, _, _ in files}, key=lambda code: code != lang)
+    # The page's language first, then the site's order (a set alone would
+    # order them by the hash seed, so each build could list them differently).
+    order = {code: i for i, code in enumerate(LANGUAGES)}
+    langs = sorted({code for code, _, _ in files}, key=lambda code: (code != lang, order.get(code, len(order)), code))
     # The formats the listing has: a release made before a format was added lacks it.
     formats = [fmt for fmt in DOWNLOAD_FORMATS + modules.MODULE_FORMATS if any(f == fmt for _, _, f in files)]
     heads = "".join(f'<th scope="col">{d[fmt]}</th>' for fmt in formats)
@@ -8791,9 +8801,10 @@ def download_page(lang="en"):
         counts = d["counts"].format(verses=number(m["verses"], lang), missing=number(m["missing"]["count"], lang))
         sections.append(f'<h2 id="dl-{code}"><span lang="{code}">{owb_languages.native(code)}</span></h2>\n'
                         f'<p>{counts}</p>\n'
-                        f'<table class="status-table" aria-labelledby="dl-{code}"><thead><tr>'
+                        # Six formats are wider than a phone: the table scrolls, not the page.
+                        f'<div class="table-scroll"><table class="status-table" aria-labelledby="dl-{code}"><thead><tr>'
                         f'<th scope="col">{d["level"]}</th>{heads}'
-                        f'</tr></thead><tbody>{"".join(rows)}</tbody></table>')
+                        f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
     m = next(iter(files.values()))[3]
     built = d["built"].format(date=m["generated_at"][:10]) if m["generated_at"] else ""
     body = f"""
@@ -11363,12 +11374,12 @@ def build(out):
                     sources=entry_sources(path) if lang == "en" else ())
         for old, new in MOVED_ENTITY_PAGES.items():
             if lang in entity_languages(new):
-                add(old, moved_page(lang, new), index=False)
+                add(old, moved_page(lang, new, entity_local(new, lang)["name"]), index=False)
         if lang == "en" and not WORKER_PAGES:
             # /john/3/ and /1-corinthians/13/ as files, so they work whether
             # or not the host's routes (scripts/book_redirects.py) are synced.
-            for path, to in readable_book_paths():
-                add(path, moved_page(lang, to), index=False)
+            for path, to, name in readable_book_paths():
+                add(path, moved_page(lang, to, name), index=False)
         if lang == "en":
             for path, entry in disambiguations().items():
                 add(path, disambiguation_page(path, entry), sources=entry_sources(path))
@@ -11417,7 +11428,7 @@ def build(out):
                 if lang == "en":
                     # Its address by name (/good-shepherd/), as a file, which
                     # works whether or not the host's routes are synced.
-                    add(f"/{p['id']}/", moved_page(lang, passage_url(p)), index=False)
+                    add(f"/{p['id']}/", moved_page(lang, passage_url(p), passage_ref_name(p, lang)), index=False)
         if lang in passages_index_languages():
             add(PASSAGES_PATH, passages_index_page(lang))
         for slug, _, _ in BOOK_GROUPS:

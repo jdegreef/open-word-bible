@@ -1258,7 +1258,7 @@ details[open] > .book-tile .book-tile-name::after { content: " \25B4"; }
 .a-item .a-meta { padding-top: 2px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .a-num {
   flex: none; width: 30px; font-family: var(--display); font-weight: 600; font-size: 21px; line-height: 1.2;
-  color: var(--line-strong); font-variant-numeric: tabular-nums;
+  color: var(--muted); font-variant-numeric: tabular-nums;
 }
 .a-item:hover .a-num { color: var(--accent); }
 .a-refs { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 2px; }
@@ -3225,7 +3225,7 @@ html[dir="rtl"] .term-book:not([open]) summary::before { transform: translateY(-
    stays for screen readers (web/reader.js why_label). */
 .text .why-mark {
   display: inline-grid; place-items: center; width: 15px; height: 15px; padding: 0; margin-inline: 4px 3px;
-  border-color: var(--line-strong); color: var(--muted); font-size: 0; line-height: 1; vertical-align: 6px; opacity: .55;
+  border-color: var(--line-strong); color: var(--muted); font-size: 0; line-height: 1; vertical-align: 6px;
   transition: opacity var(--fast), border-color var(--fast), color var(--fast);
 }
 .text .why-mark::before { content: "?"; font-size: 10px; font-weight: 700; line-height: 1; }
@@ -3288,8 +3288,7 @@ html[dir="rtl"] .term-book:not([open]) summary::before { transform: translateY(-
     font-size: 16px; cursor: pointer;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
-  .passage .chapter-summary[aria-expanded="true"] { display: block; -webkit-line-clamp: none; }
-  .passage .chapter-summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .passage .chapter-summary.open { display: block; -webkit-line-clamp: none; }
   .passage .sub { display: none; }
   .chapter-book { font-size: 14px; margin-bottom: 8px; }
 }
