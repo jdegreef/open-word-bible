@@ -167,7 +167,11 @@ def check_browser(site, axe_path):
         browser = p.chromium.launch()
         for path in BROWSER_PAGES:
             for width in (390, 1280):
-                page = browser.new_page(viewport={"width": width, "height": 900})
+                # The site's Content-Security-Policy refuses inline scripts,
+                # so axe can only be injected with the policy bypassed; page
+                # scripts still run under it as they would for a reader.
+                context = browser.new_context(viewport={"width": width, "height": 900}, bypass_csp=bool(axe))
+                page = context.new_page()
                 errors = []
                 page.on("pageerror", lambda e, errors=errors: errors.append(str(e)))
                 response = page.goto(site + path, wait_until="networkidle")
@@ -182,7 +186,7 @@ def check_browser(site, axe_path):
                     result = page.evaluate("axe.run({resultTypes: ['violations']})")
                     for v in result["violations"]:
                         findings.append((path, v["impact"] or "", v["id"], len(v["nodes"])))
-                page.close()
+                context.close()
         browser.close()
     return problems, findings
 

@@ -964,9 +964,9 @@
   // The verses as one tab stop: the chosen verse, or else the first, takes
   // Tab; the arrows move along (roveBy).
   function rove() {
-    var all = document.querySelectorAll('#text .verse[role="button"]');
+    var all = document.querySelectorAll('#text .verse.rove');
     if (!all.length) return;
-    var on = document.querySelector('#text .verse[role="button"][aria-current="true"]') || all[0];
+    var on = document.querySelector('#text .verse.rove[aria-current="true"]') || all[0];
     all.forEach(function (v) { v.tabIndex = v === on ? 0 : -1; });
     var hint = document.getElementById("verse-hint");
     if (!hint) {
@@ -976,7 +976,7 @@
     }
   }
   function roveBy(from, by) {
-    var all = Array.prototype.slice.call(document.querySelectorAll('#text .verse[role="button"]'));
+    var all = Array.prototype.slice.call(document.querySelectorAll('#text .verse.rove'));
     var to = all[all.indexOf(from) + by];
     if (!to) return;
     from.tabIndex = -1;
@@ -984,7 +984,7 @@
     to.focus();
   }
   document.getElementById("text").addEventListener("focusin", function (e) {
-    var v = e.target.closest && e.target.closest('.verse[role="button"]');
+    var v = e.target.closest && e.target.closest('.verse.rove');
     if (!v || v.tabIndex === 0) return;
     document.querySelectorAll('#text .verse[tabindex="0"]').forEach(function (o) { o.tabIndex = -1; });
     v.tabIndex = 0;
@@ -1140,9 +1140,11 @@
           // One tab stop for the text (rove): Tab reaches the chapter once,
           // the up and down arrows (or j and k) move between verses. The
           // verse's own words are its name, so a screen reader reads the
-          // text; the hint says what pressing it does.
+          // text; the hint says what pressing it does. No button role: a
+          // verse holds buttons of its own (footnotes, "why", glossary
+          // words), and a button inside a button is lost to screen readers.
           span.tabIndex = -1;
-          span.setAttribute("role", "button");
+          span.classList.add("rove");
           span.setAttribute("aria-describedby", "verse-hint");
         }
         span.dataset.v = part[0];
@@ -4694,17 +4696,13 @@
   // stay short so the text starts on the first screen; a tap on the
   // summary shows it whole.
   var summaryEl = document.querySelector(".passage .chapter-summary");
+  // Only the eye needs this: a screen reader reads the clamped summary
+  // whole, and the summary holds links (people, places, words), so it is
+  // not a button itself, and a tap on one of its links just follows it.
   if (summaryEl) {
-    summaryEl.tabIndex = 0;
-    summaryEl.setAttribute("role", "button");
-    summaryEl.setAttribute("aria-expanded", "false");
-    function toggleSummary() {
-      var open = summaryEl.getAttribute("aria-expanded") !== "true";
-      summaryEl.setAttribute("aria-expanded", open ? "true" : "false");
-    }
-    summaryEl.addEventListener("click", toggleSummary);
-    summaryEl.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleSummary(); }
+    summaryEl.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest("a")) return;
+      summaryEl.classList.toggle("open");
     });
   }
 

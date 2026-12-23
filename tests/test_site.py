@@ -559,6 +559,7 @@ class SiteTest(unittest.TestCase):
         for rel, to in (("john/3", "/jhn/3/"), ("1-corinthians/13", "/1co/13/"), ("psalm/23", "/psa/23/"),
                         ("john", "/jhn/")):
             self.assertIn(f'<meta http-equiv="refresh" content="0; url={to}">', page(rel), rel)
+        self.assertIn("<title>John 3 · Open Word Bible</title>", page("john/3"))
         self.assertFalse((self.out / "1corinthians").exists())
         self.assertNotIn("/john/3/", sitemap_text(self.out))
 
