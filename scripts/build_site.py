@@ -698,7 +698,10 @@ def page(lang, title, body, path=None, current="", description="", card="site", 
     meta = ""
     if path is not None:
         own = html.escape(SITE_URL + url(lang, path))
-        same = translated if alternates is None else alternates
+        indexed = indexed and in_core(lang, path)
+        same = [code for code in (translated if alternates is None else alternates) if in_core(code, path)]
+        if not indexed:
+            same = []
         links = "".join(
             f'\n<link rel="alternate" hreflang="{code}" href="{html.escape(SITE_URL + url(code, path))}">'
             for code in same)
@@ -1140,6 +1143,22 @@ def review_share(lang):
 AI_ARTICLE = "ai-assisted-translation-and-human-review"
 
 
+def ai_article_href(lang):
+    """The AI article (AI_ARTICLE) in lang where it is translated, else in
+    English: how the text is drafted and what review means."""
+    ai = next(a for a in load_articles("en") if a["slug"] == AI_ARTICLE)
+    return url(lang, article_url(ai)) if lang in article_languages(ai) else article_url(ai)
+
+
+def draft_notice(lang):
+    """A chapter's line saying it is an AI-assisted draft that no named
+    reviewer has approved yet, with the article on how the text is made:
+    what readers, and search engines judging AI-assisted pages, should know
+    before they rely on it. Gone once the chapter is reviewed."""
+    return (f'<p class="fine draft-notice">{t(lang, "footer.review")} '
+            f'<a href="{ai_article_href(lang)}">{t(lang, "footer.ai_how")}</a></p>')
+
+
 def review_status(lang):
     """The footer's review line: what review means, the share of lang's
     sentences a named reviewer has approved as a bar and a count, and an
@@ -1151,8 +1170,7 @@ def review_status(lang):
     pct = max(pct, 1) if approved else pct
     meter = (f'<p class="foot-meter"><span class="foot-bar" aria-hidden="true"><i style="width:{pct}%"></i></span>'
              f'<span>{t(lang, "footer.reviewed", pct=pct)}</span></p>') if approved else ""
-    ai = next(a for a in load_articles("en") if a["slug"] == AI_ARTICLE)
-    ai_href = url(lang, article_url(ai)) if lang in article_languages(ai) else article_url(ai)
+    ai_href = ai_article_href(lang)
     return (f'<div class="foot-review"><p>{t(lang, "footer.review")} <a href="{ai_href}">{t(lang, "footer.ai_how")}</a></p>'
             f'{meter}<p><a class="foot-reviewer" href="{url(lang, "/#help")}">{t(lang, "footer.reviewer_ask")}'
             f'{icon(ICONS["arrow"], 15)}</a></p></div>')
@@ -2398,7 +2416,9 @@ def last_modified(paths):
 def chapter_sources(book, chapter):
     """The files a chapter page is made from that change with its text: its
     passages' records, and the book's headings and summaries."""
-    return tuple(book_chapter_files(book).get(chapter, []) + [f"data/headings/{book}.json", f"data/summaries/{book}.json"])
+    study = [f"data/study/{book}.json"] if (ROOT / "data" / "study" / f"{book}.json").is_file() else []
+    return tuple(book_chapter_files(book).get(chapter, []) + [f"data/headings/{book}.json", f"data/summaries/{book}.json"]
+                 + study)
 
 
 @functools.cache
@@ -2813,6 +2833,9 @@ def chapter_page(book, chapter, lang="en"):
             "notes": page_notes(records, lang),
             # The article a note's words link to (data/article_links.json).
             "noteArticles": note_articles(records, words, lang),
+            # The verses Logia has a page on, with how many commentators,
+            # for the verse panel's link (reader.js logiaNote).
+            "logia": logia_reader(book, chapter, lang),
             "headings": {r["id"]: headings()[r["id"]] for r in records if r["id"] in headings()},
             # Famous older English wordings the text does not use, with the
             # decision that says why (English pages only).
@@ -2821,6 +2844,9 @@ def chapter_page(book, chapter, lang="en"):
             # Who speaks, where the voice changes (data/speakers/, a pilot: Job, Jeremiah).
             "speakers": speakers.labels(book, [r["id"] for r in records], lang),
             "questions": chapter_questions(book, chapter) if lang == "en" else [],
+            # Study notes (data/study/; English pages), drawn under their
+            # paragraphs in the Study view (reader.js drawStudy).
+            "study": chapter_study(book, chapter) if lang == "en" else [],
             # Roughly when (data/timeline.json; English pages, as the timeline is).
             "when": ({**chapter_when(book, chapter), "href": f"{TIMELINE_PATH}#{chapter_when(book, chapter)['era_id']}"}
                      if lang == "en" and chapter_when(book, chapter) else None),
@@ -2912,6 +2938,10 @@ def chapter_page(book, chapter, lang="en"):
     red_letter = ("\n  " + control("words_of_jesus", "red_letter", [("0", t(lang, "reader.black")),
                                                                      ("1", t(lang, "reader.red"))])
                   if any("wj" in r for r in records) else "")
+    # Study notes only where the chapter has them (English pages).
+    study_control = ("\n  " + control("study_notes", "study_notes", [("0", t(lang, "reader.show")),
+                                                                     ("1", t(lang, "reader.hide"))])
+                     if lang == "en" and chapter_study(book, chapter) else "")
     # Presets set several choices at once (web/reader.js PRESETS); the
     # reader's own saved presets are drawn under them by reader.js.
     preset_buttons = "".join(f'<button type="button" data-preset="{name}">{t(lang, "reader.preset_" + name)}</button>'
@@ -2936,7 +2966,7 @@ def chapter_page(book, chapter, lang="en"):
   {title_control}
   {pronouns}{god}{units}{plural}
   {control("headings", "headings", [("0", t(lang, "reader.show")), ("1", t(lang, "reader.hide"))])}
-  {control("crossrefs", "crossrefs", [("0", t(lang, "reader.show")), ("1", t(lang, "reader.hide"))])}{red_letter}
+  {control("crossrefs", "crossrefs", [("0", t(lang, "reader.show")), ("1", t(lang, "reader.hide"))])}{red_letter}{study_control}
   </div>
   </div>
   {control("view", "view", [("0", t(lang, "reader.study")), ("1", t(lang, "reader.reading")),
@@ -2953,12 +2983,14 @@ def chapter_page(book, chapter, lang="en"):
     {chapter_book_link(book, lang)}
     <p class="print-only print-head" id="print-head"></p>
     <p class="sub">{t(lang, "reader.sub" + suffix)}</p>
+    {draft_notice(lang) if any(r["status"] not in APPROVED for r in records) else ""}
     <p class="notice" id="partial"{"" if partial else " hidden"}>{html.escape(catalog(lang)["reader.ui"]["partial"]) if partial else ""}</p>
     <noscript><p class="notice">{t(lang, "reader.noscript", level=levels["B"])}</p><style>{NOSCRIPT_STYLE}</style></noscript>
     <div class="xr-margin" id="xr-margin"></div>
     {reader_bars(records, lang, source, data)}
     <div class="text" id="text">{text}</div>
     {chapter_notes(records, chapter, lang, words)}
+    {chapter_study_html(book, chapter, lang)}
     {chapter_crossrefs_html(records, chapter, lang)}
     {plan_bar(book, chapter, lang)}
     {chapter_turns(book, chapter, lang)}
@@ -3180,6 +3212,7 @@ def book_page(book, lang="en"):
 <div class="article-body">
 {link_entities(article_html(intro["body"], None, lang, lang), lang)}
 </div>
+{book_study_outline(book, lang)}
 <section aria-labelledby="book-chapters-h">
 <h2 id="book-chapters-h">{ui["chapters"]}</h2>
 <ol class="book-outline">{"".join(outline)}</ol>
@@ -4877,7 +4910,8 @@ def entity_page(path, e, lang="en"):
 {breadcrumb_ld(lang, [(SITE_NAME, "/"), (t(lang, f"entities.{section}_title"), ENTITY_SECTIONS[section]), (e["name"], path)])}
 """
     return page(lang, entity_title(lang, e["name"], e["kind"]), body, path=path, current="/read/",
-                description=shorten(e["note"]), translated=entity_languages(path), og=[("og:type", "article")])
+                description=shorten(e["note"]), translated=entity_languages(path), og=[("og:type", "article")],
+                alternates=entity_indexed_languages(path), indexed=entity_indexed(path, lang))
 
 
 def entity_title(lang, name, kind):
@@ -4933,7 +4967,8 @@ def entity_local_page(path, e, lang):
     description = (local["note"] if not english
                    else " · ".join(x for x in (f"{local['name']} ({lemmas})", kind, count) if x))
     return page(lang, entity_title(lang, local["name"], e["kind"]), body, path=path, current="/read/",
-                description=shorten(description), translated=entity_languages(path), og=[("og:type", "article")])
+                description=shorten(description), translated=entity_languages(path), og=[("og:type", "article")],
+                alternates=entity_indexed_languages(path), indexed=entity_indexed(path, lang))
 
 
 def entity_index_languages(section):
@@ -5047,6 +5082,35 @@ def entry_sources(path):
     """The file a page's full entry is in, for its lastmod, if it has one."""
     entry = entries().get(path)
     return (f"data/entries/{entry['file']}",) if entry else ()
+
+
+# Which people, places and words Google is asked to index. Every page is
+# built and linked, but a page that says little is marked noindex and left
+# out of the sitemap, so a young site isn't judged by thousands of thin,
+# look-alike pages (Google's scaled-content policy): a name page needs a
+# full entry, or a note in the page's own language and a few verses; a
+# word's page needs the word to be common enough to have a story.
+ENTITY_INDEX_MIN_VERSES = 3
+WORD_INDEX_MIN = 20
+
+
+def entity_indexed(path, lang):
+    """Whether an entity's page in lang is worth indexing (see above)."""
+    if lang == "en" and path in entries():
+        return True
+    local = entity_local(path, lang)
+    if not local or local["note_lang"] != lang:
+        return False
+    return len(entities()[0][path]["verses"]) >= ENTITY_INDEX_MIN_VERSES
+
+
+def entity_indexed_languages(path):
+    return tuple(lang for lang in entity_languages(path) if entity_indexed(path, lang))
+
+
+def word_indexed(entry):
+    """Whether a word's own page is worth indexing (see above)."""
+    return entry["n"] >= WORD_INDEX_MIN
 
 
 def entry_ref_vids(ref):
@@ -6752,7 +6816,7 @@ def word_static_page(lemma, e, lang="en"):
 {crumbs}
 """
     return page(lang, title, body, path=path, current="/read/", description=shorten(description),
-                translated=word_page_languages(e), og=[("og:type", "article")])
+                translated=word_page_languages(e), og=[("og:type", "article")], indexed=word_indexed(e))
 
 
 def word_index_pages(lang="en"):
@@ -7139,6 +7203,64 @@ def plan_dek(plan, lang="en"):
     books_ = {b for day in plan.days for b, _ in day}
     lead = f"{plan_books(plan, lang)} &middot; " if len(books_) > 1 else ""
     return lead + plan_length(plan, lang)
+
+
+@functools.cache
+def study_book(book):
+    """A book's study notes and outline (data/study/<BOOK>.json), or None.
+    English only, and AI drafts until a named reviewer approves them
+    (docs/study-notes.md)."""
+    path = ROOT / "data" / "study" / f"{book}.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+
+
+def chapter_study(book, chapter):
+    """A chapter's study notes, in verse order: [{"start", "end", "title",
+    "text"}], or []."""
+    data = study_book(book)
+    return [{**n, "title": smart_quotes(n["title"]), "text": smart_quotes(n["text"])}
+            for n in (data["notes"].get(str(chapter), []) if data else [])]
+
+
+def chapter_study_html(book, chapter, lang):
+    """The chapter's study notes as a block under the text, for readers
+    without JavaScript and for search engines. reader.js hides it and draws
+    each note under its paragraph instead."""
+    notes = chapter_study(book, chapter) if lang == "en" else []
+    if not notes:
+        return ""
+    ui = catalog(lang)["reader.ui"]
+    rows = []
+    for n in notes:
+        span = str(n["start"]) if n["start"] == n["end"] else f'{n["start"]}\u2013{n["end"]}'
+        rows.append(f'<div class="study-note" id="study-{chapter}-{n["start"]}-{n["end"]}"><p class="study-head">'
+                    f'<a class="study-ref" href="#v{n["start"]}">{chapter}:{span}</a> '
+                    f'<strong>{html.escape(n["title"])}</strong></p><p>{html.escape(n["text"])}</p></div>')
+    return (f'<section class="study-static" id="study-static" aria-labelledby="study-static-h">'
+            f'<h2 id="study-static-h">{html.escape(ui["study_title"])}</h2>{"".join(rows)}'
+            f'<p class="fine">{html.escape(ui["study_draft"])}</p></section>')
+
+
+def book_study_outline(book, lang):
+    """On a book page: the outline of the book from its study notes
+    (data/study/), English only, each part linked to where it starts."""
+    data = study_book(book) if lang == "en" else None
+    if not data or not data.get("outline"):
+        return ""
+    ui = catalog(lang)["book_page"]
+    name = BOOK_NAMES[book][lang]
+
+    def item(part):
+        c1, v1 = part["start"].split(".")
+        c2, v2 = part["end"].split(".")
+        span = f"{c1}:{v1}\u2013{v2}" if c1 == c2 else f"{c1}:{v1}\u2013{c2}:{v2}"
+        href = f'{url(lang, chapter_url(book, int(c1)))}#v{v1}'
+        inner = "".join(item(p) for p in part.get("parts", []))
+        return (f'<li><a href="{href}">{html.escape(smart_quotes(part["title"]))}</a> <span class="outline-span">{name} {span}</span>'
+                f'{f"<ol>{inner}</ol>" if inner else ""}</li>')
+    return (f'<section aria-labelledby="book-structure-h"><h2 id="book-structure-h">{ui["outline"]}</h2>'
+            f'<ol class="study-outline">{"".join(item(p) for p in data["outline"])}</ol>'
+            f'<p class="fine">{ui["outline_note"]}</p></section>')
 
 
 def chapter_questions(book, chapter):
@@ -8153,7 +8275,11 @@ def website_ld(lang):
         # chapter page's data is part of (bible_id).
         "mainEntity": {"@type": "Book", "@id": bible_id(lang), "name": SITE_NAME, "license": CC0_URL},
         "description": t(lang, "meta.description"), "license": CC0_URL,
-        "publisher": {**ORGANIZATION, "sameAs": [GITHUB_URL]},
+        # How the text is made and checked, and where to report a mistake.
+        "publisher": {**ORGANIZATION, "sameAs": [GITHUB_URL],
+                      "publishingPrinciples": SITE_URL + ai_article_href(lang),
+                      "contactPoint": {"@type": "ContactPoint", "contactType": "corrections",
+                                       "url": f"{GITHUB_URL}/issues"}},
         "potentialAction": {"@type": "SearchAction",
                             "target": {"@type": "EntryPoint",
                                        "urlTemplate": SITE_URL + url(lang, "/search/") + "?q={search_term_string}"},
@@ -9872,7 +9998,7 @@ LOGIA_URL = "https://logia.faith"
 def logia_coverage():
     """Logia's commentary by chapter ({"JHN.3": {"voices": 12, "verses":
     {"16": 12}}}: how many works comment on the chapter and on each verse
-    with a page there), a snapshot of logia.faith/api/v1/coverage.json (scripts/fetch_logia.py)."""
+    with a page there), a snapshot of logia.faith/coverage.json (scripts/fetch_logia.py)."""
     if not LOGIA_COVERAGE.exists():
         return {}
     return json.loads(LOGIA_COVERAGE.read_text(encoding="utf-8"))["chapters"]
@@ -9894,6 +10020,17 @@ def logia_chapter_html(book, chapter, lang="en"):
             f'<p><a href="{LOGIA_URL}{chapter_url(book, chapter)}"{english}>{esc(t(lang, "reader.logia_chapter", n=here["voices"], title=name))}</a>. '
             f'{t(lang, "reader.logia_note")}</p>'
             + (f'<p>{t(lang, "reader.logia_most")} {most}</p>' if len(top) > 1 else "") + "</aside>")
+
+
+def logia_reader(book, chapter, lang="en"):
+    """For the reader's verse panel: where Logia's chapter is, the line to
+    show ({n} commentators, {ref}) and {verse: commentators} for the verses
+    it has a page on; None for a chapter it has nothing on."""
+    here = logia_coverage().get(f"{book}.{chapter}")
+    if not here:
+        return None
+    return {"url": LOGIA_URL + chapter_url(book, chapter), "text": t(lang, "reader.logia_verse"),
+            "note": t(lang, "reader.logia_note"), "verses": here["verses"]}
 
 
 def logia_verse_html(vid, lang="en"):
@@ -10794,6 +10931,72 @@ def sitemap_kind(path):
     return "pages"
 
 
+# The pages Google is asked to index, while the
+# translation is an unreviewed AI draft and the site is young. Every other
+# page is still built, linked and readable, but says noindex, names no
+# hreflang alternates and stays out of the sitemaps, so the site is judged
+# by its strongest pages rather than by tens of thousands of look-alike ones
+# (Google's scaled-content policy). English has the deepest core (about
+# 870 pages, with the named passages); every other language its home, Read, its book pages and the
+# best-known chapters (about 120 pages each): some 3,500 pages in all.
+CORE_HUBS = frozenset({"/", "/read/", "/about/", "/articles/", "/topics/", "/names/", "/glossary/",
+                       "/terms/", "/stories/", "/debated/", "/journeys/", "/verse-of-the-day/", "/plans/",
+                       "/passages/"})
+CORE_HUBS_OTHER = frozenset({"/", "/read/"})
+CORE_CHAPTERS_OTHER = 52
+
+
+@functools.cache
+def best_known_chapters():
+    """Chapters in the order readers know them best: by how many verses of
+    the day they hold, then by how many their book holds, then in Bible
+    order."""
+    per_chapter, per_book = {}, {}
+    for vid in verse_of_the_day_ids():
+        ref = refs.parse(vid)
+        per_chapter[ref.book, ref.chapter] = per_chapter.get((ref.book, ref.chapter), 0) + 1
+        per_book[ref.book] = per_book.get(ref.book, 0) + 1
+    order = {key: i for i, key in enumerate(chapters())}
+    return tuple(sorted(per_chapter, key=lambda key: (-per_chapter[key], -per_book[key[0]], order[key])))
+
+
+@functools.cache
+def _named_passage_paths():
+    return frozenset(passage_url(p) for p in NAMED_PASSAGES)
+
+
+@functools.cache
+def _core_chapters(english):
+    known = best_known_chapters() if english else best_known_chapters()[:CORE_CHAPTERS_OTHER]
+    return frozenset(chapter_url(book, chapter) for book, chapter in known)
+
+
+def in_core(lang, path):
+    """Whether the page at path in lang is one Google is asked to index (see
+    above). Never a chapter's Literal, Readable or interlinear page (the
+    chapter is the one to find), a verse's or a word's page. English also
+    has its named passages (the Lord's Prayer)."""
+    if path.endswith(tuple(f"/{name}/" for name in (*LEVEL_PATHS.values(), "interlinear"))):
+        return False
+    english = lang == "en"
+    kind = sitemap_kind(path)
+    if kind == "chapters":
+        return path in _core_chapters(english)
+    if kind == "books":
+        return True
+    if not english:
+        return path in CORE_HUBS_OTHER
+    if kind == "articles":
+        return True
+    if kind in ("verses", "words"):
+        return False
+    if path in CORE_HUBS or path in _named_passage_paths():
+        return True
+    if path.startswith(("/names/", "/glossary/")):
+        return path in entries()
+    return path.startswith("/topics/")
+
+
 def sitemaps(entries):
     """{file: text}: sitemap.xml, an index of a sitemap for each language
     and kind of page (sitemap_kind), and those sitemaps. Each page lists the same page in the other languages it
@@ -10936,7 +11139,7 @@ def build(out):
 
         def add(path, text, index=True, sources=()):
             write(page_file(url(lang, path)), text)
-            if index:
+            if index and in_core(lang, path):
                 indexed.append(SitemapEntry(lang, path, sources))
                 fingerprints[url(lang, path)] = page_fingerprint(text)
 
@@ -10960,7 +11163,7 @@ def build(out):
                 add(path, text)
             for lemma, e in word_entries().items():
                 if word_has_page(e) and lang in word_page_languages(e):
-                    add(word_path(lemma), word_static_page(lemma, e, lang))
+                    add(word_path(lemma), word_static_page(lemma, e, lang), index=word_indexed(e))
         add("/journeys/", journeys_page(lang))
         for j in journeys():
             add(journey_path(j["id"]), journey_page(j, lang))
@@ -10981,7 +11184,8 @@ def build(out):
                 add(ENTITY_SECTIONS[section], entity_index_page(section, lang))
         for path, e in entities()[0].items():
             if lang in entity_languages(path):
-                add(path, entity_page(path, e, lang), sources=entry_sources(path) if lang == "en" else ())
+                add(path, entity_page(path, e, lang), index=entity_indexed(path, lang),
+                    sources=entry_sources(path) if lang == "en" else ())
         for old, new in MOVED_ENTITY_PAGES.items():
             if lang in entity_languages(new):
                 add(old, moved_page(lang, new), index=False)
@@ -11074,11 +11278,13 @@ def build(out):
             path = plan_url(plan)
             text = plan_page(plan, code, langs)
             write(page_file(url(code, path)), text)
-            indexed.append(SitemapEntry(code, path))
-            fingerprints[url(code, path)] = page_fingerprint(text)
+            if in_core(code, path):
+                indexed.append(SitemapEntry(code, path))
+                fingerprints[url(code, path)] = page_fingerprint(text)
     stage.end()
     if WORKER_PAGES:
-        indexed += worker_sitemap_entries({(e.lang, e.path) for e in indexed})
+        indexed += [e for e in worker_sitemap_entries({(e.lang, e.path) for e in indexed})
+                    if in_core(e.lang, e.path)]
     files = {}
     files["404.html"] = not_found_page()
     files[LOST_BOOKS_PATH.lstrip("/")] = lost_books()

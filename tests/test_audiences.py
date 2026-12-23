@@ -54,7 +54,9 @@ class AudiencePageTest(unittest.TestCase):
                 page = self.read(f"{prefix}for/{audience.id}")
                 own = build_site.catalog(lang)["audiences"][audience.id]
                 self.assertIn(f"<h1>{own['heading']}</h1>", page)
-                self.assertIn(build_site.SITE_URL + build_site.url(lang, build_site.audience_url(audience)), sitemap)
+                # Built and linked, but not indexed (build_site.in_core).
+                self.assertNotIn(build_site.SITE_URL + build_site.url(lang, build_site.audience_url(audience)) + "<",
+                                 sitemap)
                 links = {html.unescape(h) for h in self.links(page)}
                 for _, path in audience.steps:
                     self.assertIn(build_site.url(lang, path), links, (lang, audience.id))

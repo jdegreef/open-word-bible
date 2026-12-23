@@ -99,7 +99,7 @@
   // owb.settings with the account; the latest device's copy wins whole).
   var settings = { level: "B", gender: 0, christos: 0, divine_name: 0, deity_pronoun: 1, units: 0, plural_you: 0, god_term: 0, view: 0,
                    headings: 0, crossrefs: 0, red_letter: 0, uncertain: 0, partner: "", script: 0, verse_numbers: 0,
-                   presets: [],
+                   study_notes: 0, presets: [],
                    // Parallel: the other side's level ("" = the same as
                    // the page's), its side hidden until tapped, words with
                    // no partner marked, the pairs last read; and furigana
@@ -508,7 +508,7 @@
     // cross-references, the words of Jesus and verse numbers are left out.
     // Presets are left out too: their choices are named one by one.
     var shown = ".control:not([hidden]):not(.presets-control) .seg:not([data-setting=headings]):not([data-setting=crossrefs])" +
-      ":not([data-setting=red_letter]):not([data-setting=verse_numbers])";
+      ":not([data-setting=red_letter]):not([data-setting=verse_numbers]):not([data-setting=study_notes])";
     document.querySelectorAll(shown).forEach(function (seg) {
       var on = seg.querySelector('[aria-pressed="true"]');
       if (on && seg.children.length > 1) summary.push(on.textContent);
@@ -1048,7 +1048,7 @@
     var missing = DATA.records.filter(function (r) { return !r.renderings[settings.lang]; }).length;
     note.textContent = partial ? t("partial") + " (" + missing + "/" + DATA.records.length + ")" : "";
     (document.getElementById("title-name") || document.getElementById("title")).textContent = DATA.title;
-    if (parallel()) { drawParallel(box); drawUnsureToggle(0); drawViewTools(); drawNotes([]); drawMargin(); return; }
+    if (parallel()) { drawParallel(box); drawUnsureToggle(0); drawViewTools(); drawNotes([]); drawMargin(); drawStudy(null); return; }
     drawViewTools();
     drawWhenWhere();
     drawQuestions();
@@ -1275,6 +1275,45 @@
     drawUnsureToggle(unsureCount);
     drawNotes(notes);
     drawMargin();
+    drawStudy(page);
+  }
+
+  // Study notes (data/study/, English pages): in the Study view, each note
+  // under the paragraph that holds the last verse it is about. The build
+  // writes the same notes in a block under the text for readers without
+  // JavaScript and for search engines; drawn here, that block is hidden.
+  function studyShown() {
+    return !plain() && settings.study_notes === 0 && !!(DATA.study && DATA.study.length);
+  }
+  function drawStudy(page) {
+    var block = document.getElementById("study-static");
+    if (block) block.hidden = true;
+    if (!page || !studyShown()) return;
+    var after = new Map();   // paragraph -> the last note put under it
+    DATA.study.forEach(function (n) {
+      var verse = page.querySelector('[data-v="' + n.end + '"]') || page.querySelector('[data-v="' + n.start + '"]');
+      var para = verse && verse.closest(".para");
+      if (!para) return;
+      var box = el("aside", "study-note");
+      box.lang = "en";
+      var head = el("p", "study-head");
+      var range = n.start === n.end ? String(n.start) : n.start + "\u2013" + n.end;
+      var go = el("button", "study-ref", DATA.chapter + ":" + range);
+      go.type = "button";
+      go.setAttribute("aria-label", t("study_ref").replace("{ref}", DATA.chapter + ":" + range));
+      go.addEventListener("click", function () {
+        var vid = DATA.book + "." + DATA.chapter + "." + n.start;
+        var rec = DATA.records.filter(function (r) { return r.refs.indexOf(vid) >= 0; })[0];
+        if (rec) select(rec, String(n.start));
+      });
+      head.appendChild(go);
+      head.appendChild(el("strong", null, n.title));
+      box.appendChild(head);
+      box.appendChild(el("p", null, n.text));
+      var prev = after.get(para) || para;
+      prev.parentNode.insertBefore(box, prev.nextSibling);
+      after.set(para, box);
+    });
   }
 
   function disputedNote() {
@@ -2729,6 +2768,27 @@
     return box;
   }
 
+  // What the church has said on the verse, on Logia (logia.faith), the
+  // commentary site built on this translation: a line linking its page
+  // there, where Logia has one (DATA.logia, scripts/fetch_logia.py). The
+  // study notes are ours; this is the commentators' own words.
+  function logiaNote() {
+    var L = DATA.logia;
+    var v = currentVerse || (current && verseOf(current.refs[0]));
+    var n = L && /^\d+$/.test(v) ? L.verses[v] : 0;
+    if (!n) return null;
+    var name = DATA.title.replace(/[\d:\u2013\s]+$/, "") + " " + DATA.chapter + ":" + v;
+    var box = el("p", "logia-note");
+    var a = el("a", null, L.text.replace("{n}", n).replace("{ref}", name) + " \u2197");
+    a.href = L.url + v + "/";
+    a.target = "_blank";
+    a.rel = "noopener";
+    if (DATA.lang !== "en") a.hreflang = "en";
+    box.appendChild(a);
+    box.appendChild(document.createTextNode(" " + L.note));
+    return box;
+  }
+
   function drawPanel() {
     var panel = panelEl;
     panel.textContent = "";
@@ -2772,6 +2832,8 @@
     panel.appendChild(actions);
     panel.appendChild(citeBox(currentVerse));
     panel.appendChild(moreBox(currentVerse));
+    var logia = logiaNote();
+    if (logia) panel.appendChild(logia);
     var known = familiarFor(current);
     if (known) panel.appendChild(familiarNote(known));
     var mine = myNoteBox(currentVerse);
