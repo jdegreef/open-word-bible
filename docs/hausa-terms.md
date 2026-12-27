@@ -1233,7 +1233,7 @@ what is not here.
 | daughter-in-law; mother-in-law; father-in-law | matar ɗa; suruka; suruki | |
 | firstborn; offspring, seed | ɗan fari; zuriya | the promise's "seed" is zuriya throughout |
 | inheritance; portion; possession | gado; rabo; mallaka | |
-| redeemer; redeem; avenger of blood | mai fansa (B, R dangi mai fansa in the family law); fansa; mai bin hakkin jini | |
+| redeemer; redeem; avenger of blood | mai fansa (B, R dangi mai fansa in the family law); fansa; mai bin haƙƙin jini | |
 | wilderness; Negev; lowland; plain; valley, wadi | jeji (hamada); Negeb; gangaren tuddai; fili; kwari, rafi | |
 | Great Sea; Salt Sea; Red Sea; the River | Babban Teku; Tekun Gishiri; Jan Teku; Kogin (Yufiretis) | |
 | army; warriors; chariot; horsemen; spear; shield | runduna, sojoji; jarumawa; karusa, karusai; mahayan dawakai; mashi; garkuwa | |
