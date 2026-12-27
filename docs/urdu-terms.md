@@ -1451,7 +1451,13 @@ their pull requests merge in any order.
 
 ### Joel
 
-Not drafted yet.
+- Names: یوایل بن فتوایل, یہوسفط کی وادی, شطیم کی وادی, سبا والے, یونانی.
+- Locusts: cutting کترنے والی, swarming غول والی, hopping پھدکنے والی, stripping چٹ کرنے والی ٹڈی (L, B); R speaks of one swarm (غول) after another.
+- Day of the LORD: خداوند کا دن; near نزدیک (L, R), سر پر آ پہنچا (B), as Isaiah 13:6.
+- 3:1-5 follows Acts 2:17-21: اپنا روح انڈیلوں گا, عجیب کام, جو کوئی خداوند کا نام لے گا.
+- Solemn assembly مقدس اجتماع, fast روزہ, trumpet نرسنگا.
+- 4:10 reverses the wording of Isaiah 2:4.
+- Early and late rain: پہلی اور پچھلی بارش (L), خزاں اور بہار کی بارش (B, R).
 
 ### Amos
 
