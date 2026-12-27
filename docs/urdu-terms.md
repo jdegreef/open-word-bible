@@ -1102,7 +1102,34 @@ their pull requests merge in any order.
 
 ### 1 Kings
 
-Not drafted yet.
+- Names: Adonijah ادونیاہ; Abishag ابی شاگ; Hiram حیرام (king and craftsman);
+  Jeroboam son of Nebat یربعام بن نباط; Rehoboam رحبعام; Ahijah اخیاہ; Shishak
+  سیسق; Abijam ابیام; Asa آسا; Jehoshaphat یہوسفط; Nadab ندب; Baasha بعشا; Elah
+  ایلہ; Zimri زمری; Omri عمری; Ahab اخی اب; Jezebel ایزبل; Ahaziah اخزیاہ; Jehu
+  یاہو; Hazael حزائیل; Ben-hadad بن ہدد; Naboth نبوت; Micaiah میکایاہ; Obadiah
+  عبدیاہ; Elijah the Tishbite ایلیاہ تشبی; Elisha son of Shaphat الیشع بن سافط.
+- Places: Tirzah ترضہ; Samaria سامریہ; Zarephath صارپت; Wadi Cherith کریت کی ندی;
+  Carmel کرمل; Kishon قیسون; Jezreel یزرعیل; Aphek افیق; Ramoth-gilead رامات
+  جلعاد; Ophir اوفیر; Sheba سبا; Ezion-geber عصیون جابر.
+- House of the LORD: `@Y کا گھر` (L, B), `@Y کی ہیکل` (R). Main hall: بڑا کمرہ;
+  inner room: اندرونی کمرہ (B اندرونی مقدس); porch: برآمدہ; the Sea: سمندر;
+  stands: چوکیاں; capital: تاج; cherub: کروبی.
+- High places: اونچے مقام (L, B), پہاڑیوں کی عبادت گاہیں (R).
+- Reign formulas: "did evil in the eyes of the LORD" as in Judges; "walked in
+  the way of" کی راہ پر چلا (R ویسے ہی جیا جیسے); "made Israel sin" اسرائیل سے
+  گناہ کروایا (R اسرائیل کو گناہ میں ڈالا); "rested with his ancestors" اپنے
+  باپ دادا کے ساتھ سو گیا (R وفات پائی); "became king in his place" اس کی جگہ
+  بادشاہ ہوا; "Book of the History of the Kings" بادشاہوں کی تاریخ کی کتاب
+  (L تواریخ; the Literal keeps the question).
+- "Every one who urinates against a wall" is kept at L only: ہر مرد (B), ہر مرد
+  اور لڑکا (R). Queen mother: مادر ملکہ. Official (saris): منصب دار.
+- Male cult prostitutes: مندروں کے مرد (L), مندروں میں بدکاری کا پیشہ کرنے والے
+  مرد (B, R), as in Deuteronomy 23.
+- Sons of the prophets: نبیوں کے بیٹے (L), نبیوں کی جماعت (B), گروہ (R).
+- Units: cor کر, bath بتھ, talent قنطار (34 kg), mina منہ, seah سعہ.
+- Address: prophets say آپ to kings in their own words, and God's message to a
+  king uses تو (L) and تم (B, R). Elijah's message in 21.20-24 is all God's.
+- Chapters 4, 5 and 22 follow the Hebrew verse numbers.
 
 ### 2 Kings
 
@@ -1142,7 +1169,29 @@ Not drafted yet.
 
 ### 1 Chronicles
 
-Not drafted yet.
+- Names shared with Genesis, Samuel and Kings follow those books, including where
+  Chronicles spells them differently in Hebrew only slightly. Real differences are
+  kept: Ornan ارنان (Araunah اروناہ), Hadoram ہدورام, Eshbaal اشبعل, Merib-baal
+  مریب بعل, Shavsha شوشا, Tilgath-pilneser تلگت پلناسر (L only).
+- Gershon جیرسون, but Gershom جیرسوم; Kohath قہات; Merari مراری; Amram عمرام;
+  Izhar اضہار; Uzziel عزی ایل; Mahli محلی; Mushi موشی; Asaph آسف; Heman ہیمان;
+  Ethan ایتان; Jeduthun یدوتون; Korah قورح; Meshelemiah مسلمیاہ; Shelomoth
+  سلومیت; Shebuel سبوایل; Jehiel یحی ایل; Jahaziel یحزی ایل; Jeiel یعی ایل.
+- Zerubbabel زربابل; Shealtiel سیالتی ایل; Jeconiah یکونیاہ; Jabez یعبیض.
+- Genealogy lines: "X کے بیٹے: ..." (L, B), a full sentence (R). "Begot": کا باپ
+  ہوا (L), کا باپ تھا (B, R). "Father of [a town]": باپ (L, B), بانی (R).
+- Genealogical record: نسب نامہ (L, B), خاندانوں کی فہرست (R). Heads of fathers'
+  houses: آبائی گھرانوں کے سربراہ (L, B), خاندانوں کے سردار (R).
+- Mighty warriors: زبردست سورما (L, B), بہادر جنگجو (R). The Thirty: تیس, R تیس سورما.
+- Divisions of priests, Levites and army: فریق (L, B), گروہ or (army) دستہ (R).
+- Gatekeepers دربان; temple servants ہیکل کے خادم; seer غیب بین.
+- Harp ستار; lyre بربط; cymbals جھانجھ; trumpets نرسنگے.
+- Lot: قرعہ; "came out to X": X کے نام نکلا (B, R).
+- Dedicated things: پاک چیزیں (L), مخصوص کی ہوئی چیزیں (B), خدا کو دیے گئے تحفے (R).
+- Treasuries خزانے (R خزانے کے کمرے). Bread of the rows ترتیب کی روٹی.
+- Daric: درہم. Weights: 3,000 talents about 100 tonnes; 100,000 about 3,400 tonnes.
+- "His steadfast love is forever": اس کی شفقت ہمیشہ ہے (L), اس کی اٹل محبت ہمیشہ
+  قائم رہتی ہے (B), اس کی وفادار محبت ہمیشہ رہے گی (R).
 
 ### 2 Chronicles
 
