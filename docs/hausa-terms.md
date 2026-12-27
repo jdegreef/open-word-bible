@@ -1157,3 +1157,125 @@ Terms the Hebrews drafts settled. "?" marks a form drafted as uncertain.
 | temple in heaven | haikali (lower case) | |
 | the thousand years; new Jerusalem | shekara dubu; sabuwar Urushalima | |
 | Hallelujah | Halleluya | |
+
+## 33. The Old Testament: terms
+
+Settled before the Old Testament books were drafted, so that books drafted in
+parallel agree; it continues the choices of §1-32. "?" marks a form a native
+reviewer should look at first. Later books add a section of their own only for
+what is not here.
+
+### God, worship and the covenant
+
+| Source / English | Hausa | Note |
+|---|---|---|
+| YHWH; Adonai YHWH | `{{divine_name:UBANGIJI|Yahweh}}`; `{{divine_name:Ubangiji ALLAH|Ubangiji Yahweh}}` | where the English has the span |
+| Adonai (of God) | Ubangiji | |
+| the LORD of hosts | `{{divine_name:UBANGIJI|Yahweh}}` Mai Runduna (L, B); Mai Iko Duka is not used for it; R as the English Readable | |
+| the LORD your God | `{{divine_name:UBANGIJI|Yahweh}}` Allahnka (-nki, -nku) | |
+| Shaddai; Elyon | Mai Iko Duka (R Allah Mai Iko Duka); Maɗaukaki | |
+| Holy One of Israel | Mai Tsarki na Israʼila | |
+| angel of the LORD | malaʼikan `{{divine_name:UBANGIJI|Yahweh}}` | |
+| my lord, my master (to a person) | ubangijina (L); ranka ya daɗe, shugabana (B, R) | lower case |
+| chesed (steadfast love; faithful love) | tsayayyiyar ƙauna (L); amintacciyar ƙauna (B, R) | in a refrain keep one wording through the psalm |
+| emet, emunah; compassion; mercy | aminci; tausayi; jinƙai | |
+| find favor in the eyes of | sami tagomashi a idanun (L); sami tagomashi a wurin (B); yi alheri (R) | |
+| covenant; make a covenant | alkawari; yi alkawari | promise, oath: rantsuwa |
+| as the LORD lives; as I live | na rantse da ran UBANGIJI; na rantse da raina | the name keeps its span |
+| declares the LORD | in ji `{{divine_name:UBANGIJI|Yahweh}}` | |
+| thus says the LORD | haka `{{divine_name:UBANGIJI|Yahweh}}` ya ce | |
+| the word of the LORD came to | maganar `{{divine_name:UBANGIJI|Yahweh}}` ta zo wurin | |
+| Praise the LORD (hallelujah) | Ku yabi `{{divine_name:UBANGIJI|Yahweh}}` | |
+| blessed be the LORD | mai albarka ne (L); yabo ya tabbata ga (B, R) | |
+| law, instruction (torah) | Attaura (the Law of Moses); shariʼa; koyarwa | by sense, as the English |
+| statutes; judgments, rulings; commandments; testimonies, decrees; precepts | ƙaʼidodi; hukunce-hukunce; umarnai; shaidu (L), farillai (B, R); farillai | |
+| tabernacle; tent of meeting; the tent | alfarwa; tentin taruwa; tentin | |
+| Holy Place; Most Holy Place | Wuri Mai Tsarki; Wuri Mafi Tsarki | |
+| ark of the covenant; of the testimony | akwatin alkawari; akwatin shaida | |
+| mercy seat; cherub, cherubim; lampstand | murfin kafara ?; kerub, kerubobi ?; maɗorin fitila ? | as in Hebrews 9 |
+| curtain (veil); screen; court | labule; labulen ƙofa; fili (na alfarwa) | |
+| altar; altar of burnt offering | bagadi; bagadin hadayar ƙonawa | |
+| house of the LORD; temple | gidan `{{divine_name:UBANGIJI|Yahweh}}`; Haikali | |
+| high place, high places | masujadar kan tudu, masujadan kan tuddai ? | |
+| Asherah poles; pillar (sacred stone) | ginshiƙan Ashera; dutsen alʼada ? (masc.) | memorial stones: duwatsun tunawa |
+| idol; carved image; cast image | gunki, gumaka; sassaƙaƙƙen gunki; gunkin zubi | |
+| burnt offering; sin offering; guilt offering | hadayar ƙonawa; hadayar zunubi; hadayar laifi | |
+| peace offering; grain offering; drink offering | hadayar salama; hadayar hatsi; hadaya ta sha | |
+| wave offering; contribution (terumah) | hadayar kaɗawa; baiko | |
+| offering by fire; pleasing aroma | hadayar da aka ƙone da wuta; ƙanshi mai daɗi | |
+| vow; freewill offering; firstfruits; tithe | waʼadi; bayarwar yardar rai; nunan fari; zakka | |
+| make atonement; atonement | yi kafara; kafara | |
+| anoint; anointed one (king, priest) | shafa wa mai; shafaffe | Almasihu only for the Messiah |
+| clean; unclean (ritual) | mai tsabta; marar tsabta | holy, consecrate: mai tsarki, keɓe/tsarkake |
+| devote to destruction (cherem) | keɓe domin hallakawa (L, B); hallaka ƙaƙaf (R) | noun: abin da aka keɓe domin hallakawa |
+| priest; Levite; Nazirite | firist; Balawe, Lawiyawa; Banazare | |
+| ephod; breastpiece; Urim and Thummim | falmaran ?; ƙyallen ƙirji ?; Urim da Tummim | |
+| prophet; seer; man of God | annabi; mai gani; mutumin Allah | prophetess: annabiya |
+| Sabbath; New Moon; Passover | Asabar (ranar Asabar); Sabon Wata; Idin Ƙetarewa | |
+| Unleavened Bread; Weeks; Booths; Day of Atonement | Idin Gurasa Marar Yisti; Idin Makonni; Idin Bukkoki; Ranar Kafara | |
+| assembly; congregation | taro (taron jamaʼa); jamaʼa | |
+| Sheol; the pit | Sheol (L, B); kabari (R); rami | |
+| the Spirit of God | Ruhun Allah | |
+| sing; psalm; Selah | raira waƙa; zabura; Selah | |
+
+### People, land and war
+
+| Source / English | Hausa | Note |
+|---|---|---|
+| children/sons of Israel | ʼyaʼyan Israʼila (L); Israʼilawa (B, R) | no gender span: ʼyaʼya reads both ways |
+| tribe; clan; father's house, family | kabila; dangi (L "kabilar gida" where it must differ); gidan uba, iyali | |
+| elders; leader; officials, princes | dattawa; shugaba; hakimai, shugabanni | |
+| judge (Judges) | alƙali, alƙalai | book title Mahukunta |
+| sojourner, outsider; foreigner | baƙo, baƙi; baren ƙasa | yi baƙunci for the verb |
+| male, female slave; servant | bawa, baiwa; bara, baranya; barori | officials of a king: maʼaikata, hakimai |
+| concubine; eunuch, court official | ƙwarƙwara; baba, babani (B, R maʼaikacin fada) | |
+| widow and fatherless | gwauruwa da maraya | |
+| daughter-in-law; mother-in-law; father-in-law | matar ɗa; suruka; suruki | |
+| firstborn; offspring, seed | ɗan fari; zuriya | the promise's "seed" is zuriya throughout |
+| inheritance; portion; possession | gado; rabo; mallaka | |
+| redeemer; redeem; avenger of blood | mai fansa (B, R dangi mai fansa in the family law); fansa; mai bin hakkin jini | |
+| wilderness; Negev; lowland; plain; valley, wadi | jeji (hamada); Negeb; gangaren tuddai; fili; kwari, rafi | |
+| Great Sea; Salt Sea; Red Sea; the River | Babban Teku; Tekun Gishiri; Jan Teku; Kogin (Yufiretis) | |
+| army; warriors; chariot; horsemen; spear; shield | runduna, sojoji; jarumawa; karusa, karusai; mahayan dawakai; mashi; garkuwa | |
+| king of ...; queen; crown; throne | sarkin ...; sarauniya; rawani; kursiyi | |
+| remnant; exile | sauran (ragowar) mutane; bauta (zaman bauta), kwasa zuwa bauta | |
+| threshing floor; winepress; glean | masussuka; wurin matsar inabi; yi kala | |
+| "these are the generations of" | waɗannan [su ne] zuriyar (L); wannan shi ne labarin iyalin (B, R by sense) | |
+| fathered | ya haifi (L, B); shi ne mahaifin (R) | |
+| Hebrew "and it came about" | Ya zama kuwa (L); dropped or "Sai", "Wata rana" (B, R) | |
+| "behold, look" (hinneh) | ga shi (kuwa) (L); by sense (B, R) | |
+
+### Measures
+
+Litres as in `docs/adding-a-language.md` §10 ("kimanin lita 22" for an ephah).
+Literal keeps the biblical unit; Balanced and Readable use the `units` span
+where the English does.
+
+| Unit | Hausa | Metric in the span |
+|---|---|---|
+| cubit; span; handbreadth | kamu; taki ?; tafin hannu | 45 cm; 23 cm; 7 cm |
+| shekel; gerah; mina; talent | shekel; gera; mina; talenti | 11 g; 0.6 g; 570 g; 34 kg |
+| ephah; omer; seah; homer, cor | efa; omer; sea; homer, kor | litres |
+| bath; hin; log | bat; hin; log | litres |
+
+### Names
+
+A person or place already in §7-32 keeps that form: Yahuza (Judah), Biliyaminu,
+Ifraimu, Manasse, Yusufu, Isuwa, Saratu, Rifkatu, Rahila, Liʼatu, Farisa
+(Perez). Other names are the Hausa Bibles' forms, or are respelled by one rule:
+j is y, ph and p are f, th is t, ch and c are k, v is b, final -iah is -iya,
+silent final h is dropped, and a glide or ʼ parts two vowels (Rehobowam,
+Yezreyel, Israʼila). A people is a plural in -awa, -iyawa
+where one is in use, else "mutanen" with the place (mutanen Gat).
+
+| English | Hausa |
+|---|---|
+| Moab; a Moabite (m., f.); Moabites | Mowab; Bamowabe, Bamowabiya; Mowabawa |
+| Edom, Edomites; Ammon, Ammonites | Edom, Edomawa; Ammon, Ammonawa |
+| the Philistines; a Philistine; Philistia | Filistiyawa; Bafiliste; Filistiya |
+| the Canaanites, Hittites, Amorites, Perizzites, Hivites, Jebusites, Girgashites | Kanʼaniyawa, Hittiyawa, Amoriyawa, Ferizziyawa, Hiwiyawa, Yebusiyawa, Girgashiyawa |
+| Midian; Amalek; Ishmaelites | Madayana; Amalek (Amalekawa); Ismaʼilawa |
+| Assyria; Babylon; Chaldeans; Persia; Medes | Assuriya; Babila; Kaldiyawa; Farisa ?; Mediyawa |
+| Aram; Arameans; Cush; the Nile; the Euphrates | Aram; Aramiyawa; Kush; Nilu; Yufiretis |
+| Joshua; Gideon, Samson, Jephthah | Yoshuwa; Gidiyon, Samson, Yefta |
+| Naomi; Boaz; Obed; Elimelech; Mahlon; Chilion; Orpah | Naʼomi; Bowaz; Obed; Elimelek; Malon; Kiliyon; Orfa |
