@@ -1311,15 +1311,43 @@ their pull requests merge in any order.
 
 ### Proverbs
 
-Not drafted yet.
+- **Title words**: proverb مثل, plural امثال; oracle (30.1, 31.1) الٰہی پیغام.
+- **Wisdom words**: wisdom حکمت (R حکمت or دانائی; feminine when personified); understanding فہم (L), سمجھ (B, R); discernment دانش or بصیرت; sound wisdom پختہ دانش; prudence ہوشیاری; discipline تربیت (L, B), اصلاح (R); rebuke ملامت (L), تنبیہ (B), اصلاح (R).
+- **People**: simple سادہ لوح (R نادان); mocker ٹھٹھا باز; fool احمق, folly حماقت (R بے وقوفی); sluggard سست; lacking heart بے عقل; one who understands صاحب فہم (L), سمجھ دار (B, R); gossip چغل خور; righteous صادق (R اچھے لوگ); wicked شریر (R برے لوگ); treacherous دغاباز (R بے ایمان).
+- **Fear of the LORD**: خوف (L, B), گہری تعظیم (R), as in Psalms.
+- **"An abomination to the LORD"**: کو کراہت ہے (L), کو سخت گھن ہے (B), کو نفرت ہے (R).
+- **"How blessed"**: مبارک (L), کیا ہی مبارک (B), واقعی خوش نصیب (R).
+- **Address**: "my son" اے میرے بیٹے, with تو at L and تم at B and R; Wisdom speaks to the crowd with تم; Agur prays with تو.
+- **The strange or foreign woman**: پرائی عورت, اجنبی عورت (L); جو عورت تمہاری نہیں (B); کسی اور کی بیوی (R).
+- **Wife of strength** (12.4, 31.10): ہنر مند بیوی (L), لائق بیوی (B, R).
+- **Sheol and Abaddon**: پاتال and ہلاکت کی جگہ (L), تباہی کی جگہ (B); R قبر. The dead مردوں کی روحیں (L), مردے (B, R).
+- **Quoted in the New Testament**, worded to match it: 3.11-12, 3.34, 10.12, 25.21-22, 26.11.
+- **Names**: Agur اجور, Jakeh یاقہ, Ithiel ایتی ایل, Ucal اکال, Lemuel لموئیل.
 
 ### Ecclesiastes
 
-Not drafted yet.
+- **Qoheleth**: قوہلت (L), معلم (B, R).
+- **Breath** (the key word): سانس, feminine, at every level: سب کچھ سانس [ہے] (L), سب کچھ ایک سانس ہے (B), سانس کی طرح ہے (R). "Breath of breaths" سانسوں کی سانس (L), سانس ہی سانس (B), کچھ بھی قائم نہیں رہتا (R). Not باطل.
+- **Chasing wind**: ہوا کا پیچھا (L), ہوا کے پیچھے بھاگنا (B), ہوا کو پکڑنے کی کوشش (R).
+- **Under the sun**: سورج کے نیچے (L, B), یہاں زمین پر or اس دنیا میں (R). Under the heavens آسمان کے نیچے.
+- **Other refrains**: toil محنت (B سخت محنت); gain نفع (R فائدہ); portion حصہ; vexation رنج; fate انجام; madness دیوانگی (R پاگل پن); evil task برا کام (L), دکھ بھرا کام (B).
+- **"I said in my heart"**: میں نے اپنے دل میں کہا (L, B), میں نے اپنے آپ سے کہا (R).
+- **Fear God**: ڈرنا (L), خوف رکھنا (B), گہری تعظیم (R).
+- **Address**: the reader is تو at L and تم at B and R; the land (10.16-17) is تو.
+- **"The man who is good before him"** (2.26, 7.26): جو خدا کو پسند آتا ہے (B).
 
 ### Song of Songs
 
-Not drafted yet.
+- **Title**: غزلوں کی غزل (R سب سے خوبصورت گیت).
+- **The lovers' names for each other**: "my beloved" میرا محبوب; "my companion" میری رفیقہ (L), میری پیاری (B, R); "my sister, bride" میری بہن، دلہن (L), میری دلہن، تم جو بہن کی طرح عزیز ہو (R); "my dove" میری کبوتری; "my perfect one" میری کامل (L), میری بے عیب (B, R).
+- **Address between the lovers**: تو at L, تم at B and R.
+- **"Whom my soul loves"**: جسے میری جان چاہتی ہے (L, B), جس سے میں دل و جان سے محبت کرتی ہوں (R). Lovemaking پیار; love محبت.
+- **Daughters of Jerusalem**: یروشلیم کی بیٹیو (L), یروشلیم کی عورتو (B, R).
+- **Refrain** (2.7, 3.5, 8.4): محبت کو نہ اکساؤ اور نہ جگاؤ; keep the three verses alike.
+- **Speaker's gender**: Urdu verbs show it. 6.11 is given to the man; 3.6 and 8.5 are feminine.
+- **Plants and spices**: crocus نرگس, lily سوسن, henna مہندی, nard جٹاماسی, myrrh مر, frankincense لوبان, saffron زعفران, calamus بید, cinnamon دار چینی, aloes عود, mandrakes مردم گیاہ, cedar دیودار, cypress سرو.
+- **Animals**: gazelle غزال, does ہرنیاں, fawns ہرنوٹے, foxes لومڑیاں, turtledove قمری.
+- **Names**: Ammi-nadib عمی نادیب, Bath-rabbim بت ربیم, Baal-hamon بعل ہامون, Bether بتر, Amana امانہ, Shulammite شولمی, Mahanaim محنایم, Tirzah ترضہ, En-gedi عین جدی.
 
 ### Isaiah
 
