@@ -1338,7 +1338,16 @@ their pull requests merge in any order.
 
 ### Song of Songs
 
-Not drafted yet.
+- **Title**: غزلوں کی غزل (R سب سے خوبصورت گیت).
+- **The lovers' names for each other**: "my beloved" میرا محبوب; "my companion" میری رفیقہ (L), میری پیاری (B, R); "my sister, bride" میری بہن، دلہن (L), میری دلہن، تم جو بہن کی طرح عزیز ہو (R); "my dove" میری کبوتری; "my perfect one" میری کامل (L), میری بے عیب (B, R).
+- **Address between the lovers**: تو at L, تم at B and R.
+- **"Whom my soul loves"**: جسے میری جان چاہتی ہے (L, B), جس سے میں دل و جان سے محبت کرتی ہوں (R). Lovemaking پیار; love محبت.
+- **Daughters of Jerusalem**: یروشلیم کی بیٹیو (L), یروشلیم کی عورتو (B, R).
+- **Refrain** (2.7, 3.5, 8.4): محبت کو نہ اکساؤ اور نہ جگاؤ; keep the three verses alike.
+- **Speaker's gender**: Urdu verbs show it. 6.11 is given to the man; 3.6 and 8.5 are feminine.
+- **Plants and spices**: crocus نرگس, lily سوسن, henna مہندی, nard جٹاماسی, myrrh مر, frankincense لوبان, saffron زعفران, calamus بید, cinnamon دار چینی, aloes عود, mandrakes مردم گیاہ, cedar دیودار, cypress سرو.
+- **Animals**: gazelle غزال, does ہرنیاں, fawns ہرنوٹے, foxes لومڑیاں, turtledove قمری.
+- **Names**: Ammi-nadib عمی نادیب, Bath-rabbim بت ربیم, Baal-hamon بعل ہامون, Bether بتر, Amana امانہ, Shulammite شولمی, Mahanaim محنایم, Tirzah ترضہ, En-gedi عین جدی.
 
 ### Isaiah
 
