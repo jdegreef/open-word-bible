@@ -227,7 +227,7 @@ Like the rest of this file, these are defaults for a reviewer to confirm.
 
 | Source (English) | Urdu | Notes |
 |---|---|---|
-| God Almighty (*El Shaddai*) | قادرِ مطلق خدا | |
+| God Almighty (*El Shaddai*) | خدائے قادرِ مطلق | |
 | angel of the LORD | *dn* کا فرشتہ | |
 | glory; name; face or presence | جلال; نام; حضور (چہرہ at L where the picture matters) | |
 | steadfast love (*hesed*) | شفقت (L); اٹل محبت (B); کبھی نہ ختم ہونے والی محبت (R) | From God. Between people: مہربانی, وفاداری by sense, with a decision. |
@@ -252,7 +252,7 @@ Like the rest of this file, these are defaults for a reviewer to confirm.
 |---|---|---|
 | X son of Y | X بن Y (L, B); Y کا بیٹا X (R) | |
 | sons / children of Israel | بنی اسرائیل | `{{gender:بنی اسرائیل\|اسرائیل کے بیٹے}}` only where the sons are in view. |
-| tribe; clan; father's house | قبیلہ; گھرانا; آبائی خاندان | |
+| tribe; clan; father's house | قبیلہ; کنبہ; آبائی گھرانا | |
 | elder; judge; prince or leader | بزرگ; قاضی; سردار | |
 | king; queen; official; nobles | بادشاہ; ملکہ; عہدے دار; امیر | |
 | servant, slave (*ʿeved*) | غلام (L); خادم, نوکر (B, R) | "your servant" of oneself: تیرا بندہ (L), آپ کا خادم (B, R). |
@@ -809,7 +809,7 @@ rebukes. The readers are plural تم.
 
 **Names.** ملک صدق، سالم، ہارون، لاوی، یہوداہ، یشوع، ہابل، قائن، حنوک،
 نوح، سارہ، اضحاق، یعقوب، عیسو، یوسف، فرعون، بحر قلزم، یریحو، راحب، جدعون،
-برق، سمسون، افتاح، سموایل، کوہ سینا، کوہ صیون، اطالیہ.
+برق، سمسون، افتاح، سموئیل، کوہ سینا، کوہ صیون، اطالیہ.
 
 **Gender settings.** {{gender:آباواجداد|باپ دادا}} (B, R: 1:1, 3:9, 8:9),
 {{gender:انسان|آدمی}} (2:6, 8:2, 13:6), {{gender:انسانوں|آدمیوں}} (5:1,
@@ -976,39 +976,109 @@ their pull requests merge in any order.
 
 ### Genesis
 
-Not drafted yet.
+- God Almighty (*El Shaddai*): خدائے قادرِ مطلق. Most High: خدا تعالیٰ.
+- Clan is کنبہ and father's house آبائی گھرانا; offspring نسل or اولاد.
+- Land of X: ملک X (L, B); X کا ملک (R). Years: برس (L, B), سال (R).
+  Wilderness: بیابان (L, B), ریگستان (R). These hold for every later book.
+- Noah's ark کشتی; household gods (*teraphim*) گھریلو بت; qesitah قسیطہ (L),
+  چاندی کے سکے (B, R).
+- The gender setting has no span on بنی اسرائیل, انسان, لوگ, کوئی, باپ دادا or
+  اولاد, which do not change with it. It has one where the Urdu does change,
+  as in {{gender:بچوں|بیٹوں}} and {{gender:ماں باپ|باپ}}.
 
 ### Exodus
 
-Not drafted yet.
+- Serve (the LORD): خدمت (L), عبادت (B, R). Staff لاٹھی; plague آفت or وبا;
+  Passover فسح; firstborn پہلوٹھا; manna من; quail بٹیریں.
+- Sea of Reeds: سرکنڈوں کا سمندر (L), بحر قلزم (B, R).
+- Right hand: دہنا (L, B), دایاں (R). Stiff-necked: گردن کش (L, B), ضدی (R).
+- Tabernacle: صندوق، کیکر، چوبیں، کروبی، پردہ، قناتیں، ستون، صحن.
+- Metric spans follow a cubit of 45 cm and a talent of 34 kg; Literal keeps
+  the original unit.
 
 ### Leviticus
 
-Not drafted yet.
+- Bring near: گزراننا or نزدیک لانا (L), پیش کرنا (B), لانا or چڑھانا (R).
+- Fire offering: آتشین قربانی (L, B), آگ میں جلائی جانے والی قربانی (R).
+  Soothing aroma: راحت بخش خوشبو (L), پسندیدہ خوشبو (B).
+- Scale disease: چھلکے دار بیماری (L), جلد کی سنگین بیماری (B, R).
+- Cut off: کاٹ ڈالا جائے (L, B), لوگوں میں سے نکال دیا جائے (R).
+- Uncover nakedness: برہنگی بے پردہ کرنا (L), جنسی تعلق (B, R).
+- Laws address "you" singular as تو (L), تم (B, R), here and in Deuteronomy.
 
 ### Numbers
 
-Not drafted yet.
+- Enroll شمار کرنا (L), گننا; army لشکر (L, B), فوج (R); camp خیمہ گاہ (L, B),
+  ڈیرے (R); set out کوچ کرنا (L, B), روانہ ہونا (R).
+- Cities of refuge پناہ کے شہر; avenger of blood خون کا بدلہ لینے والا.
+- Oracle (Balaam): الہامی کلام. Scepter عصا. Plains of Moab: موآب کے میدان.
+- Gathered to his people: اپنے لوگوں میں جا ملنا.
 
 ### Deuteronomy
 
-Not drafted yet.
+- Law: شریعت (L, B), تعلیم (R). Statutes and judgments: آئین اور احکام (L, B),
+  قانون اور اصول (R).
+- Heart and soul: سارے دل اور ساری جان سے. Jealous: غیور (L), غیرت مند (B, R).
+- Signs and wonders: نشان اور عجیب کام (L, B), معجزے (R).
+- Listen to the voice of: آواز سننا (L), بات ماننا (B, R).
+- Restore fortunes: دن پھیر دینا. Jeshurun: یسورون. Thummim and Urim: تمیم اور
+  اوریم.
+- Others speak of Moses in the respectful plural at Balanced and Readable.
 
 ### Joshua
 
-Not drafted yet.
+- Devote to destruction: حرم کرنا (L), بالکل نیست کر دینا (B), and at Readable
+  {{divine_name:خداوند|یاہوے}} کی نذر کر کے پوری طرح نیست کر دینا.
+- Give into the hand: ہاتھ میں کر دینا (L), حوالے کر دینا (B, R).
+- Drive out نکال دینا; forced labor بیگار; lot قرعہ; allotment حصہ;
+  inheritance میراث.
+- Slave of the LORD: {{divine_name:خداوند|یاہوے}} کا خادم. Lords of a city: مالک (L), رئیس (B, R).
+- Names in the town lists are transliterated from the Hebrew; ones already in
+  Genesis to Deuteronomy keep that spelling.
 
 ### Judges
 
-Not drafted yet.
+- Judged Israel: اسرائیل کا انصاف کیا (L), اسرائیل کا قاضی رہا (B), اسرائیل کی
+  رہنمائی کی (R). Deliverer: چھڑانے والا (L), نجات دلانے والا (B).
+- Did evil in the eyes of the LORD: وہ کیا جو {{divine_name:خداوند|یاہوے}} کی نظر میں برا تھا (L, B),
+  وہ کیا جسے {{divine_name:خداوند|یاہوے}} نے برا کہا تھا (R).
+- The Spirit came on: نازل ہوا; rushed on: زور سے نازل ہوا (L, B), زور سے آیا
+  (R).
+- Carved image: تراشی ہوئی مورت (L), تراشا ہوا بت (B, R). Cast image: ڈھالی
+  ہوئی مورت (L), ڈھالا ہوا بت (B). Asherah pole: یسیرت.
+- Concubine: حرم, explained at Readable as دوسرے درجے کی بیوی.
+- Everyone did what was right in his own eyes: ہر ایک وہی کرتا تھا جو اسے ٹھیک
+  لگتا تھا (B, R).
 
 ### Ruth
 
-Not drafted yet.
+- Names: الیملک، نعومی، محلون، کلیون، عرفہ، روت، بوعز، مارہ، عوبید، افراتہ، افراتی.
+- *hesed* is شفقت (L) and وفا بھری محبت (B, R): one word has to serve for
+  the LORD's love and for Ruth's own.
+- Redeemer (*goʾel*): چھڑانے والا (L); خاندان کا چھڑانے والا (B, R).
+  To acquire is خریدنا of the field, لینا of Ruth.
+- Maidservant: لونڈی (L), خادمہ (B, R). As the LORD lives: *dn* کی حیات کی
+  قسم. The Almighty: قادرِ مطلق.
+- Address: Naomi and Boaz to Ruth تو (L), تم (B, R); Ruth to Naomi and to
+  Boaz, the workers to Boaz and the women to Naomi تو (L), آپ (B, R).
+- For reviewers: جیٹھانی for Orpah (1:15), where Urdu must say which wife is
+  senior.
 
 ### 1 Samuel
 
-Not drafted yet.
+- Names: Samuel سموئیل and Benjamin بنیمین (these spellings everywhere, New
+  Testament included); Goliath جالوت; Abigail ابیجیل; Achish اکیس.
+- Ruler (*nagid*): پیشوا (L, B), رہنما (R). Seer: غیب بین. High place: اونچا
+  مقام (L, B), پہاڑی کی عبادت گاہ (R).
+- The {{divine_name:خداوند|یاہوے}}'s anointed: ممسوح (L, B), مسح کیا ہوا بادشاہ (R).
+- Evil spirit from God: بری روح, always with کی طرف سے.
+- Armor-bearer: سلاح بردار (L, B), ہتھیار اٹھانے والا جوان (R). Stronghold: گڑھ.
+  Sling: فلاخن. Lyre: بربط.
+- Medium: مردوں کی روحیں بلانے والا. The being Samuel's medium sees (28.13):
+  معبود (L), الٰہی ہستی (B), دیوتا جیسا (R).
+- Bread of the Presence: نذر کی روٹیاں, as in Exodus and Mark.
+- Address: Samuel, Saul and Jonathan say تم to those below them; David says آپ
+  to Saul, Jonathan and Achish (B, R).
 
 ### 2 Samuel
 
