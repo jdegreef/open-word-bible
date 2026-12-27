@@ -1272,7 +1272,28 @@ Not drafted yet.
 
 ### Psalms
 
-Not drafted yet.
+- Titles. For the director میر مغنی کے لیے (L), موسیقی کے رہنما کے لیے (B), گانے والوں کے رہنما
+  کے لیے (R). A psalm زبور (L, B), گیت (R). Of David داؤد کا. Of the sons of Korah بنی قورح کا
+  (L, B), قورح کے خاندان کا (R). Song of ascents صعود کا گیت (L, B), یروشلیم کو جاتے ہوئے گانے کا
+  گیت (R).
+- Terms kept in L and B: maskil مشکیل; miktam مکتام; shiggaion شجایون; sheminith شمینیت; gittith
+  گتیت; alamoth علاموت; mahalath محلت; shoshannim شوشنیم; Jeduthun یدوتون. Selah سلاہ and
+  Higgaion ہگایون stay at every level. "Do not destroy" "ہلاک نہ کر".
+- How blessed مبارک ہے (L), کیا ہی مبارک ہے (B), واقعی خوش نصیب ہیں (R).
+- Loyal love شفقت (L), اٹل محبت (B), وفادار محبت (R). "His loyal love is forever" is the same
+  at every place: اس کی شفقت ہمیشہ ہے (L), اس کی اٹل محبت ہمیشہ قائم رہتی ہے (B), اس کی وفادار
+  محبت ہمیشہ رہے گی (R).
+- Praise Yah یاہ کی حمد کرو. "Bless the LORD, my soul" اے میری جان، خداوند کو مبارک کہہ (L, B).
+- LORD of Hosts خداوند لشکروں کا خدا (L, B), قادرِ مطلق خداوند (R). Most High حق تعالیٰ. Holy One of
+  Israel اسرائیل کا قدوس (L, B).
+- Sheol پاتال (L, B), مردوں کی جگہ or قبر (R). The pit گڑھا. Wicked شریر (R برے لوگ);
+  righteous صادق (R صحیح کام کرنے والے); upright راست باز; humble حلیم (R عاجز).
+- Refuge پناہ; stronghold قلعہ; high refuge اونچی پناہ گاہ; shield ڈھال; anointed ممسوح; courts
+  بارگاہیں (L), صحن (B, R). God's Spirit روح is masculine.
+- Psalm 119, one word for each term: instruction شریعت (R تعلیم); testimonies شہادتیں (L), فرمان
+  (B), بتائی ہوئی باتیں (R); precepts قواعد (R ہدایتیں); statutes آئین (R قانون); commands احکام
+  (R حکم); judgments فیصلے; word کلام; saying قول (L), وعدہ or کلام (B, R).
+- God says تو to his anointed king and son at every level (Psalms 2, 45, 89, 110, 132).
 
 ### Proverbs
 
