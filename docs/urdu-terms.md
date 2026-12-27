@@ -1066,7 +1066,19 @@ their pull requests merge in any order.
 
 ### 1 Samuel
 
-Not drafted yet.
+- Names: Samuel سموئیل and Benjamin بنیمین (these spellings everywhere, New
+  Testament included); Goliath جالوت; Abigail ابیجیل; Achish اکیس.
+- Ruler (*nagid*): پیشوا (L, B), رہنما (R). Seer: غیب بین. High place: اونچا
+  مقام (L, B), پہاڑی کی عبادت گاہ (R).
+- The {{divine_name:خداوند|یاہوے}}'s anointed: ممسوح (L, B), مسح کیا ہوا بادشاہ (R).
+- Evil spirit from God: بری روح, always with کی طرف سے.
+- Armor-bearer: سلاح بردار (L, B), ہتھیار اٹھانے والا جوان (R). Stronghold: گڑھ.
+  Sling: فلاخن. Lyre: بربط.
+- Medium: مردوں کی روحیں بلانے والا. The being Samuel's medium sees (28.13):
+  معبود (L), الٰہی ہستی (B), دیوتا جیسا (R).
+- Bread of the Presence: نذر کی روٹیاں, as in Exodus and Mark.
+- Address: Samuel, Saul and Jonathan say تم to those below them; David says آپ
+  to Saul, Jonathan and Achish (B, R).
 
 ### 2 Samuel
 
