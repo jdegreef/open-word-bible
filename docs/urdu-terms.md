@@ -1323,7 +1323,19 @@ Not drafted yet.
 
 ### Isaiah
 
-Not drafted yet.
+- **Names of God**: Holy One of Israel اسرائیل کا قدوس; Mighty One of Jacob یعقوب کا قادر; Most High حق تعالیٰ; Redeemer چھڑانے والا; Savior نجات دہندہ; Creator خالق; God of Amen (65.16) آمین کا خدا (L, B), وفادار اور سچا خدا (R).
+- **Address**: God speaks to his servant (42.6, 49.3-9), to Cyrus (45.1-7) and to a king with تو at every level; to Israel, Zion and Babylon تو at L, تم at B and R. Zion, Jerusalem and Babylon are grammatically feminine.
+- **Daughter Zion**: صیون کی بیٹی (L, B), صیون کے لوگ (R).
+- **Refrain** (5.25, 9.11, 9.16, 9.20, 10.4): keep the five verses alike.
+- **Repeated verses**: 48.22 and 57.21; 40.10 and 62.11; 2.2-4 and Micah 4.1-3. Chapters 36-39 follow 2 Kings 18-20.
+- **"In that day"**: اس دن (L, B), اس وقت (R). **Remnant**: بقیہ (L), بچے ہوئے لوگ (B, R). **Righteousness**: صداقت. **Oracle**: الٰہی پیغام (L, B), پیغام (R).
+- **Coastlands**: ساحلی ملک (L, B), دور کے ملک (R). **Signal flag**: جھنڈا. **Briers and thorns**: جھاڑ جھنکاڑ اور کانٹے. **Wine press**: مے کا حوض.
+- **Beings**: seraphim سرافیم, seraph serpent اڑنے والا آتشی سانپ, Leviathan لویاتان, Rahab رہب, sea monster اژدہا, night creature رات کی مخلوق.
+- **Other gods**: Bel بیل, Nebo نبو, Gad جد, Meni مینی.
+- **Persons**: Isaiah یسعیاہ, Amoz آموص, Immanuel عمانوایل, Shear-jashub شیار یاشوب, Maher-shalal-hash-baz مہیر شالال حاش بز, Tabeel طابیل, Jeberekiah یبرکیاہ, Shebna شبناہ, Eliakim الیاقیم, Sargon سرجون, Merodach-baladan مرودک بلدان, Cyrus خورس.
+- **Places**: Cush کوش, Pathros فتروس, Zoan ضعن, Hanes حانیس, Memphis نوف, Elam عیلام, Media مادی, Dumah دومہ, Dedan ددان, Tema تیما, Kedar قیدار, Nebaioth نبایوت, Kittim کتیم, Sinim سینیم, Ariel اری ایل, Topheth توفت, Bozrah بصرہ, Sibmah سبماہ, Heshbon حسبون, Elealeh الیعالی, Jahaz یہض.
+- **Zion's new names** (62.4, L): حفصیباہ and بعولہ, with the meaning at B and R.
+- **New Testament quotations**: wording follows the Urdu New Testament where the Hebrew allows (for example 40.3, 53.4-12, 56.7, 61.1-2, 65.1-2).
 
 ### Jeremiah
 
