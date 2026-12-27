@@ -1465,7 +1465,10 @@ Not drafted yet.
 
 ### Obadiah
 
-Not drafted yet.
+- Names: عبدیاہ, ادوم, تیمان, عیسو کا پہاڑ, صارپت, صفارد, نجب, صیون پہاڑ.
+- Verses 1-5 share wording with Jeremiah 49:9, 14-16; keep the two the same where the Hebrew is.
+- Verses 12-14: "do not" نہ (L); "you should not have" نہیں چاہیے تھا (B, R).
+- Deliverers چھڑانے والے; possess وارث ہونا (L), قبضہ کرنا (B, R).
 
 ### Jonah
 
