@@ -941,13 +941,11 @@ footer.site .foot-report ul { margin: 8px 0 2px; padding-inline-start: 12px; bor
 .label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 20px 0 6px; }
 .label:first-child { margin-top: 0; }
 
-.example, .points-wrap, .progress, .latest, .data, .home-terms, .home-plans, .audiences { margin: 72px 0 0; }
+.example, .progress, .latest, .data, .home-plans, .audiences { margin: 72px 0 0; }
 .page-head + .data { margin-top: 8px; }
 .audiences .eyebrow { color: var(--gold); letter-spacing: .14em; font-size: 12px; }
 .audiences h2 { font-family: var(--display); font-weight: 600; font-size: clamp(26px, 3.6vw, 34px); letter-spacing: -.01em; line-height: 1.2; margin: 0 0 10px; }
 .terms-text { max-width: 72ch; margin: 0 0 18px; }
-.home-terms .term-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@media (max-width: 860px) { .home-terms .term-list { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); } }
 /* Home: the text and its data for builders. */
 .data-text { max-width: 72ch; margin: 0 0 18px; }
 .data-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
@@ -1019,14 +1017,6 @@ footer.site .foot-report ul { margin: 8px 0 2px; padding-inline-start: 12px; bor
 }
 .card.decision .choice { font-family: var(--display); font-size: 22px; font-weight: 600; margin: 4px 0 6px; }
 .example-foot { margin: 16px 0 0; color: var(--muted); font-size: 15px; }
-
-.points { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
-.point {
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 20px;
-  box-shadow: var(--shadow-card);
-}
-.point h3 { font-family: var(--display); font-weight: 600; font-size: 19px; line-height: 1.25; margin: 16px 0 8px; }
-.point p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
 
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0 0 20px; }
 .stats div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow-card); }
@@ -1534,7 +1524,6 @@ body.plain .xr-static { display: none; }
 }
 /* The link to the book's introduction, under the summary. */
 .chapter-book { font-size: 15px; margin: 0 0 12px; }
-body.plain .chapter-book { display: none; }
 /* About 65 characters a line, the comfortable measure for long reading. */
 .text { font-family: var(--read-font); font-size: calc(21px * var(--read-scale)); line-height: calc(1.8 * var(--read-leading)); max-width: 29em; }
 /* Paragraphs follow SBLGNT's; section headings (data/headings.json) are
@@ -1902,7 +1891,6 @@ a.fn-pop-more { display: inline-block; text-decoration: none; }
 .xref-src { margin-top: 4px !important; font-size: 11.5px; color: var(--muted); font-style: italic; }
 /* Footnotes and uncertain decisions first in the phone sheet (see the
    narrow-screen rules); on wide screens the full notes are enough. */
-.key-notes { display: none; }
 .key-note { padding: 8px 12px; margin: 0 0 6px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
 .key-note.unc { border-color: var(--warn); background: var(--warn-bg); }
 .key-note p { margin: 0; }
@@ -2023,7 +2011,6 @@ a.fn-pop-more { display: inline-block; text-decoration: none; }
 @media (max-width: 1000px) {
   .article-layout { grid-template-columns: minmax(0, 1fr); }
   .toc { display: none; }
-  .points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
   .wrap { padding: 0 16px; }
@@ -2042,18 +2029,14 @@ a.fn-pop-more { display: inline-block; text-decoration: none; }
   .hero-sub { font-size: 17px; }
   .hero .eyebrow { font-size: 11px; letter-spacing: .1em; }
   .trust { gap: 8px 18px; font-size: 13px; }
-  .points, .helpers { grid-template-columns: 1fr; }
+  .helpers { grid-template-columns: 1fr; }
   /* Home on a phone: sections closer together; the figures one per row,
-     the number beside its label; the key terms two to a row; the hero's
+     the number beside its label; the hero's
      buttons side by side as far as they fit. */
-  .example, .points-wrap, .progress, .latest, .data, .home-terms, .home-plans, .audiences { margin-top: 52px; }
+  .example, .progress, .latest, .data, .home-plans, .audiences { margin-top: 52px; }
   .stats { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .stats div { display: flex; align-items: baseline; gap: 12px; padding: 12px 16px; }
   .stats b { font-size: 30px; margin: 0; flex: none; }
-  .home-terms .term-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .home-terms .term-row { grid-template-columns: minmax(0, 1fr); padding: 10px 12px; }
-  .home-terms .term-row .term-count { grid-column: 1; grid-row: auto; }
-  .home-terms .term-english { display: none; }
   .hero .actions .button { padding-inline: 18px; }
   .votd { padding: 22px 18px 18px; }
   .home-plans .plan-list { gap: 10px; }
@@ -2068,7 +2051,7 @@ a.fn-pop-more { display: inline-block; text-decoration: none; }
   .turn { padding: 12px 14px; }
   .turn-name { font-size: 17px; }
   .involve { padding: 28px 22px; }
-  .example, .points-wrap, .progress, .latest { margin-top: 56px; }
+  .example, .progress, .latest { margin-top: 56px; }
   .prefs-menu { position: fixed; left: 16px; right: 16px; top: calc(var(--header-h) + 8px); width: auto; }
 }
 @media (max-width: 400px) {
@@ -2153,7 +2136,6 @@ a.fn-pop-more { display: inline-block; text-decoration: none; }
   .panel, .panel.open { transition: none; }
 }
 @media (max-width: 860px) {
-  .key-notes { display: block; }
   /* Sideways swipes step through verses; vertical ones scroll. */
   .panel { touch-action: pan-y; }
   .panel-tools { margin-bottom: 6px; }
@@ -3296,6 +3278,73 @@ html[dir="rtl"] .term-book:not([open]) summary::before { transform: translateY(-
   .text { font-size: calc(19.5px * var(--read-scale)); line-height: calc(1.7 * var(--read-leading)); }
 }
 
+/* Under the title (build_site.view_switch): Reading or Study, and that the
+   chapter is a draft. On a phone the row above the title is one line that
+   scrolls, so the text begins near the top of the first screen. */
+.view-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 10px 0 16px; font-family: var(--sans); }
+.view-switch .seg button { font-size: 13.5px; padding: 4px 14px; }
+.draft-mark { font-size: 13.5px; color: var(--muted); }
+.draft-mark:hover { color: var(--accent); }
+@media (max-width: 600px) {
+  body.plain .text { font-size: calc(19.5px * var(--read-scale)); }
+  .chapstrip { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .chapstrip::-webkit-scrollbar { display: none; }
+  .chapstrip > * { flex: none; }
+  .view-switch { margin: 8px 0 12px; }
+}
+/* A chapter is built in the Reading view; without JavaScript to switch it,
+   the notes and the summary show as in Study, and the switch is hidden. */
+@media (scripting: none) {
+  .view-switch .seg { display: none; }
+  body.plain .notes, body.plain .chapter-summary, body.plain .study-static { display: block; }
+  body.plain .verse sup { display: inline; }
+}
+
+/* The verse panel: the sentence itself, above its actions and reasons. */
+.panel-text { font-family: var(--serif); font-size: 18px; line-height: 1.55; margin: 4px 0 12px; }
+
+/* Passages and topics a search names (web/search.js placesBox). */
+.places { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 8px; grid-column: 1 / -1; }
+.place {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 12px 16px; color: var(--text); text-decoration: none;
+  border: 1px solid var(--accent-soft-border); border-radius: var(--radius-sm); background: var(--accent-soft);
+}
+.places .place { margin: 0; }
+.place:hover { border-color: var(--accent); }
+.place strong { font-family: var(--display); font-size: 18px; }
+.place-kind { font-size: 12.5px; color: var(--muted); }
+.place-ref { font-size: 14px; color: var(--muted); }
+
+/* Home: the search sits above the worked example. On a phone the example
+   is the first of "See the work" just below, so it isn't shown twice, and
+   the study pages are two to a row by name. */
+.hero-try + .hero-demo { margin-top: 28px; }
+@media (max-width: 600px) {
+  .hero .hero-demo { display: none; }
+  .home-tools .data-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .home-tools .data-card { align-items: center; padding: 12px; }
+  .home-tools .data-card strong { margin: 0; font-size: 16px; }
+  .home-tools .data-card > span:last-child > span { display: none; }
+}
+
+/* The articles page: each section's first few, then "Show all". */
+.a-unfold { display: none; margin-top: 12px; }
+.a-group.folded .a-unfold { display: inline-block; }
+.a-group.folded .a-later { display: none; }
+@media (scripting: none) {
+  .a-group.folded .a-later { display: flex; }
+  .a-group.folded .a-part.a-later { display: block; }
+  .a-group.folded .a-unfold { display: none; }
+}
+
+/* The phone menu's languages (build_site site_header). */
+.nav-lang { display: none; }
+.nav-lang summary { list-style: none; cursor: pointer; }
+.nav-lang summary::-webkit-details-marker { display: none; }
+.nav-lang-now { margin-inline-start: auto; color: var(--muted); font-weight: 400; }
+.nav-lang details[open] .caret { transform: rotate(180deg); }
+@media (max-width: 560px) { .nav-lang { display: block; } }
+
 /* Notes on phones: the first few, then "Show all" (web/reader.js drawNotes). */
 .notes-more {
   margin: 8px 0 0; padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface);
@@ -3610,7 +3659,7 @@ li[data-part] > .a-card { border-top: 3px solid var(--part); }
 .brand-file p { margin: 0; padding: 10px 12px; font-size: 14px; }
 .brand-colours { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
 .brand-colours li { display: block; }
-.swatch { display: block; height: 52px; border-radius: var(--radius-sm); background: var(--c); border: 1px solid var(--line); margin-bottom: 6px; }
+.brand-colours .swatch { display: block; width: auto; height: 52px; border-radius: var(--radius-sm); background: var(--c); border: 1px solid var(--line); box-shadow: none; margin-bottom: 6px; }
 .brand-credit { font-family: var(--serif); font-size: 18px; }
 /* A verse reference in an article (site.js) and its popover. */
 a.vref { text-decoration-style: dotted; text-underline-offset: 3px; }

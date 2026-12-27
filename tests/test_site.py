@@ -158,7 +158,8 @@ class SiteTest(unittest.TestCase):
 
     def chapter_text(self, path):
         page = (self.out / path / "index.html").read_text(encoding="utf-8")
-        return page, re.search(r'<div class="text" id="text">(.*?)</div>\s*<section class="notes"', page, re.S)[1]
+        text = re.search(r'<div class="text" id="text">(.*?)</div>\s*<p class="fine draft-notice">', page, re.S)
+        return page, text[1]
 
     def test_chapter_text_is_in_the_page(self):
         # Without JavaScript the page still has the Balanced text at the
@@ -836,7 +837,7 @@ class SiteTest(unittest.TestCase):
 
     def test_home_page_example_comes_from_the_content(self):
         home = (self.out / "index.html").read_text(encoding="utf-8")
-        example = home[home.index('class="example"'):home.index('class="points-wrap"')]
+        example = home[home.index('class="example"'):home.index('class="data home-tools"')]
         # The text as read, without the tags that mark aligned words and settings.
         text = re.sub(r"<[^>]+>", "", example)
         self.assertEqual(len(build_site.EXAMPLES), 3)
@@ -956,13 +957,24 @@ class SiteTest(unittest.TestCase):
         self.assertNotIn(f"{build_site.API_URL}/api/", data)
         self.assertIn("schema/sentence-record.schema.json", data)
 
-    def test_home_page_shows_key_terms(self):
+    def test_home_page_shows_the_study_pages(self):
         home = (self.out / "index.html").read_text(encoding="utf-8")
-        terms = home[home.index('class="home-terms"'):]
-        terms = terms[:terms.index("</section>")]
-        self.assertIn('href="/terms/"', terms)
-        self.assertEqual(terms.count('class="term-row"'), 3)
-        self.assertIn('href="/terms/the-divine-name-yhwh/"', terms)
+        tools = home[home.index('class="data home-tools"'):]
+        tools = tools[:tools.index("</section>")]
+        self.assertIn('href="/tools/"', tools)
+        for path, _ in build_site.HOME_TOOLS:
+            self.assertIn(f'href="{path}"', tools)
+            self.assertTrue((self.out / path.strip("/") / "index.html").is_file(), path)
+
+    def test_a_chapter_is_built_in_the_reading_view_with_a_switch_to_study(self):
+        for lang in build_site.LANGUAGES:
+            page = (self.out / build_site.url(lang, "/jhn/3/").lstrip("/") / "index.html").read_text(encoding="utf-8")
+            self.assertIn('<body class="plain numbered">', page, lang)
+            above = page[page.index('<h1 id="title">'):page.index('id="text"')]
+            switch = re.search(r'<div class="view-switch">.*?</div>', above, re.S)[0]
+            self.assertIn('data-value="1" aria-pressed="true"', switch, lang)
+            self.assertIn('data-value="0" aria-pressed="false"', switch, lang)
+            self.assertIn(html.escape(build_site.catalog(lang)["reader.ui"]["review_status"]["ai_draft"]), switch, lang)
 
     def test_home_page_suggests_plans_offered_in_its_language(self):
         for lang in build_site.LANGUAGES:

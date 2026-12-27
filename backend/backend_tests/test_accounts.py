@@ -165,13 +165,13 @@ class PasswordTest(TestCase):
         return self.client.post(path, data, format="json", **extra)
 
     def link(self, page="login"):
-        return re.search(re.escape(SITE) + rf"(?:/[a-z]{{2}})?/{page}/(?:\?redirect=([^#\s]+))?#token=([\w-]+)",
+        return re.search(re.escape(SITE) + rf"(?:/[a-z]{{2}})?/{page}/(?:\?redirect=([^#\s]+))?#(?:token|new)=([\w-]+)",
                          mail.outbox[-1].body)
 
     def sign_up(self, email="new@example.org", password=GOOD, **data):
-        r = self.post("/api/auth/sign-up", {"email": email, "password": password, **data})
+        r = self.post("/api/auth/sign-up", {"email": email, **data})
         self.assertEqual(r.status_code, 202, r.content)
-        r = self.post("/api/auth/verify", {"token": self.link()[2]})
+        r = self.post("/api/auth/reset/confirm", {"token": self.link("reset-password")[2], "password": password})
         self.assertEqual(r.status_code, 200, r.content)
         return r.json()
 
@@ -179,33 +179,44 @@ class PasswordTest(TestCase):
         return self.post("/api/auth/sign-in", {"email": email, "password": password})
 
     def test_sign_up_confirms_the_address_before_any_account_exists(self):
-        r = self.post("/api/auth/sign-up", {"email": "New@Example.org", "password": GOOD,
-                                            "lang": "es", "redirect": "/es/jhn/3/"})
+        r = self.post("/api/auth/sign-up", {"email": "New@Example.org", "lang": "es", "redirect": "/es/jhn/3/"})
         self.assertEqual(r.status_code, 202)
         self.assertFalse(get_user_model().objects.exists())
         self.assertEqual(self.sign_in().status_code, 400)
-        # The link goes back to the page in the reader's language.
-        self.assertIn(f"{SITE}/es/login/?redirect=/es/jhn/3/#token=", mail.outbox[-1].body)
-        self.assertNotIn(GOOD, mail.outbox[-1].body)
-        user = self.post("/api/auth/verify", {"token": self.link()[2]}).json()["user"]
-        self.assertTrue(user["has_password"])
+        # The link goes on to the page in the reader's language.
+        self.assertIn(f"{SITE}/es/reset-password/?redirect=/es/jhn/3/#new=", mail.outbox[-1].body)
+        secret = self.link("reset-password")[2]
+        # It chooses a password; it doesn't sign in without one.
+        self.assertEqual(self.post("/api/auth/verify", {"token": secret}).status_code, 400)
+        self.assertFalse(get_user_model().objects.exists())
+        for password in ("short", "12345678901", "password123", "new@example.org"):
+            r = self.post("/api/auth/reset/confirm", {"token": secret, "password": password})
+            self.assertEqual((r.status_code, r.json()["code"]), (400, "weak_password"), password)
+        self.assertFalse(get_user_model().objects.exists())
+        r = self.post("/api/auth/reset/confirm", {"token": secret, "password": GOOD})
+        self.assertTrue(r.json()["user"]["has_password"])
         r = self.sign_in()
         self.assertEqual(r.status_code, 200)
         self.assertEqual(r.json()["user"]["email"], "new@example.org")
 
-    def test_weak_passwords_are_refused_with_a_code(self):
-        for password in ("short", "12345678901", "password123", "new@example.org"):
-            r = self.post("/api/auth/sign-up", {"email": "new@example.org", "password": password})
-            self.assertEqual(r.status_code, 400, password)
-            self.assertEqual(r.json()["code"], "weak_password")
-        self.assertEqual(mail.outbox, [])
+    def test_a_password_sent_with_a_sign_up_is_never_used(self):
+        # Whoever asks may not own the address: the password is chosen from the link.
+        self.post("/api/auth/sign-up", {"email": "new@example.org", "password": "chosen by a stranger"})
+        self.post("/api/auth/reset/confirm", {"token": self.link("reset-password")[2], "password": GOOD})
+        self.assertEqual(self.sign_in(password="chosen by a stranger").status_code, 400)
+        self.assertEqual(self.sign_in().status_code, 200)
 
-    def test_sign_up_for_an_existing_account_looks_the_same_and_sets_the_password_once_confirmed(self):
-        get_user_model().objects.create(username="new@example.org", email="new@example.org")
-        r = self.post("/api/auth/sign-up", {"email": "new@example.org", "password": GOOD})
-        self.assertEqual(r.status_code, 202)
-        self.assertEqual(self.sign_in().status_code, 400)
-        self.post("/api/auth/verify", {"token": self.link()[2]})
+    def test_sign_up_for_an_existing_account_looks_the_same_and_changes_nothing(self):
+        self.sign_up()
+        r = self.post("/api/auth/sign-up", {"email": "new@example.org", "password": "chosen by a stranger"})
+        self.assertEqual((r.status_code, r.json()), (202, {"sent": True}))
+        self.assertIn("already have", mail.outbox[-1].subject)
+        # What it emails signs in, and can't set a password.
+        secret = self.link()[2]
+        again = self.post("/api/auth/reset/confirm", {"token": secret, "password": "chosen by a stranger"})
+        self.assertEqual(again.json()["code"], "link_expired")
+        self.assertEqual(self.post("/api/auth/verify", {"token": secret}).status_code, 200)
+        self.assertEqual(self.sign_in(password="chosen by a stranger").status_code, 400)
         self.assertEqual(self.sign_in().status_code, 200)
         self.assertEqual(get_user_model().objects.count(), 1)
 
@@ -295,6 +306,9 @@ class PasswordTest(TestCase):
                          {"password": True, "link": True, "google": False})
 
 
+NONCE = "a-nonce-the-page-made-0123456789"
+
+
 class FakeGoogle:
     """Google's token endpoint, answering with claims."""
     def __init__(self, claims):
@@ -316,7 +330,8 @@ class GoogleTest(TestCase):
                 "email": "Lydia@Example.org", "email_verified": True, **extra}
 
     def round_trip(self, claims, state=None, redirect="/jhn/3/", lang="sw"):
-        start = self.client.get("/api/auth/google/start", {"lang": lang, "redirect": redirect})
+        start = self.client.get("/api/auth/google/start",
+                                {"lang": lang, "redirect": redirect, "nonce": NONCE})
         self.assertEqual(start.status_code, 302)
         query = parse_qs(urlsplit(start["Location"]).query)
         self.assertEqual(query["code_challenge_method"], ["S256"])
@@ -333,7 +348,10 @@ class GoogleTest(TestCase):
         self.assertTrue(location.startswith(f"{SITE}/sw/login/?redirect=/jhn/3/#google="), location)
         self.assertEqual(fake.requests[0]["client_secret"], ["client-secret"])
         self.assertIn("code_verifier", fake.requests[0])
-        secret = location.split("#google=")[1]
+        # The page's own nonce comes back with the secret, so it can tell a
+        # link it did not ask for.
+        secret, nonce = location.split("#google=")[1].split(".")
+        self.assertEqual(nonce, NONCE)
         r = self.client.post("/api/auth/verify", {"token": secret}, content_type="application/json")
         self.assertEqual(r.status_code, 200)
         self.assertEqual(r.json()["user"]["email"], "lydia@example.org")
@@ -351,11 +369,17 @@ class GoogleTest(TestCase):
     def test_a_malformed_id_token_is_refused_not_a_crash(self):
         fake = FakeGoogle({})
         fake.body = json.dumps({"id_token": "no-dots"})
-        start = self.client.get("/api/auth/google/start")
+        start = self.client.get("/api/auth/google/start", {"nonce": NONCE})
         state = parse_qs(urlsplit(start["Location"]).query)["state"][0]
         with mock.patch("urllib.request.urlopen", fake):
             back = self.client.get("/api/auth/google/callback", {"code": "abc", "state": state})
         self.assertEqual(back["Location"], f"{SITE}/login/#error=google_failed")
+
+    def test_a_start_without_the_pages_nonce_is_refused(self):
+        for nonce in ("", "short", "a" * 65, "with a space in the nonce"):
+            r = self.client.get("/api/auth/google/start", {"nonce": nonce})
+            self.assertEqual(r["Location"], f"{SITE}/login/#error=google_failed", nonce)
+            self.assertNotIn(google.COOKIE, r.cookies)
 
     def test_a_bad_redirect_is_dropped(self):
         location, _ = self.round_trip(self.claims(), redirect="//evil.example/", lang="xx")
