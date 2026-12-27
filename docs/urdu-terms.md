@@ -1290,7 +1290,18 @@ Not drafted yet.
 
 ### Proverbs
 
-Not drafted yet.
+- **Title words**: proverb مثل, plural امثال; oracle (30.1, 31.1) الٰہی پیغام.
+- **Wisdom words**: wisdom حکمت (R حکمت or دانائی; feminine when personified); understanding فہم (L), سمجھ (B, R); discernment دانش or بصیرت; sound wisdom پختہ دانش; prudence ہوشیاری; discipline تربیت (L, B), اصلاح (R); rebuke ملامت (L), تنبیہ (B), اصلاح (R).
+- **People**: simple سادہ لوح (R نادان); mocker ٹھٹھا باز; fool احمق, folly حماقت (R بے وقوفی); sluggard سست; lacking heart بے عقل; one who understands صاحب فہم (L), سمجھ دار (B, R); gossip چغل خور; righteous صادق (R اچھے لوگ); wicked شریر (R برے لوگ); treacherous دغاباز (R بے ایمان).
+- **Fear of the LORD**: خوف (L, B), گہری تعظیم (R), as in Psalms.
+- **"An abomination to the LORD"**: کو کراہت ہے (L), کو سخت گھن ہے (B), کو نفرت ہے (R).
+- **"How blessed"**: مبارک (L), کیا ہی مبارک (B), واقعی خوش نصیب (R).
+- **Address**: "my son" اے میرے بیٹے, with تو at L and تم at B and R; Wisdom speaks to the crowd with تم; Agur prays with تو.
+- **The strange or foreign woman**: پرائی عورت, اجنبی عورت (L); جو عورت تمہاری نہیں (B); کسی اور کی بیوی (R).
+- **Wife of strength** (12.4, 31.10): ہنر مند بیوی (L), لائق بیوی (B, R).
+- **Sheol and Abaddon**: پاتال and ہلاکت کی جگہ (L), تباہی کی جگہ (B); R قبر. The dead مردوں کی روحیں (L), مردے (B, R).
+- **Quoted in the New Testament**, worded to match it: 3.11-12, 3.34, 10.12, 25.21-22, 26.11.
+- **Names**: Agur اجور, Jakeh یاقہ, Ithiel ایتی ایل, Ucal اکال, Lemuel لموئیل.
 
 ### Ecclesiastes
 
