@@ -1367,11 +1367,36 @@ their pull requests merge in any order.
 
 ### Jeremiah
 
-Not drafted yet.
+- **Formulas**: "The word that came to Jeremiah from the LORD" وہ کلام جو خداوند کی طرف سے یرمیاہ پر نازل ہوا (L), یہ وہ پیغام ہے جو خداوند نے یرمیاہ کو دیا (R). "Thus says" یوں فرماتا ہے (L, B), یہ کہتا ہے (R). "Declares" فرماتا ہے (L, B), کہتا ہے (R). "Days are coming" دن آتے ہیں (L), وہ وقت آ رہا ہے (R).
+- **LORD of Armies**: خداوند لشکروں کا خدا (L, B), قادرِ مطلق خداوند (R).
+- **Restore the fortunes**: دن پھیر دینا (L, B), اچھے دن واپس لانا (R).
+- **Sword, famine, pestilence**: تلوار، کال، وبا (L, B), جنگ، قحط، بیماری (R).
+- **Faithless**: برگشتہ (L), بے وفا (B, R). **Stubbornness of the heart**: اپنے برے دل کی ضد. **Rising early**: سویرے اٹھ کر (L), بار بار (B, R).
+- **Terror on every side**: ہر طرف دہشت, in all its places.
+- **Life as plunder**: جان لوٹ کا مال (L), جان ہی لوٹ (B), اپنی جان بچا لے جانا (R).
+- **Devote to destruction**: حرم کرنا (L), بالکل نیست کر دینا (B), پوری طرح نیست (R).
+- **Horror, hissing**: دہشت، سسکار (L), ہولناک، حقارت کا نشانہ (B).
+- **Queen of heaven**: آسمان کی ملکہ. **Cistern**: حوض. **Scroll**: طومار. **Deed**: خرید کی دستاویز. **Court of the guard**: پہرے کا صحن (L), پہرے داروں کا صحن (B, R).
+- **Chaldeans**: کسدی (L, B), بابلی (R). Nebuchadrezzar and Nebuchadnezzar are both نبوکدنضر.
+- **Repeated verses**: 10.12-16 and 51.15-19; 6.22-24 and 50.41-43; 23.5-6 and 33.15-16; 30.10-11 and 46.27-28; 49.18-21 and 50.40, 50.44-46; 31.29 and Ezekiel 18.2; 26.18 and Micah 3.12. Chapter 52 follows 2 Kings 24-25.
+- **Kings**: Josiah یوسیاہ, Shallum سلوم, Jehoiakim یہویقیم, Jehoiachin یہویاکین, Jeconiah یکونیاہ, Coniah کونیاہ, Zedekiah صدقیاہ, Evil-merodach اویل مردوک, Hophra حفرع, Neco نکوہ, Baalis بعلیس.
+- **Persons**: Baruch باروک, Neriah نیریاہ, Mahseiah محسیاہ, Gedaliah جدلیاہ, Ahikam اخی قام, Shaphan سافن, Ishmael اسمٰعیل, Johanan یوحنان, Kareah قریح, Hananiah حننیاہ, Shemaiah سمعیاہ, Pashhur فشحور, Uriah اوریاہ, Hanamel حنم ایل, Ebed-melech عبدملک, Seraiah شرایاہ, Nebuzaradan نبوزرادان, Jehudi یہودی, Rechabites ریکابی, Jonadab یوناداب.
+- **Places**: Anathoth عنتوت, Topheth توفت, Ben-hinnom بن ہنوم, Shiloh سیلا, Mizpah مصفاہ, Riblah ربلہ, Tahpanhes تحفنحیس, Migdol مجدال, Pathros فتروس, Carchemish کرکمیس, Rabbah ربہ, Hazor حصور, Merathaim مراتائم, Pekod فقود, Leb-qamai لیب قامائی, Sheshach ششک, Minni منی.
+- **Gods**: Chemosh کموس, Milcom ملکوم, Bel بیل, Marduk مردوک, Molech مولک.
 
 ### Lamentations
 
-Not drafted yet.
+- **The city's voice**: Jerusalem, Zion and Judah are grammatically feminine, and Zion speaks of herself in the feminine (chapters 1-2). The speaker of chapter 3 is a man and speaks in the masculine. In 1.1 the noun شہر (city) keeps its own masculine agreement.
+- **Daughter Zion / Judah / Jerusalem**: صیون کی بیٹی (L, B), صیون کے لوگ (R). **Virgin Daughter**: کنواری بیٹی. **Daughter of my people**: میری قوم کی بیٹی (L), میری عزیز قوم (B), میری قوم (R).
+- **How (opening word)**: کیسے / کیسا.
+- **Lovers**: عاشق. **Precious things**: نفیس چیزیں (L), خزانے (B, R).
+- **Booth, meeting place** (2.6): سائبان, ملاقات کی جگہ.
+- **Footstool** (2.1): پاؤں کی چوکی. **Horn**: سینگ (L), زور (B), طاقت (R).
+- **Wormwood**: ناگدونا. **Poison**: زہر.
+- **Loyal love** (3.22): شفقت (L), اٹل محبت (B), وفادار محبت (R). **Portion**: حصہ.
+- **Most High**: حق تعالیٰ (L, B), خدا تعالیٰ (R).
+- **The LORD's anointed** (4.20): خداوند کا ممسوح.
+- **Address**: God is always تو. God's "Do not fear" to the speaker is نہ ڈر (L), نہ ڈرو (B, R).
 
 ### Ezekiel
 
