@@ -1501,15 +1501,29 @@ their pull requests merge in any order.
 
 ### Nahum
 
-Not drafted yet.
+- Names: ناحوم القوشی, نینوہ, نو امون (Thebes), کوش, فوط, لوبی.
+- Avenging انتقام لینے والا, jealous غیور; "slow to anger" قہر میں دھیما, as in Exodus 34:6.
+- 2:1 follows Isaiah 52:7: خوشخبری لانے والے کے قدم.
+- Nineveh as a woman (chapter 3) takes feminine verbs; تو (L), تم (B, R).
+- Locusts as in Joel: پھدکنے والی, غول والی ٹڈی.
+- Chapter 2 is numbered as in the Hebrew (2:1 is English 1:15).
 
 ### Habakkuk
 
-Not drafted yet.
+- Names: حبقوق, کسدی (R بابلی), تیمان, کوہ فاران, کوشان, مدیان.
+- 1:5 is close to Acts 13:41; 2:14 follows Isaiah 11:9; 3:19 follows Psalm 18:34.
+- 2:4: صادق اپنی وفاداری سے جیتا رہے گا. The New Testament quotations say ایمان, for the Greek word.
+- Woe افسوس (L, B), کتنا برا حال ہو گا (R); taunt song مثل (L), مذاق کا گیت.
+- Chapter 3 music notes as in the Psalms: سلاہ, شجایونوت, میر مغنی کے لیے (L), موسیقی کے رہنما کے لیے (B).
+- The prophet speaks to God with تو at every level.
 
 ### Zephaniah
 
-Not drafted yet.
+- Names: صفنیاہ بن کوشی, جدلیاہ, امریاہ, کریتی; Fish Gate مچھلی پھاٹک, Second Quarter دوسرا محلہ, the Mortar اوکھلی (translated).
+- Day of the Lord near: نزدیک (L, R), سر پر آ پہنچا (B), as in Joel and Obadiah.
+- Idol-priests بت پرست پجاری; priests of the Lord کاہن. "Their king" in 1:5 is kept as بادشاہ.
+- Desert owl جنگلی الو, hedgehog خارپشت. Purified lip ہونٹ (L), زبان (B, R).
+- Jerusalem and Zion are addressed as feminine at L and B, as people (plural) at R.
 
 ### Haggai
 
