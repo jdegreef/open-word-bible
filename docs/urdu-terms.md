@@ -1199,7 +1199,23 @@ Not drafted yet.
 
 ### Ezra
 
-Not drafted yet.
+- Cyrus خورس; Darius دارا; Ahasuerus اخسویرس; Artaxerxes ارتخششتا; Esarhaddon
+  اسرحدون; Osnappar اسنفر; Sheshbazzar شیس بضر; Mithredath متردات; Zerubbabel
+  زربابل; Jeshua یشوع; Jozadak یوصدق; Rehum رحوم; Shimshai شمسی; Tattenai تتنی;
+  Shethar-bozenai شتر بوزنی; Haggai حجی; Ecbatana اخمتا; Susa سوسن; Ahava اہاوا.
+- List names (chapter 2 and Nehemiah 7): Parosh پرعوس, Pahath-moab پخت موآب, Bigvai
+  بگوی, Azgad عزجاد, Hashum حاشوم, Pashhur فشحور, Kadmiel قدمی ایل, and so on; use
+  the same spellings in Nehemiah.
+- "Sons of X" in lists: بنی X (L), X کی اولاد (B, R; R also X کے خاندان سے).
+- Sons of the exile: جلاوطنی کے لوگ/بیٹے (L), جلاوطنی سے لوٹے ہوئے لوگ (B), جلاوطنی سے
+  واپس آئے ہوئے لوگ (R). Captivity: اسیری (L, B).
+- Beyond the River: دریا پار (L), دریا پار کا صوبہ (B), دریائے فرات کے مغرب کا صوبہ (R).
+- Decree: حکم (L), فرمان (B), حکم (R). Tribute, tax, toll: خراج، محصول، چنگی; R ٹیکس.
+- Scribe: فقیہ for Ezra (R شریعت کا استاد); منشی for a court secretary.
+- Tirshatha: ترشاتا (L), حاکم (B, R). Temple servants (Nethinim): ہیکل کے خادم.
+- "The hand of God on": خدا کا ہاتھ (L, B), خدا کی مدد (R).
+- Daric درہم; mina منا; 100 kors about 22,000 litres.
+- Festival of Booths: عید خیام (L, B), جھونپڑیوں کی عید (R), as in Leviticus.
 
 ### Nehemiah
 
