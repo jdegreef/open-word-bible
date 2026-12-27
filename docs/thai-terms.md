@@ -2927,3 +2927,45 @@ Reviewer questions for 2 Samuel:
 8. David's song (22) parallels Psalm 18. Should the two be worded
    alike where the Hebrew is the same, once Psalms is drafted?
 
+
+### Jonah
+
+Drafted ahead of the books between it and 2 Samuel. Follows the 1 and 2
+Samuel conventions (divine_name span, foreign kings plain at every level).
+
+Register: God speaks to Jonah as เรา / เจ้า. Jonah prays as ข้าพระองค์,
+through the whole psalm (chapter 2) as well, though its first line speaks
+about God; he speaks to the sailors as ข้าพเจ้า (L, B) / ผม (R), and they
+call him ท่าน. The captain scolds him as เจ้า and says พระของเจ้า for "your
+god". The sailors speak of gods in plain words until 1:14, where they pray
+to the LORD by name and take the prayer register.
+
+| English | Thai | Where |
+| --- | --- | --- |
+| Jonah son of Amittai | โยนาห์บุตรอามิททัย (L, B) / ลูกชายของอามิททัย (R) | 1:1 |
+| Tarshish; Joppa | ทารชิช; ยัฟฟา | 1:3, 4:2 |
+| the great city | เมืองใหญ่นั้น (L) / มหานครนั้น (B) / เมือง...อันยิ่งใหญ่ (R) | 1:2, 3:2, 4:11 |
+| from the presence of the LORD | จากเบื้องพระพักตร์ + span (L, B) / หนีไปจาก + span (R) | 1:3, 1:10 |
+| hurl | เหวี่ยง (L, B) / โยน, ซัด (R) | 1 |
+| evil (the book's key word) | ความชั่ว, เหตุร้าย (L) / ความชั่วร้าย, ภัยพิบัติ (B) / สิ่งชั่วร้าย, ความเดือดร้อน (R) | throughout |
+| cast lots | จับสลาก | 1:7 |
+| God of heaven | พระเจ้าของฟ้าสวรรค์ (L) / พระเจ้าแห่งสวรรค์ (B, R) | 1:9 |
+| fear the LORD | ยำเกรง (L, B) / นมัสการ, เกรงกลัวและเคารพ (R); terror is กลัว | 1:9, 1:16 |
+| appointed | ทรงกำหนด (L, B) / ทรงส่ง (R) | 2:1, 4:6-8 |
+| great fish | ปลาใหญ่ (L, B) / ปลาตัวใหญ่มหึมา (R) | 2 |
+| Sheol | แดนคนตาย (L, B) / หลุมศพ (R) | 2:3 |
+| the pit | หลุมลึก (L, B) / หลุมศพ (R) | 2:7 |
+| overturned | ถูกพลิกคว่ำ (L, R) / ถูกคว่ำทำลาย (B) | 3:4 |
+| relent | ทรงเปลี่ยนพระทัย | 3:9-10, 4:2 |
+| hesed | ความรักมั่นคง (L) / ความรักอันซื่อสัตย์ (B, R) | 2:9, 4:2 |
+| the plant (qiqayon) | พืช (L, B) / ต้นไม้ใบดก (R) | 4 |
+
+Reviewer questions for Jonah:
+
+1. Sheol is แดนคนตาย at B here, following the English, where Genesis and
+   2 Samuel have หลุมศพ at B. Which should hold for the Psalms and prophets?
+2. "Overturned" (3:4) keeps both senses of the Hebrew with ถูกพลิกคว่ำ. Does
+   a Thai reader hear "destroyed" clearly enough?
+3. Jonah says ข้าพระองค์ from the first line of his psalm. Is that better
+   than ข้าพเจ้า for the lines that speak about God?
+4. The plant is not named. Would readers expect ต้นละหุ่ง?
