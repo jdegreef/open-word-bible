@@ -1408,7 +1408,16 @@ Not drafted yet.
 
 ### Hosea
 
-Not drafted yet.
+- Names: ہوسیع بن بیری, جمر, دبلائم, یزرعیل, یاہو, بیت آون (آون), جلجال, جبعہ, مصفاہ, ادمہ, ضبوئیم, شلمن, بیت اربیل, عکور.
+- The children: لورحامہ and لوعمی (L); رحم سے محروم and میری قوم نہیں (B, R). 2:3 عمی, رحامہ (L); میری قوم, جن پر رحم ہوا (B, R).
+- Children of the living God زندہ خدا کے فرزند, setting alternative بیٹے (as Romans 9:26).
+- Prostitution زناکاری (L, B), بے وفائی (R); adultery حرام کاری (L, B); a prostitute کسبی; lovers عاشق.
+- Loyal love شفقت (L), اٹل محبت (B), وفادار محبت (R); in 6:4 B plain محبت, since it vanishes like dew.
+- Knowledge of God خدا کا علم (L), خدا کی پہچان (B). Compassion رحم.
+- Betroth منگیتر بنانا (L, B), دلہن بنانا (R). My husband میرا شوہر, my baal میرا بعل.
+- The Baals بعلیم (L, B), بعل دیوتا (R). Calf idol بچھڑا.
+- 10:8 matches Luke 23:30; 13:14 ڈنک matches 1 Corinthians 15:55.
+- God to Hosea and to Israel as a woman or child تو; to the people تم (B, R).
 
 ### Joel
 
