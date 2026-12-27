@@ -1197,7 +1197,7 @@ what is not here.
 | altar; altar of burnt offering | bagadi; bagadin hadayar ƙonawa | |
 | house of the LORD; temple | gidan `{{divine_name:UBANGIJI|Yahweh}}`; Haikali | |
 | high place, high places | masujadar kan tudu, masujadan kan tuddai ? | |
-| Asherah poles; pillar (sacred stone) | ginshiƙan Ashera; dutsen alʼada ? (masc.) | memorial stones: duwatsun tunawa |
+| Asherah poles; pillar (sacred stone) | ginshiƙan Ashera; dutsen tsafi, duwatsun tsafi ? | Jacob's stones and other memorials: dutsen tunawa |
 | idol; carved image; cast image | gunki, gumaka; sassaƙaƙƙen gunki; gunkin zubi | |
 | burnt offering; sin offering; guilt offering | hadayar ƙonawa; hadayar zunubi; hadayar laifi | |
 | peace offering; grain offering; drink offering | hadayar salama; hadayar hatsi; hadaya ta sha | |
@@ -1223,7 +1223,7 @@ what is not here.
 | Source / English | Hausa | Note |
 |---|---|---|
 | children/sons of Israel | ʼyaʼyan Israʼila (L); Israʼilawa (B, R) | no gender span: ʼyaʼya reads both ways |
-| tribe; clan; father's house, family | kabila; dangi (L "kabilar gida" where it must differ); gidan uba, iyali | |
+| tribe; clan; father's house, family | ƙabila; dangi; gidan uba, iyali | |
 | elders; leader; officials, princes | dattawa; shugaba; hakimai, shugabanni | |
 | judge (Judges) | alƙali, alƙalai | book title Mahukunta |
 | sojourner, outsider; foreigner | baƙo, baƙi; baren ƙasa | yi baƙunci for the verb |
@@ -1244,6 +1244,31 @@ what is not here.
 | fathered | ya haifi (L, B); shi ne mahaifin (R) | |
 | Hebrew "and it came about" | Ya zama kuwa (L); dropped or "Sai", "Wata rana" (B, R) | |
 | "behold, look" (hinneh) | ga shi (kuwa) (L); by sense (B, R) | |
+
+### Settled with Genesis
+
+| English | Hausa | Note |
+|---|---|---|
+| the flood; Noah's ark | rigyawa ?; jirgi | "rigyawa" as in Matthew 24; it can also mean a quarrel |
+| kind (Genesis 1); be fruitful and multiply | jinsi; ku hayayyafa, ku yawaita | |
+| creeping things; livestock; wild animals | masu rarrafe; dabbobin gida; namun jeji | |
+| Here I am | Ga ni (L); Ga ni nan (B); Naʼam, ga ni nan (R) | |
+| birthright; bride-price | haƙƙin ɗan fari; sadaki | |
+| gathered to his people | aka tara shi ga mutanensa (L, B); ya tafi wurin kakanninsa (R) | |
+| be cut off from his people | a datse shi daga cikin mutanensa | |
+| call on the name of | kira bisa sunan (L); kira ga sunan (B); yi adduʼa ga (R) | |
+| bow down (to a person); worship | rusuna; yi sujada | |
+| everlasting covenant | madawwamin alkawari (L); alkawari na har abada (B, R) | |
+| company of peoples; nations | taron jamaʼu; alʼummai | |
+| household gods (teraphim) | allolin gida (L, B); gumaka (R) | |
+| an abomination | abin ƙyama | |
+| pit, cistern; well; spring; jar | rami; rijiya; maɓuɓɓuga; tulu | |
+| sackcloth | tufafin buhu | |
+| slow to anger | mai jinkirin fushi (L); marar saurin fushi (B, R) | |
+| relent (of God) | janye (L, B); canza nufi (R) | |
+| Rephaim; Anakim; Nephilim | Refayawa; Anakawa; Nefilim | |
+| Havilah; Abel | Hawila; Habila | |
+| Potiphar; Potiphera | Fotifar; Foti-Fera | |
 
 ### Measures
 
