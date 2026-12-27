@@ -1534,7 +1534,13 @@ their pull requests merge in any order.
 
 ### Zechariah
 
-Not drafted yet.
+- Names: زکریاہ بن برکیاہ بن عیدو, دارا, یشوع, زربابل, خلدی, طوبیاہ, یدعیاہ, یوسیاہ بن صفنیاہ, حلم, حین, شراضر, رجم ملک, حدراک, ہدد رمون, آضل, سنعار; months سباط, کسلیو.
+- The Branch شاخ, as in Jeremiah 23:5. The satan شیطان (L), الزام لگانے والا (B, R), as in Job.
+- The angel speaks to Zechariah with تو (L), تم (B, R); Zechariah calls him میرے آقا.
+- Quoted in the New Testament: 9:9 (Matthew 21:5, John 12:15), 11:12-13 (Matthew 27:9), 12:10 (John 19:37), 13:7 (Matthew 26:31). Key words match.
+- Staffs کرم (Favor) and اتحاد (Union); cup of reeling لڑکھڑا دینے والا پیالہ; living water زندگی کا پانی.
+- Festival of Booths عید خیام (L, B), جھونپڑیوں کی عید (R). Holy to the Lord کے لیے مقدس, as in Exodus 28:36.
+- Scroll in 5:2: metres by default, ہاتھ in the original-units setting.
 
 ### Malachi
 
