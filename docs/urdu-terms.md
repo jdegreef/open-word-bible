@@ -1461,7 +1461,14 @@ their pull requests merge in any order.
 
 ### Amos
 
-Not drafted yet.
+- Names: عاموس, تقوع, امصیاہ, قیر, بیت عدن, قریوت, کلنہ, لودبار, قرنیم, ہرمون, بیر سبع, سکوت, کیوان.
+- "For three transgressions ... and for four": تین سرکشیوں کے سبب سے، بلکہ چار کے سبب سے، میں اسے نہ پھیروں گا (L), جرموں ... سزا نہیں روکوں گا (B), بار بار گناہ کیا ہے (R).
+- Fortresses قلعے; the one who holds the scepter عصا تھامنے والا; war cry للکار.
+- Seek me and live: میرے طالب ہو اور جیتے رہو (L, B), مجھے ڈھونڈو، تو تم زندہ رہو گے (R).
+- The gate as court: پھاٹک (L), عدالت (B, R).
+- Pleiades ثریا, Orion جبار (as in Job); plumb line ساہول; seer غیب بین.
+- 9:11 fallen booth of David: گرے ہوئے خیمے, as in Acts 15:16.
+- God to Amos: تو (L), تم (B, R).
 
 ### Obadiah
 
