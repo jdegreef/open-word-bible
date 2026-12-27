@@ -1519,7 +1519,11 @@ their pull requests merge in any order.
 
 ### Zephaniah
 
-Not drafted yet.
+- Names: صفنیاہ بن کوشی, جدلیاہ, امریاہ, کریتی; Fish Gate مچھلی پھاٹک, Second Quarter دوسرا محلہ, the Mortar اوکھلی (translated).
+- Day of the Lord near: نزدیک (L, R), سر پر آ پہنچا (B), as in Joel and Obadiah.
+- Idol-priests بت پرست پجاری; priests of the Lord کاہن. "Their king" in 1:5 is kept as بادشاہ.
+- Desert owl جنگلی الو, hedgehog خارپشت. Purified lip ہونٹ (L), زبان (B, R).
+- Jerusalem and Zion are addressed as feminine at L and B, as people (plural) at R.
 
 ### Haggai
 
