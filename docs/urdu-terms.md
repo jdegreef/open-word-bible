@@ -1106,7 +1106,39 @@ Not drafted yet.
 
 ### 2 Kings
 
-Not drafted yet.
+- Names: Jehoram/Joram یہورام/یورام; Mesha میسا; Gehazi جیحازی; Naaman نعمان;
+  Athaliah عتلیاہ; Joash/Jehoash یوآس/یہوآس; Jehoiada یہویدع; Jehoahaz یہوآخز;
+  Amaziah امصیاہ; Azariah/Uzziah عزریاہ/عزیاہ; Menahem مناحم; Pekahiah فقحیاہ;
+  Pekah فقح; Hoshea ہوسیع; Jotham یوتام; Ahaz آخز; Hezekiah حزقیاہ; Manasseh
+  منسی; Amon امون; Josiah یوسیاہ; Eliakim الیاقیم; Jehoiakim یہویقیم;
+  Jehoiachin یہویاکین; Mattaniah متنیاہ; Zedekiah صدقیاہ; Gedaliah جدلیاہ;
+  Isaiah son of Amoz یسعیاہ بن آموص; Hilkiah خلقیاہ; Shaphan سافن; Huldah خلدہ;
+  Shebna شبناہ; Joah یوآخ; Ishmael son of Nethaniah اسماعیل بن نتنیاہ.
+- Foreign rulers and officers: Pul پول; Tiglath-pileser تگلت پلاسر; Shalmaneser
+  سلمنسر; Sennacherib سنحیریب; Esarhaddon اسرحدون; Tirhakah ترہاقہ; Neco نکوہ;
+  Berodach-baladan برودک بلدان; Nebuchadnezzar نبوکدنضر; Nebuzaradan نبوزرادان;
+  Evil-Merodach اویل مردوک. Tartan ترتان, Rab-saris رب سارس, Rabshakeh ربشاقی
+  (L); سپہ سالار, درباریوں کا سردار, اعلیٰ افسر (B); R اسوری سالار for the last.
+- Places: Assyria اسور; Halah خلح; Habor خابور; Gozan جوزان; Medes مادی; Cuthah
+  کوتہ; Sepharvaim سفروائم; Lachish لکیس; Libnah لبناہ; Nineveh نینوہ; Riblah
+  ربلہ; Topheth توفت; Valley of Ben-hinnom بن ہنوم کی وادی; Mizpah مصفاہ.
+- Gods: Baal-zebub بعل زبوب; Rimmon رمون; Nehushtan نحشتان; Succoth-benoth سکات
+  بنات; Nergal نیرگل; Ashima اسیما; Adrammelech ادرملک; Anammelech عنملک; Nisroch
+  نسروک.
+- Chaldeans: کسدی (L, B), بابلی (R).
+- Exile: جلاوطن کرنا (L, B), قیدی بنا کر لے جانا (R).
+- "Pass through the fire": آگ میں سے گزارا (L, B), قربانی کے طور پر آگ میں جلایا (R).
+- "Book of the law": شریعت کی کتاب (L, B), خداوند کی تعلیم کی کتاب (R).
+- Fear the LORD, of worship in chapter 17: خوف ماننا (L, B), عبادت کرنا (R).
+- Captain of the guard: پہرے داروں کا سردار (L), محافظ دستے کا سردار (B, R).
+- Disaster (ra'ah): بلا (L), آفت (B, R).
+- "Chariots of Israel and its horsemen": اسرائیل کے رتھ اور اس کے سوار.
+- Units: 10 talents about 340 kg; 100 talents 3,400 kg; 300 talents 10 tonnes;
+  1,000 talents 34 tonnes; seah about 7 litres.
+- Address: petitioners, servants and Hezekiah's officials say آپ to Elisha,
+  Isaiah and the Assyrian officer; the Assyrian messages to Hezekiah are
+  deliberately rude and use تو (L) and تم (B, R).
+- Chapter 12 follows the Hebrew verse numbers.
 
 ### 1 Chronicles
 
