@@ -1421,7 +1421,20 @@ their pull requests merge in any order.
 
 ### Daniel
 
-Not drafted yet.
+- Names: دانی ایل (بیلطشضر), حننیاہ (سدرک), میسائیل (میسک), عزریاہ (عبدنجو), بیلشضر, دارا, اخسویرس, خورس, جبرائیل, میکائیل, سوسن, اولائی نہر, دجلہ.
+- Son of man: 7:13 ابن آدم کی مانند (L, B), so the Gospels' title is heard; R انسان جیسا. God's messenger to Daniel, 8:17: اے آدم زاد.
+- Ancient of Days: قدیم الایام (L, B); وہ جو ازل سے ہے (R).
+- Most High God خدا تعالیٰ (all levels); Most High حق تعالیٰ (L, B), خدا تعالیٰ (R); God of heaven آسمان کا خدا.
+- Holy ones قدوسی (L), مقدس لوگ (B, R); as angels in chapters 4 and 8 قدوسی (L, B), مقدس فرشتہ or مقدس ہستی (R).
+- Seventy sevens ستر ہفتے (L, B); سات سات کے ستر دور (R).
+- Time, times and half a time: ایک زمانہ، زمانوں اور آدھے زمانہ (as Revelation 12:14); R ساڑھے تین زمانے.
+- Abomination of desolation, as Matthew 24:15: اجاڑنے والی مکروہ چیز (L), مکروہ چیز جو تباہی لاتی ہے (B), خوفناک چیز جو تباہی لاتی ہے (R).
+- Regular offering دائمی قربانی (L, B), ہر روز کی قربانیاں (R).
+- Prince (angelic) حاکم (L, B), حکمران فرشتہ (R). Beautiful land خوب صورت سرزمین.
+- Those who have insight صاحب بصیرت (L), دانش مند (B), دانش مند رہنما (R).
+- Writing on the wall: منے، منے، تقیل اور فرسین; singular فریس.
+- Interpretation تعبیر (L), مطلب (B at times, R). Satraps صوبے دار, prefects ناظم, governors حاکم.
+- Address: subjects to the king تو (L), آپ (B, R); kings and angels to Daniel تو (L), تم (B, R).
 
 ### Hosea
 
