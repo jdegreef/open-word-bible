@@ -1493,7 +1493,12 @@ Not drafted yet.
 
 ### Habakkuk
 
-Not drafted yet.
+- Names: حبقوق, کسدی (R بابلی), تیمان, کوہ فاران, کوشان, مدیان.
+- 1:5 is close to Acts 13:41; 2:14 follows Isaiah 11:9; 3:19 follows Psalm 18:34.
+- 2:4: صادق اپنی وفاداری سے جیتا رہے گا. The New Testament quotations say ایمان, for the Greek word.
+- Woe افسوس (L, B), کتنا برا حال ہو گا (R); taunt song مثل (L), مذاق کا گیت.
+- Chapter 3 music notes as in the Psalms: سلاہ, شجایونوت, میر مغنی کے لیے (L), موسیقی کے رہنما کے لیے (B).
+- The prophet speaks to God with تو at every level.
 
 ### Zephaniah
 
