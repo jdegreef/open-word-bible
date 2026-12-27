@@ -1375,7 +1375,24 @@ Not drafted yet.
 
 ### Ezekiel
 
-Not drafted yet.
+- **Ezekiel**: حزقی ایل. **Son of man** (God's address to him): اے آدم زاد at every level; the reason is given once, at 2.1.
+- **God to Ezekiel**: تو (L), تم (B, R). God speaking: کہا (L, R), فرمایا (B). The guide with the measuring reed (chapters 40-48) is an ordinary "man": کہا at every level.
+- **Kebar**: دریائے کبار (L), نہر کبار (B, R). **Living creatures**: جاندار. **Cherubim**: کروبی. **Vault**: گنبد. **Likeness**: شبیہ. **Glory**: جلال.
+- **God's Spirit** روح is masculine; the spirit of the creatures and the "new spirit" are feminine.
+- **The hand of the LORD**: خداوند کا ہاتھ (L, B), خداوند کی قدرت (R).
+- **House of rebellion**: باغی گھرانا (L, B), ایسے لوگ جو حکم ماننے سے انکار کرتے ہیں (R).
+- **You will know that I am the LORD**: جان لو گے کہ میں خداوند ہوں.
+- **Abominations**: مکروہ کام (L), گھناؤنے کام (B, R). **Filthy idols**: گندے بت (L), بت (B, R).
+- **Watchman**: نگہبان. **Bear iniquity**: اپنی بدکاری اٹھانا (L), اپنے گناہ کا نتیجہ بھگتنا (B, R).
+- **Prince** (chapters 34-48): حاکم (L, B), حکمران (R). **Gog, Magog**: جوج, ماجوج. **Chief prince**: سردار حاکم (L, B), سب سے بڑا حکمران (R).
+- **Oholah, Oholibah**: اہولہ, اہولیبہ. **Thebes**: نو. **Syene**: اسوان.
+- **The temple in the vision**: گھر (L), ہیکل (B, R). **Sanctuary**: مقدس. **Most holy place**: پاک ترین مقام.
+- **Temple parts**: gate پھاٹک, court صحن, porch برآمدہ, jambs چوکھٹ کے بازو (L, B) / کھمبے (R), alcove کوٹھڑی, chambers حجرے (L, B) / کمرے (R), side chambers پہلو کے کمرے, separate area الگ احاطہ, altar hearth آتش دان, altar ledge کرسی (L, B) / چھجا (R).
+- **Contribution of land** (45, 48): نذرانہ (L), خاص حصہ (B), خاص علاقہ (R).
+- **Long cubit**: chapters 40-48 use a cubit of a cubit and a handbreadth, about 53 cm, so the metric values there are larger than in other books (100 cubits is about 53 metres). A reed is six of these cubits.
+- **Bath**: بتھ. **Kor**: کر. **Homer**: حومر. **Ephah**: ایفہ. **Hin**: ہین.
+- **Sea names**: بڑا سمندر (L, B), بحیرہ روم (R); the Dead Sea بحیرہ مردار.
+- **The LORD Is There** (48.35): خداوند وہاں ہے.
 
 ### Daniel
 
