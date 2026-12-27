@@ -1315,7 +1315,15 @@ Not drafted yet.
 
 ### Ecclesiastes
 
-Not drafted yet.
+- **Qoheleth**: قوہلت (L), معلم (B, R).
+- **Breath** (the key word): سانس, feminine, at every level: سب کچھ سانس [ہے] (L), سب کچھ ایک سانس ہے (B), سانس کی طرح ہے (R). "Breath of breaths" سانسوں کی سانس (L), سانس ہی سانس (B), کچھ بھی قائم نہیں رہتا (R). Not باطل.
+- **Chasing wind**: ہوا کا پیچھا (L), ہوا کے پیچھے بھاگنا (B), ہوا کو پکڑنے کی کوشش (R).
+- **Under the sun**: سورج کے نیچے (L, B), یہاں زمین پر or اس دنیا میں (R). Under the heavens آسمان کے نیچے.
+- **Other refrains**: toil محنت (B سخت محنت); gain نفع (R فائدہ); portion حصہ; vexation رنج; fate انجام; madness دیوانگی (R پاگل پن); evil task برا کام (L), دکھ بھرا کام (B).
+- **"I said in my heart"**: میں نے اپنے دل میں کہا (L, B), میں نے اپنے آپ سے کہا (R).
+- **Fear God**: ڈرنا (L), خوف رکھنا (B), گہری تعظیم (R).
+- **Address**: the reader is تو at L and تم at B and R; the land (10.16-17) is تو.
+- **"The man who is good before him"** (2.26, 7.26): جو خدا کو پسند آتا ہے (B).
 
 ### Song of Songs
 
