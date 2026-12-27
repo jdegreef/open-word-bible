@@ -477,3 +477,9 @@ chapter, with headings and summaries); Jude drafted 2026-12-22 (all 1 chapter,
 with headings and summaries); Revelation drafted 2026-12-22 (all 22 chapters,
 with headings and summaries). The New Testament is complete in draft. One book
 per pull request.
+
+The Old Testament began 2026-12-27 with Ruth, whose pull request also settles
+the Old Testament's shared terms and names (`docs/hausa-terms.md` §33). Which
+books are drafted is in the records themselves
+(`.claude/skills/check-book-before-translating/coverage.py`), so that books
+drafted in parallel do not all edit this section.
