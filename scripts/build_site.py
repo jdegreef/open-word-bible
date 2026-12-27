@@ -10293,7 +10293,7 @@ def login_page(lang="en"):
 </div>
 <label for="email">{l("email")}</label>
 <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="login-error">
-<div class="pw" data-for="sign-in sign-up">
+<div class="pw" data-for="sign-in">
 {_password_field(lang, "password", l("password"), "current-password")}
 </div>
 <p class="form-error" id="login-error" role="alert"></p>
@@ -10377,23 +10377,27 @@ def handoff_page(lang="en"):
 
 
 def reset_page(lang="en"):
-    """Choosing a new password, from the link in a reset email
-    (#token=); web/account.js runs it. Not indexed."""
+    """Choosing a password, from the link in a reset email (#token=) or in
+    the one that confirms a new account (#new=); web/account.js runs it. Not
+    indexed."""
     def r(key):
         return t(lang, "reset." + key)
+
+    def modes(reset, sign_up):
+        return f'<span data-for="reset">{reset}</span><span data-for="sign-up" hidden>{sign_up}</span>'
 
     body = f"""
 <section class="auth" id="reset">
 <div data-view="form" hidden>
 <header class="auth-head">
 {MARK}
-<h1>{r("title")}</h1>
-<p class="auth-dek">{r("dek")}</p>
+<h1>{modes(r("title"), t(lang, "login.title_sign_up"))}</h1>
+<p class="auth-dek" data-for="reset">{r("dek")}</p>
 </header>
 <form class="auth-card" id="reset-form" novalidate>
 {_password_field(lang, "new-password", r("new_password"), "new-password")}
 <p class="form-error" id="reset-error" role="alert"></p>
-<button class="button wide" type="submit">{r("submit")}</button>
+<button class="button wide" type="submit">{modes(r("submit"), t(lang, "login.submit_sign_up"))}</button>
 </form>
 </div>
 <div class="auth-card auth-message" data-view="done" hidden>

@@ -23,6 +23,13 @@
     } catch (e) { /* storage blocked: signed in for this page only */ }
   }
 
+  // Signed in: the account is saved, and what another account left in this
+  // browser is put aside before any page reads it (OWBDevice in web/site.js).
+  function signInAs(data) {
+    store({ token: data.token, user: data.user });
+    window.OWBDevice.claim();
+  }
+
   // A path on this site to go back to, or "": never //host, /\host or
   // control characters (the API checks the same before putting one in a
   // link), and never the sign-in pages themselves.
@@ -179,8 +186,7 @@
       root.querySelectorAll("[data-mode-link]").forEach(function (a) {
         a.href = href(a.getAttribute("data-mode-link"));
       });
-      form.password.autocomplete = m === "sign-up" ? "new-password" : "current-password";
-      form.password.required = m !== "reset";
+      form.password.required = m === "sign-in";
       document.title = root.querySelector('h1 [data-for="' + m + '"]').textContent + titleTail;
       showView(root, "form");
       say("");
@@ -202,7 +208,7 @@
     window.addEventListener("popstate", function () { setMode(modeFromUrl()); });
 
     function signedIn(data) {
-      store({ token: data.token, user: data.user });
+      signInAs(data);
       goOn();
     }
 
@@ -243,14 +249,15 @@
         send("/api/auth/reset", { email: email, lang: LANG }, "sent_reset", submit);
         return;
       }
-      if (!password || (mode === "sign-up" && password.length < 8)) {
-        say(mode === "sign-up" ? T.weak_password : T.invalid_credentials, "password");
-        form.password.focus();
+      // The password is chosen from the link (resetPage), so only the
+      // address's owner can set it.
+      if (mode === "sign-up") {
+        send("/api/auth/sign-up", { email: email, lang: LANG, redirect: redirectParam() }, "sent_sign_up", submit);
         return;
       }
-      if (mode === "sign-up") {
-        send("/api/auth/sign-up", { email: email, password: password, lang: LANG, redirect: redirectParam() },
-          "sent_sign_up", submit);
+      if (!password) {
+        say(T.invalid_credentials, "password");
+        form.password.focus();
         return;
       }
       busy(submit, true);
@@ -304,9 +311,23 @@
         .catch(function (err) { note.textContent = err.message; resend.disabled = false; });
     });
 
-    // Google: the API sends the browser to Google and back to #google=.
+    // Google: the API sends the browser to Google and back to
+    // #google=<secret>.<nonce>. The nonce is made here and kept here, so a
+    // link someone else made, which would sign this reader in to their
+    // account, is refused.
+    var STARTED = "owb.google";
+    function googleNonce() {
+      var nonce = toB64(crypto.getRandomValues(new Uint8Array(24)));
+      try { localStorage.setItem(STARTED, nonce); } catch (e) { /* blocked: coming back will be refused */ }
+      return nonce;
+    }
+    function startedHere(nonce) {
+      var mine = null;
+      try { mine = localStorage.getItem(STARTED); localStorage.removeItem(STARTED); } catch (e) { /* blocked */ }
+      return !!mine && mine === nonce;
+    }
     document.getElementById("google").addEventListener("click", function () {
-      var q = new URLSearchParams({ lang: LANG });
+      var q = new URLSearchParams({ lang: LANG, nonce: googleNonce() });
       if (redirectParam()) q.set("redirect", redirectParam());
       location.href = API + "/api/auth/google/start?" + q.toString();
     });
@@ -321,9 +342,9 @@
 
     // Arriving from an email (#token=...): the link is used only when the
     // reader presses Finish, so a scanner that opens it does not use it up.
-    // From Google (#google=...) it is used at once. Either way the secret
+    // From Google (#google=...) it is used at once, if this browser asked. Either way the secret
     // leaves the address bar at once and stays in this page.
-    var m = /^#(token|google|error)=([\w-]+)$/.exec(location.hash);
+    var m = /^#(token|google|error)=([\w-]+)(?:\.([\w-]+))?$/.exec(location.hash);
     if (m) {
       try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* ignore */ }
     }
@@ -344,7 +365,8 @@
       finish.addEventListener("click", function () { redeem(m[2], finish); });
       finish.focus();
     } else if (m && m[1] === "google") {
-      redeem(m[2]);
+      if (startedHere(m[3])) redeem(m[2]);
+      else say(T.google_failed);
     } else if (m && m[1] === "error") {
       say(T[m[2]] || T.error);
     } else if (saved() && mode !== "reset") {
@@ -396,20 +418,25 @@
     // Another account: sign out here, then sign in and come back.
     document.getElementById("handoff-other").addEventListener("click", function () {
       var back = PREFIX + "/login/?redirect=" + encodeURIComponent(location.pathname + location.search);
-      api("/api/auth/sign-out", { method: "POST" }, T).catch(function () { /* signed out here anyway */ })
-        .then(function () { store(null); location.replace(back); });
+      window.OWBDevice.signOut().then(function () { location.replace(back); });
     });
     go.focus();
   }
 
-  // Choosing a new password from a reset link.
+  // Choosing a password from a link: a reset (#token=), or a new account's
+  // first one (#new=), which also creates the account.
   function resetPage(root) {
     var T = JSON.parse(document.getElementById("login-text").textContent);
-    var m = /^#token=([\w-]+)$/.exec(location.hash);
+    var m = /^#(token|new)=([\w-]+)$/.exec(location.hash);
     passwordToggles(root, T);
     if (!m) { showView(root, "missing"); return; }
-    var secret = m[1];
-    try { history.replaceState(null, "", location.pathname); } catch (e) { /* ignore */ }
+    var secret = m[2], kind = m[1] === "new" ? "sign-up" : "reset";
+    root.querySelectorAll("[data-for]").forEach(function (n) { n.hidden = n.getAttribute("data-for") !== kind; });
+    if (kind === "sign-up") {
+      document.title = document.title.replace(/^.*?(?= · )/, root.querySelector('h1 [data-for="sign-up"]').textContent);
+      if (redirectParam()) root.querySelector('[data-view="done"] .button').href = redirectParam();
+    }
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* ignore */ }
     showView(root, "form");
     var form = document.getElementById("reset-form");
     var input = document.getElementById("new-password");
@@ -423,7 +450,7 @@
       busy(submit, true);
       api("/api/auth/reset/confirm", { method: "POST", body: { token: secret, password: input.value }, anonymous: true }, T)
         .then(function (data) {
-          store({ token: data.token, user: data.user });
+          signInAs(data);
           document.documentElement.classList.add("signed-in");   // the header's "Sign in" goes
           showView(root, "done");
           root.querySelector('[data-view="done"] .button').focus();
@@ -499,8 +526,8 @@
     });
 
     document.getElementById("sign-out").addEventListener("click", function () {
-      api("/api/auth/sign-out", { method: "POST" }, T).catch(function () { /* already signed out */ })
-        .then(function () { store(null); location.replace(PREFIX + "/"); });
+      busy(this, true);
+      window.OWBDevice.signOut().then(function () { location.replace(PREFIX + "/"); });
     });
 
     // Your data: the account, the bookmarks, highlights, place, plan progress
@@ -553,12 +580,19 @@
       });
     }
     twoClicks(document.getElementById("clear-device"), function () {
-      try { localStorage.removeItem("owb.settings"); localStorage.removeItem("owb.place"); } catch (e) { /* none */ }
-      dangerNote.textContent = T.cleared;
+      var button = document.getElementById("clear-device");
+      busy(button, true);
+      // Changes the account doesn't have yet would be lost: say so instead.
+      window.OWBSync().then(function (synced) {
+        if (!synced && saved()) { busy(button, false); dangerNote.textContent = T.offline; return; }
+        return window.OWBDevice.signOut().then(window.OWBDevice.forgetAll).then(function () {
+          dangerNote.textContent = T.cleared;
+          setTimeout(function () { location.replace(PREFIX + "/"); }, 1200);
+        });
+      });
     });
     twoClicks(document.getElementById("delete-account"), function () {
-      api("/api/me", { method: "DELETE" }, T).then(function () {
-        store(null);
+      api("/api/me", { method: "DELETE" }, T).then(window.OWBDevice.drop).then(function () {
         location.replace(PREFIX + "/");
       }).catch(function (err) { failed(err, dangerNote); });
     });
