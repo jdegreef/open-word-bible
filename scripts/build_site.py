@@ -667,7 +667,7 @@ HUB_LD = {"/articles/": "/articles/", "/terms/": "/terms/", "/stories/": "/stori
 
 def page(lang, title, body, path=None, current="", description="", card="site", card_alt=None,
          translated=LANGUAGES, unlisted=None, head="", alternates=None, indexed=True, og=None, foot="",
-         slim_footer=False):
+         slim_footer=False, body_class=""):
     """A full HTML page in lang. path is the page's URL path without the
     language ("/read/"); pages with one get a canonical link, hreflang links
     to the page in each language in translated (the languages it exists in),
@@ -687,7 +687,7 @@ def page(lang, title, body, path=None, current="", description="", card="site", 
     leaves it out. og is more link-preview tags as (property, value) pairs,
     with og:type among them for a page that is not a website's page (an
     article). foot goes at the top of the footer (a chapter's other
-    languages, chapter_in_languages)."""
+    languages, chapter_in_languages). body_class is the <body>'s class."""
     if path is not None and path in catalog(lang)["seo_titles"]:
         # An index page's <title> says what people search for ("Free Bible
         # reading plans"), where its heading stays the short name.
@@ -760,7 +760,7 @@ def page(lang, title, body, path=None, current="", description="", card="site", 
 <script src="{asset("site.js")}" defer></script>
 <script src="{asset("search.js")}" defer></script>{analytics_tag()}
 </head>
-<body>
+<body{f' class="{body_class}"' if body_class else ""}>
 <a class="skip" href="#main">{t(lang, "skip")}</a>
 {site_header(lang, current, path, here, translated)}
 <main class="wrap" id="main" tabindex="-1">
@@ -773,7 +773,7 @@ def page(lang, title, body, path=None, current="", description="", card="site", 
 """
     if not owb_languages.RTL_READING and not owb_languages.DIGITS:
         return text
-    start = text.index("<body>")
+    start = text.index("<body")
     head, body = text[:start], text[start:]
     if owb_languages.RTL_READING:
         body = isolate_directions(body, owb_languages.direction(lang))
@@ -881,8 +881,14 @@ def site_header(lang, current, path=None, lang_path=None, translated=LANGUAGES):
             f'aria-expanded="false" aria-controls="dd-{key}" data-href="{url(lang, href)}">'
             f'{icon(ICONS[ico])}<span>{label}</span>{icon(ICONS["chevron"], 15, "icon caret")}</button>'
             f'<div class="dropdown {cls}" id="dd-{key}" hidden></div></li>')
-    # On a phone the header keeps search, the gear and the menu; signing in
-    # is the menu's last line (style.css hides the header's button there).
+    # On a phone the header keeps search, the gear and the menu, so the
+    # languages and signing in are the menu's last lines (style.css hides
+    # the header's buttons there). The links are the language menu's own,
+    # copied in by nav_script.
+    items.append(f'<li class="nav-item nav-lang"><details><summary class="nav-link">{icon(ICONS["languages"])}'
+                 f'<span>{t(lang, "footer.languages")}</span><span class="nav-lang-now">{owb_languages.native(lang)}</span>'
+                 f'{icon(ICONS["chevron"], 15, "icon caret")}</summary>'
+                 f'<ul class="prefs-langs" data-copy="lang-pop"></ul></details></li>')
     items.append(f'<li class="nav-signin"><a class="nav-link" href="{url(lang, "/login/")}">'
                  f'{icon(ICONS["user"])}<span>{t(lang, "tools.sign_in")}</span></a></li>')
     return f"""<header class="site"><div class="wrap bar">
@@ -914,6 +920,21 @@ NAV_SCRIPT = r"""(function () {
   "use strict";
   var here = location.pathname.replace(/index\.html$/, "");
   var book = /\/([a-z0-9]{3})\/\d+\/$/.exec(here);
+  // A chapter is drawn in the Reading view (chapter_page). For a reader
+  // whose view is Study, change it here, before web/reader.js starts and
+  // as a rule before the first paint; the test is reader.js firstView's.
+  if (document.body.classList.contains("plain")) {
+    var kept = {}, tip = null;
+    try {
+      kept = JSON.parse(localStorage.getItem("owb.settings") || "{}") || {};
+      tip = localStorage.getItem("owb.tip");
+    } catch (e) { /* no storage: a first visit */ }
+    if ("view" in kept ? !kept.view || kept.view === 4 : tip || /^#v?\d/.test(location.hash)) {
+      document.body.classList.remove("plain", "numbered");
+    } else if ("view" in kept && !kept.verse_numbers) {
+      document.body.classList.remove("numbered");
+    }
+  }
   // The gear menu's settings (build_site.colour_prefs), before its
   // languages; web/site.js, which runs after this, wires them up.
   var prefs = document.getElementById("colour-menu");
@@ -1158,6 +1179,21 @@ def draft_notice(lang):
     before they rely on it. Gone once the chapter is reviewed."""
     return (f'<p class="fine draft-notice">{t(lang, "footer.review")} '
             f'<a href="{ai_article_href(lang)}">{t(lang, "footer.ai_how")}</a></p>')
+
+
+def view_switch(records, lang):
+    """Between a chapter's title and its text: the Reading and Study views as
+    one switch, and, while the chapter is a draft, a short line saying so.
+    The whole notice (draft_notice) stands under the text, so that on a
+    phone the text itself is on the first screen."""
+    ui = catalog(lang)["reader.ui"]
+    draft = (f'<a class="draft-mark" href="{ai_article_href(lang)}">{html.escape(ui["review_status"]["ai_draft"])}</a>'
+             if any(r["status"] == "ai_draft" for r in records) else "")
+    buttons = "".join(f'<button type="button" data-value="{v}" aria-pressed="{"true" if v == "1" else "false"}" '
+                      f'title="{html.escape(ui["hint_view"][int(v)])}">{t(lang, "reader." + name)}</button>'
+                      for v, name in (("1", "reading"), ("0", "study")))
+    return (f'<div class="view-switch"><span class="seg" role="group" aria-label="{t(lang, "reader.view")}" '
+            f'data-setting="view">{buttons}</span>{draft}</div>')
 
 
 def review_status(lang):
@@ -1893,7 +1929,7 @@ def part_name(book, lang):
 
 
 def chapter_book_link(book, lang):
-    """Under a chapter's summary: a link to its book's introduction, where
+    """Under a chapter: a link to its book's introduction, where
     the book has one in lang."""
     if lang not in book_languages(book):
         return ""
@@ -2761,10 +2797,10 @@ def familiar_wordings():
 
 
 def reader_bars(records, lang, source, data):
-    """The rows web/reader.js draws between the title and the text, as it
-    first draws them at the default settings: the Parallel and Interlinear
-    tools (hidden), "When and where" (drawWhenWhere) and the bar of text
-    tools (drawUnsureToggle). Drawn here, they take their room before the
+    """The rows web/reader.js draws around the text, as it first draws them
+    at the default settings: above it the Parallel and Interlinear tools
+    (hidden) and the bar of text tools (drawUnsureToggle), and under it
+    "When and where" (drawWhenWhere), as (above, below). Drawn here, they take their room before the
     first paint, so the text does not jump down when the reader starts (a
     layout shift that failed the speed budget, .github/workflows/lighthouse.yml).
     reader.js replaces each data-ssr row with its own."""
@@ -2775,6 +2811,7 @@ def reader_bars(records, lang, source, data):
 
     esc = html.escape
     rows = ['<div class="view-tools" id="view-tools" hidden></div>']
+    below = ""
     when = data.get("when")
     cards = data["cards"]
     places = len({cards["tokens"][tok] for r in records for tok in r["source"]["tokens"]
@@ -2789,8 +2826,8 @@ def reader_bars(records, lang, source, data):
         if places:
             summary += (f'<span class="ww-places">'
                         f'{esc(rt("when_place") if places == 1 else rt("when_places").replace("{n}", str(places)))}</span>')
-        rows.append(f'<details class="when-where" id="when-where" data-ssr><summary>{summary}</summary>'
-                    f'<div class="ww-body">{body}</div></details>')
+        below = (f'<details class="when-where" id="when-where" data-ssr><summary>{summary}</summary>'
+                 f'<div class="ww-body">{body}</div></details>')
 
     def text_lang(r):
         return lang if lang in r["renderings"] else next(code for code in data["languages"] if code in r["renderings"])
@@ -2805,7 +2842,7 @@ def reader_bars(records, lang, source, data):
     rows.append(f'<div class="unsure-bar" id="unsure-bar" data-ssr{"" if unsure or voiced or poems else " hidden"}>'
                 f'{tool(rt("script_view"), voiced)}{tool(rt("echoes"), poems)}'
                 f'{tool(rt("unsure_toggle").replace("{n}", str(unsure)), unsure)}</div>')
-    return "\n    ".join(rows)
+    return "\n    ".join(rows), below
 
 
 def chapter_page(book, chapter, lang="en"):
@@ -2950,6 +2987,7 @@ def chapter_page(book, chapter, lang="en"):
     presets = (f'<div class="control presets-control"><span>{t(lang, "reader.presets")}</span> '
                f'<span class="seg" role="group" aria-label="{t(lang, "reader.presets")}">{preset_buttons}</span></div>\n'
                f'  <div class="my-presets" id="my-presets" hidden></div>')
+    bars, when_where = reader_bars(records, lang, source, data)
     body = f"""
 <button type="button" class="settings-toggle" id="settings-toggle" aria-expanded="false" aria-controls="settings">
   <span>{t(lang, "reader.settings")}</span> <span class="settings-summary" id="settings-summary"></span>
@@ -2981,20 +3019,22 @@ def chapter_page(book, chapter, lang="en"):
     {chapter_strip(book, chapter, lang)}
     <h1 id="title">{chapter_h1(records, title, lang)}</h1>
     {chapter_summary(book, chapter, records, lang)}
-    {chapter_book_link(book, lang)}
     <p class="print-only print-head" id="print-head"></p>
     <p class="sub">{t(lang, "reader.sub" + suffix)}</p>
-    {draft_notice(lang) if any(r["status"] not in APPROVED for r in records) else ""}
+    {view_switch(records, lang)}
     <p class="notice" id="partial"{"" if partial else " hidden"}>{html.escape(catalog(lang)["reader.ui"]["partial"]) if partial else ""}</p>
     <noscript><p class="notice">{t(lang, "reader.noscript", level=levels["B"])}</p><style>{NOSCRIPT_STYLE}</style></noscript>
     <div class="xr-margin" id="xr-margin"></div>
-    {reader_bars(records, lang, source, data)}
+    {bars}
     <div class="text" id="text">{text}</div>
+    {draft_notice(lang) if any(r["status"] not in APPROVED for r in records) else ""}
     {chapter_notes(records, chapter, lang, words)}
     {chapter_study_html(book, chapter, lang)}
     {chapter_crossrefs_html(records, chapter, lang)}
     {plan_bar(book, chapter, lang)}
     {chapter_turns(book, chapter, lang)}
+    {when_where}
+    {chapter_book_link(book, lang)}
     {verse_page_links(book, chapter, lang)}
     {chapter_passage_links(book, chapter, lang)}
     {interlinear_link(book, chapter, lang) if not partial else ""}
@@ -3030,7 +3070,9 @@ def chapter_page(book, chapter, lang="en"):
                 description=shorten(summary) if summary else t(lang, "meta.chapter_description" + suffix, title=title),
                 alternates=complete, indexed=lang in complete,
                 head=markdown_alternate(chapter_url(book, chapter), lang) if lang in complete else "",
-                foot=chapter_in_languages(book, chapter, lang, complete), slim_footer=True)
+                foot=chapter_in_languages(book, chapter, lang, complete), slim_footer=True,
+                # The view a first visit has (web/reader.js firstView).
+                body_class="plain numbered")
 
 
 # How many cross-references of each verse the chapter page lists as links
@@ -7497,8 +7539,8 @@ def plan_card(plan, lang="en"):
 
 
 # The plans the home page suggests first, where they are offered in its
-# language: a gospel, psalms and the beginning; then any others.
-HOME_PLANS = ("john", "psalms-1-50", "genesis-1-11", "romans", "hebrews")
+# language: a short one on a topic, a gospel and psalms; then any others.
+HOME_PLANS = ("anxiety-5-days", "john", "psalms-1-50", "genesis-1-11", "romans", "hebrews")
 
 
 def home_plans(lang="en"):
@@ -7753,7 +7795,7 @@ def home_popular(lang):
                  for p in NAMED_PASSAGES if p["names"].get(lang) and lang in passage_page_languages(p["id"])]
     if passages_:
         more = f'<a href="{url(lang, PASSAGES_PATH)}">{t(lang, "passages.all")}&nbsp;{forward(lang)}</a>'
-        rows.append((t(lang, "home.popular_passages"), passages_[:24] + [more]))
+        rows.append((t(lang, "home.popular_passages"), passages_[:10] + [more]))
     chapters_ = [f'<a href="{url(lang, chapter_url(b, c))}">{html.escape(chapter_book(b, lang))} {c}</a>'
                  for b, c in POPULAR_CHAPTERS if (b, c) in have]
     rows.append((t(lang, "home.popular_chapters"), chapters_))
@@ -7898,7 +7940,7 @@ def example_panel(example, lang, n):
 {note}
 </div>
 </div>
-<p class="example-foot">{t(lang, "home.example_foot")} <a href="{open_url}">{t(lang, "home.example_foot_link", passage=passage)}</a></p>
+<p class="example-foot">{t(lang, "home.example_foot")} <a href="{open_url}#v{refs.parse(record["refs"][0]).verse}">{t(lang, "home.example_foot_link", passage=passage)}</a></p>
 </div>"""
 
 
@@ -8341,11 +8383,28 @@ def hero_search(lang="en"):
             f'<div class="hero-try"><span>{t(lang, "home.try")}</span><ul>{tries}</ul></div>')
 
 
-def home_page(lang="en"):
-    def point(ico, n):
-        return (f'<li class="point"><span class="tile">{icon(ICONS[ico], 22)}</span>'
-                f'<h3>{t(lang, f"home.point{n}")}</h3><p>{t(lang, f"home.point{n}_text")}</p></li>')
+# The study pages the home page shows, by address (more_pages.tool_groups
+# has their names): what families, groups and churches come for.
+HOME_TOOLS = (("/stories/", "book"), ("/family-trees/", "users"), ("/timeline/", "calendar"), ("/lectionary/", "articles"))
 
+
+def home_tools(lang="en"):
+    """The home page's way to the study pages (/tools/), which are only in
+    English so far, so only the English home page has it."""
+    if lang != "en":
+        return ""
+    known = {path: (name, what) for _, rows in more_pages.tool_groups(sys.modules[__name__]) for path, name, what in rows}
+    cards = "".join(f'<li><a class="data-card" href="{path}"><span class="tile sm">{icon(ICONS[ico])}</span>'
+                    f'<span><strong>{html.escape(known[path][0])}</strong><span>{html.escape(known[path][1])}</span></span></a></li>'
+                    for path, ico in HOME_TOOLS)
+    return f"""<section class="data home-tools" aria-labelledby="tools-h">
+{sec_head("tools-h", "users", "For families, groups and churches", "/tools/", "All tools")}
+<ul class="data-cards">{cards}</ul>
+</section>
+"""
+
+
+def home_page(lang="en"):
     def helper(ico, n):
         return (f'<li><span class="tile sm">{icon(ICONS[ico])}</span>'
                 f'<p><strong>{t(lang, f"home.helper{n}")}</strong> {t(lang, f"home.helper{n}_text")}</p></li>')
@@ -8366,11 +8425,11 @@ def home_page(lang="en"):
 <p class="eyebrow">{t(lang, "home.eyebrow")}</p>
 <h1>{t(lang, "home.heading")}</h1>
 <p class="hero-sub">{t(lang, "home.sub")}</p>
-{hero_demo(lang)}
 {plan_today(lang)}
 <p class="actions">{resume_link(lang)}<a class="button" href="{url(lang, "/read/")}">{icon(ICONS["book"])}{t(lang, "home.start")}</a>
 <a class="button ghost hero-how" href="#example-h">{t(lang, "home.how")}</a></p>
 {hero_search(lang)}
+{hero_demo(lang)}
 <ul class="trust">
 <li>{icon(ICONS["gift"], 16)}{t(lang, "home.trust_free")}</li>
 <li>{icon(ICONS["scale"], 16)}{t(lang, "home.trust_cc0")}</li>
@@ -8381,17 +8440,7 @@ def home_page(lang="en"):
 {verse_of_the_day(lang)}
 {home_popular(lang)}
 {home_plans(lang)}
-<section class="points-wrap" aria-labelledby="points-h">
-{sec_head("points-h", "info", t(lang, "home.points"))}
-<ul class="points">
-{point("gift", 1)}
-{point("languages", 2)}
-{point("sliders", 3)}
-{point("check", 4)}
-</ul>
-</section>
-{latest}{home_audiences(lang)}
-{home_terms(lang)}
+{home_tools(lang)}{latest}{home_audiences(lang)}
 {progress_html(lang)}
 <section class="involve" id="help" aria-labelledby="involve-h">
 <div class="involve-text">
@@ -9127,23 +9176,6 @@ def term_row(term, lang="en"):
             f'<span class="term-sense"{lang_attr(sense_lang, lang)}>{html.escape(sense)}</span>'
             f'<span class="term-english"{lang_attr("en", lang)}>{html.escape(english)}</span>'
             f'<span class="term-count">{tn(lang, "terms.count", term_count(term))}</span></a></li>')
-
-
-def home_terms(lang="en"):
-    """The home page's key terms: three of the most used, one of them
-    Hebrew, with a link to them all."""
-    terms = list(validate.KEY_TERMS.values())
-
-    def top(code):
-        return sorted((x for x in terms if term_key(x)[0] == code), key=term_count, reverse=True)
-    hebrew = top("hbo")[:1]
-    shown = top("grc")[:3 - len(hebrew)] + hebrew
-    return f"""<section class="home-terms" aria-labelledby="terms-h">
-{sec_head("terms-h", "key", t(lang, "terms.heading"), url(lang, "/terms/"), t(lang, "nav.section_all", n=len(terms)))}
-<p class="terms-text">{t(lang, "home.terms_text")}</p>
-<ul class="term-list">{"".join(term_row(term, lang) for term in shown)}</ul>
-</section>
-"""
 
 
 def terms_page(lang="en"):
@@ -9939,7 +9971,11 @@ def _duration(minutes, lang="en"):
     return t(lang, "articles.hours", h=h, m=m) if h else t(lang, "articles.minutes", m=m)
 
 
-def index_row(a, lang="en", number=None, minutes=True):
+# How many articles of each section the articles page shows before "Show all".
+ARTICLES_SHOWN = 4
+
+
+def index_row(a, lang="en", number=None, minutes=True, cls=""):
     """An article's row on the articles page. The title is the link and
     covers the row; the verses it reads are links of their own."""
     refs = []
@@ -9949,7 +9985,7 @@ def index_row(a, lang="en", number=None, minutes=True):
         refs.append(f'<a class="a-ref" href="{href}">{label}</a>' if href else f'<span class="a-ref">{label}</span>')
     meta = html.escape(t(lang, "article.min_read", n=a["minutes"])) if minutes else ""
     num = f'<span class="a-num" aria-hidden="true">{number}</span>' if number else ""
-    return (f'<li class="a-item{" numbered" if number else ""}">{num}<div class="a-body">'
+    return (f'<li class="a-item{" numbered" if number else ""}{cls}">{num}<div class="a-body">'
             + (f'<p class="a-refs">{"".join(refs)}</p>' if refs else "")
             + f'<a class="a-title" href="{url(lang, article_url(a))}">{display(a["title"])}</a>'
             f'<span class="a-summary">{display(a["summary"])}</span>'
@@ -9960,17 +9996,23 @@ def _section(key, items, lang="en"):
     """A section of the articles page: its heading with how many articles
     and how long they take, then a row for each. When most of a section's
     articles take the same time, a row says its time only if it differs."""
-    names = catalog(lang)["sections"]
+    names = catalog(lang)["section_questions"]
     times = [a["minutes"] for a in items]
     common = max(set(times), key=times.count)
     usual = times.count(common) >= .75 * len(times) and len(times) > 2
     sub = t(lang, "articles.count_time", n=len(items), time=_duration(sum(times), lang))
     numbers = {id(a): i for i, a in enumerate(items, 1)}
+    folded = len(items) > ARTICLES_SHOWN + 1
 
     def rows(part_items):
         return "".join(index_row(a, lang, number=numbers[id(a)] if key in SERIES else None,
-                                 minutes=not usual or a["minutes"] != common)
+                                 minutes=not usual or a["minutes"] != common,
+                                 cls=" a-later" if folded and numbers[id(a)] > ARTICLES_SHOWN else "")
                        for a in part_items)
+    # web/site.js opens the rest (the section's link does too).
+    more = (f'<button type="button" class="more-btn a-unfold" aria-controls="{key}">'
+            f'{html.escape(catalog(lang)["reader.ui"]["uses_all"].replace("{n}", str(len(items))))}</button>' if folded else "")
+    fold = " folded" if folded else ""
     head = f'<div class="a-group-head"><h2 id="{key}-h">{names[key]}</h2><span>{sub}</span></div>'
     cls = f'a-rows{" series" if key in SERIES else ""}'
     if any("part" in a for a in items):
@@ -9982,11 +10024,12 @@ def _section(key, items, lang="en"):
             if group:
                 first, last = numbers[id(group[0])], numbers[id(group[-1])]
                 span = f"{first}\u2013{last}" if last > first else f"{first}"
-                body += (f'<div class="a-part"><h3>{parts[part]} <span>{span}</span></h3>'
+                later = " a-later" if folded and first > ARTICLES_SHOWN else ""
+                body += (f'<div class="a-part{later}"><h3>{parts[part]} <span>{span}</span></h3>'
                          f'<ol class="{cls}" start="{first}">{rows(group)}</ol></div>')
-        return f'<section class="a-group" id="{key}" data-section="{key}" aria-labelledby="{key}-h">{head}{body}</section>'
-    return (f'<section class="a-group" id="{key}" data-section="{key}" aria-labelledby="{key}-h">{head}'
-            f'<ol class="{cls}">{rows(items)}</ol></section>')
+        return f'<section class="a-group{fold}" id="{key}" data-section="{key}" aria-labelledby="{key}-h">{head}{body}{more}</section>'
+    return (f'<section class="a-group{fold}" id="{key}" data-section="{key}" aria-labelledby="{key}-h">{head}'
+            f'<ol class="{cls}">{rows(items)}</ol>{more}</section>')
 
 
 def articles_page(articles, lang="en"):
@@ -10949,12 +10992,24 @@ def search_documents(lang, shared_notes=True):
 
 
 @functools.lru_cache(maxsize=None)
+def search_places(lang):
+    """The passages known by a name and the topics that have a page in lang,
+    as [name, address, reference or ""]: web/search.js matches a search with
+    them itself, so "prodigal son" finds Luke 15 and "anxiety" its topic
+    page, whose names no verse has in it."""
+    places = [[p["names"][lang], url(lang, passage_url(p)), passage_ref_name(p, lang)]
+              for p in NAMED_PASSAGES if p["names"].get(lang) and lang in passage_page_languages(p["id"])]
+    return places + [[topic_name(x, lang), url(lang, topic_url(x)), ""] for x in topics_in(lang)]
+
+
+@functools.lru_cache(maxsize=None)
 def search_ui(lang):
     """What search.js needs besides the API's answers, as JSON text: the
-    interface text, the palette's page shortcuts and the book names (a few
-    kilobytes)."""
+    interface text, the palette's page shortcuts, the named passages and
+    topics (search_places) and the book names (a few kilobytes)."""
     data = search_documents(lang)
     return json.dumps({"lang": lang, "ui": data["ui"], "pages": data["pages"],
+                       "places": search_places(lang), "topics": catalog(lang)["topics"]["title"],
                        "names": {b["code"]: b["name"] for b in data["books"]}},
                       ensure_ascii=False, separators=(",", ":"))
 
