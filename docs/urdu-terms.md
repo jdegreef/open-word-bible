@@ -1142,7 +1142,29 @@ Not drafted yet.
 
 ### 1 Chronicles
 
-Not drafted yet.
+- Names shared with Genesis, Samuel and Kings follow those books, including where
+  Chronicles spells them differently in Hebrew only slightly. Real differences are
+  kept: Ornan ارنان (Araunah اروناہ), Hadoram ہدورام, Eshbaal اشبعل, Merib-baal
+  مریب بعل, Shavsha شوشا, Tilgath-pilneser تلگت پلناسر (L only).
+- Gershon جیرسون, but Gershom جیرسوم; Kohath قہات; Merari مراری; Amram عمرام;
+  Izhar اضہار; Uzziel عزی ایل; Mahli محلی; Mushi موشی; Asaph آسف; Heman ہیمان;
+  Ethan ایتان; Jeduthun یدوتون; Korah قورح; Meshelemiah مسلمیاہ; Shelomoth
+  سلومیت; Shebuel سبوایل; Jehiel یحی ایل; Jahaziel یحزی ایل; Jeiel یعی ایل.
+- Zerubbabel زربابل; Shealtiel سیالتی ایل; Jeconiah یکونیاہ; Jabez یعبیض.
+- Genealogy lines: "X کے بیٹے: ..." (L, B), a full sentence (R). "Begot": کا باپ
+  ہوا (L), کا باپ تھا (B, R). "Father of [a town]": باپ (L, B), بانی (R).
+- Genealogical record: نسب نامہ (L, B), خاندانوں کی فہرست (R). Heads of fathers'
+  houses: آبائی گھرانوں کے سربراہ (L, B), خاندانوں کے سردار (R).
+- Mighty warriors: زبردست سورما (L, B), بہادر جنگجو (R). The Thirty: تیس, R تیس سورما.
+- Divisions of priests, Levites and army: فریق (L, B), گروہ or (army) دستہ (R).
+- Gatekeepers دربان; temple servants ہیکل کے خادم; seer غیب بین.
+- Harp ستار; lyre بربط; cymbals جھانجھ; trumpets نرسنگے.
+- Lot: قرعہ; "came out to X": X کے نام نکلا (B, R).
+- Dedicated things: پاک چیزیں (L), مخصوص کی ہوئی چیزیں (B), خدا کو دیے گئے تحفے (R).
+- Treasuries خزانے (R خزانے کے کمرے). Bread of the rows ترتیب کی روٹی.
+- Daric: درہم. Weights: 3,000 talents about 100 tonnes; 100,000 about 3,400 tonnes.
+- "His steadfast love is forever": اس کی شفقت ہمیشہ ہے (L), اس کی اٹل محبت ہمیشہ
+  قائم رہتی ہے (B), اس کی وفادار محبت ہمیشہ رہے گی (R).
 
 ### 2 Chronicles
 
