@@ -1235,7 +1235,7 @@ what is not here.
 | inheritance; portion; possession | gado; rabo; mallaka | |
 | redeemer; redeem; avenger of blood | mai fansa (B, R dangi mai fansa in the family law); fansa; mai bin haƙƙin jini | |
 | wilderness; Negev; lowland; plain; valley, wadi | jeji (hamada); Negeb; gangaren tuddai; fili; kwari, rafi | |
-| Great Sea; Salt Sea; Red Sea; the River | Babban Teku; Tekun Gishiri; Jan Teku; Kogin (Yufiretis) | |
+| Great Sea; Salt Sea; Red Sea; the River | Babban Teku; Tekun Gishiri; Bahar Maliya; Kogin (Yufiretis) | |
 | army; warriors; chariot; horsemen; spear; shield | runduna, sojoji; jarumawa; karusa, karusai; mahayan dawakai; mashi; garkuwa | |
 | king of ...; queen; crown; throne | sarkin ...; sarauniya; rawani; kursiyi | |
 | remnant; exile | sauran (ragowar) mutane; bauta (zaman bauta), kwasa zuwa bauta | |
