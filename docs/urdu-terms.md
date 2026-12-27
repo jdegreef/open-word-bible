@@ -1501,7 +1501,12 @@ their pull requests merge in any order.
 
 ### Nahum
 
-Not drafted yet.
+- Names: ناحوم القوشی, نینوہ, نو امون (Thebes), کوش, فوط, لوبی.
+- Avenging انتقام لینے والا, jealous غیور; "slow to anger" قہر میں دھیما, as in Exodus 34:6.
+- 2:1 follows Isaiah 52:7: خوشخبری لانے والے کے قدم.
+- Nineveh as a woman (chapter 3) takes feminine verbs; تو (L), تم (B, R).
+- Locusts as in Joel: پھدکنے والی, غول والی ٹڈی.
+- Chapter 2 is numbered as in the Hebrew (2:1 is English 1:15).
 
 ### Habakkuk
 
