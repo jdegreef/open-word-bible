@@ -2387,7 +2387,10 @@ class EntityPagesTest(unittest.TestCase):
         self.assertEqual(place["hasMap"], build_site.SITE_URL + "/maps/places/capernaum.svg")
         for j in build_site.journeys():
             self.assertTrue((self.out / "maps" / "journeys" / f"{j['id']}.svg").is_file(), j["id"])
-        self.assertIn('<img src="/maps/journeys/paul-2.svg"', self.page("es/journeys/paul-2"))
+        # Every language built: a pull request may build only some of them.
+        for lang in build_site.LANGUAGES:
+            rel = build_site.url(lang, "/journeys/paul-2/").strip("/")
+            self.assertIn('<img src="/maps/journeys/paul-2.svg"', self.page(rel), lang)
 
     def test_person(self):
         page = self.page("names/david")
