@@ -1544,4 +1544,9 @@ their pull requests merge in any order.
 
 ### Malachi
 
-Not drafted yet.
+- Names: ملاکی, عیسو, ادوم, لاوی, ایلیاہ, حورب.
+- "But you say": لیکن تم کہتے ہو (L), پھر بھی تم پوچھتے ہو (B), لیکن تم پوچھتے ہو (R). "How": کیونکر (L), کس بات میں (B), کیسے (R).
+- Messenger پیغمبر in 3:1, as where the Gospels quote it; of a priest in 2:7, پیغمبر (L), پیغام رساں (B, R).
+- 1:2-3 follows Romans 9:13; 3:24 follows Luke 1:17.
+- Tithe دہ یکی, contribution ہدیہ, storehouse ذخیرہ خانہ, windows of heaven آسمان کے دریچے, special possession خاص ملکیت / خاص خزانہ (Exodus 19:5).
+- Verses use the Hebrew numbering, so 3:19-24 is 4:1-6 in many Bibles.
