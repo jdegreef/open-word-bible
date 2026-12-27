@@ -804,6 +804,19 @@
     });
   });
 
+  // A section shows its first few articles until its "Show all" is used
+  // (build_site._section); one asked for, or a search, shows every match.
+  var opened = {};
+  groups.forEach(function (g) {
+    var b = g.querySelector(".a-unfold");
+    if (b) b.addEventListener("click", function () {
+      var next = g.querySelector("li.a-later a, .a-later li a");
+      opened[g.id] = true;
+      apply();
+      if (next) next.focus({ preventScroll: true });
+    });
+  });
+
   function apply() {
     var words = fold(input.value).split(/\s+/).filter(Boolean);
     var shown = 0;
@@ -814,6 +827,7 @@
         item.li.hidden = !match;
         if (match) visible++;
       });
+      g.classList.toggle("folded", !!g.querySelector(".a-unfold") && !opened[g.id] && filter === "all" && !words.length);
       g.hidden = !visible || (filter !== "all" && g.getAttribute("data-section") !== filter);
       if (!g.hidden) shown += visible;
     });

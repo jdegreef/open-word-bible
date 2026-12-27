@@ -31,6 +31,17 @@ class SearchTest(unittest.TestCase):
         path = href.split("#")[0].split("?")[0].strip("/")
         return (self.out / path / "index.html").is_file()
 
+    def test_a_search_can_find_the_named_passages_and_topics(self):
+        for lang in build_site.LANGUAGES:
+            places = json.loads(build_site.search_ui(lang))["places"]
+            self.assertTrue(places, lang)
+            for name, href, _ in places:
+                self.assertTrue(name, lang)
+                self.assertTrue(self.page_exists(href), href)
+        english = {name: href for name, href, _ in json.loads(build_site.search_ui("en"))["places"]}
+        self.assertEqual(english["The Prodigal Son"], "/luk/15/11-32/")
+        self.assertEqual(english["Anxiety"], "/topics/anxiety/")
+
     def test_every_page_points_at_the_api_and_its_languages_text(self):
         source = re.escape(build_site.search_source("en"))
         digests = {lang: hashlib.sha256((self.out / f"search-ui-{lang}.json").read_bytes()).hexdigest()[:10]
@@ -58,8 +69,8 @@ class SearchTest(unittest.TestCase):
             self.assertEqual((data["ui"], data["pages"]), (index["ui"], index["pages"]))
             self.assertEqual(data["names"]["JHN"], next(b["name"] for b in index["books"] if b["code"] == "JHN"))
             self.assertTrue(data["ui"]["offline"], lang)
-            # Small: the whole index was megabytes.
-            self.assertLess(len(json.dumps(data)), 20_000)
+            # Small, as served: the whole index was megabytes.
+            self.assertLess((self.out / f"search-ui-{lang}.json").stat().st_size, 30_000)
             page = (self.out / build_site.url(lang, "/search/").strip("/") / "index.html").read_text(encoding="utf-8")
             self.assertIn('data-offline="', page)
         # The static indexes are no longer built; the service worker neither
