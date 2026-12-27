@@ -1082,7 +1082,23 @@ their pull requests merge in any order.
 
 ### 2 Samuel
 
-Not drafted yet.
+- Names: Ish-bosheth اشبوست; Mephibosheth مفیبوست; Bathsheba بت سبع; Uriah
+  اوریاہ; Absalom ابی سلوم; Ahithophel اخی تفل; Hushai حوسی ارکی; Shimei سمعی;
+  Barzillai برزلی; Chimham کمہام; Sheba son of Bichri سبع بن بکری; Nathan
+  ناتن; Zion صیون; Araunah اروناہ; the Rapha رفا (R explains دیو قامت لوگ).
+- LORD of hosts: `@Y لشکروں کا خدا` (L, B), `قادرِ مطلق @Y` (R).
+- Steadfast love between people: شفقت (L), وفا بھری مہربانی (B, R); of God:
+  شفقت (L), اٹل محبت (B), کبھی نہ ختم ہونے والی محبت (R).
+- Concubine: حرم (R adds دوسرے درجے کی بیوی). Recorder: محرر. Secretary: منشی.
+  Forced labor: بیگار. Counsel: صلاح (R مشورہ). Conspiracy: سازش.
+- The Three, the Thirty: تینوں, تیس. Bodyguard: محافظ دستہ. Impale: سولی پر
+  لٹکانا (R کھمبوں پر لٹکانا). Threshing floor: کھلیان. Pestilence, plague: وبا.
+- House of David: گھر (L), گھرانا (B), خاندان or شاہی خاندان (R), so the play
+  on "house" in chapter 7 stays visible at L.
+- Address: "my lord the king" is میرا آقا بادشاہ with a singular verb at L and
+  میرے آقا بادشاہ with a plural verb at B and R. Shimei says تو to David at
+  every level when he curses him. God is always تو.
+- Chapter 19 follows the Hebrew verse numbers, one ahead of most English Bibles.
 
 ### 1 Kings
 
