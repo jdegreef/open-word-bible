@@ -1236,11 +1236,35 @@ their pull requests merge in any order.
 
 ### Nehemiah
 
-Not drafted yet.
+- Shares its terms and list names with Ezra (section above).
+- Sanballat the Horonite سنبلط حورونی; Tobiah طوبیاہ; Geshem جشم (Gashmu in 6.6 L
+  جشمو); Hacaliah حکلیاہ; Hanani حنانی; Eliashib الیاسب; Joiada یویدع; Jaddua یدوع.
+- Months: Kislev کسلیو; Nisan نیسان; Elul الول. Cupbearer ساقی.
+- Wall: دیوار (L), فصیل (B, R). Gates: بھیڑ (Sheep), مچھلی (Fish), یسانہ (Jeshanah),
+  وادی کا (Valley), گوبر (Dung), چشمہ (Fountain), پانی (Water), گھوڑا (Horse), معائنہ
+  (Inspection, L مفقاد), افرائیم (Ephraim) پھاٹک. Bolts and bars چٹخنیاں اور بینڈے.
+- Officials (seganim) حاکم, R افسر; nobles شرفا, R سردار; district حلقہ, R ضلع.
+- "Remember me, my God": اے میرے خدا، مجھے یاد کر (L), مجھے یاد رکھ (B, R).
+- "Young men" (servants of Nehemiah): جوان (L), آدمی (B, R).
+- Thanksgiving choirs: شکرگزاری کے گروہ (L), گانے والوں کے گروہ (B, R).
+- Booths of the festival: جھونپڑیاں. Interest سود; pledge/mortgage گروی رکھنا.
 
 ### Esther
 
-Not drafted yet.
+- Ahasuerus اخسویرس; Vashti وشتی; Esther آستر; Hadassah ہدسہ; Mordecai مردکی; Haman son
+  of Hammedatha the Agagite ہامان بن ہمداتا اجاجی; Zeresh زرش; Hegai ہیجا; Shaashgaz
+  شعشجز; Hathach ہتاک; Bigthan بگتان (6.2 بگتانا); Teresh ترش; Harbona خربونا;
+  Memucan مموکان; Abihail ابی خیل.
+- Susa the citadel: قلعے یعنی سوسن (L), سوسن کا قلعہ (B), سوسن کا شاہی قلعہ (R).
+- Eunuch خواجہ سرا (L, B), محل کا افسر (R). House of the women عورتوں کا گھر (L),
+  حرم سرا (B), عورتوں کا محل (R).
+- Gallows سولی (2.23 L درخت, "tree"). Pur پور, Purim پوریم, lot قرعہ.
+- Law or decree: قانون (L), فرمان (B), قانون or حکم (R). Couriers ہرکارے (L, B), قاصد (R).
+  Signet ring مہر کی انگوٹھی. Golden scepter سونے کا عصا.
+- Petition عرض; request درخواست. "Good day" اچھا دن (L), عید (B, R).
+- House of Haman: گھر (L), جائیداد (B, R).
+- Address: to the king تو (L), آپ or a respectful plural (B, R); the king says تم (B, R).
+  Esther says آپ to Mordecai, and he says تم to her (B, R).
 
 ### Job
 
