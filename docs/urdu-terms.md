@@ -1508,7 +1508,10 @@ Not drafted yet.
 
 ### Haggai
 
-Not drafted yet.
+- Names as in Ezra: حجی, دارا, زربابل بن سیالتی ایل, سردار کاہن یشوع بن یوصدق; governor حاکم.
+- "Set your heart on your ways": اپنا دل لگاؤ (L), غور کرو (B), اچھی طرح سوچو (R).
+- This house: یہ گھر (L, B), یہ ہیکل (R). Glory جلال, or شان where the building's look is meant (B, R).
+- 2:6 uses the words of Hebrews 12:26. Blight جھلساؤ, mildew پھپھوندی, signet ring مہر والی انگوٹھی.
 
 ### Zechariah
 
