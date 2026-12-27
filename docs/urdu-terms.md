@@ -1195,7 +1195,24 @@ their pull requests merge in any order.
 
 ### 2 Chronicles
 
-Not drafted yet.
+- Passages shared with 1 and 2 Kings reuse the Urdu wording of those books wherever
+  the Hebrew is the same.
+- Huram حورام, Huram-abi حورام ابی (Kings: Hiram حیرام); Ornan ارنان; Mount Moriah
+  کوہ موریاہ; Shishak سیسق; Zerah زارح; Hanani حنانی; Oded عودید; Jahaziel یحزی ایل;
+  Uzziah عزیاہ; Neco نکوہ; Carchemish کرکمیس; Megiddo مجدو; Cyrus خورس; Persia فارس;
+  Tokhath توقہت; Hasrah خسرہ; Hozai حوزی.
+- Algum المگ; the Sea سمندر; pots دیگیں; shovels بیلچے; sprinkling bowls چھڑکنے کے
+  کٹورے; firepans انگیٹھیاں; mercy seat کفارہ گاہ; goat-demons بکرا دیو.
+- "Seek the LORD": کا طالب ہونا (L, B), ڈھونڈنا (R).
+- "Humbled themselves": اپنے آپ کو پست کیا (L), عاجزی کی (B), عاجز بن گئے (R).
+- "His steadfast love is forever": as in 1 Chronicles.
+- Acts, "first and last": باتیں، پہلی اور پچھلی (L), کام، شروع سے آخر تک (B).
+  Records of X: X کی باتیں (L), X کی تاریخ (B, R).
+- Scale disease (Uzziah): چھلکے دار بیماری (L), جلد کی سنگین بیماری (B, R).
+- Thank offerings شکرگزاری کی قربانیاں; Unleavened Bread عید فطیر; laments نوحے.
+- Messengers of God (36.15-16): قاصد, not پیغمبر, which readers take as "prophets".
+- Jerusalem is یروشلیم, as in the New Testament.
+- 10,000 cors about 2.2 million litres; 20,000 baths about 440,000 litres.
 
 ### Ezra
 
