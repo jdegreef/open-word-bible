@@ -1244,7 +1244,21 @@ Not drafted yet.
 
 ### Job
 
-Not drafted yet.
+- Job ایوب; Uz عوض; Eliphaz the Temanite الیفز تیمانی; Bildad the Shuhite بلدد سوخی; Zophar
+  the Naamathite ضوفر نعماتی; Elihu son of Barachel the Buzite الیہو بن برکیل بوزی, of the
+  clan of Ram رام; Jemimah یمیمہ; Keziah قصیعہ; Keren-happuch قرن ہپوک; Tema تیما.
+- The satan: شیطان (L), الزام لگانے والا (B, R). Sons of God خدا کے بیٹے (L, B), آسمانی
+  ہستیاں (R).
+- The Almighty قادرِ مطلق (L, B), خدائے قادرِ مطلق (R).
+- Blameless بے عیب; upright راست باز; integrity راستی; in the right حق پر; righteous صادق.
+  Redeemer چھڑانے والا. Mortal فانی انسان.
+- Abaddon ہلاکت کی جگہ (L, B), تباہی کی جگہ (R). Deep darkness گہری تاریکی (L), گھپ
+  تاریکی (B). The pit گڑھا (L, B), قبر (R).
+- Leviathan لویاتان; Behemoth بہیموت; Rahab رہب. The Bear بنات النعش; Orion جبار; the
+  Pleiades ثریا; Mazzaroth برج.
+- Wisdom حکمت; understanding فہم (L, B), سمجھ (R).
+- Address: Job and the three friends say تم to each other (B, R). Elihu, who is younger,
+  says آپ to them all. God says تم to Job (B, R). Job always says تو to God.
 
 ### Psalms
 
