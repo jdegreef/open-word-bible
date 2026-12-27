@@ -2,13 +2,15 @@
 
 GET    /api/auth/methods                    which ways in are switched on
 POST   /api/auth/sign-in    {email, password}         an API token
-POST   /api/auth/sign-up    {email, password, lang, redirect}
+POST   /api/auth/sign-up    {email, lang, redirect}
                                             email a link that confirms the
-                                            address and sets the password (202)
+                                            address, or a sign-in link if it
+                                            has an account (202)
 POST   /api/auth/link       {email, lang, redirect}   email a sign-in link (202)
 POST   /api/auth/verify     {token}         trade a link for an API token
 POST   /api/auth/reset      {email, lang}   email a reset link (202, account or not)
-POST   /api/auth/reset/confirm {token, password}      new password, and an API token
+POST   /api/auth/reset/confirm {token, password}      a password from a reset or
+                                            sign-up link, and an API token
 GET    /api/auth/google/start, /callback    Google (accounts/google.py)
 POST   /api/auth/sign-out                   forget this device's token
 GET    /api/me                              the signed-in account
@@ -30,8 +32,6 @@ import ipaddress
 
 from django.conf import settings
 from django.core.exceptions import ValidationError as DjangoValidationError
-from django.contrib.auth import get_user_model
-from django.contrib.auth.password_validation import validate_password
 from django.core.validators import validate_email
 from rest_framework import status
 from rest_framework.decorators import (api_view, authentication_classes, parser_classes,
@@ -74,17 +74,6 @@ def normalise_email(value):
         raise ValidationError({"email": f"Use an address under {MAX_EMAIL} characters.",
                                "code": "invalid_email"})
     return email
-
-
-def checked_password(value, email):
-    """The password if it passes Django's validators (AUTH_PASSWORD_VALIDATORS),
-    else ValidationError with the first reason."""
-    password = str(value or "")
-    try:
-        validate_password(password, get_user_model()(username=email, email=email))
-    except DjangoValidationError as e:
-        raise ValidationError({"password": e.messages[0], "code": "weak_password"})
-    return password
 
 
 def error(detail, code, http_status):
@@ -147,15 +136,13 @@ def sign_in(request):
     return signed_in(result)
 
 
-def _send(request, purpose, password=None):
+def _send(request, purpose):
     if foreign(request):
         return error(*FOREIGN)
     email = normalise_email(_field(request, "email"))
-    if purpose == auth.Purpose.SIGN_UP:
-        password = checked_password(_field(request, "password"), email)
     try:
         auth.send_link(email, purpose, ip=client_ip(request), lang=str(_field(request, "lang")),
-                       redirect=str(_field(request, "redirect")), password=password)
+                       redirect=str(_field(request, "redirect")))
     except auth.RateLimited:
         return error(*LIMITED)
     except auth.EmailUnavailable:

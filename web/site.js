@@ -441,6 +441,195 @@
   });
 })();
 
+// Whose reading this browser holds. The reader's notes, marks and the rest
+// (PERSONAL) are kept here for anyone, signed in or not; owb.owner says which
+// account they belong to once one has signed in: {email, tag}, tag a short
+// hash of its token, so an address changed on another device is still the
+// same account. claim(), on every page and before every sync, puts another
+// account's reading aside (owb.kept, by address) before this one's is read
+// or sent, and brings back what this one left. What was kept while signed
+// out belongs to nobody, and joins the account that signs in, as before.
+//
+// signOut() sends the last changes, then clears what the account holds and
+// puts aside what only this browser has (chapters read, words looked up; or
+// everything, if the last changes could not be sent) until the same account
+// signs in here again. forgetAll() leaves nothing of the site's.
+window.OWBDevice = (function () {
+  "use strict";
+  var ACCOUNT = "owb.account", OWNER = "owb.owner", KEPT = "owb.kept", SETTINGS = "owb.settings";
+  // Kept with the account (accounts/reading.py), and only here.
+  var SYNCED = ["owb.marks", "owb.notes", "owb.words", "owb.myplans", "owb.plans", "owb.place"];
+  var LOCAL = ["owb.memory", "owb.readlog", "owb.done", "owb.lookups", "owb.pairs", "owb.recent",
+               "owb.searches", "owb.wordreview", "owb.admin.recent"];
+  var PERSONAL = SYNCED.concat(LOCAL);
+
+  function read(key) {
+    try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { return null; }
+  }
+  function remove(key) { try { localStorage.removeItem(key); } catch (e) { /* blocked */ } }
+  function tag(text) {
+    for (var h = 5381, i = 0; i < text.length; i++) h = (h * 33 + text.charCodeAt(i)) | 0;
+    return (h >>> 0).toString(36);
+  }
+  function email(account) { return ((account.user && account.user.email) || "").toLowerCase(); }
+
+  // Two copies of one store as one: lists together, dated entries the later,
+  // and anything else key by key (a plan's progress inside its store too).
+  function merge(a, b) {
+    if (a === null || a === undefined) return b;
+    if (b === null || b === undefined) return a;
+    if (Array.isArray(a) && Array.isArray(b)) {
+      var seen = {}, all = a.concat(b);
+      return all.filter(function (x) {
+        var k = JSON.stringify(x);
+        if (Object.prototype.hasOwnProperty.call(seen, k)) return false;
+        return (seen[k] = true);
+      });
+    }
+    if (typeof a !== "object" || typeof b !== "object" || Array.isArray(a) || Array.isArray(b)) return a;
+    if (typeof a.at === "number" && typeof b.at === "number") {
+      var later = b.at > a.at ? b : a, out = {};
+      for (var p in later) out[p] = later[p];
+      if (a.plans && b.plans) out.plans = merge(a.plans, b.plans);
+      return out;
+    }
+    var both = {}, k;
+    for (k in a) both[k] = a[k];
+    for (k in b) both[k] = merge(both[k], b[k]);
+    return both;
+  }
+
+  // Take the keys out of the browser's own places. With who, they are put
+  // aside for that account; if there is no room for that, nothing is lost:
+  // it returns false and leaves them where they are.
+  function away(keys, who) {
+    if (who) {
+      var kept = read(KEPT) || {}, mine = kept[who] || {}, had = {};
+      keys.forEach(function (key) {
+        var value = read(key);
+        if (value === null) return;
+        had[key] = localStorage.getItem(key);
+        mine[key] = merge(value, mine[key]);
+      });
+      // Moved, not copied: a full browser may not have room for both.
+      keys.forEach(remove);
+      if (!Object.keys(had).length) return true;
+      kept[who] = mine;
+      try { localStorage.setItem(KEPT, JSON.stringify(kept)); } catch (e) {
+        Object.keys(had).forEach(function (key) {
+          try { localStorage.setItem(key, had[key]); } catch (e2) { /* it was there a moment ago */ }
+        });
+        return false;
+      }
+      return true;
+    }
+    keys.forEach(remove);
+    return true;
+  }
+  function back(who) {
+    var kept = read(KEPT), mine = kept && kept[who];
+    if (!mine) return;
+    try {
+      Object.keys(mine).forEach(function (key) {
+        if (PERSONAL.indexOf(key) >= 0) localStorage.setItem(key, JSON.stringify(merge(read(key), mine[key])));
+      });
+      delete kept[who];
+      if (Object.keys(kept).length) localStorage.setItem(KEPT, JSON.stringify(kept));
+      else remove(KEPT);
+    } catch (e) { /* no room: it stays aside */ }
+  }
+  // Settings stay as the browser has them, but no longer as a change of the
+  // reader's, so the next account is not sent the last one's.
+  function settle() {
+    var s = read(SETTINGS);
+    if (s && s.at) {
+      delete s.at;
+      try { localStorage.setItem(SETTINGS, JSON.stringify(s)); } catch (e) { remove(SETTINGS); }
+    }
+    ["owb.synced", "owb.sent"].forEach(function (key) {
+      try { sessionStorage.removeItem(key); } catch (e) { /* blocked */ }
+    });
+  }
+
+  // True when what is here is the signed-in account's to read and send.
+  function claim() {
+    var account = read(ACCOUNT);
+    if (!account || !account.token) return false;
+    var now = { email: email(account), tag: tag(account.token) }, owner = read(OWNER);
+    if (owner && owner.tag === now.tag && owner.email === now.email) return true;
+    if (owner && owner.tag !== now.tag && owner.email !== now.email) {
+      if (!away(PERSONAL, owner.email)) return false;
+      settle();
+      remove(OWNER);
+    }
+    back(now.email);
+    try { localStorage.setItem(OWNER, JSON.stringify(now)); } catch (e) { return false; }
+    return true;
+  }
+
+  // The account's reading leaves the browser; synced says the account has
+  // all of it.
+  function leave(synced) {
+    var account = read(ACCOUNT), owner = read(OWNER);
+    var who = account && account.token ? email(account) : owner && owner.email;
+    remove(ACCOUNT);
+    if (!who) return;
+    if (synced) away(SYNCED);
+    if (away(PERSONAL, who)) remove(OWNER);   // else it stays marked as theirs
+    settle();
+  }
+
+  // The account is gone: so is its reading here, and what was put aside.
+  function drop() {
+    var account = read(ACCOUNT), kept = read(KEPT);
+    if (account && kept && kept[email(account)]) {
+      delete kept[email(account)];
+      try { localStorage.setItem(KEPT, JSON.stringify(kept)); } catch (e) { /* it only shrank */ }
+    }
+    PERSONAL.concat(ACCOUNT, OWNER).forEach(remove);
+    settle();
+  }
+
+  // Everything the site keeps here, books saved for offline included.
+  function forgetAll() {
+    [localStorage, sessionStorage].forEach(function (store) {
+      try {
+        Object.keys(store).forEach(function (key) { if (/^owb[.-]/.test(key)) store.removeItem(key); });
+      } catch (e) { /* blocked */ }
+    });
+    if (!window.caches) return Promise.resolve();
+    return Promise.all(["owb-books", "owb-pages"].map(function (name) { return caches.delete(name); }))
+      .catch(function () { /* none kept */ });
+  }
+
+  // Resolves once this browser is signed out: true if the account has
+  // everything. The sync (OWBSync, below) and the API get a few seconds
+  // each, so signing out never hangs on a bad connection.
+  function wait(promise, otherwise) {
+    return Promise.race([promise, new Promise(function (done) { setTimeout(done, 6000, otherwise); })])
+      .catch(function () { return otherwise; });
+  }
+  function signOut() {
+    var account = read(ACCOUNT), api = document.querySelector('meta[name="owb-api"]');
+    if (!account || !account.token || !api) { leave(false); return Promise.resolve(false); }
+    return wait(window.OWBSync ? window.OWBSync() : Promise.resolve(false), false).then(function (synced) {
+      leave(synced);
+      return wait(fetch(api.content + "/api/auth/sign-out", {
+        method: "POST", keepalive: true, headers: { Authorization: "Bearer " + account.token }
+      }), null).then(function () { return synced; });
+    });
+  }
+
+  claim();
+  // Back to a page the browser kept whole, from before signing in or out:
+  // drawn again, so it doesn't show another account's reading.
+  var drawn = (read(ACCOUNT) || {}).token;
+  window.addEventListener("pageshow", function (e) {
+    if (e.persisted && (read(ACCOUNT) || {}).token !== drawn) location.reload();
+  });
+  return { claim: claim, leave: leave, signOut: signOut, drop: drop, forgetAll: forgetAll };
+})();
+
 // The header's account menu (account_menu in scripts/build_site.py), as on
 // Ochorus. Signed out, "Sign in" leads to /login/ and back to this page.
 // Signed in (web/account.js keeps a copy of the account in localStorage),
@@ -494,13 +683,7 @@
   });
 
   box.querySelector(".sign-out").addEventListener("click", function () {
-    var api = document.querySelector('meta[name="owb-api"]').content;
-    function done() {
-      try { localStorage.removeItem("owb.account"); } catch (e) { /* none */ }
-      location.reload();
-    }
-    fetch(api + "/api/auth/sign-out", { method: "POST", headers: { Authorization: "Bearer " + account.token } })
-      .then(done, done);
+    window.OWBDevice.signOut().then(function () { location.reload(); });
   });
 })();
 
@@ -1244,14 +1427,18 @@ window.OWBTakeRoot = (function () {
   }
 
   var ready = false;
+  var last = [];   // waiting for a sync that starts after they asked (OWBSync)
   function sync(leaving) {
     var key = token();
-    if (!key || stopped) return;
+    if (!key || stopped) { settle(last.splice(0), false); return; }
     if (!ready) { again = true; return; }
+    // Another account's reading is put aside first, or nothing is sent.
+    if (!running && !window.OWBDevice.claim()) { settle(last.splice(0), false); return; }
     var data = body();
     if (leaving && hash(data) === session(SENT)) return;
     if (running) { again = true; return; }
     running = true;
+    var asked = last.splice(0), sent = false;
     // keepalive lets the request finish after the page is gone; browsers
     // allow it for small bodies only.
     fetch(API + "/api/reading", {
@@ -1271,14 +1458,35 @@ window.OWBTakeRoot = (function () {
       // move its copy as this browser moved its own.
       return merged.numbering === "niv" ? merged : window.OWBRenumber.copy(merged);
     }).then(function (merged) {
+      // Signed out, or into another account, while this was on its way: the
+      // answer is not for what the browser holds now.
+      if (token() !== key) return;
       try { sessionStorage.setItem(SENT, hash(data)); } catch (e) { /* ignore */ }
+      // Everything here is in the account: nothing changed since it was
+      // sent, and nothing was left out of the answer.
+      sent = body() === data && holds(merged);
       take(merged);
     }).catch(function () { /* offline or signed out: try again later */ })
       .then(function () {
         running = false;
-        if (again) { again = false; sync(); }
+        settle(asked, sent);
+        if (again || last.length) { again = false; sync(); }
       });
   }
+  function settle(asked, sent) { asked.forEach(function (done) { done(sent); }); }
+  function holds(merged) {
+    return ["marks", "notes", "words", "myplans"].every(function (name) {
+      var theirs = merged[name] || {};
+      return Object.keys(read("owb." + name, {})).every(function (id) { return theirs[id]; });
+    }) && Object.keys(read("owb.plans", {}).plans || {}).every(function (id) {
+      return merged.plans && merged.plans.plans && merged.plans.plans[id];
+    });
+  }
+  // Send what this browser has now: resolves to whether the account has all
+  // of it (OWBDevice.signOut clears it only then).
+  window.OWBSync = function () {
+    return new Promise(function (done) { last.push(done); sync(); });
+  };
 
   function soon() { clearTimeout(timer); timer = setTimeout(sync, 1500); }
   ["owb:marks", "owb:notes", "owb:words", "owb:myplans"].forEach(function (e) { document.addEventListener(e, soon); });

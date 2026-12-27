@@ -1,12 +1,14 @@
 """Signing in with Google (OpenID Connect, authorization code with PKCE).
 
-The site sends the browser to GET /api/auth/google/start?lang=..&redirect=..,
+The site sends the browser to GET /api/auth/google/start?lang=..&redirect=..&nonce=..,
 which sets a short-lived signed cookie on the API host (the state, the PKCE
-verifier, and where to return) and goes on to Google. Google sends it back to
+verifier, the page's nonce and where to return) and goes on to Google. Google sends it back to
 /api/auth/google/callback, which checks the state, trades the code for an ID
 token, and sends the browser to the site's /login/ page with a single-use
-link (#google=<secret>) that the page trades for an API token through
-/api/auth/verify, as it does an email link. Nothing that signs in is ever in
+link (#google=<secret>.<nonce>) that the page trades for an API token through
+/api/auth/verify, as it does an email link. The page makes the nonce and uses
+the link only when its own comes back, so a link made in another browser
+can't sign a reader in to someone else's account. Nothing that signs in is ever in
 a query string or a cookie on the site.
 
 Only addresses Google has verified are accepted, and they sign in to the
@@ -21,6 +23,7 @@ import base64
 import hashlib
 import json
 import logging
+import re
 import secrets
 import time
 import urllib.error
@@ -42,6 +45,7 @@ COOKIE = "owb_google"
 COOKIE_PATH = "/api/auth/google/"
 SALT = "accounts.google"
 MAX_AGE = 600
+NONCE = re.compile(r"[\w-]{16,64}", re.ASCII)
 
 
 def enabled():
@@ -63,6 +67,9 @@ def start(request):
     back = auth.safe_redirect(request.GET.get("redirect", ""))
     if not enabled():
         return http_redirect(_site_login(lang, "error=google_unavailable", back))
+    nonce = request.GET.get("nonce", "")
+    if not NONCE.fullmatch(nonce):
+        return http_redirect(_site_login(lang, "error=google_failed", back))
     state = secrets.token_urlsafe(24)
     verifier = secrets.token_urlsafe(48)
     challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
@@ -78,7 +85,8 @@ def start(request):
     })
     response = http_redirect(f"{AUTHORIZE}?{query}")
     response.set_cookie(
-        COOKIE, signing.dumps({"state": state, "verifier": verifier, "lang": lang, "redirect": back}, salt=SALT),
+        COOKIE, signing.dumps({"state": state, "verifier": verifier, "lang": lang, "redirect": back,
+                               "nonce": nonce}, salt=SALT),
         max_age=MAX_AGE, path=COOKIE_PATH, secure=not settings.DEBUG, httponly=True, samesite="Lax")
     return response
 
@@ -131,7 +139,7 @@ def callback(request):
             except Exception:
                 email = None
             if email:
-                target = auth.link_url(auth.Purpose.GOOGLE, auth.google_link(email), lang, back)
+                target = auth.link_url(auth.Purpose.GOOGLE, f"{auth.google_link(email)}.{saved['nonce']}", lang, back)
     elif request.GET.get("error") == "access_denied":
         fragment = "error=google_cancelled"
     response = http_redirect(target or _site_login(lang, fragment, back))

@@ -3,11 +3,12 @@
 Three ways in, all ending in an API token (one per device) that goes in an
 Authorization: Bearer header:
 
-- a password (sign_in_with_password). Choosing one is confirmed by email:
-  sign_up emails a link carrying the hashed password, and the password
-  applies only when that link is used, so nobody can set the password of an
-  address they do not own, and asking reveals nothing about who has an
-  account;
+- a password (sign_in_with_password). It is always chosen from an emailed
+  link, by whoever opens it: creating an account emails a link to
+  /reset-password/#new=<secret>, where the first password is set, and an
+  address that already has an account is emailed a sign-in link instead. So
+  nobody can set the password of an address they do not own, and asking
+  reveals nothing about who has an account;
 - a single-use link emailed to the address (send_link); redeeming one creates
   the account the first time. Email links land on <site>/login/#token=<secret>,
   and the page trades the secret for a token (redeem_link) only when the
@@ -79,8 +80,8 @@ def site_url(page, lang="en", redirect="", fragment=""):
 
 
 def link_url(purpose, secret, lang="en", redirect=""):
-    page = "/reset-password/" if purpose == Purpose.RESET else "/login/"
-    key = "google" if purpose == Purpose.GOOGLE else "token"
+    page = "/reset-password/" if purpose in (Purpose.RESET, Purpose.SIGN_UP) else "/login/"
+    key = {Purpose.GOOGLE: "google", Purpose.SIGN_UP: "new"}.get(purpose, "token")
     return site_url(page, lang, redirect, f"{key}={secret}")
 
 
@@ -90,16 +91,23 @@ EMAILS = {
                       "It works once, for {minutes} minutes. If you did not ask to sign in, "
                       "you can ignore this email."),
     Purpose.SIGN_UP: ("Confirm your Open Word Bible account",
-                      "Open this link to confirm your email and finish creating your "
-                      "Open Word Bible account:\n\n{url}\n\n"
-                      "It works once, for {minutes} minutes. If you already have an account, "
-                      "using it sets the password you just chose. If you did not ask for this, "
+                      "Open this link to confirm your email, choose a password and finish "
+                      "creating your Open Word Bible account:\n\n{url}\n\n"
+                      "It works once, for {minutes} minutes. If you did not ask for this, "
                       "you can ignore this email."),
     Purpose.RESET: ("Reset your Open Word Bible password",
                     "Open this link to choose a new password for Open Word Bible:\n\n{url}\n\n"
                     "It works once, for {minutes} minutes. If you did not ask to reset your "
                     "password, you can ignore this email; your password has not changed."),
 }
+
+
+# An account asked for at an address that has one.
+HAS_ACCOUNT = ("You already have an Open Word Bible account",
+               "Someone asked to create an Open Word Bible account for this address, but it already "
+               "has one. Nothing has changed. To sign in, open this link:\n\n{url}\n\n"
+               "It works once, for {minutes} minutes. To choose a new password, use \"Forgot your "
+               "password?\" on the sign-in page. If you did not ask, you can ignore this email.")
 
 
 # A reset asked for an address with no account.
@@ -118,12 +126,12 @@ def _check_rate(email, ip):
         raise RateLimited
 
 
-def send_link(email, purpose=Purpose.SIGN_IN, ip=None, lang="en", redirect="", password=None):
+def send_link(email, purpose=Purpose.SIGN_IN, ip=None, lang="en", redirect=""):
     """Email a single-use link. email must already be validated and
-    normalised (views.normalise_email); password (sign-up) must already be
-    validated. A reset link goes only to an existing account; an address
-    with no account is emailed to say so, so the call looks and takes the
-    same either way. Raises RateLimited when the address, the network or
+    normalised (views.normalise_email). A reset link goes only to an
+    existing account; an address with no account is emailed to say so. A
+    sign-up link goes only to a new address; one with an account is emailed
+    a sign-in link. So the call looks and takes the same either way. Raises RateLimited when the address, the network or
     the site has sent too many links in the last hour, and EmailUnavailable
     when email is not set up or the mail server fails."""
     if settings.EMAIL_BACKEND.endswith("console.EmailBackend") and not settings.DEBUG:
@@ -131,14 +139,16 @@ def send_link(email, purpose=Purpose.SIGN_IN, ip=None, lang="en", redirect="", p
         # can read the log could sign in as anyone.
         raise EmailUnavailable
     _check_rate(email, ip)
-    secret, token_hash = new_secret()
-    link = SignInLink.objects.create(
-        email=email, token_hash=token_hash, requested_ip=ip, purpose=purpose,
-        password_hash=make_password(password) if password else "")
-    lang = lang if lang in LANGUAGES else "en"
     subject, body = EMAILS[purpose]
+    exists = get_user_model().objects.filter(username=email, is_active=True).exists()
+    if purpose == Purpose.SIGN_UP and exists:
+        purpose = Purpose.SIGN_IN
+        subject, body = HAS_ACCOUNT
+    secret, token_hash = new_secret()
+    link = SignInLink.objects.create(email=email, token_hash=token_hash, requested_ip=ip, purpose=purpose)
+    lang = lang if lang in LANGUAGES else "en"
     url = link_url(purpose, secret, lang, safe_redirect(redirect))
-    if purpose == Purpose.RESET and not get_user_model().objects.filter(username=email, is_active=True).exists():
+    if purpose == Purpose.RESET and not exists:
         # Still an email, so the answer takes as long either way.
         subject, body = NO_ACCOUNT
         url = site_url("/login/", lang) + "?mode=signup"
@@ -188,21 +198,17 @@ def issue_token(user, label):
 
 @transaction.atomic
 def redeem_link(secret, label=""):
-    """Trade a sign-in, sign-up or Google link's secret for (user,
-    api_token_secret), creating the account the first time; a sign-up link
-    also sets the password chosen with it. Returns None for an unknown, used
+    """Trade a sign-in or Google link's secret for (user, api_token_secret),
+    creating the account the first time. Returns None for an unknown, used
     or expired link. Redeeming one link retires that address's other links."""
-    link = _take_link(secret, [Purpose.SIGN_IN, Purpose.SIGN_UP, Purpose.GOOGLE])
+    link = _take_link(secret, [Purpose.SIGN_IN, Purpose.GOOGLE])
     if link is None:
         return None
     User = get_user_model()
     user, created = User.objects.get_or_create(username=link.email, defaults={"email": link.email})
     if not user.is_active:
         return None
-    if link.password_hash:
-        user.password = link.password_hash
-        user.save(update_fields=["password"])
-    elif created:
+    if created:
         user.set_unusable_password()
         user.save(update_fields=["password"])
     return issue_token(user, label)
@@ -210,15 +216,20 @@ def redeem_link(secret, label=""):
 
 @transaction.atomic
 def reset_password(secret, password, label=""):
-    """Set a new password with a reset link's secret, sign out every other
-    device, and sign this one in. Returns (user, api_token_secret), or None
-    for a bad link; raises django ValidationError, leaving the link unused,
-    for a password the validators refuse."""
-    link = _take_link(secret, [Purpose.RESET])
+    """Set a password with a reset or sign-up link's secret, sign out every
+    other device, and sign this one in; a sign-up link creates the account.
+    Returns (user, api_token_secret), or None for a bad link; raises django
+    ValidationError, leaving the link unused, for a password the validators
+    refuse."""
+    link = _take_link(secret, [Purpose.RESET, Purpose.SIGN_UP])
     if link is None:
         return None
-    user = get_user_model().objects.filter(username=link.email, is_active=True).first()
-    if user is None:
+    User = get_user_model()
+    if link.purpose == Purpose.SIGN_UP:
+        user, _ = User.objects.get_or_create(username=link.email, defaults={"email": link.email})
+    else:
+        user = User.objects.filter(username=link.email).first()
+    if user is None or not user.is_active:
         return None
     validate_password(password, user)   # raises, undoing the transaction and keeping the link
     user.set_password(password)
