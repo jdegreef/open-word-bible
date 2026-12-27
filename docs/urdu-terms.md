@@ -1236,7 +1236,18 @@ their pull requests merge in any order.
 
 ### Nehemiah
 
-Not drafted yet.
+- Shares its terms and list names with Ezra (section above).
+- Sanballat the Horonite سنبلط حورونی; Tobiah طوبیاہ; Geshem جشم (Gashmu in 6.6 L
+  جشمو); Hacaliah حکلیاہ; Hanani حنانی; Eliashib الیاسب; Joiada یویدع; Jaddua یدوع.
+- Months: Kislev کسلیو; Nisan نیسان; Elul الول. Cupbearer ساقی.
+- Wall: دیوار (L), فصیل (B, R). Gates: بھیڑ (Sheep), مچھلی (Fish), یسانہ (Jeshanah),
+  وادی کا (Valley), گوبر (Dung), چشمہ (Fountain), پانی (Water), گھوڑا (Horse), معائنہ
+  (Inspection, L مفقاد), افرائیم (Ephraim) پھاٹک. Bolts and bars چٹخنیاں اور بینڈے.
+- Officials (seganim) حاکم, R افسر; nobles شرفا, R سردار; district حلقہ, R ضلع.
+- "Remember me, my God": اے میرے خدا، مجھے یاد کر (L), مجھے یاد رکھ (B, R).
+- "Young men" (servants of Nehemiah): جوان (L), آدمی (B, R).
+- Thanksgiving choirs: شکرگزاری کے گروہ (L), گانے والوں کے گروہ (B, R).
+- Booths of the festival: جھونپڑیاں. Interest سود; pledge/mortgage گروی رکھنا.
 
 ### Esther
 
