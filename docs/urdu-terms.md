@@ -1476,7 +1476,12 @@ Not drafted yet.
 
 ### Micah
 
-Not drafted yet.
+- Names: میکاہ مورشتی, مورشت جات, بیت لعفرہ, شفیر, ضانان, بیت ایضل, ماروت, لکیس, اکزیب, مریسہ, عدلام, بیت لحم افراتہ, نمرود, عمری, اخی اب.
+- 1:10-15 town-name wordplay: names as they sound; R adds the meaning with یعنی.
+- 3:12 is the same as Jeremiah 26:18; 4:1-3 the same as Isaiah 2:2-4 where the Hebrew is; 5:1 is close to Matthew 2:6; 7:6 to Matthew 10:35-36.
+- Heads سردار, rulers حاکم (R حکمران); diviners فال گیر, seers غیب بین; preach منادی کرنا (R وعظ).
+- 6:8: انصاف کرنا، شفقت / وفاداری سے محبت رکھنا، فروتنی سے چلنا.
+- 7:18-20: people to God تو at every level.
 
 ### Nahum
 
