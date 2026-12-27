@@ -4,8 +4,7 @@
 reviewers.** Every Urdu record will be `ai_draft`. The forms below are the
 forms drafters use, in every book; if a choice here changes, every passage
 drafted under it is revised. The glossary grows book by book, as Arabic's
-did: it starts with the Gospels, and the Old Testament's terms are added
-before its first book is drafted.
+did: it starts with the Gospels; the Old Testament's terms are section 7.
 
 ## How this glossary relates to the style guide
 
@@ -187,6 +186,92 @@ by the first drafter of each.
 - مددگار for the Paraclete loses the legal sense; وکیل keeps it but reads
   as a lawyer.
 - عبادت خانہ for the synagogue, or the loanword سیناگاگ.
+
+## 7. The Old Testament: terms and names
+
+Written before the first Old Testament book was drafted (Jonah, the pilot).
+The New Testament's forms above hold wherever the two share a word or name.
+Like the rest of this file, these are defaults for a reviewer to confirm.
+
+### Offerings, sanctuary and law
+
+| Source (English) | Urdu | Notes |
+|---|---|---|
+| burnt offering (*ʿolah*) | سوختنی قربانی | R: پوری جلائی جانے والی قربانی where it is explained, then سوختنی قربانی. |
+| grain offering (*minchah*) | نذر کی قربانی (L, B); اناج کی قربانی (R) | As a gift between people: نذرانہ, تحفہ. |
+| fellowship / peace offering (*shelamim*) | سلامتی کی قربانی | |
+| sin offering (*chattaʾt*) | خطا کی قربانی | |
+| guilt offering (*ʾasham*) | جرم کی قربانی | |
+| sacrifice (*zevach*); to sacrifice | ذبیحہ (L); قربانی (B, R); قربانی چڑھانا | |
+| drink offering | تپاون (L, B); مے کی نذر (R) | |
+| wave offering; contribution | ہلانے کی قربانی; اٹھانے کی قربانی (L), نذرانہ (B, R) | |
+| firstfruits; tithe; vow | پہلے پھل; دہ یکی (L, B), دسواں حصہ (R); منت | |
+| to make atonement (*kipper*) | کفارہ دینا | |
+| atonement cover / mercy seat | کفارہ گاہ | |
+| altar; high place | قربان گاہ; اونچا مقام | مذبح is not used. |
+| tabernacle; tent of meeting | مسکن; خیمۂ اجتماع is written ملاقات کا خیمہ | The ezafe on ہ needs a mark this text does not write. |
+| ark of the covenant | عہد کا صندوق | Noah's ark: کشتی. |
+| Holy Place; Most Holy Place | پاک مقام; پاک ترین مقام | |
+| ephod; breastpiece; Urim and Thummim | افود; سینہ بند; اوریم اور تمیم | |
+| incense; lampstand; curtain | بخور; شمع دان; پردہ | |
+| clean; unclean | پاک; ناپاک | |
+| statutes; judgments; commandments | آئین; احکام (rulings: فیصلے); حکم | |
+| testimony | شہادت | |
+| covenant; to make a covenant | عہد; عہد باندھنا | |
+| circumcise | ختنہ کرنا | |
+| the ban (*cherem*) | بالکل نیست کر دینا (B, R); حرم کرنا (L, with a decision) | |
+| sojourner, resident foreigner (*ger*) | پردیسی | |
+| avenger / redeemer (*goʾel*) | خون کا بدلہ لینے والا; چھڑانے والا | |
+
+### God, worship and the inner life
+
+| Source (English) | Urdu | Notes |
+|---|---|---|
+| God Almighty (*El Shaddai*) | قادرِ مطلق خدا | |
+| angel of the LORD | *dn* کا فرشتہ | |
+| glory; name; face or presence | جلال; نام; حضور (چہرہ at L where the picture matters) | |
+| steadfast love (*hesed*) | شفقت (L); اٹل محبت (B); کبھی نہ ختم ہونے والی محبت (R) | From God. Between people: مہربانی, وفاداری by sense, with a decision. |
+| faithfulness (*ʾemunah*, *ʾemet*) | وفاداری; سچائی | By the meaning decision. |
+| gracious and compassionate | مہربان اور رحیم | Exodus 34:6 and every echo of it. |
+| slow to anger | قہر میں دھیما (L); غصہ کرنے میں دھیما (B) | |
+| justice (*mishpat*); righteousness | انصاف; راستبازی | |
+| relent (*nicham*) | پچھتانا (L); ارادہ بدلنا (B, R) | |
+| evil (*raʿah*) as wrong; as harm | بدی (L), بدکاری (B), برے کام (R); آفت (B), مصیبت (R) | L keeps بدی where a book plays on the word. |
+| iniquity; transgression; sin | بدکاری; سرکشی; گناہ | |
+| fear of the LORD | *dn* کا خوف | |
+| soul, life (*nefesh*) | جان | |
+| Sheol | پاتال (L, B); قبر, مردوں کی جگہ (R) | |
+| the pit | گڑھا | |
+| idols; Asherah; Baal | بت; یسیرت; بعل | |
+| Selah | سلاہ | |
+| oracle, burden (*massaʾ*) | بارِ نبوت is not used; پیغام (B, R), بوجھ (L) | |
+
+### Narrative and officials
+
+| Source (English) | Urdu | Notes |
+|---|---|---|
+| X son of Y | X بن Y (L, B); Y کا بیٹا X (R) | |
+| sons / children of Israel | بنی اسرائیل | `{{gender:بنی اسرائیل\|اسرائیل کے بیٹے}}` only where the sons are in view. |
+| tribe; clan; father's house | قبیلہ; گھرانا; آبائی خاندان | |
+| elder; judge; prince or leader | بزرگ; قاضی; سردار | |
+| king; queen; official; nobles | بادشاہ; ملکہ; عہدے دار; امیر | |
+| servant, slave (*ʿeved*) | غلام (L); خادم, نوکر (B, R) | "your servant" of oneself: تیرا بندہ (L), آپ کا خادم (B, R). |
+| sackcloth; ashes; fast | ٹاٹ; راکھ; روزہ | |
+| cast lots | قرعہ ڈالنا | |
+| wilderness; Negev; valley | بیابان; جنوب کا علاقہ (نجب at L); وادی | |
+| cubit; ephah; hin; shekel | ہاتھ; ایفہ; ہین; مثقال | Units spans as section 4. Compute from the English figures. |
+
+### Names
+
+آدم، حوا، قائن، ہابل، سیت، نوح، سم، حام، یافت، ابرام، ابرہام، ساری،
+سارہ، لوط، ہاجرہ، اسمٰعیل، اضحاق، ربقہ، عیسو، یعقوب، لیاہ، راخل، روبن،
+شمعون، لاوی، یہوداہ، دان، نفتالی، جد، آشر، اشکار، زبولون، دینہ، یوسف،
+بنیمین، منسی، افرائیم؛ موسیٰ، ہارون، مریم، یشوع، کالب؛ جدعون، سمسون،
+روت، نعومی، بوعز، سموئیل، ساؤل، یونتن، داؤد، سلیمان، ایلیاہ، الیشع؛
+یسعیاہ، یرمیاہ، حزقی ایل، دانی ایل، ہوسیع، یوایل، عاموس، عبدیاہ،
+یوناہ، میکاہ، ناحوم، حبقوق، صفنیاہ، حجی، زکریاہ، ملاکی.
+Places: عدن، بابل، کنعان، اسور، شام، ادوم، موآب، عمون، فلستی، سینا،
+حورب، بیت ایل، حبرون، سکم، صیون، سامریہ، نینوہ، ترسیس، یافا.
 
 ## Added while drafting
 
@@ -882,3 +967,174 @@ rebukes. The readers are plural تم.
   {{gender:بنی اسرائیل|اسرائیل کے بیٹوں}}, {{gender:فرزند|بیٹا}} (21:7),
   {{gender:بھائیوں اور بہنوں|بھائیوں}}. they|he spans take a
   setting_alternative decision and no Urdu span.
+
+## Old Testament books
+
+One section per book, in the Bible's order. Every heading is here from the
+start so that books drafted in parallel each edit their own section and
+their pull requests merge in any order.
+
+### Genesis
+
+Not drafted yet.
+
+### Exodus
+
+Not drafted yet.
+
+### Leviticus
+
+Not drafted yet.
+
+### Numbers
+
+Not drafted yet.
+
+### Deuteronomy
+
+Not drafted yet.
+
+### Joshua
+
+Not drafted yet.
+
+### Judges
+
+Not drafted yet.
+
+### Ruth
+
+Not drafted yet.
+
+### 1 Samuel
+
+Not drafted yet.
+
+### 2 Samuel
+
+Not drafted yet.
+
+### 1 Kings
+
+Not drafted yet.
+
+### 2 Kings
+
+Not drafted yet.
+
+### 1 Chronicles
+
+Not drafted yet.
+
+### 2 Chronicles
+
+Not drafted yet.
+
+### Ezra
+
+Not drafted yet.
+
+### Nehemiah
+
+Not drafted yet.
+
+### Esther
+
+Not drafted yet.
+
+### Job
+
+Not drafted yet.
+
+### Psalms
+
+Not drafted yet.
+
+### Proverbs
+
+Not drafted yet.
+
+### Ecclesiastes
+
+Not drafted yet.
+
+### Song of Songs
+
+Not drafted yet.
+
+### Isaiah
+
+Not drafted yet.
+
+### Jeremiah
+
+Not drafted yet.
+
+### Lamentations
+
+Not drafted yet.
+
+### Ezekiel
+
+Not drafted yet.
+
+### Daniel
+
+Not drafted yet.
+
+### Hosea
+
+Not drafted yet.
+
+### Joel
+
+Not drafted yet.
+
+### Amos
+
+Not drafted yet.
+
+### Obadiah
+
+Not drafted yet.
+
+### Jonah
+
+- Names: یوناہ بن امتی، نینوہ، ترسیس، یافا.
+- The repeated words. Great بڑا; evil بدی at Literal throughout (1:2, 7, 8;
+  3:8, 10; 4:1, 2), by sense at the other levels; hurl پھینکنا; appoint
+  مقرر کرنا (L, B); go down اترنا; overturned الٹ دینا (3:4), which leaves
+  room for both senses.
+- The sailors' gods are دیوتا; Jonah's God, even in the captain's mouth,
+  خدا.
+- Address: the LORD, the captain and the sailors to Jonah تو at Literal, تم
+  at Balanced and Readable; every prayer تو.
+- For reviewers: پاتال for Sheol, and پچھتانا (L) for God's relenting.
+
+### Micah
+
+Not drafted yet.
+
+### Nahum
+
+Not drafted yet.
+
+### Habakkuk
+
+Not drafted yet.
+
+### Zephaniah
+
+Not drafted yet.
+
+### Haggai
+
+Not drafted yet.
+
+### Zechariah
+
+Not drafted yet.
+
+### Malachi
+
+Not drafted yet.
