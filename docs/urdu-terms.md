@@ -1113,7 +1113,7 @@ Not drafted yet.
   منسی; Amon امون; Josiah یوسیاہ; Eliakim الیاقیم; Jehoiakim یہویقیم;
   Jehoiachin یہویاکین; Mattaniah متنیاہ; Zedekiah صدقیاہ; Gedaliah جدلیاہ;
   Isaiah son of Amoz یسعیاہ بن آموص; Hilkiah خلقیاہ; Shaphan سافن; Huldah خلدہ;
-  Shebna شبناہ; Joah یوآخ; Ishmael son of Nethaniah اسماعیل بن نتنیاہ.
+  Shebna شبناہ; Joah یوآخ; Ishmael son of Nethaniah اسمٰعیل بن نتنیاہ.
 - Foreign rulers and officers: Pul پول; Tiglath-pileser تگلت پلاسر; Shalmaneser
   سلمنسر; Sennacherib سنحیریب; Esarhaddon اسرحدون; Tirhakah ترہاقہ; Neco نکوہ;
   Berodach-baladan برودک بلدان; Nebuchadnezzar نبوکدنضر; Nebuzaradan نبوزرادان;
