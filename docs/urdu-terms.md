@@ -1386,7 +1386,17 @@ their pull requests merge in any order.
 
 ### Lamentations
 
-Not drafted yet.
+- **The city's voice**: Jerusalem, Zion and Judah are grammatically feminine, and Zion speaks of herself in the feminine (chapters 1-2). The speaker of chapter 3 is a man and speaks in the masculine. In 1.1 the noun شہر (city) keeps its own masculine agreement.
+- **Daughter Zion / Judah / Jerusalem**: صیون کی بیٹی (L, B), صیون کے لوگ (R). **Virgin Daughter**: کنواری بیٹی. **Daughter of my people**: میری قوم کی بیٹی (L), میری عزیز قوم (B), میری قوم (R).
+- **How (opening word)**: کیسے / کیسا.
+- **Lovers**: عاشق. **Precious things**: نفیس چیزیں (L), خزانے (B, R).
+- **Booth, meeting place** (2.6): سائبان, ملاقات کی جگہ.
+- **Footstool** (2.1): پاؤں کی چوکی. **Horn**: سینگ (L), زور (B), طاقت (R).
+- **Wormwood**: ناگدونا. **Poison**: زہر.
+- **Loyal love** (3.22): شفقت (L), اٹل محبت (B), وفادار محبت (R). **Portion**: حصہ.
+- **Most High**: حق تعالیٰ (L, B), خدا تعالیٰ (R).
+- **The LORD's anointed** (4.20): خداوند کا ممسوح.
+- **Address**: God is always تو. God's "Do not fear" to the speaker is نہ ڈر (L), نہ ڈرو (B, R).
 
 ### Ezekiel
 
