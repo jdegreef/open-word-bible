@@ -256,16 +256,27 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(script.count("</"), 1)
         self.assertEqual(json.loads(script[script.index(">") + 1:-len("</script>")])["name"], title)
 
-    @every_language
     def test_links_to_a_chapter_stub_are_not_followed(self):
-        # A chapter Urdu does not have yet: its page there is a stub (chapter_stub).
-        book, chapter = stub_chapter("ur", "es")
-        at = f"{book.lower()}/{chapter}"
-        self.assertFalse(build_site.chapter_has(book, chapter, "ur"))
-        page = (self.out / book.lower() / str(chapter) / "index.html").read_text(encoding="utf-8")
-        self.assertIn(f'<a href="/ur/{at}/" hreflang="ur" data-lang="ur" rel="nofollow">', page)
-        self.assertRegex(page, rf'<a href="/es/{at}/" hreflang="es" data-lang="es"[^>]*>')
-        self.assertNotRegex(page, rf'<a href="/es/{at}/"[^>]*rel="nofollow"')
+        # John 3 as if Urdu did not have it yet: its page there would be a stub
+        # (chapter_stub). Set here, so that the test holds when every language
+        # is complete.
+        has = build_site.chapter_has
+        with mock.patch.object(build_site, "chapter_has",
+                               lambda book, chapter, lang: lang != "ur" and has(book, chapter, lang)):
+            page = build_site.page("en", "John 3", "<p>Body</p>", path="/jhn/3/")
+        self.assertIn('<a href="/ur/jhn/3/" hreflang="ur" data-lang="ur" rel="nofollow">', page)
+        self.assertRegex(page, r'<a href="/es/jhn/3/" hreflang="es" data-lang="es"[^>]*>')
+        self.assertNotRegex(page, r'<a href="/es/jhn/3/"[^>]*rel="nofollow"')
+
+    @every_language
+    def test_a_built_page_does_not_follow_its_links_to_stubs(self):
+        # The same in the built site, for a chapter some language still lacks.
+        if stub := stub_chapter():  # None once every language is complete
+            lang, book, chapter = stub
+            at = f"{book.lower()}/{chapter}"
+            page = (self.out / book.lower() / str(chapter) / "index.html").read_text(encoding="utf-8")
+            self.assertIn(f'<a href="/{lang}/{at}/" hreflang="{lang}" data-lang="{lang}" rel="nofollow">', page)
+            self.assertNotRegex(page, rf'<a href="/es/{at}/"[^>]*rel="nofollow"')
 
     def test_footer_counts_the_books_not_started(self):
         # The chips come from nav-en.js (footer_data); the page has a list for each
