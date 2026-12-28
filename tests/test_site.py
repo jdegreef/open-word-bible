@@ -256,6 +256,7 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(script.count("</"), 1)
         self.assertEqual(json.loads(script[script.index(">") + 1:-len("</script>")])["name"], title)
 
+    @every_language
     def test_links_to_a_chapter_stub_are_not_followed(self):
         # John 3 as if Urdu did not have it yet: its page there would be a stub
         # (chapter_stub). Set here, so that the test holds when every language
