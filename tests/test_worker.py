@@ -61,11 +61,13 @@ class WorkerTest(unittest.TestCase):
 
     @every_language
     def test_a_verse_not_in_a_language_and_a_verse_that_is_not_are_not_found(self):
-        book, chapter = stub_chapter("ur", "es")
-        missing = next(vid for vid, langs in build_site.chapter_verse_languages(book, chapter).items()
-                       if "ur" not in langs)
-        got = worker(self.out, "/jhn/3/99/", "/jhn/99/1/", "/xyz/3/1/", "/xx/jhn/3/1/", "/en/jhn/3/1/",
-                     build_site.url("ur", build_site.verse_page_url(missing)))
+        paths = ["/jhn/3/99/", "/jhn/99/1/", "/xyz/3/1/", "/xx/jhn/3/1/", "/en/jhn/3/1/"]
+        if stub := stub_chapter():  # None once every language is complete
+            lang, book, chapter = stub
+            missing = next(vid for vid, langs in build_site.chapter_verse_languages(book, chapter).items()
+                           if lang not in langs)
+            paths.append(build_site.url(lang, build_site.verse_page_url(missing)))
+        got = worker(self.out, *paths)
         for path, answer in got.items():
             with self.subTest(path=path):
                 self.assertEqual(answer["status"], 404)
