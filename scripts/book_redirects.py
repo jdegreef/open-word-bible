@@ -12,6 +12,9 @@ the same table from /_worker/meta.json "slugs"), since a _redirects file
 allows only 100 rules with a wildcard; scripts/cloudflare_config.py leaves
 this block out.
 
+Render has room for only the main names (render_sources): it caps a static
+site at 200 rules (render.yaml, "KEEP THIS LIST SHORT").
+
     python3 scripts/book_redirects.py           rewrite them
     python3 scripts/book_redirects.py --check   fail if render.yaml is stale
 """
@@ -60,9 +63,18 @@ def sources():
     return out
 
 
+def render_sources():
+    """The sources() Render gets a rule for: /john/3/16/ and
+    /1-corinthians/13/4/, not the capital codes (/JHN/) or the joined forms
+    (/1corinthians/), which would pass its 200 rules."""
+    found = sources()
+    joined = {s.replace("-", "") for s in found if "-" in s}
+    return {s: c for s, c in found.items() if s == s.lower() and s not in joined}
+
+
 def block():
     rows = "".join(f"      - type: redirect\n        source: /{s}/*\n        destination: /{c.lower()}/*\n"
-                   for s, c in sources().items())
+                   for s, c in render_sources().items())
     return BEGIN + rows + END
 
 
@@ -78,10 +90,10 @@ def main():
     if "--check" in sys.argv[1:]:
         if new != text:
             sys.exit("render.yaml: the book redirects are stale; run python3 scripts/book_redirects.py")
-        print(f"render.yaml: {len(sources())} book redirects are current")
+        print(f"render.yaml: {len(render_sources())} book redirects are current")
         return
     path.write_text(new, encoding="utf-8")
-    print(f"render.yaml: {len(sources())} book redirects")
+    print(f"render.yaml: {len(render_sources())} book redirects")
 
 
 if __name__ == "__main__":

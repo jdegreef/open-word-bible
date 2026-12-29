@@ -791,9 +791,11 @@ class SiteTest(unittest.TestCase):
         self.assertIn("<title>주기도문", (self.out / "ko/mat/6/9-13/index.html").read_text(encoding="utf-8"))
         chapter = (self.out / "mat/6/index.html").read_text(encoding="utf-8")
         self.assertIn(f'href="{build_site.passage_url(prayer)}"', chapter)
-        render = (build_site.ROOT / "render.yaml").read_text(encoding="utf-8")
         for p in build_site.NAMED_PASSAGES:
-            self.assertIn(f"source: /{p['id']}/\n        destination: {build_site.passage_url(p)}\n", render)
+            # Its address by name is a page that sends the reader on.
+            stub = (self.out / p["id"] / "index.html").read_text(encoding="utf-8")
+            self.assertTrue(build_site.is_moved_page(stub), p["id"])
+            self.assertIn(f'content="0; url={build_site.passage_url(p)}"', stub)
             # Every verse of the range is in the passage's chapter.
             self.assertTrue(all(build_site.verse_records(v) for v in build_site.passage_vids(p)), p["id"])
 

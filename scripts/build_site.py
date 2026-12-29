@@ -4082,7 +4082,7 @@ def verse_comparison_html(vid, lang, name):
 # search for by name ("the Lord's Prayer") or by range ("1 Corinthians
 # 13:4-7"), each with a page at /<book>/<chapter>/<first>-<last>/ in every
 # language the whole passage is in, and in English an address by its name
-# that redirects there (render.yaml routes).
+# that redirects there (moved_page; on Cloudflare, scripts/cloudflare_config.py).
 NAMED_PASSAGES = json.loads((ROOT / "data" / "named_passages.json").read_text(encoding="utf-8"))["passages"]
 
 
@@ -6540,8 +6540,8 @@ def worker_meta():
             "languages": list(LANGUAGES), "rtl": sorted(owb_languages.RTL), "rtlReading": bool(owb_languages.RTL_READING),
             "digits": owb_languages.DIGITS, "ot": list(refs.OT_CODES), "hebrewNumbers": hebrew_numbering(),
             "levelPaths": LEVEL_PATHS, "slots": WORKER_SLOTS,
-            # Readable book addresses (/john/3/ -> /jhn/3/), as render.yaml
-            # has them (scripts/book_redirects.py).
+            # Readable book addresses (/john/3/ -> /jhn/3/); render.yaml has
+            # the main ones (scripts/book_redirects.py).
             "slugs": book_redirects.sources(),
             # The comparison Bibles, whose verses are in editions/ (EDITIONS_DIR).
             "editions": [list(e) for e in EDITIONS],

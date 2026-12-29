@@ -52,14 +52,20 @@ def headers(site):
 
 
 def redirects(site):
-    """[(source, destination), ...] of the redirect routes."""
+    """[(source, destination), ...] of the redirect routes, and of the named
+    passages' addresses (data/named_passages.json), which Render serves as
+    pages (its rules are capped at 200). Each with and without its trailing
+    slash: Render's rules match both, Cloudflare's only what they say."""
     block = site[site.index("    routes:"):]
     # The book redirects (scripts/book_redirects.py) have a wildcard each, and
     # _redirects allows only 100 of those: on Cloudflare the Worker answers
     # them (cloudflare/worker.js, meta.json "slugs").
     block = re.sub(r"\n\s*# BEGIN book redirects.*?# END book redirects\n", "\n", block, flags=re.S)
-    return [(m[1], m[2]) for m in re.finditer(
+    routes = [(m[1], m[2]) for m in re.finditer(
         r"- type: redirect\n\s+source: (\S+)\n\s+destination: (\S+)", block)]
+    passages = json.loads((ROOT / "data" / "named_passages.json").read_text(encoding="utf-8"))["passages"]
+    routes += [(f"/{p['id']}", f"/{p['book'].lower()}/{p['chapter']}/{p['first']}-{p['last']}/") for p in passages]
+    return [(s, d) for source, d in routes for s in (source, source + "/")]
 
 
 def headers_file(rules):
