@@ -4,6 +4,7 @@ chapter in English under that language's interface."""
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -14,10 +15,23 @@ import build_site  # noqa: E402
 class ChapterStubTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        # A chapter some site language has none of, and that language.
-        cls.book, cls.chapter, cls.lang = next(
-            (b, c, lang) for lang in reversed(build_site.LANGUAGES) for b, c in build_site.chapters()
-            if not build_site.chapter_has(b, c, lang))
+        # Every language may have every chapter, so take one language's text
+        # out of a chapter, as in a language whose translation is under way.
+        cls.book, cls.chapter, cls.lang = "OBA", 1, build_site.LANGUAGES[-1]
+        load_chapter = build_site.load_chapter
+
+        def without_lang(book, chapter):
+            records, *rest = load_chapter(book, chapter)
+            if (book, chapter) == (cls.book, cls.chapter):
+                records = [{**r, "renderings": {code: text for code, text in r["renderings"].items()
+                                                if code != cls.lang}} for r in records]
+            return records, *rest
+
+        patch = mock.patch.object(build_site, "load_chapter", without_lang)
+        patch.start()
+        cls.addClassCleanup(build_site.chapter_has.cache_clear)
+        cls.addClassCleanup(patch.stop)
+        build_site.chapter_has.cache_clear()
 
     def test_says_so_and_leads_to_english(self):
         page = build_site.chapter_stub(self.book, self.chapter, self.lang)
