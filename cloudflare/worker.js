@@ -204,7 +204,7 @@ export default {
       return Response.redirect(to.toString(), 301);
     }
     // A readable book address, /john/3/16/ or /es/JHN/3/, goes to the book's
-    // code (meta.json "slugs", scripts/book_redirects.py), as Render's rules do.
+    // code (meta.json "slugs", scripts/book_redirects.py). Render has rules for the main names.
     const named = BOOK_NAME.exec(path);
     if (named) {
       const meta = await keep(env, "/_worker/meta.json", "json");
