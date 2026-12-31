@@ -242,6 +242,11 @@
 
   // ---- Asking ----------------------------------------------------------
 
+  // How long typing stops before the API is asked (ms). The API finishes a
+  // search the page has given up on, so asking for "th" and "the" on the way
+  // to "the lord" would hold up the search the reader wants.
+  var TYPING_PAUSE = 400;
+
   // The interface text, the palette's page shortcuts and the book names:
   // { ui, pages, names }.
   var uiLoading = null, UI = null;
@@ -549,7 +554,7 @@
     input.addEventListener("input", function () {
       clearTimeout(timer);
       if (longEnough(input.value.trim())) busy(true);
-      timer = setTimeout(update, 200);
+      timer = setTimeout(update, TYPING_PAUSE);
     });
     input.addEventListener("keydown", function (e) {
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
@@ -1058,7 +1063,7 @@
       clearTimeout(timer);
       state.q = input.value;
       state.type = "all"; state.sort = "rel";
-      timer = setTimeout(function () { writeUrl(); run(); }, 250);
+      timer = setTimeout(function () { writeUrl(); run(); }, TYPING_PAUSE);
     });
     form.addEventListener("submit", function (e) {
       e.preventDefault();

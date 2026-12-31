@@ -1,6 +1,7 @@
 """Search (GET /api/search/, translation/search.py): the tables import_content
 builds from the site's own search documents, and the endpoint, in each site
 language."""
+import io
 import sys
 import time
 from datetime import timedelta
@@ -9,6 +10,7 @@ from unittest import mock
 
 from django.conf import settings
 from django.core.cache import cache
+from django.core.management import call_command
 from django.db import connection
 from django.test import SimpleTestCase, TestCase
 from django.utils import timezone
@@ -17,6 +19,7 @@ from api import views
 from backend_tests.test_backend import import_content, load_extract_words
 from translation import search
 from owb.refs import BOOK_CODES
+from translation.management.commands import warm_search
 from translation.models import SearchEntry, SearchLanguage
 
 sys.path.insert(0, str(settings.REPO_ROOT / "scripts"))
@@ -401,6 +404,69 @@ class SearchTest(TestCase):
         with mock.patch.object(search, "search", return_value={"query": "light", "fresh": True}) as fresh:
             self.assertEqual(self.get(q="light"), {"query": "light", "fresh": True})
             fresh.assert_called_once()
+
+    def test_the_same_question_typed_another_way_is_kept_once(self):
+        first = self.get(q="light")
+        with mock.patch.object(search, "search", side_effect=AssertionError("searched again")):
+            self.assertEqual(self.get(q=" LIGHT "), {**first, "query": "LIGHT"})
+
+    def test_only_a_changed_languages_answers_are_forgotten(self):
+        spanish = self.get(q="luz", lang="es")
+        self.get(q="light")
+        search.forget_answers(["en"])
+        with mock.patch.object(search, "search", side_effect=AssertionError("searched again")):
+            self.assertEqual(self.get(q="luz", lang="es"), spanish)
+            with self.assertRaises(AssertionError):
+                self.client.get("/api/search/", {"q": "light"})
+        # The shared notes are in every language's answers.
+        search.forget_answers([search.SHARED])
+        with (mock.patch.object(search, "search", side_effect=AssertionError("searched again")),
+              self.assertRaises(AssertionError)):
+            self.client.get("/api/search/", {"q": "luz", "lang": "es"})
+
+    def test_a_rebuild_that_changes_nothing_keeps_the_answers(self):
+        self.get(q="light")
+        with mock.patch.object(search, "_rebuild_language", return_value=search.Change(1, 0, 0)):
+            search.rebuild()
+        with mock.patch.object(search, "search", side_effect=AssertionError("searched again")):
+            self.get(q="light")
+        with mock.patch.object(search, "_rebuild_language", return_value=search.Change(1, 1, 0)):
+            search.rebuild()
+        with (mock.patch.object(search, "search", side_effect=AssertionError("searched again")),
+              self.assertRaises(AssertionError)):
+            self.client.get("/api/search/", {"q": "light"})
+
+    def test_common_searches_are_asked_ahead(self):
+        asked = warm_search.questions("en")
+        self.assertIn("anxiety", asked)
+        self.assertIn("god", asked)
+        self.assertNotIn("the", asked)
+        self.assertIn("paz", warm_search.questions("es"))   # "la paz" in topics.json
+        with mock.patch.object(warm_search, "questions", side_effect=lambda lang: ["light"] if lang == "en" else []):
+            call_command("warm_search", stdout=io.StringIO())
+        with mock.patch.object(search, "search", side_effect=AssertionError("searched again")):
+            self.assertGreater(self.get(q="light")["totals"]["verse"], 0)
+
+    def test_pages_past_the_shortlist_follow_on(self):
+        whole = self.every("light", "note")
+        with mock.patch.object(search, "SHORTLIST", 3):
+            cache.clear()   # not the answers just kept
+            short = self.every("light", "note")
+            first = self.get(q="light", type="note", limit=2)["results"]
+            self.assertEqual(first + self.get(q="light", type="note", limit=2, offset=2)["results"],
+                             self.get(q="light", type="note", limit=4)["results"])
+            beyond = self.get(q="light", type="note", offset=1000)
+        self.assertCountEqual([str(d) for d in short], [str(d) for d in whole])
+        self.assertEqual((beyond["results"], beyond["total"]), ([], len(whole)))
+
+    def test_a_stop_word_matches_whole_until_it_is_the_last(self):
+        sql, params, _ = search.tsquery("en", search.terms("in the beg"))
+        with connection.cursor() as cursor:
+            cursor.execute(f"SELECT owb_english::text FROM ({sql}) q", params)
+            query = cursor.fetchone()[0]
+        self.assertNotIn("'in':*", query)
+        self.assertNotIn("'the':*", query)
+        self.assertIn("'beg':*", query)
 
     def test_cached_and_throttled(self):
         response = self.client.get("/api/search/", {"q": "light"})
