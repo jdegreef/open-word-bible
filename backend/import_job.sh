@@ -54,4 +54,9 @@ python backend/manage.py precompute_checks --deadline "$END" || true
 # queues) opened once, so the first person in after an import doesn't wait
 # for every count; quick when nothing changed. Never fails the job.
 python backend/manage.py warm_admin --deadline "$END" || true
+# The searches readers make most, asked ahead of them (translation/search.py
+# keeps the answers): on this database a first search for a common word takes
+# seconds. Up to ten minutes a run after entries changed, seconds otherwise.
+# Never fails the job.
+python backend/manage.py warm_search --budget 600 --deadline "$END" || true
 exit $status

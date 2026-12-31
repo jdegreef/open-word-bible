@@ -40,6 +40,7 @@ import subprocess
 import sys
 import time
 import unicodedata
+import zlib
 from collections import Counter
 from typing import NamedTuple
 
@@ -392,15 +393,27 @@ def rebuild(full=False, until=None, separate=False, stop=None):
         for lang in order(codes):
             if until is not None and time.time() > until:
                 break
-            changes[lang] = (_rebuild_separately(lang, full, stop) if separate
-                             else _rebuild_language(site_build(build_language(lang)), lang, full, stop))
+            before, change = _reference_data(lang), None
+            try:
+                change = (_rebuild_separately(lang, full, stop) if separate
+                          else _rebuild_language(site_build(build_language(lang)), lang, full, stop))
+            finally:
+                # The import runs every hour and mostly changes nothing: only
+                # a language whose entries or books did change (or whose
+                # update failed part way) loses its kept answers.
+                if change is None or change.added or change.removed or _reference_data(lang) != before:
+                    forget_answers([lang])
+            changes[lang] = change
         return changes
     finally:
-        if changes:
-            forget_answers()
         # Records that hold one language's renderings must not outlive the
         # rebuild: anything else reading build_site would find the others empty.
         site_build()
+
+
+def _reference_data(lang):
+    """What a language's answers use besides its entries: its books and pages."""
+    return SearchLanguage.objects.filter(code=lang).values_list("books", "pages").first()
 
 
 def _rebuild_separately(lang, full, stop=None):
@@ -557,7 +570,8 @@ def tsquery(lang, query_terms):
     language: lang's, or English for notes and sentences not yet translated.
     A word matches there in its stemmed forms ("loving" finds "love"), or
     word for word as the start of a word, so results appear as the reader
-    types; a single letter matches only itself. Stemmed forms never match
+    types; a single letter, or a stop word before the last word, matches
+    only itself. Stemmed forms never match
     as prefixes, nor across languages: Spanish "verbo" stems to "verb",
     which would otherwise find English notes about verbs. A quoted phrase
     matches word for word only, in order: a stemmer drops common words
@@ -572,7 +586,7 @@ def tsquery(lang, query_terms):
     columns, params = [], []
     for cfg in configs:
         parts = []
-        for text, phrase in query_terms:
+        for i, (text, phrase) in enumerate(query_terms):
             prefix = text if len(text) == 1 else f"{text}:*"
             # Only letters and digits reach to_tsquery, so a query can't
             # inject tsquery operators.
@@ -586,6 +600,13 @@ def tsquery(lang, query_terms):
             elif cfg == SIMPLE:
                 parts.append("to_tsquery(%s::regconfig, %s)")
                 params += [SIMPLE, prefix]
+            elif i < len(query_terms) - 1:
+                # A stop word (one the stemmer drops) before the last word is
+                # finished, not the start of another: "in the beginning" need
+                # not gather every word that starts with "in" or "the".
+                parts.append("(to_tsquery(%s::regconfig, %s) || to_tsquery(%s::regconfig, "
+                             "CASE WHEN numnode(to_tsquery(%s::regconfig, %s)) = 0 THEN %s ELSE %s END))")
+                params += [cfg, text, SIMPLE, cfg, text, text, prefix]
             else:
                 parts.append("(to_tsquery(%s::regconfig, %s) || to_tsquery(%s::regconfig, %s))")
                 params += [cfg, text, SIMPLE, prefix]
@@ -663,18 +684,44 @@ def counts(lang, query):
     return {NAMES[kind]: n for kind, n in rows}
 
 
+# Ranking. ts_rank_cd (how close together the words are) costs several times
+# what ts_rank does, and a common word ("god") matches tens of thousands of
+# entries, on a database with a tenth of a CPU. So every match is scored once
+# with ts_rank, and only the best SHORTLIST of each kind with ts_rank_cd,
+# which orders them. A kind with fewer matches is ordered by ts_rank_cd alone.
+SHORTLIST = 500
+
+
+def _matches(query):
+    """CTEs q (the query) and m (every match's id, kind and score, one pass
+    over the entries). Only m's narrow rows are sorted and counted; the few
+    entries shown are then read by id. Takes query.params, then lang."""
+    return f"""q AS ({query.sql}), m AS MATERIALIZED (
+          SELECT e.id, e.kind, e.position, e.sub, ts_rank(e.vector, {query.own()}) AS score
+          FROM {_table()} e, q WHERE {LANGUAGE_MATCH} AND {query.match}),
+        t AS MATERIALIZED (SELECT kind, count(*) AS total FROM m GROUP BY kind)"""
+
+
 def best_of_each(lang, query, per):
-    """The best `per` documents of each kind."""
-    # One pass over the matches, with no join back to the table: a join
-    # lets the planner rank every match again for each row it joins.
-    rows = _rows(f"""WITH q AS ({query.sql})
-        SELECT h.doc, {_headline(query, "h")}, h.language FROM (
-          SELECT e.doc, e.kind, e.config, e.body, e.language, row_number() OVER (
-            PARTITION BY e.kind ORDER BY ts_rank_cd(e.vector, {query.own()}) DESC, e.position, e.sub) AS n
-          FROM {_table()} e, q WHERE {LANGUAGE_MATCH} AND {query.match}) h, q
+    """(each kind's count, the best `per` documents of each kind)."""
+    rows = _rows(f"""WITH {_matches(query)},
+        s AS MATERIALIZED (
+          SELECT t.kind, t.total, x.id FROM t CROSS JOIN LATERAL (
+            SELECT m.id FROM m WHERE m.kind = t.kind
+            ORDER BY m.score DESC, m.position, m.sub LIMIT {SHORTLIST}) x),
+        h AS MATERIALIZED (
+          SELECT r.*, row_number() OVER (PARTITION BY r.kind
+                                         ORDER BY r.rank DESC, r.position, r.sub) AS n
+          FROM (SELECT s.kind, s.total, s.id, e.position, e.sub, ts_rank_cd(e.vector, {query.own()}) AS rank
+                FROM s CROSS JOIN q CROSS JOIN LATERAL (
+                  SELECT * FROM {_table()} WHERE id = s.id OFFSET 0) e) r)
+        SELECT e.doc, {_headline(query)}, e.language, h.kind, h.total
+        FROM h CROSS JOIN q CROSS JOIN LATERAL (SELECT * FROM {_table()} WHERE id = h.id OFFSET 0) e
         WHERE h.n <= %s ORDER BY h.kind = 'c' DESC, h.kind = 'v' DESC, h.kind = 'n' DESC, h.n""",
                  [*query.params, lang, per])
-    return [_result(doc, hl, lang, entry_lang) for doc, hl, entry_lang in rows]
+    # Every kind with a match has a row here, so the counts come with them.
+    totals = {NAMES[kind]: total for _, _, _, kind, total in rows}
+    return totals, [_result(doc, hl, lang, entry_lang) for doc, hl, entry_lang, _, _ in rows]
 
 
 # Notes in Bible order, where a language's own and the shared ones are
@@ -686,13 +733,36 @@ NOTE_ORDER = ("array_position(ARRAY[" + ", ".join(f"'{b}'" for b in refs.BOOK_CO
 
 
 def page(lang, query, kind, offset, limit, sort):
-    bible = NOTE_ORDER if kind == "note" else "e.position, e.sub"
-    order = bible if sort == "order" else f"ts_rank_cd(e.vector, {query.own()}) DESC, e.position, e.sub"
-    rows = _rows(f"""WITH q AS ({query.sql})
-        SELECT e.doc, {_headline(query)}, e.language FROM {_table()} e, q
-        WHERE {LANGUAGE_MATCH} AND e.kind = %s AND {query.match}
-        ORDER BY {order} LIMIT %s OFFSET %s""", [*query.params, lang, KINDS[kind], limit, offset])
-    return [_result(doc, hl, lang, entry_lang) for doc, hl, entry_lang in rows]
+    """(each kind's count, one page of a kind's documents)."""
+    if sort == "order":
+        totals = counts(lang, query)
+        if totals.get(kind, 0) <= offset:
+            return totals, []
+        bible = NOTE_ORDER if kind == "note" else "e.position, e.sub"
+        rows = _rows(f"""WITH q AS ({query.sql})
+            SELECT e.doc, {_headline(query)}, e.language FROM {_table()} e, q
+            WHERE {LANGUAGE_MATCH} AND e.kind = %s AND {query.match}
+            ORDER BY {bible} LIMIT %s OFFSET %s""", [*query.params, lang, KINDS[kind], limit, offset])
+        return totals, [_result(doc, hl, lang, entry_lang) for doc, hl, entry_lang in rows]
+    # The shortlist by ts_rank_cd, then the rest by ts_rank, so pages never
+    # repeat or miss an entry.
+    rows = _rows(f"""WITH {_matches(query)},
+        s AS MATERIALIZED (
+          SELECT id, position, sub, row_number() OVER (ORDER BY score DESC, position, sub) AS i
+          FROM m WHERE kind = %s ORDER BY i LIMIT %s),
+        h AS MATERIALIZED (
+          SELECT s.id, row_number() OVER (ORDER BY s.i > {SHORTLIST}, r.rank DESC NULLS LAST,
+            CASE WHEN s.i > {SHORTLIST} THEN s.i END, s.position, s.sub) AS n
+          FROM s CROSS JOIN q LEFT JOIN LATERAL (
+            SELECT ts_rank_cd(e.vector, {query.own()}) AS rank FROM {_table()} e
+            WHERE e.id = s.id AND s.i <= {SHORTLIST} OFFSET 0) r ON true)
+        SELECT (SELECT jsonb_object_agg(kind, total)::text FROM t), p.* FROM (SELECT 1) one LEFT JOIN (
+          SELECT e.doc, {_headline(query)}, e.language, h.n
+          FROM h CROSS JOIN q CROSS JOIN LATERAL (SELECT * FROM {_table()} WHERE id = h.id OFFSET 0) e
+          WHERE h.n > %s AND h.n <= %s) p ON true ORDER BY p.n""",
+                 [*query.params, lang, KINDS[kind], max(SHORTLIST, offset + limit), offset, offset + limit])
+    totals = {NAMES[k]: n for k, n in json.loads(rows[0][0] or "{}").items()}
+    return totals, [_result(doc, hl, lang, entry_lang) for _, doc, hl, entry_lang, n in rows if n is not None]
 
 
 # ---- References ("John 3:16") -------------------------------------------
@@ -777,41 +847,59 @@ def suggest(lang, query_terms):
 # Answers are kept in the cache (settings.CACHES: Redis on Render) until the
 # entries change: a search someone made before, "love" or "John 3:16", is
 # then one cache read instead of the full-text queries. Every key carries
-# the answers' version, which rebuild() replaces whenever it worked on a
-# language, so no answer outlives the entries it came from; the old keys
-# expire or are evicted (the Key Value instance evicts the least recently
-# used). A cache that fails to answer or to keep one only costs the search.
-ANSWER_KEEP = 2 * 86400
-ANSWERS_VERSION = "search.answers"
+# the versions of the entries it was made from, the language's own and the
+# shared notes', which rebuild() replaces when it changed them, so no answer
+# outlives its entries; the old keys expire or are evicted (the Key Value
+# instance evicts the least recently used). A cache that fails to answer or
+# to keep one only costs the search. Answers are kept compressed (to about a
+# quarter): the free Key Value instance holds 25 MB. warm_search fills in the
+# common ones.
+ANSWER_KEEP = 30 * 86400
+ANSWERS_VERSION = "search.answers."
+# Raise when search() answers the same question differently, so a deploy
+# doesn't go on giving the old answers.
+ANSWERS_FORMAT = 2
 
 
-def forget_answers():
-    """Retire every kept answer: the entries changed."""
+def forget_answers(langs=None):
+    """Retire the kept answers of langs (default: every language), whose
+    entries changed. The shared notes are in every language's answers."""
+    if langs is None:
+        langs = SearchLanguage.objects.values_list("code", flat=True)
     try:
-        cache.set(ANSWERS_VERSION, time.time_ns(), None)
+        cache.set_many({ANSWERS_VERSION + lang: time.time_ns() for lang in langs}, None)
     except Exception:   # a cache outage must not stop an import
         pass
 
 
+def _answers_version(lang):
+    names = [ANSWERS_VERSION + lang, ANSWERS_VERSION + SHARED]
+    versions = cache.get_many(names)
+    for name in names:
+        if name not in versions:
+            cache.add(name, time.time_ns(), None)
+            versions[name] = cache.get(name)
+    return ".".join(str(versions[name]) for name in names)
+
+
 def kept_search(lang, q, kind=None, offset=0, limit=20, sort="relevance", per=8):
     """search(), answered from the cache when the same question was asked
-    since the entries last changed."""
+    since the entries last changed. "God " and "god" are the same question."""
+    q = q.replace("\x00", "").strip()[:200]
     args = [lang, q, kind, offset, limit, sort, per]
     try:
-        version = cache.get(ANSWERS_VERSION)
-        if version is None:
-            cache.add(ANSWERS_VERSION, time.time_ns(), None)
-            version = cache.get(ANSWERS_VERSION)
-        key = f"search.a.{version}." + hashlib.sha256(json.dumps(args).encode()).hexdigest()[:32]
-        answer = cache.get(key)
+        question = json.dumps([ANSWERS_FORMAT, lang, " ".join(fold(q).split()), *args[2:]])
+        key = f"search.a.{_answers_version(lang)}." + hashlib.sha256(question.encode()).hexdigest()[:32]
+        kept = cache.get(key)
+        if kept is not None:
+            return {**json.loads(zlib.decompress(kept)), "query": q}
     except Exception:
         return search(*args)
-    if answer is None:
-        answer = search(*args)
-        try:
-            cache.set(key, answer, ANSWER_KEEP)
-        except Exception:
-            pass
+    answer = search(*args)
+    try:
+        cache.set(key, zlib.compress(json.dumps(answer, ensure_ascii=False).encode()), ANSWER_KEEP)
+    except Exception:
+        pass
     return answer
 
 
@@ -828,17 +916,15 @@ def search(lang, q, kind=None, offset=0, limit=20, sort="relevance", per=8):
     query = tsquery(lang, query_terms)
     if kind:
         # Every kind's count comes with the page, for the site's filters.
-        totals = counts(lang, query)
-        total = totals.get(kind, 0)
-        return {**answer, "type": kind, "sort": sort, "offset": offset, "total": total, "totals": totals,
-                "results": page(lang, query, kind, offset, limit, sort) if total > offset else []}
+        totals, results = page(lang, query, kind, offset, limit, sort)
+        return {**answer, "type": kind, "sort": sort, "offset": offset,
+                "total": totals.get(kind, 0), "totals": totals, "results": results}
     books = SearchLanguage.objects.get(code=lang).books
     ref = reference(q, books, lang)
     if ref:
         # A reference is answered by its verses alone: its words and numbers
         # would otherwise match every note that mentions them.
         return {**answer, "reference": ref, "totals": {}, "results": [], "suggestion": None}
-    totals = counts(lang, query)
-    return {**answer, "reference": None, "totals": totals,
-            "results": best_of_each(lang, query, per) if totals else [],
+    totals, results = best_of_each(lang, query, per)
+    return {**answer, "reference": None, "totals": totals, "results": results,
             "suggestion": None if totals else suggest(lang, query_terms)}
