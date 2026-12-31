@@ -198,6 +198,10 @@ what is missing, imports translations and reports coverage;
 `docs/notes-translation.md` is the workflow. A note whose words have an
 article (`data/article_links.json`) links to it.
 
+Study notes for readers (`data/study/<BOOK>.json`) work the same way:
+translations sit in `data/study/<lang>/<BOOK>.json`, `scripts/study_notes.py`
+exports and imports them, and `docs/study-notes.md` is the workflow.
+
 ## Cross-references
 
 Beside the text, on screens wide enough, each verse's margin lists other

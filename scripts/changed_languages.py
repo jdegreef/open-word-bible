@@ -33,7 +33,7 @@ IGNORED = re.compile(r"^(backend/|docs/|\.claude/)")
 BY_PATH = [re.compile(p) for p in (
     r"^i18n/(?P<lang>[a-z]+)\.json$",
     r"^articles/(?P<lang>[a-z]+)/",
-    r"^data/(?:intros|notes|cards|furigana)/(?P<lang>[a-z]+)/",
+    r"^data/(?:intros|notes|cards|furigana|study)/(?P<lang>[a-z]+)/",
 )]
 
 
