@@ -138,7 +138,7 @@ class ArticlesTest(unittest.TestCase):
             self.assertIn(f'<a href="#{key}" data-filter="{key}">{build_site.SECTIONS[key]} <span>{count}</span></a>',
                           index)
         # ...and a section's rows don't repeat its name.
-        groups = index[index.index('<section class="a-group"'):]
+        groups = index[index.index('<section class="a-group'):]
         self.assertNotIn('class="a-section"', groups)
 
     def test_articles_page_starts_here_numbers_series_and_links_verses(self):

@@ -27,19 +27,22 @@ class CloudflareConfigTest(unittest.TestCase):
     def test_every_redirect(self):
         text = (ROOT / "render.yaml").read_text(encoding="utf-8")
         import book_redirects
-        # Every redirect but the book names, which the Worker answers there.
-        self.assertEqual(len(self.routes), text.count("- type: redirect") - len(book_redirects.sources()))
+        passages = json.loads((ROOT / "data" / "named_passages.json").read_text(encoding="utf-8"))["passages"]
+        # Every redirect but the book names, which the Worker answers there,
+        # and the named passages; each with and without a trailing slash.
+        self.assertEqual(len(self.routes), 2 * (text.count("- type: redirect") - len(book_redirects.render_sources())
+                                                + len(passages)))
+        self.assertIn(("/lords-prayer", "/mat/6/9-13/"), self.routes)
+        self.assertIn(("/lords-prayer/", "/mat/6/9-13/"), self.routes)
         self.assertIn(("/about/status/", "/about/"), self.routes)
         self.assertFalse([s for s, _d in self.routes if s.endswith("/*")])
 
     def test_joel_4_redirects_in_every_language(self):
         # The Hebrew numbering's Joel 4 is the NIV's Joel 3, in every language
-        # the site has, including ones added later.
-        from owb import languages
-        for code in languages.CODES:
-            prefix = "" if code == "en" else f"/{code}"
+        # the site has, including ones added later (one :lang rule for all).
+        for prefix in ("", "/:lang"):
             for suffix in ("", "/"):
-                self.assertIn((f"{prefix}/jol/4{suffix}", f"{prefix}/jol/3/"), self.routes, code)
+                self.assertIn((f"{prefix}/jol/4{suffix}", f"{prefix}/jol/3/"), self.routes)
 
     def test_book_redirects_are_current(self):
         import book_redirects
@@ -49,6 +52,10 @@ class CloudflareConfigTest(unittest.TestCase):
         self.assertEqual(book_redirects.sources()["1-corinthians"], "1CO")
         self.assertEqual(book_redirects.sources()["psalm"], "PSA")
         self.assertNotIn("jhn", book_redirects.sources())
+        # Render's share: the names, not the capital codes or joined forms.
+        self.assertEqual(book_redirects.render_sources()["1-corinthians"], "1CO")
+        self.assertNotIn("JHN", book_redirects.render_sources())
+        self.assertNotIn("1corinthians", book_redirects.render_sources())
 
     def test_within_cloudflare_limits(self):
         self.assertEqual(cloudflare_config.check(self.rules, self.routes), [])

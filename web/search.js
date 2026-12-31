@@ -103,6 +103,26 @@
     });
   }
 
+  // The named passages and topics q names (build_site.search_places), best
+  // first: the whole name, then a name that holds every word asked, then a
+  // name asked with other words around it ("the parable of the prodigal
+  // son"). At most four.
+  function places(q) {
+    var terms = parse(q), asked = fold(q).replace(/["']/g, "").trim();
+    if (!terms.length || !UI) return [];
+    return (UI.places || []).map(function (p, i) {
+      var name = fold(p[0]).replace(/["']/g, ""), words = parse(p[0].replace(/^(the|a|an) /i, ""));
+      var rank = name === asked || name.replace(/^the /, "") === asked ? 0
+        : terms.every(function (t) { return has(t, name); }) ? 1
+        : words.length && words.every(function (t) { return has(t, asked); }) ? 2 : -1;
+      return { place: p, rank: rank, i: i };
+    }).filter(function (x) { return x.rank >= 0; })
+      .sort(function (a, b) { return a.rank - b.rank || a.i - b.i; }).slice(0, 4)
+      .map(function (x) {
+        return { kindLabel: x.place[2] ? ui("kind").c : UI.topics, title: x.place[0], snippet: x.place[2], href: x.place[1] };
+      });
+  }
+
   // Where term matches in folded text: [[from, to], ...], at most max.
   function matches(term, text, max) {
     var out = [], m;
@@ -437,7 +457,7 @@
       if (kind === "abort") return;
       // Enter still goes to the search page, which says the same.
       rows = longEnough(q) ? [showAll(q)] : [];
-      if (UI) rows = rows.concat(pages(longEnough(q) ? q : ""));
+      if (UI) rows = rows.concat(longEnough(q) ? places(q) : [], pages(longEnough(q) ? q : ""));
       message = list.getAttribute(kind === "offline" ? "data-offline" : "data-error") || "";
       active = 0;
       busy(false);
@@ -473,7 +493,7 @@
             : { kindLabel: ui("kind").c, title: fill(ui("read_passage"), { ref: ref.chapter_label }), href: ref.url });
         }
         rows.push(showAll(q));
-        rows = rows.concat(pages(q));
+        rows = rows.concat(places(q), pages(q));
         // The best few of each kind, in a fixed order: passages, verses,
         // notes, articles. (The API answers a reference with its verses
         // alone: its numbers would match any note with a 3 and a 16.)
@@ -734,6 +754,24 @@
       return card;
     }
 
+    // The passages and topics the search names, above the results. They are
+    // known here, so they show while the API is still answering.
+    function placesBox(q) {
+      var found = places(q);
+      if (!found.length) return null;
+      var ul = el("ul", "places");
+      found.forEach(function (p) {
+        var li = el("li"), a = el("a", "hit-link place");
+        a.href = p.href;
+        a.appendChild(el("span", "place-kind", p.kindLabel));
+        a.appendChild(el("strong", null, p.title));
+        if (p.snippet) a.appendChild(el("span", "place-ref", p.snippet));
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      return ul;
+    }
+
     function idle() {
       results.hidden = true;
       start.hidden = false;
@@ -756,9 +794,11 @@
       var sum = GROUPS.reduce(function (n, g) { return n + totals[g]; }, 0);
       var type = answer.type ? state.type : "all";
       results.hidden = false;
-      start.hidden = sum > 0 || !!ref;
+      start.hidden = sum > 0 || !!ref || !!places(q).length;
       recentBox.hidden = true;
 
+      var named = placesBox(q);
+      if (named) results.appendChild(named);
       var main = el("div", "search-main");
       // A reference ("John 3:16") is answered by its card alone: its words
       // and numbers would otherwise match every note that mentions them.
@@ -767,6 +807,11 @@
       if (!sum && ref) {
         results.appendChild(main);
         say(ref.label);
+        return;
+      }
+      if (!sum && named) {
+        links = Array.prototype.slice.call(named.querySelectorAll("a"));
+        say(places(q)[0].title);
         return;
       }
       if (!sum) {
@@ -907,6 +952,8 @@
       start.hidden = true;
       results.textContent = "";
       var text = results.getAttribute(kind === "offline" ? "data-offline" : "data-error");
+      var named = placesBox(state.q);
+      if (named) results.appendChild(named);
       var p = el("p", "notice", text);
       var b = el("button", "more-btn", results.getAttribute("data-retry"));
       b.type = "button";
@@ -946,6 +993,14 @@
       say(results.getAttribute("data-loading"));
       var first = given && given.query === q && state.type === "all" ? given : null;
       given = null;
+      if (!first && results.hidden) loadUi().then(function () {
+        var named = asking === mine && results.hidden && placesBox(q);
+        if (!named) return;
+        results.textContent = "";
+        results.appendChild(named);
+        results.hidden = false;
+        start.hidden = true;
+      }, function () { /* the answer's own error says so */ });
       Promise.all([loadUi(), first ? Promise.resolve(first) : ask(params(0), mine.signal), loadBehind(q)]).then(function (got) {
         if (asking !== mine) return;
         asking = null;

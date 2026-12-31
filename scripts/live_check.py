@@ -48,7 +48,7 @@ PAGES = (
 # from the Blueprint, while older ones (/lords-prayer/) worked.
 REDIRECTS = (
     ("/john/3/16/", "/jhn/3/16/"),
-    ("/JHN/3/", "/jhn/3/"),
+    ("/1-corinthians/13/4/", "/1co/13/4/"),
     ("/genesis/1/", "/gen/1/"),
     ("/privacy/", "/about/privacy/"),
 )

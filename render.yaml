@@ -222,12 +222,23 @@ services:
         name: Cache-Control
         value: public, max-age=3600
     routes:
+      # KEEP THIS LIST SHORT. Render caps a static site at 200 rules, and a
+      # Blueprint sync only adds and updates: a rule deleted here stays on the
+      # service. 106 rules from before 2026-12-03 are still there, so this file
+      # can add at most 94 more. Past that the whole sync fails, and with it
+      # every other change to this service: from 2026-12-03 to 2026-12-29 the
+      # headers and the build command above never reached Render, and its own
+      # build ran out of memory. tests/test_headers.py keeps the count down.
+      #
+      # One rule per path: Render ignores a trailing slash when it matches, so
+      # /privacy also catches /privacy/ (cloudflare_config.py writes both).
+      #
+      # No rules for the named passages (/lords-prayer/): the build writes each
+      # one's address as a page that redirects (build_site.moved_page).
+      #
       # The privacy notice lives under About; /privacy/ is where people look.
       - type: redirect
         source: /privacy
-        destination: /about/privacy/
-      - type: redirect
-        source: /privacy/
         destination: /about/privacy/
       # /compare/jhn/3/16/ is the comparison of John 3:16: web/compare.js
       # reads the verse from the address (on Cloudflare, cloudflare/worker.js
@@ -237,50 +248,26 @@ services:
         destination: /compare/index.html
       # BEGIN book redirects (scripts/book_redirects.py writes these; don't edit by hand)
       - type: redirect
-        source: /GEN/*
-        destination: /gen/*
-      - type: redirect
         source: /genesis/*
         destination: /gen/*
-      - type: redirect
-        source: /EXO/*
-        destination: /exo/*
       - type: redirect
         source: /exodus/*
         destination: /exo/*
       - type: redirect
-        source: /LEV/*
-        destination: /lev/*
-      - type: redirect
         source: /leviticus/*
         destination: /lev/*
-      - type: redirect
-        source: /NUM/*
-        destination: /num/*
       - type: redirect
         source: /numbers/*
         destination: /num/*
       - type: redirect
-        source: /DEU/*
-        destination: /deu/*
-      - type: redirect
         source: /deuteronomy/*
         destination: /deu/*
-      - type: redirect
-        source: /JOS/*
-        destination: /jos/*
       - type: redirect
         source: /joshua/*
         destination: /jos/*
       - type: redirect
-        source: /JDG/*
-        destination: /jdg/*
-      - type: redirect
         source: /judges/*
         destination: /jdg/*
-      - type: redirect
-        source: /RUT/*
-        destination: /rut/*
       - type: redirect
         source: /ruth/*
         destination: /rut/*
@@ -288,80 +275,29 @@ services:
         source: /1-samuel/*
         destination: /1sa/*
       - type: redirect
-        source: /1SA/*
-        destination: /1sa/*
-      - type: redirect
-        source: /1samuel/*
-        destination: /1sa/*
-      - type: redirect
         source: /2-samuel/*
-        destination: /2sa/*
-      - type: redirect
-        source: /2SA/*
-        destination: /2sa/*
-      - type: redirect
-        source: /2samuel/*
         destination: /2sa/*
       - type: redirect
         source: /1-kings/*
         destination: /1ki/*
       - type: redirect
-        source: /1KI/*
-        destination: /1ki/*
-      - type: redirect
-        source: /1kings/*
-        destination: /1ki/*
-      - type: redirect
         source: /2-kings/*
-        destination: /2ki/*
-      - type: redirect
-        source: /2KI/*
-        destination: /2ki/*
-      - type: redirect
-        source: /2kings/*
         destination: /2ki/*
       - type: redirect
         source: /1-chronicles/*
         destination: /1ch/*
       - type: redirect
-        source: /1CH/*
-        destination: /1ch/*
-      - type: redirect
-        source: /1chronicles/*
-        destination: /1ch/*
-      - type: redirect
         source: /2-chronicles/*
         destination: /2ch/*
-      - type: redirect
-        source: /2CH/*
-        destination: /2ch/*
-      - type: redirect
-        source: /2chronicles/*
-        destination: /2ch/*
-      - type: redirect
-        source: /EZR/*
-        destination: /ezr/*
       - type: redirect
         source: /ezra/*
         destination: /ezr/*
       - type: redirect
-        source: /NEH/*
-        destination: /neh/*
-      - type: redirect
         source: /nehemiah/*
         destination: /neh/*
       - type: redirect
-        source: /EST/*
-        destination: /est/*
-      - type: redirect
         source: /esther/*
         destination: /est/*
-      - type: redirect
-        source: /JOB/*
-        destination: /job/*
-      - type: redirect
-        source: /PSA/*
-        destination: /psa/*
       - type: redirect
         source: /psalm/*
         destination: /psa/*
@@ -369,14 +305,8 @@ services:
         source: /psalms/*
         destination: /psa/*
       - type: redirect
-        source: /PRO/*
-        destination: /pro/*
-      - type: redirect
         source: /proverbs/*
         destination: /pro/*
-      - type: redirect
-        source: /ECC/*
-        destination: /ecc/*
       - type: redirect
         source: /ecclesiastes/*
         destination: /ecc/*
@@ -384,149 +314,74 @@ services:
         source: /qoheleth/*
         destination: /ecc/*
       - type: redirect
-        source: /SNG/*
-        destination: /sng/*
-      - type: redirect
         source: /song-of-solomon/*
         destination: /sng/*
       - type: redirect
         source: /song-of-songs/*
         destination: /sng/*
       - type: redirect
-        source: /songofsolomon/*
-        destination: /sng/*
-      - type: redirect
-        source: /songofsongs/*
-        destination: /sng/*
-      - type: redirect
-        source: /ISA/*
-        destination: /isa/*
-      - type: redirect
         source: /isaiah/*
         destination: /isa/*
-      - type: redirect
-        source: /JER/*
-        destination: /jer/*
       - type: redirect
         source: /jeremiah/*
         destination: /jer/*
       - type: redirect
-        source: /LAM/*
-        destination: /lam/*
-      - type: redirect
         source: /lamentations/*
         destination: /lam/*
-      - type: redirect
-        source: /EZK/*
-        destination: /ezk/*
       - type: redirect
         source: /ezekiel/*
         destination: /ezk/*
       - type: redirect
-        source: /DAN/*
-        destination: /dan/*
-      - type: redirect
         source: /daniel/*
         destination: /dan/*
-      - type: redirect
-        source: /HOS/*
-        destination: /hos/*
       - type: redirect
         source: /hosea/*
         destination: /hos/*
       - type: redirect
-        source: /JOL/*
-        destination: /jol/*
-      - type: redirect
         source: /joel/*
         destination: /jol/*
-      - type: redirect
-        source: /AMO/*
-        destination: /amo/*
       - type: redirect
         source: /amos/*
         destination: /amo/*
       - type: redirect
-        source: /OBA/*
-        destination: /oba/*
-      - type: redirect
         source: /obadiah/*
         destination: /oba/*
-      - type: redirect
-        source: /JON/*
-        destination: /jon/*
       - type: redirect
         source: /jonah/*
         destination: /jon/*
       - type: redirect
-        source: /MIC/*
-        destination: /mic/*
-      - type: redirect
         source: /micah/*
         destination: /mic/*
-      - type: redirect
-        source: /NAM/*
-        destination: /nam/*
       - type: redirect
         source: /nahum/*
         destination: /nam/*
       - type: redirect
-        source: /HAB/*
-        destination: /hab/*
-      - type: redirect
         source: /habakkuk/*
         destination: /hab/*
-      - type: redirect
-        source: /ZEP/*
-        destination: /zep/*
       - type: redirect
         source: /zephaniah/*
         destination: /zep/*
       - type: redirect
-        source: /HAG/*
-        destination: /hag/*
-      - type: redirect
         source: /haggai/*
         destination: /hag/*
-      - type: redirect
-        source: /ZEC/*
-        destination: /zec/*
       - type: redirect
         source: /zechariah/*
         destination: /zec/*
       - type: redirect
-        source: /MAL/*
-        destination: /mal/*
-      - type: redirect
         source: /malachi/*
         destination: /mal/*
-      - type: redirect
-        source: /MAT/*
-        destination: /mat/*
       - type: redirect
         source: /matthew/*
         destination: /mat/*
       - type: redirect
-        source: /MRK/*
-        destination: /mrk/*
-      - type: redirect
         source: /mark/*
         destination: /mrk/*
-      - type: redirect
-        source: /LUK/*
-        destination: /luk/*
       - type: redirect
         source: /luke/*
         destination: /luk/*
       - type: redirect
-        source: /JHN/*
-        destination: /jhn/*
-      - type: redirect
         source: /john/*
         destination: /jhn/*
-      - type: redirect
-        source: /ACT/*
-        destination: /act/*
       - type: redirect
         source: /acts/*
         destination: /act/*
@@ -534,53 +389,23 @@ services:
         source: /acts-of-the-apostles/*
         destination: /act/*
       - type: redirect
-        source: /actsoftheapostles/*
-        destination: /act/*
-      - type: redirect
-        source: /ROM/*
-        destination: /rom/*
-      - type: redirect
         source: /romans/*
         destination: /rom/*
       - type: redirect
         source: /1-corinthians/*
         destination: /1co/*
       - type: redirect
-        source: /1CO/*
-        destination: /1co/*
-      - type: redirect
-        source: /1corinthians/*
-        destination: /1co/*
-      - type: redirect
         source: /2-corinthians/*
         destination: /2co/*
-      - type: redirect
-        source: /2CO/*
-        destination: /2co/*
-      - type: redirect
-        source: /2corinthians/*
-        destination: /2co/*
-      - type: redirect
-        source: /GAL/*
-        destination: /gal/*
       - type: redirect
         source: /galatians/*
         destination: /gal/*
       - type: redirect
-        source: /EPH/*
-        destination: /eph/*
-      - type: redirect
         source: /ephesians/*
         destination: /eph/*
       - type: redirect
-        source: /PHP/*
-        destination: /php/*
-      - type: redirect
         source: /philippians/*
         destination: /php/*
-      - type: redirect
-        source: /COL/*
-        destination: /col/*
       - type: redirect
         source: /colossians/*
         destination: /col/*
@@ -588,59 +413,23 @@ services:
         source: /1-thessalonians/*
         destination: /1th/*
       - type: redirect
-        source: /1TH/*
-        destination: /1th/*
-      - type: redirect
-        source: /1thessalonians/*
-        destination: /1th/*
-      - type: redirect
         source: /2-thessalonians/*
-        destination: /2th/*
-      - type: redirect
-        source: /2TH/*
-        destination: /2th/*
-      - type: redirect
-        source: /2thessalonians/*
         destination: /2th/*
       - type: redirect
         source: /1-timothy/*
         destination: /1ti/*
       - type: redirect
-        source: /1TI/*
-        destination: /1ti/*
-      - type: redirect
-        source: /1timothy/*
-        destination: /1ti/*
-      - type: redirect
         source: /2-timothy/*
         destination: /2ti/*
-      - type: redirect
-        source: /2TI/*
-        destination: /2ti/*
-      - type: redirect
-        source: /2timothy/*
-        destination: /2ti/*
-      - type: redirect
-        source: /TIT/*
-        destination: /tit/*
       - type: redirect
         source: /titus/*
         destination: /tit/*
       - type: redirect
-        source: /PHM/*
-        destination: /phm/*
-      - type: redirect
         source: /philemon/*
         destination: /phm/*
       - type: redirect
-        source: /HEB/*
-        destination: /heb/*
-      - type: redirect
         source: /hebrews/*
         destination: /heb/*
-      - type: redirect
-        source: /JAS/*
-        destination: /jas/*
       - type: redirect
         source: /james/*
         destination: /jas/*
@@ -648,56 +437,20 @@ services:
         source: /1-peter/*
         destination: /1pe/*
       - type: redirect
-        source: /1PE/*
-        destination: /1pe/*
-      - type: redirect
-        source: /1peter/*
-        destination: /1pe/*
-      - type: redirect
         source: /2-peter/*
-        destination: /2pe/*
-      - type: redirect
-        source: /2PE/*
-        destination: /2pe/*
-      - type: redirect
-        source: /2peter/*
         destination: /2pe/*
       - type: redirect
         source: /1-john/*
         destination: /1jn/*
       - type: redirect
-        source: /1JN/*
-        destination: /1jn/*
-      - type: redirect
-        source: /1john/*
-        destination: /1jn/*
-      - type: redirect
         source: /2-john/*
-        destination: /2jn/*
-      - type: redirect
-        source: /2JN/*
-        destination: /2jn/*
-      - type: redirect
-        source: /2john/*
         destination: /2jn/*
       - type: redirect
         source: /3-john/*
         destination: /3jn/*
       - type: redirect
-        source: /3JN/*
-        destination: /3jn/*
-      - type: redirect
-        source: /3john/*
-        destination: /3jn/*
-      - type: redirect
-        source: /JUD/*
-        destination: /jud/*
-      - type: redirect
         source: /jude/*
         destination: /jud/*
-      - type: redirect
-        source: /REV/*
-        destination: /rev/*
       - type: redirect
         source: /apocalypse/*
         destination: /rev/*
@@ -709,13 +462,7 @@ services:
         source: /about/ai
         destination: /articles/ai-assisted-translation-and-human-review/
       - type: redirect
-        source: /about/ai/
-        destination: /articles/ai-assisted-translation-and-human-review/
-      - type: redirect
         source: /articles/ai-drafts-and-human-review
-        destination: /articles/ai-assisted-translation-and-human-review/
-      - type: redirect
-        source: /articles/ai-drafts-and-human-review/
         destination: /articles/ai-assisted-translation-and-human-review/
       # The translation status page was removed: its old address, in each
       # language, goes to the about page.
@@ -723,1044 +470,16 @@ services:
         source: /about/status
         destination: /about/
       - type: redirect
-        source: /about/status/
-        destination: /about/
-      - type: redirect
-        source: /es/about/status
-        destination: /es/about/
-      - type: redirect
-        source: /es/about/status/
-        destination: /es/about/
-      - type: redirect
-        source: /fr/about/status
-        destination: /fr/about/
-      - type: redirect
-        source: /fr/about/status/
-        destination: /fr/about/
-      - type: redirect
-        source: /sw/about/status
-        destination: /sw/about/
-      - type: redirect
-        source: /sw/about/status/
-        destination: /sw/about/
-      - type: redirect
-        source: /vi/about/status
-        destination: /vi/about/
-      - type: redirect
-        source: /vi/about/status/
-        destination: /vi/about/
-      - type: redirect
-        source: /ko/about/status
-        destination: /ko/about/
-      - type: redirect
-        source: /ko/about/status/
-        destination: /ko/about/
-      - type: redirect
-        source: /pt/about/status
-        destination: /pt/about/
-      - type: redirect
-        source: /pt/about/status/
-        destination: /pt/about/
-      - type: redirect
-        source: /am/about/status
-        destination: /am/about/
-      - type: redirect
-        source: /am/about/status/
-        destination: /am/about/
-      - type: redirect
-        source: /hi/about/status
-        destination: /hi/about/
-      - type: redirect
-        source: /hi/about/status/
-        destination: /hi/about/
-      - type: redirect
-        source: /ru/about/status
-        destination: /ru/about/
-      - type: redirect
-        source: /ru/about/status/
-        destination: /ru/about/
+        source: /:lang/about/status
+        destination: /:lang/about/
       # Joel has three chapters in the NIV numbering the site uses; the
       # Hebrew numbering's fourth chapter is the NIV's third.
       - type: redirect
         source: /jol/4
         destination: /jol/3/
       - type: redirect
-        source: /jol/4/
-        destination: /jol/3/
-      - type: redirect
-        source: /es/jol/4
-        destination: /es/jol/3/
-      - type: redirect
-        source: /es/jol/4/
-        destination: /es/jol/3/
-      - type: redirect
-        source: /fr/jol/4
-        destination: /fr/jol/3/
-      - type: redirect
-        source: /fr/jol/4/
-        destination: /fr/jol/3/
-      - type: redirect
-        source: /sw/jol/4
-        destination: /sw/jol/3/
-      - type: redirect
-        source: /sw/jol/4/
-        destination: /sw/jol/3/
-      - type: redirect
-        source: /vi/jol/4
-        destination: /vi/jol/3/
-      - type: redirect
-        source: /vi/jol/4/
-        destination: /vi/jol/3/
-      - type: redirect
-        source: /ko/jol/4
-        destination: /ko/jol/3/
-      - type: redirect
-        source: /ko/jol/4/
-        destination: /ko/jol/3/
-      - type: redirect
-        source: /pt/jol/4
-        destination: /pt/jol/3/
-      - type: redirect
-        source: /pt/jol/4/
-        destination: /pt/jol/3/
-      - type: redirect
-        source: /am/jol/4
-        destination: /am/jol/3/
-      - type: redirect
-        source: /am/jol/4/
-        destination: /am/jol/3/
-      - type: redirect
-        source: /hi/jol/4
-        destination: /hi/jol/3/
-      - type: redirect
-        source: /hi/jol/4/
-        destination: /hi/jol/3/
-      - type: redirect
-        source: /ru/jol/4
-        destination: /ru/jol/3/
-      - type: redirect
-        source: /ru/jol/4/
-        destination: /ru/jol/3/
-      - type: redirect
-        source: /uk/jol/4
-        destination: /uk/jol/3/
-      - type: redirect
-        source: /uk/jol/4/
-        destination: /uk/jol/3/
-      - type: redirect
-        source: /ja/jol/4
-        destination: /ja/jol/3/
-      - type: redirect
-        source: /ja/jol/4/
-        destination: /ja/jol/3/
-      - type: redirect
-        source: /id/jol/4
-        destination: /id/jol/3/
-      - type: redirect
-        source: /id/jol/4/
-        destination: /id/jol/3/
-      - type: redirect
-        source: /zh/jol/4
-        destination: /zh/jol/3/
-      - type: redirect
-        source: /zh/jol/4/
-        destination: /zh/jol/3/
-      - type: redirect
-        source: /tl/jol/4
-        destination: /tl/jol/3/
-      - type: redirect
-        source: /tl/jol/4/
-        destination: /tl/jol/3/
-      - type: redirect
-        source: /fa/jol/4
-        destination: /fa/jol/3/
-      - type: redirect
-        source: /fa/jol/4/
-        destination: /fa/jol/3/
-      - type: redirect
-        source: /pa/jol/4
-        destination: /pa/jol/3/
-      - type: redirect
-        source: /pa/jol/4/
-        destination: /pa/jol/3/
-      - type: redirect
-        source: /ar/jol/4
-        destination: /ar/jol/3/
-      - type: redirect
-        source: /ar/jol/4/
-        destination: /ar/jol/3/
-      - type: redirect
-        source: /ha/jol/4
-        destination: /ha/jol/3/
-      - type: redirect
-        source: /ha/jol/4/
-        destination: /ha/jol/3/
-      - type: redirect
-        source: /ur/jol/4
-        destination: /ur/jol/3/
-      - type: redirect
-        source: /ur/jol/4/
-        destination: /ur/jol/3/
-      - type: redirect
-        source: /bn/jol/4
-        destination: /bn/jol/3/
-      - type: redirect
-        source: /bn/jol/4/
-        destination: /bn/jol/3/
-      - type: redirect
-        source: /de/jol/4
-        destination: /de/jol/3/
-      - type: redirect
-        source: /de/jol/4/
-        destination: /de/jol/3/
-      - type: redirect
-        source: /nl/jol/4
-        destination: /nl/jol/3/
-      - type: redirect
-        source: /nl/jol/4/
-        destination: /nl/jol/3/
-      - type: redirect
-        source: /th/jol/4
-        destination: /th/jol/3/
-      - type: redirect
-        source: /th/jol/4/
-        destination: /th/jol/3/
-      # Named passages (data/named_passages.json) at an address by their
-      # English name, for typed and shared links; the range page is canonical.
-      - type: redirect
-        source: /lords-prayer
-        destination: /mat/6/9-13/
-      - type: redirect
-        source: /lords-prayer/
-        destination: /mat/6/9-13/
-      - type: redirect
-        source: /beatitudes
-        destination: /mat/5/3-12/
-      - type: redirect
-        source: /beatitudes/
-        destination: /mat/5/3-12/
-      - type: redirect
-        source: /great-commission
-        destination: /mat/28/18-20/
-      - type: redirect
-        source: /great-commission/
-        destination: /mat/28/18-20/
-      - type: redirect
-        source: /love-is-patient
-        destination: /1co/13/4-7/
-      - type: redirect
-        source: /love-is-patient/
-        destination: /1co/13/4-7/
-      - type: redirect
-        source: /armor-of-god
-        destination: /eph/6/10-18/
-      - type: redirect
-        source: /armor-of-god/
-        destination: /eph/6/10-18/
-      - type: redirect
-        source: /fruit-of-the-spirit
-        destination: /gal/5/22-23/
-      - type: redirect
-        source: /fruit-of-the-spirit/
-        destination: /gal/5/22-23/
-      - type: redirect
-        source: /ten-commandments
-        destination: /exo/20/1-17/
-      - type: redirect
-        source: /ten-commandments/
-        destination: /exo/20/1-17/
-      - type: redirect
-        source: /priestly-blessing
-        destination: /num/6/24-26/
-      - type: redirect
-        source: /priestly-blessing/
-        destination: /num/6/24-26/
-      - type: redirect
-        source: /shema
-        destination: /deu/6/4-9/
-      - type: redirect
-        source: /shema/
-        destination: /deu/6/4-9/
-      - type: redirect
-        source: /prodigal-son
-        destination: /luk/15/11-32/
-      - type: redirect
-        source: /prodigal-son/
-        destination: /luk/15/11-32/
-      - type: redirect
-        source: /good-samaritan
-        destination: /luk/10/25-37/
-      - type: redirect
-        source: /good-samaritan/
-        destination: /luk/10/25-37/
-      - type: redirect
-        source: /christ-hymn
-        destination: /php/2/5-11/
-      - type: redirect
-        source: /christ-hymn/
-        destination: /php/2/5-11/
-      - type: redirect
-        source: /do-not-worry
-        destination: /mat/6/25-34/
-      - type: redirect
-        source: /do-not-worry/
-        destination: /mat/6/25-34/
-      - type: redirect
-        source: /greatest-commandment
-        destination: /mat/22/36-40/
-      - type: redirect
-        source: /greatest-commandment/
-        destination: /mat/22/36-40/
-      - type: redirect
-        source: /wings-like-eagles
-        destination: /isa/40/28-31/
-      - type: redirect
-        source: /wings-like-eagles/
-        destination: /isa/40/28-31/
-      - type: redirect
-        source: /nothing-can-separate-us
-        destination: /rom/8/28-39/
-      - type: redirect
-        source: /nothing-can-separate-us/
-        destination: /rom/8/28-39/
-      - type: redirect
-        source: /living-sacrifice
-        destination: /rom/12/1-2/
-      - type: redirect
-        source: /living-sacrifice/
-        destination: /rom/12/1-2/
-      - type: redirect
-        source: /the-word-became-flesh
-        destination: /jhn/1/1-14/
-      - type: redirect
-        source: /the-word-became-flesh/
-        destination: /jhn/1/1-14/
-      - type: redirect
-        source: /trust-in-the-lord
-        destination: /pro/3/5-6/
-      - type: redirect
-        source: /trust-in-the-lord/
-        destination: /pro/3/5-6/
-      - type: redirect
-        source: /a-time-for-everything
-        destination: /ecc/3/1-8/
-      - type: redirect
-        source: /a-time-for-everything/
-        destination: /ecc/3/1-8/
-      - type: redirect
-        source: /i-am-the-way
-        destination: /jhn/14/1-6/
-      - type: redirect
-        source: /i-am-the-way/
-        destination: /jhn/14/1-6/
-      - type: redirect
-        source: /ask-seek-knock
-        destination: /mat/7/7-11/
-      - type: redirect
-        source: /ask-seek-knock/
-        destination: /mat/7/7-11/
-      - type: redirect
-        source: /the-christmas-story
-        destination: /luk/2/1-20/
-      - type: redirect
-        source: /the-christmas-story/
-        destination: /luk/2/1-20/
-      - type: redirect
-        source: /all-scripture
-        destination: /2ti/3/16-17/
-      - type: redirect
-        source: /all-scripture/
-        destination: /2ti/3/16-17/
-      - type: redirect
-        source: /salt-and-light
-        destination: /mat/5/13-16/
-      - type: redirect
-        source: /salt-and-light/
-        destination: /mat/5/13-16/
-      - type: redirect
-        source: /wise-and-foolish-builders
-        destination: /mat/7/24-27/
-      - type: redirect
-        source: /wise-and-foolish-builders/
-        destination: /mat/7/24-27/
-      - type: redirect
-        source: /come-to-me
-        destination: /mat/11/28-30/
-      - type: redirect
-        source: /come-to-me/
-        destination: /mat/11/28-30/
-      - type: redirect
-        source: /parable-of-the-sower
-        destination: /mat/13/1-23/
-      - type: redirect
-        source: /parable-of-the-sower/
-        destination: /mat/13/1-23/
-      - type: redirect
-        source: /mustard-seed
-        destination: /mat/13/31-32/
-      - type: redirect
-        source: /mustard-seed/
-        destination: /mat/13/31-32/
-      - type: redirect
-        source: /feeding-of-the-five-thousand
-        destination: /mat/14/13-21/
-      - type: redirect
-        source: /feeding-of-the-five-thousand/
-        destination: /mat/14/13-21/
-      - type: redirect
-        source: /jesus-walks-on-water
-        destination: /mat/14/22-33/
-      - type: redirect
-        source: /jesus-walks-on-water/
-        destination: /mat/14/22-33/
-      - type: redirect
-        source: /peters-confession
-        destination: /mat/16/13-20/
-      - type: redirect
-        source: /peters-confession/
-        destination: /mat/16/13-20/
-      - type: redirect
-        source: /the-transfiguration
-        destination: /mat/17/1-13/
-      - type: redirect
-        source: /the-transfiguration/
-        destination: /mat/17/1-13/
-      - type: redirect
-        source: /unforgiving-servant
-        destination: /mat/18/21-35/
-      - type: redirect
-        source: /unforgiving-servant/
-        destination: /mat/18/21-35/
-      - type: redirect
-        source: /workers-in-the-vineyard
-        destination: /mat/20/1-16/
-      - type: redirect
-        source: /workers-in-the-vineyard/
-        destination: /mat/20/1-16/
-      - type: redirect
-        source: /triumphal-entry
-        destination: /mat/21/1-11/
-      - type: redirect
-        source: /triumphal-entry/
-        destination: /mat/21/1-11/
-      - type: redirect
-        source: /ten-virgins
-        destination: /mat/25/1-13/
-      - type: redirect
-        source: /ten-virgins/
-        destination: /mat/25/1-13/
-      - type: redirect
-        source: /parable-of-the-talents
-        destination: /mat/25/14-30/
-      - type: redirect
-        source: /parable-of-the-talents/
-        destination: /mat/25/14-30/
-      - type: redirect
-        source: /sheep-and-goats
-        destination: /mat/25/31-46/
-      - type: redirect
-        source: /sheep-and-goats/
-        destination: /mat/25/31-46/
-      - type: redirect
-        source: /the-last-supper
-        destination: /mat/26/17-30/
-      - type: redirect
-        source: /the-last-supper/
-        destination: /mat/26/17-30/
-      - type: redirect
-        source: /gethsemane
-        destination: /mat/26/36-46/
-      - type: redirect
-        source: /gethsemane/
-        destination: /mat/26/36-46/
-      - type: redirect
-        source: /baptism-of-jesus
-        destination: /mat/3/13-17/
-      - type: redirect
-        source: /baptism-of-jesus/
-        destination: /mat/3/13-17/
-      - type: redirect
-        source: /temptation-of-jesus
-        destination: /mat/4/1-11/
-      - type: redirect
-        source: /temptation-of-jesus/
-        destination: /mat/4/1-11/
-      - type: redirect
-        source: /calming-the-storm
-        destination: /mrk/4/35-41/
-      - type: redirect
-        source: /calming-the-storm/
-        destination: /mrk/4/35-41/
-      - type: redirect
-        source: /jairus-daughter
-        destination: /mrk/5/21-43/
-      - type: redirect
-        source: /jairus-daughter/
-        destination: /mrk/5/21-43/
-      - type: redirect
-        source: /rich-young-man
-        destination: /mrk/10/17-31/
-      - type: redirect
-        source: /rich-young-man/
-        destination: /mrk/10/17-31/
-      - type: redirect
-        source: /widows-offering
-        destination: /mrk/12/41-44/
-      - type: redirect
-        source: /widows-offering/
-        destination: /mrk/12/41-44/
-      - type: redirect
-        source: /the-magnificat
-        destination: /luk/1/46-55/
-      - type: redirect
-        source: /the-magnificat/
-        destination: /luk/1/46-55/
-      - type: redirect
-        source: /the-benedictus
-        destination: /luk/1/68-79/
-      - type: redirect
-        source: /the-benedictus/
-        destination: /luk/1/68-79/
-      - type: redirect
-        source: /nunc-dimittis
-        destination: /luk/2/29-32/
-      - type: redirect
-        source: /nunc-dimittis/
-        destination: /luk/2/29-32/
-      - type: redirect
-        source: /mary-and-martha
-        destination: /luk/10/38-42/
-      - type: redirect
-        source: /mary-and-martha/
-        destination: /luk/10/38-42/
-      - type: redirect
-        source: /rich-fool
-        destination: /luk/12/13-21/
-      - type: redirect
-        source: /rich-fool/
-        destination: /luk/12/13-21/
-      - type: redirect
-        source: /lost-sheep
-        destination: /luk/15/1-7/
-      - type: redirect
-        source: /lost-sheep/
-        destination: /luk/15/1-7/
-      - type: redirect
-        source: /lost-coin
-        destination: /luk/15/8-10/
-      - type: redirect
-        source: /lost-coin/
-        destination: /luk/15/8-10/
-      - type: redirect
-        source: /rich-man-and-lazarus
-        destination: /luk/16/19-31/
-      - type: redirect
-        source: /rich-man-and-lazarus/
-        destination: /luk/16/19-31/
-      - type: redirect
-        source: /persistent-widow
-        destination: /luk/18/1-8/
-      - type: redirect
-        source: /persistent-widow/
-        destination: /luk/18/1-8/
-      - type: redirect
-        source: /pharisee-and-tax-collector
-        destination: /luk/18/9-14/
-      - type: redirect
-        source: /pharisee-and-tax-collector/
-        destination: /luk/18/9-14/
-      - type: redirect
-        source: /zacchaeus
-        destination: /luk/19/1-10/
-      - type: redirect
-        source: /zacchaeus/
-        destination: /luk/19/1-10/
-      - type: redirect
-        source: /road-to-emmaus
-        destination: /luk/24/13-35/
-      - type: redirect
-        source: /road-to-emmaus/
-        destination: /luk/24/13-35/
-      - type: redirect
-        source: /for-god-so-loved-the-world
-        destination: /jhn/3/16-17/
-      - type: redirect
-        source: /for-god-so-loved-the-world/
-        destination: /jhn/3/16-17/
-      - type: redirect
-        source: /jesus-and-nicodemus
-        destination: /jhn/3/1-21/
-      - type: redirect
-        source: /jesus-and-nicodemus/
-        destination: /jhn/3/1-21/
-      - type: redirect
-        source: /wedding-at-cana
-        destination: /jhn/2/1-11/
-      - type: redirect
-        source: /wedding-at-cana/
-        destination: /jhn/2/1-11/
-      - type: redirect
-        source: /woman-at-the-well
-        destination: /jhn/4/1-42/
-      - type: redirect
-        source: /woman-at-the-well/
-        destination: /jhn/4/1-42/
-      - type: redirect
-        source: /bread-of-life
-        destination: /jhn/6/35-40/
-      - type: redirect
-        source: /bread-of-life/
-        destination: /jhn/6/35-40/
-      - type: redirect
-        source: /woman-caught-in-adultery
-        destination: /jhn/8/1-11/
-      - type: redirect
-        source: /woman-caught-in-adultery/
-        destination: /jhn/8/1-11/
-      - type: redirect
-        source: /good-shepherd
-        destination: /jhn/10/1-18/
-      - type: redirect
-        source: /good-shepherd/
-        destination: /jhn/10/1-18/
-      - type: redirect
-        source: /raising-of-lazarus
-        destination: /jhn/11/1-44/
-      - type: redirect
-        source: /raising-of-lazarus/
-        destination: /jhn/11/1-44/
-      - type: redirect
-        source: /jesus-washes-feet
-        destination: /jhn/13/1-17/
-      - type: redirect
-        source: /jesus-washes-feet/
-        destination: /jhn/13/1-17/
-      - type: redirect
-        source: /new-commandment
-        destination: /jhn/13/34-35/
-      - type: redirect
-        source: /new-commandment/
-        destination: /jhn/13/34-35/
-      - type: redirect
-        source: /true-vine
-        destination: /jhn/15/1-17/
-      - type: redirect
-        source: /true-vine/
-        destination: /jhn/15/1-17/
-      - type: redirect
-        source: /high-priestly-prayer
-        destination: /jhn/17/1-26/
-      - type: redirect
-        source: /high-priestly-prayer/
-        destination: /jhn/17/1-26/
-      - type: redirect
-        source: /doubting-thomas
-        destination: /jhn/20/24-29/
-      - type: redirect
-        source: /doubting-thomas/
-        destination: /jhn/20/24-29/
-      - type: redirect
-        source: /feed-my-sheep
-        destination: /jhn/21/15-19/
-      - type: redirect
-        source: /feed-my-sheep/
-        destination: /jhn/21/15-19/
-      - type: redirect
-        source: /the-ascension
-        destination: /act/1/6-11/
-      - type: redirect
-        source: /the-ascension/
-        destination: /act/1/6-11/
-      - type: redirect
-        source: /day-of-pentecost
-        destination: /act/2/1-13/
-      - type: redirect
-        source: /day-of-pentecost/
-        destination: /act/2/1-13/
-      - type: redirect
-        source: /conversion-of-paul
-        destination: /act/9/1-19/
-      - type: redirect
-        source: /conversion-of-paul/
-        destination: /act/9/1-19/
-      - type: redirect
-        source: /paul-in-athens
-        destination: /act/17/16-34/
-      - type: redirect
-        source: /paul-in-athens/
-        destination: /act/17/16-34/
-      - type: redirect
-        source: /peace-with-god
-        destination: /rom/5/1-11/
-      - type: redirect
-        source: /peace-with-god/
-        destination: /rom/5/1-11/
-      - type: redirect
-        source: /no-condemnation
-        destination: /rom/8/1-11/
-      - type: redirect
-        source: /no-condemnation/
-        destination: /rom/8/1-11/
-      - type: redirect
-        source: /one-body-many-parts
-        destination: /1co/12/12-27/
-      - type: redirect
-        source: /one-body-many-parts/
-        destination: /1co/12/12-27/
-      - type: redirect
-        source: /death-where-is-your-sting
-        destination: /1co/15/50-58/
-      - type: redirect
-        source: /death-where-is-your-sting/
-        destination: /1co/15/50-58/
-      - type: redirect
-        source: /a-new-creation
-        destination: /2co/5/17-21/
-      - type: redirect
-        source: /a-new-creation/
-        destination: /2co/5/17-21/
-      - type: redirect
-        source: /my-grace-is-sufficient
-        destination: /2co/12/8-10/
-      - type: redirect
-        source: /my-grace-is-sufficient/
-        destination: /2co/12/8-10/
-      - type: redirect
-        source: /saved-by-grace
-        destination: /eph/2/8-10/
-      - type: redirect
-        source: /saved-by-grace/
-        destination: /eph/2/8-10/
-      - type: redirect
-        source: /husbands-and-wives
-        destination: /eph/5/21-33/
-      - type: redirect
-        source: /husbands-and-wives/
-        destination: /eph/5/21-33/
-      - type: redirect
-        source: /do-not-be-anxious
-        destination: /php/4/4-9/
-      - type: redirect
-        source: /do-not-be-anxious/
-        destination: /php/4/4-9/
-      - type: redirect
-        source: /i-can-do-all-things
-        destination: /php/4/11-13/
-      - type: redirect
-        source: /i-can-do-all-things/
-        destination: /php/4/11-13/
-      - type: redirect
-        source: /clothe-yourselves-with-love
-        destination: /col/3/12-17/
-      - type: redirect
-        source: /clothe-yourselves-with-love/
-        destination: /col/3/12-17/
-      - type: redirect
-        source: /the-lords-coming
-        destination: /1th/4/13-18/
-      - type: redirect
-        source: /the-lords-coming/
-        destination: /1th/4/13-18/
-      - type: redirect
-        source: /hall-of-faith
-        destination: /heb/11/1-40/
-      - type: redirect
-        source: /hall-of-faith/
-        destination: /heb/11/1-40/
-      - type: redirect
-        source: /run-the-race
-        destination: /heb/12/1-3/
-      - type: redirect
-        source: /run-the-race/
-        destination: /heb/12/1-3/
-      - type: redirect
-        source: /word-of-god-is-living
-        destination: /heb/4/12-13/
-      - type: redirect
-        source: /word-of-god-is-living/
-        destination: /heb/4/12-13/
-      - type: redirect
-        source: /faith-and-works
-        destination: /jas/2/14-26/
-      - type: redirect
-        source: /faith-and-works/
-        destination: /jas/2/14-26/
-      - type: redirect
-        source: /taming-the-tongue
-        destination: /jas/3/1-12/
-      - type: redirect
-        source: /taming-the-tongue/
-        destination: /jas/3/1-12/
-      - type: redirect
-        source: /god-is-love
-        destination: /1jn/4/7-21/
-      - type: redirect
-        source: /god-is-love/
-        destination: /1jn/4/7-21/
-      - type: redirect
-        source: /if-we-confess-our-sins
-        destination: /1jn/1/5-10/
-      - type: redirect
-        source: /if-we-confess-our-sins/
-        destination: /1jn/1/5-10/
-      - type: redirect
-        source: /new-heaven-and-new-earth
-        destination: /rev/21/1-8/
-      - type: redirect
-        source: /new-heaven-and-new-earth/
-        destination: /rev/21/1-8/
-      - type: redirect
-        source: /made-in-gods-image
-        destination: /gen/1/26-28/
-      - type: redirect
-        source: /made-in-gods-image/
-        destination: /gen/1/26-28/
-      - type: redirect
-        source: /the-fall
-        destination: /gen/3/1-7/
-      - type: redirect
-        source: /the-fall/
-        destination: /gen/3/1-7/
-      - type: redirect
-        source: /cain-and-abel
-        destination: /gen/4/1-16/
-      - type: redirect
-        source: /cain-and-abel/
-        destination: /gen/4/1-16/
-      - type: redirect
-        source: /the-rainbow-covenant
-        destination: /gen/9/8-17/
-      - type: redirect
-        source: /the-rainbow-covenant/
-        destination: /gen/9/8-17/
-      - type: redirect
-        source: /tower-of-babel
-        destination: /gen/11/1-9/
-      - type: redirect
-        source: /tower-of-babel/
-        destination: /gen/11/1-9/
-      - type: redirect
-        source: /call-of-abram
-        destination: /gen/12/1-3/
-      - type: redirect
-        source: /call-of-abram/
-        destination: /gen/12/1-3/
-      - type: redirect
-        source: /binding-of-isaac
-        destination: /gen/22/1-19/
-      - type: redirect
-        source: /binding-of-isaac/
-        destination: /gen/22/1-19/
-      - type: redirect
-        source: /jacobs-ladder
-        destination: /gen/28/10-22/
-      - type: redirect
-        source: /jacobs-ladder/
-        destination: /gen/28/10-22/
-      - type: redirect
-        source: /jacob-wrestles-with-god
-        destination: /gen/32/22-32/
-      - type: redirect
-        source: /jacob-wrestles-with-god/
-        destination: /gen/32/22-32/
-      - type: redirect
-        source: /joseph-reveals-himself
-        destination: /gen/45/1-15/
-      - type: redirect
-        source: /joseph-reveals-himself/
-        destination: /gen/45/1-15/
-      - type: redirect
-        source: /the-burning-bush
-        destination: /exo/3/1-15/
-      - type: redirect
-        source: /the-burning-bush/
-        destination: /exo/3/1-15/
-      - type: redirect
-        source: /the-passover
-        destination: /exo/12/1-14/
-      - type: redirect
-        source: /the-passover/
-        destination: /exo/12/1-14/
-      - type: redirect
-        source: /crossing-the-red-sea
-        destination: /exo/14/10-31/
-      - type: redirect
-        source: /crossing-the-red-sea/
-        destination: /exo/14/10-31/
-      - type: redirect
-        source: /the-golden-calf
-        destination: /exo/32/1-14/
-      - type: redirect
-        source: /the-golden-calf/
-        destination: /exo/32/1-14/
-      - type: redirect
-        source: /choose-life
-        destination: /deu/30/15-20/
-      - type: redirect
-        source: /choose-life/
-        destination: /deu/30/15-20/
-      - type: redirect
-        source: /be-strong-and-courageous
-        destination: /jos/1/1-9/
-      - type: redirect
-        source: /be-strong-and-courageous/
-        destination: /jos/1/1-9/
-      - type: redirect
-        source: /as-for-me-and-my-house
-        destination: /jos/24/14-15/
-      - type: redirect
-        source: /as-for-me-and-my-house/
-        destination: /jos/24/14-15/
-      - type: redirect
-        source: /call-of-gideon
-        destination: /jdg/6/11-24/
-      - type: redirect
-        source: /call-of-gideon/
-        destination: /jdg/6/11-24/
-      - type: redirect
-        source: /where-you-go-i-will-go
-        destination: /rut/1/16-17/
-      - type: redirect
-        source: /where-you-go-i-will-go/
-        destination: /rut/1/16-17/
-      - type: redirect
-        source: /hannahs-prayer
-        destination: /1sa/2/1-10/
-      - type: redirect
-        source: /hannahs-prayer/
-        destination: /1sa/2/1-10/
-      - type: redirect
-        source: /god-calls-samuel
-        destination: /1sa/3/1-10/
-      - type: redirect
-        source: /god-calls-samuel/
-        destination: /1sa/3/1-10/
-      - type: redirect
-        source: /david-and-goliath
-        destination: /1sa/17/32-50/
-      - type: redirect
-        source: /david-and-goliath/
-        destination: /1sa/17/32-50/
-      - type: redirect
-        source: /solomon-asks-for-wisdom
-        destination: /1ki/3/5-14/
-      - type: redirect
-        source: /solomon-asks-for-wisdom/
-        destination: /1ki/3/5-14/
-      - type: redirect
-        source: /elijah-on-mount-carmel
-        destination: /1ki/18/20-39/
-      - type: redirect
-        source: /elijah-on-mount-carmel/
-        destination: /1ki/18/20-39/
-      - type: redirect
-        source: /a-gentle-whisper
-        destination: /1ki/19/9-18/
-      - type: redirect
-        source: /a-gentle-whisper/
-        destination: /1ki/19/9-18/
-      - type: redirect
-        source: /create-in-me-a-clean-heart
-        destination: /psa/51/10-12/
-      - type: redirect
-        source: /create-in-me-a-clean-heart/
-        destination: /psa/51/10-12/
-      - type: redirect
-        source: /bless-the-lord-o-my-soul
-        destination: /psa/103/1-5/
-      - type: redirect
-        source: /bless-the-lord-o-my-soul/
-        destination: /psa/103/1-5/
-      - type: redirect
-        source: /you-knit-me-together
-        destination: /psa/139/13-16/
-      - type: redirect
-        source: /you-knit-me-together/
-        destination: /psa/139/13-16/
-      - type: redirect
-        source: /wife-of-noble-character
-        destination: /pro/31/10-31/
-      - type: redirect
-        source: /wife-of-noble-character/
-        destination: /pro/31/10-31/
-      - type: redirect
-        source: /here-am-i-send-me
-        destination: /isa/6/1-8/
-      - type: redirect
-        source: /here-am-i-send-me/
-        destination: /isa/6/1-8/
-      - type: redirect
-        source: /unto-us-a-child-is-born
-        destination: /isa/9/6-7/
-      - type: redirect
-        source: /unto-us-a-child-is-born/
-        destination: /isa/9/6-7/
-      - type: redirect
-        source: /the-suffering-servant
-        destination: /isa/53/3-6/
-      - type: redirect
-        source: /the-suffering-servant/
-        destination: /isa/53/3-6/
-      - type: redirect
-        source: /plans-to-give-you-hope
-        destination: /jer/29/11-13/
-      - type: redirect
-        source: /plans-to-give-you-hope/
-        destination: /jer/29/11-13/
-      - type: redirect
-        source: /the-new-covenant
-        destination: /jer/31/31-34/
-      - type: redirect
-        source: /the-new-covenant/
-        destination: /jer/31/31-34/
-      - type: redirect
-        source: /new-every-morning
-        destination: /lam/3/22-24/
-      - type: redirect
-        source: /new-every-morning/
-        destination: /lam/3/22-24/
-      - type: redirect
-        source: /valley-of-dry-bones
-        destination: /ezk/37/1-14/
-      - type: redirect
-        source: /valley-of-dry-bones/
-        destination: /ezk/37/1-14/
-      - type: redirect
-        source: /the-fiery-furnace
-        destination: /dan/3/19-27/
-      - type: redirect
-        source: /the-fiery-furnace/
-        destination: /dan/3/19-27/
-      - type: redirect
-        source: /daniel-in-the-lions-den
-        destination: /dan/6/16-23/
-      - type: redirect
-        source: /daniel-in-the-lions-den/
-        destination: /dan/6/16-23/
-      - type: redirect
-        source: /pour-out-my-spirit
-        destination: /jol/2/28-29/
-      - type: redirect
-        source: /pour-out-my-spirit/
-        destination: /jol/2/28-29/
-      - type: redirect
-        source: /though-the-fig-tree
-        destination: /hab/3/17-19/
-      - type: redirect
-        source: /though-the-fig-tree/
-        destination: /hab/3/17-19/
-
-  # Django API and admin (backend/). Every deploy loads whatever source
-  # texts are missing (import_texts --missing: nothing to do once they are
-  # all in, so no sources are fetched), then imports the content/ files that
-  # changed and updates the search entries that changed. Each deploy
-  # starts with a fresh disk, so the command fetches just the sources it
-  # needs, and imports one edition per process to keep memory low (it was
-  # written for the starter plan's 512 MB). A failed fetch or import is logged and retried on the next
-  # deploy; it does not stop the deploy. The first deploy after this was
-  # added loads wlc and the six reference Bibles (several minutes).
-  # Create the first admin once from the service's Shell:
-  #   python backend/manage.py createsuperuser
+        source: /:lang/jol/4
+        destination: /:lang/jol/3/
   - type: web
     name: owb-api
     runtime: python

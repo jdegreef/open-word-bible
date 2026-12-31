@@ -158,7 +158,8 @@ class SiteTest(unittest.TestCase):
 
     def chapter_text(self, path):
         page = (self.out / path / "index.html").read_text(encoding="utf-8")
-        return page, re.search(r'<div class="text" id="text">(.*?)</div>\s*<section class="notes"', page, re.S)[1]
+        text = re.search(r'<div class="text" id="text">(.*?)</div>\s*<p class="fine draft-notice">', page, re.S)
+        return page, text[1]
 
     def test_chapter_text_is_in_the_page(self):
         # Without JavaScript the page still has the Balanced text at the
@@ -257,14 +258,26 @@ class SiteTest(unittest.TestCase):
 
     @every_language
     def test_links_to_a_chapter_stub_are_not_followed(self):
-        # A chapter Urdu does not have yet: its page there is a stub (chapter_stub).
-        book, chapter = stub_chapter("ur", "es")
-        at = f"{book.lower()}/{chapter}"
-        self.assertFalse(build_site.chapter_has(book, chapter, "ur"))
-        page = (self.out / book.lower() / str(chapter) / "index.html").read_text(encoding="utf-8")
-        self.assertIn(f'<a href="/ur/{at}/" hreflang="ur" data-lang="ur" rel="nofollow">', page)
-        self.assertRegex(page, rf'<a href="/es/{at}/" hreflang="es" data-lang="es"[^>]*>')
-        self.assertNotRegex(page, rf'<a href="/es/{at}/"[^>]*rel="nofollow"')
+        # John 3 as if Urdu did not have it yet: its page there would be a stub
+        # (chapter_stub). Set here, so that the test holds when every language
+        # is complete.
+        has = build_site.chapter_has
+        with mock.patch.object(build_site, "chapter_has",
+                               lambda book, chapter, lang: lang != "ur" and has(book, chapter, lang)):
+            page = build_site.page("en", "John 3", "<p>Body</p>", path="/jhn/3/")
+        self.assertIn('<a href="/ur/jhn/3/" hreflang="ur" data-lang="ur" rel="nofollow">', page)
+        self.assertRegex(page, r'<a href="/es/jhn/3/" hreflang="es" data-lang="es"[^>]*>')
+        self.assertNotRegex(page, r'<a href="/es/jhn/3/"[^>]*rel="nofollow"')
+
+    @every_language
+    def test_a_built_page_does_not_follow_its_links_to_stubs(self):
+        # The same in the built site, for a chapter some language still lacks.
+        if stub := stub_chapter():  # None once every language is complete
+            lang, book, chapter = stub
+            at = f"{book.lower()}/{chapter}"
+            page = (self.out / book.lower() / str(chapter) / "index.html").read_text(encoding="utf-8")
+            self.assertIn(f'<a href="/{lang}/{at}/" hreflang="{lang}" data-lang="{lang}" rel="nofollow">', page)
+            self.assertNotRegex(page, rf'<a href="/es/{at}/"[^>]*rel="nofollow"')
 
     def test_footer_counts_the_books_not_started(self):
         # The chips come from nav-en.js (footer_data); the page has a list for each
@@ -778,9 +791,11 @@ class SiteTest(unittest.TestCase):
         self.assertIn("<title>주기도문", (self.out / "ko/mat/6/9-13/index.html").read_text(encoding="utf-8"))
         chapter = (self.out / "mat/6/index.html").read_text(encoding="utf-8")
         self.assertIn(f'href="{build_site.passage_url(prayer)}"', chapter)
-        render = (build_site.ROOT / "render.yaml").read_text(encoding="utf-8")
         for p in build_site.NAMED_PASSAGES:
-            self.assertIn(f"source: /{p['id']}/\n        destination: {build_site.passage_url(p)}\n", render)
+            # Its address by name is a page that sends the reader on.
+            stub = (self.out / p["id"] / "index.html").read_text(encoding="utf-8")
+            self.assertTrue(build_site.is_moved_page(stub), p["id"])
+            self.assertIn(f'content="0; url={build_site.passage_url(p)}"', stub)
             # Every verse of the range is in the passage's chapter.
             self.assertTrue(all(build_site.verse_records(v) for v in build_site.passage_vids(p)), p["id"])
 
@@ -836,7 +851,7 @@ class SiteTest(unittest.TestCase):
 
     def test_home_page_example_comes_from_the_content(self):
         home = (self.out / "index.html").read_text(encoding="utf-8")
-        example = home[home.index('class="example"'):home.index('class="points-wrap"')]
+        example = home[home.index('class="example"'):home.index('class="data home-tools"')]
         # The text as read, without the tags that mark aligned words and settings.
         text = re.sub(r"<[^>]+>", "", example)
         self.assertEqual(len(build_site.EXAMPLES), 3)
@@ -956,13 +971,24 @@ class SiteTest(unittest.TestCase):
         self.assertNotIn(f"{build_site.API_URL}/api/", data)
         self.assertIn("schema/sentence-record.schema.json", data)
 
-    def test_home_page_shows_key_terms(self):
+    def test_home_page_shows_the_study_pages(self):
         home = (self.out / "index.html").read_text(encoding="utf-8")
-        terms = home[home.index('class="home-terms"'):]
-        terms = terms[:terms.index("</section>")]
-        self.assertIn('href="/terms/"', terms)
-        self.assertEqual(terms.count('class="term-row"'), 3)
-        self.assertIn('href="/terms/the-divine-name-yhwh/"', terms)
+        tools = home[home.index('class="data home-tools"'):]
+        tools = tools[:tools.index("</section>")]
+        self.assertIn('href="/tools/"', tools)
+        for path, _ in build_site.HOME_TOOLS:
+            self.assertIn(f'href="{path}"', tools)
+            self.assertTrue((self.out / path.strip("/") / "index.html").is_file(), path)
+
+    def test_a_chapter_is_built_in_the_reading_view_with_a_switch_to_study(self):
+        for lang in build_site.LANGUAGES:
+            page = (self.out / build_site.url(lang, "/jhn/3/").lstrip("/") / "index.html").read_text(encoding="utf-8")
+            self.assertIn('<body class="plain numbered">', page, lang)
+            above = page[page.index('<h1 id="title">'):page.index('id="text"')]
+            switch = re.search(r'<div class="view-switch">.*?</div>', above, re.S)[0]
+            self.assertIn('data-value="1" aria-pressed="true"', switch, lang)
+            self.assertIn('data-value="0" aria-pressed="false"', switch, lang)
+            self.assertIn(html.escape(build_site.catalog(lang)["reader.ui"]["review_status"]["ai_draft"]), switch, lang)
 
     def test_home_page_suggests_plans_offered_in_its_language(self):
         for lang in build_site.LANGUAGES:

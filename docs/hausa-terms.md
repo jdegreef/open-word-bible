@@ -247,7 +247,7 @@ uncertain, with a rendering decision where it first appears.
 | Simon the Cananaean | Siman Bakanʼane (L, B); Siman Zaloti (R) ? |
 | Bar-Jonah | Bar-Yona (L); ɗan Yona (B, R) |
 | Bethphage | Betfaji ? |
-| Zion; daughter of Zion | Sihiyona; ɗiyar Sihiyona |
+| Zion; daughter of Zion | Sihiyona; ʼyar Sihiyona |
 | Daniel | Daniyel ? |
 | Cyrene | Kurane ? |
 | Potter's Field; Field of Blood | Filin Maginin Tukwane; Filin Jini |
@@ -546,7 +546,7 @@ uncertain, with a rendering decision where it first appears.
 | torches; charcoal fire | sandunan wuta ?; wutar gawayi | |
 | judgment seat | kujerar shariʼa | |
 | the notice on the cross | sanarwa | |
-| tunic; cast lots | taguwa; jefa ƙuriʼa | |
+| tunic; cast lots | taguwa; jefa kuriʼa | |
 | hyssop; aloes; myrrh | izob ?; aloyes ?; mur | |
 | spear; side | mashi; kwiɓi | |
 | face cloth | ƙyallen fuska | |
@@ -1304,3 +1304,230 @@ where one is in use, else "mutanen" with the place (mutanen Gat).
 | Aram; Arameans; Cush; the Nile; the Euphrates | Aram; Aramiyawa; Kush; Nilu; Yufiretis |
 | Joshua; Gideon, Samson, Jephthah | Yoshuwa; Gidiyon, Samson, Yefta |
 | Naomi; Boaz; Obed; Elimelech; Mahlon; Chilion; Orpah | Naʼomi; Bowaz; Obed; Elimelek; Malon; Kiliyon; Orfa |
+
+## 34. The Old Testament: terms settled book by book
+
+The recurring terms the drafts settled after §33, in the order the books were
+drafted. (L), (B) and (R) mark the level; no letter means every level. The
+record's own rendering decisions explain a choice in its place.
+
+Open for a native reviewer: Ezekiel's "prince" (*nasi*) is shugaba in chapters
+7-39 and mai mulki in 40-48; Habakkuk 2:4 has amincinsa where the New
+Testament's quotations have bangaskiya; Hosea's Israel is mostly "he" early in
+the book and "she" later; the spelling kuriʼa (lot), with plain k.
+
+### Exodus to Deuteronomy: fixed terms
+
+- frame(s) of the tabernacle: katako, katakai; base, bases: gindi, gindaye;
+  crossbar: sandar haɗi, sandunan haɗi; pillar, post: ginshiƙi, ginshiƙai;
+  hook: ƙugiya, ƙugiyoyi; clasp: maɗauri, maɗaurai; loop: hantsi, hantsaye;
+  ring: zobe, zobba; pole (for carrying): sanda, sanduna; curtain (panel):
+  labule, labulai; veil: babban labule; screen: labulen ƙofa; court: harabar
+  alfarwa (haraba).
+- acacia wood: itacen ƙirya; gold, pure gold: zinariya, zinariya tsantsa;
+  silver: azurfa; bronze: tagulla; fine linen: lallausan lilin; blue, purple,
+  scarlet yarn: zaren shuɗi, shunayya, da jan garura; goat hair: gashin awaki;
+  fine leather (tachash): fatu masu kyau ?; anointing oil: man shafewa; fragrant
+  incense: turare mai ƙanshi; table: tebur; bread of the Presence: gurasar
+  ajiyewa; lampstand: maɗorin fitila; mercy seat: murfin kafara; cherubim:
+  kerubobi; basin: daro; tablets of stone: allunan dutse; testimony: shaida.
+- priestly garments: ephod falmaran; breastpiece ƙyallen ƙirji (na hukunci);
+  robe taguwa; tunic riga; turban rawani; sash ɗamara; undergarments wando;
+  ordination: keɓewa (ram of ordination: ragon keɓewa); fill the hand: cika hannu (L).
+- plague: annoba (blows: bugu); signs and wonders: alamu da abubuwan alʼajabi;
+  staff: sanda; harden the heart: taurare zuciya; let my people go: ka bar
+  mutanena su tafi; foreman: shugaban aiki; taskmaster: mai sa aikin gandu;
+  pillar of cloud / fire: ginshiƙin girgije / wuta; manna: manna; quail:
+  makwarwa; murmur, grumble: gunaguni.
+- sacrifice terms: slaughter yanka; fat kitse; entrails kayan ciki; kidney ƙoda;
+  lobe of the liver mammanin hanta; blood splash yayyafa / watsa; burn, turn to
+  smoke ƙone; without blemish marar lahani; bull bijimi (ɗan bijimi); ram rago;
+  male lamb ɗan rago; goat akuya, male goat bunsuru; handful tafin hannu;
+  memorial portion rabon tunawa; most holy mafi tsarki; fellowship/peace offering
+  hadayar salama; thanksgiving godiya; unleavened marar yisti.
+- skin disease (tsaraʼat): kuturta, L; ciwon fata mai tsanani (B, R); discharge:
+  ɗiga; menstrual impurity: ƙazantar haila; native-born: haifaffen ƙasa;
+  Jubilee: shekarar Yobel ?; Sabbath of rest: Asabar ta cikakken hutu; vow:
+  waʼadi; bear guilt: ɗauki laifi; abomination: abin ƙyama; "I am the LORD":
+  Ni ne UBANGIJI (span kept).
+- census: ƙidaya; standard, banner: tuta; camp: sansani; by their clans: bisa ga
+  danginsu; statute forever: madawwamiyar ƙaʼida.
+- Settled with Exodus: Sea of Reeds: Tekun Kyauro (L), Bahar Maliya (B, R).
+  wilderness: jeji (L, B), hamada (R). flowing with milk and honey: mai malalar da
+  madara da zuma (L), inda madara da zuma suke gudana (B, R). house of slaves:
+  gidan bayi (L), gidan bauta (B), inda kuka yi zaman bayi (R). strong hand and
+  outstretched arm: hannu mai ƙarfi da hannu miƙaƙƙe (L).
+- Exodus 34:6-7 is quoted often: reuse its phrases: mai
+  tausayi, mai alheri, mai jinkirin fushi, mai yawan tsayayyiyar ƙauna da aminci (L);
+  visiting iniquity: ziyartar laifi (L), kawo alhakin laifi (B), yi hukunci (R).
+  iniquity, transgression, sin: laifi, tawaye, zunubi. stiff-necked: mai taurin
+  wuya (L), mai taurin kai (B, R).
+- cubit 45 cm (1: santimita 45, 2: santimita 90, 3: mita 1.4, 10: mita 4.5, 100:
+  mita 45); shekel 11.5 g; talent kilo 34; minas giram 570. overlay: dalaye da
+  (L, B), rufe da (R). consecrate, make holy: tsarkake; be clean, cleanse:
+  tsabtata, tsabtace. holy convocation: taro mai tsarki. Feast of Ingathering:
+  Idin Tattara Amfani. statute forever: madawwamiyar ƙaʼida (L), ƙaʼida ta har
+  abada (B, R). outsider (non-priest): bare. fine flour: lallausan gari. wafer:
+  siririyar gurasa. ring-cake: waina. hammered work: aikin guduma.
+
+### Leviticus (Numbers and Deuteronomy repeat much of it)
+
+- until evening: har yamma. carcass: mushe. unclean: marar tsabta; uncleanness:
+  ƙazanta; make unclean: ƙazantar da; profane: ɓata tsarki; profane the name: ɓata
+  suna. a fifth: kashi ɗaya cikin biyar. bronze basin: daron wanka. scab: ɓamɓaroki.
+  lobe of the liver, R: dogon ɓangaren hantar. suet: kitsen ciki. turtledove:
+  kurciya; young pigeon: ɗan tattabara. cedar: itacen alʼul; hyssop: izob.
+  living water: ruwa mai rai (L), ruwan maɓuɓɓuga (B, R). censer: farantin wuta (L),
+  farantin ƙona turare (B, R). lot: kuriʼa. strong drink: abin sha mai sa maye (L),
+  giya (B, R). in error: bisa kuskure (L), ba da gangan ba (B), ba da niyya ba (R).
+  common people: mutanen ƙasa (L), talakawa (B, R). the priest anointed: shafaffe.
+- cut off from his people: a datse shi daga cikin mutanensa (L, B), a fitar da shi
+  daga cikin jamaʼa (R). his blood is on him: jininsa yana kansa (L), alhakin
+  mutuwarsa yana kansa (B). afflict yourselves: wahalar da kanku (L), ƙasƙantar da
+  kanku ta wurin azumi (B). work of labor: aikin wahala (L), aikin da kuka saba yi (B).
+  appointed times: ƙayyadaddun lokatai (L), ƙayyadaddun idodi (B). solemn assembly:
+  babban taro. thigh of the contribution: cinyar baiko; breast of the wave offering:
+  as Leviticus 7. keep the charge: yi aikin tsaro. sheaf: dami.
+- settler: baƙon zama (L), baƙon da yake zaune (B, R); hired worker: ɗan ƙodago; fellow:
+  abokin zama (L), maƙwabci (B, R). redemption: fansa. Jubilee: Yobel. tithe: zakka.
+  valuation: kimantawa. go out free: fita (L), sami ʼyanci (B, R). devoted (cherem) to
+  the LORD or the priests, not destroyed: keɓe gaba ɗaya; to destruction: keɓe domin
+  hallakawa. incense altars: bagadan ƙona turare. mediums, spiritists: masu kiran
+  matattu, masu tuntuɓar ruhohi; divination: duba. goat-demons: aljanun bunsuru.
+  stone someone: jejjefe da duwatsu. uncover nakedness: buɗe tsiraici (L).
+- Clean and unclean animals (Deuteronomy 14): as Leviticus 11.
+
+### Numbers and Deuteronomy
+
+- the LORD your God: UBANGIJI Allahnka / Allahnku (span on UBANGIJI). servant of the
+  LORD: bawan UBANGIJI. LORD of hosts: UBANGIJI Mai Runduna (L, B), R as the English
+  Readable. as the LORD lives: na rantse da ran
+  UBANGIJI. the law (Moses): shariʼa (L, B), koyarwa or dokoki (R); book of the law:
+  littafin shariʼa. statutes and judgments: ƙaʼidodi da hukunce-hukunce (R dokoki da
+  ƙaʼidodi). testimonies: shaidu (L), farillai (B). commandment: umarni.
+- be strong and courageous: ka ƙarfafa, ka yi ƙarfin hali (L, B), ka yi ƙarfi, ka yi
+  jaruntaka (R). do not fear or be dismayed: kada ka ji tsoro, kada kuma ka karai. he will
+  not leave or forsake you: ba zai sake ka ko ya yashe ka ba (B). possess: mallaka;
+  dispossess: kora. inheritance: gado. by lot: ta wurin kuriʼa. give into the hand of:
+  ba da a hannun (L), bashe (B), ba da nasara a kan (R).
+- devoted to destruction: keɓe domin hallakawa. edge of the sword: bakin takobi (L),
+  kaifin takobi (B). spoil: ganima. tribute: haraji. forced labor: aikin gandu.
+  besiege: kewaye da yaƙi. fortified city: birni mai katanga (L), gari mai katanga
+  (B, R). commanders of thousands: shugabannin dubbai. officials (shoterim): jamiʼai;
+  elders: dattawa. a town's daughters: ʼyaʼyanta mata (L), ƙauyuka (B, R).
+- city of refuge: birnin mafaka; avenger of blood: mai bin haƙƙin jini; manslayer:
+  wanda ya yi kisa; pastureland: makiyaya; tribe: ƙabila, pl. ƙabilu; clan: dangi, pl.
+  dangogi; father's house: gidan uba (L), iyalin kakanni (B), iyali (R).
+- plains of Moab: filayen Mowab. Arabah: Araba. Negev: Negeb. Shephelah: gangaren
+  tuddai. hill country: ƙasar tuddai. Salt Sea: Tekun Gishiri (L), Mataccen Teku (B, R).
+  Great Sea: Babban Teku (L, B), Bahar Rum (R). beyond the Jordan: hayin Urdun. wadi:
+  rafi, or kwari where dry. Lebo-Hamat; Hawwot-Yair; Bet- for Beth-. Names in "Abel-":
+  Abel-, never Habila-. Reubenites: mutanen Ruʼubainu; mutanen Manasse. Clan names keep
+  the ancestor's whole form (mutanen Libni, not Libn).
+- sons of worthlessness: ʼyaʼyan banza (L), mutanen banza (B), mugayen mutane (R).
+  covenant: alkawari; cut a covenant: yi / ƙulla alkawari. curse: laʼanta; cursed is:
+  laʼananne ne. oracle: jawabi (L, B). divination: duba; sorcery: sihiri. walk after
+  other gods: bi waɗansu alloli. high places: masujadan kan tuddai; Asherah pole:
+  ginshiƙin Ashera; Baal: Baʼal, pl. Baʼaloli; carved image: sassaƙaƙƙen gunki; molten
+  image: gunki na zubi. right in the eyes of: daidai a idanun (L), daidai a gaban (B).
+  circumcise: yi wa kaciya. demons: aljanu. wild ox: ɓauna. trumpet: kakaki; ram's
+  horn, shofar: ƙaho; armor-bearer: mai ɗaukar makamai.
+- kings: X the son of Y reigned: ya yi mulki (B, R), ya yi sarauta (L). lay down with his
+  fathers: ya kwanta tare da ubanninsa (L), ya mutu kamar kakanninsa (B), ya mutu (R).
+  the rest of the acts: sauran ayyukan X (L, B). did evil in the eyes of the LORD: ya yi
+  mugunta a idanun UBANGIJI (L), a gaban UBANGIJI (B). anointed (king): shafaffe.
+
+
+### Joshua to 2 Samuel
+
+- rulers of the Philistines: masu mulkin Filistiyawa. judged (a judge): ya hukunta (L), ya yi
+  shugabancin (B, R). ruler (nagid): mai mulki (L, B), shugaba (R). reign: yi sarauta (L),
+  yi mulki (B, R). king's servants: bayi (L), hakimai (B, R). my lord the king: ubangijina
+  sarki (L), shugabana sarki (B), ranka ya daɗe (R). Long live the king: Bari sarki ya
+  rayu (L), Ran sarki ya daɗe (B, R). mighty men: jarumawa. secretary: magatakarda;
+  recorder: marubucin tarihi. City of David: Birnin Dawuda. conspiracy: maƙarƙashiya.
+- high place: masujadar kan tudu, pl. masujadan kan tuddai (L, B), wurin sujada na kan
+  tudu (R). ark: akwatin UBANGIJI / akwatin Allah. inquire of the LORD: tambayi
+  UBANGIJI (L, R), nemi nufin UBANGIJI (B). LORD of hosts: UBANGIJI Mai Runduna, all levels.
+- thus may God do to me and add: Haka Allah ya yi mini, haka kuma ya ƙara (L), Bari Allah
+  ya yi mini hukunci mai tsanani idan (B). one who urinates against a wall: mai fitsari a
+  jikin bango (L), namiji (B, R). young man, servant (naʼar): saurayi (L), bara (B, R).
+- did evil ... : ya yi mugunta a idanun (L), ya yi abin da yake mugunta a gaban (B), abin
+  da UBANGIJI ya ce mugunta ne (R). did right: abin da yake daidai a idanun (L), a gaban (B).
+- lyre garaya, harp molo, tambourine bandiri, cymbals kuge, flute sarewa. cypress: sifiris;
+  cedar: alʼul. mule: alfadari. to this day: har wa yau (L, B), har yau (R). palace: fada.
+- Baʼaloli, Ashtarot, Bet-Awen, Bet-Horon, Bet-Shemesh, Bet-Sheyan, Shewa.
+
+### Kings to Esther
+
+- Temple furniture (1 Kings 7, 2 Kings 25, Jeremiah 52): stands maɗorai; capital kambi,
+  pl. kambuna; the Sea Teku; basins daruna.
+- Reign formulas. Opening: ya yi sarauta a Yahuza (L), ya yi mulki (B), yana mulki (R).
+  Rest of the acts: ashe ba a rubuce suke a littafin tarihin sarakunan Yahuza ba? (L, B),
+  suna a rubuce a tarihin sarakunan Yahuza (R). Sins of Jeroboam: zunuban Yerobowam waɗanda
+  ya yi, waɗanda kuma ya sa Israʼila ta yi (L, B).
+- Tiglat-Fileser; Rabshake (L), babban jamiʼin (B, R); Sennakerib; Hezekiya; Nebukadnezzar;
+  Artazarzis; Ishaya; Irmiya. Tishbe; Netofa. exile: zaman bauta; sons of the exile:
+  ʼyaʼyan zaman bauta (L), ʼyan bautan da suka komo (B). satraps: manyan gwamnoni;
+  governor: gwamna. Nethinim: Netinim (L), masu hidimar Haikali (B, R).
+  Beyond the River: hayin Kogi (L), Hayin Yufiretis (B, R). gatekeepers: masu tsaron ƙofa.
+
+### Poetry and wisdom (Job, Psalms, Proverbs, Ecclesiastes, Song of Songs, the prophets)
+
+- Keep the \q line breaks of the English at each level; let the two halves balance in
+  Hausa, and keep an image unless the English level drops it. Repeat a word where the
+  Hebrew repeats it (L).
+- wisdom: hikima; understanding (binah, tevunah): fahimta; knowledge: sani; discernment,
+  prudence: hankali; instruction, discipline (musar): horo (L), gargaɗi or koyarwa (B, R) by
+  sense; reproof: tsautawa; fool (kesil, evil): wawa, pl. wawaye; simple (peti): marar wayo,
+  pl. marasa wayo; mocker: mai baʼa; sluggard: rago (malalaci in B, R); wise: mai hikima.
+- righteous: mai adalci, pl. masu adalci; righteousness: adalci; justice: shariʼar gaskiya
+  (L), adalci or gaskiya (B, R) by sense; wicked: mugu, pl. mugaye; upright: mai gaskiya;
+  blameless, integrity: marar abin zargi, mutunci (B, R); sinner: mai zunubi.
+- fear of the LORD: tsoron UBANGIJI (L, B), girmama UBANGIJI (R). steadfast love: tsayayyiyar
+  ƙauna (L), amintacciyar ƙauna (B, R). faithfulness: aminci. salvation: ceto. refuge: mafaka;
+  take refuge in: nemi mafaka a wurin. fortress, stronghold: kagara. rock: Dutse (tsur),
+  tsauni (sela). shield: garkuwa. trust: dogara ga. hope, wait: sa zuciya ga, jira. soul:
+  rai. heart: zuciya. kidneys: ƙodoji (L). Sheol: Sheol (L, B), kabari (R). pit: rami.
+  death: mutuwa. vanity, breath (hevel): numfashi or tururi by sense; wind: iska. Shaddai:
+  Mai Iko Duka. Most High: Maɗaukaki. affliction: wahala; the poor, needy, afflicted:
+  matalauta, mabuƙata, masu shan wahala. enemies, foes, adversaries: abokan gaba, maƙiya,
+  magabta. bless (the LORD): yi wa albarka (L), yabi (B, R). praise: yabo. give thanks: yi
+  godiya. sing: raira waƙa. shout for joy: yi sowar murna. my God: Allahna. forever: har
+  abada. how long: har yaushe. Selah: Selah. Hallelujah: Ku yabi UBANGIJI (span).
+
+### Psalms
+
+- Superscriptions: For the choir director: Domin shugaban mawaƙa. A psalm of David: Zaburar
+  Dawuda. A song: Waƙa. A song of ascents: Waƙar hawan zuwa Urushalima (R as English), L
+  Waƙar hawa. Of Asaph: Ta Asaf. Of the sons of Korah: Ta ʼyaʼyan Kora. maskil, miktam,
+  shiggaion: maskil, miktam, shiggayon (L; B, R as the English treats them). prayer: adduʼa.
+  with stringed instruments: da kayan kiɗa masu tsarkiya. According to X: Bisa ga X.
+- Fixed phrases: his steadfast love endures forever: tsayayyiyar ƙaunarsa har abada [ce] (L),
+  amintacciyar ƙaunarsa madawwamiya ce (B, R). Give thanks to the LORD, for he is good: Ku yi
+  godiya ga UBANGIJI, gama nagari ne. Praise the LORD: Ku yabi UBANGIJI. Be gracious to me: Ka
+  yi mini alheri (L), Ka yi mini jinƙai (B, R). Hear my prayer: Ka ji adduʼata. Do not hide your
+  face from me: Kada ka ɓoye mini fuskarka. my rock and my fortress: Dutsena da kagarata.
+  Maker of heaven and earth: Mahaliccin sama da ƙasa. my soul: raina. the nations: alʼummai;
+  peoples: mutane or ƙabilu by sense; the ends of the earth: iyakar duniya. workers of
+  iniquity: masu aikata mugunta. Let (jussive): Bari. Bless the LORD, my soul: Ka yabi
+  UBANGIJI, ya raina (B, R), Ka albarkaci (L).
+
+### Prophets (Isaiah to Malachi)
+
+- thus says the LORD: haka UBANGIJI ya ce (L, B), ga abin da UBANGIJI ya ce (R). declares
+  the LORD: in ji UBANGIJI. the word of the LORD came to me: maganar UBANGIJI ta zo wurina.
+  the LORD of hosts: UBANGIJI Mai Runduna. Lord GOD: span Ubangiji ALLAH. Holy One of Israel:
+  Mai Tsarki na Israʼila. in that day: a ranar nan. days are coming: kwanaki suna zuwa. the day
+  of the LORD: ranar UBANGIJI. oracle, burden (massa): jawabi (L, B), saƙo (R). vision: wahayi.
+  hear: ku ji. woe: kaito. behold: ga shi. I will be their God: zan zama Allahnsu, su kuma za su
+  zama mutanena. remnant: sauran, ragowar (noun: ragowa). return, turn back: komo, juyo; repent: tuba.
+  restore the fortunes: mayar da arziki (L), mayar da alheri na da (B). sword, famine, plague:
+  takobi, yunwa, annoba. horror, hissing, curse: abin tsoro, abin tsaki, abin laʼana. servant
+  of the LORD: bawana / bawan UBANGIJI. Daughter Zion: ʼyar Sihiyona. virgin daughter:
+  budurwa ʼyar. new covenant: sabon alkawari. shepherd: makiyayi, pl. makiyaya. Branch
+  (tsemach): Reshe. Chaldeans: Kaldiyawa (R Babilawa). exile: zaman bauta. whoring:
+  karuwanci. Harlot images as the English level has them. bloodshed: zub da jini. Cush: Kush.
+  Gentiles, nations: alʼummai. coastlands: tsibirai. wasteland: kufai, kango. jackal: dila,
+  pl. diloli; ostrich: jimina. vineyard: gonar inabi. winepress: matsar inabi. dross: datti.
+- A word the New Testament quotes follows its Hausa (renderings.ha) where the English matches.

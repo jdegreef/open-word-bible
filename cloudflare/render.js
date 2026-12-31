@@ -264,7 +264,7 @@ export function fillShell({ meta, words, shell, lang, title, description, path, 
   // Digits once the page is whole, since the address the footer prints
   // (and the body) came in after the shell's own were done; a second pass
   // leaves those as they are.
-  const start = text.indexOf("<body>");
+  const start = text.indexOf("<body");
   const digitCodes = Object.keys(meta.digits);
   if (digitCodes.length && (digitsOf(meta, lang) || digitCodes.some((code) => text.includes(`lang="${code}`, start)))) {
     text = text.slice(0, start) + localizeDigits(meta, text.slice(start), lang);

@@ -112,9 +112,8 @@ class SignInLink(models.Model):
     # Changing the address: the address it moves to. The link goes there, and
     # email is the account's address until it is used.
     new_email = models.EmailField(blank=True)
-    # Sign-up: the chosen password, already hashed. It becomes the account's
-    # password only when the link is used, so it never applies to an
-    # address its owner has not confirmed.
+    # No longer written or read: a password is chosen from the link, by
+    # whoever opens it (accounts/auth.py reset_password).
     password_hash = models.CharField(max_length=128, blank=True)
     requested_ip = models.GenericIPAddressField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)

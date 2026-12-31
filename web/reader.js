@@ -115,6 +115,23 @@
     } catch (e) { /* storage unavailable: use defaults */ }
   }
   loadSettings();
+  // A first visit opens in the Reading view with verse numbers: the text
+  // alone, with Study one tap away in the switch under the title. A link to
+  // a verse (#v16) is to the verse and its reasoning, so it opens in Study,
+  // and so does a chapter for a reader from before this rule, who has seen
+  // the tip on tapping a verse but never changed a setting. Nothing is
+  // saved until the reader chooses. The page is built as the first visit
+  // has it, and the header's script (build_site.nav_script) makes the same
+  // test before the first paint.
+  (function firstView() {
+    var chosen = true;
+    try {
+      chosen = "view" in (JSON.parse(localStorage.getItem(STORE) || "{}") || {}) || !!localStorage.getItem("owb.tip");
+    } catch (e) { chosen = false; }
+    if (chosen || /^#v?\d/.test(location.hash)) return;
+    settings.view = 1;
+    settings.verse_numbers = 1;
+  })();
   settings.lang = DATA.lang;
   // View 4 was Recall, for learning by heart, before memorizing moved to
   // Take Root.
@@ -1725,7 +1742,7 @@
   // Above the text: mark the sentences where a decision is uncertain and,
   // while they are marked, list their verses ("5:9, 5:11"); each opens
   // that verse's reasoning.
-  // Above the text: roughly when the chapter is set (DATA.when, from the
+  // Under the text: roughly when the chapter is set (DATA.when, from the
   // timeline; English pages) and a map of every place it names (the word
   // cards with a location), drawn when first opened.
   function drawWhenWhere() {
@@ -2791,6 +2808,17 @@
     return box;
   }
 
+  // The sentence as the reader has it, at the top of the panel.
+  function wording() {
+    var lang = textLang(current), p = el("p", "panel-text");
+    if (lang !== settings.lang) p.lang = lang;
+    splitVerses(current, render(current.renderings[lang][settings.level])).forEach(function (part, i) {
+      if (i > 0) p.appendChild(el("sup", null, " " + part[0] + " "));
+      p.appendChild(document.createTextNode(part[1]));
+    });
+    return p;
+  }
+
   function drawPanel() {
     var panel = panelEl;
     panel.textContent = "";
@@ -2822,29 +2850,24 @@
     title.appendChild(stepButton(1, at < 0 || at >= count - 1));
     panel.appendChild(title);
     panel.appendChild(toolRow());
-    // One row of actions, the rest folded under "More", so the reasoning
-    // starts near the top; the sticky title holds only the reference.
+    // The wording comes first, then one row of actions (sharing the verse
+    // is one tap; the rest fold under "More"), then the reasons for it.
+    panel.appendChild(wording());
     var actions = el("div", "panel-actions");
-    actions.appendChild(bookmarkButton(currentVerse));
     actions.appendChild(linkButton(currentVerse));
-    actions.appendChild(citeButton());
-    var memo = memoLink();
-    if (memo) actions.appendChild(memo);
+    actions.appendChild(imageButton(currentVerse));
+    actions.appendChild(bookmarkButton(currentVerse));
     actions.appendChild(moreButton());
     panel.appendChild(actions);
-    panel.appendChild(citeBox(currentVerse));
     panel.appendChild(moreBox(currentVerse));
-    var logia = logiaNote();
-    if (logia) panel.appendChild(logia);
     var known = familiarFor(current);
     if (known) panel.appendChild(familiarNote(known));
     var mine = myNoteBox(currentVerse);
     if (mine) panel.appendChild(mine);
     var passages = passageNotesBox(currentVerse);
     if (passages) panel.appendChild(passages);
-    // On phones the sheet opens at 60% height: its footnotes and uncertain
-    // decisions come first, ahead of the word list (hidden on wide screens,
-    // where the full notes are a scroll away).
+    // The sentence's footnotes and uncertain decisions come first, ahead of
+    // the word list (on phones the sheet opens at 60% height).
     var key = keyNotes();
     if (key) panel.appendChild(key);
 
@@ -2992,6 +3015,8 @@
     panel.appendChild(el("h3", null, t("rendering").replace("{level}", t(settings.level))));
     if (!ds.rendering.length) panel.appendChild(el("p", "empty", t("no_rendering")));
     ds.rendering.forEach(function (d) { panel.appendChild(drawCard(d, current)); });
+    var logia = logiaNote();
+    if (logia) panel.appendChild(logia);
     var xr = xrefSection(current);
     if (xr) panel.appendChild(xr);
     var hist = historySection(current);
@@ -3609,8 +3634,8 @@
     return b;
   }
 
-  // "More": the verse as an image, beside other Bibles (/compare/),
-  // highlights and the reader's own note. Open or shut, it stays so from
+  // "More": citing the verse, learning it in Take Root, a handout, other
+  // Bibles beside it (/compare/), highlights and the reader's own note. Open or shut, it stays so from
   // verse to verse.
   var moreOpen = false;
   function moreButton() {
@@ -3631,7 +3656,9 @@
     box.id = "more-box";
     box.hidden = !moreOpen;
     var row = el("div", "more-links");
-    row.appendChild(imageButton(v));
+    row.appendChild(citeButton());
+    var memo = memoLink();
+    if (memo) row.appendChild(memo);
     var handout = el("button", "copy-link", t("handout"));
     handout.type = "button";
     handout.addEventListener("click", function () { openHandout(v); });
@@ -3640,6 +3667,7 @@
     compare.href = DATA.compare_url + "?v=" + verseId(v || verseOf(current.refs[0]));
     row.appendChild(compare);
     box.appendChild(row);
+    box.appendChild(citeBox(v));
     box.appendChild(markRow(v));
     return box;
   }
@@ -3759,15 +3787,18 @@
 
   // Footnotes, then uncertain decisions with their alternative: shown first
   // in the phone sheet (style.css hides them on wide screens).
+  var KEY_NOTES = 2;  // shown before "Show all"
   function keyNotes() {
     var ds = decisionsFor(current);
     var all = ds.meaning.concat(ds.rendering);
     var shown = all.filter(function (d) { return d.footnote; })
       .concat(all.filter(function (d) { return d.uncertain && !d.footnote; }));
+    // With neither, the first decision still says why it reads this way.
+    if (!shown.length) shown = all.slice(0, 1);
     if (!shown.length) return null;
     var box = el("div", "key-notes");
     box.appendChild(el("h3", null, t("key_notes")));
-    shown.forEach(function (d) {
+    shown.forEach(function (d, i) {
       var item = el("div", "key-note" + (d.uncertain ? " unc" : ""));
       var head = el("p", "key-note-head");
       if (d.footnote) head.appendChild(el("span", "badge", t("footnote")));
@@ -3784,8 +3815,20 @@
         card.scrollIntoView({ block: "start", behavior: scrollMotion() });
       });
       item.appendChild(more);
+      item.hidden = i >= KEY_NOTES && shown.length > KEY_NOTES + 1;
       box.appendChild(item);
     });
+    if (shown.length > KEY_NOTES + 1) {
+      var rest = el("button", "more-btn", t("uses_all").replace("{n}", shown.length));
+      rest.type = "button";
+      rest.addEventListener("click", function () {
+        var next = box.querySelector(".key-note[hidden]");
+        box.querySelectorAll(".key-note").forEach(function (n) { n.hidden = false; });
+        rest.remove();
+        next.querySelector(".fn-pop-more").focus({ preventScroll: true });
+      });
+      box.appendChild(rest);
+    }
     return box;
   }
 
@@ -3807,7 +3850,8 @@
         setTimeout(function () { label.textContent = t("copy_link"); b.classList.remove("done"); }, 2000);
       }
       if (share) {
-        navigator.share({ title: name + " \u00b7 Open Word Bible", url: link }).catch(function () { /* dismissed */ });
+        navigator.share({ title: name + " \u00b7 Open Word Bible",
+                          text: "\u201c" + verseText(verse) + "\u201d \u2014 " + name, url: link }).catch(function () { /* dismissed */ });
       } else if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(link).then(function () { done(true); }, function () { done(false); });
       } else {
@@ -4416,6 +4460,7 @@
     drawText();
     drawPanel();
     panelEl.scrollTop = top;
+    if ("view" in values) firstTip();
   }
 
   // Copying from the passage adds where it comes from: "John 2:4 (Open
@@ -4957,14 +5002,15 @@
   // ---- Finding the way ----
   // A first visit's tip: the reasoning is behind a tap on a verse, which
   // the page otherwise only says in the side panel (hidden on phones). It
-  // shows once, over the text, and goes when the reader taps a verse or
+  // shows once, in the Study view, over the text, and goes when the reader taps a verse or
   // closes it; it is never shown again in this browser.
   var TIP = "owb.tip";
-  (function firstTip() {
+  function firstTip() {
     var seen = null;
     try { seen = localStorage.getItem(TIP); } catch (e) { return; }
     var text = document.getElementById("text");
-    if (seen || !text || plain() || current || document.prerendering) return;
+    if (seen || !text || plain() || current || document.prerendering ||
+        /^#v?\d/.test(location.hash) || document.querySelector(".verse-tip")) return;
     var first = text.querySelector(".verse[data-v]");
     if (!first) return;
     var tip = el("div", "verse-tip");
@@ -4982,7 +5028,8 @@
     text.addEventListener("click", done, true);
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") done(); });
     text.parentNode.insertBefore(tip, text);
-  })();
+  }
+  firstTip();
 
   // In the settings, one sentence as the chosen settings make it read, so
   // a choice shows what it does before the settings are closed (on a phone

@@ -63,6 +63,18 @@ class HeadersTest(unittest.TestCase):
         self.assertNotIn("'unsafe-inline'", csp["style-src-elem"])
         self.assertIn("https://api.openwordbible.org", csp["connect-src"])
 
+    def test_routes_fit_on_render(self):
+        # Render caps a static site at 200 rules and a sync never deletes one;
+        # 106 from before 2026-12-03 are on the service. Past the cap every
+        # sync fails, headers and build command included (render.yaml).
+        text = (ROOT / "render.yaml").read_text(encoding="utf-8")
+        site = text[text.index("runtime: static"):]
+        site = site[site.index("    routes:"):site.index("\n  - type:")]
+        sources = re.findall(r"^        source: (\S+)$", site, re.M)
+        self.assertLessEqual(len(sources), 200 - 106)
+        self.assertEqual(len(sources), len(set(sources)))
+        self.assertFalse([s for s in sources if s.endswith("/")], "Render ignores a trailing slash: one rule a path")
+
     def test_versioned_files_are_kept_a_year(self):
         # Each script and style sheet copied from web/, and each reader data
         # script, is named with its content hash, so browsers may keep it;

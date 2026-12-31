@@ -227,7 +227,7 @@ Like the rest of this file, these are defaults for a reviewer to confirm.
 
 | Source (English) | Urdu | Notes |
 |---|---|---|
-| God Almighty (*El Shaddai*) | قادرِ مطلق خدا | |
+| God Almighty (*El Shaddai*) | خدائے قادرِ مطلق | |
 | angel of the LORD | *dn* کا فرشتہ | |
 | glory; name; face or presence | جلال; نام; حضور (چہرہ at L where the picture matters) | |
 | steadfast love (*hesed*) | شفقت (L); اٹل محبت (B); کبھی نہ ختم ہونے والی محبت (R) | From God. Between people: مہربانی, وفاداری by sense, with a decision. |
@@ -252,7 +252,7 @@ Like the rest of this file, these are defaults for a reviewer to confirm.
 |---|---|---|
 | X son of Y | X بن Y (L, B); Y کا بیٹا X (R) | |
 | sons / children of Israel | بنی اسرائیل | `{{gender:بنی اسرائیل\|اسرائیل کے بیٹے}}` only where the sons are in view. |
-| tribe; clan; father's house | قبیلہ; گھرانا; آبائی خاندان | |
+| tribe; clan; father's house | قبیلہ; کنبہ; آبائی گھرانا | |
 | elder; judge; prince or leader | بزرگ; قاضی; سردار | |
 | king; queen; official; nobles | بادشاہ; ملکہ; عہدے دار; امیر | |
 | servant, slave (*ʿeved*) | غلام (L); خادم, نوکر (B, R) | "your servant" of oneself: تیرا بندہ (L), آپ کا خادم (B, R). |
@@ -809,7 +809,7 @@ rebukes. The readers are plural تم.
 
 **Names.** ملک صدق، سالم، ہارون، لاوی، یہوداہ، یشوع، ہابل، قائن، حنوک،
 نوح، سارہ، اضحاق، یعقوب، عیسو، یوسف، فرعون، بحر قلزم، یریحو، راحب، جدعون،
-برق، سمسون، افتاح، سموایل، کوہ سینا، کوہ صیون، اطالیہ.
+برق، سمسون، افتاح، سموئیل، کوہ سینا، کوہ صیون، اطالیہ.
 
 **Gender settings.** {{gender:آباواجداد|باپ دادا}} (B, R: 1:1, 3:9, 8:9),
 {{gender:انسان|آدمی}} (2:6, 8:2, 13:6), {{gender:انسانوں|آدمیوں}} (5:1,
@@ -976,127 +976,506 @@ their pull requests merge in any order.
 
 ### Genesis
 
-Not drafted yet.
+- God Almighty (*El Shaddai*): خدائے قادرِ مطلق. Most High: خدا تعالیٰ.
+- Clan is کنبہ and father's house آبائی گھرانا; offspring نسل or اولاد.
+- Land of X: ملک X (L, B); X کا ملک (R). Years: برس (L, B), سال (R).
+  Wilderness: بیابان (L, B), ریگستان (R). These hold for every later book.
+- Noah's ark کشتی; household gods (*teraphim*) گھریلو بت; qesitah قسیطہ (L),
+  چاندی کے سکے (B, R).
+- The gender setting has no span on بنی اسرائیل, انسان, لوگ, کوئی, باپ دادا or
+  اولاد, which do not change with it. It has one where the Urdu does change,
+  as in {{gender:بچوں|بیٹوں}} and {{gender:ماں باپ|باپ}}.
 
 ### Exodus
 
-Not drafted yet.
+- Serve (the LORD): خدمت (L), عبادت (B, R). Staff لاٹھی; plague آفت or وبا;
+  Passover فسح; firstborn پہلوٹھا; manna من; quail بٹیریں.
+- Sea of Reeds: سرکنڈوں کا سمندر (L), بحر قلزم (B, R).
+- Right hand: دہنا (L, B), دایاں (R). Stiff-necked: گردن کش (L, B), ضدی (R).
+- Tabernacle: صندوق، کیکر، چوبیں، کروبی، پردہ، قناتیں، ستون، صحن.
+- Metric spans follow a cubit of 45 cm and a talent of 34 kg; Literal keeps
+  the original unit.
 
 ### Leviticus
 
-Not drafted yet.
+- Bring near: گزراننا or نزدیک لانا (L), پیش کرنا (B), لانا or چڑھانا (R).
+- Fire offering: آتشین قربانی (L, B), آگ میں جلائی جانے والی قربانی (R).
+  Soothing aroma: راحت بخش خوشبو (L), پسندیدہ خوشبو (B).
+- Scale disease: چھلکے دار بیماری (L), جلد کی سنگین بیماری (B, R).
+- Cut off: کاٹ ڈالا جائے (L, B), لوگوں میں سے نکال دیا جائے (R).
+- Uncover nakedness: برہنگی بے پردہ کرنا (L), جنسی تعلق (B, R).
+- Laws address "you" singular as تو (L), تم (B, R), here and in Deuteronomy.
 
 ### Numbers
 
-Not drafted yet.
+- Enroll شمار کرنا (L), گننا; army لشکر (L, B), فوج (R); camp خیمہ گاہ (L, B),
+  ڈیرے (R); set out کوچ کرنا (L, B), روانہ ہونا (R).
+- Cities of refuge پناہ کے شہر; avenger of blood خون کا بدلہ لینے والا.
+- Oracle (Balaam): الہامی کلام. Scepter عصا. Plains of Moab: موآب کے میدان.
+- Gathered to his people: اپنے لوگوں میں جا ملنا.
 
 ### Deuteronomy
 
-Not drafted yet.
+- Law: شریعت (L, B), تعلیم (R). Statutes and judgments: آئین اور احکام (L, B),
+  قانون اور اصول (R).
+- Heart and soul: سارے دل اور ساری جان سے. Jealous: غیور (L), غیرت مند (B, R).
+- Signs and wonders: نشان اور عجیب کام (L, B), معجزے (R).
+- Listen to the voice of: آواز سننا (L), بات ماننا (B, R).
+- Restore fortunes: دن پھیر دینا. Jeshurun: یسورون. Thummim and Urim: تمیم اور
+  اوریم.
+- Others speak of Moses in the respectful plural at Balanced and Readable.
 
 ### Joshua
 
-Not drafted yet.
+- Devote to destruction: حرم کرنا (L), بالکل نیست کر دینا (B), and at Readable
+  {{divine_name:خداوند|یاہوے}} کی نذر کر کے پوری طرح نیست کر دینا.
+- Give into the hand: ہاتھ میں کر دینا (L), حوالے کر دینا (B, R).
+- Drive out نکال دینا; forced labor بیگار; lot قرعہ; allotment حصہ;
+  inheritance میراث.
+- Slave of the LORD: {{divine_name:خداوند|یاہوے}} کا خادم. Lords of a city: مالک (L), رئیس (B, R).
+- Names in the town lists are transliterated from the Hebrew; ones already in
+  Genesis to Deuteronomy keep that spelling.
 
 ### Judges
 
-Not drafted yet.
+- Judged Israel: اسرائیل کا انصاف کیا (L), اسرائیل کا قاضی رہا (B), اسرائیل کی
+  رہنمائی کی (R). Deliverer: چھڑانے والا (L), نجات دلانے والا (B).
+- Did evil in the eyes of the LORD: وہ کیا جو {{divine_name:خداوند|یاہوے}} کی نظر میں برا تھا (L, B),
+  وہ کیا جسے {{divine_name:خداوند|یاہوے}} نے برا کہا تھا (R).
+- The Spirit came on: نازل ہوا; rushed on: زور سے نازل ہوا (L, B), زور سے آیا
+  (R).
+- Carved image: تراشی ہوئی مورت (L), تراشا ہوا بت (B, R). Cast image: ڈھالی
+  ہوئی مورت (L), ڈھالا ہوا بت (B). Asherah pole: یسیرت.
+- Concubine: حرم, explained at Readable as دوسرے درجے کی بیوی.
+- Everyone did what was right in his own eyes: ہر ایک وہی کرتا تھا جو اسے ٹھیک
+  لگتا تھا (B, R).
 
 ### Ruth
 
-Not drafted yet.
+- Names: الیملک، نعومی، محلون، کلیون، عرفہ، روت، بوعز، مارہ، عوبید، افراتہ، افراتی.
+- *hesed* is شفقت (L) and وفا بھری محبت (B, R): one word has to serve for
+  the LORD's love and for Ruth's own.
+- Redeemer (*goʾel*): چھڑانے والا (L); خاندان کا چھڑانے والا (B, R).
+  To acquire is خریدنا of the field, لینا of Ruth.
+- Maidservant: لونڈی (L), خادمہ (B, R). As the LORD lives: *dn* کی حیات کی
+  قسم. The Almighty: قادرِ مطلق.
+- Address: Naomi and Boaz to Ruth تو (L), تم (B, R); Ruth to Naomi and to
+  Boaz, the workers to Boaz and the women to Naomi تو (L), آپ (B, R).
+- For reviewers: جیٹھانی for Orpah (1:15), where Urdu must say which wife is
+  senior.
 
 ### 1 Samuel
 
-Not drafted yet.
+- Names: Samuel سموئیل and Benjamin بنیمین (these spellings everywhere, New
+  Testament included); Goliath جالوت; Abigail ابیجیل; Achish اکیس.
+- Ruler (*nagid*): پیشوا (L, B), رہنما (R). Seer: غیب بین. High place: اونچا
+  مقام (L, B), پہاڑی کی عبادت گاہ (R).
+- The {{divine_name:خداوند|یاہوے}}'s anointed: ممسوح (L, B), مسح کیا ہوا بادشاہ (R).
+- Evil spirit from God: بری روح, always with کی طرف سے.
+- Armor-bearer: سلاح بردار (L, B), ہتھیار اٹھانے والا جوان (R). Stronghold: گڑھ.
+  Sling: فلاخن. Lyre: بربط.
+- Medium: مردوں کی روحیں بلانے والا. The being Samuel's medium sees (28.13):
+  معبود (L), الٰہی ہستی (B), دیوتا جیسا (R).
+- Bread of the Presence: نذر کی روٹیاں, as in Exodus and Mark.
+- Address: Samuel, Saul and Jonathan say تم to those below them; David says آپ
+  to Saul, Jonathan and Achish (B, R).
 
 ### 2 Samuel
 
-Not drafted yet.
+- Names: Ish-bosheth اشبوست; Mephibosheth مفیبوست; Bathsheba بت سبع; Uriah
+  اوریاہ; Absalom ابی سلوم; Ahithophel اخی تفل; Hushai حوسی ارکی; Shimei سمعی;
+  Barzillai برزلی; Chimham کمہام; Sheba son of Bichri سبع بن بکری; Nathan
+  ناتن; Zion صیون; Araunah اروناہ; the Rapha رفا (R explains دیو قامت لوگ).
+- LORD of hosts: `@Y لشکروں کا خدا` (L, B), `قادرِ مطلق @Y` (R).
+- Steadfast love between people: شفقت (L), وفا بھری مہربانی (B, R); of God:
+  شفقت (L), اٹل محبت (B), کبھی نہ ختم ہونے والی محبت (R).
+- Concubine: حرم (R adds دوسرے درجے کی بیوی). Recorder: محرر. Secretary: منشی.
+  Forced labor: بیگار. Counsel: صلاح (R مشورہ). Conspiracy: سازش.
+- The Three, the Thirty: تینوں, تیس. Bodyguard: محافظ دستہ. Impale: سولی پر
+  لٹکانا (R کھمبوں پر لٹکانا). Threshing floor: کھلیان. Pestilence, plague: وبا.
+- House of David: گھر (L), گھرانا (B), خاندان or شاہی خاندان (R), so the play
+  on "house" in chapter 7 stays visible at L.
+- Address: "my lord the king" is میرا آقا بادشاہ with a singular verb at L and
+  میرے آقا بادشاہ with a plural verb at B and R. Shimei says تو to David at
+  every level when he curses him. God is always تو.
+- Chapter 19 follows the Hebrew verse numbers, one ahead of most English Bibles.
 
 ### 1 Kings
 
-Not drafted yet.
+- Names: Adonijah ادونیاہ; Abishag ابی شاگ; Hiram حیرام (king and craftsman);
+  Jeroboam son of Nebat یربعام بن نباط; Rehoboam رحبعام; Ahijah اخیاہ; Shishak
+  سیسق; Abijam ابیام; Asa آسا; Jehoshaphat یہوسفط; Nadab ندب; Baasha بعشا; Elah
+  ایلہ; Zimri زمری; Omri عمری; Ahab اخی اب; Jezebel ایزبل; Ahaziah اخزیاہ; Jehu
+  یاہو; Hazael حزائیل; Ben-hadad بن ہدد; Naboth نبوت; Micaiah میکایاہ; Obadiah
+  عبدیاہ; Elijah the Tishbite ایلیاہ تشبی; Elisha son of Shaphat الیشع بن سافط.
+- Places: Tirzah ترضہ; Samaria سامریہ; Zarephath صارپت; Wadi Cherith کریت کی ندی;
+  Carmel کرمل; Kishon قیسون; Jezreel یزرعیل; Aphek افیق; Ramoth-gilead رامات
+  جلعاد; Ophir اوفیر; Sheba سبا; Ezion-geber عصیون جابر.
+- House of the LORD: `@Y کا گھر` (L, B), `@Y کی ہیکل` (R). Main hall: بڑا کمرہ;
+  inner room: اندرونی کمرہ (B اندرونی مقدس); porch: برآمدہ; the Sea: سمندر;
+  stands: چوکیاں; capital: تاج; cherub: کروبی.
+- High places: اونچے مقام (L, B), پہاڑیوں کی عبادت گاہیں (R).
+- Reign formulas: "did evil in the eyes of the LORD" as in Judges; "walked in
+  the way of" کی راہ پر چلا (R ویسے ہی جیا جیسے); "made Israel sin" اسرائیل سے
+  گناہ کروایا (R اسرائیل کو گناہ میں ڈالا); "rested with his ancestors" اپنے
+  باپ دادا کے ساتھ سو گیا (R وفات پائی); "became king in his place" اس کی جگہ
+  بادشاہ ہوا; "Book of the History of the Kings" بادشاہوں کی تاریخ کی کتاب
+  (L تواریخ; the Literal keeps the question).
+- "Every one who urinates against a wall" is kept at L only: ہر مرد (B), ہر مرد
+  اور لڑکا (R). Queen mother: مادر ملکہ. Official (saris): منصب دار.
+- Male cult prostitutes: مندروں کے مرد (L), مندروں میں بدکاری کا پیشہ کرنے والے
+  مرد (B, R), as in Deuteronomy 23.
+- Sons of the prophets: نبیوں کے بیٹے (L), نبیوں کی جماعت (B), گروہ (R).
+- Units: cor کر, bath بتھ, talent قنطار (34 kg), mina منہ, seah سعہ.
+- Address: prophets say آپ to kings in their own words, and God's message to a
+  king uses تو (L) and تم (B, R). Elijah's message in 21.20-24 is all God's.
+- Chapters 4, 5 and 22 follow the Hebrew verse numbers.
 
 ### 2 Kings
 
-Not drafted yet.
+- Names: Jehoram/Joram یہورام/یورام; Mesha میسا; Gehazi جیحازی; Naaman نعمان;
+  Athaliah عتلیاہ; Joash/Jehoash یوآس/یہوآس; Jehoiada یہویدع; Jehoahaz یہوآخز;
+  Amaziah امصیاہ; Azariah/Uzziah عزریاہ/عزیاہ; Menahem مناحم; Pekahiah فقحیاہ;
+  Pekah فقح; Hoshea ہوسیع; Jotham یوتام; Ahaz آخز; Hezekiah حزقیاہ; Manasseh
+  منسی; Amon امون; Josiah یوسیاہ; Eliakim الیاقیم; Jehoiakim یہویقیم;
+  Jehoiachin یہویاکین; Mattaniah متنیاہ; Zedekiah صدقیاہ; Gedaliah جدلیاہ;
+  Isaiah son of Amoz یسعیاہ بن آموص; Hilkiah خلقیاہ; Shaphan سافن; Huldah خلدہ;
+  Shebna شبناہ; Joah یوآخ; Ishmael son of Nethaniah اسمٰعیل بن نتنیاہ.
+- Foreign rulers and officers: Pul پول; Tiglath-pileser تگلت پلاسر; Shalmaneser
+  سلمنسر; Sennacherib سنحیریب; Esarhaddon اسرحدون; Tirhakah ترہاقہ; Neco نکوہ;
+  Berodach-baladan برودک بلدان; Nebuchadnezzar نبوکدنضر; Nebuzaradan نبوزرادان;
+  Evil-Merodach اویل مردوک. Tartan ترتان, Rab-saris رب سارس, Rabshakeh ربشاقی
+  (L); سپہ سالار, درباریوں کا سردار, اعلیٰ افسر (B); R اسوری سالار for the last.
+- Places: Assyria اسور; Halah خلح; Habor خابور; Gozan جوزان; Medes مادی; Cuthah
+  کوتہ; Sepharvaim سفروائم; Lachish لکیس; Libnah لبناہ; Nineveh نینوہ; Riblah
+  ربلہ; Topheth توفت; Valley of Ben-hinnom بن ہنوم کی وادی; Mizpah مصفاہ.
+- Gods: Baal-zebub بعل زبوب; Rimmon رمون; Nehushtan نحشتان; Succoth-benoth سکات
+  بنات; Nergal نیرگل; Ashima اسیما; Adrammelech ادرملک; Anammelech عنملک; Nisroch
+  نسروک.
+- Chaldeans: کسدی (L, B), بابلی (R).
+- Exile: جلاوطن کرنا (L, B), قیدی بنا کر لے جانا (R).
+- "Pass through the fire": آگ میں سے گزارا (L, B), قربانی کے طور پر آگ میں جلایا (R).
+- "Book of the law": شریعت کی کتاب (L, B), خداوند کی تعلیم کی کتاب (R).
+- Fear the LORD, of worship in chapter 17: خوف ماننا (L, B), عبادت کرنا (R).
+- Captain of the guard: پہرے داروں کا سردار (L), محافظ دستے کا سردار (B, R).
+- Disaster (ra'ah): بلا (L), آفت (B, R).
+- "Chariots of Israel and its horsemen": اسرائیل کے رتھ اور اس کے سوار.
+- Units: 10 talents about 340 kg; 100 talents 3,400 kg; 300 talents 10 tonnes;
+  1,000 talents 34 tonnes; seah about 7 litres.
+- Address: petitioners, servants and Hezekiah's officials say آپ to Elisha,
+  Isaiah and the Assyrian officer; the Assyrian messages to Hezekiah are
+  deliberately rude and use تو (L) and تم (B, R).
+- Chapter 12 follows the Hebrew verse numbers.
 
 ### 1 Chronicles
 
-Not drafted yet.
+- Names shared with Genesis, Samuel and Kings follow those books, including where
+  Chronicles spells them differently in Hebrew only slightly. Real differences are
+  kept: Ornan ارنان (Araunah اروناہ), Hadoram ہدورام, Eshbaal اشبعل, Merib-baal
+  مریب بعل, Shavsha شوشا, Tilgath-pilneser تلگت پلناسر (L only).
+- Gershon جیرسون, but Gershom جیرسوم; Kohath قہات; Merari مراری; Amram عمرام;
+  Izhar اضہار; Uzziel عزی ایل; Mahli محلی; Mushi موشی; Asaph آسف; Heman ہیمان;
+  Ethan ایتان; Jeduthun یدوتون; Korah قورح; Meshelemiah مسلمیاہ; Shelomoth
+  سلومیت; Shebuel سبوایل; Jehiel یحی ایل; Jahaziel یحزی ایل; Jeiel یعی ایل.
+- Zerubbabel زربابل; Shealtiel سیالتی ایل; Jeconiah یکونیاہ; Jabez یعبیض.
+- Genealogy lines: "X کے بیٹے: ..." (L, B), a full sentence (R). "Begot": کا باپ
+  ہوا (L), کا باپ تھا (B, R). "Father of [a town]": باپ (L, B), بانی (R).
+- Genealogical record: نسب نامہ (L, B), خاندانوں کی فہرست (R). Heads of fathers'
+  houses: آبائی گھرانوں کے سربراہ (L, B), خاندانوں کے سردار (R).
+- Mighty warriors: زبردست سورما (L, B), بہادر جنگجو (R). The Thirty: تیس, R تیس سورما.
+- Divisions of priests, Levites and army: فریق (L, B), گروہ or (army) دستہ (R).
+- Gatekeepers دربان; temple servants ہیکل کے خادم; seer غیب بین.
+- Harp ستار; lyre بربط; cymbals جھانجھ; trumpets نرسنگے.
+- Lot: قرعہ; "came out to X": X کے نام نکلا (B, R).
+- Dedicated things: پاک چیزیں (L), مخصوص کی ہوئی چیزیں (B), خدا کو دیے گئے تحفے (R).
+- Treasuries خزانے (R خزانے کے کمرے). Bread of the rows ترتیب کی روٹی.
+- Daric: درہم. Weights: 3,000 talents about 100 tonnes; 100,000 about 3,400 tonnes.
+- "His steadfast love is forever": اس کی شفقت ہمیشہ ہے (L), اس کی اٹل محبت ہمیشہ
+  قائم رہتی ہے (B), اس کی وفادار محبت ہمیشہ رہے گی (R).
 
 ### 2 Chronicles
 
-Not drafted yet.
+- Passages shared with 1 and 2 Kings reuse the Urdu wording of those books wherever
+  the Hebrew is the same.
+- Huram حورام, Huram-abi حورام ابی (Kings: Hiram حیرام); Ornan ارنان; Mount Moriah
+  کوہ موریاہ; Shishak سیسق; Zerah زارح; Hanani حنانی; Oded عودید; Jahaziel یحزی ایل;
+  Uzziah عزیاہ; Neco نکوہ; Carchemish کرکمیس; Megiddo مجدو; Cyrus خورس; Persia فارس;
+  Tokhath توقہت; Hasrah خسرہ; Hozai حوزی.
+- Algum المگ; the Sea سمندر; pots دیگیں; shovels بیلچے; sprinkling bowls چھڑکنے کے
+  کٹورے; firepans انگیٹھیاں; mercy seat کفارہ گاہ; goat-demons بکرا دیو.
+- "Seek the LORD": کا طالب ہونا (L, B), ڈھونڈنا (R).
+- "Humbled themselves": اپنے آپ کو پست کیا (L), عاجزی کی (B), عاجز بن گئے (R).
+- "His steadfast love is forever": as in 1 Chronicles.
+- Acts, "first and last": باتیں، پہلی اور پچھلی (L), کام، شروع سے آخر تک (B).
+  Records of X: X کی باتیں (L), X کی تاریخ (B, R).
+- Scale disease (Uzziah): چھلکے دار بیماری (L), جلد کی سنگین بیماری (B, R).
+- Thank offerings شکرگزاری کی قربانیاں; Unleavened Bread عید فطیر; laments نوحے.
+- Messengers of God (36.15-16): قاصد, not پیغمبر, which readers take as "prophets".
+- Jerusalem is یروشلیم, as in the New Testament.
+- 10,000 cors about 2.2 million litres; 20,000 baths about 440,000 litres.
 
 ### Ezra
 
-Not drafted yet.
+- Cyrus خورس; Darius دارا; Ahasuerus اخسویرس; Artaxerxes ارتخششتا; Esarhaddon
+  اسرحدون; Osnappar اسنفر; Sheshbazzar شیس بضر; Mithredath متردات; Zerubbabel
+  زربابل; Jeshua یشوع; Jozadak یوصدق; Rehum رحوم; Shimshai شمسی; Tattenai تتنی;
+  Shethar-bozenai شتر بوزنی; Haggai حجی; Ecbatana اخمتا; Susa سوسن; Ahava اہاوا.
+- List names (chapter 2 and Nehemiah 7): Parosh پرعوس, Pahath-moab پخت موآب, Bigvai
+  بگوی, Azgad عزجاد, Hashum حاشوم, Pashhur فشحور, Kadmiel قدمی ایل, and so on; use
+  the same spellings in Nehemiah.
+- "Sons of X" in lists: بنی X (L), X کی اولاد (B, R; R also X کے خاندان سے).
+- Sons of the exile: جلاوطنی کے لوگ/بیٹے (L), جلاوطنی سے لوٹے ہوئے لوگ (B), جلاوطنی سے
+  واپس آئے ہوئے لوگ (R). Captivity: اسیری (L, B).
+- Beyond the River: دریا پار (L), دریا پار کا صوبہ (B), دریائے فرات کے مغرب کا صوبہ (R).
+- Decree: حکم (L), فرمان (B), حکم (R). Tribute, tax, toll: خراج، محصول، چنگی; R ٹیکس.
+- Scribe: فقیہ for Ezra (R شریعت کا استاد); منشی for a court secretary.
+- Tirshatha: ترشاتا (L), حاکم (B, R). Temple servants (Nethinim): ہیکل کے خادم.
+- "The hand of God on": خدا کا ہاتھ (L, B), خدا کی مدد (R).
+- Daric درہم; mina منا; 100 kors about 22,000 litres.
+- Festival of Booths: عید خیام (L, B), جھونپڑیوں کی عید (R), as in Leviticus.
 
 ### Nehemiah
 
-Not drafted yet.
+- Shares its terms and list names with Ezra (section above).
+- Sanballat the Horonite سنبلط حورونی; Tobiah طوبیاہ; Geshem جشم (Gashmu in 6.6 L
+  جشمو); Hacaliah حکلیاہ; Hanani حنانی; Eliashib الیاسب; Joiada یویدع; Jaddua یدوع.
+- Months: Kislev کسلیو; Nisan نیسان; Elul الول. Cupbearer ساقی.
+- Wall: دیوار (L), فصیل (B, R). Gates: بھیڑ (Sheep), مچھلی (Fish), یسانہ (Jeshanah),
+  وادی کا (Valley), گوبر (Dung), چشمہ (Fountain), پانی (Water), گھوڑا (Horse), معائنہ
+  (Inspection, L مفقاد), افرائیم (Ephraim) پھاٹک. Bolts and bars چٹخنیاں اور بینڈے.
+- Officials (seganim) حاکم, R افسر; nobles شرفا, R سردار; district حلقہ, R ضلع.
+- "Remember me, my God": اے میرے خدا، مجھے یاد کر (L), مجھے یاد رکھ (B, R).
+- "Young men" (servants of Nehemiah): جوان (L), آدمی (B, R).
+- Thanksgiving choirs: شکرگزاری کے گروہ (L), گانے والوں کے گروہ (B, R).
+- Booths of the festival: جھونپڑیاں. Interest سود; pledge/mortgage گروی رکھنا.
 
 ### Esther
 
-Not drafted yet.
+- Ahasuerus اخسویرس; Vashti وشتی; Esther آستر; Hadassah ہدسہ; Mordecai مردکی; Haman son
+  of Hammedatha the Agagite ہامان بن ہمداتا اجاجی; Zeresh زرش; Hegai ہیجا; Shaashgaz
+  شعشجز; Hathach ہتاک; Bigthan بگتان (6.2 بگتانا); Teresh ترش; Harbona خربونا;
+  Memucan مموکان; Abihail ابی خیل.
+- Susa the citadel: قلعے یعنی سوسن (L), سوسن کا قلعہ (B), سوسن کا شاہی قلعہ (R).
+- Eunuch خواجہ سرا (L, B), محل کا افسر (R). House of the women عورتوں کا گھر (L),
+  حرم سرا (B), عورتوں کا محل (R).
+- Gallows سولی (2.23 L درخت, "tree"). Pur پور, Purim پوریم, lot قرعہ.
+- Law or decree: قانون (L), فرمان (B), قانون or حکم (R). Couriers ہرکارے (L, B), قاصد (R).
+  Signet ring مہر کی انگوٹھی. Golden scepter سونے کا عصا.
+- Petition عرض; request درخواست. "Good day" اچھا دن (L), عید (B, R).
+- House of Haman: گھر (L), جائیداد (B, R).
+- Address: to the king تو (L), آپ or a respectful plural (B, R); the king says تم (B, R).
+  Esther says آپ to Mordecai, and he says تم to her (B, R).
 
 ### Job
 
-Not drafted yet.
+- Job ایوب; Uz عوض; Eliphaz the Temanite الیفز تیمانی; Bildad the Shuhite بلدد سوخی; Zophar
+  the Naamathite ضوفر نعماتی; Elihu son of Barachel the Buzite الیہو بن برکیل بوزی, of the
+  clan of Ram رام; Jemimah یمیمہ; Keziah قصیعہ; Keren-happuch قرن ہپوک; Tema تیما.
+- The satan: شیطان (L), الزام لگانے والا (B, R). Sons of God خدا کے بیٹے (L, B), آسمانی
+  ہستیاں (R).
+- The Almighty قادرِ مطلق (L, B), خدائے قادرِ مطلق (R).
+- Blameless بے عیب; upright راست باز; integrity راستی; in the right حق پر; righteous صادق.
+  Redeemer چھڑانے والا. Mortal فانی انسان.
+- Abaddon ہلاکت کی جگہ (L, B), تباہی کی جگہ (R). Deep darkness گہری تاریکی (L), گھپ
+  تاریکی (B). The pit گڑھا (L, B), قبر (R).
+- Leviathan لویاتان; Behemoth بہیموت; Rahab رہب. The Bear بنات النعش; Orion جبار; the
+  Pleiades ثریا; Mazzaroth برج.
+- Wisdom حکمت; understanding فہم (L, B), سمجھ (R).
+- Address: Job and the three friends say تم to each other (B, R). Elihu, who is younger,
+  says آپ to them all. God says تم to Job (B, R). Job always says تو to God.
 
 ### Psalms
 
-Not drafted yet.
+- Titles. For the director میر مغنی کے لیے (L), موسیقی کے رہنما کے لیے (B), گانے والوں کے رہنما
+  کے لیے (R). A psalm زبور (L, B), گیت (R). Of David داؤد کا. Of the sons of Korah بنی قورح کا
+  (L, B), قورح کے خاندان کا (R). Song of ascents صعود کا گیت (L, B), یروشلیم کو جاتے ہوئے گانے کا
+  گیت (R).
+- Terms kept in L and B: maskil مشکیل; miktam مکتام; shiggaion شجایون; sheminith شمینیت; gittith
+  گتیت; alamoth علاموت; mahalath محلت; shoshannim شوشنیم; Jeduthun یدوتون. Selah سلاہ and
+  Higgaion ہگایون stay at every level. "Do not destroy" "ہلاک نہ کر".
+- How blessed مبارک ہے (L), کیا ہی مبارک ہے (B), واقعی خوش نصیب ہیں (R).
+- Loyal love شفقت (L), اٹل محبت (B), وفادار محبت (R). "His loyal love is forever" is the same
+  at every place: اس کی شفقت ہمیشہ ہے (L), اس کی اٹل محبت ہمیشہ قائم رہتی ہے (B), اس کی وفادار
+  محبت ہمیشہ رہے گی (R).
+- Praise Yah یاہ کی حمد کرو. "Bless the LORD, my soul" اے میری جان، خداوند کو مبارک کہہ (L, B).
+- LORD of Hosts خداوند لشکروں کا خدا (L, B), قادرِ مطلق خداوند (R). Most High حق تعالیٰ. Holy One of
+  Israel اسرائیل کا قدوس (L, B).
+- Sheol پاتال (L, B), مردوں کی جگہ or قبر (R). The pit گڑھا. Wicked شریر (R برے لوگ);
+  righteous صادق (R صحیح کام کرنے والے); upright راست باز; humble حلیم (R عاجز).
+- Refuge پناہ; stronghold قلعہ; high refuge اونچی پناہ گاہ; shield ڈھال; anointed ممسوح; courts
+  بارگاہیں (L), صحن (B, R). God's Spirit روح is masculine.
+- Psalm 119, one word for each term: instruction شریعت (R تعلیم); testimonies شہادتیں (L), فرمان
+  (B), بتائی ہوئی باتیں (R); precepts قواعد (R ہدایتیں); statutes آئین (R قانون); commands احکام
+  (R حکم); judgments فیصلے; word کلام; saying قول (L), وعدہ or کلام (B, R).
+- God says تو to his anointed king and son at every level (Psalms 2, 45, 89, 110, 132).
 
 ### Proverbs
 
-Not drafted yet.
+- **Title words**: proverb مثل, plural امثال; oracle (30.1, 31.1) الٰہی پیغام.
+- **Wisdom words**: wisdom حکمت (R حکمت or دانائی; feminine when personified); understanding فہم (L), سمجھ (B, R); discernment دانش or بصیرت; sound wisdom پختہ دانش; prudence ہوشیاری; discipline تربیت (L, B), اصلاح (R); rebuke ملامت (L), تنبیہ (B), اصلاح (R).
+- **People**: simple سادہ لوح (R نادان); mocker ٹھٹھا باز; fool احمق, folly حماقت (R بے وقوفی); sluggard سست; lacking heart بے عقل; one who understands صاحب فہم (L), سمجھ دار (B, R); gossip چغل خور; righteous صادق (R اچھے لوگ); wicked شریر (R برے لوگ); treacherous دغاباز (R بے ایمان).
+- **Fear of the LORD**: خوف (L, B), گہری تعظیم (R), as in Psalms.
+- **"An abomination to the LORD"**: کو کراہت ہے (L), کو سخت گھن ہے (B), کو نفرت ہے (R).
+- **"How blessed"**: مبارک (L), کیا ہی مبارک (B), واقعی خوش نصیب (R).
+- **Address**: "my son" اے میرے بیٹے, with تو at L and تم at B and R; Wisdom speaks to the crowd with تم; Agur prays with تو.
+- **The strange or foreign woman**: پرائی عورت, اجنبی عورت (L); جو عورت تمہاری نہیں (B); کسی اور کی بیوی (R).
+- **Wife of strength** (12.4, 31.10): ہنر مند بیوی (L), لائق بیوی (B, R).
+- **Sheol and Abaddon**: پاتال and ہلاکت کی جگہ (L), تباہی کی جگہ (B); R قبر. The dead مردوں کی روحیں (L), مردے (B, R).
+- **Quoted in the New Testament**, worded to match it: 3.11-12, 3.34, 10.12, 25.21-22, 26.11.
+- **Names**: Agur اجور, Jakeh یاقہ, Ithiel ایتی ایل, Ucal اکال, Lemuel لموئیل.
 
 ### Ecclesiastes
 
-Not drafted yet.
+- **Qoheleth**: قوہلت (L), معلم (B, R).
+- **Breath** (the key word): سانس, feminine, at every level: سب کچھ سانس [ہے] (L), سب کچھ ایک سانس ہے (B), سانس کی طرح ہے (R). "Breath of breaths" سانسوں کی سانس (L), سانس ہی سانس (B), کچھ بھی قائم نہیں رہتا (R). Not باطل.
+- **Chasing wind**: ہوا کا پیچھا (L), ہوا کے پیچھے بھاگنا (B), ہوا کو پکڑنے کی کوشش (R).
+- **Under the sun**: سورج کے نیچے (L, B), یہاں زمین پر or اس دنیا میں (R). Under the heavens آسمان کے نیچے.
+- **Other refrains**: toil محنت (B سخت محنت); gain نفع (R فائدہ); portion حصہ; vexation رنج; fate انجام; madness دیوانگی (R پاگل پن); evil task برا کام (L), دکھ بھرا کام (B).
+- **"I said in my heart"**: میں نے اپنے دل میں کہا (L, B), میں نے اپنے آپ سے کہا (R).
+- **Fear God**: ڈرنا (L), خوف رکھنا (B), گہری تعظیم (R).
+- **Address**: the reader is تو at L and تم at B and R; the land (10.16-17) is تو.
+- **"The man who is good before him"** (2.26, 7.26): جو خدا کو پسند آتا ہے (B).
 
 ### Song of Songs
 
-Not drafted yet.
+- **Title**: غزلوں کی غزل (R سب سے خوبصورت گیت).
+- **The lovers' names for each other**: "my beloved" میرا محبوب; "my companion" میری رفیقہ (L), میری پیاری (B, R); "my sister, bride" میری بہن، دلہن (L), میری دلہن، تم جو بہن کی طرح عزیز ہو (R); "my dove" میری کبوتری; "my perfect one" میری کامل (L), میری بے عیب (B, R).
+- **Address between the lovers**: تو at L, تم at B and R.
+- **"Whom my soul loves"**: جسے میری جان چاہتی ہے (L, B), جس سے میں دل و جان سے محبت کرتی ہوں (R). Lovemaking پیار; love محبت.
+- **Daughters of Jerusalem**: یروشلیم کی بیٹیو (L), یروشلیم کی عورتو (B, R).
+- **Refrain** (2.7, 3.5, 8.4): محبت کو نہ اکساؤ اور نہ جگاؤ; keep the three verses alike.
+- **Speaker's gender**: Urdu verbs show it. 6.11 is given to the man; 3.6 and 8.5 are feminine.
+- **Plants and spices**: crocus نرگس, lily سوسن, henna مہندی, nard جٹاماسی, myrrh مر, frankincense لوبان, saffron زعفران, calamus بید, cinnamon دار چینی, aloes عود, mandrakes مردم گیاہ, cedar دیودار, cypress سرو.
+- **Animals**: gazelle غزال, does ہرنیاں, fawns ہرنوٹے, foxes لومڑیاں, turtledove قمری.
+- **Names**: Ammi-nadib عمی نادیب, Bath-rabbim بت ربیم, Baal-hamon بعل ہامون, Bether بتر, Amana امانہ, Shulammite شولمی, Mahanaim محنایم, Tirzah ترضہ, En-gedi عین جدی.
 
 ### Isaiah
 
-Not drafted yet.
+- **Names of God**: Holy One of Israel اسرائیل کا قدوس; Mighty One of Jacob یعقوب کا قادر; Most High حق تعالیٰ; Redeemer چھڑانے والا; Savior نجات دہندہ; Creator خالق; God of Amen (65.16) آمین کا خدا (L, B), وفادار اور سچا خدا (R).
+- **Address**: God speaks to his servant (42.6, 49.3-9), to Cyrus (45.1-7) and to a king with تو at every level; to Israel, Zion and Babylon تو at L, تم at B and R. Zion, Jerusalem and Babylon are grammatically feminine.
+- **Daughter Zion**: صیون کی بیٹی (L, B), صیون کے لوگ (R).
+- **Refrain** (5.25, 9.11, 9.16, 9.20, 10.4): keep the five verses alike.
+- **Repeated verses**: 48.22 and 57.21; 40.10 and 62.11; 2.2-4 and Micah 4.1-3. Chapters 36-39 follow 2 Kings 18-20.
+- **"In that day"**: اس دن (L, B), اس وقت (R). **Remnant**: بقیہ (L), بچے ہوئے لوگ (B, R). **Righteousness**: صداقت. **Oracle**: الٰہی پیغام (L, B), پیغام (R).
+- **Coastlands**: ساحلی ملک (L, B), دور کے ملک (R). **Signal flag**: جھنڈا. **Briers and thorns**: جھاڑ جھنکاڑ اور کانٹے. **Wine press**: مے کا حوض.
+- **Beings**: seraphim سرافیم, seraph serpent اڑنے والا آتشی سانپ, Leviathan لویاتان, Rahab رہب, sea monster اژدہا, night creature رات کی مخلوق.
+- **Other gods**: Bel بیل, Nebo نبو, Gad جد, Meni مینی.
+- **Persons**: Isaiah یسعیاہ, Amoz آموص, Immanuel عمانوایل, Shear-jashub شیار یاشوب, Maher-shalal-hash-baz مہیر شالال حاش بز, Tabeel طابیل, Jeberekiah یبرکیاہ, Shebna شبناہ, Eliakim الیاقیم, Sargon سرجون, Merodach-baladan مرودک بلدان, Cyrus خورس.
+- **Places**: Cush کوش, Pathros فتروس, Zoan ضعن, Hanes حانیس, Memphis نوف, Elam عیلام, Media مادی, Dumah دومہ, Dedan ددان, Tema تیما, Kedar قیدار, Nebaioth نبایوت, Kittim کتیم, Sinim سینیم, Ariel اری ایل, Topheth توفت, Bozrah بصرہ, Sibmah سبماہ, Heshbon حسبون, Elealeh الیعالی, Jahaz یہض.
+- **Zion's new names** (62.4, L): حفصیباہ and بعولہ, with the meaning at B and R.
+- **New Testament quotations**: wording follows the Urdu New Testament where the Hebrew allows (for example 40.3, 53.4-12, 56.7, 61.1-2, 65.1-2).
 
 ### Jeremiah
 
-Not drafted yet.
+- **Formulas**: "The word that came to Jeremiah from the LORD" وہ کلام جو خداوند کی طرف سے یرمیاہ پر نازل ہوا (L), یہ وہ پیغام ہے جو خداوند نے یرمیاہ کو دیا (R). "Thus says" یوں فرماتا ہے (L, B), یہ کہتا ہے (R). "Declares" فرماتا ہے (L, B), کہتا ہے (R). "Days are coming" دن آتے ہیں (L), وہ وقت آ رہا ہے (R).
+- **LORD of Armies**: خداوند لشکروں کا خدا (L, B), قادرِ مطلق خداوند (R).
+- **Restore the fortunes**: دن پھیر دینا (L, B), اچھے دن واپس لانا (R).
+- **Sword, famine, pestilence**: تلوار، کال، وبا (L, B), جنگ، قحط، بیماری (R).
+- **Faithless**: برگشتہ (L), بے وفا (B, R). **Stubbornness of the heart**: اپنے برے دل کی ضد. **Rising early**: سویرے اٹھ کر (L), بار بار (B, R).
+- **Terror on every side**: ہر طرف دہشت, in all its places.
+- **Life as plunder**: جان لوٹ کا مال (L), جان ہی لوٹ (B), اپنی جان بچا لے جانا (R).
+- **Devote to destruction**: حرم کرنا (L), بالکل نیست کر دینا (B), پوری طرح نیست (R).
+- **Horror, hissing**: دہشت، سسکار (L), ہولناک، حقارت کا نشانہ (B).
+- **Queen of heaven**: آسمان کی ملکہ. **Cistern**: حوض. **Scroll**: طومار. **Deed**: خرید کی دستاویز. **Court of the guard**: پہرے کا صحن (L), پہرے داروں کا صحن (B, R).
+- **Chaldeans**: کسدی (L, B), بابلی (R). Nebuchadrezzar and Nebuchadnezzar are both نبوکدنضر.
+- **Repeated verses**: 10.12-16 and 51.15-19; 6.22-24 and 50.41-43; 23.5-6 and 33.15-16; 30.10-11 and 46.27-28; 49.18-21 and 50.40, 50.44-46; 31.29 and Ezekiel 18.2; 26.18 and Micah 3.12. Chapter 52 follows 2 Kings 24-25.
+- **Kings**: Josiah یوسیاہ, Shallum سلوم, Jehoiakim یہویقیم, Jehoiachin یہویاکین, Jeconiah یکونیاہ, Coniah کونیاہ, Zedekiah صدقیاہ, Evil-merodach اویل مردوک, Hophra حفرع, Neco نکوہ, Baalis بعلیس.
+- **Persons**: Baruch باروک, Neriah نیریاہ, Mahseiah محسیاہ, Gedaliah جدلیاہ, Ahikam اخی قام, Shaphan سافن, Ishmael اسمٰعیل, Johanan یوحنان, Kareah قریح, Hananiah حننیاہ, Shemaiah سمعیاہ, Pashhur فشحور, Uriah اوریاہ, Hanamel حنم ایل, Ebed-melech عبدملک, Seraiah شرایاہ, Nebuzaradan نبوزرادان, Jehudi یہودی, Rechabites ریکابی, Jonadab یوناداب.
+- **Places**: Anathoth عنتوت, Topheth توفت, Ben-hinnom بن ہنوم, Shiloh سیلا, Mizpah مصفاہ, Riblah ربلہ, Tahpanhes تحفنحیس, Migdol مجدال, Pathros فتروس, Carchemish کرکمیس, Rabbah ربہ, Hazor حصور, Merathaim مراتائم, Pekod فقود, Leb-qamai لیب قامائی, Sheshach ششک, Minni منی.
+- **Gods**: Chemosh کموس, Milcom ملکوم, Bel بیل, Marduk مردوک, Molech مولک.
 
 ### Lamentations
 
-Not drafted yet.
+- **The city's voice**: Jerusalem, Zion and Judah are grammatically feminine, and Zion speaks of herself in the feminine (chapters 1-2). The speaker of chapter 3 is a man and speaks in the masculine. In 1.1 the noun شہر (city) keeps its own masculine agreement.
+- **Daughter Zion / Judah / Jerusalem**: صیون کی بیٹی (L, B), صیون کے لوگ (R). **Virgin Daughter**: کنواری بیٹی. **Daughter of my people**: میری قوم کی بیٹی (L), میری عزیز قوم (B), میری قوم (R).
+- **How (opening word)**: کیسے / کیسا.
+- **Lovers**: عاشق. **Precious things**: نفیس چیزیں (L), خزانے (B, R).
+- **Booth, meeting place** (2.6): سائبان, ملاقات کی جگہ.
+- **Footstool** (2.1): پاؤں کی چوکی. **Horn**: سینگ (L), زور (B), طاقت (R).
+- **Wormwood**: ناگدونا. **Poison**: زہر.
+- **Loyal love** (3.22): شفقت (L), اٹل محبت (B), وفادار محبت (R). **Portion**: حصہ.
+- **Most High**: حق تعالیٰ (L, B), خدا تعالیٰ (R).
+- **The LORD's anointed** (4.20): خداوند کا ممسوح.
+- **Address**: God is always تو. God's "Do not fear" to the speaker is نہ ڈر (L), نہ ڈرو (B, R).
 
 ### Ezekiel
 
-Not drafted yet.
+- **Ezekiel**: حزقی ایل. **Son of man** (God's address to him): اے آدم زاد at every level; the reason is given once, at 2.1.
+- **God to Ezekiel**: تو (L), تم (B, R). God speaking: کہا (L, R), فرمایا (B). The guide with the measuring reed (chapters 40-48) is an ordinary "man": کہا at every level.
+- **Kebar**: دریائے کبار (L), نہر کبار (B, R). **Living creatures**: جاندار. **Cherubim**: کروبی. **Vault**: گنبد. **Likeness**: شبیہ. **Glory**: جلال.
+- **God's Spirit** روح is masculine; the spirit of the creatures and the "new spirit" are feminine.
+- **The hand of the LORD**: خداوند کا ہاتھ (L, B), خداوند کی قدرت (R).
+- **House of rebellion**: باغی گھرانا (L, B), ایسے لوگ جو حکم ماننے سے انکار کرتے ہیں (R).
+- **You will know that I am the LORD**: جان لو گے کہ میں خداوند ہوں.
+- **Abominations**: مکروہ کام (L), گھناؤنے کام (B, R). **Filthy idols**: گندے بت (L), بت (B, R).
+- **Watchman**: نگہبان. **Bear iniquity**: اپنی بدکاری اٹھانا (L), اپنے گناہ کا نتیجہ بھگتنا (B, R).
+- **Prince** (chapters 34-48): حاکم (L, B), حکمران (R). **Gog, Magog**: جوج, ماجوج. **Chief prince**: سردار حاکم (L, B), سب سے بڑا حکمران (R).
+- **Oholah, Oholibah**: اہولہ, اہولیبہ. **Thebes**: نو. **Syene**: اسوان.
+- **The temple in the vision**: گھر (L), ہیکل (B, R). **Sanctuary**: مقدس. **Most holy place**: پاک ترین مقام.
+- **Temple parts**: gate پھاٹک, court صحن, porch برآمدہ, jambs چوکھٹ کے بازو (L, B) / کھمبے (R), alcove کوٹھڑی, chambers حجرے (L, B) / کمرے (R), side chambers پہلو کے کمرے, separate area الگ احاطہ, altar hearth آتش دان, altar ledge کرسی (L, B) / چھجا (R).
+- **Contribution of land** (45, 48): نذرانہ (L), خاص حصہ (B), خاص علاقہ (R).
+- **Long cubit**: chapters 40-48 use a cubit of a cubit and a handbreadth, about 53 cm, so the metric values there are larger than in other books (100 cubits is about 53 metres). A reed is six of these cubits.
+- **Bath**: بتھ. **Kor**: کر. **Homer**: حومر. **Ephah**: ایفہ. **Hin**: ہین.
+- **Sea names**: بڑا سمندر (L, B), بحیرہ روم (R); the Dead Sea بحیرہ مردار.
+- **The LORD Is There** (48.35): خداوند وہاں ہے.
 
 ### Daniel
 
-Not drafted yet.
+- Names: دانی ایل (بیلطشضر), حننیاہ (سدرک), میسائیل (میسک), عزریاہ (عبدنجو), بیلشضر, دارا, اخسویرس, خورس, جبرائیل, میکائیل, سوسن, اولائی نہر, دجلہ.
+- Son of man: 7:13 ابن آدم کی مانند (L, B), so the Gospels' title is heard; R انسان جیسا. God's messenger to Daniel, 8:17: اے آدم زاد.
+- Ancient of Days: قدیم الایام (L, B); وہ جو ازل سے ہے (R).
+- Most High God خدا تعالیٰ (all levels); Most High حق تعالیٰ (L, B), خدا تعالیٰ (R); God of heaven آسمان کا خدا.
+- Holy ones قدوسی (L), مقدس لوگ (B, R); as angels in chapters 4 and 8 قدوسی (L, B), مقدس فرشتہ or مقدس ہستی (R).
+- Seventy sevens ستر ہفتے (L, B); سات سات کے ستر دور (R).
+- Time, times and half a time: ایک زمانہ، زمانوں اور آدھے زمانہ (as Revelation 12:14); R ساڑھے تین زمانے.
+- Abomination of desolation, as Matthew 24:15: اجاڑنے والی مکروہ چیز (L), مکروہ چیز جو تباہی لاتی ہے (B), خوفناک چیز جو تباہی لاتی ہے (R).
+- Regular offering دائمی قربانی (L, B), ہر روز کی قربانیاں (R).
+- Prince (angelic) حاکم (L, B), حکمران فرشتہ (R). Beautiful land خوب صورت سرزمین.
+- Those who have insight صاحب بصیرت (L), دانش مند (B), دانش مند رہنما (R).
+- Writing on the wall: منے، منے، تقیل اور فرسین; singular فریس.
+- Interpretation تعبیر (L), مطلب (B at times, R). Satraps صوبے دار, prefects ناظم, governors حاکم.
+- Address: subjects to the king تو (L), آپ (B, R); kings and angels to Daniel تو (L), تم (B, R).
 
 ### Hosea
 
-Not drafted yet.
+- Names: ہوسیع بن بیری, جمر, دبلائم, یزرعیل, یاہو, بیت آون (آون), جلجال, جبعہ, مصفاہ, ادمہ, ضبوئیم, شلمن, بیت اربیل, عکور.
+- The children: لورحامہ and لوعمی (L); رحم سے محروم and میری قوم نہیں (B, R). 2:3 عمی, رحامہ (L); میری قوم, جن پر رحم ہوا (B, R).
+- Children of the living God زندہ خدا کے فرزند, setting alternative بیٹے (as Romans 9:26).
+- Prostitution زناکاری (L, B), بے وفائی (R); adultery حرام کاری (L, B); a prostitute کسبی; lovers عاشق.
+- Loyal love شفقت (L), اٹل محبت (B), وفادار محبت (R); in 6:4 B plain محبت, since it vanishes like dew.
+- Knowledge of God خدا کا علم (L), خدا کی پہچان (B). Compassion رحم.
+- Betroth منگیتر بنانا (L, B), دلہن بنانا (R). My husband میرا شوہر, my baal میرا بعل.
+- The Baals بعلیم (L, B), بعل دیوتا (R). Calf idol بچھڑا.
+- 10:8 matches Luke 23:30; 13:14 ڈنک matches 1 Corinthians 15:55.
+- God to Hosea and to Israel as a woman or child تو; to the people تم (B, R).
 
 ### Joel
 
-Not drafted yet.
+- Names: یوایل بن فتوایل, یہوسفط کی وادی, شطیم کی وادی, سبا والے, یونانی.
+- Locusts: cutting کترنے والی, swarming غول والی, hopping پھدکنے والی, stripping چٹ کرنے والی ٹڈی (L, B); R speaks of one swarm (غول) after another.
+- Day of the LORD: خداوند کا دن; near نزدیک (L, R), سر پر آ پہنچا (B), as Isaiah 13:6.
+- 3:1-5 follows Acts 2:17-21: اپنا روح انڈیلوں گا, عجیب کام, جو کوئی خداوند کا نام لے گا.
+- Solemn assembly مقدس اجتماع, fast روزہ, trumpet نرسنگا.
+- 4:10 reverses the wording of Isaiah 2:4.
+- Early and late rain: پہلی اور پچھلی بارش (L), خزاں اور بہار کی بارش (B, R).
 
 ### Amos
 
-Not drafted yet.
+- Names: عاموس, تقوع, امصیاہ, قیر, بیت عدن, قریوت, کلنہ, لودبار, قرنیم, ہرمون, بیر سبع, سکوت, کیوان.
+- "For three transgressions ... and for four": تین سرکشیوں کے سبب سے، بلکہ چار کے سبب سے، میں اسے نہ پھیروں گا (L), جرموں ... سزا نہیں روکوں گا (B), بار بار گناہ کیا ہے (R).
+- Fortresses قلعے; the one who holds the scepter عصا تھامنے والا; war cry للکار.
+- Seek me and live: میرے طالب ہو اور جیتے رہو (L, B), مجھے ڈھونڈو، تو تم زندہ رہو گے (R).
+- The gate as court: پھاٹک (L), عدالت (B, R).
+- Pleiades ثریا, Orion جبار (as in Job); plumb line ساہول; seer غیب بین.
+- 9:11 fallen booth of David: گرے ہوئے خیمے, as in Acts 15:16.
+- God to Amos: تو (L), تم (B, R).
 
 ### Obadiah
 
-Not drafted yet.
+- Names: عبدیاہ, ادوم, تیمان, عیسو کا پہاڑ, صارپت, صفارد, نجب, صیون پہاڑ.
+- Verses 1-5 share wording with Jeremiah 49:9, 14-16; keep the two the same where the Hebrew is.
+- Verses 12-14: "do not" نہ (L); "you should not have" نہیں چاہیے تھا (B, R).
+- Deliverers چھڑانے والے; possess وارث ہونا (L), قبضہ کرنا (B, R).
 
 ### Jonah
 
@@ -1113,28 +1492,61 @@ Not drafted yet.
 
 ### Micah
 
-Not drafted yet.
+- Names: میکاہ مورشتی, مورشت جات, بیت لعفرہ, شفیر, ضانان, بیت ایضل, ماروت, لکیس, اکزیب, مریسہ, عدلام, بیت لحم افراتہ, نمرود, عمری, اخی اب.
+- 1:10-15 town-name wordplay: names as they sound; R adds the meaning with یعنی.
+- 3:12 is the same as Jeremiah 26:18; 4:1-3 the same as Isaiah 2:2-4 where the Hebrew is; 5:1 is close to Matthew 2:6; 7:6 to Matthew 10:35-36.
+- Heads سردار, rulers حاکم (R حکمران); diviners فال گیر, seers غیب بین; preach منادی کرنا (R وعظ).
+- 6:8: انصاف کرنا، شفقت / وفاداری سے محبت رکھنا، فروتنی سے چلنا.
+- 7:18-20: people to God تو at every level.
 
 ### Nahum
 
-Not drafted yet.
+- Names: ناحوم القوشی, نینوہ, نو امون (Thebes), کوش, فوط, لوبی.
+- Avenging انتقام لینے والا, jealous غیور; "slow to anger" قہر میں دھیما, as in Exodus 34:6.
+- 2:1 follows Isaiah 52:7: خوشخبری لانے والے کے قدم.
+- Nineveh as a woman (chapter 3) takes feminine verbs; تو (L), تم (B, R).
+- Locusts as in Joel: پھدکنے والی, غول والی ٹڈی.
+- Chapter 2 is numbered as in the Hebrew (2:1 is English 1:15).
 
 ### Habakkuk
 
-Not drafted yet.
+- Names: حبقوق, کسدی (R بابلی), تیمان, کوہ فاران, کوشان, مدیان.
+- 1:5 is close to Acts 13:41; 2:14 follows Isaiah 11:9; 3:19 follows Psalm 18:34.
+- 2:4: صادق اپنی وفاداری سے جیتا رہے گا. The New Testament quotations say ایمان, for the Greek word.
+- Woe افسوس (L, B), کتنا برا حال ہو گا (R); taunt song مثل (L), مذاق کا گیت.
+- Chapter 3 music notes as in the Psalms: سلاہ, شجایونوت, میر مغنی کے لیے (L), موسیقی کے رہنما کے لیے (B).
+- The prophet speaks to God with تو at every level.
 
 ### Zephaniah
 
-Not drafted yet.
+- Names: صفنیاہ بن کوشی, جدلیاہ, امریاہ, کریتی; Fish Gate مچھلی پھاٹک, Second Quarter دوسرا محلہ, the Mortar اوکھلی (translated).
+- Day of the Lord near: نزدیک (L, R), سر پر آ پہنچا (B), as in Joel and Obadiah.
+- Idol-priests بت پرست پجاری; priests of the Lord کاہن. "Their king" in 1:5 is kept as بادشاہ.
+- Desert owl جنگلی الو, hedgehog خارپشت. Purified lip ہونٹ (L), زبان (B, R).
+- Jerusalem and Zion are addressed as feminine at L and B, as people (plural) at R.
 
 ### Haggai
 
-Not drafted yet.
+- Names as in Ezra: حجی, دارا, زربابل بن سیالتی ایل, سردار کاہن یشوع بن یوصدق; governor حاکم.
+- "Set your heart on your ways": اپنا دل لگاؤ (L), غور کرو (B), اچھی طرح سوچو (R).
+- This house: یہ گھر (L, B), یہ ہیکل (R). Glory جلال, or شان where the building's look is meant (B, R).
+- 2:6 uses the words of Hebrews 12:26. Blight جھلساؤ, mildew پھپھوندی, signet ring مہر والی انگوٹھی.
 
 ### Zechariah
 
-Not drafted yet.
+- Names: زکریاہ بن برکیاہ بن عیدو, دارا, یشوع, زربابل, خلدی, طوبیاہ, یدعیاہ, یوسیاہ بن صفنیاہ, حلم, حین, شراضر, رجم ملک, حدراک, ہدد رمون, آضل, سنعار; months سباط, کسلیو.
+- The Branch شاخ, as in Jeremiah 23:5. The satan شیطان (L), الزام لگانے والا (B, R), as in Job.
+- The angel speaks to Zechariah with تو (L), تم (B, R); Zechariah calls him میرے آقا.
+- Quoted in the New Testament: 9:9 (Matthew 21:5, John 12:15), 11:12-13 (Matthew 27:9), 12:10 (John 19:37), 13:7 (Matthew 26:31). Key words match.
+- Staffs کرم (Favor) and اتحاد (Union); cup of reeling لڑکھڑا دینے والا پیالہ; living water زندگی کا پانی.
+- Festival of Booths عید خیام (L, B), جھونپڑیوں کی عید (R). Holy to the Lord کے لیے مقدس, as in Exodus 28:36.
+- Scroll in 5:2: metres by default, ہاتھ in the original-units setting.
 
 ### Malachi
 
-Not drafted yet.
+- Names: ملاکی, عیسو, ادوم, لاوی, ایلیاہ, حورب.
+- "But you say": لیکن تم کہتے ہو (L), پھر بھی تم پوچھتے ہو (B), لیکن تم پوچھتے ہو (R). "How": کیونکر (L), کس بات میں (B), کیسے (R).
+- Messenger پیغمبر in 3:1, as where the Gospels quote it; of a priest in 2:7, پیغمبر (L), پیغام رساں (B, R).
+- 1:2-3 follows Romans 9:13; 3:24 follows Luke 1:17.
+- Tithe دہ یکی, contribution ہدیہ, storehouse ذخیرہ خانہ, windows of heaven آسمان کے دریچے, special possession خاص ملکیت / خاص خزانہ (Exodus 19:5).
+- Verses use the Hebrew numbering, so 3:19-24 is 4:1-6 in many Bibles.
