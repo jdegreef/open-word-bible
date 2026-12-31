@@ -4,13 +4,15 @@ import json
 import re
 import sys
 import unittest
+import unittest.mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_site  # noqa: E402
-from owb import refs  # noqa: E402
+import study_notes  # noqa: E402
+from owb import refs, study  # noqa: E402
 
 STUDY = sorted((ROOT / "data" / "study").glob("*.json"))
 # Greek and Hebrew script: notes name words in English, never in the original.
@@ -93,7 +95,7 @@ class StudyDataTest(unittest.TestCase):
 
 class StudyPagesTest(unittest.TestCase):
     def test_chapter_block_lists_the_notes_for_readers_without_script(self):
-        notes = build_site.chapter_study("JHN", 3)
+        notes = build_site.chapter_study("JHN", 3, "en")
         self.assertTrue(notes)
         block = build_site.chapter_study_html("JHN", 3, "en")
         self.assertIn('id="study-static"', block)
@@ -102,9 +104,11 @@ class StudyPagesTest(unittest.TestCase):
         # The draft notice, as on every editorial aid.
         self.assertIn("drafts", block)
 
-    def test_other_languages_and_books_without_notes_have_none(self):
-        self.assertEqual(build_site.chapter_study_html("JHN", 3, "es"), "")
-        self.assertEqual(build_site.chapter_study("OBA", 1), [])
+    def test_books_without_notes_and_languages_without_a_translation_have_none(self):
+        with unittest.mock.patch.object(study, "translation", return_value=None):
+            self.assertEqual(build_site.chapter_study_html("JHN", 3, "fr"), "")
+            self.assertEqual(build_site.book_study_outline("JHN", "fr"), "")
+        self.assertEqual(build_site.chapter_study("OBA", 1, "en"), [])
         self.assertEqual(build_site.chapter_study_html("OBA", 1, "en"), "")
 
     def test_book_page_outline_links_each_part(self):
@@ -112,15 +116,60 @@ class StudyPagesTest(unittest.TestCase):
         self.assertIn('id="book-structure-h"', html)
         self.assertIn(f'href="{build_site.chapter_url("JHN", 13)}#v1"', html)
         self.assertIn("John 1:19\u201312:50", html)
-        self.assertEqual(build_site.book_study_outline("JHN", "fr"), "")
 
     def test_chapter_page_offers_the_switch_and_carries_the_notes(self):
         page = build_site.chapter_page("JHN", 3, "en")
         text = page if isinstance(page, str) else page[0]
         self.assertIn('data-setting="study_notes"', text)
         self.assertIn('id="study-static"', text)
-        es = build_site.chapter_page("JHN", 3, "es")
-        self.assertNotIn('data-setting="study_notes"', es if isinstance(es, str) else es[0])
+
+    def test_a_translated_book_shows_its_notes_in_that_language(self):
+        page = build_site.chapter_page("JHN", 3, "es")
+        text = page if isinstance(page, str) else page[0]
+        self.assertIn('data-setting="study_notes"', text)
+        block = build_site.chapter_study_html("JHN", 3, "es")
+        self.assertIn("Nicodemo", block)
+        self.assertNotIn('lang="en"', block)
+        self.assertIn("Prólogo", build_site.book_study_outline("JHN", "es"))
+
+
+class StudyTranslationTest(unittest.TestCase):
+    """data/study/<lang>/<BOOK>.json (owb/study.py, scripts/study_notes.py)."""
+
+    def test_every_translation_is_valid(self):
+        for path in sorted((ROOT / "data" / "study").glob("*/*.json")):
+            self.assertEqual(study.check_file(path), [])
+
+    def stale(self):
+        """John in Spanish, with the note on 3:16-18 written from older English."""
+        data = json.loads((ROOT / "data" / "study" / "es" / "JHN.json").read_text(encoding="utf-8"))
+        next(n for n in data["notes"]["3"] if n["start"] == 16)["source"] = "0" * 12
+        data["outline"]["source"] = "0" * 12
+        return unittest.mock.patch.object(study, "translation", return_value=data)
+
+    def test_a_stale_note_shows_in_english_and_says_so(self):
+        with self.stale():
+            notes = {n["start"]: n for n in build_site.chapter_study("JHN", 3, "es")}
+            self.assertEqual(notes[16]["lang"], "en")
+            self.assertEqual(notes[16]["title"], "For God so loved the world")
+            self.assertNotIn("lang", notes[19])
+            self.assertIn('id="study-3-16-18" lang="en" dir="ltr"', build_site.chapter_study_html("JHN", 3, "es"))
+            self.assertEqual(study.outline("JHN", "es"), [])
+            # And the worklist asks for it again, with nothing else.
+            _, outline, todo = study_notes.parse(study_notes.export("es", "JHN"))
+            self.assertEqual(list(todo), [("3", 16, 18)])
+            self.assertTrue(outline)
+
+    def test_import_refuses_english_and_lost_references(self):
+        _, errors = study_notes.build("es", "JHN", study_notes.export("es", "JHN", everything=True))
+        self.assertTrue(any("still in English" in e for e in errors))
+        head = f"# source: {study_notes.book_digest('JHN')}\n@notes\n"
+        text = head + "10:40-42 De nuevo\nJesús vuelve al lugar donde bautizó Juan.\n"
+        data, errors = study_notes.build("es", "JHN", text)
+        self.assertEqual(errors, ["10:40-42: references differ from the English: 1:28 there, none here"])
+        # The notes the worklist doesn't have are kept.
+        self.assertEqual(data["notes"]["3"], study.translation("JHN", "es")["notes"]["3"])
+        self.assertTrue(study_notes.build("es", "JHN", "# source: 0\n@notes\n")[1])
 
 
 if __name__ == "__main__":

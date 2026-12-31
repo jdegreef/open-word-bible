@@ -38,6 +38,7 @@ from typing import NamedTuple  # noqa: E402
 
 from owb import crossrefs, export, languages as owb_languages, markup, morph, refs, translit, validate, versification  # noqa: E402
 from owb import furigana, modules, notes as owb_notes, renumber, speakers, subset, words_of_jesus  # noqa: E402
+from owb import study as owb_study  # noqa: E402
 from owb.export import record_verses  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -2453,7 +2454,7 @@ def last_modified(paths):
 def chapter_sources(book, chapter):
     """The files a chapter page is made from that change with its text: its
     passages' records, and the book's headings and summaries."""
-    study = [f"data/study/{book}.json"] if (ROOT / "data" / "study" / f"{book}.json").is_file() else []
+    study = [p.relative_to(ROOT).as_posix() for p in sorted((ROOT / "data" / "study").glob(f"**/{book}.json"))]
     return tuple(book_chapter_files(book).get(chapter, []) + [f"data/headings/{book}.json", f"data/summaries/{book}.json"]
                  + study)
 
@@ -2882,9 +2883,9 @@ def chapter_page(book, chapter, lang="en"):
             # Who speaks, where the voice changes (data/speakers/, a pilot: Job, Jeremiah).
             "speakers": speakers.labels(book, [r["id"] for r in records], lang),
             "questions": chapter_questions(book, chapter) if lang == "en" else [],
-            # Study notes (data/study/; English pages), drawn under their
-            # paragraphs in the Study view (reader.js drawStudy).
-            "study": chapter_study(book, chapter) if lang == "en" else [],
+            # Study notes (data/study/), drawn under their paragraphs in the
+            # Study view (reader.js drawStudy).
+            "study": chapter_study(book, chapter, lang),
             # Roughly when (data/timeline.json; English pages, as the timeline is).
             "when": ({**chapter_when(book, chapter), "href": f"{TIMELINE_PATH}#{chapter_when(book, chapter)['era_id']}"}
                      if lang == "en" and chapter_when(book, chapter) else None),
@@ -2976,10 +2977,10 @@ def chapter_page(book, chapter, lang="en"):
     red_letter = ("\n  " + control("words_of_jesus", "red_letter", [("0", t(lang, "reader.black")),
                                                                      ("1", t(lang, "reader.red"))])
                   if any("wj" in r for r in records) else "")
-    # Study notes only where the chapter has them (English pages).
+    # Study notes only where the chapter has them in this language.
     study_control = ("\n  " + control("study_notes", "study_notes", [("0", t(lang, "reader.show")),
                                                                      ("1", t(lang, "reader.hide"))])
-                     if lang == "en" and chapter_study(book, chapter) else "")
+                     if chapter_study(book, chapter, lang) else "")
     # Presets set several choices at once (web/reader.js PRESETS); the
     # reader's own saved presets are drawn under them by reader.js.
     preset_buttons = "".join(f'<button type="button" data-preset="{name}">{t(lang, "reader.preset_" + name)}</button>'
@@ -7401,35 +7402,28 @@ def plan_dek(plan, lang="en"):
     return lead + plan_length(plan, lang)
 
 
-@functools.cache
-def study_book(book):
-    """A book's study notes and outline (data/study/<BOOK>.json), or None.
-    English only, and AI drafts until a named reviewer approves them
-    (docs/study-notes.md)."""
-    path = ROOT / "data" / "study" / f"{book}.json"
-    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
-
-
-def chapter_study(book, chapter):
-    """A chapter's study notes, in verse order: [{"start", "end", "title",
-    "text"}], or []."""
-    data = study_book(book)
-    return [{**n, "title": smart_quotes(n["title"]), "text": smart_quotes(n["text"])}
-            for n in (data["notes"].get(str(chapter), []) if data else [])]
+def chapter_study(book, chapter, lang):
+    """A chapter's study notes in lang (owb/study.py, docs/study-notes.md), in
+    verse order, or []: {"start", "end", "title", "text"}, and "lang": "en" on
+    a note whose translation is out of date, shown in English meanwhile. AI
+    drafts until a named reviewer approves them."""
+    return [{**n, "title": curl(n["title"], n.get("lang", lang)), "text": curl(n["text"], n.get("lang", lang))}
+            for n in owb_study.notes(book, chapter, lang)]
 
 
 def chapter_study_html(book, chapter, lang):
     """The chapter's study notes as a block under the text, for readers
     without JavaScript and for search engines. reader.js hides it and draws
     each note under its paragraph instead."""
-    notes = chapter_study(book, chapter) if lang == "en" else []
+    notes = chapter_study(book, chapter, lang)
     if not notes:
         return ""
     ui = catalog(lang)["reader.ui"]
     rows = []
     for n in notes:
         span = str(n["start"]) if n["start"] == n["end"] else f'{n["start"]}\u2013{n["end"]}'
-        rows.append(f'<div class="study-note" id="study-{chapter}-{n["start"]}-{n["end"]}"><p class="study-head">'
+        own = f' lang="{n["lang"]}" dir="ltr"' if "lang" in n else ""
+        rows.append(f'<div class="study-note" id="study-{chapter}-{n["start"]}-{n["end"]}"{own}><p class="study-head">'
                     f'<a class="study-ref" href="#v{n["start"]}">{chapter}:{span}</a> '
                     f'<strong>{html.escape(n["title"])}</strong></p><p>{html.escape(n["text"])}</p></div>')
     return (f'<section class="study-static" id="study-static" aria-labelledby="study-static-h">'
@@ -7439,9 +7433,9 @@ def chapter_study_html(book, chapter, lang):
 
 def book_study_outline(book, lang):
     """On a book page: the outline of the book from its study notes
-    (data/study/), English only, each part linked to where it starts."""
-    data = study_book(book) if lang == "en" else None
-    if not data or not data.get("outline"):
+    (data/study/), where lang has it, each part linked to where it starts."""
+    parts = owb_study.outline(book, lang)
+    if not parts:
         return ""
     ui = catalog(lang)["book_page"]
     name = BOOK_NAMES[book][lang]
@@ -7452,10 +7446,10 @@ def book_study_outline(book, lang):
         span = f"{c1}:{v1}\u2013{v2}" if c1 == c2 else f"{c1}:{v1}\u2013{c2}:{v2}"
         href = f'{url(lang, chapter_url(book, int(c1)))}#v{v1}'
         inner = "".join(item(p) for p in part.get("parts", []))
-        return (f'<li><a href="{href}">{html.escape(smart_quotes(part["title"]))}</a> <span class="outline-span">{name} {span}</span>'
+        return (f'<li><a href="{href}">{html.escape(curl(part["title"], lang))}</a> <span class="outline-span">{name} {span}</span>'
                 f'{f"<ol>{inner}</ol>" if inner else ""}</li>')
     return (f'<section aria-labelledby="book-structure-h"><h2 id="book-structure-h">{ui["outline"]}</h2>'
-            f'<ol class="study-outline">{"".join(item(p) for p in data["outline"])}</ol>'
+            f'<ol class="study-outline">{"".join(item(p) for p in parts)}</ol>'
             f'<p class="fine">{ui["outline_note"]}</p></section>')
 
 

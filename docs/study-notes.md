@@ -8,7 +8,10 @@ chapter summaries, cross-references, people and places, maps and journeys,
 the timeline, the glossary and topics. The notes link the reader to those
 and to the full reasoning behind the translation.
 
-The pilot is John (`data/study/JHN.json`, 22 December 2026). English only.
+The English covers the whole New Testament (`data/study/<BOOK>.json`; John
+was the pilot, 22 December 2026). Translations are in
+`data/study/<lang>/<BOOK>.json`; `python3 scripts/study_notes.py report`
+lists which books each language has.
 
 ## What a note is
 
@@ -67,18 +70,49 @@ with no gap or overlap and cover the whole book.
 
 ## How it shows
 
-- **Chapter pages (English):** reader.js `drawStudy` draws each note under
+- **Chapter pages:** reader.js `drawStudy` draws each note under
   its paragraph in the Study view. The Wording panel has a "Study notes:
   Show / Hide" switch. The Reading, Parallel, Interlinear and Recall views
   never show them. The build also writes every note in a block under the
   text (`build_site.chapter_study_html`) for readers without JavaScript and
   for search engines; reader.js hides that block.
-- **Book pages (English):** "Outline", from `outline`, above the list of
+- **Book pages:** "Outline", from `outline`, above the list of
   chapters (`build_site.book_study_outline`).
+
+Both show in English, and in each language that has a translation of the
+book. A chapter with no translated notes shows none, not the English.
+
+## Translating the notes
+
+One language and book at a time, Gospels first:
+
+    python3 scripts/study_notes.py export es JHN -o work.txt
+    # replace the titles and texts in work.txt with the translation
+    python3 scripts/study_notes.py import es JHN work.txt
+
+The worklist is plain text: the outline's parts, then each note as a line
+with its reference and title and a line with its text. Leave the references
+as they are. The export has only what is missing or out of date (`--all` for
+everything), and import keeps the notes it doesn't mention.
+
+Each translated note, and the outline as a whole, carries `source`, a digest
+of the English it was written from (`owb/study.py`). When the English
+changes, the note is stale: the site shows the English for it, marked as
+English, and the next export lists it again. A stale outline is left out.
+
+- **Say what the English says**, at the register of the language's Balanced
+  level: the same views, the same caution, nothing added or dropped.
+- **Quote the language's own Balanced wording**, not a translation of the
+  English quotation. Where the English quotes a verse, look the verse up.
+- **Keep every reference**, with the book named as `data/books.json` names
+  it. Import refuses a note that lost or gained one.
+- **Adapt what only an English reader needs.** "Older English Bibles have
+  'only begotten'" becomes what older Bibles in that language have. Use the
+  measures that language's text uses.
+- **Names and terms** follow the language's style guide and terms documents.
+- **Pronouns for God and Jesus are lower case**, whatever the reader's
+  setting for the text: notes have no settings.
 
 ## Next
 
-After the pilot is approved for tone and length: the rest of the New
-Testament in batches of about five books, then the Old Testament. Other
-languages follow the method in `docs/notes-translation.md`, one language
-and book at a time, once the English is settled.
+The Old Testament in English, and the New Testament in the other languages.

@@ -1297,7 +1297,7 @@
     drawStudy(page);
   }
 
-  // Study notes (data/study/, English pages): in the Study view, each note
+  // Study notes (data/study/): in the Study view, each note
   // under the paragraph that holds the last verse it is about. The build
   // writes the same notes in a block under the text for readers without
   // JavaScript and for search engines; drawn here, that block is hidden.
@@ -1314,7 +1314,8 @@
       var para = verse && verse.closest(".para");
       if (!para) return;
       var box = el("aside", "study-note");
-      box.lang = "en";
+      // A note whose translation is out of date is shown in English.
+      if (n.lang) { box.lang = n.lang; box.dir = "ltr"; }
       var head = el("p", "study-head");
       var range = n.start === n.end ? String(n.start) : n.start + "\u2013" + n.end;
       var go = el("button", "study-ref", DATA.chapter + ":" + range);
