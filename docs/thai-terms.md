@@ -2969,3 +2969,1054 @@ Reviewer questions for Jonah:
 3. Jonah says ข้าพระองค์ from the first line of his psalm. Is that better
    than ข้าพเจ้า for the lines that speak about God?
 4. The plant is not named. Would readers expect ต้นละหุ่ง?
+
+### Obadiah
+
+Follows the Jonah and Samuel conventions. The LORD speaks as เรา and calls
+Edom เจ้า. Edom boasts as ข้า.
+
+| English | Thai | Where |
+| --- | --- | --- |
+| Obadiah | โอบาดีห์ | 1 |
+| the Lord GOD (Adonai YHWH), in statements | `องค์พระผู้เป็นเจ้า{{divine_name:พระเจ้า\|พระยาห์เวห์}}` | 1; meant for all the prophets |
+| vision | นิมิต | 1 |
+| declares the LORD | span + ทรงประกาศดังนี้, ทรงประกาศว่า (L, B) / ตรัสอย่างนี้, ตรัสว่า (R) | 4, 8 |
+| the nations | ประชาชาติ (L, B) / ชนชาติต่าง ๆ, ทุกชนชาติ (R) | throughout |
+| Mount Esau; Mount Zion | ภูเขาเอซาว; ภูเขาศิโยน | 8-21 |
+| Teman; Zarephath; Sepharad | เทมาน; ศาเรฟัท; เสฟาราด | 9, 20 |
+| your brother Jacob | พี่น้องของเจ้า (L) / น้องชาย (B, R) | 10, 12 |
+| the day of the LORD | วันของ + span | 15 |
+| house of Jacob | พงศ์พันธุ์ของยาโคบ (L, B) / ลูกหลานของยาโคบ (R) | 17-18 |
+| deliverers | ผู้ปลดปล่อย (L, B) / ผู้นำที่มาช่วย (R) | 21 |
+| the kingship | ความเป็นกษัตริย์ (L) / อาณาจักร (B, R) | 21 |
+
+Reviewer questions for Obadiah:
+
+1. "The Lord GOD" shows พระเจ้า for the divine name, so the default reads
+   องค์พระผู้เป็นเจ้าพระเจ้า, as in Revelation. It will recur hundreds of
+   times in Ezekiel. Is it right, or is องค์เจ้านาย wanted for "Lord"?
+2. Jacob is Edom's น้องชาย at B and R, since Thai must say older or younger.
+   Is พี่น้อง at L natural for one brother?
+
+### Haggai
+
+Follows the Jonah and Obadiah conventions. The LORD speaks as เรา / พวกเจ้า.
+Darius is a foreign king and is plain at every level.
+
+| English | Thai | Where |
+| --- | --- | --- |
+| Haggai; Zerubbabel son of Shealtiel | ฮักกัย; เศรุบบาเบลบุตรเชอัลทิเอล (L, B) / ลูกชายของ (R) | throughout |
+| Joshua son of Jehozadak | โยชูวาบุตรเยโฮซาดัก (L, B) / ลูกชายของ (R) | throughout |
+| Darius | ดาริอัส | 1:1, 2:10 |
+| the LORD of hosts | span + จอมโยธา | throughout |
+| by the hand of Haggai | โดยมือของ (L) / ทาง (B) / ผ่าน (R) | 1-2 |
+| the house of the LORD | พระนิเวศของ + span (L, B) / พระวิหาร (R); นิเวศ in God's own mouth | 1-2 |
+| set your heart on your ways | จงตั้งใจของพวกเจ้าไว้ที่ทางของพวกเจ้า (L) / จงใคร่ครวญให้ดี (B) / จงคิดให้ดี (R) | 1:5, 1:7, 2:15, 2:18 |
+| says the LORD, closing an oracle | span + ตรัส (L) / ตรัสดังนี้ (B) / ตรัสอย่างนี้ (R) | 1:8, 2:7, 2:9 |
+| the remnant of the people | คนที่เหลืออยู่ของประชาชน (L) / ประชาชนที่เหลืออยู่ (B, R) | 1:12, 1:14, 2:2 |
+| stirred up the spirit | ปลุกเร้าจิตวิญญาณ (L) / ปลุกใจ (B) | 1:14 |
+| unclean | ไม่สะอาด, as Leviticus | 2:13-14 |
+| blight; mildew | โรคราใบไหม้; ราน้ำค้าง (L, B), as Deuteronomy 28:22 | 2:17 |
+| signet ring | แหวนตรา (L, B) / แหวนที่มีตราประจำตัวเรา (R) | 2:23 |
+
+Reviewer questions for Haggai:
+
+1. The unnamed measure in 2:16 is ถัง. Is a traditional Thai measure right
+   where the Hebrew gives only numbers?
+2. "Glory" of the house is พระสิริ where God fills it (2:7) and สง่าราศี for
+   its splendor (2:3, and 2:9 at B). Is the change of word clear?
+
+### Nahum
+
+Follows the Obadiah and Haggai conventions. The LORD speaks as เรา / เจ้า.
+Nineveh is นาง at L where the Hebrew has "she", and เมืองนั้น at B and R
+except in the images of a woman.
+
+| English | Thai | Where |
+| --- | --- | --- |
+| Nahum the Elkoshite | นาฮูมชาวเอลโขช | 1:1 |
+| oracle | คำพยากรณ์ (L, B) / ถ้อยคำจากพระเจ้า (R) | 1:1 |
+| jealous (of God) | หวงแหน | 1:2 |
+| slow to anger; will not acquit | as Exodus 34:6-7 at each level | 1:3 |
+| Bashan; Carmel; Lebanon | บาชาน; คารเมล; เลบานอน | 1:4 |
+| yoke | แอก | 1:13 |
+| worthlessness | ความไร้ค่า, คนไร้ค่า (L) / ความชั่วร้าย, คนชั่วช้า (B) / ชั่วร้าย (R) | 1:11, 2:1 |
+| chariot | รถรบ | 2-3 |
+| I am against you | เรา[ต่อสู้]เจ้า (L) / เราเป็นปฏิปักษ์กับเจ้า (B) / เราเป็นศัตรูกับเจ้า (R) | 2:14, 3:5 |
+| woe | วิบัติ (L) / วิบัติแก่ (B) / น่าสังเวช...จริง ๆ (R) | 3:1 |
+| No-amon | โนอาโมน (L, B) / เมืองธีบส์ในอียิปต์ (R) | 3:8 |
+| Cush; Put; the Libyans | คูช; พูต; ลิเบีย | 3:9 |
+| hopping locust; swarming locust | ตั๊กแตนวัยกระโดด; ตั๊กแตนวัยบิน (L, B) / ตั๊กแตน (R) | 3:15-17 |
+
+Reviewer questions for Nahum:
+
+1. หวงแหน for the "jealous" God: does it read as guarding, or does it sound
+   possessive? It would hold for the prophets.
+2. "I am against you" is ปฏิปักษ์ at B. Is that word too learned?
+3. The sexual shaming of Nineveh (3:4-6) is kept plainly at every level. Is
+   ถลกกระโปรง acceptable for reading aloud?
+
+### Habakkuk
+
+Follows the Nahum conventions. Habakkuk says ข้าพระองค์ when he speaks to God
+(1, 3:2-15) and ข้าพเจ้า when he speaks about him (2:1-2, 3:16-19). The enemy
+is มัน / เขา at L and พวกเขา at B and R.
+
+| English | Thai | Where |
+| --- | --- | --- |
+| Habakkuk | ฮาบากุก | 1:1, 3:1 |
+| Chaldeans | คนเคลเดีย (L, B) / ชาวบาบิโลน (R) | 1:6 |
+| the wicked; the righteous | คนอธรรม; คนชอบธรรม (L, B) / คนชั่ว; คนที่ทำถูกต้อง (R) | 1:4, 1:13, 2:4 |
+| Holy One; Rock (of God) | องค์บริสุทธิ์; พระศิลา (L, B) / ศิลา (R) | 1:12, 3:3 |
+| net; dragnet | แห; อวน | 1:15-17 |
+| faithfulness (2:4) | ความสัตย์ซื่อ, not ความเชื่อ | 2:4 |
+| carved image; cast image | รูปสลัก; รูปหล่อ | 2:18 |
+| anointed | ผู้ที่พระองค์ทรงเจิมไว้ (L, B) / กษัตริย์ที่พระองค์ทรงเลือกไว้ (R) | 3:13 |
+| Selah | เสลาห์ | 3 |
+| on shigionoth | ตาม(ทำนอง)ชิกิโอโนท (L, B) | 3:1 |
+| For the director; stringed instruments | สำหรับหัวหน้านักดนตรี; เครื่องสาย | 3:19; meant for the Psalms |
+| Teman; Paran; Cushan; Midian | เทมาน; ปาราน; คูชัน; มีเดียน | 3:3, 3:7 |
+
+Reviewer questions for Habakkuk:
+
+1. 2:4 says ความสัตย์ซื่อ where Romans and Hebrews quote it with ความเชื่อ.
+   Is the link still clear to a Thai reader?
+2. เสลาห์ and สำหรับหัวหน้านักดนตรี will recur through the Psalms. Are these
+   the forms wanted there?
+
+### Zephaniah
+
+Follows the Habakkuk conventions. The LORD speaks as เรา. Jerusalem is
+นครนั้น in the woe (3:1-7) and เจ้า when she is spoken to (3:11-19);
+Nineveh is นครนั้น (2:14-15).
+
+| English | Thai | Where |
+| --- | --- | --- |
+| Zephaniah | เศฟันยาห์ | 1:1 |
+| Cushi; Gedaliah; Amariah; Hezekiah; Josiah; Amon | คูชี; เกดาลิยาห์; อามาริยาห์; เฮเซคียาห์; โยสิยาห์; อาโมน | 1:1 |
+| sweep away; cut off | กวาดล้าง; ตัด...ออกไป (L, B) / กำจัด (R) | 1:2-4 |
+| idol-priests | ปุโรหิตรูปเคารพ | 1:4 |
+| the host of heaven | บริวารของฟ้าสวรรค์ (L, B) / ดวงดาว (R) | 1:5 |
+| day of the LORD | วันของ + the name | 1:7, 1:14 |
+| the day of the LORD's fury or anger | วันแห่งพระพิโรธ (L, B) / วันที่...ทรงสำแดงความโกรธ (R) | 1:15-2:3 |
+| Fish Gate; Second Quarter; the Mortar | ประตูปลา; เขตที่สอง; ย่านครก | 1:10-11 |
+| thickening on their dregs | ข้นอยู่บนตะกอน | 1:12 |
+| Gaza; Ashkelon; Ashdod; Ekron | กาซา; อัชเคโลน; อัชโดด; เอโครน | 2:4 |
+| Cherethites | ชาวเคเรธี | 2:5 |
+| restore the fortunes of | ให้...กลับสู่สภาพดี (L, B) / ทำให้ทุกอย่างดี...อีกครั้ง (R) | 2:7, 3:20 |
+| coastlands | ดินแดนชายทะเล | 2:11 |
+| daughter of Zion | ธิดาแห่งศิโยน (L, B) / ชาวศิโยน (R) | 3:14 |
+
+Reviewer questions for Zephaniah:
+
+1. ย่านครก translates the name of the Mortar quarter instead of spelling the
+   Hebrew. Is it clear as a place name?
+2. "Restore the fortunes" is ให้...กลับสู่สภาพดี. It recurs in the prophets;
+   is this the wording wanted?
+3. In 3:17 God "will be silent in his love": ทรงนิ่งเงียบ (L) and ทรงสงบ (B).
+   Does either sound like displeasure?
+
+### Malachi
+
+Follows the Zephaniah conventions. The people quoted against God say
+ข้าพระองค์ทั้งหลาย (L) / พวกข้าพระองค์ (B, R); among themselves they say
+พวกเรา (L) / เรา (B, R). The LORD speaks to them as พวกเจ้า, and as เจ้า to
+the single husband of 2:14-15.
+
+| English | Thai | Where |
+| --- | --- | --- |
+| Malachi | มาลาคี | 1:1 |
+| Esau I hated | เอซาวนั้นเราชัง (L, B; as Romans 9:13) / เราไม่รับเอซาว (R) | 1:3 |
+| How...? (the people's questions) | อย่างไร (L, R) / ในทางใด (B) | throughout |
+| priest | ปุโรหิต | 1:6, 2:1 |
+| defiled; profane | เป็นมลทิน; ลบหลู่ | 1:7, 1:12 |
+| governor | ผู้ว่าราชการ | 1:8 |
+| cheat | ผู้ฉ้อโกง (L) / คนฉ้อโกง (B) / คนที่โกง (R) | 1:14 |
+| act faithlessly | ทรยศ (L) / ไม่ซื่อสัตย์, นอกใจ (B, R) | 2:10-16 |
+| wife of your youth | ภรรยาแห่งวัยหนุ่ม (L) / ภรรยาที่...แต่งงานด้วยเมื่อยังหนุ่ม (B) | 2:14-15 |
+| divorce | การหย่าร้าง | 2:16 |
+| messenger | ผู้นำสาร, as Matthew 11:10 | 2:7, 3:1 |
+| refiner; launderer | ช่างถลุงแร่ (L) / ช่างหลอมโลหะ (B); คนซักฟอก (L) / คนซักผ้า (B) | 3:2-3 |
+| tithe; contribution | สิบลด; ของถวาย | 3:8-10 |
+| storehouse; windows of heaven | คลัง; หน้าต่างแห่งฟ้าสวรรค์ | 3:10 |
+| book of remembrance | หนังสือแห่งความระลึก (L) / หนังสือบันทึกความทรงจำ (B) | 3:16 |
+| sun of righteousness | ดวงอาทิตย์แห่งความชอบธรรม | 3:20 |
+| Elijah | เอลียาห์ | 3:23 |
+| ban | การทำลายถวาย (L) / การทำลายล้างอย่างสิ้นเชิง (B) | 3:24 |
+
+Reviewer questions for Malachi:
+
+1. "I hate divorce" (2:16) is God speaking at B and R, and "he hates" at L, as
+   in the English. Is the change of speaker clear at L?
+2. นอกใจ (2:14-16) usually means adultery. Is it too narrow for breaking faith
+   with a wife?
+3. 1:8 "lift up your face" is kept as เงยหน้าเจ้าขึ้น at L. Is it understood
+   as being received kindly?
+
+### Joel
+
+Follows the Malachi conventions. Joel speaks to the people as ท่านทั้งหลาย (L)
+/ พวกท่าน (B, R) and prays with ข้าพระองค์; the LORD says เรา / พวกเจ้า, also
+in 1:6-7 and 2:1, where "my land" and "my holy mountain" are his. The locusts
+are มัน / พวกมัน. Verse numbers are the Hebrew ones, as in the files (3:1-5 is
+2:28-32 in most Bibles).
+
+| English | Thai | Where |
+| --- | --- | --- |
+| Joel; Pethuel | โยเอล; เปธูเอล | 1:1 |
+| cutting, swarming, hopping, stripping locust | ตั๊กแตนวัยกัด; วัยบิน; วัยกระโดด; วัยแทะ (L, B) / ฝูงตั๊กแตน (R) | 1:4, 2:25 |
+| grain offering; drink offering | เครื่องบูชาธัญพืช; เครื่องดื่มบูชา | 1:9 |
+| grain, new wine, fresh oil | ข้าว; เหล้าองุ่นใหม่; น้ำมันสด (L) / น้ำมันมะกอก (B, R) | 1:10 |
+| solemn assembly | ประชุมบริสุทธิ์ (L, B) / ประชุมพิเศษ (R) | 1:14 |
+| the Almighty | องค์ผู้ทรงฤทธานุภาพสูงสุด | 1:15 |
+| ram's horn | แตร (L, R) / เขาสัตว์ (B) | 2:1 |
+| gracious and compassionate | as Exodus 34:6 at each level | 2:13 |
+| early rain; late rain | ฝนต้นฤดู; ฝนปลายฤดู (L, B) / ฝนฤดูใบไม้ร่วง; ฝนฤดูใบไม้ผลิ (R) | 2:23 |
+| threshing floor; vat; winepress | ลานนวดข้าว; บ่อเก็บ; บ่อย่ำองุ่น | 2:24, 4:13 |
+| pour out my Spirit; prophesy | as Acts 2:17-18 | 3:1-2 |
+| valley of Jehoshaphat | หุบเขาเยโฮชาฟัท | 4:2 |
+| valley of decision | หุบเขาแห่งการตัดสิน | 4:14 |
+| Sabeans; Greeks; Shittim | ชาวเสบา; ชาวกรีก; ชิทธีม | 4:6-18 |
+
+Reviewer questions for Joel:
+
+1. Are the four ตั๊กแตนวัย... names natural, or do they read as invented terms?
+2. Thailand has no autumn or spring. Would Readable do better with
+   ฝนต้นฤดู / ฝนปลายฤดู, as the other levels have?
+3. "Tear your heart" (2:13) is ฉีกใจ. Is the picture understood?
+
+### Micah
+
+Follows the Joel conventions. Micah says ข้าพเจ้า and calls the leaders ท่าน
+(L) / พวกท่าน (B, R); the LORD says เรา / เจ้า or พวกเจ้า. The worshiper of
+6:6-7 is ข้าพเจ้า (L, B) / ฉัน (R), and Zion in 7:8-10 is ข้า (L, B) / ฉัน (R)
+to her enemy. The coming ruler of 5:1-5 is ท่าน, without royal verbs. Verse
+numbers are the Hebrew ones (4:14 is 5:1 in most Bibles, 5:1 is 5:2).
+
+| English | Thai | Where |
+| --- | --- | --- |
+| Micah; Moresheth | มีคาห์; โมเรเชท | 1:1 |
+| Jotham; Ahaz; Hezekiah | โยธาม; อาหัส; เฮเซคียาห์ | 1:1 |
+| Samaria | สะมาเรีย | 1:1 |
+| high places (shrines) | ปูชนียสถานสูง (L, B) / ที่บูชาบนเนินเขา (R) | 1:5 |
+| Beth-leaphrah; Shaphir; Zaanan; Beth-ezel; Maroth | เบธเลอัฟราห์; ชาฟีร์; ศานัน; เบธเอเซล; มาโรท | 1:10-12 |
+| Lachish; Achzib; Mareshah; Adullam | ลาคีช; อัคซีบ; มาเรชาห์; อดุลลัม | 1:13-15 |
+| preach | เทศนา | 2:6, 2:11 |
+| the one who breaks through | ผู้ที่บุกฝ่าไป (L) / ผู้ที่ฝ่าทางออก (B) / ผู้เปิดทาง (R) | 2:13 |
+| plowshares; pruning knives | ผาลไถ; มีดลิดแขนง (L, as Joel 4:10) / ใบไถ; มีดลิดกิ่ง (B) | 4:3 |
+| Bethlehem Ephrathah | เบธเลเฮมเอฟราธาห์ | 5:1 |
+| standing stones; Asherah poles | เสาศักดิ์สิทธิ์; เสาอาเชราห์ | 5:12-13 |
+| case, lawsuit | คดี | 6:1-2 |
+| justice; loyal love; walk humbly | ความยุติธรรม; ความรักมั่นคง (L) / ความซื่อสัตย์ภักดี (B); ดำเนินอย่างถ่อมใจ | 6:8 |
+| Balak; Balaam; Miriam; Omri; Ahab | บาลาค; บาลาอัม; มิเรียม; อมรี; อาหับ | 6:4-5, 6:16 |
+
+Reviewer questions for Micah:
+
+1. The ruler from Bethlehem is ท่าน with plain verbs. Many Thai Bibles use
+   royal language. Is the plain form acceptable here?
+2. 6:8 at B has ความซื่อสัตย์ภักดี where the glossary has
+   ความรักอันซื่อสัตย์, because English has "loyalty". Is it right?
+3. Readable explains five town names in 1:10-14. Do the added phrases read
+   smoothly?
+
+### Amos
+
+Follows the Micah conventions. Amos says ข้าพเจ้า and calls Israel ท่านทั้งหลาย
+(L) / พวกท่าน (B, R); the LORD says เรา / เจ้า or พวกเจ้า. Amaziah calls Amos
+เจ้า, and Amos answers with ท่าน. Jeroboam has royal words at L and B
+(พระองค์, สิ้นพระชนม์) and plain ones at R; foreign kings are plain.
+
+| English | Thai | Where |
+| --- | --- | --- |
+| Amos; Tekoa; Amaziah | อาโมส; เทโคอา; อามาซิยาห์ | 1:1, 7:10 |
+| Uzziah; Jeroboam; Joash | อุสซียาห์; เยโรโบอัม; โยอาช | 1:1 |
+| Hazael; Ben-hadad | ฮาซาเอล; เบนฮาดัด | 1:4 |
+| Valley of Aven; Beth-eden; Kir | หุบเขาอาเวน; เบธเอเดน; คีร์ | 1:5 |
+| Rabbah; Bozrah; Teman; Kerioth | รับบาห์; โบสราห์; เทมาน; เคริโอท | 1:12-2:2 |
+| for three transgressions, and for four | เพราะการล่วงละเมิดสามครั้ง…และเพราะสี่ครั้ง (L) / เพราะความผิดร้ายแรงสามครั้ง…ถึงสี่ครั้งด้วยซ้ำ (B) / ทำบาปซ้ำแล้วซ้ำเล่า (R) | 1:3-2:6 |
+| fortress | ป้อมปราการ (L, B) / ป้อม (R) | 1:4 |
+| ram's horn | แตร (L, R) / เขาแกะ (B) | 2:2, 3:6 |
+| Nazirite | นาศีร์ | 2:11 |
+| the God of hosts | พระเจ้าจอมโยธา | 3:13, 4:13 |
+| seek | เสาะหา (L, B) / มาหา, มองหา (R) | 5:4-14 |
+| in the gate | ที่ประตูเมือง (L) / ในศาล (B, R) | 5:10-15 |
+| Pleiades; Orion | ดาวลูกไก่; ดาวนายพราน | 5:8 |
+| wormwood | บอระเพ็ด | 5:7, 6:12 |
+| Sikkuth; Kiyyun | สิกคูท; คียูน | 5:26 |
+| Calneh; Hamath; Lebo-hamath | คาลเนห์; ฮามัท; เลโบฮามัท | 6:2, 6:14 |
+| Lo-debar; Karnaim | โลเดบาร์; คารนาอิม | 6:13 |
+| plumb line | สายดิ่ง | 7:7-8 |
+| seer | ผู้เห็นนิมิต | 7:12 |
+| sycamore fig | มะเดื่อซิกามอร์ | 7:14 |
+| new moon; sabbath | วันข้างขึ้น; วันสะบาโต | 8:5 |
+| booth of David | เพิงของดาวิด | 9:11 |
+| Caphtor | คัฟโทร์ (L, B) / เกาะครีต (R) | 9:7 |
+
+Reviewer questions
+
+1. 5:4-14 "seek" is เสาะหา at L and B, partly to keep clear of the wording
+   of the Thai KJV. Would แสวงหา be the better word?
+2. 9:11 is เพิง (a hut), while Acts 15:16 quotes the verse with เต็นท์. Should
+   they match?
+3. 5:26 keeps Sikkuth and Kiyyun, while Acts 7:43 follows the Greek (Moloch
+   and Rephan). Is a note in Thai needed?
+4. 8:5 keeps ephah and shekel at B, with ถัง and ลูกตุ้ม added. Is that clear?
+
+### Hosea
+
+Follows the Amos conventions. The LORD speaks as the husband, เรา / เจ้า; the
+wife who stands for Israel is นาง (L) / เธอ (B, R) and says ข้า (L, B) / ฉัน
+(R). Hosea is ข้าพเจ้า as narrator and ข้า (L, B) / ฉัน (R) to his wife.
+Israel in prayer is ข้าพระองค์. Verse numbers are the Hebrew ones (2:1 is
+1:10 in most Bibles, 12:1 is 11:12, 14:1 is 13:16).
+
+| English | Thai | Where |
+| --- | --- | --- |
+| Hosea; Beeri; Gomer; Diblaim | โฮเชยา; เบเออรี; โกเมอร์; ดิบลาอิม | 1:1-3 |
+| prostitution, to prostitute oneself | การแพศยา, ทำตัวแพศยา (L) / การขายตัว, ขายตัว; ความสำส่อน (B) / การนอกใจ, นอกใจ (R) | 1:2 and throughout |
+| adultery | ล่วงประเวณี (L, B) / เป็นชู้ (R) | 2:4, 4:2 |
+| Jezreel; Jehu | ยิสเรเอล; เยฮู | 1:4 |
+| Lo-ruhamah / No Compassion | โลรุหะมาห์ (L) / ไม่ได้รับความเมตตา (B, R) | 1:6 |
+| Lo-ammi / Not My People | โลอัมมี (L) / ไม่ใช่ประชากรของเรา (B, R) | 1:9 |
+| Ammi; Ruhamah | อัมมี; รุหะมาห์ (L) / ประชากรของเรา; ได้รับความเมตตา (B, R) | 2:3 |
+| My Baal | บาอัลของข้า (L, B) / บาอัลของฉัน (R) | 2:18 |
+| betroth | หมั้น (L, B) / ให้เป็นเจ้าสาว (R) | 2:21-22 |
+| loyal love | ความรักมั่นคง (L) / ความรักอันซื่อสัตย์ (B, R) | 2:21, 4:1, 6:4-6 |
+| household gods; ephod | รูปเคารพประจำบ้าน; เอโฟด | 3:4 |
+| Beth-aven; Mizpah; Tabor | เบธาเวน; มิสปาห์; ทาโบร์ | 4:15, 5:1 |
+| oak; poplar; terebinth | ต้นโอ๊ก; ต้นป็อปลาร์; ต้นเทเรบินธ์ (L, B) / ต้นไม้ใหญ่ (R) | 4:13 |
+| the great king | กษัตริย์ผู้ยิ่งใหญ่ (L, R) / มหากษัตริย์ (B) | 5:13, 10:6 |
+| man of the Spirit | คนของพระวิญญาณ | 9:7 |
+| Memphis | เมมฟิส | 9:6 |
+| sacred pillars | เสาศักดิ์สิทธิ์ (L, B) / เสาหิน (R) | 3:4, 10:1 |
+| Shalman; Beth-arbel | ชัลมัน; เบธอาร์เบล | 10:14 |
+| Admah; Zeboiim | อัดมาห์; เศโบอิม | 11:8 |
+| the Holy One | องค์บริสุทธิ์ | 11:9, 12:1 |
+| Sheol; sting | แดนคนตาย; เหล็กใน (B, R) | 13:14 |
+| lily; cypress | ดอกลิลลี่; ต้นสนไซเปรส | 14:6, 14:9 |
+
+Reviewer questions
+
+1. Literal uses แพศยา for the whole word family. Is it too old, or too harsh,
+   for reading aloud? Balanced has ขายตัว.
+2. 2:3 "My People" is ประชากรของเรา, so เรา is the LORD. Can it be heard as
+   "our people" when brothers say it to each other?
+3. 6:6 has ความรัก, while Matthew 9:13 quotes it with ความเมตตา. Is a note
+   needed?
+4. 14:9 calls God a สนไซเปรส. Would a Thai tree picture be clearer at R?
+
+### Lamentations
+
+The poet is ข้าพเจ้า (L, B) / ฉัน (R), as is the man of chapter 3. Zion is นาง
+(L, B) / เธอ (R); she says ข้า (L, B) / ฉัน (R) to those who pass by and
+ข้าพระองค์ to God. The people are พวกเรา among themselves, and
+ข้าพระองค์ทั้งหลาย (L) / พวกข้าพระองค์ (B, R) in prayer (3:42-47 and
+chapter 5). God is never named as the enemy in plain verbs: the royal verbs
+stay even where he "bends his bow" (2:4, 3:12).
+
+| English | Thai | Where |
+| --- | --- | --- |
+| How! (lament) | …หนอ (L, B) / reworded (R) | 1:1, 2:1, 4:1-2 |
+| Daughter Zion; Daughter Judah; Daughter Jerusalem | ธิดาแห่งศิโยน; ธิดาแห่งยูดาห์; ธิดาแห่งเยรูซาเล็ม (L, B) / ชาว… (R) | 1:6, 2:1-13 |
+| the daughter of my people | ธิดาแห่งประชากรของข้าพเจ้า (L) / ประชากรที่รักของข้าพเจ้า (B) / ประชากรของฉัน (R) | 2:11, 3:48, 4:3-10 |
+| foe; enemy | คู่อริ; ศัตรู (L, B) / ศัตรู (R) | 1:5-10 |
+| lovers (allies) | คนรัก | 1:2, 1:19 |
+| his footstool | ที่รองพระบาท (L, B) / ที่วางพระบาท (R) | 2:1 |
+| swallow up | กลืน | 2:2, 2:5, 2:16 |
+| rampart | เชิงเทิน (L, B) / แนวป้องกัน (R) | 2:8 |
+| wormwood; poison | บอระเพ็ด; ยาพิษ, พิษอันขมขื่น | 3:5, 3:15, 3:19 |
+| loyal love; compassions; faithfulness | ความรักมั่นคง (L) / ความรักอันซื่อสัตย์ (B, R); พระกรุณา / ความเมตตา (R); ความสัตย์ซื่อ | 3:22-23 |
+| my portion | ส่วนของข้าพเจ้า (L, B) / ทุกสิ่งที่ฉันมี (R) | 3:24 |
+| the Most High | องค์ผู้สูงสุด (L, B) / พระเจ้าผู้สูงสุด (R) | 3:35, 3:38 |
+| jackals; ostriches | หมาใน; นกกระจอกเทศ | 4:3, 5:18 |
+| the LORD's anointed | ผู้ที่องค์พระผู้เป็นเจ้าทรงเจิมไว้ (plain "กษัตริย์ของพวกเรา" at R) | 4:20 |
+| Edom; Uz | เอโดม; อูส | 4:21 |
+
+Reviewer questions
+
+1. Does …หนอ carry the grief of the opening word, or does it sound mild?
+2. The poems are alphabetic acrostics in Hebrew. The Thai does not imitate
+   that; should a note say so?
+3. 5:22 ends the book without comfort. Is the "unless" (เว้นแต่) clear when
+   read aloud?
+
+### Zechariah
+
+Follows the Haggai and Hosea conventions. Zechariah is ข้าพเจ้า at every
+level; the angel who talks with him is a plain speaker, เรา to เจ้า, and is
+addressed as เจ้านายของข้าพเจ้า (L) / นายท่าน (B, R). The angel of the LORD is
+ทูตของ + span. The king of 9:9-10 has royal verbs at every level, as in
+Matthew 21; the man called the Branch (6:12-13) is plain. Verse numbers are
+the Hebrew ones (2:1-4 is 1:18-21 in most Bibles, 2:5 is 2:1).
+
+| English | Thai | Where |
+| --- | --- | --- |
+| Zechariah; Berechiah; Iddo | เศคาริยาห์; เบเรคิยาห์; อิดโด | 1:1 |
+| Shebat; Kislev | เชบัท; คิสเลฟ | 1:7, 7:1 |
+| myrtle | ต้นเมอร์เทิล | 1:8-11 |
+| patrol the earth | เดินไปมาทั่ว (L) / ตระเวนตรวจ (B) / ไปทั่ว (R) | 1:10, 6:7 |
+| jealous for | หวงแหน | 1:14, 8:2 |
+| horn; craftsman | เขาสัตว์; ช่างฝีมือ (L, R) / ช่าง (B) | 2:1-4 |
+| measuring line | เชือกวัด | 1:16, 2:5 |
+| the satan / the Accuser | ซาตาน (L) / ผู้กล่าวหา (B, R) | 3:1-2 |
+| the Branch; branch out | หน่อ; แตกหน่อ (L, B) / งอกขึ้น (R) | 3:8, 6:12 |
+| lampstand | คันประทีป (L, B) / คันตั้งตะเกียง (R) | 4:2, 4:11 |
+| tin stone / plumb stone | ศิลาดีบุก (L) / ลูกดิ่ง (B, R) | 4:10 |
+| scroll | หนังสือม้วน | 5:1-4 |
+| ephah (the vessel) | เอฟาห์ (L) / ถังตวง, ถัง (B, R) | 5:6-11 |
+| Wickedness; Shinar | ความชั่วร้าย; ชินาร์ (L, B) / บาบิโลเนีย (R) | 5:8, 5:11 |
+| Heldai; Tobiah; Jedaiah; Helem; Hen | เฮลดัย; โทบียาห์; เยดายาห์; เฮเลม; เฮน | 6:10, 6:14 |
+| Sharezer; Regem-melech | ชาเรเซอร์; เรเกมเมเลค | 7:2 |
+| seek the favor of | ทูลขอความโปรดปราน (L) / แสวงความโปรดปราน (B) / ขอให้…ทรงกรุณา (R) | 7:2, 8:21-22 |
+| City of the Truth | เมืองแห่งความจริง (L) / เมืองซื่อสัตย์ (B, R) | 8:3 |
+| Hadrach; Hamath | ฮัดราค; ฮามัท | 9:1-2 |
+| Greece | กรีก | 9:13 |
+| Favor; Union (the staffs) | ความโปรดปราน; ความเป็นหนึ่ง | 11:7-14 |
+| thirty pieces of silver; potter | เงินสามสิบแผ่น (L) / เหรียญ (B, R); ช่างปั้นหม้อ, as Matthew 27 | 11:12-13 |
+| look on me, the one they pierced | มองดูเรา ผู้ที่พวกเขาได้แทง, as John 19:37 | 12:10 |
+| Hadad-rimmon; Megiddo | ฮาดัดริมโมน; เมกิดโด | 12:11 |
+| Mount of Olives; Azal | ภูเขามะกอกเทศ; อาซาล | 14:4-5 |
+| living water | น้ำแห่งชีวิต (L) / น้ำธำรงชีวิต (B) / น้ำที่ให้ชีวิต (R) | 14:8 |
+| Geba; Rimmon; Tower of Hananel | เกบา; ริมโมน; หอคอยฮานันเอล | 14:10 |
+| Festival of Booths | เทศกาลอยู่เพิง | 14:16-19 |
+
+Reviewer questions
+
+1. Is หน่อ a good name for the Branch, and is the play with แตกหน่อ heard?
+2. In 12:10 the text moves from "me" to "him" (เรา, then ท่าน). Is it clear
+   that both are the one who was pierced?
+3. 6:13 keeps the Branch plain because it does not call him a king. Should he
+   have royal verbs because he sits on a throne?
+4. 2:12 "after glory" is hard in Hebrew too. Is ภายหลังสง่าราศี (L) readable?
+
+### Song of Songs
+
+Both lovers say ฉัน and call each other เธอ; he is เขา when she speaks of him,
+and the women of Jerusalem are พวกเธอ. King Solomon has royal verbs at Literal
+and Balanced and plain ones at Readable. Verse numbers are the Hebrew ones
+(7:1 is 6:13 in most Bibles).
+
+| English | Thai | Where |
+| --- | --- | --- |
+| my beloved (she of him) | ยอดรักของฉัน (L, B) / คนรักของฉัน (R) | throughout |
+| my companion / my darling (he of her) | เพื่อนรักของฉัน (L) / ที่รักของฉัน (B, R) | throughout |
+| my sister, bride | น้องสาวของฉัน เจ้าสาวเอ๋ย (L) / น้องรัก เจ้าสาวของฉัน (B) / เจ้าสาวของฉันที่รักเหมือนน้องสาว (R) | 4:9-5:2 |
+| lovemaking / love | การเล้าโลม (L) / รัก (B) / ความรัก (R) | 1:2, 4:10, 7:13 |
+| the one my soul loves | ผู้ที่จิตใจของฉันรัก (L) / ผู้เป็นที่รักสุดดวงใจ (B) / คนที่ฉันรักหมดหัวใจ (R) | 1:7, 3:1-4 |
+| daughters of Jerusalem | ธิดาทั้งหลายแห่งเยรูซาเล็ม (L) / หญิงสาวแห่งเยรูซาเล็ม (B) / สาว ๆ ชาวเยรูซาเล็ม (R) | throughout |
+| do not stir up or awaken love | อย่าเร้าและอย่าปลุกความรัก (L) / ไม่เร้าหรือปลุก (B) / ไม่ปลุก (R) | 2:7, 3:5, 8:4 |
+| gazelle; doe; young stag | กาเซลล์; กวางตัวเมีย; ลูกกวางหนุ่ม (L) / กวางหนุ่ม (B, R) | 2:7-9 |
+| nard; myrrh; henna; aloes | นารดา; มดยอบ; ต้นเทียน; กฤษณา | 1:12-14, 4:13-14 |
+| saffron; calamus; cinnamon; frankincense | หญ้าฝรั่น; ตะไคร้หอม; อบเชย; กำยาน | 4:14 |
+| crocus; lily | ดอกโครคัส; ดอกลิลลี่ | 2:1-2 |
+| pomegranate; mandrake; nut trees | ทับทิม; ต้นแมนเดรก; ต้นนัต | 4:3, 6:11, 7:14 |
+| litter; carriage | เสลี่ยง; เกี้ยว | 3:7-9 |
+| Kedar; En-gedi; Sharon; Bether | เคดาร์; เอนเกดี; ชาโรน; เบเธอร์ | 1:5, 1:14, 2:1, 2:17 |
+| Amana; Senir; Hermon | อามานา; เสนีร์; เฮอร์โมน | 4:8 |
+| Tirzah; Heshbon; Bath-rabbim | ทีรซาห์; เฮชโบน; บัทรับบิม | 6:4, 7:5 |
+| Shulammite; Mahanaim; Ammi-nadib; Baal-hamon | หญิงชาวชูเลม; มาหะนาอิม; อัมมีนาดิบ; บาอัลฮาโมน | 6:12-7:1, 8:11 |
+
+Reviewer questions
+
+1. การเล้าโลม is the bodily word that the Hebrew has. Is it fit to be read
+   aloud in church at Literal?
+2. ทับทิม is both a fruit and a red gem. Is the fruit clear in 4:3?
+3. "My sister, bride" is a term of love, not of kinship. Does น้องรัก at
+   Balanced say that?
+
+### Ecclesiastes
+
+The Teacher speaks as ข้าพเจ้า at every level and addresses his hearer as ท่าน.
+The young man of 11:9-12:1 is เจ้า (L, B) / เธอ (R). Kings in proverbs are
+royal at Literal and Balanced in 8:2-4 and plain elsewhere. Verse numbers are
+the Hebrew ones (4:17 is 5:1 in most Bibles).
+
+| English | Thai | Where |
+| --- | --- | --- |
+| Qoheleth; the Teacher | โคเฮเลท (L) / ปัญญาจารย์ (B, R) | 1:1-2, 1:12, 7:27, 12:8-10 |
+| breath | ลมหายใจ (L) / เพียงลมหายใจ (B) / เหมือนลมหายใจ (R) | throughout |
+| breath of breaths | ลมหายใจแห่งลมหายใจทั้งหลาย (L) / ลมหายใจซ้อนลมหายใจ (B) / ไม่มีอะไรยั่งยืน (R) | 1:2, 12:8 |
+| under the sun | ภายใต้ดวงอาทิตย์ (L, B) / บนโลกนี้, ในโลกนี้ (R) | throughout |
+| toil / hard work | การตรากตรำ (L) / งานหนัก (B, R) | throughout |
+| gain | ผลกำไร (L) / ได้อะไร, ผลดี (B) / ประโยชน์ (R) | 1:3, 2:11, 3:9 |
+| chasing of wind | การไล่ตามลม (L) / การวิ่งไล่ลม (B) / พยายามจะคว้าลมไว้ (R) | 1:14 to 6:9 |
+| portion / share | ส่วน (L, B) / สิ่งที่ชีวิตให้ (R) | 2:10, 3:22, 5:17, 9:9 |
+| fate | จุดจบ | 2:14, 3:19, 9:2-3 |
+| vexation | ความขุ่นข้องใจ (L, B) / ไม่สบายใจ (R) | 1:18, 2:23, 11:10 |
+| spirit (life-breath) | ลมปราณ | 3:19-21, 11:5, 12:7 |
+| eternity | ความเป็นนิรันดร์ (L) / ความสำนึกถึงนิรันดร์ (B) / สิ่งที่อยู่ชั่วนิรันดร์ (R) | 3:11 |
+| wise; fool; folly; madness | คนมีปัญญา; คนโง่; ความโง่เขลา, ความเขลา; ความบ้าคลั่ง | throughout |
+| fear God | ยำเกรงพระเจ้า (L, B) / ให้เกียรติพระเจ้าด้วยความยำเกรง (R) | 3:14, 5:6, 8:12, 12:13 |
+| vow; pay a vow | ปฏิญาณ; แก้บน (L, B) / สัญญา; ทำตาม (R) | 5:3-5 |
+| goads; collected sayings; one shepherd | ปฏัก; คำที่รวบรวมไว้; ผู้เลี้ยงองค์เดียว (L) / ผู้เลี้ยงแกะองค์เดียว (B) | 12:11 |
+
+Reviewer questions
+
+1. Thai Bibles have long used อนิจจัง for the book's key word. Does ลมหายใจ
+   carry the sense of something real but passing, or does it need help?
+2. Is ลมปราณ right for the life-breath that people and animals share, or is
+   it too close to breathing exercises in current use?
+3. Does ปัญญาจารย์ work as a speaker's title inside the text, or do readers
+   hear only the name of the book?
+
+### Esther
+
+King Ahasuerus has royal verbs at Literal and Balanced and plain ones at
+Readable, as Pharaoh does in Genesis. Esther has them from her crowning (2:17)
+on. The king says เรา, and เธอ to Esther; she says หม่อมฉัน and ฝ่าพระบาท.
+Mordecai still calls her เธอ in 4:13-14, as the one who brought her up.
+
+| English | Thai | Where |
+| --- | --- | --- |
+| Ahasuerus; Vashti; Mordecai; Haman | อาหสุเอรัส; วัชที; โมรเดคัย; ฮามาน | throughout |
+| Hammedatha the Agagite | ฮัมเมดาธา คนอากัก | 3:1, 3:10, 8:5, 9:24 |
+| Susa the citadel | ป้อมปราการสุสา (L) / ป้อมปราการแห่งสุสา (B) / ป้อมหลวงที่เมืองสุสา (R) | throughout |
+| province | มณฑล | throughout |
+| satraps; governors | ข้าหลวงใหญ่; ผู้ว่าราชการ | 3:12, 8:9, 9:3 |
+| princes / officials | เจ้านาย (L) / ข้าราชการ, เจ้าหน้าที่ (B) / ผู้นำ (R) | throughout |
+| eunuch | ขันที (L, B) / ข้าราชสำนัก (R) | throughout |
+| house of the women; harem | ตำหนักฝ่ายใน (L, B) / เรือนผู้หญิง (R) | 2:3-14 |
+| the king's gate | ประตูวังของกษัตริย์ (L) / ประตูวัง (B, R) | 2:19 to 6:12 |
+| signet ring | แหวนตรา (L) / พระธำมรงค์ตรา (B) / แหวนตรา (R) | 3:10-12, 8:2-10 |
+| decree; law | กฎหมาย (L) / พระราชกฤษฎีกา (B) / คำสั่ง (R) | throughout |
+| golden scepter | พระคทาทองคำ (L, B) / คทาทอง (R) | 4:11, 5:2, 8:4 |
+| gallows | ตะแลงแกง | 5:14 to 9:25 |
+| Pur; the lot; Purim | ปูร์; สลาก; ปูริม | 3:7, 9:24-32 |
+| Nisan; Sivan; Tebeth; Adar | นิสาน; สิวัน; เทเบท; อาดาร์ | 2:16, 3:7, 8:9 |
+| the Jews | คนยิว | throughout |
+| 10,000 talents; fifty cubits | เงินประมาณ 340 ตัน; ประมาณ 23 เมตร (units span) | 3:9, 5:14, 7:9 |
+
+Reviewer questions
+
+1. Should the king and queen also be royal at Readable, where Thai readers
+   may expect it in a court story?
+2. Is เธอ right from Mordecai to a queen in 4:13-14, or too familiar?
+3. ข้าหลวงใหญ่ stands for the Persian satraps. Is it clear beside
+   ผู้ว่าราชการ, or would อุปราช be better known?
+
+### Ezra
+
+The kings of Persia have royal verbs at Literal and Balanced and plain ones at
+Readable, as Ahasuerus does in Esther. They say เรา, and เจ้า to Ezra and to
+their officials; Artaxerxes says พวกท่าน to Rehum in chapter 4. Officials
+writing to a king say ข้าพระองค์ and ฝ่าพระบาท at every level. Ezra tells his own story as ข้าพเจ้า and prays as
+ข้าพระองค์.
+
+| English | Thai | Where |
+| --- | --- | --- |
+| Cyrus; Darius; Artaxerxes; Esarhaddon | ไซรัส; ดาริอัส; อารทาเซอร์ซีส; เอสารฮัดโดน | throughout |
+| Jeshua son of Jozadak | เยชูอาบุตรโยซาดัก, the โยชูวาบุตรเยโฮซาดัก of Haggai and Zechariah | 2-5, 10 |
+| Sheshbazzar; Tattenai; Shethar-bozenai | เชชบัสซาร์; ทัทเธนัย; เชธาร์โบเซนัย | 1, 5-6 |
+| Beyond the River | ฟากแม่น้ำข้างโน้น (L) / มณฑลฟากแม่น้ำข้างโน้น (B) / มณฑลทางตะวันตกของแม่น้ำยูเฟรติส (R) | 4-8 |
+| sons of X (family lists) | ลูกหลานของ (L, B) / ตระกูล (R) | 2, 8, 10 |
+| heads of the fathers' houses | หัวหน้าตระกูล (L) / หัวหน้าครอบครัว (B, R) | throughout |
+| sons of the exile | ลูกหลานของผู้ถูกกวาดต้อน (L) / เชลยที่กลับมา (B) / คนที่กลับจากการเป็นเชลย (R) | 4, 6, 8-10 |
+| Nethinim | คนเนธินิม (L) / ผู้รับใช้ในพระวิหาร (B) / คนรับใช้ในพระวิหาร (R) | 2, 7, 8 |
+| Tirshatha | ทีรชาธา (L) / ผู้ว่าราชการ (B, R) | 2:63 |
+| singers; gatekeepers | นักร้อง; คนเฝ้าประตู | throughout |
+| scribe (Shimshai) | อาลักษณ์ (L, B) / เลขานุการ (R) | 4 |
+| scribe (Ezra) | อาลักษณ์ (L) / ธรรมาจารย์ (B) / ครูสอนกฎหมาย (R) | 7 |
+| vessels | ภาชนะ (L, B) / ชามและของใช้อื่น ๆ (R) | 1, 5-8 |
+| decree | พระราชกฤษฎีกา, คำสั่ง (L, B) / คำสั่ง (R) | 4-7 |
+| tribute, tax, toll | ส่วย ภาษี ค่าผ่านทาง (L) / ส่วย ภาษี อากร (B) / ภาษีทุกชนิด (R) | 4, 7 |
+| darics; minas; talents; kors; baths | ดาริค; มินา; ตะลันต์; โคร์; บัท, metric by default at B and R except darics | 2:69, 7:22, 8:26 |
+| the hand of God on someone | พระหัตถ์…อยู่เหนือ (L) / อยู่กับ (B) / ทรงช่วย (R) | 7-8 |
+| foreign women / wives | หญิงต่างชาติ; ภรรยาต่างชาติ | 10 |
+
+Questions for a reviewer:
+
+1. Jeshua is เยชูอา here and โยชูวา in Haggai and Zechariah, as the sources
+   spell him in two ways. Should a note at 2:2 or 3:2 link them?
+2. ธรรมาจารย์ for Ezra at Balanced: does the Gospel word bring in the wrong
+   picture?
+3. Is ส่งภรรยาไป clear enough for "send away" as divorce, or should Readable
+   say หย่า?
+
+### Daniel
+
+The kings of Babylon, Media and Persia have royal verbs at Literal and Balanced
+and plain ones at Readable. They say เรา, and เจ้า to Daniel and his friends,
+who answer with ข้าพระองค์ and ฝ่าพระบาท at every level. From chapter 7 Daniel
+tells his visions as ข้าพเจ้า; the angels say เรา, and เจ้า to him. The kings of
+chapter 11 are figures in a prophecy and have plain verbs throughout.
+
+| English | Thai | Where |
+| --- | --- | --- |
+| Shadrach, Meshach and Abednego | ชัดรัค เมชาค และเอเบดเนโก | 1-3 |
+| Belteshazzar; Belshazzar | เบลเทชัสซาร์; เบลชัสซาร์ | throughout |
+| chief of the eunuchs | หัวหน้าขันที (L) / หัวหน้าข้าราชสำนัก (B, R) | 1 |
+| magicians; enchanters; diviners; wise men | นักเวท; หมอผี; หมอดู; นักปราชญ์ | 1-5 |
+| Chaldeans (experts) | คนเคลเดีย (L, B) / โหร (R) | 2-5 |
+| Chaldeans (people) | คนเคลเดีย (L, B) / ชาวบาบิโลน (R) | 3:8, 5:30, 9:1 |
+| secret, mystery | ความลับ (L, R) / ข้อล้ำลึก (B) | 2, 4 |
+| image, statue | รูปปั้น | 2-3 |
+| satraps; prefects; governors | ข้าหลวงใหญ่ (R ข้าหลวงประจำภาค); ผู้บังคับการ; ผู้ว่าราชการ | 3, 6 |
+| the Most High; the Most High God | องค์ผู้สูงสุด; พระเจ้าผู้สูงสุด | 3-7 |
+| watcher | ผู้เฝ้าดู (L) / ผู้เฝ้าระวัง (B) / ผู้ส่งข่าวจากสวรรค์ (R) | 4 |
+| seven times | เจ็ดวาระ (L, B) / เจ็ดช่วงเวลา (R) | 4 |
+| MENE, MENE, TEKEL and PARSIN; PERES | เมเน เมเน เทเคล และปารสิน; เปเรส | 5 |
+| den of lions | ถ้ำสิงโต (L, B) / หลุมสิงโต (R) | 6 |
+| Ancient of Days | องค์ผู้ทรงดำรงมาแต่โบราณกาล (L, B) / องค์ผู้ทรงอยู่มาแต่ดั้งเดิม (R) | 7 |
+| one like a son of man | ผู้หนึ่งเหมือนบุตรมนุษย์ (L, B) / ผู้หนึ่งที่ดูเหมือนมนุษย์ (R) | 7:13 |
+| holy ones (people) | ผู้บริสุทธิ์ (L, B) / ประชากรบริสุทธิ์ของพระเจ้า (R) | 7-8 |
+| regular offering | เครื่องบูชาเนืองนิตย์ (L) / เครื่องบูชาประจำ (B) / เครื่องบูชาประจำวัน (R) | 8, 11, 12 |
+| abomination that brings ruin | as in Matthew 24:15 | 9, 11, 12 |
+| seventy sevens | เจ็ดสิบช่วงแห่งเจ็ด (L) / เจ็ดสิบช่วง ช่วงละเจ็ด (B) / เจ็ดสิบชุด ชุดละเจ็ด (R) | 9 |
+| prince (angelic) | เจ้านาย (L, B) / ทูตสวรรค์ผู้ปกครอง (R) | 10, 12 |
+| Prince of the host | องค์เจ้านายแห่งกองทัพ | 8:11 |
+| king of the south; of the north | กษัตริย์ฝ่ายใต้; กษัตริย์ฝ่ายเหนือ | 11 |
+| the beautiful land | แผ่นดินอันงดงาม | 8, 11 |
+| time of the end | เวลาแห่งอวสาน (L) / วาระสุดท้าย (B) / เวลาสุดท้าย (R) | 8, 11, 12 |
+
+Questions for a reviewer:
+
+1. หมอผี for the court enchanters: is the village spirit doctor the wrong
+   picture for a learned Babylonian?
+2. Does เจ็ดสิบช่วง ช่วงละเจ็ด read as seventy periods of seven, or should a
+   footnote carry the arithmetic?
+3. The word for a horn and the pronoun "he" share the spelling เขา.
+   Chapters 7 and 8 use มัน for the horn; is any sentence still unclear?
+
+### Nehemiah
+
+Register: Nehemiah tells the story as ข้าพเจ้า. He speaks to the people as
+ท่านทั้งหลาย (L) / พวกท่าน (B, R), and prays as ข้าพระองค์. To the king he
+says ข้าพระองค์ and ฝ่าพระบาท at every level, as in Ezra and Daniel. The
+narration about the king is royal at Literal and Balanced and plain at
+Readable. God takes royal verbs at every level. Names, family lists and the
+shared list of chapter 7 follow Ezra 2.
+
+| English | Thai | Where |
+| --- | --- | --- |
+| Sanballat; Tobiah; Geshem, Gashmu | สันบาลลัท; โทบียาห์; เกเชม, กัชมู (L 6:6) | 2-7, 13 |
+| the Horonite | ชาวโฮโรน (L, B) / จากเมืองโฮโรน (R) | 2, 13 |
+| cupbearer | พนักงานเชิญถ้วย, as in Genesis 40 | 1:11 |
+| nobles; officials | ขุนนาง; เจ้าหน้าที่ (L, B) / ผู้นำ; เจ้าหน้าที่ (R) | 2-7, 13 |
+| prince of (half) the district | เจ้านายผู้ปกครอง(ครึ่ง)เขต (L) / ผู้ปกครองเขต (B) / หัวหน้าเขต (R) | 3 |
+| Sheep, Fish, Valley, Dung, Fountain, Water, Horse Gate | ประตูแกะ, ปลา, หุบเขา, กองขยะ, น้ำพุ, น้ำ, ม้า | 2-3, 8, 12 |
+| Jeshanah Gate; Muster Gate; Gate of the Guard | ประตูเยชานาห์; ประตูตรวจพล; ประตูทหารยาม | 3, 12 |
+| Tower of the Hundred, of Hananel, of the Ovens; Broad Wall | หอคอยหนึ่งร้อย, ฮานันเอล, เตาอบ; กำแพงกว้าง | 3, 12 |
+| Dragon Spring | น้ำพุมังกร | 2:13 |
+| the governor's food allowance | เบี้ยอาหารของผู้ว่าราชการ (L, B) | 5 |
+| remember me, for good | ขอทรงระลึกถึง … เพื่อผลดี (L) / โปรดระลึกถึง (B) / ขออย่าทรงลืม, ขอทรงจดจำ (R) | 5, 6, 13 |
+| Jeshua son of Nun | เยชูอาบุตรของนูน (L) / โยชูวา (B, R) | 8:17 |
+| solemn assembly | การประชุมสง่า (L, B) | 8:18 |
+| curse and oath | คำสาปแช่งและคำสาบาน | 10:30 |
+| thanksgiving choir | คณะขอบพระคุณ (L) / คณะนักร้อง (B, R) | 12 |
+
+Questions for a reviewer:
+
+1. 8:10 has ที่มั่น, not the กำลัง many readers know. Is it clear in speech?
+2. น้ำพุมังกร (2:13): should the name stay as a dragon, or be spelled out as
+   a name only?
+3. The "remember me" prayers have ขออย่าทรงลืม at Readable. Is that too
+   direct in a prayer?
+4. ประตูกองขยะ for the Dung Gate: is it better than ประตูมูลสัตว์?
+
+### 1 Kings
+
+Register: as in 1 and 2 Samuel. Every king of Israel and Judah, good or bad,
+takes royal words at Literal and Balanced and plain ones at Readable. Foreign
+kings (Hiram, Pharaoh, Shishak, Ben-hadad) are plain at every level. Princes
+are โอรส but take plain verbs until they reign. Subjects say ข้าพระองค์ and
+ฝ่าพระบาท at Literal and Balanced, ข้าพเจ้า and ท่าน or ท่านกษัตริย์ at
+Readable; women say ดิฉัน there. In 20 Ahab calls himself ข้าพเจ้า before
+Ben-hadad. God takes royal verbs at every level.
+
+| English | Thai | Where |
+| --- | --- | --- |
+| high place | สถานบูชาบนที่สูง (L, B) / สถานบูชาบนยอดเนิน (R) | 3, 11-15, 22 |
+| house of the LORD | พระนิเวศของ… (L, B) / พระวิหารของ… (R) | 6-9 |
+| most holy place; holy place | อภิสุทธิสถาน; วิสุทธิสถาน (L, B) / สถานที่บริสุทธิ์ที่สุด; สถานที่บริสุทธิ์ (R) | 6-8 |
+| the Sea (of bronze) | ทะเล (L) / อ่างทะเล (B, R) | 7 |
+| forced labor | แรงงานเกณฑ์ | 4, 5, 9, 11, 12 |
+| Ashtoreth; Chemosh; Milcom; Molech | พระอัชโทเรท; พระเคโมช; พระมิลโคม; พระโมเลค. The plural Ashtaroth stays พระอัชทาโรท, as in Judges and 1 Samuel | 11 |
+| Asherah pole | เสาอาเชราห์ (L, B) / เสาที่ใช้นมัสการเจ้าแม่อาเชราห์ (R) | 14-16 |
+| male cult prostitutes | โสเภณีชายประจำวิหาร (L, B) / ผู้ชายที่เป็นโสเภณีตามสถานบูชา (R) | 14, 15, 22 |
+| lamp for David | ประทีป (L, B) / ตะเกียง (R) | 11:36; 15:4 |
+| did evil in the eyes of | ทรงทำสิ่งที่ชั่วในสายพระเนตรของ… (L, B) / ทำสิ่งที่…ตรัสว่าชั่ว (R) | 11-22 |
+| made Israel sin | ทำให้อิสราเอลทำบาป (L) / ชักนำ (B) / นำ (R) | 14-22 |
+| provoke to anger | ยั่วยุให้ทรงพระพิโรธ (L) / ยั่วให้พิโรธ (B) / ทำให้ทรงโกรธ (R) | 14-22 |
+| lay down with his fathers | บรรทมหลับไปอยู่กับบรรพบุรุษ (L) / ล่วงลับไปอยู่กับบรรพบุรุษ (B) / ตาย (R) | 2, 11, 14-16, 22 |
+| Book of the History of the Kings | หนังสือพงศาวดารของกษัตริย์แห่ง… | 14-16, 22 |
+| man of God; sons of the prophets | คนของพระเจ้า; พวกบุตรของผู้เผยพระวจนะ (L) / คณะผู้เผยพระวจนะ (B) / กลุ่มผู้เผยพระวจนะ (R) | 12, 13, 17, 20 |
+| broom tree | ต้นซาก (L, B) / พุ่มไม้ (R) | 19 |
+| lying spirit | วิญญาณมุสา (L, B); R says the prophets พูดโกหก | 22 |
+| ships of Tarshish | เรือทารชิช (L, B) / เรือค้าขายลำใหญ่ (R) | 10, 22 |
+
+Questions for a reviewer:
+
+1. Ahab and Jeroboam take full royal words at Literal and Balanced. Is that
+   right where the book condemns them?
+2. Elijah speaks to Ahab as ข้าพระองค์ (L, B). Would a prophet say ข้าพเจ้า?
+3. ต้นซาก (19:4) is a real desert shrub, but few readers will know the name.
+   Is พุ่มไม้ better at Balanced too?
+4. Is เสียงแห่งความเงียบอันแผ่วบาง (19:12, L) understandable when read aloud?
+
+### 2 Kings
+
+Register: as in 1 Kings. Every king of Israel and Judah takes royal words at
+Literal and Balanced and plain ones at Readable; Jehu does so from 9:14, once he
+is proclaimed. Foreign kings (Mesha, Ben-hadad, Hazael, the kings of Assyria,
+Babylon and Egypt) are plain at every level, except that the Assyrian officer
+says ตรัส of his own king at Literal and Balanced. Captive kings of Judah keep
+their royal words in 24-25. Elisha speaks to kings as ข้าพระองค์ (L, B) or
+ข้าพเจ้า (R).
+
+| English | Thai | Where |
+| --- | --- | --- |
+| Tartan; Rab-saris; Rabshakeh | ทารทาน; รับสารีส; รับชาเคห์ (L) / แม่ทัพใหญ่; หัวหน้าข้าราชสำนัก; เสนาบดีใหญ่ (B) / แม่ทัพใหญ่; หัวหน้าข้าราชการในวัง; ผู้บัญชาการชาวอัสซีเรีย (R) | 18, 19 |
+| the great king | มหาราช | 18 |
+| scale disease | โรคผิวหนังสะเก็ด (L) / โรคผิวหนังร้ายแรง (B, R) | 5, 7, 15 |
+| carry into exile | กวาดไปเป็นเชลย (L) / กวาดต้อนไปเป็นเชลย (B) / จับไปเป็นเชลย (R) | 15-18, 24, 25 |
+| fear the LORD (settlers) | ยำเกรง (L, B) / นมัสการ (R) | 17 |
+| book of the law | หนังสือธรรมบัญญัติ (L, B) / หนังสือคำสอนของ… (R) | 22, 23 |
+| pass through the fire | ลุยไฟ (L, B) / เผา…ในไฟเป็นเครื่องบูชา (R) | 16, 17, 21, 23 |
+| host of heaven | บริวารของฟ้าสวรรค์ (L, B) / ดวงอาทิตย์ ดวงจันทร์ และดวงดาว (R) | 17, 21, 23 |
+| mediums; spiritists | คนทรง; หมอผี, as in Deuteronomy 18 | 21, 23 |
+| captain of the guard | หัวหน้าทหารรักษาพระองค์ (L) / ผู้บัญชาการทหารรักษาพระองค์ (B) / หัวหน้าทหารยาม (R) | 25 |
+| Chaldeans | คนเคลเดีย (L, B) / ชาวบาบิโลน (R, in 25) | 24, 25 |
+| Nehushtan; Topheth | เนหุชทาน; โทเฟท | 18, 23 |
+| Amoz, father of Isaiah | อามอส, not อาโมส, which is the prophet Amos | 19, 20 |
+
+Questions for a reviewer:
+
+1. The kings of Assyria and Babylon take no royal words. Does มหาราช on the
+   lips of the Assyrian officer sit well beside that?
+2. Is เสนาบดีใหญ่ a fair Thai title for the Rabshakeh at Balanced?
+3. Zedekiah and Jehoiachin keep royal words as prisoners (25). Is that right?
+4. พระปิตุลา and อา (24:17) both mean a father's younger brother. Is the
+   precision welcome, or would ลุง or a looser phrase be safer?
+
+### 1 Chronicles
+
+Register: as in Samuel and Kings. Saul, David and Solomon take royal words at
+Literal and Balanced and plain ones at Readable; Solomon does so from 23:1. At
+Readable David is เขา, and he speaks as ข้าพเจ้า in public and พ่อ to Solomon.
+Hiram, Hadadezer, Tou and the kings of Ammon are plain at every level.
+
+Names follow Genesis to 2 Samuel, and Ezra and Nehemiah, where the same person
+or place appears. Where Chronicles spells a name differently from Samuel or
+Kings (Araunah and Ornan, Hadoram and Joram), the Thai keeps the difference.
+
+| English | Thai | Where |
+| --- | --- | --- |
+| sons of X | บุตรชายของ…คือ (L, B) / ลูกชายของ…คือ (R) | 1-9 |
+| fathered, father of | ให้กำเนิด (L) / เป็นบิดาของ (B) / เป็นพ่อของ (R); of a town, ผู้ก่อตั้งเมือง (R) | 1-9 |
+| X son of Y | บุตรของ (L) / บุตร (B) / ลูกของ (R) | throughout |
+| heads of fathers' houses | หัวหน้าตระกูล (L) / หัวหน้าครอบครัว (B) / ผู้นำครอบครัว (R) | throughout |
+| enrolled by genealogy | ขึ้นทะเบียนในลำดับวงศ์ (L) / ลงทะเบียนในลำดับวงศ์ (B) / มีชื่ออยู่ในบันทึกครอบครัว (R) | 4-9 |
+| mighty men of valor | ทแกล้วทหารผู้มีกำลัง (L) / นักรบกล้าหาญ (B) / นักรบที่กล้าหาญ (R) | 5, 7-9, 12, 26 |
+| the Three; the Thirty | กลุ่มสามคน; กลุ่มสามสิบคน, as 2 Samuel 23 | 11, 12, 27 |
+| burst out against | ทะลวง (L) / พุ่งเข้าใส่ (B, R) | 13, 15 |
+| build you a house (dynasty) | สร้างวงศ์วานให้ (L, B) / สร้างบ้านให้…คือครอบครัวกษัตริย์ (R) | 17 |
+| divisions (of priests, Levites, troops) | กอง (L, B) / กลุ่ม, กองทหาร (R) | 23-28 |
+| cast lots | จับสลาก | 24-26 |
+| prophesy with music | เผยพระวจนะด้วย…พิณ | 25 |
+| alamoth; sheminith | อาลาโมท; เชมินิท (L, B) / เสียงสูง; “ที่แปด” (R) | 15 |
+| harp; lyre; cymbals | พิณใหญ่; พิณเขาคู่; ฉาบ | 13, 15, 16, 25 |
+| mercy seat | พระที่นั่งกรุณา (L, B) / ฝาหีบทองคำ (R) | 28 |
+| the Parbar; Shallecheth Gate | ปารบาร์; ประตูชัลเลเคท | 26 |
+| daric | ดาริค, as in Ezra | 29 |
+| Satan | ซาตาน, as in the New Testament | 21 |
+
+Weights are given in kilograms and tonnes at Balanced and Readable, with the
+talents behind the units setting.
+
+Questions for a reviewer:
+
+1. Long lists keep นักรบกล้าหาญ and บุตรชายของ every time. Is that readable
+   enough at Balanced, or should some lists be broken up?
+2. At Readable David is เขา. 2 Samuel mixes ท่าน and เขา. Which should win?
+3. Does พุ่งเข้าใส่ for God bursting out against Uzzah (13:11) sound right, or
+   too physical?
+4. พระราชวัง for the temple as God's palace (29:1, 29:19) follows the source.
+   Will a reader take it for the king's own palace?
+
+### 2 Chronicles
+
+Register: as in Kings and 1 Chronicles. All the kings of Israel and Judah take
+royal words at Literal and Balanced and plain ones at Readable, where Solomon is
+ท่าน and the later kings are เขา. Foreign kings are plain at every level, except
+Cyrus, who follows Ezra 1. Where Chronicles repeats Kings, the Thai repeats the
+Thai of Kings and changes only what the Hebrew changes.
+
+| English | Thai | Where |
+| --- | --- | --- |
+| temple of the LORD | พระนิเวศของ + the name (L, B) / พระวิหารของ + the name (R) | throughout |
+| breach of faith, unfaithful | ละเมิดความสัตย์ซื่อ (L) / ไม่ซื่อสัตย์ (B, R) | 12, 26, 28-30, 33, 36 |
+| seek the LORD | แสวงหา | throughout |
+| humble oneself | ถ่อมตัวลง; of kings, ถ่อมพระองค์ลง (L, B) | 7, 12, 30, 32-34, 36 |
+| seer | ผู้เห็นนิมิต | throughout |
+| princes, officials (of Judah) | พวกเจ้านาย (L, B) / พวกผู้นำ (R) | throughout |
+| divisions of the priests | เวร (L, B) / กลุ่ม (R) | 5, 8, 23, 31, 35 |
+| fill the hand | เติมมือให้เต็ม (L) / ถวายตัว (B) / มอบตัว (R) | 29 |
+| sin offering | เครื่องบูชาไถ่บาป | 29 |
+| peace offerings | สันติบูชา (L) / สามัคคีบูชา (B, R) | 7, 29-31, 33 |
+| keep the Passover | ถือปัสกา (L) / ฉลองปัสกา (B, R) | 30, 35 |
+| new moon | วันขึ้นหนึ่งค่ำ | 2, 8, 31 |
+| book of the law | หนังสือธรรมบัญญัติ (L, B) / หนังสือคำสอน (R) | 17, 34 |
+| prophetess | ผู้เผยพระวจนะหญิง | 34 |
+| rest (from war) | การพักสงบ | 14, 15, 20 |
+| laments | บทเพลงคร่ำครวญ (L) / เพลงคร่ำครวญ (B) / เพลงเศร้า (R) | 35 |
+
+Weights and measures are metric at Balanced and Readable, with the talents,
+cors and cubits behind the units setting.
+
+Questions for a reviewer:
+
+1. Is ปีสะบาโต (36:21) clear for the land's sabbaths, or does it need a note?
+2. Thai uses เวร for shifts of duty. Is it natural for the divisions of priests,
+   or does it bring to mind เวรกรรม?
+3. Jehoshaphat calls the judges and the people พวกท่าน, while other kings say
+   พวกเจ้า. Is the difference welcome?
+
+### Job
+
+Register: Job and his friends say ข้าพเจ้า at Literal and Balanced and ฉัน at
+Readable. The friends call Job ท่าน and he calls them พวกท่าน. Job says
+ข้าพระองค์ to God at every level, and God calls Job เจ้า. The speeches have no
+quotation marks round them, as in the English; only words quoted inside a
+speech do.
+
+| English | Thai | Where |
+| --- | --- | --- |
+| the satan, the Accuser | ซาตาน (L) / ผู้กล่าวหา (B, R) | 1-2 |
+| sons of God | บุตรทั้งหลายของพระเจ้า (L, B) / ชาวสวรรค์ (R) | 1-2, 38 |
+| blameless | ไร้ที่ติ | throughout |
+| integrity | ความไร้ที่ติ (L) / ความสุจริต (B) / ความซื่อตรง (R) | 2, 27, 31 |
+| mortal | มนุษย์ผู้ต้องตาย (L, B) / มนุษย์ (R) | throughout |
+| godless | คนที่ไม่นับถือพระเจ้า (L, B) / คนที่ไม่สนใจพระเจ้า (R) | throughout |
+| curse (God) | แช่ง | 1-2 |
+| wisdom | สติปัญญา (L, B) / ปัญญา (R) | throughout |
+| Sheol | แดนคนตาย (L, B) / หลุมศพ (R) | throughout |
+| the pit | หลุม (L) / หลุมลึก (B) / หลุมศพ (R) | 33 |
+| deep darkness | ความมืดทึบ (L) / เงามืดมน (B) / ความมืด (R) | throughout |
+| redeemer | พระผู้ไถ่ (L, B) / ผู้ที่จะปกป้องฉัน (ผู้ไถ่ของฉัน) (R) | 19 |
+| fear of the Lord | ความยำเกรงองค์พระผู้เป็นเจ้า | 28 |
+| Bear, Orion, Pleiades | ดาวหมี, ดาวไถ, ดาวลูกไก่ | 9, 38 |
+| Behemoth, Leviathan | เบเฮโมท, เลวีอาธาน | 3, 40-41 |
+| Abaddon | อาบัดโดน (L, B) / ที่แห่งความพินาศ (R) | 26, 28, 31 |
+| lotus | พุทราน้ำ (L, B) / พุทรามีหนาม (R) | 40 |
+
+Chapters 40 and 41 follow the Hebrew verse numbers.
+
+Questions for a reviewer:
+
+1. Does ผู้กล่าวหา (B, R) work for the satan, or will Thai readers look for ซาตาน?
+2. ดาวไถ and ดาวลูกไก่ are the Thai names for Orion's belt and the Pleiades.
+   Are they welcome in Job, or too local?
+3. The friends say ท่าน to Job even when they accuse him. Is that too polite for
+   the sharper speeches?
+4. พุทราน้ำ for the lotus bush (40:21-22) is a description. Is there a better name?
+
+### Psalms
+
+Register: the psalmist says ข้าพระองค์ to God and ข้าพเจ้า about God or to
+people, at every level, and changes when the Hebrew changes. Speaking to
+himself, to enemies or to things he says ข้า at Literal and Balanced and ฉัน at
+Readable. Psalm 45 speaks to the king as พระองค์ at every level.
+เสลาห์ stays at every level. Titles are translated and numbered as in the
+Hebrew, so a long title is verse 1.
+
+| English | Thai | Where |
+| --- | --- | --- |
+| happy, blessed (of a person) | ความสุขมีแก่… (L) / …ก็เป็นสุขจริง (B) / ชีวิตดีจริง ๆ สำหรับ… (R) | throughout |
+| bless (God) | สาธุการแด่ (L, B) / สรรเสริญ (R) | throughout |
+| praise the LORD (Hallelu Yah) | จงสรรเสริญ + the divine name span, พระยาห์ as the alternative | 104-150 |
+| his loyal love lasts forever | ความรักมั่นคงของพระองค์ดำรงเป็นนิตย์ (L) / ความรักอันซื่อสัตย์ของพระองค์คงอยู่ตลอดกาล (B) / …อยู่ตลอดไป (R) | 106, 107, 118, 136 |
+| take refuge | ลี้ภัย (L) / ยึด…เป็นที่พักพิง (B) / วิ่งมาหา…เพื่อความปลอดภัย (R) | throughout |
+| rock | ศิลา | throughout |
+| Most High | องค์ผู้สูงสุด (L, B) / พระเจ้าผู้ทรงอยู่เหนือทุกสิ่ง (R) | throughout |
+| anointed (king) | ผู้ที่พระองค์ทรงเจิมไว้ (L, B) / กษัตริย์ที่พระองค์ทรงเลือก (R) | throughout |
+| the wicked, the righteous | คนอธรรม, คนชอบธรรม (L, B) / คนชั่ว, คนที่ทำถูกต้อง (R) | throughout |
+| faithful ones | ผู้ภักดี (L) / คนที่ภักดี (B) / คนที่ซื่อสัตย์ (R) | throughout |
+| horn | เขาสัตว์ (L, B) | throughout |
+| psalm, song, maskil | เพลงสดุดี, บทเพลง, มัสคิล (L, B) / เพลง, เพลง, เพลงสำหรับสอน (R) | titles |
+| for the music director | สำหรับหัวหน้านักดนตรี | titles |
+| song of ascents | บทเพลงแห่งการขึ้นไป (L) / บทเพลงขณะขึ้นไป (B) / เพลงสำหรับเดินทางขึ้นไปเยรูซาเล็ม (R) | 120-134 |
+| harp, lyre, tambourine | พิณใหญ่, พิณเขาคู่ (R พิณเล็ก), รำมะนา | throughout |
+
+Psalm 119 uses one fixed word for each of its eight words:
+
+| English | Literal and Balanced | Readable |
+| --- | --- | --- |
+| instruction | ธรรมบัญญัติ | คำสอน |
+| testimonies | พระโอวาท | สิ่งที่พระองค์ทรงประกาศ |
+| precepts | ข้อบังคับ | คำชี้แนะ |
+| commands | พระบัญญัติ | คำสั่ง |
+| statutes | กฎเกณฑ์ | กฎหมาย |
+| judgments | คำตัดสิน | คำตัดสิน |
+| word | พระวจนะ | พระวจนะ |
+| saying | พระดำรัส (B also พระสัญญา) | สิ่งที่พระองค์ตรัส, คำสัญญา |
+
+Questions for a reviewer:
+
+1. Is the change between ข้าพเจ้า and ข้าพระองค์ inside one psalm (such as 23)
+   natural, or should a whole psalm keep one?
+2. Does ชีวิตดีจริง ๆ สำหรับ… (R) sound right for "blessed is the one"?
+3. 110:1 has เจ้านายของข้าพเจ้า where Matthew 22:44 has
+   องค์พระผู้เป็นเจ้าของข้าพเจ้า. Should the psalm have a note that says so?
+4. Is พระโอวาท a good word for "testimonies" in Psalm 119?
+
+### Proverbs
+
+Register: the father calls himself พ่อ and his son ลูก. "My son" is
+ลูกของพ่อเอ๋ย at Literal and ลูกเอ๋ย at Balanced and Readable. "You" is เจ้า at
+Literal and Balanced. At Readable it is ลูก where the father speaks and ท่าน in
+the general sayings. Wisdom is นาง (L, B) or เธอ (R) and calls herself ข้า (L,
+B) or ฉัน (R). Sayings that the Hebrew repeats keep one wording at Literal.
+
+| English | Thai | Where |
+| --- | --- | --- |
+| proverb | สุภาษิต | throughout |
+| wisdom | สติปัญญา (L, B) / ปัญญา (R) | throughout |
+| knowledge; understanding | ความรู้; ความเข้าใจ | throughout |
+| discretion | วิจารณญาณ (L) / ความคิดรอบคอบ (B) / ความคิดที่ดี (R) | throughout |
+| discipline | การตีสอน (L, B) / คำตักเตือน (R) | throughout |
+| rebuke | คำว่ากล่าว (L) / คำตักเตือน (B, R) | throughout |
+| fool; folly | คนโง่; ความโง่เขลา (L), ความโง่ (B, R) | throughout |
+| mocker | คนเยาะเย้ย (L, B) / คนที่ชอบล้อเลียนคนอื่น (R) | throughout |
+| simple, naive | คนรู้น้อย (L) / คนไร้เดียงสา (B) / คนที่เชื่อทุกอย่าง (R) | throughout |
+| sluggard | คนเกียจคร้าน (L, B) / คนขี้เกียจ (R) | throughout |
+| prudent | คนรอบคอบ (L, B) / คนมีปัญญา (R) | throughout |
+| lacking sense | ขาดสำนึก (L) / ไร้ความคิด (B) / ไม่มีความคิด (R) | throughout |
+| upright | คนเที่ยงตรง (L, B) / คนดี (R) | throughout |
+| integrity | ความไร้ที่ติ (L) / สุจริต (B) / ซื่อตรง (R) | throughout |
+| abomination to the LORD | สิ่งน่าสะอิดสะเอียน (L) / ทรงรังเกียจ (B) / ทรงเกลียด (R) | throughout |
+| fear of the LORD | ความยำเกรง (L, B) / การให้เกียรติด้วยความยำเกรง (R) | throughout |
+| strange woman; foreign woman | หญิงแปลกหน้า; หญิงต่างด้าว (L) / หญิงที่ไม่ใช่ของเจ้า; หญิงคนนอก (B) | 2-7, 20-27 |
+| fountain of life | น้ำพุแห่งชีวิต (L) / ตาน้ำแห่งชีวิต (B) | 10-16 |
+| tree of life | ต้นไม้แห่งชีวิต | 3, 11, 13, 15 |
+| stand surety | ค้ำประกัน | throughout |
+| Sheol; Abaddon | แดนคนตาย; อาบัดโดน (L), แดนพินาศ (B) | 15, 27 |
+| oracle | คำพยากรณ์ (L, B) | 30-31 |
+| rock badger | ตัวไฮแรกซ์ | 30 |
+| Agur, Jakeh, Ithiel, Ucal, Lemuel | อากูร์, ยาเคห์, อิธีเอล, อูคาล, เลมูเอล | 30-31 |
+
+Questions for a reviewer:
+
+1. Is คนไร้เดียงสา (B) right for the simple, or does it sound too innocent?
+2. Does ท่าน at Readable read well in the general sayings, or is no pronoun better?
+3. Is ตัวไฮแรกซ์ known to readers, or should 30:26 describe the animal?
+4. Is ตุ๊กแก right for the lizard of 30:28, or is จิ้งจก closer?
+
+### Isaiah
+
+Register: God says เรา, to the people เจ้าทั้งหลาย (L) or พวกเจ้า (B, R). The
+prophet says ท่านทั้งหลาย (L) or พวกท่าน (B, R) to them. A city or land that is
+spoken to is เจ้า, and a city spoken of is นาง (L) or เธอ (B, R). The servant of
+the songs is ท่าน and speaks as ข้าพเจ้า. Lines that Isaiah repeats keep one
+wording at Literal (for example 11:9 and 65:25; 40:10 and 62:11; 49:18 and 60:4).
+
+| English | Thai | Where |
+| --- | --- | --- |
+| Holy One of Israel | องค์บริสุทธิ์แห่งอิสราเอล | throughout |
+| Mighty One of Jacob | องค์ผู้ทรงฤทธิ์ของยาโคบ | 49, 60 |
+| oracle | คำพยากรณ์ (L, B) / ข่าวสาร (R) | 13-23 |
+| instruction (torah) | คำสอน | throughout |
+| woe | วิบัติ (L, B) / น่าสังเวช (R) | throughout |
+| justice; righteousness | ความยุติธรรม; ความชอบธรรม | throughout |
+| remnant | คนที่เหลืออยู่ | 10-11, 37 |
+| daughter of Zion | ธิดาแห่งศิโยน (L, B) / ชาวศิโยน (R) | throughout |
+| signal flag | ธงสัญญาณ (L, B) / ธง (R) | throughout |
+| Sheol | แดนคนตาย (L, B) / หลุมศพ (R) | 5, 14, 28, 38, 57 |
+| highway | ทางหลวง (L) / ถนนหลวง (B) / ถนนใหญ่ (R) | 11, 19, 35, 40, 62 |
+| comfort | ปลอบโยน (L) / เล้าโลมใจ (B) / ปลอบใจ (R) | 40-66 |
+| Redeemer | พระผู้ไถ่ | 41-63 |
+| the first and the last | เบื้องต้น; เบื้องปลาย | 44, 48 |
+| carved image; cast image | รูปแกะสลัก; รูปหล่อ | 30, 40-48 |
+| everlasting covenant | พันธสัญญานิรันดร์ (L) | 24, 55, 61 |
+| Seraphim | เสราฟิม | 6 |
+| Leviathan; Rahab | เลวีอาธาน; ราหับ | 27; 30, 51 |
+| Immanuel | อิมมานูเอล | 7-8 |
+| Maher-shalal-hash-baz | มาเฮอร์ชาลาลฮัชบัส | 8 |
+| Ariel | อารีเอล | 29 |
+| Cyrus; Bel; Nebo | ไซรัส; เบล; เนโบ | 44-46 |
+| Jeshurun; Sinim | เยชูรูน; สินิม | 44; 49 |
+| Hephzibah; Beulah | เฮฟซีบาห์; บิวลาห์ (L) | 62 |
+| Gad; Meni | กาด; เมนี | 65 |
+
+Questions for a reviewer:
+
+1. Is ท่าน the right pronoun for the servant in 42, 49, 50 and 52-53?
+2. Does น่าสังเวช … จริง ๆ at Readable carry the threat in "woe", or only pity?
+3. Should 7:14 have a note that Matthew 1:23 uses the word for a virgin?
+4. Are สนจูนิเปอร์, ต้นเอล์ม and ต้นบ็อกซ์ (41:19, 60:13) known to readers?
+
+### Jeremiah
+
+Register: Jeremiah says ข้าพเจ้า of himself at every level and ข้าพระองค์ to
+God. God calls him เจ้า; kings and officials call him ท่าน or เจ้า. Kings of
+Israel and Judah are royal at Literal and Balanced in the narration and plain at
+Readable; Nebuchadrezzar and other foreign kings are plain at every level. A
+land or city spoken of as a woman is นาง (L) or เธอ (B, R). The two spellings
+Nebuchadrezzar and Nebuchadnezzar are kept apart as in the Hebrew.
+
+| English | Thai | Where |
+| --- | --- | --- |
+| the word of the LORD came to me | พระวจนะของ… มาถึงข้าพเจ้า (L, B) / … ประทานข่าวสารนี้แก่ข้าพเจ้า (R) | throughout |
+| days are coming | วันเวลากำลังมาถึง (L) / วันนั้นกำลังมา (B) / จะถึงเวลา (R) | 7-51 |
+| restore the fortunes | ให้…กลับสู่สภาพดี (L, B) / ทำให้ทุกอย่างดีสำหรับ…อีกครั้ง (R) | 29-33, 48-49 |
+| Branch of David | หน่ออันชอบธรรม (L, B) / หน่อที่ชอบธรรม (R) | 23, 33 |
+| new covenant | พันธสัญญาใหม่ | 31 |
+| terror on every side | ความหวาดกลัวรอบด้าน (L) / ความหวาดผวาทุกด้าน (B) / ความน่ากลัวรอบด้าน (R) | 6, 20, 46, 49 |
+| disaster | หายนะ | throughout |
+| horror; hissing | น่าสยดสยอง (L, B) / น่ากลัว (R); ที่เย้ยหยัน (L) | 18-51 |
+| reproach; curse | ที่เยาะเย้ย (L) / ที่อัปยศ (B); คำแช่ง | 24-49 |
+| remnant | คนที่เหลืออยู่ | throughout |
+| queen of heaven | เจ้าแม่แห่งฟ้าสวรรค์ (L, B) / ราชินีแห่งท้องฟ้า (R) | 7, 44 |
+| Chaldeans | คนเคลเดีย (L, B) / ชาวบาบิโลน (R) | 21-52 |
+| hand over | มอบไว้ในมือของ (L) / ยกให้ (B) / ส่งให้ (R) | 20-46 |
+| seek the life of | แสวงหาชีวิตของ (L) / หมายเอาชีวิต (B) / ต้องการฆ่า (R) | 11-49 |
+| captain of the guard | หัวหน้าทหารรักษาพระองค์ (L) / ผู้บัญชาการทหารรักษาพระองค์ (B) / หัวหน้าทหารยาม (R) | 39-43, 52 |
+| Sheshach | เชชัค | 25, 51 |
+| Coniah; Jeconiah; Jehoiachin | โคนิยาห์; เยโคนิยาห์; เยโฮยาคีน | 22-29, 52 |
+| Rechabites | คนเรคาบ | 35 |
+
+Questions for a reviewer:
+
+1. Does ภาระ in 23:33-38 work for the play on "burden", or does it need a note?
+2. Is เจ้าแม่ the right word for the goddess in 7:18 and 44:17-25?
+3. Is ล่อลวง (L) in 20:7 too strong for what Jeremiah says to God?
+4. Should 25:26 and 51:41 have a note that Sheshach is a cipher for Babylon?
+
+### Ezekiel
+
+Register: Ezekiel says ข้าพเจ้า of himself at every level and ข้าพระองค์ to God,
+who calls him เจ้า. Kings of Israel and Judah are plain when God speaks of them;
+foreign kings are plain at every level. Jerusalem, Samaria and Tyre as women are
+นาง (L) or เธอ (B, R). The man with the measuring reed in chapters 40-48 is
+เขา, not royal. The cubit there is the long one, 52.5 cm, so the metric figures
+differ from those in Kings.
+
+| English | Thai | Where |
+| --- | --- | --- |
+| son of man | บุตรมนุษย์ | throughout |
+| you will know that I am the LORD | เจ้าทั้งหลาย / พวกเจ้าจะรู้ว่าเราคือ… | throughout |
+| rebellious house | see 2:5-8 for the wording of each level | 2-24, 44 |
+| living creatures; cherubim | สิ่งมีชีวิต; เครูบ | 1, 3, 9-11, 41 |
+| chrysolite | คริโซไลต์ | 1, 10, 28 |
+| filthy idols | รูปเคารพ (B, R), with a stronger phrase at L | 6-44 |
+| watchman | คนยาม (L) / คนเฝ้ายาม (B, R) | 3, 33 |
+| everlasting covenant | พันธสัญญานิรันดร์ | 16, 37 |
+| new heart; heart of flesh | ใจใหม่; ใจเนื้อ | 11, 18, 36 |
+| proverb; parable | สุภาษิต, คำพังเพย; คำอุปมา | 12-24 |
+| lewdness | ความลามก (L, B) / เรื่องลามกน่าอาย (R) | 16-24 |
+| lament | เพลงคร่ำครวญ (L, B) / เพลงงานศพ (R) | 19, 26-32 |
+| the pit | หลุมลึก | 26-32 |
+| prince | เจ้านาย (L, B) / ผู้ปกครอง (R) | throughout |
+| Gog; Magog; Hamon-gog | โกก; มาโกก; ฮาโมนโกก | 38-39 |
+| measuring reed | ไม้วัด | 40-42 |
+| alcove; jamb; porch | คูหา (L, B) / ห้องเล็ก (R); เสาข้าง; มุข | 40-41 |
+| separate area | บริเวณที่กันไว้ | 41-42 |
+| holy portion | ส่วนถวายอันบริสุทธิ์ (L) / ส่วนบริสุทธิ์ (B) / พื้นที่บริสุทธิ์ (R) | 45, 48 |
+| sons of Zadok | บุตรหลานของศาโดก (L) / เชื้อสายศาโดก (B) / ลูกหลานของศาโดก (R) | 40-48 |
+
+Questions for a reviewer:
+
+1. Is the language for the two unfaithful women in chapters 16 and 23 plain
+   enough without being coarse for reading aloud?
+2. Do เจ้านาย (L, B) and ผู้ปกครอง (R) work for the prince of chapters 44-48?
+3. Is คูหา clear for the recesses in the gates, or is ห้องเล็ก better at every level?
+4. Does ลมหายใจ in 37:1-14 carry the link with the Spirit well enough?
