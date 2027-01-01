@@ -160,6 +160,16 @@ class StudyTranslationTest(unittest.TestCase):
             self.assertEqual(list(todo), [("3", 16, 18)])
             self.assertTrue(outline)
 
+    def test_german_notes_print_paired_quotation_marks(self):
+        # German is stored with straight quotes, which the site turns into
+        # low-high ones; marks stored already curled come out wrong.
+        for path in sorted((ROOT / "data" / "study" / "de").glob("*.json")):
+            for chapter in json.loads(path.read_text(encoding="utf-8"))["notes"]:
+                for n in build_site.chapter_study(path.stem, int(chapter), "de"):
+                    for text in (n["title"], n["text"]):
+                        self.assertEqual(text.count("\u201e"), text.count("\u201c"),
+                                         f"{path.stem} {chapter}:{n['start']}: {text}")
+
     def test_import_refuses_english_and_lost_references(self):
         _, errors = study_notes.build("es", "JHN", study_notes.export("es", "JHN", everything=True))
         self.assertTrue(any("still in English" in e for e in errors))

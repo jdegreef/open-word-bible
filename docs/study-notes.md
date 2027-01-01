@@ -104,6 +104,8 @@ English, and the next export lists it again. A stale outline is left out.
   level: the same views, the same caution, nothing added or dropped.
 - **Quote the language's own Balanced wording**, not a translation of the
   English quotation. Where the English quotes a verse, look the verse up.
+  German notes are stored with straight quotes (`"`), like its verses: the
+  site prints them as low-high ones.
 - **Keep every reference**, with the book named as `data/books.json` names
   it. Import refuses a note that lost or gained one.
 - **Adapt what only an English reader needs.** "Older English Bibles have
