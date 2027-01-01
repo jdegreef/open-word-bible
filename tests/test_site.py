@@ -825,8 +825,8 @@ class SiteTest(unittest.TestCase):
         self.assertIn('href="/mat/6/25-34/"', page)
         # Some topics open with a plain answer, or are titled as the question asked.
         self.assertIn('<p class="dek">The Bible speaks to anxiety', page)
-        self.assertIn("<title>What is the gospel?", self.page("topics/the-gospel"))
-        self.assertIn("<title>What does the Bible say about lust?", self.page("topics/lust"))
+        self.assertIn("<title>What is the gospel?", (self.out / "topics/the-gospel/index.html").read_text(encoding="utf-8"))
+        self.assertIn("<title>What does the Bible say about lust?", (self.out / "topics/lust/index.html").read_text(encoding="utf-8"))
         for vid in build_site.SEARCHED_VERSES:
             self.assertIn(vid, build_site.verse_page_ids())
         for topic in build_site.TOPICS:
