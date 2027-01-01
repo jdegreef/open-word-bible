@@ -118,6 +118,13 @@ class ArticlesTest(unittest.TestCase):
         first = min(self.articles, key=lambda a: a["order"])
         self.assertIn(build_site.article_url(first), home)
 
+    def test_tables(self):
+        page = build_site.article_html("| A | B |\n|---|---|\n| *x* | y & z |")
+        self.assertIn('<th scope="col">A</th><th scope="col">B</th>', page)
+        self.assertIn('<tr><th scope="row"><em>x</em></th><td>y &amp; z</td></tr>', page)
+        with self.assertRaises(SystemExit):
+            build_site.article_html("| A | B |\n|---|---|\n| only one |")
+
     def test_menu_titles_are_shorter_than_titles(self):
         # nav_title is a short title for the header menu, in every language.
         for lang in build_site.LANGUAGES:

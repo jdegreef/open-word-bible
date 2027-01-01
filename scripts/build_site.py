@@ -9706,9 +9706,24 @@ def article_verses(cited, lang):
 _EM_WORD = r"A-Za-z0-9_\u00aa-\u2fff\ua000-\uabff\ud7b0-\uffff"
 
 
+def _article_table(lines, inline):
+    """A Markdown table (a | header row |, a |---| row, then body rows; no
+    escaped pipes). The first cell of a row is its heading. It scrolls
+    sideways on a narrow screen, so the wrapper takes keyboard focus."""
+    rows = [[c.strip() for c in line.strip().strip("|").split("|")] for line in lines]
+    if len(rows) < 3 or any(not re.fullmatch(r":?-+:?", c) for c in rows[1]) or len({len(r) for r in rows}) != 1:
+        raise SystemExit(f"article table is malformed: {lines[0]}")
+    head = "".join(f'<th scope="col">{inline(c)}</th>' for c in rows[0])
+    body = "".join(f'<tr><th scope="row">{inline(r[0])}</th>' + "".join(f"<td>{inline(c)}</td>" for c in r[1:]) + "</tr>"
+                   for r in rows[2:])
+    label = html.escape(", ".join(rows[0]))
+    return (f'<div class="table-scroll article-table" role="group" aria-label="{label}" tabindex="0"><table><thead><tr>{head}</tr></thead>'
+            f"<tbody>{body}</tbody></table></div>")
+
+
 def article_html(text, toc=None, lang="en", text_language="en", cited=None):
     """Markdown for articles: ## and ### headings, paragraphs, - lists,
-    > quotes, **bold**, *italic*, [links](url), and placeholders that pull
+    | tables |, > quotes, **bold**, *italic*, [links](url), and placeholders that pull
     Greek and Hebrew words ({{GREEK:..}}, {{HEBREW:..}}, {{LEMMA:..}}) and our own translation
     ({{OWB:..}}) from the data, so none of it is typed by hand. The text is
     in text_language, on a page in lang: links to the site go to its pages
@@ -9767,6 +9782,8 @@ def article_html(text, toc=None, lang="en", text_language="en", cited=None):
                 cur.append(line[2:] if line.startswith("- ") else line.strip())
             items.append(" ".join(cur))
             out.append("<ul>" + "".join(f"<li>{inline(i)}</li>" for i in items) + "</ul>")
+        elif lines[0].startswith("|"):
+            out.append(_article_table(lines, inline))
         elif lines[0].startswith(">"):
             body = " ".join(line.lstrip(">").strip() for line in lines)
             out.append(_quote_figure(body, inline(body), lang, text_language))
