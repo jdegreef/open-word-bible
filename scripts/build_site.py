@@ -666,6 +666,14 @@ HUB_LD = {"/articles/": "/articles/", "/terms/": "/terms/", "/stories/": "/stori
           "/quotations/": "/", "/sayings/": "/", "/timeline/": "/", "/lectionary/": "/"}
 
 
+def seo_title(lang, path):
+    """An index page's title as people search for it. {year} is the year
+    readers are planning for: next year's from the middle of November, when
+    searches for "Bible reading plan 2027" start."""
+    year = (datetime.date.today() + datetime.timedelta(days=46)).year
+    return catalog(lang)["seo_titles"][path].replace("{year}", str(year))
+
+
 def page(lang, title, body, path=None, current="", description="", card="site", card_alt=None,
          translated=LANGUAGES, unlisted=None, head="", alternates=None, indexed=True, og=None, foot="",
          slim_footer=False, body_class=""):
@@ -694,7 +702,7 @@ def page(lang, title, body, path=None, current="", description="", card="site", 
         # reading plans"), where its heading stays the short name.
         if path in HUB_LD and "CollectionPage" not in body:
             body += collection_ld(lang, title, path, body, within=HUB_LD[path])
-        title = catalog(lang)["seo_titles"][path]
+        title = seo_title(lang, path)
     full_title = f"{title} · {SITE_NAME}" if title != SITE_NAME else SITE_NAME
     description = description or t(lang, "meta.description")
     meta = ""
@@ -3586,8 +3594,9 @@ def verse_of_the_day_ids():
 def verse_page_ids():
     """The verses that have a page, once each, in Bible order: the verses
     of the day, the verses with a footnoted meaning decision, the verses of
-    the named passages and the most cited verses (famous_verse_ids)."""
-    found = set(verse_of_the_day_ids()) | famous_verse_ids()
+    the named passages, the most cited verses (famous_verse_ids) and the
+    verses people search for that none of these has (SEARCHED_VERSES)."""
+    found = set(verse_of_the_day_ids()) | famous_verse_ids() | {vid for vid in SEARCHED_VERSES if verse_records(vid)}
     for book, chapter in chapters():
         for r in chapter_records(book, chapter):
             if any(d["layer"] == "meaning" and d.get("footnote") for d in r["decisions"]):
@@ -3599,6 +3608,9 @@ def verse_page_ids():
 # page of their own: the cross-reference count stands in for how often a
 # verse is looked up (Matthew 5:3, Luke 15:11 had no page).
 FAMOUS_VERSES = 1500
+# Verses with many searches a month (the keyword list of 1 January 2027)
+# that cross-references seldom point to.
+SEARCHED_VERSES = ("NUM.31.17", "NUM.31.18", "ECC.10.2", "SNG.4.7", "MAT.12.31", "MAT.12.32", "ROM.3.23")
 _XREF_START = re.compile(r"([1-3A-Z][A-Z0-9]{2})\.(\d+)\.(\d+)")
 
 
@@ -4010,7 +4022,9 @@ def topic_markdown(topic, lang="en"):
     """A topic page as Markdown: what the Bible says about it, passage by
     passage, in the Balanced text."""
     name = topic["names"][lang]
-    out = [f"# {topic_text(lang, 'page_title', name)} ({SITE_NAME}, draft)", "",
+    answer = topic_answer(topic, lang)
+    out = [f"# {topic_title(topic, lang)} ({SITE_NAME}, draft)", "",
+           *([entry_plain(answer, lang), ""] if answer else []),
            topic_text(lang, "dek", name, n=len(topic["passages"])), ""]
     for ref in topic["passages"]:
         book, chapter, vids = topic_passage(ref)
@@ -4328,6 +4342,17 @@ def topic_name(topic, lang):
     return name[:1].upper() + name[1:]
 
 
+def topic_title(topic, lang):
+    """A topic page's title and heading: its own, worded as people ask
+    ("What is the gospel?"), or "Bible verses about anxiety"."""
+    return topic.get("titles", {}).get(lang) or topic_text(lang, "page_title", topic["names"][lang])
+
+
+def topic_answer(topic, lang):
+    """The plain answer that opens a topic's page, in an entry's markup, or ""."""
+    return topic.get("answer", {}).get(lang, "")
+
+
 def topic_text(lang, key, name, **values):
     """The topics catalog's text key about a topic named name. Russian's
     "о" becomes "об" before a vowel ("об одиночестве"), as the catalog
@@ -4366,7 +4391,8 @@ def topic_page(topic, lang="en"):
     esc = html.escape
     ui = catalog(lang)["topics"]
     name = topic["names"][lang]
-    title = topic_text(lang, "page_title", name)
+    title = topic_title(topic, lang)
+    answer = topic_answer(topic, lang)
     items = []
     for ref in topic["passages"]:
         book, chapter, vids = topic_passage(ref)
@@ -4391,7 +4417,8 @@ def topic_page(topic, lang="en"):
 <header class="article-head">
 <p class="eyebrow"><a href="{url(lang, topic_url())}">{ui["title"]}</a></p>
 <h1>{esc(title)}</h1>
-<p class="dek">{esc(topic_text(lang, "dek", name, n=len(topic["passages"])))}</p>
+{f'<p class="dek">{entry_text(answer, lang)}</p>' if answer else ""}
+<p class="{"fine" if answer else "dek"}">{esc(topic_text(lang, "dek", name, n=len(topic["passages"])))}</p>
 <p class="notice">{ui["draft"]}</p>
 </header>
 <ol class="topic-passages">{"".join(items)}</ol>
@@ -4401,7 +4428,8 @@ def topic_page(topic, lang="en"):
 """
     first = verse_levels(topic_passage(topic["passages"][0])[2][0], lang).get("B", "")
     return page(lang, title, body, path=topic_url(topic), current="/read/", head=markdown_alternate(topic_url(topic), lang),
-                description=shorten(f'{topic_text(lang, "dek", name, n=len(topic["passages"]))} {first}'),
+                description=(shorten(entry_plain(answer, lang), 320) if answer else
+                             shorten(f'{topic_text(lang, "dek", name, n=len(topic["passages"]))} {first}')),
                 translated=topic_languages(topic["id"]), og=[("og:type", "article")])
 
 

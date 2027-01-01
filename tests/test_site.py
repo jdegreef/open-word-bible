@@ -823,8 +823,17 @@ class SiteTest(unittest.TestCase):
         self.assertIn('href="/topics/anxiety/"', (self.out / "topics/index.html").read_text(encoding="utf-8"))
         # A passage with a named page of its own links there.
         self.assertIn('href="/mat/6/25-34/"', page)
+        # Some topics open with a plain answer, or are titled as the question asked.
+        self.assertIn('<p class="dek">The Bible speaks to anxiety', page)
+        self.assertIn("<title>What is the gospel?", self.page("topics/the-gospel"))
+        self.assertIn("<title>What does the Bible say about lust?", self.page("topics/lust"))
+        for vid in build_site.SEARCHED_VERSES:
+            self.assertIn(vid, build_site.verse_page_ids())
         for topic in build_site.TOPICS:
             self.assertEqual(topic["status"], "ai_draft")
+            for lang, answer in topic.get("answer", {}).items():
+                self.assertIn(lang, topic["names"])
+                self.assertNotIn("{", build_site.entry_text(answer, lang), topic["id"])
             for ref in topic["passages"]:
                 vids = build_site.topic_passage(ref)[2]
                 self.assertTrue(all(build_site.verse_records(v) for v in vids), ref)
@@ -2014,7 +2023,8 @@ class SearchMetadataTest(unittest.TestCase):
             self.assertIn('class="fine page-updated"', page)
 
     def test_index_pages_are_titled_as_searched(self):
-        for path, title in build_site.catalog("en")["seo_titles"].items():
+        for path in build_site.catalog("en")["seo_titles"]:
+            title = build_site.seo_title("en", path)
             index = self.out / path.strip("/") / "index.html"
             if index.is_file():
                 self.assertIn(f"<title>{html.escape(title)} · Open Word Bible</title>",
