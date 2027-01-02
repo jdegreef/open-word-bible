@@ -2422,9 +2422,20 @@ class EntityPagesTest(unittest.TestCase):
         page = self.page("names/david")
         self.assertIn("<h1>David</h1>", page)
         person = next(d for d in self.ld(page) if d["@type"] == "Person")
-        self.assertTrue(person["description"].startswith("Israel"))
+        # David has a full entry (data/entries/david.json): its answer describes him.
+        self.assertTrue(person["description"].startswith("David was Israel"))
         self.assertIn('<a href="/1sa/16/#v13">16</a>', page)
-        self.assertIn('<meta name="description" content="Israel', page)
+        self.assertIn('<meta name="description" content="David was Israel', page)
+
+    def test_person_without_an_entry(self):
+        # Described by the note on the reader's card.
+        path = "/names/solomon/"
+        self.assertNotIn(path, build_site.entries())
+        page = self.page("names/solomon")
+        person = next(d for d in self.ld(page) if d["@type"] == "Person")
+        self.assertTrue(person["description"].startswith("Son of David"))
+        self.assertIn('<a href="/2sa/12/#v24">12</a>', page)
+        self.assertIn('<meta name="description" content="Son of David', page)
 
     def test_place_and_its_names(self):
         # Jerusalem's Hebrew and Greek words share one page, with its point.
