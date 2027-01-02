@@ -138,9 +138,12 @@ class MorePagesTest(unittest.TestCase):
         self.assertTrue(links)
         for path in links:
             self.assertTrue((self.out / path.strip("/") / "index.html").exists(), path)
-        for path in re.findall(r'<li><a href="(/[^"#?]+/)"', self.read(hub_pages.CROSSREFS_PATH)
-                               + self.read(hub_pages.NOTES_PATH)):
-            self.assertTrue((self.out / path.strip("/") / "index.html").exists(), path)
+        for hub in (hub_pages.CROSSREFS_PATH, hub_pages.NOTES_PATH):
+            # Its own links, not the footer's.
+            links = re.findall(r'<li><a href="(/[^"#?]+/)"', self.read(hub).split("<main", 1)[1].split("</main>")[0])
+            self.assertTrue(links, hub)
+            for path in links:
+                self.assertTrue((self.out / path.strip("/") / "index.html").exists(), path)
         verses = json.loads(re.search(r'id="rv-data">(.*?)</script>', self.read(hub_pages.RANDOM_PATH), re.S)[1])
         for name, path, text in verses:
             self.assertTrue(name and text)
