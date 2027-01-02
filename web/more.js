@@ -814,6 +814,22 @@
     });
     load();
   })();
+  // ---- Random verse (/random-verse/) -----------------------------------------
+  (function () {
+    var verses = json("rv-data"), button = document.getElementById("rv-next");
+    if (!verses || !button) return;
+    var text = document.getElementById("rv-text"), ref = document.getElementById("rv-ref"), at = -1;
+    function next() {
+      var n = Math.floor(Math.random() * (verses.length - 1));
+      at = at >= 0 && n >= at ? n + 1 : n; // never the same verse twice running
+      ref.textContent = verses[at][0];
+      ref.href = verses[at][1];
+      text.textContent = verses[at][2];
+    }
+    button.hidden = false;
+    button.addEventListener("click", next);
+    next();
+  })();
   // ---- Bible stories (/stories/N/): larger text, remembered ------------------
   (function () {
     var story = document.getElementById("story"), button = document.getElementById("story-size");

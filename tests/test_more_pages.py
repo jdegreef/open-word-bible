@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_site  # noqa: E402
+import hub_pages  # noqa: E402
 import more_pages  # noqa: E402
 from tests.site_build import built_site  # noqa: E402
 
@@ -130,6 +131,20 @@ class MorePagesTest(unittest.TestCase):
         self.assertIn('"interlinear": "/{b}/{c}/interlinear/"', text)
         self.assertIn('class="story-list"', self.read(more_pages.STORIES_PATH))
         self.assertIn('id="story"', self.read(more_pages.story_path(1)))
+
+    def test_hub_pages_lead_into_what_they_name(self):
+        text = self.read(hub_pages.INTERLINEAR_PATH)
+        links = re.findall(r'href="(/[a-z0-9]+/\d+/interlinear/)"', text)
+        self.assertTrue(links)
+        for path in links:
+            self.assertTrue((self.out / path.strip("/") / "index.html").exists(), path)
+        for path in re.findall(r'<li><a href="(/[^"]+)"', self.read(hub_pages.CROSSREFS_PATH)
+                               + self.read(hub_pages.NOTES_PATH)):
+            self.assertTrue((self.out / path.strip("/") / "index.html").exists(), path)
+        verses = json.loads(re.search(r'id="rv-data">(.*?)</script>', self.read(hub_pages.RANDOM_PATH), re.S)[1])
+        for name, path, text in verses:
+            self.assertTrue(name and text)
+            self.assertTrue((self.out / path.strip("/") / "index.html").exists(), path)
 
     def test_every_tool_is_a_page_and_the_footer_links_them(self):
         for _, rows in more_pages.tool_groups(build_site):
