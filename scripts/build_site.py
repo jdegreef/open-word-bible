@@ -663,7 +663,8 @@ def og_locale(lang):
 # the given path ("/" for any page of the site, as a list of quotations links
 # chapters).
 HUB_LD = {"/articles/": "/articles/", "/terms/": "/terms/", "/stories/": "/stories/", "/told-twice/": "/",
-          "/quotations/": "/", "/sayings/": "/", "/timeline/": "/", "/lectionary/": "/"}
+          "/quotations/": "/", "/sayings/": "/", "/timeline/": "/", "/lectionary/": "/",
+          "/interlinear/": "/", "/cross-references/": "/"}
 
 
 def page(lang, title, body, path=None, current="", description="", card="site", card_alt=None,

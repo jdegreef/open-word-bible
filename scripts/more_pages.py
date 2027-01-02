@@ -16,6 +16,7 @@ import json
 import re
 import urllib.parse
 
+import hub_pages
 from owb import readability
 
 # --- Grammar in plain words (/grammar/) -------------------------------------
@@ -1507,6 +1508,7 @@ def tool_groups(bs):
     few of the reader's, linked from the footer."""
     return [
         ("Study the words", [
+            (hub_pages.INTERLINEAR_PATH, "Interlinear Bible", "Every chapter in Hebrew or Greek, word by word."),
             (GRAMMAR_PATH, "Grammar explained", "What each Greek and Hebrew form means, in plain words."),
             (FIND_PATH, "Grammar search", "Every verse where a word occurs in a given form."),
             (REVIEW_WORDS_PATH, "Word review", "Spaced review of the words you saved, and starter decks."),
@@ -1515,6 +1517,7 @@ def tool_groups(bs):
         ]),
         ("How we translated", [
             (DEBATED_PATH, "Debated passages", "The verses where translations differ most, and why we chose as we did."),
+            (hub_pages.NOTES_PATH, "Study notes", "Book introductions, and the notes behind the text."),
             (UNCERTAIN_PATH, "Where we weren't sure", "Every place we flagged a choice as uncertain, book by book."),
             (READABILITY_PATH, "Readability", "How hard each level is to read, measured."),
             (PEOPLE_PATH, "The people behind it", "Who drafted and who reviewed."),
@@ -1523,6 +1526,8 @@ def tool_groups(bs):
             (STORIES_PATH, "Bible stories", "A story a week for families, at the Readable level."),
             (TREES_PATH, "Family trees", "The genealogies drawn out, with links to each verse."),
             (bs.TIMELINE_PATH, "Timeline", "When things happened, roughly."),
+            (hub_pages.CROSSREFS_PATH, "Cross-references", "Passages to read together, and the verses most pointed to."),
+            (hub_pages.RANDOM_PATH, "Random verse", "One verse at a time, each worth reading on its own."),
             (BIBLE_MAP_PATH, "Your Bible", "The chapters you have read, as a map of the whole Bible."),
             (YEAR_PATH, "Your year", "Your year in the Bible: days, chapters and books."),
         ]),
@@ -1567,7 +1572,7 @@ def english_pages(bs):
             CLASSROOM_PATH: classroom_page(bs), **story_pages(bs),
             EMBED_PATH: embed_page(bs), DEVELOPERS_PATH: developers_page(bs), CHURCH_PATH: church_page(bs),
             LECTIONARY_PATH: lectionary_page(bs), BIBLE_MAP_PATH: bible_map_page(bs), YEAR_PATH: year_page(bs),
-            LANGUAGE_VOTE_PATH: language_vote_page(bs), TOOLS_PATH: tools_page(bs)}
+            LANGUAGE_VOTE_PATH: language_vote_page(bs), **hub_pages.pages(bs), TOOLS_PATH: tools_page(bs)}
 
 
 def site_files(bs):
